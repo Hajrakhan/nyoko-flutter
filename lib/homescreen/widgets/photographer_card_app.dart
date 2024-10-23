@@ -134,7 +134,7 @@ class PhotographerCardApp extends StatelessWidget {
             right: 10,
             child: Row(
               children: [
-                Text(user!.rating.toString() ?? '0.0',
+                Text(user!.rating!.toStringAsFixed(1) ?? '0.0',
                     style: AppStyles.h10(
                         color: ColorConsts.kHeadingsAndLogosColor)),
                 const SizedBox(

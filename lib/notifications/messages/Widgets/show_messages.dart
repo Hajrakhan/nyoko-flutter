@@ -71,6 +71,16 @@ Widget showMessages(int chatId, MessagingController messagingController,
             isMe: ProfileController()
                 .isMe(null, username: message.userId?.username),
           );
+        } else if (message.type == "pdf") {
+          return ImageTile(
+            index: index,
+            messageId: message.id,
+            type: "pdf",
+            name: name,
+            chatId: message.chatId!,
+            isMe: ProfileController()
+                .isMe(null, username: message.userId?.username),
+          );
         } else {
           return MapTile(
             isWeb: isWeb,

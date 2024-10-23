@@ -9,6 +9,7 @@ import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.d
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
+import 'package:nyoko/bookings/create-booking/screens/create-booking-web.dart';
 import 'package:nyoko/bookings/create-booking/screens/revise-booking.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/chat_model.dart';
@@ -100,7 +101,7 @@ class BookingTile extends StatelessWidget {
                       if (ProfileController().isVerifiedPhotographer &&
                           !isMe &&
                           bookingModel!.bookingStatus!.name == "Pending")
-                        requestARevision(context),
+                        requestARevision(context, isWeb),
                     if (!ProfileController().isVerifiedPhotographer &&
                         !isMe &&
                         message.type != "revision_accepted" &&
@@ -120,7 +121,7 @@ class BookingTile extends StatelessWidget {
     });
   }
 
-  Widget requestARevision(context) {
+  Widget requestARevision(context, isWeb) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(
@@ -132,6 +133,11 @@ class BookingTile extends StatelessWidget {
               CreateBookingController createBookingController =
                   Get.put(CreateBookingController());
               createBookingController.initialize(booking!);
+              if (isWeb) {
+                return CreateBookingWidgets().reviseBooking(
+                    context: context, chatId: chatId, bookingModel: booking!);
+              }
+
               PersistentNavBarNavigator.pushNewScreen(context,
                   screen: ReviseBookingScreen(
                       bookingModel: booking!, chatId: chatId));

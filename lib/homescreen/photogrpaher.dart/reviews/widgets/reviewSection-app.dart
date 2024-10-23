@@ -29,11 +29,11 @@ class ReviewSectionWidget extends StatelessWidget {
             ProfileHeading.app('Reviews'),
             RatingWidgets.app(
               rating: reviewController.selectedIndex.value == 0
-                  ? photographerProfile!.totalRating.toString()
-                  : photographerProfile!.totalRatingAsUser.toString(),
+                  ? photographerProfile.totalRating!.toStringAsFixed(1)
+                  : photographerProfile.totalRatingAsUser!.toStringAsFixed(1),
               totalReviews: reviewController.selectedIndex.value == 0
-                  ? photographerProfile!.totalReviews
-                  : photographerProfile!.totalReviewsAsUser,
+                  ? photographerProfile.totalReviews
+                  : photographerProfile.totalReviewsAsUser,
             ),
             const SizedBox(
               height: 20,

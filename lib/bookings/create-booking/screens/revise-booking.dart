@@ -33,7 +33,7 @@ class ReviseBookingScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(),
       body: SingleChildScrollView(
-          child: reviseBookingForm(bookingModel, context, false)),
+          child: reviseBookingForm(bookingModel, context, false, chatId)),
     );
   }
 }
@@ -120,7 +120,7 @@ Widget header(BookingModel bookingModel) {
       )));
 }
 
-Widget reviseBookingForm(BookingModel bookingModel, context, isWeb) {
+Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
   CreateBookingController createBookingController = Get.find();
   createBookingController.getCurrency();
 
@@ -736,7 +736,7 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb) {
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: TextButton(
               onPressed: () => createBookingController.revise(
-                  context, bookingModel.id, null, isWeb),
+                  context, bookingModel.id, chatId, isWeb),
               style: ButtonStyle(
                 backgroundColor:
                     WidgetStateProperty.all(ColorConsts.kHeadingsAndLogosColor),

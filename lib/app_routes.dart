@@ -16,6 +16,7 @@ import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer_web.dart';
 import 'package:nyoko/homescreen/screens/home_screen.dart';
 import 'package:nyoko/homescreen/screens/web_home_screeb.dart';
+import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/screens/chats_screen-web.dart';
 import 'package:nyoko/notifications/screens/chats_screen.dart';
 import 'package:nyoko/notifications/screens/notification_screen.dart';
@@ -292,7 +293,9 @@ GoRouter routes = GoRouter(
               builder: (_, __) => NotificationsScreenPhotographer()),
           GoRoute(
               path: AppRoutes.inboxScreenWeb,
-              builder: (_, __) => ChatScreenWeb()),
+              builder: (_, __) {
+                return ChatScreenWeb();
+              }),
           GoRoute(
               path: AppRoutes.changeCurrencyScreen,
               builder: (_, __) => ChangeCurrency()),

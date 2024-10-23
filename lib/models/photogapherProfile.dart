@@ -234,7 +234,7 @@ class PhotographerFullProfile {
           ? []
           : List<Review>.from(json["reviews"]!.map((x) => Review.fromMap(x))),
       totalReviews: json["total_reviews"],
-      totalRating: json["total_rating"]?.toDouble(),
+      totalRating: json["total_rating"]==null?0.0:json["total_rating"]?.toDouble(),
       busyHours: json["busy_hours"] == null
           ? []
           : List<BusyHours>.from(

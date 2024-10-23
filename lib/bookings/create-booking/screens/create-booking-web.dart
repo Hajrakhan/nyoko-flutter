@@ -68,7 +68,8 @@ class CreateBookingWidgets {
     CreateBookingController createBookingController = Get.find();
     createBookingController.getCurrency();
 
-    return alertBox1(reviseBookingForm(bookingModel, context, true), context);
+    return alertBox1(
+        reviseBookingForm(bookingModel, context, true, chatId), context);
   }
 
   alertBox1(Widget widget, context) {

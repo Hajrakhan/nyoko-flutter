@@ -347,22 +347,16 @@ class PhotovaultController extends GetxController {
 
   downloadOneImageWeb(String imageUrl) async {
     try {
-      // first we make a request to the url like you did
-      // in the android and ios version
       final http.Response r = await http.get(
         Uri.parse(imageUrl),
       );
 
-      // we get the bytes from the body
       final data = r.bodyBytes;
-      // and encode them to base64
       final base64data = base64Encode(data);
 
       // then we create and AnchorElement with the html package
       final a = html.AnchorElement(href: 'data:image/jpeg;base64,$base64data');
 
-      // set the name of the file we want the image to get
-      // downloaded to
       a.download = 'download.jpg';
 
       // and we click the AnchorElement which downloads the image
@@ -423,6 +417,34 @@ class PhotovaultController extends GetxController {
         progress: 100,
         text2: 'Download successful',
         sound: true);
+  }
+
+  Future<void> downloadOnePDFWeb(String pdfUrl) async {
+    try {
+      // Fetch the PDF from the given URL
+      final http.Response response = await http.get(Uri.parse(pdfUrl));
+
+      // Get the data as bytes
+      final data = response.bodyBytes;
+
+      // Encode the data in base64
+      final base64data = base64Encode(data);
+
+      // Create an AnchorElement with the PDF data
+      final a =
+          html.AnchorElement(href: 'data:application/pdf;base64,$base64data');
+
+      // Set the download attribute for the anchor element
+      a.download = 'download.pdf';
+
+      // Trigger the download by clicking the AnchorElement
+      a.click();
+
+      // Remove the element afterward
+      a.remove();
+    } catch (e) {
+      print(e);
+    }
   }
 
   Future<void> downloadAndSaveToGallery(String url) async {

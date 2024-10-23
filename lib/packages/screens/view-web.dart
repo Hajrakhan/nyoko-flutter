@@ -10,14 +10,13 @@ import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/packages/packages-controller.dart';
-import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
 import 'package:nyoko/packages/widgets/reused-widgets.dart';
 
 ViewPackageWeb(context, index) {
   PackagesController packagesController = Get.find();
   final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
-
+  final yourScrollController = ScrollController();
   return showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
@@ -42,8 +41,15 @@ ViewPackageWeb(context, index) {
                             ColorConsts.kBackgroundColor),
                         radius: const Radius.circular(20),
                       ),
-                      child: Scrollbar(
+                      child: RawScrollbar(
+                        thumbColor: ColorConsts.kCardsColor,
+                        radius: const Radius.circular(20),
+                        thumbVisibility: true,
+                        controller: yourScrollController,
+                        thickness: 10,
+                        trackVisibility: true,
                         child: ListView.builder(
+                          controller: yourScrollController,
                           shrinkWrap: true,
                           itemCount: 1,
                           itemBuilder: (context, _) {

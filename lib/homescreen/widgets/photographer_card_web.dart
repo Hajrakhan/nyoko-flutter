@@ -93,7 +93,7 @@ class PhotographerCardWeb extends StatelessWidget {
                         ),
                         Row(
                           children: [
-                            Text(user!.rating.toString() ?? '0.0',
+                            Text(user!.rating!.toStringAsFixed(1) ?? '0.0',
                                 style: WebStyles.h10SemiBold(
                                     color: ColorConsts.kBodyTextColor)),
                             const Icon(

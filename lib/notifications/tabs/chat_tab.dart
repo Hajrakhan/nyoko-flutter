@@ -69,20 +69,16 @@ class _ChatTabState extends State<ChatTab> {
                           : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
                       time: timeAgo(chats.message?.created),
                       context: context,
-                      subtitle:
-                          // chats.message!.type,
-                          chats.message!.type == 'text'
-                              ? chats.message?.message
-                              : messageTypeBookings
-                                      .contains(chats.message!.type)
-                                  ? chats.message!.bookingModel!.about ?? ""
-                                  : messageImageTypes
+                      subtitle: chats.message!.type == 'text'
+                          ? chats.message?.message
+                          : messageTypeBookings.contains(chats.message!.type)
+                              ? chats.message!.bookingModel!.about ?? ""
+                              : messageImageTypes.contains(chats.message!.type)
+                                  ? "Photo"
+                                  : messageDocTypes
                                           .contains(chats.message!.type)
-                                      ? "Photo"
-                                      : messageDocTypes
-                                              .contains(chats.message!.type)
-                                          ? "File"
-                                          : "Location",
+                                      ? "File"
+                                      : "Location",
                       isSeen: isPhotographer
                           ? (chats.message?.seen == false &&
                                   chats.message?.userId!.id !=
@@ -164,149 +160,146 @@ class _ChatTabState extends State<ChatTab> {
                       });
             }))));
   }
+}
 
-  Widget chatLazyLoading() {
-    return Column(
-      children: [
-        Container(
-          margin: const EdgeInsets.symmetric(
-              vertical: AlignmentConstants.spaceBetweenCards),
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: ColorConsts.kInputFieldColor,
-            borderRadius:
-                BorderRadius.circular(AlignmentConstants.borderRadius),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 50,
-                height: 50,
-                decoration: BoxDecoration(
-                  color: ColorConsts.kHeadingsAndLogosColor,
-                  borderRadius:
-                      BorderRadius.circular(AlignmentConstants.borderRadius),
-                ),
-              ),
-              const SizedBox(
-                width: 10,
-              ),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      width: double.infinity,
-                      height: 10,
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    Container(
-                      width: double.infinity,
-                      height: 10,
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+Widget chatLazyLoading() {
+  return Column(
+    children: [
+      Container(
+        margin: const EdgeInsets.symmetric(
+            vertical: AlignmentConstants.spaceBetweenCards),
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: ColorConsts.kInputFieldColor,
+          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         ),
-        Container(
-          margin: const EdgeInsets.symmetric(
-              vertical: AlignmentConstants.spaceBetweenCards),
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: ColorConsts.kInputFieldColor,
-            borderRadius:
-                BorderRadius.circular(AlignmentConstants.borderRadius),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 50,
-                height: 50,
-                decoration: BoxDecoration(
-                  color: ColorConsts.kHeadingsAndLogosColor,
-                  borderRadius:
-                      BorderRadius.circular(AlignmentConstants.borderRadius),
-                ),
+        child: Row(
+          children: [
+            Container(
+              width: 50,
+              height: 50,
+              decoration: BoxDecoration(
+                color: ColorConsts.kHeadingsAndLogosColor,
+                borderRadius:
+                    BorderRadius.circular(AlignmentConstants.borderRadius),
               ),
-              const SizedBox(
-                width: 10,
+            ),
+            const SizedBox(
+              width: 10,
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: double.infinity,
+                    height: 10,
+                    color: ColorConsts.kHeadingsAndLogosColor,
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  Container(
+                    width: double.infinity,
+                    height: 10,
+                    color: ColorConsts.kHeadingsAndLogosColor,
+                  ),
+                ],
               ),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      width: double.infinity,
-                      height: 10,
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    Container(
-                      width: double.infinity,
-                      height: 10,
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
-        Container(
-          margin: const EdgeInsets.symmetric(
-              vertical: AlignmentConstants.spaceBetweenCards),
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: ColorConsts.kInputFieldColor,
-            borderRadius:
-                BorderRadius.circular(AlignmentConstants.borderRadius),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 50,
-                height: 50,
-                decoration: BoxDecoration(
-                  color: ColorConsts.kHeadingsAndLogosColor,
-                  borderRadius:
-                      BorderRadius.circular(AlignmentConstants.borderRadius),
-                ),
-              ),
-              const SizedBox(
-                width: 10,
-              ),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      width: double.infinity,
-                      height: 10,
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    Container(
-                      width: double.infinity,
-                      height: 10,
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+      ),
+      Container(
+        margin: const EdgeInsets.symmetric(
+            vertical: AlignmentConstants.spaceBetweenCards),
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: ColorConsts.kInputFieldColor,
+          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         ),
-      ],
-    );
-  }
+        child: Row(
+          children: [
+            Container(
+              width: 50,
+              height: 50,
+              decoration: BoxDecoration(
+                color: ColorConsts.kHeadingsAndLogosColor,
+                borderRadius:
+                    BorderRadius.circular(AlignmentConstants.borderRadius),
+              ),
+            ),
+            const SizedBox(
+              width: 10,
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: double.infinity,
+                    height: 10,
+                    color: ColorConsts.kHeadingsAndLogosColor,
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  Container(
+                    width: double.infinity,
+                    height: 10,
+                    color: ColorConsts.kHeadingsAndLogosColor,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+      Container(
+        margin: const EdgeInsets.symmetric(
+            vertical: AlignmentConstants.spaceBetweenCards),
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: ColorConsts.kInputFieldColor,
+          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 50,
+              height: 50,
+              decoration: BoxDecoration(
+                color: ColorConsts.kHeadingsAndLogosColor,
+                borderRadius:
+                    BorderRadius.circular(AlignmentConstants.borderRadius),
+              ),
+            ),
+            const SizedBox(
+              width: 10,
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: double.infinity,
+                    height: 10,
+                    color: ColorConsts.kHeadingsAndLogosColor,
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  Container(
+                    width: double.infinity,
+                    height: 10,
+                    color: ColorConsts.kHeadingsAndLogosColor,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    ],
+  );
 }

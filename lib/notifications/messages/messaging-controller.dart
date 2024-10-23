@@ -147,13 +147,15 @@ class MessagingController extends GetxController {
         Message messageSent1;
 
         if (kIsWeb) {
-          messageSent1 = await chatController.sendFileByWeb(bytes, chatId);
+          messageSent1 =
+              await chatController.sendFileByWeb(bytes, chatId, false);
         } else {
           messageSent1 = await chatController.sendFile(images[i].path, chatId);
         }
+        messageSent1.chatId = chatId;
+        if (chats.indexWhere((element) => element.chat!.id == chatId) == -1) {}
         addMessage(messageSent1);
 
-        if (chats.indexWhere((element) => element.chat!.id == chatId) == -1) {}
         chatControllerGetx.pagingController.value.refresh();
       } catch (e) {
         rethrow;
@@ -170,14 +172,18 @@ class MessagingController extends GetxController {
     try {
       Message messageSent1;
       if (kIsWeb) {
-        messageSent1 =
-            await chatController.sendFileByWeb(file.files.first.bytes!, chatId);
+        messageSent1 = await chatController.sendFileByWeb(
+            file.files.first.bytes!, chatId, true);
       } else {
         messageSent1 =
             await chatController.sendFile(file!.paths.first!, chatId);
       }
-
+      messageSent1.chatId = chatId;
       if (chats.indexWhere((element) => element.chat!.id == chatId) == -1) {}
+      addMessage(messageSent1);
+
+      print(messageSent1.toString());
+
       chatControllerGetx.pagingController.value.refresh();
     } catch (e) {
       rethrow;

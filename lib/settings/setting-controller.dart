@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
@@ -48,6 +49,7 @@ class SettingController extends GetxController {
 
   bool isLoading = false;
   RxString error = "".obs;
+  RxString isAbleToRequest = "".obs;
   RxBool isError = false.obs;
 
   clearFeilds() {
@@ -121,8 +123,13 @@ class SettingController extends GetxController {
   }
 
   Future<String> isProfileSubmittedForApproval() async {
-    String? status = await Profile.profileSubmittedForApproval();
-    return status;
+    isAbleToRequest.value = await Profile.profileSubmittedForApproval();
+    if (isAbleToRequest.value == 'approved') {
+      LocalStorage storage = LocalStorage('nyoko');
+      storage.deleteItem('data_verified');
+      storage.setItem('data_verified', true);
+    }
+    return isAbleToRequest.value;
   }
 
   inviteOther(context, isWeb) {

@@ -25,15 +25,14 @@ class ReviewSectionWeb extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SettingController settingController = Get.find();
-    print(photographerProfile!.totalRatingAsUser!.toInt() * 20);
     return Obx(() => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ProfileHeading.web('Reviews'),
             RatingWidgets.web(
               rating: reviewController.selectedIndex.value == 0
-                  ? "${photographerProfile!.totalRating.toString()} (${photographerProfile!.totalReviews})"
-                  : "${photographerProfile!.totalRatingAsUser.toString()} (${photographerProfile!.totalReviewsAsUser})",
+                  ? "${photographerProfile!.totalRating!.toStringAsFixed(1)} (${photographerProfile!.totalReviews})"
+                  : "${photographerProfile!.totalRatingAsUser!.toStringAsFixed(1)} (${photographerProfile!.totalReviewsAsUser})",
             ),
             const SizedBox(
               height: 20,
@@ -113,6 +112,7 @@ class ReviewSectionWeb extends StatelessWidget {
               thickness: 10,
               trackVisibility: true,
               child: ListView.builder(
+                  controller: yourScrollController,
                   padding: EdgeInsets.only(right: 20),
                   itemCount: reviewController.showAllReviewsUser.value == true
                       ? photographerProfile!.reviewsAsUser!.length
@@ -173,6 +173,7 @@ class ReviewSectionWeb extends StatelessWidget {
               trackVisibility: true,
               child: ListView.builder(
                   shrinkWrap: true,
+                  controller: yourScrollController,
                   scrollDirection: Axis.vertical,
                   padding: EdgeInsets.only(right: 20),
                   itemCount:

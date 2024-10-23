@@ -79,6 +79,9 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                 GoRouter.of(context).push('/${AppRoutes.notificationUser}');
               }, 2),
               actionButton('Inbox', () {
+                Get.delete<MessagingController>();
+                Get.delete<ChatControllerGetx>();
+
                 GoRouter.of(context).push('/${AppRoutes.inboxScreenWeb}');
               }, 3),
               Theme(
@@ -241,106 +244,101 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   Widget getButton(context) {
-    return FutureBuilder(
-        future: settingController.isProfileSubmittedForApproval(),
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const SizedBox();
-          } else if (snapshot.data == "approved") {
-            return PopupMenuButton<int>(
-              offset: const Offset(0, 45),
-              padding: EdgeInsets.zero,
-              color: ColorConsts.kCardsColor,
-              constraints: const BoxConstraints.expand(width: 210, height: 45),
-              itemBuilder: (BuildContext context) {
-                return [
-                  PopupMenuItem<int>(
-                      onTap: () {
-                        settingController.isSelected.value = 4;
-                        settingController.switchProfile(context, true);
-                      },
-                      height: 0,
-                      padding: EdgeInsets.zero,
-                      value: 1,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 5),
-                        alignment: Alignment.center,
-                        child: Text(
-                          !ProfileController().isVerifiedPhotographer
-                              ? "Photographer Mode"
-                              : "Client Mode",
-                          style: WebStyles.h10(
-                              color: ColorConsts.kHeadingsAndLogosColor,
-                              letterSpacing: 0.9),
-                        ),
-                      ))
-                ];
-              },
-              child: Container(
-                width: 210,
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                color: ColorConsts.kCardsColor,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      ProfileController().isVerifiedPhotographer
-                          ? "Photographer Mode"
-                          : "Client Mode",
-                      style: WebStyles.h10(
-                          color: ColorConsts.kHeadingsAndLogosColor,
-                          letterSpacing: 0.9),
-                    ),
-                    const SizedBox(
-                      width: 5,
-                    ),
-                    const Icon(
-                      Icons.keyboard_arrow_down,
-                      size: 15,
-                    )
-                  ],
+    return ProfileController().ableToRequest == false
+        ? toggleButton()
+        : settingController.isAbleToRequest.value == "approved"
+            ? toggleButton()
+            : ElevatedButton(
+                onPressed: () async {
+                  if (settingController.isAbleToRequest.value ==
+                      "not approved") {
+                    return alertBox(
+                        width: MediaQuery.of(context).size.width * 0.4,
+                        context: context,
+                        widget: MessageBecomePhotographer().profileInReview(
+                          context,
+                          true,
+                        ));
+                  } else {
+                    GoRouter.of(context)
+                        .push('/${AppRoutes.onBoardAsPhotographerScreen}');
+                  }
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color.fromARGB(255, 53, 50, 50),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 25, vertical: 20),
                 ),
-              ),
-            );
-          } else {
-            return ElevatedButton(
-              onPressed: () async {
-                if (snapshot.data == "not approved") {
-                  return alertBox(
-                      width: MediaQuery.of(context).size.width * 0.4,
-                      context: context,
-                      widget: MessageBecomePhotographer().profileInReview(
-                        context,
-                        true,
-                      ));
-                } else {
-                  GoRouter.of(context)
-                      .push('/${AppRoutes.onBoardAsPhotographerScreen}');
-                }
+                child: FittedBox(
+                  // Adjust text size to fit the button
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    'Become a Photographer',
+                    style: WebStyles.h10(
+                        color: ColorConsts.kHeadingsAndLogosColor,
+                        letterSpacing: 0.9),
+                  ),
+                ),
+              );
+  }
+
+  toggleButton() {
+    return PopupMenuButton<int>(
+      offset: const Offset(0, 45),
+      padding: EdgeInsets.zero,
+      color: ColorConsts.kCardsColor,
+      constraints: const BoxConstraints.expand(width: 210, height: 45),
+      itemBuilder: (BuildContext context) {
+        return [
+          PopupMenuItem<int>(
+              onTap: () {
+                settingController.isSelected.value = 4;
+                settingController.switchProfile(context, true);
               },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color.fromARGB(255, 53, 50, 50),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 25, vertical: 20),
-              ),
-              child: FittedBox(
-                // Adjust text size to fit the button
-                fit: BoxFit.scaleDown,
+              height: 0,
+              padding: EdgeInsets.zero,
+              value: 1,
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 5),
+                alignment: Alignment.center,
                 child: Text(
-                  'Become a Photographer',
+                  !ProfileController().isVerifiedPhotographer
+                      ? "Photographer Mode"
+                      : "Client Mode",
                   style: WebStyles.h10(
                       color: ColorConsts.kHeadingsAndLogosColor,
                       letterSpacing: 0.9),
                 ),
-              ),
-            );
-          }
-        });
-
-    // if (ProfileController().ableToRequest == true) {
-
-    // } else {
+              ))
+        ];
+      },
+      child: Container(
+        width: 210,
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        color: ColorConsts.kCardsColor,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              ProfileController().isVerifiedPhotographer
+                  ? "Photographer Mode"
+                  : "Client Mode",
+              style: WebStyles.h10(
+                  color: ColorConsts.kHeadingsAndLogosColor,
+                  letterSpacing: 0.9),
+            ),
+            const SizedBox(
+              width: 5,
+            ),
+            const Icon(
+              Icons.keyboard_arrow_down,
+              size: 15,
+            )
+          ],
+        ),
+      ),
+    );
   }
 
   PopupMenuItem<int> popupMenuItem({
@@ -352,6 +350,9 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
     return PopupMenuItem<int>(
         onTap: () {
           settingController.isSelected.value = 4;
+          if (ProfileController().ableToRequest == true) {
+            settingController.isProfileSubmittedForApproval();
+          }
 
           onPressed!();
         },
@@ -389,9 +390,15 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           alignment: Alignment.centerLeft),
       onPressed: () {
-        settingController.isSelected.value = index!;
-
-        onPressed();
+        if (settingController.isSelected.value != index) {
+          settingController.isSelected.value = index!;
+          if (ProfileController().ableToRequest == true) {
+            settingController.isProfileSubmittedForApproval();
+          }
+          onPressed();
+        } else {
+          print("Tab $index is already selected");
+        }
       },
       child: Text(text,
           style: settingController.isSelected.value == index

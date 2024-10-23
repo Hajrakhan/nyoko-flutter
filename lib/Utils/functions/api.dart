@@ -340,13 +340,16 @@ class ApiWrapper {
     return await request.send();
   }
 
-  static Future<http.StreamedResponse> uploadImageByUint8(String path,
-      {required Uint8List imagesBytes,
-      Map<String, String>? headers,
-      String? fieldName,
-      body,
-      imageName,
-      bool isauthenticated = false}) async {
+  static Future<http.StreamedResponse> uploadImageByUint8(
+    String path, {
+    required Uint8List imagesBytes,
+    Map<String, String>? headers,
+    String? fieldName,
+    body,
+    imageName,
+    bool isauthenticated = false,
+    bool isFile = false,
+  }) async {
     var request =
         http.MultipartRequest('POST', Uri.parse(_baseUrl! + _version! + path));
 
@@ -362,10 +365,15 @@ class ApiWrapper {
       fieldName!,
       imagesBytes,
       filename: imageName,
-      contentType: MediaType(
-        'image',
-        'jpg',
-      ),
+      contentType: isFile
+          ? MediaType(
+              'file',
+              'pdf',
+            )
+          : MediaType(
+              'image',
+              'jpg',
+            ),
     ));
     if (body != null) {
       var bodyMap = Map<String, String>.from(body);

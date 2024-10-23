@@ -41,26 +41,38 @@ class ChatController {
     }
   }
 
-  Future<Message> sendFileByWeb(Uint8List file, int chatId) async {
+  Future<Message> sendFileByWeb(Uint8List file, int chatId, bool isFile) async {
     try {
-      final response = await ApiWrapper.uploadImageByUint8('/chat/file/',
-          isauthenticated: true,
-          imagesBytes: file,
-          body: {
-            'chat_id': chatId.toString(),
-          },
-          fieldName: 'file',
-          imageName: 'image_${DateTime.now().millisecondsSinceEpoch}.png');
-
+      final response;
+      if (isFile == true) {
+        response = await ApiWrapper.uploadImageByUint8('/chat/file/',
+            isauthenticated: true,
+            imagesBytes: file,
+            body: {
+              'chat_id': chatId.toString(),
+            },
+            fieldName: 'file',
+            imageName: 'image_${DateTime.now().millisecondsSinceEpoch}.pdf',
+            isFile: isFile);
+      } else {
+        response = await ApiWrapper.uploadImageByUint8('/chat/file/',
+            isauthenticated: true,
+            imagesBytes: file,
+            body: {
+              'chat_id': chatId.toString(),
+            },
+            fieldName: 'file',
+            imageName: 'image_${DateTime.now().millisecondsSinceEpoch}.png');
+      }
       if (response.statusCode == 201) {
         String m = await response.stream.bytesToString();
         Map<String, dynamic> map = json.decode(m);
         final message = Message.fromJson(map);
-        print(message.fileMessage!.file);
+        print(message.toString());
         return message;
       } else {
         String? m = await response.stream.bytesToString();
-        Map map = json.decode(m);
+        Map map = json.decode(m!);
         if (map.containsKey('error')) {
           throw Exception(map["error"]);
         } else {

@@ -123,9 +123,10 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
   @override
   void didUpdateWidget(covariant oldWidget) {
     super.didUpdateWidget(oldWidget);
-    messagingController.currentChatId.value = widget.chatId;
-
-    loadMessages();
+    if (oldWidget.chatId != widget.chatId) {
+      messagingController.currentChatId.value = widget.chatId;
+      loadMessages();
+    }
   }
 
   @override
@@ -835,223 +836,185 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
                     ),
                     const SizedBox(height: 10),
                     Flexible(
-                      child: ScrollbarTheme(
-                        data: ScrollbarThemeData(
-                          thumbColor: WidgetStateProperty.all(
-                              ColorConsts.kBackgroundColor),
-                          radius: const Radius.circular(20),
-                        ),
-                        child: RawScrollbar(
-                            thumbColor: ColorConsts.kCardsColor,
-                            radius: const Radius.circular(20),
-                            thumbVisibility: true,
-                            controller: yourScrollController,
-                            thickness: 10,
-                            trackVisibility: true,
-                            child: Stack(
-                              children: [
-                                Container(
-                                  color: Colors.black.withOpacity(0.8),
-                                  padding: const EdgeInsets.only(
-                                      bottom:
-                                          120), // Adjust for preview at the bottom
-                                  child: image.isNotEmpty
-                                      ? PageView.builder(
-                                          itemCount: image.length,
-                                          onPageChanged: (index) {
-                                            setState(() {
-                                              currentIndex = index;
-                                            });
-                                          },
-                                          itemBuilder: (context, index) {
-                                            return kIsWeb
-                                                ? Container(
-                                                    height: 250,
-                                                    width: double.infinity,
-                                                    decoration: BoxDecoration(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              10),
-                                                    ),
-                                                    child: Image.network(
-                                                      image[currentIndex].path,
-                                                      fit: BoxFit.fitWidth,
-                                                    ),
-                                                  )
-                                                : PhotoView(
-                                                    imageProvider: FileImage(
-                                                        File(
-                                                            image[index].path)),
-                                                    minScale:
-                                                        PhotoViewComputedScale
-                                                                .contained *
-                                                            0.9,
-                                                    maxScale:
-                                                        PhotoViewComputedScale
-                                                                .covered *
-                                                            2,
-                                                    enableRotation: true,
-                                                  );
-                                          },
-                                        )
-                                      : const Center(
-                                          child: Text(
-                                            'No images to display',
-                                            style:
-                                                TextStyle(color: Colors.white),
-                                          ),
-                                        ),
-                                ),
-                                Positioned(
-                                    bottom: 20,
-                                    right: 0,
-                                    child: sendImageButton("image", onTap: () {
-                                      Navigator.of(context).pop();
-                                    })),
-                                Positioned(
-                                    left: 20,
-                                    bottom: 20,
-                                    child: personNameCard()),
-                                Positioned(
-                                  bottom: 60, // Adjust this for preview height
-                                  left: 20,
-                                  right: 0,
-                                  child: SizedBox(
-                                    height: 50,
-                                    child: ListView.builder(
-                                      scrollDirection: Axis.horizontal,
-                                      itemCount: image.length,
-                                      itemBuilder: (context, index) {
-                                        return GestureDetector(
-                                          onTap: () {
-                                            setState(() {
-                                              currentIndex = index;
-                                            });
-                                          },
-                                          child: Stack(
-                                            children: [
-                                              Container(
-                                                width: 50,
-                                                margin: const EdgeInsets.only(
-                                                    right: 5),
-                                                height: 45,
-                                                decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          AlignmentConstants
-                                                              .borderRadius),
-                                                ),
-                                                child: ClipRRect(
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          AlignmentConstants
-                                                              .borderRadius),
-                                                  child: kIsWeb
-                                                      ? Image.network(
-                                                          image[index].path,
-                                                          fit: BoxFit.cover,
-                                                        )
-                                                      : Image.file(
-                                                          File(image[index]
-                                                              .path),
-                                                          fit: BoxFit.cover,
-                                                        ),
-                                                ),
-                                              ),
-                                              if (currentIndex == index)
-                                                Positioned(
-                                                  child: GestureDetector(
-                                                    onTap: () {
-                                                      setState(() {
-                                                        image.removeAt(index);
-                                                        if (image.isEmpty) {
-                                                          Navigator.of(context)
-                                                              .pop();
-                                                        } else {
-                                                          currentIndex =
-                                                              image.length - 1;
-                                                        }
-                                                      });
-                                                    },
-                                                    child: Container(
-                                                      width: 50,
-                                                      margin:
-                                                          const EdgeInsets.only(
-                                                              right: 5),
-                                                      height: 45,
-                                                      alignment:
-                                                          Alignment.center,
-                                                      decoration: BoxDecoration(
-                                                        borderRadius:
-                                                            BorderRadius.circular(
-                                                                AlignmentConstants
-                                                                    .borderRadius),
-                                                        border: Border.all(
-                                                          color: ColorConsts
-                                                              .kBodyTextColor,
-                                                          width: 1,
-                                                        ),
-                                                        color: Colors.black
-                                                            .withOpacity(0.5),
-                                                      ),
-                                                      child: const Icon(
-                                                        Icons.delete_outline,
-                                                        color: ColorConsts
-                                                            .kBodyTextColor,
-                                                        size: 35,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-                                              //size of image
-                                              if (image.isNotEmpty && !kIsWeb)
-                                                Positioned(
-                                                  top: 20,
-                                                  right: 20,
-                                                  child: Container(
-                                                    padding: const EdgeInsets
-                                                        .symmetric(
-                                                        horizontal: 10,
-                                                        vertical: 5),
-                                                    decoration: BoxDecoration(
-                                                      color: maxKb >
-                                                              File(image[currentIndex]
-                                                                          .path)
-                                                                      .lengthSync() ~/
-                                                                  1024
-                                                          ? Colors.black
-                                                              .withOpacity(0.5)
-                                                          : Colors.red
-                                                              .withOpacity(0.5),
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              10),
-                                                    ),
-                                                    child: Text(
-                                                      File(image[currentIndex]
-                                                                          .path)
-                                                                      .lengthSync() ~/
-                                                                  1024 >
-                                                              1024
-                                                          ? "${(File(image[currentIndex].path).lengthSync() ~/ 1024 / 1024).toStringAsFixed(2)}mb"
-                                                          : "${File(image[currentIndex].path).lengthSync() ~/ 1024}kb",
-                                                      style: AppStyles.h10(
-                                                          color: ColorConsts
-                                                              .kBodyTextColor),
-                                                    ),
-                                                  ),
-                                                ),
-                                            ],
-                                          ),
-                                        );
-                                      },
-                                    ),
+                        child: Stack(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.only(
+                              bottom: 120), // Adjust for preview at the bottom
+                          child: image.isNotEmpty
+                              ? PageView.builder(
+                                  itemCount: image.length,
+                                  onPageChanged: (index) {
+                                    setState(() {
+                                      currentIndex = index;
+                                    });
+                                  },
+                                  itemBuilder: (context, index) {
+                                    return kIsWeb
+                                        ? Container(
+                                            height: 250,
+                                            width: double.infinity,
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                            ),
+                                            child: Image.network(
+                                              image[currentIndex].path,
+                                              fit: BoxFit.fitWidth,
+                                            ),
+                                          )
+                                        : PhotoView(
+                                            imageProvider: FileImage(
+                                                File(image[index].path)),
+                                            minScale: PhotoViewComputedScale
+                                                    .contained *
+                                                0.9,
+                                            maxScale:
+                                                PhotoViewComputedScale.covered *
+                                                    2,
+                                            enableRotation: true,
+                                          );
+                                  },
+                                )
+                              : const Center(
+                                  child: Text(
+                                    'No images to display',
+                                    style: TextStyle(color: Colors.white),
                                   ),
                                 ),
-                              ],
-                            )),
-                      ),
-                    )
+                        ),
+                        Positioned(
+                            bottom: 15,
+                            right: 0,
+                            child: sendImageButton("image", onTap: () {
+                              Navigator.of(context).pop();
+                            })),
+                        Positioned(
+                            left: 0, bottom: 15, child: personNameCard()),
+                        Positioned(
+                          bottom: 60, // Adjust this for preview height
+                          left: 0,
+                          right: 0,
+                          child: SizedBox(
+                            height: 50,
+                            child: ListView.builder(
+                              scrollDirection: Axis.horizontal,
+                              itemCount: image.length,
+                              itemBuilder: (context, index) {
+                                return GestureDetector(
+                                  onTap: () {
+                                    setState(() {
+                                      currentIndex = index;
+                                    });
+                                  },
+                                  child: Stack(
+                                    children: [
+                                      Container(
+                                        width: 50,
+                                        margin: const EdgeInsets.only(right: 5),
+                                        height: 45,
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(
+                                              AlignmentConstants.borderRadius),
+                                        ),
+                                        child: ClipRRect(
+                                          borderRadius: BorderRadius.circular(
+                                              AlignmentConstants.borderRadius),
+                                          child: kIsWeb
+                                              ? Image.network(
+                                                  image[index].path,
+                                                  fit: BoxFit.cover,
+                                                )
+                                              : Image.file(
+                                                  File(image[index].path),
+                                                  fit: BoxFit.cover,
+                                                ),
+                                        ),
+                                      ),
+                                      if (currentIndex == index)
+                                        Positioned(
+                                          child: GestureDetector(
+                                            onTap: () {
+                                              setState(() {
+                                                image.removeAt(index);
+                                                if (image.isEmpty) {
+                                                  Navigator.of(context).pop();
+                                                } else {
+                                                  currentIndex =
+                                                      image.length - 1;
+                                                }
+                                              });
+                                            },
+                                            child: Container(
+                                              width: 50,
+                                              margin: const EdgeInsets.only(
+                                                  right: 5),
+                                              height: 45,
+                                              alignment: Alignment.center,
+                                              decoration: BoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                        AlignmentConstants
+                                                            .borderRadius),
+                                                border: Border.all(
+                                                  color: ColorConsts
+                                                      .kBodyTextColor,
+                                                  width: 1,
+                                                ),
+                                                color: Colors.black
+                                                    .withOpacity(0.5),
+                                              ),
+                                              child: const Icon(
+                                                Icons.delete_outline,
+                                                color:
+                                                    ColorConsts.kBodyTextColor,
+                                                size: 35,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      //size of image
+                                      if (image.isNotEmpty && !kIsWeb)
+                                        Positioned(
+                                          top: 20,
+                                          right: 20,
+                                          child: Container(
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 10, vertical: 5),
+                                            decoration: BoxDecoration(
+                                              color: maxKb >
+                                                      File(image[currentIndex]
+                                                                  .path)
+                                                              .lengthSync() ~/
+                                                          1024
+                                                  ? Colors.black
+                                                      .withOpacity(0.5)
+                                                  : Colors.red.withOpacity(0.5),
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                            ),
+                                            child: Text(
+                                              File(image[currentIndex].path)
+                                                              .lengthSync() ~/
+                                                          1024 >
+                                                      1024
+                                                  ? "${(File(image[currentIndex].path).lengthSync() ~/ 1024 / 1024).toStringAsFixed(2)}mb"
+                                                  : "${File(image[currentIndex].path).lengthSync() ~/ 1024}kb",
+                                              style: AppStyles.h10(
+                                                  color: ColorConsts
+                                                      .kBodyTextColor),
+                                            ),
+                                          ),
+                                        ),
+                                    ],
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                        ),
+                      ],
+                    )),
                   ],
                 ),
               );
@@ -1101,7 +1064,6 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
             chatId: widget.chatId,
             seenByUser: false,
           );
-          print(message.message);
           await messagingController.sendLocation(message);
           EasyLoading.dismiss();
           setState(() {
@@ -1112,13 +1074,10 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
         }
         onTap!();
       },
-      child: SizedBox(
-        width: MediaQuery.of(context).size.width * 0.1,
-        child: const CircleAvatar(
-          backgroundColor: ColorConsts.kBodyTextColor,
-          child: ClipOval(
-            child: Icon(Icons.send, color: ColorConsts.blackColor),
-          ),
+      child: const CircleAvatar(
+        backgroundColor: ColorConsts.kBodyTextColor,
+        child: ClipOval(
+          child: Icon(Icons.send, color: ColorConsts.blackColor),
         ),
       ),
     );

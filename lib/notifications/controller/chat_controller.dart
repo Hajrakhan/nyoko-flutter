@@ -13,15 +13,19 @@ class ChatControllerGetx extends GetxController {
   ChatController chatController = ChatController();
   Rx<ChatModel> chat = ChatModel().obs;
   RxInt isSelected = (-1).obs;
-
+  RxBool isLoading = false.obs;
   @override
   void onInit() {
+    isLoading.value = true;
+
     getChats();
+
     pagingController.value.addPageRequestListener((pageKey) {
       getPaginatedChats(
         pageKey,
       );
     });
+
     super.onInit();
   }
 
@@ -73,7 +77,7 @@ class ChatControllerGetx extends GetxController {
   Future<void> getChats() async {
     try {
       await ChatController.getChats(null, null).then((value) => {
-            if (chats != value) {chats.value = value}
+            if (chats != value) {chats.value = value, isLoading.value = false}
           });
     } catch (e) {
       rethrow;

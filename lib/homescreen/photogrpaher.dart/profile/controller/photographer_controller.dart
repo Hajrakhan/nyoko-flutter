@@ -11,7 +11,6 @@ class PhotographerController extends GetxController {
   SearchedUserModel? searchedUserModel;
   RxBool loading = false.obs;
 
-
   Future<void> getPhotographerProfileById(id) async {
     loading.value = true;
     await SearchData().getPhotographerProfileById(id).then(
@@ -45,6 +44,6 @@ class PhotographerController extends GetxController {
   String get homeLocation => photographerProfile.value.homeLocation!;
   String get about => photographerProfile.value.about!;
   String get getRating => ProfileController().isVerifiedPhotographer
-      ? '${photographerProfile.value.totalRatingAsUser} (${photographerProfile.value.totalReviewsAsUser})'
-      : '${photographerProfile.value.totalRating} (${photographerProfile.value.totalReviews})';
+      ? '${photographerProfile.value.totalRatingAsUser!.toStringAsFixed(1)} (${photographerProfile.value.totalReviewsAsUser})'
+      : '${photographerProfile.value.totalRating!.toStringAsFixed(1)} (${photographerProfile.value.totalReviews})';
 }
