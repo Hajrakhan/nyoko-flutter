@@ -1,18 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
+import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/user.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
+import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:nyoko/homescreen/controller/home_controller.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
+import 'package:nyoko/notifications/controller/notification_controller.dart';
+import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
+import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/splash/auth_controller.dart';
@@ -439,19 +449,46 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                                   Get.delete<LoginController>(),
                                   Navigator.of(context)
                                       .popUntil((route) => route.isFirst),
-                                  PersistentNavBarNavigator.pushNewScreen(
-                                    context,
-                                    withNavBar: false,
-                                    screen: SplashScreen(),
-                                  ),
+                                  if (isWeb)
+                                    {
+                                      Notifications.disconnect(),
+                                      Get.delete<LoginController>(),
+                                      Get.delete<PhotoshootController>(),
+                                      Get.delete<NotificationController>(),
+                                      Get.delete<BottombarController>(),
+                                      Get.delete<ProfileController>(),
+                                      Get.delete<ChatControllerGetx>(),
+                                      Get.delete<HomeController>(),
+                                      Get.delete<SettingController>(),
+                                      Get.delete<MessagingController>(),
+                                      GoRouter.of(context).pushReplacement(
+                                          '/${AppRoutes.loginScreen}')
+                                    }
+                                  else
+                                    {
+                                      PersistentNavBarNavigator.pushNewScreen(
+                                        context,
+                                        withNavBar: false,
+                                        screen: SplashScreen(),
+                                      ),
+                                    }
                                 });
                           } else if (value == 403) {
-                            setState(() {
-                              error =
-                                  "This action cannot be performed as you have an active booking. Please go to bookings for more details";
-                              isError = true;
-                            });
-                            Navigator.of(context).pop();
+                            if (isWeb) {
+                              Navigator.of(context).pop();
+
+                              showSnackBar(
+                                  "This action cannot be performed as you have an active booking. Please go to bookings for more details",
+                                  false,
+                                  context);
+                            } else {
+                              setState(() {
+                                error =
+                                    "This action cannot be performed as you have an active booking. Please go to bookings for more details";
+                                isError = true;
+                              });
+                              Navigator.of(context).pop();
+                            }
                           } else if (value == 400) {
                             // Navigator.of(context).pop();
                             setState(() {
