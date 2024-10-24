@@ -15,6 +15,7 @@ import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/profile-screen-web.dart';
 import 'package:nyoko/settings/screens/feedback.dart';
 import 'package:nyoko/settings/screens/privacypolicy.dart';
+import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
@@ -59,6 +60,7 @@ class _SplashScreenState extends State<SplashScreen> {
             if (snapshot.data == 1) {
               // FirebaseAnalytics.instance
               //     .setUserId(id: controller.userId.toString());
+              return TermsAndConditions();
 
               return LayoutBuilder(builder: (context, constraints) {
                 if (constraints.maxWidth > 600) {

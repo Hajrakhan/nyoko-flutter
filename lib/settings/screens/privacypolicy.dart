@@ -225,11 +225,11 @@ class _PrivacyPolicyScreenWidgetState extends State<PrivacyPolicyScreenWidget> {
                           ],
                         ),
                       ),
-                      _buildBulletPoint(
+                      buildBulletPoint(
                           "Visit our website at https://nyoko.com, or any website of ours that links to this privacy notice"),
-                      _buildBulletPoint(
+                      buildBulletPoint(
                           "Download and use our mobile application Nyoko, or any other application of ours that links to this privacy notice"),
-                      _buildBulletPoint(
+                      buildBulletPoint(
                           "Engage with us in other related ways, including any sales, marketing, or events"),
                       SizedBox(height: 10),
                       RichText(
@@ -443,6 +443,72 @@ class _PrivacyPolicyScreenWidgetState extends State<PrivacyPolicyScreenWidget> {
             duration: Duration(milliseconds: 500),
             curve: Curves.easeInOut,
           );
+        } else if (index == 3) {
+          Scrollable.ensureVisible(
+            section3.currentContext!,
+            duration: Duration(milliseconds: 500),
+            curve: Curves.easeInOut,
+          );
+        } else if (index == 4) {
+          Scrollable.ensureVisible(
+            section4.currentContext!,
+            duration: Duration(milliseconds: 500),
+            curve: Curves.easeInOut,
+          );
+        } else if (index == 5) {
+          Scrollable.ensureVisible(
+            section5.currentContext!,
+            duration: Duration(milliseconds: 500),
+            curve: Curves.easeInOut,
+          );
+        } else if (index == 6) {
+          Scrollable.ensureVisible(
+            section6.currentContext!,
+            duration: Duration(milliseconds: 500),
+            curve: Curves.easeInOut,
+          );
+        } else if (index == 7) {
+          Scrollable.ensureVisible(
+            section7.currentContext!,
+            duration: Duration(milliseconds: 500),
+            curve: Curves.easeInOut,
+          );
+        } else if (index == 8) {
+          Scrollable.ensureVisible(
+            section8.currentContext!,
+            duration: Duration(milliseconds: 500),
+            curve: Curves.easeInOut,
+          );
+        } else if (index == 9) {
+          Scrollable.ensureVisible(
+            section9.currentContext!,
+            duration: Duration(milliseconds: 500),
+            curve: Curves.easeInOut,
+          );
+        } else if (index == 10) {
+          Scrollable.ensureVisible(
+            section10.currentContext!,
+            duration: Duration(milliseconds: 500),
+            curve: Curves.easeInOut,
+          );
+        } else if (index == 11) {
+          Scrollable.ensureVisible(
+            section11.currentContext!,
+            duration: Duration(milliseconds: 500),
+            curve: Curves.easeInOut,
+          );
+        } else if (index == 12) {
+          Scrollable.ensureVisible(
+            section12.currentContext!,
+            duration: Duration(milliseconds: 500),
+            curve: Curves.easeInOut,
+          );
+        } else if (index == 13) {
+          Scrollable.ensureVisible(
+            section13.currentContext!,
+            duration: Duration(milliseconds: 500),
+            curve: Curves.easeInOut,
+          );
         }
       },
       child: Padding(
@@ -458,76 +524,7 @@ class _PrivacyPolicyScreenWidgetState extends State<PrivacyPolicyScreenWidget> {
     );
   }
 
-  Widget questionAndAnswer(String s1, String s2) {
-    return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(s1, style: WebStyles.h7bold()),
-            const SizedBox(
-              height: 5,
-            ),
-            Text(s2, style: WebStyles.h8(ColorConsts.kHeadingsAndLogosColor)),
-          ],
-        ));
-  }
-
-  Widget _buildBulletPoint(String text) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            "•  ",
-            style: TextStyle(color: Colors.white),
-          ),
-          Expanded(
-            child: RichText(
-              text: TextSpan(
-                style: const TextStyle(
-                  fontFamily: 'Lato',
-                  fontSize: 14,
-                  color: Colors.white,
-                ),
-                children: [
-                  TextSpan(text: text),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   // Helper method to create bullet points
-  Widget bulletPointText(String title, String description) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12.0),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(" •  "),
-          Expanded(
-            child: RichText(
-              text: TextSpan(
-                text: "$title ",
-                style: WebStyles.h8Bold(ColorConsts.kHeadingsAndLogosColor),
-                children: [
-                  TextSpan(
-                    text: description,
-                    style: WebStyles.h8(ColorConsts.kHeadingsAndLogosColor),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 
   Widget section8Widget() {
     return Container(
@@ -1232,4 +1229,67 @@ class _PrivacyPolicyScreenWidgetState extends State<PrivacyPolicyScreenWidget> {
           ],
         ));
   }
+}
+
+Widget questionAndAnswer(String s1, String s2) {
+  return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(s1, style: WebStyles.h7bold()),
+          const SizedBox(
+            height: 5,
+          ),
+          Text(s2, style: WebStyles.h8(ColorConsts.kHeadingsAndLogosColor)),
+        ],
+      ));
+}
+
+Widget buildBulletPoint(String text) {
+  return Padding(
+    padding: const EdgeInsets.symmetric(vertical: 2.0),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('• '),
+        Expanded(
+          child: Text(
+            '$text',
+            style: const TextStyle(
+              fontFamily: 'Lato',
+              fontSize: 14,
+              color: Colors.white,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+Widget bulletPointText(String title, String description) {
+  return Padding(
+    padding: const EdgeInsets.only(bottom: 12.0),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(" •  "),
+        Expanded(
+          child: RichText(
+            text: TextSpan(
+              text: "$title ",
+              style: WebStyles.h8Bold(ColorConsts.kHeadingsAndLogosColor),
+              children: [
+                TextSpan(
+                  text: description,
+                  style: WebStyles.h8(ColorConsts.kHeadingsAndLogosColor),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }
