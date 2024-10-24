@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -167,7 +168,11 @@ class ActionButtons {
                     size: 15,
                     color: ColorConsts.kBodyTextColor,
                   ),
-                  onTap: () {})),
+                  onTap: () async {
+                    await Clipboard.setData(ClipboardData(
+                        text: photovaultController.folderName!.externalLink!));
+                    showSnackBar("Copied to Clipboard!", true, context);
+                  })),
         ),
       ]),
     );

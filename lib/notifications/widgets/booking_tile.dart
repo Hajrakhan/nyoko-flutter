@@ -141,11 +141,11 @@ class BookingTile extends StatelessWidget {
               if (isWeb) {
                 return CreateBookingWidgets().reviseBooking(
                     context: context, chatId: chatId, bookingModel: booking!);
+              } else {
+                PersistentNavBarNavigator.pushNewScreen(context,
+                    screen: ReviseBookingScreen(
+                        bookingModel: booking!, chatId: chatId));
               }
-
-              PersistentNavBarNavigator.pushNewScreen(context,
-                  screen: ReviseBookingScreen(
-                      bookingModel: booking!, chatId: chatId));
             },
             text: "Request a Revision",
           ),

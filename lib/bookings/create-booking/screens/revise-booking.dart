@@ -57,7 +57,7 @@ Widget header(BookingModel bookingModel) {
             width: 10,
           ),
           Flexible(
-            child: createBookingController.selectedPkg != null
+            child: createBookingController.selectedPkg!.value.catagoryId != null
                 ? RichText(
                     text: TextSpan(
                       text: createBookingController
@@ -170,361 +170,352 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
                 ),
               )
             ]),
-          Obx(
-            () => createBookingController.error.value != ""
-                ? Container(
-                    padding:
-                        const EdgeInsets.only(bottom: 10, left: 20, right: 20),
-                    child: InfoWidget(
-                      content: createBookingController.error.value,
-                      type: createBookingController.isError.value == true
-                          ? AppString.error
-                          : AppString.success,
-                    ),
-                  )
-                : const SizedBox.shrink(),
-          ),
-          Obx(
-            () => Container(
-              margin: const EdgeInsets.only(
-                  top: 10, bottom: 10, left: 20, right: 20),
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: ColorConsts.kBodyTextColor,
-                  width: 1,
-                ),
-                borderRadius: BorderRadius.circular(6),
+
+          Text(createBookingController.error.value),
+          createBookingController.error.value != ""
+              ? Container(
+                  padding:
+                      const EdgeInsets.only(bottom: 10, left: 20, right: 20),
+                  child: InfoWidget(
+                    content: createBookingController.error.value,
+                    type: createBookingController.isError.value == true
+                        ? AppString.error
+                        : AppString.success,
+                  ),
+                )
+              : const SizedBox.shrink(),
+          Container(
+            margin:
+                const EdgeInsets.only(top: 10, bottom: 10, left: 20, right: 20),
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: ColorConsts.kBodyTextColor,
+                width: 1,
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text("DATE", style: AppStyles.h10SemiBold()),
-                                  const Icon(
-                                    Icons.date_range_outlined,
-                                    size: 11,
-                                    color: ColorConsts.kBodyTextColor,
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 10),
-                              Obx(
-                                () => GestureDetector(
-                                  onTap: () => {
-                                    showDatePicker(
-                                        context: context,
-                                        initialDate: createBookingController
-                                            .startDateTime.value,
-                                        firstDate: DateTime.now(),
-                                        lastDate: DateTime(2050),
-                                        initialEntryMode:
-                                            DatePickerEntryMode.calendar,
-                                        builder: (context, child) {
-                                          return child!;
-                                        }).then((value) {
-                                      createBookingController
-                                          .onDateChanged(value!);
-                                    }),
-                                    print('hi'),
-                                  },
-                                  child: Text(
-                                      '${dateTimeConverterWhole(createBookingController.startDateTime.value, round: true, dateOnly: true)} ',
-                                      style: AppStyles.smallBodySemiBold(
-                                        ColorConsts.kHeadingsAndLogosColor,
-                                      )),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text("DATE", style: AppStyles.h10SemiBold()),
+                                const Icon(
+                                  Icons.date_range_outlined,
+                                  size: 11,
+                                  color: ColorConsts.kBodyTextColor,
                                 ),
-                              )
-                            ],
-                          ),
-                        ),
-                        Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 10),
-                          width: 1,
-                          height: 60,
-                          color: ColorConsts.kBodyTextColor,
-                        ),
-                        Expanded(
-                            child: Padding(
-                          padding: const EdgeInsets.only(top: 10, bottom: 10),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text("TIME", style: AppStyles.h10SemiBold()),
-                                  Icon(
-                                    Icons.access_time,
-                                    size: 11,
-                                    color: ColorConsts.kBodyTextColor,
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 10),
-                              GestureDetector(
-                                  onTap: () {
-                                    // DateTime(
-                                    //     createBookingController.startDateTime.value.year,
-                                    //     createBookingController
-                                    //         .startDateTime.value.month,
-                                    //     createBookingController.startDateTime.value.day,
-                                    //     0,
-                                    //     00);
-                                    // createBookingController.endDateTime.value = DateTime(
-                                    //     createBookingController.endDateTime.value.year,
-                                    //     createBookingController.endDateTime.value.month,
-                                    //     createBookingController.endDateTime.value.day,
-                                    //     0,
-                                    //     00);
-                                    showDialog(
-                                      useSafeArea: true,
+                              ],
+                            ),
+                            const SizedBox(height: 10),
+                            Obx(
+                              () => GestureDetector(
+                                onTap: () => {
+                                  showDatePicker(
                                       context: context,
-                                      barrierColor:
-                                          Colors.black.withOpacity(0.9),
-                                      builder: (context) {
-                                        List<BusyHours> busyHours = [];
+                                      initialDate: createBookingController
+                                          .startDateTime.value,
+                                      firstDate: DateTime.now(),
+                                      lastDate: DateTime(2050),
+                                      initialEntryMode:
+                                          DatePickerEntryMode.calendar,
+                                      builder: (context, child) {
+                                        return child!;
+                                      }).then((value) {
+                                    createBookingController
+                                        .onDateChanged(value!);
+                                  }),
+                                  print('hi'),
+                                },
+                                child: Text(
+                                    '${dateTimeConverterWhole(createBookingController.startDateTime.value, round: true, dateOnly: true)} ',
+                                    style: AppStyles.smallBodySemiBold(
+                                      ColorConsts.kHeadingsAndLogosColor,
+                                    )),
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                      Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 10),
+                        width: 1,
+                        height: 60,
+                        color: ColorConsts.kBodyTextColor,
+                      ),
+                      Expanded(
+                          child: Padding(
+                        padding: const EdgeInsets.only(top: 10, bottom: 10),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text("TIME", style: AppStyles.h10SemiBold()),
+                                const Icon(
+                                  Icons.access_time,
+                                  size: 11,
+                                  color: ColorConsts.kBodyTextColor,
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 10),
+                            GestureDetector(
+                                onTap: () {
+                                  // DateTime(
+                                  //     createBookingController.startDateTime.value.year,
+                                  //     createBookingController
+                                  //         .startDateTime.value.month,
+                                  //     createBookingController.startDateTime.value.day,
+                                  //     0,
+                                  //     00);
+                                  // createBookingController.endDateTime.value = DateTime(
+                                  //     createBookingController.endDateTime.value.year,
+                                  //     createBookingController.endDateTime.value.month,
+                                  //     createBookingController.endDateTime.value.day,
+                                  //     0,
+                                  //     00);
+                                  showDialog(
+                                    useSafeArea: true,
+                                    context: context,
+                                    barrierColor: Colors.black.withOpacity(0.9),
+                                    builder: (context) {
+                                      List<BusyHours> busyHours = [];
 
-                                        busyHours = createBookingController
-                                                .profileController
-                                                .photographerProfile
-                                                .value
-                                                .busyHours ??
-                                            [];
+                                      busyHours = createBookingController
+                                              .profileController
+                                              .photographerProfile
+                                              .value
+                                              .busyHours ??
+                                          [];
 
-                                        List<DateTime> busyHoursList = [];
+                                      List<DateTime> busyHoursList = [];
 
-                                        for (var i = 0;
-                                            i < busyHours.length;
-                                            i++) {
-                                          DateTime currentStartDateTime =
-                                              busyHours[i].startDateTime;
-                                          DateTime currentEndDateTime =
-                                              busyHours[i].endDateTime;
+                                      for (var i = 0;
+                                          i < busyHours.length;
+                                          i++) {
+                                        DateTime currentStartDateTime =
+                                            busyHours[i].startDateTime;
+                                        DateTime currentEndDateTime =
+                                            busyHours[i].endDateTime;
 
-                                          // Check if the start date is today
-                                          if (currentStartDateTime.day ==
-                                                  DateTime.now().day &&
-                                              currentStartDateTime.month ==
-                                                  DateTime.now().month &&
-                                              currentStartDateTime.year ==
-                                                  DateTime.now().year) {
-                                            // Check if the current hour has passed
-                                            if (currentStartDateTime
-                                                .isBefore(DateTime.now())) {
-                                              continue; // Skip hours that have passed
-                                            }
-                                          }
-
-                                          // Add each hour between startDateTime and endDateTime to busyHoursList
-                                          DateTime currentHour =
-                                              currentStartDateTime;
-                                          while (currentHour.isBefore(
-                                                  currentEndDateTime) ||
-                                              currentHour.isAtSameMomentAs(
-                                                  currentEndDateTime)) {
-                                            busyHoursList.add(currentHour);
-                                            currentHour = currentHour
-                                                .add(const Duration(hours: 1));
+                                        // Check if the start date is today
+                                        if (currentStartDateTime.day ==
+                                                DateTime.now().day &&
+                                            currentStartDateTime.month ==
+                                                DateTime.now().month &&
+                                            currentStartDateTime.year ==
+                                                DateTime.now().year) {
+                                          // Check if the current hour has passed
+                                          if (currentStartDateTime
+                                              .isBefore(DateTime.now())) {
+                                            continue; // Skip hours that have passed
                                           }
                                         }
 
-                                        // For in between hours and only chose the current day selected
-                                        busyHoursList = busyHoursList
-                                            .where((element) =>
-                                                element.day ==
-                                                    createBookingController
-                                                        .startDateTime
-                                                        .value
-                                                        .day &&
-                                                element.month ==
-                                                    createBookingController
-                                                        .startDateTime
-                                                        .value
-                                                        .month &&
-                                                element.year ==
-                                                    createBookingController
-                                                        .startDateTime
-                                                        .value
-                                                        .year)
-                                            .toList();
+                                        // Add each hour between startDateTime and endDateTime to busyHoursList
+                                        DateTime currentHour =
+                                            currentStartDateTime;
+                                        while (currentHour
+                                                .isBefore(currentEndDateTime) ||
+                                            currentHour.isAtSameMomentAs(
+                                                currentEndDateTime)) {
+                                          busyHoursList.add(currentHour);
+                                          currentHour = currentHour
+                                              .add(const Duration(hours: 1));
+                                        }
+                                      }
 
-                                        return TimeRangePickCustom(
-                                          isWeb: isWeb,
-                                          busyHours: busyHoursList,
-                                          selectedDate: createBookingController
-                                                  .isToday.value
-                                              ? DateTime.now()
-                                              : createBookingController
-                                                  .startDateTime.value,
-                                          onDateRangeSelected:
-                                              createBookingController
-                                                  .onDateRangeSelected,
-                                        );
-                                      },
-                                    );
-                                  },
-                                  child: Text(
-                                      '${dateTimeConverterWhole(createBookingController.startDateTime.value, timeOnly: true, round: true)} - ${dateTimeConverterWhole(createBookingController.endDateTime.value, timeOnly: true, round: true)}',
-                                      style: AppStyles.smallBodySemiBold(
-                                        ColorConsts.kHeadingsAndLogosColor,
-                                      ))),
-                            ],
-                          ),
-                        )),
-                      ],
-                    ),
-                  ),
-                  const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 20),
-                    child: Divider(
-                      thickness: 1,
-                      color: ColorConsts.kBodyTextColor,
-                    ),
-                  ),
-                  const SizedBox(height: 15),
-                  //       //PACKAGE
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          "PACKAGE",
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: ColorConsts.kBodyTextColor,
-                            fontWeight: FontWeight.w600,
-                          ),
+                                      // For in between hours and only chose the current day selected
+                                      busyHoursList = busyHoursList
+                                          .where((element) =>
+                                              element.day ==
+                                                  createBookingController
+                                                      .startDateTime
+                                                      .value
+                                                      .day &&
+                                              element.month ==
+                                                  createBookingController
+                                                      .startDateTime
+                                                      .value
+                                                      .month &&
+                                              element.year ==
+                                                  createBookingController
+                                                      .startDateTime.value.year)
+                                          .toList();
+
+                                      return TimeRangePickCustom(
+                                        isWeb: isWeb,
+                                        busyHours: busyHoursList,
+                                        selectedDate: createBookingController
+                                                .isToday.value
+                                            ? DateTime.now()
+                                            : createBookingController
+                                                .startDateTime.value,
+                                        onDateRangeSelected:
+                                            createBookingController
+                                                .onDateRangeSelected,
+                                      );
+                                    },
+                                  );
+                                },
+                                child: Text(
+                                    '${dateTimeConverterWhole(createBookingController.startDateTime.value, timeOnly: true, round: true)} - ${dateTimeConverterWhole(createBookingController.endDateTime.value, timeOnly: true, round: true)}',
+                                    style: AppStyles.smallBodySemiBold(
+                                      ColorConsts.kHeadingsAndLogosColor,
+                                    ))),
+                          ],
                         ),
-                        const SizedBox(height: 8),
-                        Obx(() => createBookingController
-                                    .profileController.loading.value ==
-                                true
-                            ? Shimmer.fromColors(
-                                baseColor: Colors.black26,
-                                highlightColor: Colors.grey[300]!,
-                                child: Container(
-                                  width: double.infinity,
-                                  height: 40,
-                                  decoration: const BoxDecoration(
-                                    color: ColorConsts.kCardsColor,
-                                    borderRadius: BorderRadius.all(
-                                      Radius.circular(
-                                          AlignmentConstants.borderRadius),
-                                    ),
-                                  ),
-                                ),
-                              )
-                            : SizedBox(
-                                width: double.infinity,
-                                child: DropdownButtonFormField(
-                                  isExpanded: true,
-                                  dropdownColor:
-                                      ColorConsts.kCardsColor.withOpacity(0.9),
-                                  value: createBookingController
-                                      .selectedPkg!.value,
-                                  decoration: const InputDecoration(
-                                    border: InputBorder.none,
-                                  ),
-                                  borderRadius: BorderRadius.circular(6),
-                                  hint: const Text(
-                                    'Select Package',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      color: ColorConsts.kHeadingsAndLogosColor,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                  style: const TextStyle(
-                                    fontSize: 16,
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                  selectedItemBuilder: (context) {
-                                    return createBookingController
-                                        .profileController
-                                        .photographerProfile
-                                        .value
-                                        .bookingItems!
-                                        .map((e) => Text(
-                                              '${e.name} - ${e.price}/hr',
-                                              maxLines: 1,
-                                              style: const TextStyle(
-                                                fontSize: 16,
-                                                color: ColorConsts
-                                                    .kHeadingsAndLogosColor,
-                                                fontWeight: FontWeight.w600,
-                                              ),
-                                            ))
-                                        .toList();
-                                  },
-                                  items: [
-                                    ...createBookingController
-                                            .profileController
-                                            .photographerProfile
-                                            .value
-                                            .bookingItems
-                                            ?.map((e) => DropdownMenuItem(
-                                                  value: e,
-                                                  child: Container(
-                                                    padding:
-                                                        const EdgeInsets.all(
-                                                            12),
-                                                    decoration: BoxDecoration(
-                                                      color: ColorConsts
-                                                          .kCardsColor,
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              6),
-                                                    ),
-                                                    child: Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .spaceBetween,
-                                                      children: [
-                                                        Flexible(
-                                                          child: Text(
-                                                            '  ${e.name}',
-                                                            overflow:
-                                                                TextOverflow
-                                                                    .ellipsis,
-                                                          ),
-                                                        ),
-                                                        Text('${e.price}/hr'),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ))
-                                            .toList() ??
-                                        [],
-                                  ],
-                                  onChanged: (value) {
-                                    createBookingController.selectedPkg!.value =
-                                        value as BookingItem;
-
-                                    print(createBookingController
-                                        .selectedPkg!.value);
-                                  },
-                                ),
-                              ))
-                      ],
-                    ),
+                      )),
+                    ],
                   ),
-                  const SizedBox(height: 15),
-                ],
-              ),
+                ),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20),
+                  child: Divider(
+                    thickness: 1,
+                    color: ColorConsts.kBodyTextColor,
+                  ),
+                ),
+                const SizedBox(height: 15),
+                //       //PACKAGE
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        "PACKAGE",
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: ColorConsts.kBodyTextColor,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Obx(() => createBookingController
+                                  .profileController.loading.value ==
+                              true
+                          ? Shimmer.fromColors(
+                              baseColor: Colors.black26,
+                              highlightColor: Colors.grey[300]!,
+                              child: Container(
+                                width: double.infinity,
+                                height: 40,
+                                decoration: const BoxDecoration(
+                                  color: ColorConsts.kCardsColor,
+                                  borderRadius: BorderRadius.all(
+                                    Radius.circular(
+                                        AlignmentConstants.borderRadius),
+                                  ),
+                                ),
+                              ),
+                            )
+                          : SizedBox(
+                              width: double.infinity,
+                              child: DropdownButtonFormField(
+                                isExpanded: true,
+                                dropdownColor:
+                                    ColorConsts.kCardsColor.withOpacity(0.9),
+                                value:
+                                    createBookingController.selectedPkg!.value,
+                                decoration: const InputDecoration(
+                                  border: InputBorder.none,
+                                ),
+                                borderRadius: BorderRadius.circular(6),
+                                hint: const Text(
+                                  'Select Package',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: ColorConsts.kHeadingsAndLogosColor,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                selectedItemBuilder: (context) {
+                                  return createBookingController
+                                      .profileController
+                                      .photographerProfile
+                                      .value
+                                      .bookingItems!
+                                      .map((e) => Text(
+                                            '${e.name} - ${e.price}/hr',
+                                            maxLines: 1,
+                                            style: const TextStyle(
+                                              fontSize: 16,
+                                              color: ColorConsts
+                                                  .kHeadingsAndLogosColor,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ))
+                                      .toList();
+                                },
+                                items: [
+                                  ...createBookingController
+                                          .profileController
+                                          .photographerProfile
+                                          .value
+                                          .bookingItems
+                                          ?.map((e) => DropdownMenuItem(
+                                                value: e,
+                                                child: Container(
+                                                  padding:
+                                                      const EdgeInsets.all(12),
+                                                  decoration: BoxDecoration(
+                                                    color:
+                                                        ColorConsts.kCardsColor,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            6),
+                                                  ),
+                                                  child: Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
+                                                    children: [
+                                                      Flexible(
+                                                        child: Text(
+                                                          '  ${e.name}',
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
+                                                        ),
+                                                      ),
+                                                      Text('${e.price}/hr'),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ))
+                                          .toList() ??
+                                      [],
+                                ],
+                                onChanged: (value) {
+                                  createBookingController.selectedPkg!.value =
+                                      value as BookingItem;
+
+                                  print(createBookingController
+                                      .selectedPkg!.value);
+                                },
+                              ),
+                            ))
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 15),
+              ],
             ),
           ),
 
@@ -730,7 +721,7 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
             height: 10,
           ),
 
-          // //fourth section payment method
+          // // //fourth section payment method
           Container(
             width: MediaQuery.of(context).size.width,
             padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -769,6 +760,7 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
             ),
           ),
           //fifth section for total price and book now button
+
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Row(
@@ -784,7 +776,7 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
                   ),
                 ),
                 Obx(() => createBookingController.selectedPkg != null &&
-                        createBookingController.currency.value != ""
+                        createBookingController.currency.value != null
                     ? Text(
                         '${createBookingController.currency.value} ${(createBookingController.startDateTime.value.difference(createBookingController.endDateTime.value).inHours * double.parse(createBookingController.selectedPkg!.value.priceindigits ?? '0.0')).abs().round()}',
                         style: AppStyles.bodySemiBold())

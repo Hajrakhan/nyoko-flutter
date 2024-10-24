@@ -94,8 +94,13 @@ class SettingController extends GetxController {
                       args.onPressed = () {
                         Navigator.of(context).pop();
                         isSelected.value = 0;
-                        GoRouter.of(context)
-                            .replace('/${AppRoutes.homeScreenWeb}');
+                        if (ProfileController().isVerifiedPhotographer) {
+                          GoRouter.of(context)
+                              .replace('/${AppRoutes.dashbaordScreen}');
+                        } else {
+                          GoRouter.of(context)
+                              .replace('/${AppRoutes.homeScreenWeb}');
+                        }
                       },
                       args.button = "Go back to Homepage",
                       WebReusedWidgets().successMessageBox(context, args)
@@ -159,8 +164,13 @@ class SettingController extends GetxController {
                           args.onPressed = () {
                             Navigator.of(context).pop();
                             isSelected.value = 0;
-                            GoRouter.of(context)
-                                .replace('/${AppRoutes.homeScreenWeb}');
+                            if (ProfileController().isVerifiedPhotographer) {
+                              GoRouter.of(context)
+                                  .replace('/${AppRoutes.dashbaordScreen}');
+                            } else {
+                              GoRouter.of(context)
+                                  .replace('/${AppRoutes.homeScreenWeb}');
+                            }
                           },
                           args.button = "Go back to Homepage",
                           WebReusedWidgets().successMessageBox(context, args)

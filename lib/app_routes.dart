@@ -410,17 +410,10 @@ GoRouter routes = GoRouter(
                             },
                     );
                   } else {
-                    WidgetsBinding.instance.addPostFrameCallback((_) {
-                      showDialog(
-                        context: context,
-                        builder: (BuildContext context) {
-                          return BookingDetailWeb.show(
-                            context: context,
-                          );
-                        },
-                      );
-                    });
                     return SizedBox.shrink();
+                    // BookingDetailWeb.show(context: context);
+                    // return SizedBox();
+                    // return NotificationsScreenUser();
                   }
                 } catch (e) {
                   return const SplashScreen();
