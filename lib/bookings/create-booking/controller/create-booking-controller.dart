@@ -278,7 +278,7 @@ class CreateBookingController extends GetxController {
                       message:
                           'Your booking request has been revised successfully. We will notify you once the photgrapher responds to your request.',
                       message2:
-                          'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
+                          'Your Request will be automatically rejected if no response is received from the photographer within 24 hours.',
                       button: 'Go To Photoshoots',
                       onPressed: () {
                         BottombarController bottombarController = Get.find();

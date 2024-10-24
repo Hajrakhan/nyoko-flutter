@@ -96,7 +96,7 @@ class SettingScreen extends StatelessWidget {
                             },
                           )
                         : settingTile(
-                            title: 'Switch account',
+                            title: 'Switch Account',
                             haveUpdate: notificationController
                                         .haveNewNotificationsOnOtherSide ==
                                     null
@@ -222,7 +222,7 @@ class SettingScreen extends StatelessWidget {
 
                     divider(),
                     settingTile(
-                      title: 'Terms and conditions',
+                      title: 'Terms and Conditions',
                       icon: const Icon(Icons.feedback_outlined,
                           color: ColorConsts.kBodyTextColor),
                       onTap: () {
