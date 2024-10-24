@@ -10,7 +10,7 @@ import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
-import 'package:nyoko/bookings/photovault/screens/user-booking-image-preview.dart';
+import 'package:nyoko/bookings/photovault/screens/images-preview.dart';
 import 'package:shimmer/shimmer.dart';
 
 class ViewPhotosScreen extends StatelessWidget {

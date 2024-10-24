@@ -101,7 +101,7 @@ class UserActionButtons {
   Widget pendingPhotographer({context, required bool isWeb, bookingid}) {
     return Row(
       children: [
-        ActionButtons().acceptButton(bookingid),
+        ActionButtons().acceptButton(bookingid, isWeb),
         SizedBox(
           width: isWeb ? 20 : 10,
         ),

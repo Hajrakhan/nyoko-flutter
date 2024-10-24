@@ -265,13 +265,14 @@ class ActionButtons {
     );
   }
 
-  Widget acceptButton(bookingid) {
+  Widget acceptButton(bookingid, isWeb) {
     BookingDetailController bookingDetailController = Get.find();
 
     PhotovaultController photovaultController = Get.find();
 
     return Expanded(
       child: BookingDetailWidgets.actionButton(
+          isWeb: isWeb,
           title: 'Accept',
           icon: const Icon(Icons.check_circle_outline,
               color: ColorConsts.kAcceptButtonColor),

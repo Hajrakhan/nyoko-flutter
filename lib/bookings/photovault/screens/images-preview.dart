@@ -239,7 +239,7 @@ class BookingImagePreviews {
                                 true
                             ? kIsWeb
                                 ? Image.network(
-                                    fileManagerController.allFiles[currentIndex]
+                                    fileManagerController.allFiles[index]
                                         ['url'],
                                     fit: BoxFit.cover,
                                   )

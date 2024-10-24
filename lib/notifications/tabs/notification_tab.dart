@@ -31,7 +31,11 @@ class NotificationTab extends StatelessWidget {
               notificationController.notificationsList.refresh();
               notificationRefreshController.refreshCompleted();
             },
-            child: isWeb == true ? web(context) : app(context)));
+            child:
+
+                // isWeb == true ? web(context)
+                // :
+                app(context)));
   }
 
   Widget web(context) {

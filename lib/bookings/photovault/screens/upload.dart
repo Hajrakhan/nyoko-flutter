@@ -19,7 +19,7 @@ import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.d
 import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
-import 'package:nyoko/bookings/photovault/screens/user-booking-image-preview.dart';
+import 'package:nyoko/bookings/photovault/screens/images-preview.dart';
 import 'package:shimmer/shimmer.dart';
 
 class UploadManagerScreen extends StatelessWidget {
