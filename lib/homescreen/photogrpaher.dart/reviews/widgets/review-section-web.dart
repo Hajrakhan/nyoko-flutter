@@ -27,6 +27,7 @@ class _ReviewSectionWebState extends State<ReviewSectionWeb> {
   ReviewsController reviewController = Get.put(ReviewsController());
 
   final yourScrollController = ScrollController();
+  final yourScrollController1 = ScrollController();
 
   PhotographerController photographerController = Get.find();
 
@@ -170,17 +171,12 @@ class _ReviewSectionWebState extends State<ReviewSectionWeb> {
                               reviewController.allReviews = value;
 
                               photographerController
-                                  .photographerProfile.value!.reviews!
-                                  .assignAll(reviewController
-                                      .allReviews!.photographer!);
-                              photographerController
                                   .photographerProfile.value.reviewsAsUser!
-                                  .assignAll(
-                                      reviewController.allReviews!.user!);
-                              reviewController
-                                  .showAllReviewsPhotographer.value = true;
+                                  .assignAll(reviewController
+                                      .allReviews!.user!.reversed
+                                      .toList());
+                              reviewController.showAllReviewsUser.value = true;
                             });
-                            reviewController.showAllReviewsUser.value = true;
                           },
                           child: Container(
                             width: double.infinity,
@@ -224,12 +220,12 @@ class _ReviewSectionWebState extends State<ReviewSectionWeb> {
                   thumbColor: ColorConsts.kCardsColor,
                   radius: const Radius.circular(20),
                   thumbVisibility: true,
-                  controller: yourScrollController,
+                  controller: yourScrollController1,
                   thickness: 10,
                   trackVisibility: true,
                   child: ListView.builder(
                       shrinkWrap: true,
-                      controller: yourScrollController,
+                      controller: yourScrollController1,
                       scrollDirection: Axis.vertical,
                       padding: EdgeInsets.only(right: 20),
                       itemCount:
@@ -264,11 +260,9 @@ class _ReviewSectionWebState extends State<ReviewSectionWeb> {
                                   photographerController
                                       .photographerProfile.value!.reviews!
                                       .assignAll(reviewController
-                                          .allReviews!.photographer!);
-                                  photographerController
-                                      .photographerProfile.value.reviewsAsUser!
-                                      .assignAll(
-                                          reviewController.allReviews!.user!);
+                                          .allReviews!.photographer!.reversed
+                                          .toList());
+
                                   reviewController
                                       .showAllReviewsPhotographer.value = true;
                                 });

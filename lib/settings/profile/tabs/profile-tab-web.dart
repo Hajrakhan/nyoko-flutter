@@ -432,13 +432,10 @@ class ProfileShowWeb extends StatelessWidget {
                               reviewController.allReviews = value;
 
                               profileController
-                                  .photographerProfile.value!.reviews!
-                                  .assignAll(reviewController
-                                      .allReviews!.photographer!);
-                              profileController
                                   .photographerProfile.value.reviewsAsUser!
-                                  .assignAll(
-                                      reviewController.allReviews!.user!);
+                                  .assignAll(reviewController
+                                      .allReviews!.user!.reversed
+                                      .toList());
                               reviewController
                                   .showAllReviewsPhotographer.value = true;
                             });
@@ -525,11 +522,9 @@ class ProfileShowWeb extends StatelessWidget {
                                   profileController
                                       .photographerProfile.value!.reviews!
                                       .assignAll(reviewController
-                                          .allReviews!.photographer!);
-                                  profileController
-                                      .photographerProfile.value.reviewsAsUser!
-                                      .assignAll(
-                                          reviewController.allReviews!.user!);
+                                          .allReviews!.photographer!.reversed
+                                          .toList());
+
                                   reviewController
                                       .showAllReviewsPhotographer.value = true;
                                 });
