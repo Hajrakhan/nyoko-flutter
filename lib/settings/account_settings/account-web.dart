@@ -16,14 +16,23 @@ import 'package:nyoko/settings/account_settings/widgets/account-setting-list.dar
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 
-class AccountScreenWeb extends StatelessWidget {
+class AccountScreenWeb extends StatefulWidget {
   AccountScreenWeb({super.key, index});
+
+  @override
+  State<AccountScreenWeb> createState() => _AccountScreenWebState();
+}
+
+class _AccountScreenWebState extends State<AccountScreenWeb> {
   int? index;
+
   SettingController settingController = Get.find();
+
   AccountController accountController = Get.put(AccountController());
 
   @override
-  Widget build(BuildContext context) {
+  void initState() {
+    // TODO: implement initState
     accountController.isSelected.value =
         ProfileController().isVerifiedPhotographer
             ? index != null
@@ -32,6 +41,11 @@ class AccountScreenWeb extends StatelessWidget {
             : index != null
                 ? index!
                 : 1;
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
         appBar: MyAppBar(),
         body: SingleChildScrollView(

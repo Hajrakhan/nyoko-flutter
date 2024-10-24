@@ -190,7 +190,7 @@ class ProfileShowWeb extends StatelessWidget {
           profileWidget(
               context: context,
               rating:
-                  "${profileController.photographerProfile.value.totalRatingAsUser} (${profileController.photographerProfile.value.totalReviewsAsUser})"),
+                  "${profileController.photographerProfile.value.totalRatingAsUser!.toStringAsFixed(1)} (${profileController.photographerProfile.value.totalReviewsAsUser})"),
           SizedBox(width: width2, child: reviews(context)),
         ]),
       ],
@@ -304,9 +304,13 @@ class ProfileShowWeb extends StatelessWidget {
           children: [
             ProfileHeading.web('Reviews'),
             RatingWidgets.web(
-              rating: reviewController.selectedIndex.value == 0
-                  ? "${profileController.photographerProfile.value.totalRating!.toStringAsFixed(1)} (${profileController.photographerProfile.value.totalReviews})"
-                  : "${profileController.photographerProfile.value.totalRatingAsUser!.toStringAsFixed(1)} (${profileController.photographerProfile.value.totalReviewsAsUser})",
+              rating: profileController
+                          .photographerProfile.value.dataVerified ==
+                      false
+                  ? "${profileController.photographerProfile.value.totalRatingAsUser!.toStringAsFixed(1)} (${profileController.photographerProfile.value.totalReviewsAsUser})"
+                  : reviewController.selectedIndex.value == 0
+                      ? "${profileController.photographerProfile.value.totalRating!.toStringAsFixed(1)} (${profileController.photographerProfile.value.totalReviews})"
+                      : "${profileController.photographerProfile.value.totalRatingAsUser!.toStringAsFixed(1)} (${profileController.photographerProfile.value.totalReviewsAsUser})",
             ),
             const SizedBox(
               height: 20,

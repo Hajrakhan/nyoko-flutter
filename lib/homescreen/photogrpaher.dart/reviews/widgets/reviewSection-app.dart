@@ -28,12 +28,17 @@ class ReviewSectionWidget extends StatelessWidget {
           children: [
             ProfileHeading.app('Reviews'),
             RatingWidgets.app(
-              rating: reviewController.selectedIndex.value == 0
-                  ? photographerProfile.totalRating!.toStringAsFixed(1)
-                  : photographerProfile.totalRatingAsUser!.toStringAsFixed(1),
-              totalReviews: reviewController.selectedIndex.value == 0
-                  ? photographerProfile.totalReviews
-                  : photographerProfile.totalReviewsAsUser,
+              rating: photographerProfile.dataVerified == false
+                  ? photographerProfile.totalRatingAsUser!.toStringAsFixed(1)
+                  : reviewController.selectedIndex.value == 0
+                      ? photographerProfile.totalRating!.toStringAsFixed(1)
+                      : photographerProfile.totalRatingAsUser!
+                          .toStringAsFixed(1),
+              totalReviews: photographerProfile.dataVerified == false
+                  ? photographerProfile.totalReviewsAsUser!
+                  : reviewController.selectedIndex.value == 0
+                      ? photographerProfile.totalReviews
+                      : photographerProfile.totalReviewsAsUser,
             ),
             const SizedBox(
               height: 20,

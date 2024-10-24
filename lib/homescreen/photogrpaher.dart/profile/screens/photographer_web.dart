@@ -621,12 +621,8 @@ class PhotographerProfileWeb extends StatelessWidget {
                           EasyLoading.dismiss();
                           if (value == 201) {
                             HomeController homeController = Get.find();
-                            ChatControllerGetx chatControllerGetx = Get.find();
                             Navigator.of(context).pop();
-                            if (fromChat! == true) Navigator.of(context).pop();
-                            chatControllerGetx.pagingController.value.refresh();
                             homeController.pagingController1.value.refresh();
-                            homeController.getBookMarkedPhotographers();
                             showSnackBar(
                                 "The user has been blocked", true, context);
                             if (ProfileController().isVerifiedPhotographer) {
@@ -756,13 +752,6 @@ class PhotographerProfileWeb extends StatelessWidget {
                                     if (value == 201) {
                                       HomeController homeController =
                                           Get.find();
-                                      ChatControllerGetx chatControllerGetx =
-                                          Get.find();
-
-                                      chatControllerGetx.pagingController.value
-                                          .refresh();
-                                      homeController
-                                          .getBookMarkedPhotographers();
 
                                       homeController.pagingController1.value
                                           .refresh();
@@ -791,7 +780,6 @@ class PhotographerProfileWeb extends StatelessWidget {
                                     }
                                   });
                                 } else {
-                                  print("wqqwqwq");
                                   Navigator.of(context).pop();
                                   _showReportSuccessBottomSheet(
                                       snapshot,

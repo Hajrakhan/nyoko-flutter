@@ -367,6 +367,10 @@ GoRouter routes = GoRouter(
           GoRoute(
               path: AppRoutes.termsAndConditions,
               builder: (_, __) => TermsAndConditions()),
+
+          GoRoute(
+              path: AppRoutes.termsAndConditionswithourisgnup,
+              builder: (_, __) => TermsAndConditionsScreenWidget()),
           GoRoute(
               path: AppRoutes.privacyPolicyScreen,
               builder: (_, __) => const PrivacyPolicy()),

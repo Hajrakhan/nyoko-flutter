@@ -78,6 +78,9 @@ class AppRoutes {
   static const addPaymentScreen = 'add_payment';
 
   static String termsAndConditions = 'TermsAndConditions';
+  static String termsAndConditionswithourisgnup =
+      'TermsAndConditionsWithourSignup';
+
   static String privacyPolicyScreen = 'privacy-policy';
   static String privacyPolicyWithourSignup = 'privacy-policy-without-signup';
 
