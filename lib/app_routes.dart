@@ -7,6 +7,7 @@ import 'package:nyoko/app.dart';
 import 'package:nyoko/becomeaph/become-photographer-web.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
+import 'package:nyoko/bookings/booking-detail/screens/booking-detail-web.dart';
 import 'package:nyoko/bookings/photovault/screens/upload.dart';
 import 'package:nyoko/bookings/photovault/screens/viewPhotos.dart';
 import 'package:nyoko/bookings/photovault/viewPicture.dart';
@@ -409,7 +410,15 @@ GoRouter routes = GoRouter(
                             },
                     );
                   } else {
-                    return PhotoshootScreenWeb();
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      showDialog(
+                        context: context,
+                        builder: (BuildContext context) {
+                          return BookingDetailWeb.show(context: context);
+                        },
+                      );
+                    });
+                    return SizedBox.shrink();
                   }
                 } catch (e) {
                   return const SplashScreen();
