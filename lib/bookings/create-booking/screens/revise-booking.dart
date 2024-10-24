@@ -358,10 +358,7 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
                                         isWeb: isWeb,
                                         busyHours: busyHoursList,
                                         selectedDate: createBookingController
-                                                .isToday.value
-                                            ? DateTime.now()
-                                            : createBookingController
-                                                .startDateTime.value,
+                                            .startDateTime.value,
                                         onDateRangeSelected:
                                             createBookingController
                                                 .onDateRangeSelected,
