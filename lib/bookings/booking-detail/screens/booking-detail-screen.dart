@@ -132,10 +132,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
                                   : CommonWidgets.topCard(
                                       context: context,
                                       id: bookingDetailController
-                                          .selectedBooking!
-                                          .value
-                                          .photographer
-                                          ?.id,
+                                          .selectedBooking!.value.user?.id,
                                       profilePicture: bookingDetailController
                                           .selectedBooking!
                                           .value
