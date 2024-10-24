@@ -5,9 +5,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
@@ -627,6 +629,13 @@ class PhotographerProfileWeb extends StatelessWidget {
                             homeController.getBookMarkedPhotographers();
                             showSnackBar(
                                 "The user has been blocked", true, context);
+                            if (ProfileController().isVerifiedPhotographer) {
+                              GoRouter.of(context)
+                                  .replace('/${AppRoutes.dashbaordScreen}');
+                            } else {
+                              GoRouter.of(context)
+                                  .replace('/${AppRoutes.homeScreenWeb}');
+                            }
                           } else {
                             Navigator.of(context).pop();
                             showSnackBar(
@@ -749,14 +758,7 @@ class PhotographerProfileWeb extends StatelessWidget {
                                           Get.find();
                                       ChatControllerGetx chatControllerGetx =
                                           Get.find();
-                                      BottombarController bottombarController =
-                                          Get.find();
-                                      Navigator.of(context).pop();
-                                      Navigator.of(context).pop();
-                                      Navigator.of(context).pop();
-                                      if (fromChat! == true) {
-                                        Navigator.of(context).pop();
-                                      }
+
                                       chatControllerGetx.pagingController.value
                                           .refresh();
                                       homeController
@@ -764,14 +766,23 @@ class PhotographerProfileWeb extends StatelessWidget {
 
                                       homeController.pagingController1.value
                                           .refresh();
-                                      bottombarController.onUpdated(0);
-
-                                      // PersistentNavBarNavigator.pushNewScreen(context,
-                                      //     screen: HomeScreen());
-                                      showSnackBar("The user has been blocked",
-                                          true, context);
-                                    } else {
                                       Navigator.of(context).pop();
+
+                                      _showReportSuccessBottomSheet(
+                                          snapshot,
+                                          'Thanks for letting us know',
+                                          'Your feedback is important in helping us keep the Nyoko community safe.',
+                                          context);
+
+                                      if (ProfileController()
+                                          .isVerifiedPhotographer) {
+                                        GoRouter.of(context).replace(
+                                            '/${AppRoutes.dashbaordScreen}');
+                                      } else {
+                                        GoRouter.of(context).replace(
+                                            '/${AppRoutes.homeScreenWeb}');
+                                      }
+                                    } else {
                                       Navigator.of(context).pop();
                                       showSnackBar(
                                           "You can't block a user with active bookings. Please resolve your bookings before blocking them",
@@ -780,7 +791,7 @@ class PhotographerProfileWeb extends StatelessWidget {
                                     }
                                   });
                                 } else {
-                                  Navigator.of(context).pop();
+                                  print("wqqwqwq");
                                   Navigator.of(context).pop();
                                   _showReportSuccessBottomSheet(
                                       snapshot,

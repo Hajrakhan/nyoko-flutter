@@ -58,10 +58,6 @@ class _SplashScreenState extends State<SplashScreen> {
         builder: (context, AsyncSnapshot<int> snapshot) {
           if (snapshot.hasData) {
             if (snapshot.data == 1) {
-              // FirebaseAnalytics.instance
-              //     .setUserId(id: controller.userId.toString());
-              return TermsAndConditions();
-
               return LayoutBuilder(builder: (context, constraints) {
                 if (constraints.maxWidth > 600) {
                   if (ProfileController().isVerifiedPhotographer) {
