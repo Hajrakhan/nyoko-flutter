@@ -2,10 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
-import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 import '../../dispute/dispute-screen.dart';
 

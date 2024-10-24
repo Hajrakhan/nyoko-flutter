@@ -372,28 +372,6 @@ class EditPackageForm extends StatelessWidget {
                       required: true,
                       validator: Validators.descriptionValidation),
                   const SizedBox(height: 10),
-                  packagesController.predictions.value.predictions.isNotEmpty &&
-                          packagesController.locationIds.value == -1
-                      ? ListView.builder(
-                          shrinkWrap: true,
-                          itemCount: packagesController
-                              .predictions.value.predictions.length,
-                          itemBuilder: (context, index) {
-                            return ListTile(
-                                title: Text(
-                                    packagesController.predictions.value
-                                        .predictions[index].fullText,
-                                    style: const TextStyle(
-                                      color: ColorConsts.kHeadingsAndLogosColor,
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w500,
-                                      fontFamily: kFontFamily,
-                                    )),
-                                onTap: () => packagesController
-                                    .onLocationUpdated(index));
-                          },
-                        )
-                      : const SizedBox(),
                   const SizedBox(height: 20),
                   packagesController.locationIds.value == -1
                       ? Padding(

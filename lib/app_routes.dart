@@ -414,7 +414,9 @@ GoRouter routes = GoRouter(
                       showDialog(
                         context: context,
                         builder: (BuildContext context) {
-                          return BookingDetailWeb.show(context: context);
+                          return BookingDetailWeb.show(
+                            context: context,
+                          );
                         },
                       );
                     });

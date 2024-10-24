@@ -135,12 +135,20 @@ class BookingDetailWidgets {
                             style: AppStyles.bodyLargeBold(),
                             recognizer: TapGestureRecognizer()
                               ..onTap = () {
-                                PersistentNavBarNavigator.pushNewScreen(context,
-                                    withNavBar: true,
-                                    screen: PhotographerProfile(
-                                      id: bookingDetailController.userId!,
-                                      fromChat: true,
-                                    ));
+                                if (isWeb!) {
+                                  HomeController().openPhotographerProfile(
+                                      context,
+                                      bookingDetailController.userId!,
+                                      true);
+                                } else {
+                                  PersistentNavBarNavigator.pushNewScreen(
+                                      context,
+                                      withNavBar: true,
+                                      screen: PhotographerProfile(
+                                        id: bookingDetailController.userId!,
+                                        fromChat: true,
+                                      ));
+                                }
                               }),
                       ],
                       style: AppStyles.bodyLargeBold()),
