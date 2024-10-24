@@ -7,6 +7,7 @@ import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
+import 'package:nyoko/bookings/booking-detail/screens/booking-detail-web.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/create-booking/screens/create-booking-web.dart';
@@ -75,8 +76,12 @@ class BookingTile extends StatelessWidget {
                   BookingDetailController bookingDetailController =
                       Get.put(BookingDetailController());
                   bookingDetailController.setSelectedBooking(booking!);
-                  PersistentNavBarNavigator.pushNewScreen(context,
-                      screen: ViewBookingDetailScreen(bookingId: bookingId!));
+                  if (isWeb!) {
+                    BookingDetailWeb.show(context: context);
+                  } else {
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: ViewBookingDetailScreen(bookingId: bookingId!));
+                  }
                 }
               },
               child: Container(
