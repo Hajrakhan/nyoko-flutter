@@ -16,6 +16,7 @@ class ProfileScreenWeb extends StatelessWidget {
   ProfileScreenWeb({super.key, this.currentIndex = 0});
   int? currentIndex;
   ProfileController profileController = Get.put(ProfileController());
+  GlobalKey<ContainedTabBarViewState> key = GlobalKey();
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +43,7 @@ class ProfileScreenWeb extends StatelessWidget {
                     children: [
                       Expanded(
                         child: ContainedTabBarView(
-                          key: profileController.key,
+                          key: key,
                           initialIndex: currentIndex!,
                           onChange: (index) {
                             profileController.error.value = "";
@@ -79,7 +80,11 @@ class ProfileScreenWeb extends StatelessWidget {
                             ProfileShowWeb(),
                             SizedBox(
                                 width: MediaQuery.of(context).size.width * 0.3,
-                                child: EditProfileWeb()),
+                                child: EditProfileWeb(
+                                  onPressed: () {
+                                    key.currentState!.previous();
+                                  },
+                                )),
                             if (ProfileController().isVerifiedPhotographer)
                               PotfolioWidget(
                                 isWeb: true,

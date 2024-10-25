@@ -17,6 +17,7 @@ class ProfileScreen extends StatelessWidget {
   ProfileScreen({super.key, this.onPressed, this.currentIndex = 0});
   int? currentIndex;
   ProfileController profileController = Get.put(ProfileController());
+  GlobalKey<ContainedTabBarViewState> key = GlobalKey();
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +43,7 @@ class ProfileScreen extends StatelessWidget {
               } else {
                 EasyLoading.dismiss();
                 return ContainedTabBarView(
-                  key: profileController.key,
+                  // key: profileController.key,
                   tabs: [
                     SizedBox(
                       width: isVefiedPhotographer
@@ -81,7 +82,11 @@ class ProfileScreen extends StatelessWidget {
                   },
                   views: [
                     ProfileShow(),
-                    EditProfile(),
+                    EditProfile(
+                      onPressed: () {
+                        key.currentState!.previous();
+                      },
+                    ),
                     if (isVefiedPhotographer)
                       PotfolioWidget(
                         isWeb: false,

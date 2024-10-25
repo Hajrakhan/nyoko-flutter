@@ -19,9 +19,10 @@ import 'package:permission_handler/permission_handler.dart';
 
 class EditProfile extends StatelessWidget {
   final ScrollController _scrollController = ScrollController();
+  Function()? onPressed;
 
   EditProfile({
-    super.key,
+    super.key,this.onPressed
   });
 
   @override
@@ -336,9 +337,10 @@ class EditProfile extends StatelessWidget {
                             width: double.infinity,
                             height: 46,
                             child: ElevatedButton(
-                              onPressed: () {
+                              onPressed: () async {
                                 _scrollToTop();
-                                profileController.editProfile(context);
+                                await profileController.editProfile(context);
+                                onPressed!();
                               },
                               style: ElevatedButton.styleFrom(
                                 backgroundColor:

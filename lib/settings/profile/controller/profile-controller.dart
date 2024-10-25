@@ -30,7 +30,6 @@ class ProfileController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isProfileLoadin = false.obs;
   RxString error = "".obs;
-  GlobalKey<ContainedTabBarViewState> key = GlobalKey();
 
   RxBool isError = false.obs;
   Rx<TransactionModel> transactions = TransactionModel().obs;
@@ -168,9 +167,6 @@ class ProfileController extends GetxController {
         int status = await Profile.updateProfile(profileModel);
         EasyLoading.dismiss();
         if (status == 200) {
-          if (goBackToFirstTab) {
-            key.currentState!.previous();
-          }
           error.value = "Your profile has been updated successfully";
           isError.value = false;
           getProfile();
