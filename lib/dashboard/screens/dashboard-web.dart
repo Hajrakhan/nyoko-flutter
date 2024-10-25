@@ -95,15 +95,17 @@ class DashboardWebScreen extends StatelessWidget {
                                                       .pendingBookings.isEmpty
                                                   ? NoPhotoshoot(index: 1)
                                                   : GridView.builder(
-                                                      gridDelegate:
-                                                          const SliverGridDelegateWithFixedCrossAxisCount(
-                                                              mainAxisSpacing:
-                                                                  15,
-                                                              crossAxisSpacing:
-                                                                  15,
-                                                              crossAxisCount: 3,
-                                                              childAspectRatio:
-                                                                  1 / 0.76),
+                                                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                                          mainAxisSpacing: 15,
+                                                          crossAxisSpacing: 15,
+                                                          crossAxisCount: 3,
+                                                          childAspectRatio:
+                                                              (MediaQuery.of(context)
+                                                                          .size
+                                                                          .width *
+                                                                      0.64) /
+                                                                  2 /
+                                                                  330),
                                                       shrinkWrap: true,
                                                       physics:
                                                           const NeverScrollableScrollPhysics(),

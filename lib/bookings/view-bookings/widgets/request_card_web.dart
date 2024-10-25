@@ -85,12 +85,11 @@ class RequestCardWeb extends StatelessWidget {
                     padding: const EdgeInsets.only(top: 25, bottom: 15),
                     child: bookingMessage()),
                 dateAndTime(),
-                //Devider
                 Container(
                   margin:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-                  height: 1,
-                  color: ColorConsts.kCardsColor,
+                  height: 0.1,
+                  color: ColorConsts.kBodyTextColor,
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
