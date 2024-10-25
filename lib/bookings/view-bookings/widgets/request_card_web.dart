@@ -7,6 +7,7 @@ import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
@@ -21,7 +22,7 @@ class RequestCardWeb extends StatelessWidget {
   final String time;
   final String date;
   final String message;
-  final String avatar;
+  final String? avatar;
   final String price;
   final String? totalPrices;
   final bool isPhotographer;
@@ -238,30 +239,34 @@ class RequestCardWeb extends StatelessWidget {
             size: 25,
           ),
         )
-      : ClipRRect(
-          borderRadius: BorderRadius.circular(50.0),
-          child: CachedNetworkImage(
-            imageUrl: avatar,
-            fit: BoxFit.cover,
-            width: 74,
-            height: 74,
-            placeholder: (context, url) => Center(
-              child: Shimmer.fromColors(
-                baseColor: Colors.grey,
-                highlightColor: Colors.white,
-                child: const Icon(
-                  Icons.person,
-                  color: Colors.black,
-                  size: 30,
+      : avatar == null
+          ? defaultUserIcon(
+              size: 74,
+            )
+          : ClipRRect(
+              borderRadius: BorderRadius.circular(50.0),
+              child: CachedNetworkImage(
+                imageUrl: avatar!,
+                fit: BoxFit.cover,
+                width: 74,
+                height: 74,
+                placeholder: (context, url) => Center(
+                  child: Shimmer.fromColors(
+                    baseColor: Colors.grey,
+                    highlightColor: Colors.white,
+                    child: const Icon(
+                      Icons.person,
+                      color: Colors.black,
+                      size: 30,
+                    ),
+                  ),
+                ),
+                errorWidget: (context, url, error) => const Icon(
+                  Icons.error,
+                  color: Colors.red,
                 ),
               ),
-            ),
-            errorWidget: (context, url, error) => const Icon(
-              Icons.error,
-              color: Colors.red,
-            ),
-          ),
-        );
+            );
 
   Widget statusWidget() {
     IconData icon;

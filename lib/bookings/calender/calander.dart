@@ -445,9 +445,8 @@ class _CalenderScreenState extends State<CalenderScreen> {
                           : '${booking.bookingLocation}',
                       totalPrices: '${booking.priceindigit}',
                       avatar: booking.user == null
-                          ? 'https://via.placeholder.com/150'
-                          : booking.user!.profilePhoto ??
-                              'https://via.placeholder.com/150',
+                          ? null
+                          : booking.user!.profilePhoto ?? null,
                       time: CommonFunctions.formatTime(
                           booking.startDate!.hour, booking.startDate!.minute),
                       date: DateFormat('dd-MM-yyyy').format(booking.startDate!),

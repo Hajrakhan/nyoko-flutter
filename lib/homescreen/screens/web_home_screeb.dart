@@ -39,40 +39,41 @@ class HomeScreenWeb extends StatelessWidget {
                 ? loading()
                 : Expanded(
                     flex: 9,
-                    child: ContainedTabBarView(
-                      tabs: [
-                        Tab(
-                          child: Container(
-                            constraints: const BoxConstraints(
-                              minWidth: 80,
-                            ),
-                            child: const Text(
-                              "All",
-                              textAlign: TextAlign.center,
-                            ),
-                          ),
-                        ),
-                        ...controller.catagories.map((category) {
-                          return Expanded(
-                              child: Tab(
-                                  child: Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 28.0),
-                            child: Text(category.name),
-                          )));
-                        }).toList(),
-                      ],
-                      tabBarProperties: TabBarPropertiesGet.web(context),
-                      tabBarViewProperties: const TabBarViewProperties(
-                        physics: NeverScrollableScrollPhysics(),
-                      ),
-                      views: [
-                        photographerTab(context),
-                        ...controller.catagories
-                            .map((category) => photographerTab(context))
-                            .toList(),
-                      ],
-                    ),
+                    child: photographerTab(context),
+                    // child: ContainedTabBarView(
+                    //   tabs: [
+                    //     Tab(
+                    //       child: Container(
+                    //         constraints: const BoxConstraints(
+                    //           minWidth: 80,
+                    //         ),
+                    //         child: const Text(
+                    //           "All",
+                    //           textAlign: TextAlign.center,
+                    //         ),
+                    //       ),
+                    //     ),
+                    //     ...controller.catagories.map((category) {
+                    //       return Expanded(
+                    //           child: Tab(
+                    //               child: Padding(
+                    //         padding:
+                    //             const EdgeInsets.symmetric(horizontal: 28.0),
+                    //         child: Text(category.name),
+                    //       )));
+                    //     }).toList(),
+                    //   ],
+                    //   tabBarProperties: TabBarPropertiesGet.web(context),
+                    //   tabBarViewProperties: const TabBarViewProperties(
+                    //     physics: NeverScrollableScrollPhysics(),
+                    //   ),
+                    //   views: [
+                    //     photographerTab(context),
+                    //     ...controller.catagories
+                    //         .map((category) => photographerTab(context))
+                    //         .toList(),
+                    //   ],
+                    // ),
                   ))
           ]),
         ));

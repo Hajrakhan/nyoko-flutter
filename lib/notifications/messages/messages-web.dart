@@ -167,8 +167,8 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
                       children: [
                         Text('${widget.name}'.capitalize!,
                             style: WebStyles.h6Bold()),
-                        Text(messagingController.connectingToChat.value,
-                            style: WebStyles.h8(ColorConsts.kBodyTextColor)),
+                        // Text(messagingController.connectingToChat.value,
+                        //     style: WebStyles.h8(ColorConsts.kBodyTextColor)),
                       ],
                     ),
                   ],
