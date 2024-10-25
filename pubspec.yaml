@@ -94,8 +94,11 @@ flutter:
     - assets/icons/
     - assets/charts/
     - assets/onboard/
+    - assets/fonts/
+    - assets/fonts/inter/
+    - assets/fonts/lato/
     - .env
-  
+
   fonts:
     - family: Inter
       fonts:
@@ -103,7 +106,7 @@ flutter:
           weight: 700
         - asset: assets/fonts/Inter/Inter-Regular.otf
           weight: 400
-       
+
     - family: Lato
       fonts:
         - asset: assets/fonts/lato/Lato-Bold.ttf
@@ -112,5 +115,3 @@ flutter:
           weight: 500
         - asset: assets/fonts/lato/Lato-Regular.ttf
           weight: 400
-          
-          
