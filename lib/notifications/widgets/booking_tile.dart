@@ -90,7 +90,7 @@ class BookingTile extends StatelessWidget {
                   right: 15,
                 ),
                 width: isWeb!
-                    ? MediaQuery.of(context).size.width * 0.22
+                    ? MediaQuery.of(context).size.width * 0.23
                     : MediaQuery.of(context).size.width * 0.8,
                 decoration: BoxDecoration(
                   color: ColorConsts.kCardsColor,
