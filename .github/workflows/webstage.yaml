@@ -1,0 +1,49 @@
+name: Web Stage
+
+on:
+  push:
+    branches:
+      - ios-dev-hajra
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install Flutter
+        uses: subosito/flutter-action@v1
+        with:
+          flutter-version: 3.23.0
+      - name: Get dependencies
+        run: flutter pub get
+      - name: Build Release Web
+        run: flutter build web --dart-define-from-file=.env
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-stage
+          path: ./build/web
+  deploy:
+    name: Deploy to Digital Ocean
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: web-stage
+          path: ./build/web
+      - name: Deploy to Digital Ocean
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST_STAGE }}
+          username: ${{ secrets.SSH_USERNAME_STAGE }}
+          key: ${{ secrets.SSH_KEY_STAGE }}
+          script: |
+            cd /var/www/nyoko
+            rm -rf *
+            mv ./build/web/* ./
+            rm -rf ./build
+            service nginx restart
