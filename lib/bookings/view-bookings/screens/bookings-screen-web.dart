@@ -64,7 +64,8 @@ class PhotoshootScreenWeb extends StatelessWidget {
                               WebReusedWidgets.headingWidget("Bookings"),
                               Container(
                                   padding: const EdgeInsets.only(top: 45),
-                                  height: 400,
+                                  height:
+                                      MediaQuery.of(context).size.height * 0.4,
                                   child: Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
