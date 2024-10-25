@@ -9,6 +9,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:gal/gal.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+
 import 'package:nyoko/backend/photovault.dart';
 import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
 import 'package:nyoko/models/deliverable.dart';
@@ -17,7 +18,11 @@ import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'dart:html' as html;
+import 'package:flutter/foundation.dart';
+import 'dart:html' if (dart.library.io) 'package:nyoko/Utils/random.dart'
+    as html;
+
+// import
 
 import 'package:http/http.dart' as http;
 
