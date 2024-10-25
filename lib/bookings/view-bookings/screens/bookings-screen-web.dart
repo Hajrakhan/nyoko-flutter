@@ -165,7 +165,8 @@ class PhotoshootScreenWeb extends StatelessWidget {
     int count = bookings.length;
 
     var size = MediaQuery.of(context).size;
-    final double itemHeight = (size.height - kToolbarHeight - 60) / 2;
+    // final double itemHeight = (size.height - kToolbarHeight - 60) / 2;
+    double itemHeight = 280;
     final double itemWidth = (size.width * 0.64) / 2;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
