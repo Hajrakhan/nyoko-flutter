@@ -268,7 +268,7 @@ class DashboardReusedWidgets {
                         children: [
                           Text('Rating', style: AppStyles.mediumBody()),
                           Text(
-                              '${dashboardCOntroller.dashbaordData.value!.rating} ',
+                              '${dashboardCOntroller.dashbaordData.value!.rating!.toStringAsFixed(1)} ',
                               style: AppStyles.smallBody(
                                 ColorConsts.kPendingButtonColor,
                               ))

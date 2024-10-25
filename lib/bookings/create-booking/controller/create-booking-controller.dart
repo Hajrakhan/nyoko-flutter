@@ -64,7 +64,12 @@ class CreateBookingController extends GetxController {
           .where((element) => element.id == bookingModel.bookingItemId!.id)
           .first;
     }
+    DateTime today = DateTime.now();
+
     startDateTime.value = bookingModel.startDate!;
+    isToday.value = startDateTime.value.year == today.year &&
+        startDateTime.value.month == today.month &&
+        startDateTime.value.day == today.day;
     endDateTime.value = bookingModel.endDate!;
     myLocation.value = LatLng(
         double.parse(bookingModel.lat!), double.parse(bookingModel.lng!));

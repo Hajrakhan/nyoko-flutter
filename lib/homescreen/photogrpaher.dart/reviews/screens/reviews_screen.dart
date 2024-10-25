@@ -123,8 +123,8 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
           ? widget.totalReviews
           : widget.totalReviewsAsUser,
       rating: widget.selectedTab == 0
-          ? widget.rating.toString()
-          : widget.ratingAsUser.toString(),
+          ? widget.rating!.toStringAsFixed(1)
+          : widget.ratingAsUser!.toStringAsFixed(1),
     );
   }
 

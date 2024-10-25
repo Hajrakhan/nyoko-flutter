@@ -353,12 +353,21 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
                                                   createBookingController
                                                       .startDateTime.value.year)
                                           .toList();
+                                      print(
+                                        createBookingController.isToday.value
+                                            ? DateTime.now()
+                                            : createBookingController
+                                                .startDateTime.value,
+                                      );
 
                                       return TimeRangePickCustom(
                                         isWeb: isWeb,
                                         busyHours: busyHoursList,
                                         selectedDate: createBookingController
-                                            .startDateTime.value,
+                                                .isToday.value
+                                            ? DateTime.now()
+                                            : createBookingController
+                                                .startDateTime.value,
                                         onDateRangeSelected:
                                             createBookingController
                                                 .onDateRangeSelected,

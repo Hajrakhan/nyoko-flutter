@@ -102,8 +102,8 @@ Widget reviewCard(Review review, bool asPhotographer) {
                 ),
                 Text(
                   asPhotographer == true
-                      ? review.rating.toString()
-                      : review.photographerRating!.toString(),
+                      ? review.rating!.toStringAsFixed(1)
+                      : review.photographerRating!.toStringAsFixed(1),
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,

@@ -85,7 +85,7 @@ class CreateReusedWidget {
               Text(
                   totalRating == null
                       ? '0.0 (0)'
-                      : '$totalRating ($totalReview)',
+                      : '${totalRating.toStringAsFixed(1)} ($totalReview)',
                   style: AppStyles.smallBodySemiBold(
                       ColorConsts.kHeadingsAndLogosColor)),
             ],
@@ -328,7 +328,11 @@ class CreateReusedWidget {
                                 createBookingController
                                     .startDateTime.value.year)
                         .toList();
-
+                    print(
+                      createBookingController.isToday.value
+                          ? DateTime.now()
+                          : createBookingController.startDateTime.value,
+                    );
                     return TimeRangePickCustom(
                       isWeb: isWeb,
                       busyHours: busyHoursList,

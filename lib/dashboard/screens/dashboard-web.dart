@@ -398,7 +398,7 @@ class DashboardWebScreen extends StatelessWidget {
                                                       color: ColorConsts
                                                           .kBodyTextColor)),
                                               Text(
-                                                  '${dashboardCOntroller.dashbaordData.value!.rating} ',
+                                                  '${dashboardCOntroller.dashbaordData.value!.rating!.toStringAsFixed(1)} ',
                                                   style: WebStyles.h5(
                                                     color: ColorConsts
                                                         .kPendingButtonColor,
