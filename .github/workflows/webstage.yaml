@@ -54,13 +54,34 @@ jobs:
           name: web-stage
           path: ./build/web
 
-      - name: Install SSH Key
-        uses: shimataro/ssh-key-action@v2
-        with:
-          key: ${{ secrets.SSH_PRIVATE_KEY_STAGE }}
-          known_hosts: ${{ secrets.KNOWN_HOSTS_STAGE }}
-
       - name: Deploy to Digital Ocean
-        run: |
-          scp -r ./build/web/* ${{ secrets.SSH_USERNAME_STAGE }}@${{ secrets.SSH_HOST_STAGE }}:/var/www/nyoko/
-          ssh ${{ secrets.SSH_USERNAME_STAGE }}@${{ secrets.SSH_HOST_STAGE }} 'cd /var/www/nyoko && rm -rf build && service nginx restart'
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST_STAGE }}
+          username: ${{ secrets.SSH_USERNAME_STAGE }}
+          password: ${{ secrets.SSH_PASSWORD_STAGE }}
+          port: 22
+          script: |
+            rm -rf /var/www/nyoko/*
+            mkdir -p /var/www/nyoko
+
+      - name: Copy files to server
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.SSH_HOST_STAGE }}
+          username: ${{ secrets.SSH_USERNAME_STAGE }}
+          password: ${{ secrets.SSH_PASSWORD_STAGE }}
+          port: 22
+          source: "./build/web/*"
+          target: "/var/www/nyoko/"
+          strip_components: 2
+
+      - name: Restart Nginx
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST_STAGE }}
+          username: ${{ secrets.SSH_USERNAME_STAGE }}
+          password: ${{ secrets.SSH_PASSWORD_STAGE }}
+          port: 22
+          script: |
+            service nginx restart
