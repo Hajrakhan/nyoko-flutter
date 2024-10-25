@@ -102,9 +102,9 @@ flutter:
   fonts:
     - family: Inter
       fonts:
-        - asset: assets/fonts/Inter/Inter-Bold.otf
+        - asset: assets/fonts/inter/Inter-Bold.otf
           weight: 700
-        - asset: assets/fonts/Inter/Inter-Regular.otf
+        - asset: assets/fonts/inter/Inter-Regular.otf
           weight: 400
 
     - family: Lato
