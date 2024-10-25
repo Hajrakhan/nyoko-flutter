@@ -90,7 +90,7 @@ class BookingTile extends StatelessWidget {
                   right: 15,
                 ),
                 width: isWeb!
-                    ? MediaQuery.of(context).size.width * 0.26
+                    ? MediaQuery.of(context).size.width * 0.22
                     : MediaQuery.of(context).size.width * 0.8,
                 decoration: BoxDecoration(
                   color: ColorConsts.kCardsColor,
@@ -390,7 +390,7 @@ class BookingTile extends StatelessWidget {
         ),
         Container(
           width: isWeb!
-              ? MediaQuery.of(context).size.width * 0.21
+              ? MediaQuery.of(context).size.width * 0.15
               : MediaQuery.of(context).size.width * 0.65,
           padding: const EdgeInsets.only(left: 7, right: 10),
           child: Text(booking!.about!,

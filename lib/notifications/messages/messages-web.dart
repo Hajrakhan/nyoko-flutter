@@ -167,8 +167,6 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
                       children: [
                         Text('${widget.name}'.capitalize!,
                             style: WebStyles.h6Bold()),
-                        // Text(messagingController.connectingToChat.value,
-                        //     style: WebStyles.h8(ColorConsts.kBodyTextColor)),
                       ],
                     ),
                   ],
@@ -201,7 +199,7 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
               width: !widget.inInbox!
                   ? double.infinity
                   : MediaQuery.of(context).size.width * 0.53,
-              height: MediaQuery.of(context).size.height * 0.72,
+              height: MediaQuery.of(context).size.height * 0.7,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
