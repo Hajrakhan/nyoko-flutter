@@ -57,6 +57,8 @@ class SignupController extends GetxController {
               .push(MaterialPageRoute(builder: (BuildContext context) {
             return OtpVerificationScreen(email: emailController.value.text);
           }));
+          //resend otp
+          resendOTP();
         } else if (value != 200) {
           // FirebaseAnalytics.instance
           //     .logSignUp(signUpMethod: 'email', parameters: {

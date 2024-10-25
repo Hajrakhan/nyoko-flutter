@@ -24,7 +24,6 @@ class MessagingController extends GetxController {
       Rx(PagingController(firstPageKey: 0, invisibleItemsThreshold: 5));
   RxInt currentChatId = 0.obs;
   RxBool messagesIsLoading = true.obs;
-  RxString connectingToChat = 'Connecting...'.obs;
 
   final ScrollController scrollController = ScrollController();
   @override
@@ -33,19 +32,12 @@ class MessagingController extends GetxController {
   }
 
   Future<void> connectToChat(int id) async {
-    connectingToChat.value = 'Connecting...';
     try {
       final chat = await chatController.connectToChat(id);
 
       chat.stream
           .where((event) => event != 'messages_past')
           .listen((event) async {
-        //listen to new messages
-        try {
-          connectingToChat.value = 'Connected';
-        } catch (e) {
-          debugPrint(e.toString());
-        }
         var newMessage = json.decode(event);
         if (newMessage['message'] != null) {
           final messageNew = Message.fromJson(newMessage['message']);

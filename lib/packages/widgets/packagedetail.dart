@@ -236,10 +236,7 @@ class PackageDetails extends StatelessWidget {
                           const SizedBox(
                             height: AlignmentConstants.spaceBetweenCards,
                           ),
-                          Text(
-                              "${photographerFullProfile!.bookingItems![index!].time} Hours" ??
-                                  "",
-                              style: AppStyles.mediumBody()),
+                          Text("1 Hour", style: AppStyles.mediumBody()),
                           const SizedBox(
                             height: AlignmentConstants.spaceBetweenCards,
                           ),

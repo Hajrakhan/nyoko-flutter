@@ -13,12 +13,22 @@ import 'package:nyoko/homescreen/photogrpaher.dart/reviews/screens/reviews_scree
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/reviewCard.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 
-class ReviewSectionWidget extends StatelessWidget {
-  ReviewSectionWidget({
-    super.key,
-    required this.photographerProfile,
-  });
+class ReviewSectionWidget extends StatefulWidget {
+  const ReviewSectionWidget({super.key, required this.photographerProfile});
   final PhotographerFullProfile photographerProfile;
+  @override
+  State<ReviewSectionWidget> createState() => _ReviewSectionWidgetState();
+}
+
+class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
+  late PhotographerFullProfile photographerProfile;
+  int selectedIndex = 0;
+  @override
+  void initState() {
+    super.initState();
+    photographerProfile = widget.photographerProfile;
+  }
+
   @override
   Widget build(BuildContext context) {
     ReviewsController reviewController = Get.put(ReviewsController());
