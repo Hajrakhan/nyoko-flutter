@@ -162,11 +162,14 @@ class BookingImagePreviews {
                             ["isFile"] ==
                         true
                     ? kIsWeb
-                        ? Image.network(
-                            fileManagerController.allFiles[currentIndex]['url'],
-                            height: 130,
-                            width: double.infinity,
-                            fit: BoxFit.cover,
+                        ? PhotoView(
+                            imageProvider: NetworkImage(
+                              fileManagerController.allFiles[currentIndex]
+                                  ['url'],
+                            ),
+                            minScale: PhotoViewComputedScale.contained * 0.8,
+                            maxScale: PhotoViewComputedScale.covered * 2,
+                            enableRotation: true,
                           )
                         : PhotoView(
                             imageProvider: FileImage(File(fileManagerController

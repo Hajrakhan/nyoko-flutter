@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
+import 'package:nyoko/Utils/consts/navigation_dialogue.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/app.dart';
 import 'package:nyoko/becomeaph/become-photographer-web.dart';
@@ -396,25 +398,19 @@ GoRouter routes = GoRouter(
                   photoshootController.selectedBooking == null;
                   photoshootController.getBookingByIdBe(bookingId);
 
-                  double screenWidth = MediaQuery.of(context).size.width;
+                  return ViewBookingDetailScreen(
+                    bookingId: bookingId,
+                    onPressed: __.extra == null
+                        ? () {
+                            GoRouter.of(context).pop();
+                          }
+                        : () {
+                            GoRouter.of(context).pop();
+                          },
+                  );
 
-                  if (screenWidth < 600) {
-                    return ViewBookingDetailScreen(
-                      bookingId: bookingId,
-                      onPressed: __.extra == null
-                          ? () {
-                              GoRouter.of(context).pop();
-                            }
-                          : () {
-                              GoRouter.of(context).pop();
-                            },
-                    );
-                  } else {
-                    return SizedBox.shrink();
-                    // BookingDetailWeb.show(context: context);
-                    // return SizedBox();
-                    // return NotificationsScreenUser();
-                  }
+                  return SizedBox();
+                  // return NotificationsScreenUser();
                 } catch (e) {
                   return const SplashScreen();
                 }
