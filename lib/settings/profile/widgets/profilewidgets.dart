@@ -9,36 +9,38 @@ class ProfileWidgets {
   Widget profilePicWeb({required String url}) {
     return Container(
         margin: EdgeInsets.only(right: 25),
-        height: 200,
-        width: 200,
-        child: ClipRRect(
-            child: CachedNetworkImage(
-          imageUrl: url == '' ? 'https://via.placeholder.com/150' : url,
-          imageBuilder: (context, imageProvider) => Container(
-            height: 200,
-            width: 200,
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image: imageProvider,
-                fit: BoxFit.cover,
-                repeat: ImageRepeat.noRepeat,
-              ),
-              //rounded corners
-            ),
-          ),
-          placeholder: (context, url) => Shimmer.fromColors(
-            baseColor: Colors.black,
-            highlightColor: Colors.grey,
-            child: Container(
-              height: 200,
-              width: 200,
-              decoration: const BoxDecoration(
-                color: Colors.white,
-              ),
-            ),
-          ),
-          errorWidget: (context, url, error) => const Icon(Icons.error),
-        )));
+        height: 150,
+        width: 150,
+        child: url == ''
+            ? defaultUserIcon(square: true, size: 100)
+            : ClipRRect(
+                child: CachedNetworkImage(
+                imageUrl: url,
+                imageBuilder: (context, imageProvider) => Container(
+                  height: 200,
+                  width: 200,
+                  decoration: BoxDecoration(
+                    image: DecorationImage(
+                      image: imageProvider,
+                      fit: BoxFit.cover,
+                      repeat: ImageRepeat.noRepeat,
+                    ),
+                    //rounded corners
+                  ),
+                ),
+                placeholder: (context, url) => Shimmer.fromColors(
+                  baseColor: Colors.black,
+                  highlightColor: Colors.grey,
+                  child: Container(
+                    height: 200,
+                    width: 200,
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                errorWidget: (context, url, error) => const Icon(Icons.error),
+              )));
   }
 
   Widget profilePic({required String url}) {
@@ -78,26 +80,7 @@ class ProfileWidgets {
 
   Widget coverPic({required String url}) {
     return url == ''
-        ? Container(
-            height: 150,
-            width: double.infinity,
-            decoration: const BoxDecoration(
-              // Rounded corners
-              borderRadius: BorderRadius.all(
-                Radius.circular(AlignmentConstants
-                    .borderRadius), // Use your custom border radius
-              ),
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.all(
-                Radius.circular(AlignmentConstants.borderRadius),
-              ),
-              child: SvgPicture.asset(
-                'assets/icons/appicon.svg', // Replace with your asset path
-                fit: BoxFit.cover,
-              ),
-            ),
-          )
+        ? defaultCoverImage(height: 150)
         : CachedNetworkImage(
             imageUrl: url,
             imageBuilder: (context, imageProvider) => Container(
@@ -134,38 +117,40 @@ class ProfileWidgets {
   }
 
   Widget coverPicWeb({required String url}) {
-    return CachedNetworkImage(
-      imageUrl: url == '' ? 'https://via.placeholder.com/150' : url,
-      imageBuilder: (context, imageProvider) => Container(
-        height: 200,
-        width: double.infinity,
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: imageProvider,
-            fit: BoxFit.cover,
-            repeat: ImageRepeat.noRepeat,
-          ),
-          //rounded corners
-          borderRadius: const BorderRadius.all(
-              Radius.circular(AlignmentConstants.borderRadius)),
-        ),
-      ),
-      placeholder: (context, url) => Center(
-        child: Shimmer.fromColors(
-          baseColor: Colors.black,
-          highlightColor: Colors.grey,
-          child: Container(
-            height: 200,
-            width: double.infinity,
-            decoration: const BoxDecoration(
-              borderRadius: BorderRadius.all(
-                  Radius.circular(AlignmentConstants.borderRadius)),
-              color: Colors.white,
+    return url == ''
+        ? defaultCoverImage(height: 200)
+        : CachedNetworkImage(
+            imageUrl: url,
+            imageBuilder: (context, imageProvider) => Container(
+              height: 200,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  image: imageProvider,
+                  fit: BoxFit.cover,
+                  repeat: ImageRepeat.noRepeat,
+                ),
+                //rounded corners
+                borderRadius: const BorderRadius.all(
+                    Radius.circular(AlignmentConstants.borderRadius)),
+              ),
             ),
-          ),
-        ),
-      ),
-      errorWidget: (context, url, error) => const Icon(Icons.error),
-    );
+            placeholder: (context, url) => Center(
+              child: Shimmer.fromColors(
+                baseColor: Colors.black,
+                highlightColor: Colors.grey,
+                child: Container(
+                  height: 200,
+                  width: double.infinity,
+                  decoration: const BoxDecoration(
+                    borderRadius: BorderRadius.all(
+                        Radius.circular(AlignmentConstants.borderRadius)),
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+            errorWidget: (context, url, error) => const Icon(Icons.error),
+          );
   }
 }

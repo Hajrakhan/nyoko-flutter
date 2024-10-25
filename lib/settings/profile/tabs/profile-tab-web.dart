@@ -199,6 +199,7 @@ class ProfileShowWeb extends StatelessWidget {
 
   Widget profileWidget({int? totalReviews, String? rating, context}) {
     return Container(
+      padding: EdgeInsets.only(top: 20),
       width: MediaQuery.of(context).size.width * 0.38,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(
@@ -208,18 +209,18 @@ class ProfileShowWeb extends StatelessWidget {
               margin: const EdgeInsets.only(right: 25),
               height: 150,
               width: 150,
-              child: ClipRRect(
-                borderRadius:
-                    BorderRadius.circular(AlignmentConstants.borderRadius),
-                child: CachedNetworkImage(
-                  imageUrl: profileController.profile.value.profileImage == ""
-                      ? 'https://via.placeholder.com/150'
-                      : profileController.profile.value.profileImage!,
-                  fit: BoxFit.cover,
-                  height: 150,
-                  width: 150,
-                ),
-              ),
+              child: profileController.profile.value.profileImage == ""
+                  ? defaultUserIcon(size: 100, square: true)
+                  : ClipRRect(
+                      borderRadius: BorderRadius.circular(
+                          AlignmentConstants.borderRadius),
+                      child: CachedNetworkImage(
+                        imageUrl: profileController.profile.value.profileImage!,
+                        fit: BoxFit.cover,
+                        height: 150,
+                        width: 150,
+                      ),
+                    ),
             ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,

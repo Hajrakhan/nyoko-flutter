@@ -59,7 +59,7 @@ class ProfileShow extends StatelessWidget {
                       )
                     : profileController.profile.value.coverImage == "" ||
                             profileController.profile.value.coverImage == null
-                        ? defaultImagePlaceholder()
+                        ? defaultCoverImage(height: 200)
                         : Container(
                             height: 200,
                             decoration: BoxDecoration(
@@ -167,7 +167,7 @@ class ProfileShow extends StatelessWidget {
             ),
             child: profileController.profile.value.coverImage == "" ||
                     profileController.profile.value.coverImage == null
-                ? defaultImagePlaceholder()
+                ? defaultCoverImage(height: 200)
                 : ClipRRect(
                     borderRadius:
                         BorderRadius.circular(AlignmentConstants.borderRadius),

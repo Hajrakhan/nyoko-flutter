@@ -21,9 +21,7 @@ class EditProfile extends StatelessWidget {
   final ScrollController _scrollController = ScrollController();
   Function()? onPressed;
 
-  EditProfile({
-    super.key,this.onPressed
-  });
+  EditProfile({super.key, this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -100,12 +98,8 @@ class EditProfile extends StatelessWidget {
                       ),
                     ],
                   ),
-                  profileController.profile.value.coverImage == null ||
-                          profileController.profile.value.coverImage == ''
-                      ? defaultImagePlaceholder(height: 150)
-                      : ProfileWidgets().coverPic(
-                          url:
-                              profileController.profile.value.coverImage ?? ''),
+                  ProfileWidgets().coverPic(
+                      url: profileController.profile.value.coverImage ?? ''),
                   const SizedBox(
                     height: 20,
                   ),
