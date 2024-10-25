@@ -85,3 +85,39 @@ jobs:
           port: 22
           script: |
             service nginx restart
+
+      - name: Configure Nginx for Nyoko
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST_STAGE }}
+          username: ${{ secrets.SSH_USERNAME_STAGE }}
+          password: ${{ secrets.SSH_PASSWORD_STAGE }}
+          port: 22
+          script: |
+            sudo tee /etc/nginx/sites-available/nyoko <<EOF
+            server {
+                listen 80;
+                server_name ${{ secrets.SERVER_NAME_STAGE }};  # Replace with your domain or server IP
+                root /var/www/nyoko;
+                index index.html;
+
+                location / {
+                    try_files \$uri \$uri/ /index.html;
+                }
+            }
+            EOF
+
+            sudo ln -sf /etc/nginx/sites-available/nyoko /etc/nginx/sites-enabled/
+            sudo rm -f /etc/nginx/sites-enabled/default
+            sudo nginx -t && sudo systemctl reload nginx
+
+      - name: Set permissions
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST_STAGE }}
+          username: ${{ secrets.SSH_USERNAME_STAGE }}
+          password: ${{ secrets.SSH_PASSWORD_STAGE }}
+          port: 22
+          script: |
+            sudo chown -R www-data:www-data /var/www/nyoko
+            sudo chmod -R 755 /var/www/nyoko
