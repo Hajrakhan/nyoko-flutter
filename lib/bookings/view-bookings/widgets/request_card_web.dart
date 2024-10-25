@@ -67,7 +67,7 @@ class RequestCardWeb extends StatelessWidget {
           ),
           child: Container(
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
@@ -81,15 +81,16 @@ class RequestCardWeb extends StatelessWidget {
                     nameAndLocation(name, context)
                   ],
                 ),
-                Padding(
-                    padding: const EdgeInsets.only(top: 25, bottom: 15),
-                    child: bookingMessage()),
+                SizedBox(
+                  height: 10,
+                ),
+                bookingMessage(),
+                SizedBox(
+                  height: 10,
+                ),
                 dateAndTime(),
-                Container(
-                  margin:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-                  height: 0.1,
-                  color: ColorConsts.kBodyTextColor,
+                SizedBox(
+                  height: 20,
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,

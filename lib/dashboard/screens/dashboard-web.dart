@@ -99,7 +99,7 @@ class DashboardWebScreen extends StatelessWidget {
                                                                         .width *
                                                                     0.64) /
                                                                 2 /
-                                                                330),
+                                                                280),
                                                 shrinkWrap: true,
                                                 physics:
                                                     const NeverScrollableScrollPhysics(),
