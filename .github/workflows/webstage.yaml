@@ -12,21 +12,37 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Cache Flutter dependencies
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.pub-cache
+            ~/.flutter
+          key: ${{ runner.os }}-flutter-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-flutter-
+
       - name: Install Flutter
         uses: subosito/flutter-action@v1
         with:
           flutter-version: 3.24.1
+
       - name: Clear Flutter Cache
         run: flutter clean
+
       - name: Get dependencies
         run: flutter pub get
+
       - name: Build Release Web
         run: flutter build web --dart-define-from-file=.env
+
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: web-stage
           path: ./build/web
+
   deploy:
     name: Deploy to Digital Ocean
     needs: build
@@ -37,15 +53,14 @@ jobs:
         with:
           name: web-stage
           path: ./build/web
-      - name: Deploy to Digital Ocean
-        uses: appleboy/ssh-action@master
+
+      - name: Install SSH Key
+        uses: shimataro/ssh-key-action@v2
         with:
-          host: ${{ secrets.SSH_HOST_STAGE }}
-          username: ${{ secrets.SSH_USERNAME_STAGE }}
-          key: ${{ secrets.SSH_KEY_STAGE }}
-          script: |
-            cd /var/www/nyoko
-            rm -rf *
-            mv ./build/web/* ./
-            rm -rf ./build
-            service nginx restart
+          key: ${{ secrets.SSH_PRIVATE_KEY_STAGE }}
+          known_hosts: ${{ secrets.KNOWN_HOSTS_STAGE }}
+
+      - name: Deploy to Digital Ocean
+        run: |
+          scp -r ./build/web/* ${{ secrets.SSH_USERNAME_STAGE }}@${{ secrets.SSH_HOST_STAGE }}:/var/www/nyoko/
+          ssh ${{ secrets.SSH_USERNAME_STAGE }}@${{ secrets.SSH_HOST_STAGE }} 'cd /var/www/nyoko && rm -rf build && service nginx restart'
