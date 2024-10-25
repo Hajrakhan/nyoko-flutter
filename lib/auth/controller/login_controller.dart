@@ -17,6 +17,7 @@ import 'package:nyoko/main.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
+import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 import '../../Utils/text_consts/loading_message.dart';
@@ -70,6 +71,8 @@ class LoginController extends GetxController {
         Get.lazyPut<DashboardController>(() => DashboardController());
         Get.lazyPut<HomeController>(() => HomeController());
         Get.lazyPut<BottombarController>(() => BottombarController());
+        Get.lazyPut<SettingController>(() => SettingController());
+
         BottombarController bottombarController =
             Get.find<BottombarController>();
         InitializationController initializationController =

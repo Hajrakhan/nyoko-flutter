@@ -269,10 +269,10 @@ class _BecomePhotographerScreenState
           EasyLoading.showSuccess("ID Card has been uploaded successfully");
           Navigator.of(context).pop();
         } else {
-          becomePhotographerController.uploadIdCardWeb();
+          becomePhotographerController.uploadIdCardWeb(context);
         }
       }, () {
-        becomePhotographerController.uploadIdCardWeb();
+        becomePhotographerController.uploadIdCardWeb(context);
       }));
 }
 

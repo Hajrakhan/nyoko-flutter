@@ -31,11 +31,7 @@ class NotificationTab extends StatelessWidget {
               notificationController.notificationsList.refresh();
               notificationRefreshController.refreshCompleted();
             },
-            child:
-
-                // isWeb == true ? web(context)
-                // :
-                app(context)));
+            child: isWeb == true ? web(context) : app(context)));
   }
 
   Widget web(context) {
@@ -79,30 +75,36 @@ class NotificationTab extends StatelessWidget {
                       if (notificationController.todayNotifications.isNotEmpty)
                         _buildSection('Today',
                             notificationController.todayNotifications, context),
-                      if (notificationController
-                          .thisWeekNotifications.isNotEmpty)
-                        _buildSection(
-                            'This Week',
-                            notificationController.thisWeekNotifications,
-                            context),
-                      if (notificationController
-                          .thisMonthNotifications.isNotEmpty)
-                        _buildSection(
-                            'This Month',
-                            notificationController.thisMonthNotifications,
-                            context),
-                      if (notificationController
-                          .thisYearNotifications.isNotEmpty)
-                        _buildSection(
-                            'This Year',
-                            notificationController.thisYearNotifications,
-                            context),
-                      if (notificationController
-                          .previousYearsNotifications.isNotEmpty)
-                        _buildSection(
-                            'Earlier',
-                            notificationController.previousYearsNotifications,
-                            context),
+
+                      if (notificationController.oldNotifications.isNotEmpty)
+                        _buildSection('Old Notifications',
+                            notificationController.oldNotifications, context),
+
+                      // if (notificationController
+                      //     .thisWeekNotifications.isNotEmpty)
+                      //   _buildSection(
+                      //       'This Week',
+                      //       notificationController.thisWeekNotifications,
+                      //       context),
+                      // if (notificationController
+                      //     .thisMonthNotifications.isNotEmpty)
+                      //   _buildSection(
+                      //       'This Month',
+                      //       notificationController.thisMonthNotifications,
+                      //       context),
+
+                      // if (notificationController
+                      //     .thisYearNotifications.isNotEmpty)
+                      //   _buildSection(
+                      //       'This Year',
+                      //       notificationController.thisYearNotifications,
+                      //       context),
+                      // if (notificationController
+                      //     .previousYearsNotifications.isNotEmpty)
+                      //   _buildSection(
+                      // 'Earlier',
+                      // notificationController.previousYearsNotifications,
+                      // context),
                     ],
                   ),
                 ),

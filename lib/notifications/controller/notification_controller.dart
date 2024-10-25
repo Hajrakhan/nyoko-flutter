@@ -59,6 +59,13 @@ class NotificationController extends GetxController {
         .toList();
   }
 
+  List<NotificationModel> get oldNotifications {
+    final now = DateTime.now();
+    return notifications
+        .where((n) => n.created != null && n.created!.day != now.day)
+        .toList();
+  }
+
   List<NotificationModel> get thisWeekNotifications {
     final now = DateTime.now();
     final startOfWeek = now.subtract(

@@ -271,7 +271,7 @@ class PackagesController extends GetxController {
     return response;
   }
 
-  onLocationUpdated(index) {
+  onLocationUpdated(packageIndex, index) {
     LocationsModel location1 = LocationsModel(
       name: predictions.value.predictions[index].primaryText,
       googlePlaceId: predictions.value.predictions[index].placeId,
@@ -291,14 +291,15 @@ class PackagesController extends GetxController {
     predictions.refresh();
 
     addLocation(location1).then((value) {
-      packages[index].location![0].address = value.address;
+      packages[packageIndex].location![0].address = value.address;
       // locations.add(value);
       locationIds.value = value.id!;
       locationSelected.value = true;
       location.value.address = value.address!;
       location.refresh();
       packages.refresh();
-      Bookings().updateLocation(value.id!, packages[index].bookingItem!.id!);
+      Bookings()
+          .updateLocation(value.id!, packages[packageIndex].bookingItem!.id!);
     });
   }
 

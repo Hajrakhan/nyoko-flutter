@@ -404,11 +404,11 @@ class EditPackageForm extends StatelessWidget {
                           shrinkWrap: true,
                           itemCount: packagesController
                               .predictions.value.predictions.length,
-                          itemBuilder: (context, index) {
+                          itemBuilder: (context, index1) {
                             return ListTile(
                                 title: Text(
                                     packagesController.predictions.value
-                                        .predictions[index].fullText,
+                                        .predictions[index1].fullText,
                                     style: const TextStyle(
                                       color: ColorConsts.kHeadingsAndLogosColor,
                                       fontSize: 14,
@@ -416,7 +416,7 @@ class EditPackageForm extends StatelessWidget {
                                       fontFamily: kFontFamily,
                                     )),
                                 onTap: () => packagesController
-                                    .onLocationUpdated(index));
+                                    .onLocationUpdated(index, index1));
                           },
                         )
                       : const SizedBox(),

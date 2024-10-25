@@ -8,6 +8,7 @@ import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/backend/profile.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
@@ -82,22 +83,35 @@ class BecomePhotographerController extends GetxController {
     }
   }
 
-  uploadIdCardWeb() async {
+  uploadIdCardWeb(context) async {
     ImagePicker()
-        .pickImage(source: ImageSource.gallery, requestFullMetadata: false)
+        .pickImage(
+      source: ImageSource.gallery,
+      requestFullMetadata: false,
+    )
         .then((value) async {
       if (value != null) {
-        EasyLoading.show(status: "Uploading");
-        Uint8List bytes = await value.readAsBytes();
-        String status = await Profile.uploadIdCardWeb(bytes);
-        if (status == "success") {
-          nationalId.value = value.path;
-          EasyLoading.dismiss();
-          profileController.isError.value = false;
-          profileController.profile.value.cardAttached = true;
+        final fileExtension = value.name.split('.').last.toLowerCase();
+        if (fileExtension == 'png' ||
+            fileExtension == 'jpg' ||
+            fileExtension == 'jpeg') {
+          EasyLoading.show(status: "Uploading");
+          Uint8List bytes = await value.readAsBytes();
+          String status = await Profile.uploadIdCardWeb(bytes);
+          if (status == "success") {
+            nationalId.value = value.path;
+            EasyLoading.dismiss();
+            profileController.isError.value = false;
+            profileController.profile.value.cardAttached = true;
+          } else {
+            profileController.error.value = status;
+            profileController.isError.value = false;
+          }
         } else {
-          profileController.error.value = status;
-          profileController.isError.value = false;
+          showSnackBar(
+              "Unsupported file type. Please select a PNG or JPG image.",
+              false,
+              context);
         }
       }
     });

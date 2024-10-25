@@ -78,6 +78,7 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
   final GlobalKey<SfPdfViewerState> _pdfViewerKey = GlobalKey();
 
   ChatControllerGetx chatControllerGetx = ChatControllerGetx();
+  final yourScrollController = ScrollController();
 
   @override
   void initState() {
@@ -205,8 +206,22 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Expanded(
-                    child: showMessages(widget.chatId, messagingController,
-                        widget.name ?? '', true),
+                    child: RawScrollbar(
+                        thumbColor: ColorConsts.kCardsColor,
+                        radius: const Radius.circular(20),
+                        thumbVisibility: true,
+                        controller: yourScrollController,
+                        thickness: 10,
+                        trackVisibility: true,
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 15),
+                          child: showMessages(
+                              widget.chatId,
+                              messagingController,
+                              widget.name ?? '',
+                              true,
+                              yourScrollController),
+                        )),
                   ),
                   Container(
                     decoration: const BoxDecoration(

@@ -14,8 +14,9 @@ import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 Widget showMessages(int chatId, MessagingController messagingController,
-    String name, bool isWeb) {
+    String name, bool isWeb, ScrollController scrollController) {
   return PagedListView<int, Message>(
+    scrollController: scrollController,
     pagingController: messagingController.messagesPagingController.value,
     reverse: true,
     restorationId: "messages",

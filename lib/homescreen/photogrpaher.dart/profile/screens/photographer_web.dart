@@ -622,6 +622,7 @@ class PhotographerProfileWeb extends StatelessWidget {
                           if (value == 201) {
                             HomeController homeController = Get.find();
                             Navigator.of(context).pop();
+
                             homeController.pagingController1.value.refresh();
                             showSnackBar(
                                 "The user has been blocked", true, context);
@@ -629,6 +630,8 @@ class PhotographerProfileWeb extends StatelessWidget {
                               GoRouter.of(context)
                                   .replace('/${AppRoutes.dashbaordScreen}');
                             } else {
+                              homeController.pagingController1.value.refresh();
+
                               GoRouter.of(context)
                                   .replace('/${AppRoutes.homeScreenWeb}');
                             }

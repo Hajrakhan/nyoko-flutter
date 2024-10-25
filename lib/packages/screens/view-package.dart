@@ -440,7 +440,9 @@ class ViewPackage extends StatelessWidget {
                                                                 (suggestion) {
                                                               packagesController
                                                                   .onLocationUpdated(
-                                                                      index);
+                                                                1,
+                                                                index,
+                                                              );
                                                               Navigator.of(
                                                                       context)
                                                                   .pop();

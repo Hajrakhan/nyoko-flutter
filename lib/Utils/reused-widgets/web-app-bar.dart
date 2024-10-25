@@ -53,14 +53,14 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                     onTap: () {
                       settingController.isSelected.value = 0;
                       if (showButtons == false) {
-                        GoRouter.of(context)
-                            .pushReplacement('/${AppRoutes.loginScreen}');
+                        // GoRouter.of(context)
+                        //     .replace('/${AppRoutes.loginScreen}');
                       } else if (ProfileController().isVerifiedPhotographer) {
                         GoRouter.of(context)
-                            .push('/${AppRoutes.dashbaordScreen}');
+                            .pushReplacement('/${AppRoutes.dashbaordScreen}');
                       } else {
                         GoRouter.of(context)
-                            .push('/${AppRoutes.homeScreenWeb}');
+                            .pushReplacement('/${AppRoutes.homeScreenWeb}');
                       }
                     },
                     child: Text(AppString.appName,

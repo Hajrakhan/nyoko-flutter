@@ -576,7 +576,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                                     {
                                                       packagesController
                                                           .onLocationUpdated(
-                                                              index)
+                                                              0, index)
                                                     }
                                                   else
                                                     {

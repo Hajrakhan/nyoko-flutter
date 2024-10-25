@@ -509,7 +509,7 @@ class AddPackage {
                                                 .packages.isNotEmpty)
                                               {
                                                 controller.packagesController
-                                                    .onLocationUpdated(index)
+                                                    .onLocationUpdated(0, index)
                                               }
                                             else
                                               {

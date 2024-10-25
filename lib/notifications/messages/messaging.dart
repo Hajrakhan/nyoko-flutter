@@ -203,7 +203,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                   children: [
                     Expanded(
                       child: showMessages(widget.chatId, messagingController,
-                          widget.name ?? '', false),
+                          widget.name ?? '', false, ScrollController()),
                     ),
                     Container(
                       // padding: MediaQuery.of(context).viewInsets,
