@@ -572,8 +572,7 @@ class PhotographerProfileWeb extends StatelessWidget {
                 else
                   ClipOval(
                     child: imageLoader(
-                      snapshot.profilePhoto ??
-                          'https://via.placeholder.com/150',
+                      snapshot.profilePhoto!,
                       height: 90,
                       width: 90,
                       fit: BoxFit.cover,
@@ -624,16 +623,16 @@ class PhotographerProfileWeb extends StatelessWidget {
                             Navigator.of(context).pop();
 
                             homeController.pagingController1.value.refresh();
+
                             showSnackBar(
                                 "The user has been blocked", true, context);
                             if (ProfileController().isVerifiedPhotographer) {
                               GoRouter.of(context)
                                   .replace('/${AppRoutes.dashbaordScreen}');
                             } else {
-                              homeController.pagingController1.value.refresh();
-
                               GoRouter.of(context)
                                   .replace('/${AppRoutes.homeScreenWeb}');
+                              homeController.pagingController1.value.refresh();
                             }
                           } else {
                             Navigator.of(context).pop();
