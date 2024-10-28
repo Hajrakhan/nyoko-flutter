@@ -197,6 +197,7 @@ class DashboardReusedWidgets {
                         },
                       ),
                     ),
+                    spacebetween(context),
                     Container(
                         width: width,
                         height: height,
@@ -216,6 +217,7 @@ class DashboardReusedWidgets {
                             dashboardCOntroller.getDashboardData();
                           },
                         )),
+                    spacebetween(context),
                     Container(
                       width: width,
                       height: height,
@@ -239,7 +241,8 @@ class DashboardReusedWidgets {
                           dashboardCOntroller.getDashboardData();
                         },
                       ),
-                    )
+                    ),
+                    spacebetween(context),
                   ],
                 ),
               ],
@@ -304,212 +307,211 @@ class DashboardReusedWidgets {
                         }
                       },
                     ),
-                    // Container(
-                    //   width: width,
-                    //   height: height,
-                    //   child: DashboardReusedWidgets().cardContainer(
-                    //     isWeb: true,
-                    //     title: 'Profile',
-                    //     svgIcon: dashboardCOntroller
-                    //                 .dashbaordData.value!.profileCompletion ==
-                    //             100
-                    //         ? AppIcons.dashboardComplete
-                    //         : AppIcons.dashboardInComplete,
-                    //     text: dashboardCOntroller
-                    //                 .dashbaordData.value!.profileCompletion !=
-                    //             null
-                    //         ? dashboardCOntroller.dashbaordData.value!
-                    //                     .profileCompletion ==
-                    //                 100
-                    //             ? "Published"
-                    //             : "Unpublished"
-                    //         : 'Unpublished',
-                    //     onTap: () async {
-                    //       if (dashboardCOntroller
-                    //               .dashbaordData.value!.profileCompletion ==
-                    //           100) {
-                    //         Get.delete<ProfileController>();
+                    Container(
+                      width: width,
+                      height: height,
+                      child: DashboardReusedWidgets().cardContainer(
+                        isWeb: true,
+                        title: 'Profile',
+                        svgIcon: dashboardCOntroller
+                                    .dashbaordData.value!.profileCompletion ==
+                                100
+                            ? AppIcons.dashboardComplete
+                            : AppIcons.dashboardInComplete,
+                        text: dashboardCOntroller
+                                    .dashbaordData.value!.profileCompletion !=
+                                null
+                            ? dashboardCOntroller.dashbaordData.value!
+                                        .profileCompletion ==
+                                    100
+                                ? "Published"
+                                : "Unpublished"
+                            : 'Unpublished',
+                        onTap: () async {
+                          if (dashboardCOntroller
+                                  .dashbaordData.value!.profileCompletion ==
+                              100) {
+                            Get.delete<ProfileController>();
 
-                    //         GoRouter.of(context)
-                    //             .push('/${AppRoutes.profileScreenWeb}');
-                    //         dashboardCOntroller.getDashboardData();
-                    //       } else {
-                    //         GoRouter.of(context)
-                    //             .push('/${AppRoutes.checklistScreen}');
-                    //         dashboardCOntroller.getDashboardData();
-                    //       }
-                    //     },
-                    //   ),
-                    // ),
-                    // spacebetween(context),
-                    // SizedBox(
-                    //   width: width,
-                    //   height: height,
-                    //   child: DashboardReusedWidgets().cardContainer(
-                    //     isWeb: true,
-                    //     title: 'Rank',
-                    //     svgIcon: 'assets/icons/dashboard_rank.svg',
-                    //     text: dashboardCOntroller
-                    //                 .dashbaordData.value!.ranking !=
-                    //             null
-                    //         ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
-                    //         : '0',
-                    //     onTap: () async {
-                    //       GoRouter.of(context)
-                    //           .push('/${AppRoutes.leaderBoardScreen}');
-                    //       dashboardCOntroller.getDashboardData();
-                    //     },
-                    //   ),
-                    // ),
-
-                    // spacebetween(context),
-                    // SizedBox(
-                    //   width: width,
-                    //   height: height,
-                    //   child: DashboardReusedWidgets().cardContainer(
-                    //     isWeb: true,
-                    //     title: 'Packages',
-                    //     svgIcon: 'assets/icons/dashboard_box.svg',
-                    //     text: dashboardCOntroller
-                    //                 .dashbaordData.value!.packages !=
-                    //             null
-                    //         ? dashboardCOntroller.dashbaordData.value!.packages!
-                    //             .toString()
-                    //         : "",
-                    //     onTap: () async {
-                    //       Get.delete<PackagesController>();
-                    //       PackagesController packagesController =
-                    //           Get.put(PackagesController());
-                    //       packagesController.getPackages();
-                    //       GoRouter.of(context)
-                    //           .push('/${AppRoutes.packagesScreen}');
-                    //       dashboardCOntroller.getDashboardData();
-                    //     },
-                    //   ),
-                    // ),
-                    // spacebetween(context),
-                    // dashboardCOntroller.isLoading.value == true
-                    //     ? Shimmer.fromColors(
-                    //         direction: ShimmerDirection.ltr,
-                    //         baseColor: Colors.black38,
-                    //         highlightColor: Colors.white38,
-                    //         child: Container(
-                    //           margin: EdgeInsets.symmetric(horizontal: 5),
-                    //           height: 140,
-                    //           decoration: BoxDecoration(
-                    //             color: ColorConsts.kCardsColor,
-                    //             borderRadius: const BorderRadius.all(
-                    //               Radius.circular(6),
-                    //             ),
-                    //             border: Border.all(
-                    //               color: ColorConsts.kCardsColor,
-                    //               width: 0,
-                    //             ),
-                    //           ),
-                    //         ),
-                    //       )
-                    //     : Container(
-                    //         height: height,
-                    //         width: width1,
-                    //         child: Expanded(
-                    //           flex: 30,
-                    //           child: GestureDetector(
-                    //             onTap: () {},
-                    //             child: Container(
-                    //               padding: const EdgeInsets.symmetric(
-                    //                   horizontal: 20, vertical: 25),
-                    //               decoration: BoxDecoration(
-                    //                 color: ColorConsts.kCardsColor,
-                    //                 borderRadius: const BorderRadius.all(
-                    //                   Radius.circular(7),
-                    //                 ),
-                    //                 border: Border.all(
-                    //                   color: ColorConsts.kCardsColor,
-                    //                   width: 0,
-                    //                 ),
-                    //               ),
-                    //               child: Column(
-                    //                 mainAxisAlignment:
-                    //                     MainAxisAlignment.spaceEvenly,
-                    //                 crossAxisAlignment:
-                    //                     CrossAxisAlignment.center,
-                    //                 children: [
-                    //                   FittedBox(
-                    //                       fit: BoxFit.fitWidth,
-                    //                       child: Text("Statistics",
-                    //                           style: WebStyles.h20Bold())),
-                    //                   const SizedBox(
-                    //                     height: 15,
-                    //                   ),
-                    //                   Column(
-                    //                     children: [
-                    //                       Row(
-                    //                         mainAxisAlignment:
-                    //                             MainAxisAlignment.spaceBetween,
-                    //                         children: [
-                    //                           Text('Photoshoots',
-                    //                               style: WebStyles.h5(
-                    //                                   color: ColorConsts
-                    //                                       .kBodyTextColor)),
-                    //                           Text(
-                    //                               dashboardCOntroller
-                    //                                   .dashbaordData
-                    //                                   .value!
-                    //                                   .completedBookings
-                    //                                   .toString(),
-                    //                               style: WebStyles.h5(
-                    //                                 color: ColorConsts
-                    //                                     .kPendingButtonColor,
-                    //                               )),
-                    //                         ],
-                    //                       ),
-                    //                       const SizedBox(
-                    //                         height: 15,
-                    //                       ),
-                    //                       Row(
-                    //                         mainAxisAlignment:
-                    //                             MainAxisAlignment.spaceBetween,
-                    //                         children: [
-                    //                           Text('Rating',
-                    //                               style: WebStyles.h5(
-                    //                                   color: ColorConsts
-                    //                                       .kBodyTextColor)),
-                    //                           Text(
-                    //                               '${dashboardCOntroller.dashbaordData.value!.rating!.toStringAsFixed(1)} ',
-                    //                               style: WebStyles.h5(
-                    //                                 color: ColorConsts
-                    //                                     .kPendingButtonColor,
-                    //                               ))
-                    //                         ],
-                    //                       ),
-                    //                       const SizedBox(
-                    //                         height: 15,
-                    //                       ),
-                    //                       Row(
-                    //                         mainAxisAlignment:
-                    //                             MainAxisAlignment.spaceBetween,
-                    //                         children: [
-                    //                           Text('Revenue',
-                    //                               style: WebStyles.h5(
-                    //                                   color: ColorConsts
-                    //                                       .kBodyTextColor)),
-                    //                           Text(
-                    //                             '${dashboardCOntroller.dashbaordData.value!.currency} ${dashboardCOntroller.dashbaordData.value!.totalEarning ?? 0}',
-                    //                             style: WebStyles.h5(
-                    //                               color: ColorConsts
-                    //                                   .kPendingButtonColor,
-                    //                             ),
-                    //                           )
-                    //                         ],
-                    //                       ),
-                    //                     ],
-                    //                   )
-                    //                 ],
-                    //               ),
-                    //             ),
-                    //           ),
-                    //         ),
-                    //       )
+                            GoRouter.of(context)
+                                .push('/${AppRoutes.profileScreenWeb}');
+                            dashboardCOntroller.getDashboardData();
+                          } else {
+                            GoRouter.of(context)
+                                .push('/${AppRoutes.checklistScreen}');
+                            dashboardCOntroller.getDashboardData();
+                          }
+                        },
+                      ),
+                    ),
+                    spacebetween(context),
+                    SizedBox(
+                      width: width,
+                      height: height,
+                      child: DashboardReusedWidgets().cardContainer(
+                        isWeb: true,
+                        title: 'Rank',
+                        svgIcon: 'assets/icons/dashboard_rank.svg',
+                        text: dashboardCOntroller
+                                    .dashbaordData.value!.ranking !=
+                                null
+                            ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
+                            : '0',
+                        onTap: () async {
+                          GoRouter.of(context)
+                              .push('/${AppRoutes.leaderBoardScreen}');
+                          dashboardCOntroller.getDashboardData();
+                        },
+                      ),
+                    ),
+                    spacebetween(context),
+                    SizedBox(
+                      width: width,
+                      height: height,
+                      child: DashboardReusedWidgets().cardContainer(
+                        isWeb: true,
+                        title: 'Packages',
+                        svgIcon: 'assets/icons/dashboard_box.svg',
+                        text: dashboardCOntroller
+                                    .dashbaordData.value!.packages !=
+                                null
+                            ? dashboardCOntroller.dashbaordData.value!.packages!
+                                .toString()
+                            : "",
+                        onTap: () async {
+                          Get.delete<PackagesController>();
+                          PackagesController packagesController =
+                              Get.put(PackagesController());
+                          packagesController.getPackages();
+                          GoRouter.of(context)
+                              .push('/${AppRoutes.packagesScreen}');
+                          dashboardCOntroller.getDashboardData();
+                        },
+                      ),
+                    ),
+                    spacebetween(context),
+                    dashboardCOntroller.isLoading.value == true
+                        ? Shimmer.fromColors(
+                            direction: ShimmerDirection.ltr,
+                            baseColor: Colors.black38,
+                            highlightColor: Colors.white38,
+                            child: Container(
+                              margin: EdgeInsets.symmetric(horizontal: 5),
+                              height: 140,
+                              decoration: BoxDecoration(
+                                color: ColorConsts.kCardsColor,
+                                borderRadius: const BorderRadius.all(
+                                  Radius.circular(6),
+                                ),
+                                border: Border.all(
+                                  color: ColorConsts.kCardsColor,
+                                  width: 0,
+                                ),
+                              ),
+                            ),
+                          )
+                        : Container(
+                            height: height,
+                            width: width1,
+                            child: Expanded(
+                              flex: 30,
+                              child: GestureDetector(
+                                onTap: () {},
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 20, vertical: 25),
+                                  decoration: BoxDecoration(
+                                    color: ColorConsts.kCardsColor,
+                                    borderRadius: const BorderRadius.all(
+                                      Radius.circular(7),
+                                    ),
+                                    border: Border.all(
+                                      color: ColorConsts.kCardsColor,
+                                      width: 0,
+                                    ),
+                                  ),
+                                  child: Column(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceEvenly,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      FittedBox(
+                                          fit: BoxFit.fitWidth,
+                                          child: Text("Statistics",
+                                              style: WebStyles.h20Bold())),
+                                      const SizedBox(
+                                        height: 15,
+                                      ),
+                                      Column(
+                                        children: [
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Text('Photoshoots',
+                                                  style: WebStyles.h5(
+                                                      color: ColorConsts
+                                                          .kBodyTextColor)),
+                                              Text(
+                                                  dashboardCOntroller
+                                                      .dashbaordData
+                                                      .value!
+                                                      .completedBookings
+                                                      .toString(),
+                                                  style: WebStyles.h5(
+                                                    color: ColorConsts
+                                                        .kPendingButtonColor,
+                                                  )),
+                                            ],
+                                          ),
+                                          const SizedBox(
+                                            height: 15,
+                                          ),
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Text('Rating',
+                                                  style: WebStyles.h5(
+                                                      color: ColorConsts
+                                                          .kBodyTextColor)),
+                                              Text(
+                                                  '${dashboardCOntroller.dashbaordData.value!.rating!.toStringAsFixed(1)} ',
+                                                  style: WebStyles.h5(
+                                                    color: ColorConsts
+                                                        .kPendingButtonColor,
+                                                  ))
+                                            ],
+                                          ),
+                                          const SizedBox(
+                                            height: 15,
+                                          ),
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Text('Revenue',
+                                                  style: WebStyles.h5(
+                                                      color: ColorConsts
+                                                          .kBodyTextColor)),
+                                              Text(
+                                                '${dashboardCOntroller.dashbaordData.value!.currency} ${dashboardCOntroller.dashbaordData.value!.totalEarning ?? 0}',
+                                                style: WebStyles.h5(
+                                                  color: ColorConsts
+                                                      .kPendingButtonColor,
+                                                ),
+                                              )
+                                            ],
+                                          ),
+                                        ],
+                                      )
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          )
                   ],
                 ),
               ],

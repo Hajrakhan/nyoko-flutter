@@ -54,7 +54,7 @@ class DashboardWebScreen extends StatelessWidget {
                           children: [
                             Container(
                               width: MediaQuery.of(context).size.width * 0.8,
-                              child: DashboardReusedWidgets().topGridWeb(
+                              child: DashboardReusedWidgets().topGridWeb1(
                                 context,
                               ),
                             ),
