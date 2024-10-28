@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'dart:typed_data';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
+// import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 import 'package:localstorage/localstorage.dart';
 import 'package:web_socket_channel/status.dart' as status;
@@ -8,16 +8,18 @@ import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:http_parser/http_parser.dart';
 
 class ApiWrapper {
-  static final String? _baseUrl = dotenv.env['BASE_URL'];
-  static final String? _version = dotenv.env['API_VERSION'];
+  static final String? _baseUrl = "http://stage.nyoko.com/api/";
+  static final String? _version = "v1";
 
   static Future<http.Response> get(String path,
       {Map<String, String>? headers,
       bool isauthenticated = false,
       String? token1}) async {
-    final String? baseUrl = dotenv.env['BASE_URL'];
-    final String? version = dotenv.env['API_VERSION'];
+    // final String? baseUrl = dotenv.env['BASE_URL'];
+    // final String? version = dotenv.env['API_VERSION'];
 
+    final String? baseUrl = "http://stage.nyoko.com/api/";
+    final String? version = "v1";
     if (isauthenticated) {
       final LocalStorage storage = LocalStorage('nyoko');
       final token = token1 ?? storage.getItem('token');
@@ -385,8 +387,8 @@ class ApiWrapper {
 }
 
 class WebSocketWrapper {
-  static final String? _baseUrl = dotenv.env['WSS_URL'];
-
+  // static final String? _baseUrl = dotenv.env['WSS_URL'];
+  static final String? _baseUrl = "ws://stage.nyoko.com";
   // static Future<WebSocketChannel> connect(String path) async {
   //   final LocalStorage storage = LocalStorage('nyoko');
   //   final token = storage.getItem('token');
