@@ -78,20 +78,20 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                       photoshootController.getBookingsBe();
                       GoRouter.of(context).push('/${AppRoutes.bookingsWeb}');
                     }, 1),
-                    actionButton('Home-app', () {
+                    actionButton('Home-2', () {
                       DashboardController photoshootController =
                           Get.put(DashboardController());
                       photoshootController.getDashboardData();
                       GoRouter.of(context)
-                          .push('/${AppRoutes.dashbaordScreenWeb}');
-                    }, 1),
+                          .push('/${AppRoutes.dashbaordScreenWeb2}');
+                    }, 5),
                     actionButton('Home-web', () {
                       DashboardController photoshootController =
                           Get.put(DashboardController());
                       photoshootController.getDashboardData();
                       GoRouter.of(context)
                           .push('/${AppRoutes.dashbaordScreen}');
-                    }, 1),
+                    }, 6),
                     // actionButton('Notifications', () {
                     //   GoRouter.of(context)
                     //       .push('/${AppRoutes.notificationUser}');
