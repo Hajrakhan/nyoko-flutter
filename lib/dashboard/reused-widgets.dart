@@ -122,6 +122,107 @@ class DashboardReusedWidgets {
           ));
   }
 
+  Widget topGridWeb1(context, {bool isWeb = false}) {
+    DashboardController dashboardCOntroller = Get.find();
+
+    return Obx(() => dashboardCOntroller.isLoading.value == true
+        ? Row(
+            children: [
+              shimmerLoaderTopGrid(),
+              shimmerLoaderTopGrid(),
+              shimmerLoaderTopGrid()
+            ],
+          )
+        : Container(
+            padding: const EdgeInsets.symmetric(
+                vertical: AlignmentConstants.spaceBetweenCards),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    cardContainer(
+                      isWeb: isWeb,
+                      title: 'Profile',
+                      svgIcon: dashboardCOntroller
+                                  .dashbaordData.value!.profileCompletion ==
+                              100
+                          ? AppIcons.dashboardComplete
+                          : AppIcons.dashboardInComplete,
+                      text: dashboardCOntroller
+                                  .dashbaordData.value!.profileCompletion !=
+                              null
+                          ? dashboardCOntroller
+                                      .dashbaordData.value!.profileCompletion ==
+                                  100
+                              ? "Published"
+                              : "Unpublished"
+                          : 'Unpublished',
+                      onTap: () async {
+                        if (dashboardCOntroller
+                                .dashbaordData.value!.profileCompletion ==
+                            100) {
+                          Get.delete<ProfileController>();
+
+                          await PersistentNavBarNavigator.pushNewScreen(context,
+                              screen: ProfileScreen(
+                                currentIndex: 0,
+                              ));
+                          dashboardCOntroller.getDashboardData();
+                        } else {
+                          await PersistentNavBarNavigator.pushNewScreen(context,
+                              screen: const ChecklistScreen());
+                          dashboardCOntroller.getDashboardData();
+                        }
+                      },
+                    ),
+                    Expanded(
+                      flex: isWeb ? 2 : 1,
+                      child: SizedBox(),
+                    ),
+                    cardContainer(
+                      isWeb: isWeb,
+                      title: 'Rank',
+                      svgIcon: 'assets/icons/dashboard_rank.svg',
+                      text: dashboardCOntroller.dashbaordData.value!.ranking !=
+                              null
+                          ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
+                          : '0',
+                      onTap: () async {
+                        await PersistentNavBarNavigator.pushNewScreen(context,
+                            screen: LeaderBoardScreen());
+                        dashboardCOntroller.getDashboardData();
+                      },
+                    ),
+                    Expanded(
+                      flex: isWeb ? 2 : 1,
+                      child: SizedBox(),
+                    ),
+                    cardContainer(
+                      isWeb: isWeb,
+                      title: 'Packages',
+                      svgIcon: 'assets/icons/dashboard_box.svg',
+                      text: dashboardCOntroller.dashbaordData.value!.packages !=
+                              null
+                          ? dashboardCOntroller.dashbaordData.value!.packages!
+                              .toString()
+                          : "",
+                      onTap: () async {
+                        Get.delete<PackagesController>();
+                        PackagesController packagesController =
+                            Get.put(PackagesController());
+                        packagesController.getPackages();
+                        await PersistentNavBarNavigator.pushNewScreen(context,
+                            screen: PackagesScreen());
+                        dashboardCOntroller.getDashboardData();
+                      },
+                    )
+                  ],
+                ),
+              ],
+            ),
+          ));
+  }
+
   Widget topGridWeb(context) {
     DashboardController dashboardCOntroller = Get.find();
 

@@ -40,7 +40,7 @@ class DashboardWebScreen2 extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(
                     horizontal: AlignmentConstants.horizontalPadding),
                 child: Column(children: [
-                  DashboardReusedWidgets().topGridWeb(context),
+                  DashboardReusedWidgets().topGridWeb1(context, isWeb: true),
                   DashboardReusedWidgets().listDashboardDesktop2(),
                   Container(
                     height: 1,
