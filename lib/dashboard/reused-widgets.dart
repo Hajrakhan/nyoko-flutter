@@ -196,21 +196,26 @@ class DashboardReusedWidgets {
                           }
                         },
                       ),
-                    )
-                    //  cardContainer(
-                    //   isWeb: true,
-                    //   title: 'Rank',
-                    //   svgIcon: 'assets/icons/dashboard_rank.svg',
-                    //   text: dashboardCOntroller.dashbaordData.value!.ranking !=
-                    //           null
-                    //       ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
-                    //       : '0',
-                    //   onTap: () async {
-                    //     await PersistentNavBarNavigator.pushNewScreen(context,
-                    //         screen: LeaderBoardScreen());
-                    //     dashboardCOntroller.getDashboardData();
-                    //   },
-                    // ),
+                    ),
+                    Container(
+                        width: width1,
+                        height: height,
+                        child: cardContainer(
+                          isWeb: true,
+                          title: 'Rank',
+                          svgIcon: 'assets/icons/dashboard_rank.svg',
+                          text: dashboardCOntroller
+                                      .dashbaordData.value!.ranking !=
+                                  null
+                              ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
+                              : '0',
+                          onTap: () async {
+                            await PersistentNavBarNavigator.pushNewScreen(
+                                context,
+                                screen: LeaderBoardScreen());
+                            dashboardCOntroller.getDashboardData();
+                          },
+                        )),
                     // cardContainer(
                     //   isWeb: true,
                     //   title: 'Packages',
