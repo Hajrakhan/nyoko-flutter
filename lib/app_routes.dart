@@ -1,29 +1,23 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
-import 'package:nyoko/Utils/consts/navigation_dialogue.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/app.dart';
 import 'package:nyoko/becomeaph/become-photographer-web.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
-import 'package:nyoko/bookings/booking-detail/screens/booking-detail-web.dart';
 import 'package:nyoko/bookings/photovault/screens/upload.dart';
 import 'package:nyoko/bookings/photovault/screens/viewPhotos.dart';
 import 'package:nyoko/bookings/photovault/viewPicture.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings-screen-web.dart';
-import 'package:nyoko/dashboard/screens/dahsbord2.dart';
 import 'package:nyoko/dashboard/screens/dashboard-web.dart';
 import 'package:nyoko/dashboard/screens/dashboard.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer_web.dart';
 import 'package:nyoko/homescreen/screens/home_screen.dart';
 import 'package:nyoko/homescreen/screens/web_home_screeb.dart';
-import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/screens/chats_screen-web.dart';
-import 'package:nyoko/notifications/screens/chats_screen.dart';
 import 'package:nyoko/notifications/screens/notification_screen.dart';
 import 'package:nyoko/notifications/screens/notification_screen_photographer.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
@@ -222,10 +216,6 @@ GoRouter routes = GoRouter(
           GoRoute(
               path: AppRoutes.dashbaordScreenWeb,
               builder: (_, __) => DashboardWebScreen()),
-
-          GoRoute(
-              path: AppRoutes.dashbaordScreenWeb2,
-              builder: (_, __) => DashboardWebScreen2()),
 
           GoRoute(
               path: AppRoutes.dashbaordScreen,
