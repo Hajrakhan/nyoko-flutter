@@ -123,10 +123,6 @@ class DashboardReusedWidgets {
   }
 
   Widget topGridWeb(context, {bool isWeb = false}) {
-    double width = MediaQuery.of(context).size.width * 0.14;
-    double width1 = MediaQuery.of(context).size.width * 0.36;
-
-    double height = 220;
     DashboardController dashboardCOntroller = Get.find();
 
     return Obx(() => dashboardCOntroller.isLoading.value == true
@@ -144,49 +140,43 @@ class DashboardReusedWidgets {
               children: [
                 Row(
                   children: [
-                    Container(
-                        width: width,
-                        height: height,
-                        child: cardContainer(
-                          isWeb: true,
-                          title: 'Profile',
-                          svgIcon: dashboardCOntroller
+                    cardContainer(
+                      isWeb: true,
+                      title: 'Profile',
+                      svgIcon: dashboardCOntroller
+                                  .dashbaordData.value!.profileCompletion ==
+                              100
+                          ? AppIcons.dashboardComplete
+                          : AppIcons.dashboardInComplete,
+                      text: dashboardCOntroller
+                                  .dashbaordData.value!.profileCompletion !=
+                              null
+                          ? dashboardCOntroller
                                       .dashbaordData.value!.profileCompletion ==
                                   100
-                              ? AppIcons.dashboardComplete
-                              : AppIcons.dashboardInComplete,
-                          text: dashboardCOntroller
-                                      .dashbaordData.value!.profileCompletion !=
-                                  null
-                              ? dashboardCOntroller.dashbaordData.value!
-                                          .profileCompletion ==
-                                      100
-                                  ? "Published"
-                                  : "Unpublished"
-                              : 'Unpublished',
-                          onTap: () async {
-                            if (dashboardCOntroller
-                                    .dashbaordData.value!.profileCompletion ==
-                                100) {
-                              Get.delete<ProfileController>();
+                              ? "Published"
+                              : "Unpublished"
+                          : 'Unpublished',
+                      onTap: () async {
+                        if (dashboardCOntroller
+                                .dashbaordData.value!.profileCompletion ==
+                            100) {
+                          Get.delete<ProfileController>();
 
-                              await PersistentNavBarNavigator.pushNewScreen(
-                                  context,
-                                  screen: ProfileScreen(
-                                    currentIndex: 0,
-                                  ));
-                              dashboardCOntroller.getDashboardData();
-                            } else {
-                              await PersistentNavBarNavigator.pushNewScreen(
-                                  context,
-                                  screen: const ChecklistScreen());
-                              dashboardCOntroller.getDashboardData();
-                            }
-                          },
-                        )),
-                    spacebetween(context),
+                          await PersistentNavBarNavigator.pushNewScreen(context,
+                              screen: ProfileScreen(
+                                currentIndex: 0,
+                              ));
+                          dashboardCOntroller.getDashboardData();
+                        } else {
+                          await PersistentNavBarNavigator.pushNewScreen(context,
+                              screen: const ChecklistScreen());
+                          dashboardCOntroller.getDashboardData();
+                        }
+                      },
+                    ),
                     cardContainer(
-                      isWeb: isWeb,
+                      isWeb: true,
                       title: 'Rank',
                       svgIcon: 'assets/icons/dashboard_rank.svg',
                       text: dashboardCOntroller.dashbaordData.value!.ranking !=
