@@ -13,6 +13,7 @@ class ChatControllerGetx extends GetxController {
   ChatController chatController = ChatController();
   Rx<ChatModel> chat = ChatModel().obs;
   RxInt isSelected = (-1).obs;
+
   RxBool isLoading = false.obs;
   @override
   void onInit() {

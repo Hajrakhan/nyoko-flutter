@@ -157,7 +157,7 @@ class DashboardReusedWidgets {
                 Row(
                   children: [
                     Container(
-                      width: width1,
+                      width: width,
                       height: height,
                       child: cardContainer(
                         isWeb: true,
@@ -198,7 +198,7 @@ class DashboardReusedWidgets {
                       ),
                     ),
                     Container(
-                        width: width1,
+                        width: width,
                         height: height,
                         child: cardContainer(
                           isWeb: true,
@@ -216,25 +216,30 @@ class DashboardReusedWidgets {
                             dashboardCOntroller.getDashboardData();
                           },
                         )),
-                    // cardContainer(
-                    //   isWeb: true,
-                    //   title: 'Packages',
-                    //   svgIcon: 'assets/icons/dashboard_box.svg',
-                    //   text: dashboardCOntroller.dashbaordData.value!.packages !=
-                    //           null
-                    //       ? dashboardCOntroller.dashbaordData.value!.packages!
-                    //           .toString()
-                    //       : "",
-                    //   onTap: () async {
-                    //     Get.delete<PackagesController>();
-                    //     PackagesController packagesController =
-                    //         Get.put(PackagesController());
-                    //     packagesController.getPackages();
-                    //     await PersistentNavBarNavigator.pushNewScreen(context,
-                    //         screen: PackagesScreen());
-                    //     dashboardCOntroller.getDashboardData();
-                    //   },
-                    // )
+                    Container(
+                      width: width,
+                      height: height,
+                      child: cardContainer(
+                        isWeb: true,
+                        title: 'Packages',
+                        svgIcon: 'assets/icons/dashboard_box.svg',
+                        text: dashboardCOntroller
+                                    .dashbaordData.value!.packages !=
+                                null
+                            ? dashboardCOntroller.dashbaordData.value!.packages!
+                                .toString()
+                            : "",
+                        onTap: () async {
+                          Get.delete<PackagesController>();
+                          PackagesController packagesController =
+                              Get.put(PackagesController());
+                          packagesController.getPackages();
+                          await PersistentNavBarNavigator.pushNewScreen(context,
+                              screen: PackagesScreen());
+                          dashboardCOntroller.getDashboardData();
+                        },
+                      ),
+                    )
                   ],
                 ),
               ],

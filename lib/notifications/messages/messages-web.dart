@@ -167,6 +167,12 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
                       children: [
                         Text('${widget.name}'.capitalize!,
                             style: WebStyles.h6Bold()),
+                        Text(
+                          messagingController.connectionStatus.value,
+                          style: const TextStyle(
+                            fontSize: 12,
+                          ),
+                        ),
                       ],
                     ),
                   ],

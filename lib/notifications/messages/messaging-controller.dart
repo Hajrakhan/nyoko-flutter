@@ -24,6 +24,7 @@ class MessagingController extends GetxController {
       Rx(PagingController(firstPageKey: 0, invisibleItemsThreshold: 5));
   RxInt currentChatId = 0.obs;
   RxBool messagesIsLoading = true.obs;
+  RxString connectionStatus = 'Connecting'.obs;
 
   final ScrollController scrollController = ScrollController();
   @override
@@ -39,6 +40,7 @@ class MessagingController extends GetxController {
           .where((event) => event != 'messages_past')
           .listen((event) async {
         var newMessage = json.decode(event);
+        connectionStatus.value = "Connected";
         if (newMessage['message'] != null) {
           final messageNew = Message.fromJson(newMessage['message']);
 
@@ -146,7 +148,7 @@ class MessagingController extends GetxController {
         }
         messageSent1.chatId = chatId;
         if (chats.indexWhere((element) => element.chat!.id == chatId) == -1) {}
-        addMessage(messageSent1);
+        // addMessage(messageSent1);
 
         chatControllerGetx.pagingController.value.refresh();
       } catch (e) {
@@ -206,6 +208,8 @@ class MessagingController extends GetxController {
   void dispose() {
     super.dispose();
     clearMessages();
+    connectionStatus.value = "Connecting";
+
     chatController.disconnectFromChat();
   }
 }

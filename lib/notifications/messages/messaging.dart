@@ -173,6 +173,12 @@ class _MessagingScreenState extends State<MessagingScreen> {
                             fontWeight: FontWeight.bold,
                           ),
                         ),
+                        Text(
+                          messagingController.connectionStatus.value,
+                          style: const TextStyle(
+                            fontSize: 12,
+                          ),
+                        ),
                       ],
                     ),
                   ],
