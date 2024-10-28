@@ -13,16 +13,9 @@ import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
 import 'package:shimmer/shimmer.dart';
 
-class HomeScreenWeb extends StatefulWidget {
+class HomeScreenWeb extends StatelessWidget {
   HomeScreenWeb({super.key});
-
-  @override
-  State<HomeScreenWeb> createState() => _HomeScreenWebState();
-}
-
-class _HomeScreenWebState extends State<HomeScreenWeb> {
   HomeController controller = Get.find();
-
   final yourScrollController = ScrollController();
 
   @override
@@ -35,15 +28,53 @@ class _HomeScreenWebState extends State<HomeScreenWeb> {
               Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
             Container(
               alignment: Alignment.center,
-              width: 700,
+              width: MediaQuery.of(context).size.width * 0.5,
               padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 30),
               child: SearchPhotographer(
                 isWeb: true,
               ),
             ),
-            Obx(() => controller.catagories.isEmpty
-                ? loading()
-                : photographerTab(context))
+            photographerTab(context),
+            // Obx(() => controller.catagories.isEmpty
+            //     ? loading()
+            //     : Expanded(
+            //         flex: 9,
+            //         child: ContainedTabBarView(
+            //           tabs: [
+            //             Tab(
+            //               child: Container(
+            //                 constraints: const BoxConstraints(
+            //                   minWidth: 80,
+            //                 ),
+            //                 child: const Text(
+            //                   "All",
+            //                   textAlign: TextAlign.center,
+            //                 ),
+            //               ),
+            //             ),
+            //             ...controller.catagories.map((category) {
+            //               return Expanded(
+            //                   child: Tab(
+            //                       child: Padding(
+            //                 padding:
+            //                     const EdgeInsets.symmetric(horizontal: 28.0),
+            //                 child: Text(category.name),
+            //               )));
+            //             }).toList(),
+            //           ],
+            //           tabBarProperties: TabBarPropertiesGet.web(context),
+            //           tabBarViewProperties: const TabBarViewProperties(
+            //             physics: NeverScrollableScrollPhysics(),
+            //           ),
+            //           views: [
+            //             photographerTab(context),
+            //             ...controller.catagories
+            //                 .map((category) => photographerTab(context))
+            //                 .toList(),
+            //           ],
+            //         ),
+
+            //       ))
           ]),
         ));
   }
@@ -65,52 +96,56 @@ class _HomeScreenWebState extends State<HomeScreenWeb> {
             )));
   }
 
-  Widget photographerTab(context) => RawScrollbar(
-        thumbColor: ColorConsts.kCardsColor,
-        radius: Radius.circular(20),
-        thumbVisibility: true,
-        controller: yourScrollController,
-        thickness: 10,
-        trackVisibility: true,
-        child: PagedGridView<int, SearchedUserModel>(
-            pagingController: controller.pagingController1.value,
-            scrollController: yourScrollController,
-            padding: const EdgeInsets.symmetric(
-              vertical: 10.0,
-              horizontal: 60,
-            ),
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: MediaQuery.of(context).size.width > 900
-                  ? 3
-                  : 2, // Adjust the number of items per row
-              mainAxisSpacing: 30.0,
-              crossAxisSpacing: 30.0,
-              childAspectRatio: 447 / 337, // Adjust to control the card size
-            ),
-            builderDelegate: PagedChildBuilderDelegate<SearchedUserModel>(
-                noItemsFoundIndicatorBuilder: (context) {
-              controller.pagingController1.value.refresh();
-              return UserCardLazyLoading.web();
-            }, firstPageProgressIndicatorBuilder: (context) {
-              return UserCardLazyLoading.web();
-            }, firstPageErrorIndicatorBuilder: (context) {
-              return UserCardLazyLoading.web();
-            }, itemBuilder: (context, searched, index) {
-              return GestureDetector(
-                  onTap: () => controller.openPhotographerProfile(
-                      context, searched.photographer!.id, true),
-                  child: PhotographerCardWeb(
-                    onBookmark: () async {
-                      bool? isBookmarked = await controller.bookmarkUser(
-                          controller.pagingController1.value.itemList![index]
-                              .photographer!.id);
-                      if (isBookmarked == true) {
-                        searched.isBookmarked = !searched.isBookmarked!;
-                        controller.pagingController1.refresh();
-                      }
-                    },
-                    user: controller.pagingController1.value.itemList![index],
-                  ));
-            })),
-      );
+  Widget photographerTab(context) => Obx(() => Container(
+        width: MediaQuery.of(context).size.width,
+        height: MediaQuery.of(context).size.height * 0.7,
+        child: RawScrollbar(
+          thumbColor: ColorConsts.kCardsColor,
+          radius: Radius.circular(20),
+          thumbVisibility: true,
+          controller: yourScrollController,
+          thickness: 10,
+          trackVisibility: true,
+          child: PagedGridView<int, SearchedUserModel>(
+              pagingController: controller.pagingController1.value,
+              scrollController: yourScrollController,
+              padding: const EdgeInsets.symmetric(
+                vertical: 10.0,
+                horizontal: 60,
+              ),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: MediaQuery.of(context).size.width > 900
+                    ? 3
+                    : 2, // Adjust the number of items per row
+                mainAxisSpacing: 30.0,
+                crossAxisSpacing: 30.0,
+                childAspectRatio: 447 / 337, // Adjust to control the card size
+              ),
+              builderDelegate: PagedChildBuilderDelegate<SearchedUserModel>(
+                  noItemsFoundIndicatorBuilder: (context) {
+                controller.pagingController1.value.refresh();
+                return UserCardLazyLoading.web();
+              }, firstPageProgressIndicatorBuilder: (context) {
+                return UserCardLazyLoading.web();
+              }, firstPageErrorIndicatorBuilder: (context) {
+                return UserCardLazyLoading.web();
+              }, itemBuilder: (context, searched, index) {
+                return GestureDetector(
+                    onTap: () => controller.openPhotographerProfile(
+                        context, searched.photographer!.id, true),
+                    child: PhotographerCardWeb(
+                      onBookmark: () async {
+                        bool? isBookmarked = await controller.bookmarkUser(
+                            controller.pagingController1.value.itemList![index]
+                                .photographer!.id);
+                        if (isBookmarked == true) {
+                          searched.isBookmarked = !searched.isBookmarked!;
+                          controller.pagingController1.refresh();
+                        }
+                      },
+                      user: controller.pagingController1.value.itemList![index],
+                    ));
+              })),
+        ),
+      ));
 }
