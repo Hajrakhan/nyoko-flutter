@@ -26,6 +26,8 @@ class AppRoutes {
 
   static const homeScreenPhotographer = 'dashboard';
   static const dashbaordScreen = 'dashboardScreen';
+  static const dashbaordScreenWeb = 'dashboardScreenWeb';
+
 
   static const exploreScreen = 'explore';
   static const homeScreenUser = 'home';
