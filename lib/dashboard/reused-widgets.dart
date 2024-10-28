@@ -140,41 +140,46 @@ class DashboardReusedWidgets {
               children: [
                 Row(
                   children: [
-                    cardContainer(
-                      isWeb: true,
-                      title: 'Profile',
-                      svgIcon: dashboardCOntroller
-                                  .dashbaordData.value!.profileCompletion ==
-                              100
-                          ? AppIcons.dashboardComplete
-                          : AppIcons.dashboardInComplete,
-                      text: dashboardCOntroller
-                                  .dashbaordData.value!.profileCompletion !=
-                              null
-                          ? dashboardCOntroller
+                    Container(
+                        width: MediaQuery.of(context).size.width * 0.14,
+                        height: 220,
+                        child: cardContainer(
+                          isWeb: true,
+                          title: 'Profile',
+                          svgIcon: dashboardCOntroller
                                       .dashbaordData.value!.profileCompletion ==
                                   100
-                              ? "Published"
-                              : "Unpublished"
-                          : 'Unpublished',
-                      onTap: () async {
-                        if (dashboardCOntroller
-                                .dashbaordData.value!.profileCompletion ==
-                            100) {
-                          Get.delete<ProfileController>();
+                              ? AppIcons.dashboardComplete
+                              : AppIcons.dashboardInComplete,
+                          text: dashboardCOntroller
+                                      .dashbaordData.value!.profileCompletion !=
+                                  null
+                              ? dashboardCOntroller.dashbaordData.value!
+                                          .profileCompletion ==
+                                      100
+                                  ? "Published"
+                                  : "Unpublished"
+                              : 'Unpublished',
+                          onTap: () async {
+                            if (dashboardCOntroller
+                                    .dashbaordData.value!.profileCompletion ==
+                                100) {
+                              Get.delete<ProfileController>();
 
-                          await PersistentNavBarNavigator.pushNewScreen(context,
-                              screen: ProfileScreen(
-                                currentIndex: 0,
-                              ));
-                          dashboardCOntroller.getDashboardData();
-                        } else {
-                          await PersistentNavBarNavigator.pushNewScreen(context,
-                              screen: const ChecklistScreen());
-                          dashboardCOntroller.getDashboardData();
-                        }
-                      },
-                    ),
+                              await PersistentNavBarNavigator.pushNewScreen(
+                                  context,
+                                  screen: ProfileScreen(
+                                    currentIndex: 0,
+                                  ));
+                              dashboardCOntroller.getDashboardData();
+                            } else {
+                              await PersistentNavBarNavigator.pushNewScreen(
+                                  context,
+                                  screen: const ChecklistScreen());
+                              dashboardCOntroller.getDashboardData();
+                            }
+                          },
+                        )),
                     cardContainer(
                       isWeb: true,
                       title: 'Rank',
