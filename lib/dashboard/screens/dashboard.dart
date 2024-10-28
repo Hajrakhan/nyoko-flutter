@@ -32,7 +32,7 @@ class DashboardScreen extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(
                     horizontal: AlignmentConstants.horizontalPadding),
                 child: Column(children: [
-                  DashboardReusedWidgets().topGridDesktop(context),
+                  DashboardReusedWidgets().topGridApp(context),
                   DashboardReusedWidgets().listDashboardDesktop2(),
                   Container(
                     height: 1,
