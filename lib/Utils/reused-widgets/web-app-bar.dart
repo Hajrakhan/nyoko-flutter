@@ -16,7 +16,9 @@ import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/becomeaph/become-photographer-web.dart';
 import 'package:nyoko/becomeaph/widgets/message.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
+import 'package:nyoko/models/dashboard-data.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
@@ -77,6 +79,12 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                       PhotoshootController photoshootController = Get.find();
                       photoshootController.getBookingsBe();
                       GoRouter.of(context).push('/${AppRoutes.bookingsWeb}');
+                    }, 1),
+                    actionButton('Home', () {
+                      DashboardController photoshootController = Get.find();
+                      photoshootController.getDashboardData();
+                      GoRouter.of(context)
+                          .push('/${AppRoutes.dashbaordScreen}');
                     }, 1),
                     actionButton('Notifications', () {
                       GoRouter.of(context)
