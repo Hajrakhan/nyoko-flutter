@@ -21,13 +21,14 @@ import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class DashboardWebScreen extends StatelessWidget {
   DashboardWebScreen({super.key});
-  DashboardController dashboardCOntroller = Get.find();
+  DashboardController dashboardCOntroller = Get.put(DashboardController());
   final yourScrollController = ScrollController();
 
   PhotoshootController photoshootController = Get.find();
 
   @override
   Widget build(BuildContext context) {
+    dashboardCOntroller.getDashboardData();
     return Scaffold(
         backgroundColor: ColorConsts.kBackgroundColor,
         appBar: MyAppBar(),
