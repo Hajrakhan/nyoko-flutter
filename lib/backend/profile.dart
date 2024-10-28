@@ -345,7 +345,7 @@ class Profile {
   static Future<DashbaordData?> getDashboardData() async {
     try {
       final response =
-          await ApiWrapper.get('/user/dashboard', isauthenticated: true);
+          await ApiWrapper.get('/user/dashboard/', isauthenticated: true);
       DashbaordData dashbaordData = dashbaordDataFromJson(response.body);
       return dashbaordData;
     } catch (e) {
