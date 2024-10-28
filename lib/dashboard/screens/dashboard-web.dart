@@ -52,8 +52,11 @@ class DashboardWebScreen extends StatelessWidget {
                         margin: const EdgeInsets.only(top: 40),
                         child: Column(
                           children: [
-                            DashboardReusedWidgets().topGridWeb(
-                              context,
+                            Container(
+                              width: MediaQuery.of(context).size.width * 0.8,
+                              child: DashboardReusedWidgets().topGridWeb(
+                                context,
+                              ),
                             ),
                             const Padding(
                               padding: EdgeInsets.only(top: 20, bottom: 20),

@@ -39,112 +39,10 @@ class DashboardReusedWidgets {
               children: [
                 Row(
                   children: [
-                    cardContainer(
-                      isWeb: isWeb,
-                      title: 'Profile',
-                      svgIcon: dashboardCOntroller
-                                  .dashbaordData.value!.profileCompletion ==
-                              100
-                          ? AppIcons.dashboardComplete
-                          : AppIcons.dashboardInComplete,
-                      text: dashboardCOntroller
-                                  .dashbaordData.value!.profileCompletion !=
-                              null
-                          ? dashboardCOntroller
-                                      .dashbaordData.value!.profileCompletion ==
-                                  100
-                              ? "Published"
-                              : "Unpublished"
-                          : 'Unpublished',
-                      onTap: () async {
-                        if (dashboardCOntroller
-                                .dashbaordData.value!.profileCompletion ==
-                            100) {
-                          Get.delete<ProfileController>();
-
-                          await PersistentNavBarNavigator.pushNewScreen(context,
-                              screen: ProfileScreen(
-                                currentIndex: 0,
-                              ));
-                          dashboardCOntroller.getDashboardData();
-                        } else {
-                          await PersistentNavBarNavigator.pushNewScreen(context,
-                              screen: const ChecklistScreen());
-                          dashboardCOntroller.getDashboardData();
-                        }
-                      },
-                    ),
                     Expanded(
-                      flex: isWeb ? 2 : 1,
-                      child: SizedBox(),
-                    ),
-                    cardContainer(
-                      isWeb: isWeb,
-                      title: 'Rank',
-                      svgIcon: 'assets/icons/dashboard_rank.svg',
-                      text: dashboardCOntroller.dashbaordData.value!.ranking !=
-                              null
-                          ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
-                          : '0',
-                      onTap: () async {
-                        await PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: LeaderBoardScreen());
-                        dashboardCOntroller.getDashboardData();
-                      },
-                    ),
-                    Expanded(
-                      flex: isWeb ? 2 : 1,
-                      child: SizedBox(),
-                    ),
-                    cardContainer(
-                      isWeb: isWeb,
-                      title: 'Packages',
-                      svgIcon: 'assets/icons/dashboard_box.svg',
-                      text: dashboardCOntroller.dashbaordData.value!.packages !=
-                              null
-                          ? dashboardCOntroller.dashbaordData.value!.packages!
-                              .toString()
-                          : "",
-                      onTap: () async {
-                        Get.delete<PackagesController>();
-                        PackagesController packagesController =
-                            Get.put(PackagesController());
-                        packagesController.getPackages();
-                        await PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: PackagesScreen());
-                        dashboardCOntroller.getDashboardData();
-                      },
-                    )
-                  ],
-                ),
-              ],
-            ),
-          ));
-  }
-
-  Widget topGridWeb(context, {bool isWeb = false}) {
-    DashboardController dashboardCOntroller = Get.find();
-
-    return Obx(() => dashboardCOntroller.isLoading.value == true
-        ? Row(
-            children: [
-              shimmerLoaderTopGrid(),
-              shimmerLoaderTopGrid(),
-              shimmerLoaderTopGrid()
-            ],
-          )
-        : Container(
-            padding: const EdgeInsets.symmetric(
-                vertical: AlignmentConstants.spaceBetweenCards),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    Container(
-                        width: MediaQuery.of(context).size.width * 0.14,
-                        height: 220,
+                        flex: isWeb ? 15 : 20,
                         child: cardContainer(
-                          isWeb: true,
+                          isWeb: isWeb,
                           title: 'Profile',
                           svgIcon: dashboardCOntroller
                                       .dashbaordData.value!.profileCompletion ==
@@ -180,39 +78,154 @@ class DashboardReusedWidgets {
                             }
                           },
                         )),
-                    cardContainer(
-                      isWeb: true,
-                      title: 'Rank',
-                      svgIcon: 'assets/icons/dashboard_rank.svg',
-                      text: dashboardCOntroller.dashbaordData.value!.ranking !=
-                              null
-                          ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
-                          : '0',
-                      onTap: () async {
-                        await PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: LeaderBoardScreen());
-                        dashboardCOntroller.getDashboardData();
-                      },
+                    Expanded(
+                      flex: isWeb ? 2 : 1,
+                      child: SizedBox(),
                     ),
-                    cardContainer(
-                      isWeb: true,
-                      title: 'Packages',
-                      svgIcon: 'assets/icons/dashboard_box.svg',
-                      text: dashboardCOntroller.dashbaordData.value!.packages !=
-                              null
-                          ? dashboardCOntroller.dashbaordData.value!.packages!
-                              .toString()
-                          : "",
-                      onTap: () async {
-                        Get.delete<PackagesController>();
-                        PackagesController packagesController =
-                            Get.put(PackagesController());
-                        packagesController.getPackages();
-                        await PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: PackagesScreen());
-                        dashboardCOntroller.getDashboardData();
-                      },
+                    Expanded(
+                      flex: isWeb ? 15 : 20,
+                      child: cardContainer(
+                        isWeb: isWeb,
+                        title: 'Rank',
+                        svgIcon: 'assets/icons/dashboard_rank.svg',
+                        text: dashboardCOntroller
+                                    .dashbaordData.value!.ranking !=
+                                null
+                            ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
+                            : '0',
+                        onTap: () async {
+                          await PersistentNavBarNavigator.pushNewScreen(context,
+                              screen: LeaderBoardScreen());
+                          dashboardCOntroller.getDashboardData();
+                        },
+                      ),
+                    ),
+                    Expanded(
+                      flex: isWeb ? 2 : 1,
+                      child: SizedBox(),
+                    ),
+                    Expanded(
+                        flex: isWeb ? 15 : 20,
+                        child: cardContainer(
+                          isWeb: isWeb,
+                          title: 'Packages',
+                          svgIcon: 'assets/icons/dashboard_box.svg',
+                          text: dashboardCOntroller
+                                      .dashbaordData.value!.packages !=
+                                  null
+                              ? dashboardCOntroller
+                                  .dashbaordData.value!.packages!
+                                  .toString()
+                              : "",
+                          onTap: () async {
+                            Get.delete<PackagesController>();
+                            PackagesController packagesController =
+                                Get.put(PackagesController());
+                            packagesController.getPackages();
+                            await PersistentNavBarNavigator.pushNewScreen(
+                                context,
+                                screen: PackagesScreen());
+                            dashboardCOntroller.getDashboardData();
+                          },
+                        ))
+                  ],
+                ),
+              ],
+            ),
+          ));
+  }
+
+  Widget topGridWeb(context, {bool isWeb = false}) {
+    DashboardController dashboardCOntroller = Get.find();
+
+    return Obx(() => dashboardCOntroller.isLoading.value == true
+        ? Row(
+            children: [
+              shimmerLoaderTopGrid(),
+              shimmerLoaderTopGrid(),
+              shimmerLoaderTopGrid()
+            ],
+          )
+        : Container(
+            padding: const EdgeInsets.symmetric(
+                vertical: AlignmentConstants.spaceBetweenCards),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      width: MediaQuery.of(context).size.width * 0.14,
+                      child: cardContainer(
+                        isWeb: true,
+                        title: 'Profile',
+                        svgIcon: dashboardCOntroller
+                                    .dashbaordData.value!.profileCompletion ==
+                                100
+                            ? AppIcons.dashboardComplete
+                            : AppIcons.dashboardInComplete,
+                        text: dashboardCOntroller
+                                    .dashbaordData.value!.profileCompletion !=
+                                null
+                            ? dashboardCOntroller.dashbaordData.value!
+                                        .profileCompletion ==
+                                    100
+                                ? "Published"
+                                : "Unpublished"
+                            : 'Unpublished',
+                        onTap: () async {
+                          if (dashboardCOntroller
+                                  .dashbaordData.value!.profileCompletion ==
+                              100) {
+                            Get.delete<ProfileController>();
+
+                            await PersistentNavBarNavigator.pushNewScreen(
+                                context,
+                                screen: ProfileScreen(
+                                  currentIndex: 0,
+                                ));
+                            dashboardCOntroller.getDashboardData();
+                          } else {
+                            await PersistentNavBarNavigator.pushNewScreen(
+                                context,
+                                screen: const ChecklistScreen());
+                            dashboardCOntroller.getDashboardData();
+                          }
+                        },
+                      ),
                     )
+                    //  cardContainer(
+                    //   isWeb: true,
+                    //   title: 'Rank',
+                    //   svgIcon: 'assets/icons/dashboard_rank.svg',
+                    //   text: dashboardCOntroller.dashbaordData.value!.ranking !=
+                    //           null
+                    //       ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
+                    //       : '0',
+                    //   onTap: () async {
+                    //     await PersistentNavBarNavigator.pushNewScreen(context,
+                    //         screen: LeaderBoardScreen());
+                    //     dashboardCOntroller.getDashboardData();
+                    //   },
+                    // ),
+                    // cardContainer(
+                    //   isWeb: true,
+                    //   title: 'Packages',
+                    //   svgIcon: 'assets/icons/dashboard_box.svg',
+                    //   text: dashboardCOntroller.dashbaordData.value!.packages !=
+                    //           null
+                    //       ? dashboardCOntroller.dashbaordData.value!.packages!
+                    //           .toString()
+                    //       : "",
+                    //   onTap: () async {
+                    //     Get.delete<PackagesController>();
+                    //     PackagesController packagesController =
+                    //         Get.put(PackagesController());
+                    //     packagesController.getPackages();
+                    //     await PersistentNavBarNavigator.pushNewScreen(context,
+                    //         screen: PackagesScreen());
+                    //     dashboardCOntroller.getDashboardData();
+                    //   },
+                    // )
                   ],
                 ),
               ],
@@ -497,65 +510,62 @@ class DashboardReusedWidgets {
       String? svgIcon,
       IconData? icon,
       String? text}) {
-    return Expanded(
-      flex: isWeb ? 15 : 20,
-      child: GestureDetector(
-        onTap: () => onTap!(),
-        child: Container(
-          decoration: BoxDecoration(
+    return GestureDetector(
+      onTap: () => onTap!(),
+      child: Container(
+        decoration: BoxDecoration(
+          color: ColorConsts.kCardsColor,
+          borderRadius: const BorderRadius.all(
+            Radius.circular(7),
+          ),
+          border: Border.all(
             color: ColorConsts.kCardsColor,
-            borderRadius: const BorderRadius.all(
-              Radius.circular(7),
-            ),
-            border: Border.all(
-              color: ColorConsts.kCardsColor,
-              width: 0,
-            ),
+            width: 0,
           ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              SizedBox(
-                height: isWeb ? 25 : 20,
-              ),
-              FittedBox(
-                  fit: BoxFit.fitWidth,
-                  child: Text(
-                    title!,
-                    style: isWeb
-                        ? WebStyles.h20Bold()
-                        : AppStyles.mediumSemiBoldBody(),
-                  )),
-              SizedBox(
-                height: isWeb ? 25 : 20,
-              ),
-              svgIcon != null
-                  ? SvgPicture.asset(
-                      svgIcon,
-                      height: isWeb ? 40 : 32,
-                    )
-                  : Icon(
-                      icon!,
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                      size: 32,
-                    ),
-              SizedBox(
-                height: isWeb ? 25 : 20,
-              ),
-              Text(text!,
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SizedBox(
+              height: isWeb ? 25 : 20,
+            ),
+            FittedBox(
+                fit: BoxFit.fitWidth,
+                child: Text(
+                  title!,
                   style: isWeb
-                      ? WebStyles.h20(
-                          color: ColorConsts.kBodyTextColor,
-                        )
-                      : AppStyles.smallBody(
-                          ColorConsts.kHeadingsAndLogosColor,
-                        )),
-              SizedBox(
-                height: isWeb ? 25 : 20,
-              ),
-            ],
-          ),
+                      ? WebStyles.h20Bold()
+                      : AppStyles.mediumSemiBoldBody(),
+                )),
+            SizedBox(
+              height: isWeb ? 25 : 20,
+            ),
+            svgIcon != null
+                ? SvgPicture.asset(
+                    svgIcon,
+                    height: isWeb ? 40 : 32,
+                  )
+                : Icon(
+                    icon!,
+                    color: ColorConsts.kHeadingsAndLogosColor,
+                    size: 32,
+                  ),
+            SizedBox(
+              height: isWeb ? 25 : 20,
+            ),
+            Text(text!,
+                style: isWeb
+                    ? WebStyles.h20(
+                        color: ColorConsts.kBodyTextColor,
+                      )
+                    : AppStyles.smallBody(
+                        ColorConsts.kHeadingsAndLogosColor,
+                      )),
+            SizedBox(
+              height: isWeb ? 25 : 20,
+            ),
+          ],
         ),
       ),
     );
