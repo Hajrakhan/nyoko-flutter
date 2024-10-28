@@ -40,155 +40,155 @@ class DashboardWebScreen extends StatelessWidget {
           thickness: 10,
           trackVisibility: true,
           child: SingleChildScrollView(
-            controller: yourScrollController,
-            child: Center(
-                child: Container(
-                    alignment: Alignment.center,
-                    padding: EdgeInsets.symmetric(
-                        horizontal: AlignmentConstants.getHorizontalPaddingWeb(
-                            context)),
-                    child: Obx(() => Container(
-                          margin: const EdgeInsets.only(top: 40),
-                          child: Column(
-                            children: [
-                              DashboardReusedWidgets().topGridWeb(
-                                context,
+              controller: yourScrollController,
+              child: Center(
+                  child: Container(
+                      alignment: Alignment.center,
+                      padding: EdgeInsets.symmetric(
+                          horizontal:
+                              AlignmentConstants.getHorizontalPaddingWeb(
+                                  context)),
+                      child: Container(
+                        margin: const EdgeInsets.only(top: 40),
+                        child: Column(
+                          children: [
+                            DashboardReusedWidgets().topGridWeb(
+                              context,
+                            ),
+                            const Padding(
+                              padding: EdgeInsets.only(top: 20, bottom: 20),
+                              child: const Divider(
+                                color: ColorConsts.kCardsColor,
+                                thickness: 1,
+                                height: 0,
                               ),
-                              const Padding(
-                                padding: EdgeInsets.only(top: 20, bottom: 20),
-                                child: const Divider(
-                                  color: ColorConsts.kCardsColor,
-                                  thickness: 1,
-                                  height: 0,
-                                ),
-                              ),
-                              photoshootController.isLoading.value == true
-                                  ? ListView.builder(
-                                      itemCount: 3,
-                                      padding: EdgeInsets.zero,
-                                      shrinkWrap: true,
-                                      physics:
-                                          const NeverScrollableScrollPhysics(),
-                                      itemBuilder: (context, index) {
-                                        return const ShimmerBookingCard();
-                                      },
-                                    )
-                                  : Column(
-                                      children: [
-                                        DashboardReusedWidgets()
-                                            .pendinReqBarDesktop(
-                                                context,
-                                                photoshootController
-                                                    .pendingBookings.length
-                                                    .toString(),
-                                                true),
-                                        SizedBox(
-                                          height: 20,
-                                        ),
-                                        photoshootController
-                                                .pendingBookings.isEmpty
-                                            ? NoPhotoshoot(index: 1)
-                                            : GridView.builder(
-                                                gridDelegate:
-                                                    SliverGridDelegateWithFixedCrossAxisCount(
-                                                        mainAxisSpacing: 15,
-                                                        crossAxisSpacing: 15,
-                                                        crossAxisCount: 3,
-                                                        childAspectRatio:
-                                                            (MediaQuery.of(context)
-                                                                        .size
-                                                                        .width *
-                                                                    0.64) /
-                                                                2 /
-                                                                280),
-                                                shrinkWrap: true,
-                                                physics:
-                                                    const NeverScrollableScrollPhysics(),
-                                                itemCount: photoshootController
-                                                    .pendingBookings.length,
-                                                padding: EdgeInsets.zero,
-                                                itemBuilder: (context, index) {
-                                                  return RequestCardWeb(
-                                                    booking: photoshootController
-                                                        .pendingBookings[index],
-                                                    name: photoshootController
-                                                                .pendingBookings[
-                                                                    index]
-                                                                .user !=
-                                                            null
-                                                        ? '${photoshootController.pendingBookings[index].user!.firstName}  ${photoshootController.pendingBookings[index].user!.lastName}'
-                                                        : "",
-                                                    location: photoshootController
-                                                                .pendingBookings[
-                                                                    index]
-                                                                .bookingLocation ==
-                                                            ''
-                                                        ? 'No location'
-                                                        : '${photoshootController.pendingBookings[index].bookingLocation}',
-                                                    totalPrices:
-                                                        '${photoshootController.pendingBookings[index].priceindigit}',
-                                                    avatar: photoshootController
-                                                                .pendingBookings[
-                                                                    index]
-                                                                .user ==
-                                                            null
-                                                        ? "https://via.placeholder.com/150"
-                                                        : photoshootController
-                                                                .pendingBookings[
-                                                                    index]
-                                                                .user!
-                                                                .profilePhoto ??
-                                                            'https://via.placeholder.com/150',
-                                                    time: CommonFunctions
-                                                        .formatTime(
-                                                            photoshootController
-                                                                .pendingBookings[
-                                                                    index]
-                                                                .startDate!
-                                                                .hour,
-                                                            photoshootController
-                                                                .pendingBookings[
-                                                                    index]
-                                                                .startDate!
-                                                                .minute),
-                                                    date: DateFormat(
-                                                            'dd-MM-yyyy')
-                                                        .format(
-                                                            photoshootController
-                                                                .pendingBookings[
-                                                                    index]
-                                                                .startDate!),
-                                                    message:
-                                                        photoshootController
-                                                            .pendingBookings[
-                                                                index]
-                                                            .about!,
-                                                    price: photoshootController
-                                                            .pendingBookings[
-                                                                index]
-                                                            .price ??
-                                                        "",
-                                                    isPhotographer:
-                                                        ProfileController()
-                                                            .isVerifiedPhotographer,
-                                                    status: photoshootController
-                                                        .pendingBookings[index]
-                                                        .bookingStatus
-                                                        ?.name,
-                                                    bookingItem:
-                                                        photoshootController
-                                                            .pendingBookings[
-                                                                index]
-                                                            .bookingItemId,
-                                                  );
-                                                },
-                                              ),
-                                      ],
-                                    )
-                            ],
-                          ),
-                        )))),
-          ),
+                            ),
+                            // photoshootController.isLoading.value == true
+                            //     ? ListView.builder(
+                            //         itemCount: 3,
+                            //         padding: EdgeInsets.zero,
+                            //         shrinkWrap: true,
+                            //         physics:
+                            //             const NeverScrollableScrollPhysics(),
+                            //         itemBuilder: (context, index) {
+                            //           return const ShimmerBookingCard();
+                            //         },
+                            //       )
+                            //     : Column(
+                            //         children: [
+                            //           DashboardReusedWidgets()
+                            //               .pendinReqBarDesktop(
+                            //                   context,
+                            //                   photoshootController
+                            //                       .pendingBookings.length
+                            //                       .toString(),
+                            //                   true),
+                            //           SizedBox(
+                            //             height: 20,
+                            //           ),
+                            //           photoshootController
+                            //                   .pendingBookings.isEmpty
+                            //               ? NoPhotoshoot(index: 1)
+                            //               : GridView.builder(
+                            //                   gridDelegate:
+                            //                       SliverGridDelegateWithFixedCrossAxisCount(
+                            //                           mainAxisSpacing: 15,
+                            //                           crossAxisSpacing: 15,
+                            //                           crossAxisCount: 3,
+                            //                           childAspectRatio:
+                            //                               (MediaQuery.of(context)
+                            //                                           .size
+                            //                                           .width *
+                            //                                       0.64) /
+                            //                                   2 /
+                            //                                   280),
+                            //                   shrinkWrap: true,
+                            //                   physics:
+                            //                       const NeverScrollableScrollPhysics(),
+                            //                   itemCount: photoshootController
+                            //                       .pendingBookings.length,
+                            //                   padding: EdgeInsets.zero,
+                            //                   itemBuilder: (context, index) {
+                            //                     return RequestCardWeb(
+                            //                       booking: photoshootController
+                            //                           .pendingBookings[index],
+                            //                       name: photoshootController
+                            //                                   .pendingBookings[
+                            //                                       index]
+                            //                                   .user !=
+                            //                               null
+                            //                           ? '${photoshootController.pendingBookings[index].user!.firstName}  ${photoshootController.pendingBookings[index].user!.lastName}'
+                            //                           : "",
+                            //                       location: photoshootController
+                            //                                   .pendingBookings[
+                            //                                       index]
+                            //                                   .bookingLocation ==
+                            //                               ''
+                            //                           ? 'No location'
+                            //                           : '${photoshootController.pendingBookings[index].bookingLocation}',
+                            //                       totalPrices:
+                            //                           '${photoshootController.pendingBookings[index].priceindigit}',
+                            //                       avatar: photoshootController
+                            //                                   .pendingBookings[
+                            //                                       index]
+                            //                                   .user ==
+                            //                               null
+                            //                           ? "https://via.placeholder.com/150"
+                            //                           : photoshootController
+                            //                                   .pendingBookings[
+                            //                                       index]
+                            //                                   .user!
+                            //                                   .profilePhoto ??
+                            //                               'https://via.placeholder.com/150',
+                            //                       time: CommonFunctions
+                            //                           .formatTime(
+                            //                               photoshootController
+                            //                                   .pendingBookings[
+                            //                                       index]
+                            //                                   .startDate!
+                            //                                   .hour,
+                            //                               photoshootController
+                            //                                   .pendingBookings[
+                            //                                       index]
+                            //                                   .startDate!
+                            //                                   .minute),
+                            //                       date: DateFormat(
+                            //                               'dd-MM-yyyy')
+                            //                           .format(
+                            //                               photoshootController
+                            //                                   .pendingBookings[
+                            //                                       index]
+                            //                                   .startDate!),
+                            //                       message:
+                            //                           photoshootController
+                            //                               .pendingBookings[
+                            //                                   index]
+                            //                               .about!,
+                            //                       price: photoshootController
+                            //                               .pendingBookings[
+                            //                                   index]
+                            //                               .price ??
+                            //                           "",
+                            //                       isPhotographer:
+                            //                           ProfileController()
+                            //                               .isVerifiedPhotographer,
+                            //                       status: photoshootController
+                            //                           .pendingBookings[index]
+                            //                           .bookingStatus
+                            //                           ?.name,
+                            //                       bookingItem:
+                            //                           photoshootController
+                            //                               .pendingBookings[
+                            //                                   index]
+                            //                               .bookingItemId,
+                            //                     );
+                            //                   },
+                            //                 ),
+                            //         ],
+                            //       )
+                          ],
+                        ),
+                      )))),
         ));
   }
 
