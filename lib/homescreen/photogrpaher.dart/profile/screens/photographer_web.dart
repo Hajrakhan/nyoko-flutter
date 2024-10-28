@@ -658,7 +658,7 @@ class PhotographerProfileWeb extends StatelessWidget {
                                 "The user has been blocked", true, context);
                             if (ProfileController().isVerifiedPhotographer) {
                               GoRouter.of(context)
-                                  .replace('/${AppRoutes.dashbaordScreen}');
+                                  .replace('/${AppRoutes.dashbaordScreenWeb}');
                             } else {
                               GoRouter.of(context)
                                   .replace('/${AppRoutes.homeScreenWeb}');
@@ -798,7 +798,7 @@ class PhotographerProfileWeb extends StatelessWidget {
                                       if (ProfileController()
                                           .isVerifiedPhotographer) {
                                         GoRouter.of(context).replace(
-                                            '/${AppRoutes.dashbaordScreen}');
+                                            '/${AppRoutes.dashbaordScreenWeb}');
                                       } else {
                                         GoRouter.of(context).replace(
                                             '/${AppRoutes.homeScreenWeb}');

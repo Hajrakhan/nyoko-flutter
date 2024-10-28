@@ -96,7 +96,7 @@ class SettingController extends GetxController {
                         isSelected.value = 0;
                         if (ProfileController().isVerifiedPhotographer) {
                           GoRouter.of(context)
-                              .replace('/${AppRoutes.dashbaordScreen}');
+                              .replace('/${AppRoutes.dashbaordScreenWeb}');
                         } else {
                           GoRouter.of(context)
                               .replace('/${AppRoutes.homeScreenWeb}');
@@ -166,7 +166,7 @@ class SettingController extends GetxController {
                             isSelected.value = 0;
                             if (ProfileController().isVerifiedPhotographer) {
                               GoRouter.of(context)
-                                  .replace('/${AppRoutes.dashbaordScreen}');
+                                  .replace('/${AppRoutes.dashbaordScreenWeb}');
                             } else {
                               GoRouter.of(context)
                                   .replace('/${AppRoutes.homeScreenWeb}');
@@ -244,7 +244,7 @@ class SettingController extends GetxController {
         if (value == "user") {
           GoRouter.of(context).replace('/${AppRoutes.homeScreenWeb}');
         } else {
-          GoRouter.of(context).replace('/${AppRoutes.dashbaordScreen}');
+          GoRouter.of(context).replace('/${AppRoutes.dashbaordScreenWeb}');
         }
 
         // PersistentNavBarNavigator.pushNewScreen(context,

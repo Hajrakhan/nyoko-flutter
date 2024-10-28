@@ -4,19 +4,10 @@ import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
-import 'package:nyoko/becomeaph/become-photographer-web.dart';
+import 'package:nyoko/dashboard/screens/dashboard-web.dart';
 import 'package:nyoko/dashboard/screens/dashboard.dart';
 import 'package:nyoko/homescreen/screens/web_home_screeb.dart';
-import 'package:nyoko/notifications/screens/chats_screen-web.dart';
-import 'package:nyoko/packages/packages-controller.dart';
-import 'package:nyoko/packages/screens/packages-screen.dart';
-import 'package:nyoko/settings/account_settings/account-web.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/settings/profile/profile-screen-web.dart';
-import 'package:nyoko/settings/screens/feedback.dart';
-import 'package:nyoko/settings/screens/privacypolicy.dart';
-import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
-import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 
@@ -61,7 +52,7 @@ class _SplashScreenState extends State<SplashScreen> {
               return LayoutBuilder(builder: (context, constraints) {
                 if (constraints.maxWidth > 600) {
                   if (ProfileController().isVerifiedPhotographer) {
-                    return DashboardScreen();
+                    return DashboardWebScreen();
                   } else {
                     return HomeScreenWeb();
                   }

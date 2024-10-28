@@ -55,8 +55,6 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                     onTap: () {
                       settingController.isSelected.value = 0;
                       if (showButtons == false) {
-                        // GoRouter.of(context)
-                        //     .replace('/${AppRoutes.loginScreen}');
                       } else if (ProfileController().isVerifiedPhotographer) {
                         GoRouter.of(context).pushReplacement(
                             '/${AppRoutes.dashbaordScreenWeb}');
@@ -80,16 +78,24 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                       photoshootController.getBookingsBe();
                       GoRouter.of(context).push('/${AppRoutes.bookingsWeb}');
                     }, 1),
-                    actionButton('Home', () {
-                      DashboardController photoshootController = Get.find();
+                    actionButton('Home-app', () {
+                      DashboardController photoshootController =
+                          Get.put(DashboardController());
+                      photoshootController.getDashboardData();
+                      GoRouter.of(context)
+                          .push('/${AppRoutes.dashbaordScreenWeb}');
+                    }, 1),
+                    actionButton('Home-web', () {
+                      DashboardController photoshootController =
+                          Get.put(DashboardController());
                       photoshootController.getDashboardData();
                       GoRouter.of(context)
                           .push('/${AppRoutes.dashbaordScreen}');
                     }, 1),
-                    actionButton('Notifications', () {
-                      GoRouter.of(context)
-                          .push('/${AppRoutes.notificationUser}');
-                    }, 2),
+                    // actionButton('Notifications', () {
+                    //   GoRouter.of(context)
+                    //       .push('/${AppRoutes.notificationUser}');
+                    // }, 2),
                     actionButton('Inbox', () {
                       Get.delete<MessagingController>();
                       Get.delete<ChatControllerGetx>();
