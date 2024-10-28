@@ -144,63 +144,99 @@ class DashboardReusedWidgets {
               children: [
                 Row(
                   children: [
-                    Container(
-                      width: width,
-                      height: height,
-                      child: DashboardReusedWidgets().cardContainer(
-                        isWeb: true,
-                        title: 'Profile',
-                        svgIcon: dashboardCOntroller
-                                    .dashbaordData.value!.profileCompletion ==
-                                100
-                            ? AppIcons.dashboardComplete
-                            : AppIcons.dashboardInComplete,
-                        text: dashboardCOntroller
-                                    .dashbaordData.value!.profileCompletion !=
-                                null
-                            ? dashboardCOntroller.dashbaordData.value!
-                                        .profileCompletion ==
-                                    100
-                                ? "Published"
-                                : "Unpublished"
-                            : 'Unpublished',
-                        onTap: () async {
-                          if (dashboardCOntroller
+                    cardContainer(
+                      isWeb: true,
+                      title: 'Profile',
+                      svgIcon: dashboardCOntroller
                                   .dashbaordData.value!.profileCompletion ==
-                              100) {
-                            Get.delete<ProfileController>();
+                              100
+                          ? AppIcons.dashboardComplete
+                          : AppIcons.dashboardInComplete,
+                      text: dashboardCOntroller
+                                  .dashbaordData.value!.profileCompletion !=
+                              null
+                          ? dashboardCOntroller
+                                      .dashbaordData.value!.profileCompletion ==
+                                  100
+                              ? "Published"
+                              : "Unpublished"
+                          : 'Unpublished',
+                      onTap: () async {
+                        if (dashboardCOntroller
+                                .dashbaordData.value!.profileCompletion ==
+                            100) {
+                          Get.delete<ProfileController>();
 
-                            GoRouter.of(context)
-                                .push('/${AppRoutes.profileScreenWeb}');
-                            dashboardCOntroller.getDashboardData();
-                          } else {
-                            GoRouter.of(context)
-                                .push('/${AppRoutes.checklistScreen}');
-                            dashboardCOntroller.getDashboardData();
-                          }
-                        },
-                      ),
-                    ),
-                    spacebetween(context),
-                    SizedBox(
-                      width: width,
-                      height: height,
-                      child: DashboardReusedWidgets().cardContainer(
-                        isWeb: true,
-                        title: 'Rank',
-                        svgIcon: 'assets/icons/dashboard_rank.svg',
-                        text: dashboardCOntroller
-                                    .dashbaordData.value!.ranking !=
-                                null
-                            ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
-                            : '0',
-                        onTap: () async {
-                          GoRouter.of(context)
-                              .push('/${AppRoutes.leaderBoardScreen}');
+                          await PersistentNavBarNavigator.pushNewScreen(context,
+                              screen: ProfileScreen(
+                                currentIndex: 0,
+                              ));
                           dashboardCOntroller.getDashboardData();
-                        },
-                      ),
+                        } else {
+                          await PersistentNavBarNavigator.pushNewScreen(context,
+                              screen: const ChecklistScreen());
+                          dashboardCOntroller.getDashboardData();
+                        }
+                      },
                     ),
+                    // Container(
+                    //   width: width,
+                    //   height: height,
+                    //   child: DashboardReusedWidgets().cardContainer(
+                    //     isWeb: true,
+                    //     title: 'Profile',
+                    //     svgIcon: dashboardCOntroller
+                    //                 .dashbaordData.value!.profileCompletion ==
+                    //             100
+                    //         ? AppIcons.dashboardComplete
+                    //         : AppIcons.dashboardInComplete,
+                    //     text: dashboardCOntroller
+                    //                 .dashbaordData.value!.profileCompletion !=
+                    //             null
+                    //         ? dashboardCOntroller.dashbaordData.value!
+                    //                     .profileCompletion ==
+                    //                 100
+                    //             ? "Published"
+                    //             : "Unpublished"
+                    //         : 'Unpublished',
+                    //     onTap: () async {
+                    //       if (dashboardCOntroller
+                    //               .dashbaordData.value!.profileCompletion ==
+                    //           100) {
+                    //         Get.delete<ProfileController>();
+
+                    //         GoRouter.of(context)
+                    //             .push('/${AppRoutes.profileScreenWeb}');
+                    //         dashboardCOntroller.getDashboardData();
+                    //       } else {
+                    //         GoRouter.of(context)
+                    //             .push('/${AppRoutes.checklistScreen}');
+                    //         dashboardCOntroller.getDashboardData();
+                    //       }
+                    //     },
+                    //   ),
+                    // ),
+                    // spacebetween(context),
+                    // SizedBox(
+                    //   width: width,
+                    //   height: height,
+                    //   child: DashboardReusedWidgets().cardContainer(
+                    //     isWeb: true,
+                    //     title: 'Rank',
+                    //     svgIcon: 'assets/icons/dashboard_rank.svg',
+                    //     text: dashboardCOntroller
+                    //                 .dashbaordData.value!.ranking !=
+                    //             null
+                    //         ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
+                    //         : '0',
+                    //     onTap: () async {
+                    //       GoRouter.of(context)
+                    //           .push('/${AppRoutes.leaderBoardScreen}');
+                    //       dashboardCOntroller.getDashboardData();
+                    //     },
+                    //   ),
+                    // ),
+
                     // spacebetween(context),
                     // SizedBox(
                     //   width: width,
