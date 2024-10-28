@@ -52,8 +52,9 @@ class DashboardWebScreen extends StatelessWidget {
                         margin: const EdgeInsets.only(top: 40),
                         child: Column(
                           children: [
-                            DashboardReusedWidgets()
-                                .topGridApp(context, isWeb: true),
+                            DashboardReusedWidgets().topGridWeb(
+                              context,
+                            ),
                             const Padding(
                               padding: EdgeInsets.only(top: 20, bottom: 20),
                               child: const Divider(
@@ -62,7 +63,8 @@ class DashboardWebScreen extends StatelessWidget {
                                 height: 0,
                               ),
                             ),
-                            photoshootController.isLoading.value == true
+                            Obx(() => photoshootController.isLoading.value ==
+                                    true
                                 ? ListView.builder(
                                     itemCount: 3,
                                     padding: EdgeInsets.zero,
@@ -181,7 +183,7 @@ class DashboardWebScreen extends StatelessWidget {
                                               },
                                             ),
                                     ],
-                                  )
+                                  ))
                           ],
                         ),
                       )))),
