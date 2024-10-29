@@ -12,14 +12,11 @@ import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
-import 'package:nyoko/auth/controller/signup_controller.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/becomeaph/become-photographer-web.dart';
 import 'package:nyoko/becomeaph/widgets/message.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
-import 'package:nyoko/models/dashboard-data.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
@@ -73,7 +70,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                 const SizedBox(
                   width: 20,
                 ),
-                if (isLoggedIn == false) getButton(context)
+                if (isLoggedIn) getButton(context)
               ],
             ),
             actions: isLoggedIn == true
@@ -172,8 +169,8 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                   iconPath: AppIcons.feedbackIcon,
                                   onPressed: () {
                                     settingController.clearFeilds();
-                                    GoRouter.of(context).replace(
-                                        '/${AppRoutes.feedbackScreen}');
+                                    GoRouter.of(context)
+                                        .push('/${AppRoutes.feedbackScreen}');
                                   }),
                               const PopupMenuDivider(),
                               popupMenuItem(
@@ -181,8 +178,8 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                   iconPath: AppIcons.inviteIcon,
                                   onPressed: () {
                                     settingController.clearFeilds();
-                                    GoRouter.of(context).replace(
-                                        '/${AppRoutes.sendinviteScreen}');
+                                    GoRouter.of(context)
+                                        .push('/${AppRoutes.sendinviteScreen}');
                                   }),
                               const PopupMenuDivider(),
                               popupMenuItem(

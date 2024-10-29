@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import 'package:nyoko/Utils/consts/icons.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/loading_card.dart';
@@ -14,9 +10,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/request_card_web.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/dashboard/reused-widgets.dart';
-import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/not_found.dart';
-import 'package:shimmer/shimmer.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class DashboardWebScreen extends StatelessWidget {
@@ -34,7 +28,7 @@ class DashboardWebScreen extends StatelessWidget {
         appBar: MyAppBar(),
         body: RawScrollbar(
           thumbColor: ColorConsts.kCardsColor,
-          radius: Radius.circular(20),
+          radius: const Radius.circular(20),
           thumbVisibility: true,
           controller: yourScrollController,
           thickness: 10,
@@ -52,15 +46,12 @@ class DashboardWebScreen extends StatelessWidget {
                         margin: const EdgeInsets.only(top: 40),
                         child: Column(
                           children: [
-                            Container(
-                              width: MediaQuery.of(context).size.width * 0.8,
-                              child: DashboardReusedWidgets().topGridWeb(
-                                context,
-                              ),
+                            DashboardReusedWidgets().topGridWeb(
+                              context,
                             ),
                             const Padding(
                               padding: EdgeInsets.only(top: 20, bottom: 20),
-                              child: const Divider(
+                              child: Divider(
                                 color: ColorConsts.kCardsColor,
                                 thickness: 1,
                                 height: 0,
@@ -87,7 +78,7 @@ class DashboardWebScreen extends StatelessWidget {
                                                   .pendingBookings.length
                                                   .toString(),
                                               true),
-                                      SizedBox(
+                                      const SizedBox(
                                         height: 20,
                                       ),
                                       photoshootController

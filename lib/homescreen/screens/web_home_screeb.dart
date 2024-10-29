@@ -24,63 +24,61 @@ class HomeScreenWeb extends StatelessWidget {
         backgroundColor: ColorConsts.kBackgroundColor,
         appBar: MyAppBar(),
         body: Center(
-          child: SingleChildScrollView(
-            child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Container(
-                    alignment: Alignment.center,
-                    width: MediaQuery.of(context).size.width * 0.5,
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 30, vertical: 30),
-                    child: SearchPhotographer(
-                      isWeb: true,
-                    ),
+          child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Container(
+                  alignment: Alignment.center,
+                  width: MediaQuery.of(context).size.width * 0.5,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 25, vertical: 25),
+                  child: SearchPhotographer(
+                    isWeb: true,
                   ),
-                  photographerTab(context),
-                  // Obx(() => controller.catagories.isEmpty
-                  //     ? loading()
-                  //     : Expanded(
-                  //         flex: 9,
-                  //         child: ContainedTabBarView(
-                  //           tabs: [
-                  //             Tab(
-                  //               child: Container(
-                  //                 constraints: const BoxConstraints(
-                  //                   minWidth: 80,
-                  //                 ),
-                  //                 child: const Text(
-                  //                   "All",
-                  //                   textAlign: TextAlign.center,
-                  //                 ),
-                  //               ),
-                  //             ),
-                  //             ...controller.catagories.map((category) {
-                  //               return Expanded(
-                  //                   child: Tab(
-                  //                       child: Padding(
-                  //                 padding:
-                  //                     const EdgeInsets.symmetric(horizontal: 28.0),
-                  //                 child: Text(category.name),
-                  //               )));
-                  //             }).toList(),
-                  //           ],
-                  //           tabBarProperties: TabBarPropertiesGet.web(context),
-                  //           tabBarViewProperties: const TabBarViewProperties(
-                  //             physics: NeverScrollableScrollPhysics(),
-                  //           ),
-                  //           views: [
-                  //             photographerTab(context),
-                  //             ...controller.catagories
-                  //                 .map((category) => photographerTab(context))
-                  //                 .toList(),
-                  //           ],
-                  //         ),
+                ),
+                photographerTab(context),
+                // Obx(() => controller.catagories.isEmpty
+                //     ? loading()
+                //     : Expanded(
+                //         flex: 9,
+                //         child: ContainedTabBarView(
+                //           tabs: [
+                //             Tab(
+                //               child: Container(
+                //                 constraints: const BoxConstraints(
+                //                   minWidth: 80,
+                //                 ),
+                //                 child: const Text(
+                //                   "All",
+                //                   textAlign: TextAlign.center,
+                //                 ),
+                //               ),
+                //             ),
+                //             ...controller.catagories.map((category) {
+                //               return Expanded(
+                //                   child: Tab(
+                //                       child: Padding(
+                //                 padding:
+                //                     const EdgeInsets.symmetric(horizontal: 28.0),
+                //                 child: Text(category.name),
+                //               )));
+                //             }).toList(),
+                //           ],
+                //           tabBarProperties: TabBarPropertiesGet.web(context),
+                //           tabBarViewProperties: const TabBarViewProperties(
+                //             physics: NeverScrollableScrollPhysics(),
+                //           ),
+                //           views: [
+                //             photographerTab(context),
+                //             ...controller.catagories
+                //                 .map((category) => photographerTab(context))
+                //                 .toList(),
+                //           ],
+                //         ),
 
-                  //       ))
-                ]),
-          ),
+                //       ))
+              ]),
         ));
   }
 
@@ -129,11 +127,11 @@ class HomeScreenWeb extends StatelessWidget {
               builderDelegate: PagedChildBuilderDelegate<SearchedUserModel>(
                   noItemsFoundIndicatorBuilder: (context) {
                 controller.pagingController1.value.refresh();
-                return UserCardLazyLoading.web();
+                return UserCardLazyLoading.web(context);
               }, firstPageProgressIndicatorBuilder: (context) {
-                return UserCardLazyLoading.web();
+                return UserCardLazyLoading.web(context);
               }, firstPageErrorIndicatorBuilder: (context) {
-                return UserCardLazyLoading.web();
+                return UserCardLazyLoading.web(context);
               }, itemBuilder: (context, searched, index) {
                 return GestureDetector(
                     onTap: () => controller.openPhotographerProfile(

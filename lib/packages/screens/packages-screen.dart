@@ -38,6 +38,10 @@ class PackagesScreen extends StatelessWidget {
   }
 
   Widget web(context) {
+    var size = MediaQuery.of(context).size;
+
+    double itemHeight = 400;
+    final double itemWidth = (size.width * 0.64) / 2;
     return Scaffold(
       appBar: MyAppBar(),
       body: Padding(
@@ -100,7 +104,7 @@ class PackagesScreen extends StatelessWidget {
                                   : 2, // Adjust the number of items per row
                           mainAxisSpacing: 40.0,
                           crossAxisSpacing: 40.0,
-                          childAspectRatio: 0.77 / 0.7,
+                          childAspectRatio: (itemWidth / itemHeight),
                         ),
                         itemCount: packagesController.packages.length >= 4
                             ? packagesController.packages.length

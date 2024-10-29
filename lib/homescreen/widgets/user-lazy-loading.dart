@@ -4,9 +4,9 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:shimmer/shimmer.dart';
 
 class UserCardLazyLoading {
-  static Widget web() {
+  static Widget web(context) {
     return Container(
-      height: 800,
+      height: MediaQuery.of(context).size.height * 0.73,
       width: double.infinity,
       child: GridView.builder(
         padding: const EdgeInsets.symmetric(vertical: 30.0, horizontal: 50),

@@ -43,7 +43,7 @@ class ProfileScreenWeb extends StatelessWidget {
                     children: [
                       Expanded(
                         child: ContainedTabBarView(
-                          key: key,
+                          key: _key,
                           initialIndex: currentIndex!,
                           onChange: (index) {
                             profileController.error.value = "";

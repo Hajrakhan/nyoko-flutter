@@ -19,7 +19,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 class EditProfile extends StatelessWidget {
   final ScrollController _scrollController = ScrollController();
-  Function()? onPressed;
+  Function? onPressed;
 
   EditProfile({super.key, this.onPressed});
 
@@ -222,7 +222,6 @@ class EditProfile extends StatelessWidget {
 
                           //dob
                           GestureDetector(
-                            // Inside the GestureDetector for Date of Birth
                             onTap: () async {
                               final DateTime? picked = await showDatePicker(
                                   builder: (context, child) {
@@ -250,7 +249,6 @@ class EditProfile extends StatelessWidget {
                                 profileController.selectedDate = picked;
                               }
                             },
-
                             child: inputField(
                                 title: "Date of Birth",
                                 controller:
@@ -333,8 +331,11 @@ class EditProfile extends StatelessWidget {
                             child: ElevatedButton(
                               onPressed: () async {
                                 _scrollToTop();
-                                await profileController.editProfile(context);
-                                onPressed!();
+                                bool temp = await profileController
+                                    .editProfile(context);
+                                if (temp == true) {
+                                  onPressed!();
+                                }
                               },
                               style: ElevatedButton.styleFrom(
                                 backgroundColor:

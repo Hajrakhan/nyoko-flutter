@@ -18,7 +18,7 @@ import 'package:permission_handler/permission_handler.dart';
 class EditProfileWeb extends StatelessWidget {
   final ScrollController _scrollController = ScrollController();
   ProfileController profileController = Get.find();
-  Function()? onPressed;
+  Function? onPressed;
   EditProfileWeb({
     super.key,
     this.onPressed,
@@ -425,10 +425,12 @@ class EditProfileWeb extends StatelessWidget {
                                         onPressed: () async {
                                           _scrollToTop();
 
-                                          await profileController.editProfile(
-                                              context,
-                                              goBackToFirstTab: true);
-                                          onPressed!();
+                                          bool temp = await profileController
+                                              .editProfile(context,
+                                                  goBackToFirstTab: true);
+                                          if (temp == true) {
+                                            onPressed!();
+                                          }
                                         },
                                         style: ElevatedButton.styleFrom(
                                           backgroundColor:
