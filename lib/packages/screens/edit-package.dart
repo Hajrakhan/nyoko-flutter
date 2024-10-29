@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:nyoko/becomeaph/become-photographer-web.dart';
+import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/models/packages.dart';
+import 'package:nyoko/packages/screens/create-package.dart';
+import 'package:nyoko/packages/widgets/create-pkg-form.dart';
 import 'package:nyoko/packages/widgets/edit-package-form.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 
@@ -38,8 +41,11 @@ class EditPkgApp extends StatelessWidget {
 }
 
 editPkgWeb(context, index) {
-  return alertBox(
-      width: MediaQuery.of(context).size.width * 0.4,
+  showDialog(
       context: context,
-      widget: EditPackageForm(index: index, isWeb: true));
+      builder: (BuildContext context) => CustomDialog(
+            height: MediaQuery.of(context).size.height * 0.7,
+            width: MediaQuery.of(context).size.width * 0.45,
+            widget: EditPackageForm(index: index, isWeb: true),
+          ));
 }

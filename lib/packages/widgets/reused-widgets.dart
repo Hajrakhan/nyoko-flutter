@@ -9,13 +9,14 @@ import 'package:nyoko/packages/packages-controller.dart';
 import 'package:shimmer/shimmer.dart';
 
 class PackagesWidgets {
-  static Widget pkgCoverButton(BuildContext context, Function() onTap) {
+  static Widget pkgCoverButton(BuildContext context, Function() onTap,
+      {isWeb = false}) {
     return InkWell(
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         height: AlignmentConstants.packageImageHeight,
-        margin: const EdgeInsets.symmetric(vertical: 10),
+        margin: EdgeInsets.symmetric(vertical: isWeb == true ? 0 : 10),
         width: double.infinity,
         decoration: BoxDecoration(
           color: ColorConsts.kCardsColor,

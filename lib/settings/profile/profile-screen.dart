@@ -17,7 +17,7 @@ class ProfileScreen extends StatelessWidget {
   ProfileScreen({super.key, this.onPressed, this.currentIndex = 0});
   int? currentIndex;
   ProfileController profileController = Get.put(ProfileController());
-  GlobalKey<ContainedTabBarViewState> key = GlobalKey();
+  GlobalKey<ContainedTabBarViewState> _key = GlobalKey();
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +84,7 @@ class ProfileScreen extends StatelessWidget {
                     ProfileShow(),
                     EditProfile(
                       onPressed: () {
-                        key.currentState!.previous();
+                        _key.currentState!.previous();
                       },
                     ),
                     if (isVefiedPhotographer)

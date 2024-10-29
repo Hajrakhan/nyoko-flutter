@@ -100,7 +100,7 @@ class PackagesScreen extends StatelessWidget {
                                   : 2, // Adjust the number of items per row
                           mainAxisSpacing: 40.0,
                           crossAxisSpacing: 40.0,
-                          childAspectRatio: 0.77 / 0.65,
+                          childAspectRatio: 0.77 / 0.7,
                         ),
                         itemCount: packagesController.packages.length >= 4
                             ? packagesController.packages.length
@@ -166,7 +166,7 @@ class PackagesScreen extends StatelessWidget {
                             category:
                                 '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].catagory?.name}',
                             onPressed: () async {
-                              return ViewPackageWeb(
+                              ViewPackageWeb(
                                   context,
                                   packagesController.packages.length >= 4
                                       ? index

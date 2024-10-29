@@ -11,7 +11,6 @@ import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/auth/controller/signup_controller.dart';
@@ -24,6 +23,8 @@ import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 class SignupScreen extends StatelessWidget {
   SignupScreen({super.key});
   SignupController controller = Get.put(SignupController());
+  final yourScrollController = ScrollController();
+
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, constraints) {
@@ -37,184 +38,202 @@ class SignupScreen extends StatelessWidget {
 
   Widget web(context) {
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Center(
-          child: Container(
-              width: AlignmentConstants.formWidth,
-              child: Obx(() => Form(
-                    key: controller.formKey1,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(AppString.appName, style: WebStyles.H1Bold())
-                            ]),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        controller.error.value != ""
-                            ? Container(
-                                padding:
-                                    const EdgeInsets.only(bottom: 10, top: 20),
-                                child: InfoWidget(
-                                  content: controller.error!.value,
-                                  type: controller.isError.value == true
-                                      ? AppString.error
-                                      : AppString.success,
-                                ),
-                              )
-                            : const SizedBox.shrink(),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Text(
-                              "Sign up to Nyoko",
-                              style: WebStyles.h6SemiBold(),
-                            ),
-                            Row(
+        body: RawScrollbar(
+            thumbColor: ColorConsts.kCardsColor,
+            radius: Radius.circular(20),
+            thumbVisibility: true,
+            controller: yourScrollController,
+            thickness: 10,
+            trackVisibility: true,
+            child: SingleChildScrollView(
+              controller: yourScrollController,
+              child: SingleChildScrollView(
+                child: Center(
+                  child: Container(
+                      width: AlignmentConstants.formWidth,
+                      child: Obx(() => Form(
+                            key: controller.formKey1,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                WebReusedWidgets.bodyWidget(
-                                  title: AppString.alreadyAMember,
+                                const SizedBox(
+                                  height: 20,
                                 ),
-                                GestureDetector(
-                                    onTap: () {
-                                      Get.delete<LoginController>();
-                                      GoRouter.of(context).pushReplacement(
-                                          '/${AppRoutes.loginScreen}');
-                                    },
-                                    child: Text(
-                                      AppString.signInButton,
-                                      style: WebStyles.h8SemiBoldUnderlined(
-                                          ColorConsts.kHeadingsAndLogosColor,
-                                          true,
-                                          letterspacing: 8),
-                                    )),
+                                Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(AppString.appName,
+                                          style: WebStyles.H1Bold())
+                                    ]),
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                                controller.error.value != ""
+                                    ? Container(
+                                        padding: const EdgeInsets.only(
+                                            bottom: 10, top: 20),
+                                        child: InfoWidget(
+                                          content: controller.error!.value,
+                                          type: controller.isError.value == true
+                                              ? AppString.error
+                                              : AppString.success,
+                                        ),
+                                      )
+                                    : const SizedBox.shrink(),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    Text(
+                                      "Sign up to Nyoko",
+                                      style: WebStyles.h6SemiBold(),
+                                    ),
+                                    Row(
+                                      children: [
+                                        WebReusedWidgets.bodyWidget(
+                                          title: AppString.alreadyAMember,
+                                        ),
+                                        GestureDetector(
+                                            onTap: () {
+                                              Get.delete<LoginController>();
+                                              GoRouter.of(context).pushReplacement(
+                                                  '/${AppRoutes.loginScreen}');
+                                            },
+                                            child: Text(
+                                              AppString.signInButton,
+                                              style: WebStyles
+                                                  .h8SemiBoldUnderlined(
+                                                      ColorConsts
+                                                          .kHeadingsAndLogosColor,
+                                                      true,
+                                                      letterspacing: 8),
+                                            )),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+
+                                const SizedBox(
+                                  height: 20,
+                                ),
+
+                                inputField(
+                                    title: TextFieldHint.fullnameFieldHint,
+                                    controller: controller.nameController.value,
+                                    obscureText: false,
+                                    inputType: TextInputType.name,
+                                    validator: Validators.fullNameValidation),
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                                inputField(
+                                    title: TextFieldHint.emailFeildHint,
+                                    controller:
+                                        controller.emailController.value,
+                                    obscureText: false,
+                                    inputType: TextInputType.emailAddress,
+                                    validator: Validators.validateEmail),
+
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                                //note: Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Also, username cannot be less than 8 and greater than 20 characters.
+
+                                inputField(
+                                    title: TextFieldHint.usernameFieldHint,
+                                    controller:
+                                        controller.usernameController.value,
+                                    obscureText: false,
+                                    inputType: TextInputType.name,
+                                    validator: Validators.usernameValidation),
+
+                                const SizedBox(
+                                  height: 10,
+                                ),
+                                Text(TextFieldHint.usernameNote,
+                                    style: AppStyles.h10()),
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                                inputField(
+                                    title: TextFieldHint.passwordFieldHint,
+                                    controller:
+                                        controller.passwordController.value,
+                                    obscureText: controller.showPass.value,
+                                    trailingIcon: GestureDetector(
+                                      onTap: () => controller.showPassword(),
+                                      child: Padding(
+                                        padding:
+                                            const EdgeInsets.only(right: 10),
+                                        child: Icon(
+                                          controller.showPass.value
+                                              ? Icons.visibility
+                                              : Icons.visibility_off,
+                                          color: Colors.grey,
+                                          size: 20,
+                                        ),
+                                      ),
+                                    ),
+                                    inputType: TextInputType.visiblePassword,
+                                    validator: Validators.passwordValidation),
+                                const SizedBox(
+                                  height: 10,
+                                ),
+
+                                //note: Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Also, username cannot be less than 8 and greater than 20 characters.
+                                Text(TextFieldHint.passwordNote,
+                                    style: AppStyles.h10()),
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                                RichText(
+                                  text: TextSpan(
+                                    style: AppStyles.h10(),
+                                    children: <TextSpan>[
+                                      const TextSpan(
+                                          text:
+                                              'By clicking Sign Up, you agree to our '),
+                                      TextSpan(
+                                          text: AppString.termsAndConditions,
+                                          style: AppStyles.linkStyle(),
+                                          recognizer: TapGestureRecognizer()
+                                            ..onTap = () {
+                                              GoRouter.of(context).pushReplacement(
+                                                  '/${AppRoutes.termsAndConditionswithourisgnup}');
+                                            }),
+                                      const TextSpan(
+                                          text: ' and that you have read our '),
+                                      TextSpan(
+                                          text: AppString.privacyPolicy,
+                                          style: AppStyles.linkStyle(),
+                                          recognizer: TapGestureRecognizer()
+                                            ..onTap = () {
+                                              GoRouter.of(context).pushReplacement(
+                                                  '/${AppRoutes.privacyPolicyWithourSignup}');
+                                            }),
+                                      const TextSpan(
+                                          text:
+                                              '. You may receive email notifications from us which you can opt out of anytime.')
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                                WebbuttonCustom(
+                                    context: context,
+                                    title: AppString.signupButton,
+                                    onPressed: () async =>
+                                        controller.signup(context)),
+                                const SizedBox(height: 20)
                               ],
                             ),
-                          ],
-                        ),
-
-                        const SizedBox(
-                          height: 20,
-                        ),
-
-                        inputField(
-                            title: TextFieldHint.fullnameFieldHint,
-                            controller: controller.nameController.value,
-                            obscureText: false,
-                            inputType: TextInputType.name,
-                            validator: Validators.fullNameValidation),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        inputField(
-                            title: TextFieldHint.emailFeildHint,
-                            controller: controller.emailController.value,
-                            obscureText: false,
-                            inputType: TextInputType.emailAddress,
-                            validator: Validators.validateEmail),
-
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        //note: Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Also, username cannot be less than 8 and greater than 20 characters.
-
-                        inputField(
-                            title: TextFieldHint.usernameFieldHint,
-                            controller: controller.usernameController.value,
-                            obscureText: false,
-                            inputType: TextInputType.name,
-                            validator: Validators.usernameValidation),
-
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        Text(TextFieldHint.usernameNote,
-                            style: AppStyles.h10()),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        inputField(
-                            title: TextFieldHint.passwordFieldHint,
-                            controller: controller.passwordController.value,
-                            obscureText: controller.showPass.value,
-                            trailingIcon: GestureDetector(
-                              onTap: () => controller.showPassword(),
-                              child: Padding(
-                                padding: const EdgeInsets.only(right: 10),
-                                child: Icon(
-                                  controller.showPass.value
-                                      ? Icons.visibility
-                                      : Icons.visibility_off,
-                                  color: Colors.grey,
-                                  size: 20,
-                                ),
-                              ),
-                            ),
-                            inputType: TextInputType.visiblePassword,
-                            validator: Validators.passwordValidation),
-                        const SizedBox(
-                          height: 10,
-                        ),
-
-                        //note: Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Also, username cannot be less than 8 and greater than 20 characters.
-                        Text(TextFieldHint.passwordNote,
-                            style: AppStyles.h10()),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        RichText(
-                          text: TextSpan(
-                            style: AppStyles.h10(),
-                            children: <TextSpan>[
-                              const TextSpan(
-                                  text:
-                                      'By clicking Sign Up, you agree to our '),
-                              TextSpan(
-                                  text: AppString.termsAndConditions,
-                                  style: AppStyles.linkStyle(),
-                                  recognizer: TapGestureRecognizer()
-                                    ..onTap = () {
-                                      GoRouter.of(context).push(
-                                          '/${AppRoutes.termsAndConditionswithourisgnup}');
-                                    }),
-                              const TextSpan(
-                                  text: ' and that you have read our '),
-                              TextSpan(
-                                  text: AppString.privacyPolicy,
-                                  style: AppStyles.linkStyle(),
-                                  recognizer: TapGestureRecognizer()
-                                    ..onTap = () {
-                                      GoRouter.of(context).push(
-                                          '/${AppRoutes.privacyPolicyWithourSignup}');
-                                    }),
-                              const TextSpan(
-                                  text:
-                                      '. You may receive email notifications from us which you can opt out of anytime.')
-                            ],
-                          ),
-                        ),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        WebbuttonCustom(
-                            context: context,
-                            title: AppString.signupButton,
-                            onPressed: () async => controller.signup(context)),
-                        const SizedBox(height: 20)
-                      ],
-                    ),
-                  ))),
-        ),
-      ),
-    );
+                          ))),
+                ),
+              ),
+            )));
   }
 
   Widget app(context) {
@@ -355,7 +374,7 @@ class SignupScreen extends StatelessWidget {
                                   style: AppStyles.linkStyle(),
                                   recognizer: TapGestureRecognizer()
                                     ..onTap = () {
-                                      GoRouter.of(context).push(
+                                      GoRouter.of(context).pushReplacement(
                                           '/${AppRoutes.termsAndConditions}');
                                     }),
                               const TextSpan(
@@ -365,7 +384,7 @@ class SignupScreen extends StatelessWidget {
                                   style: AppStyles.linkStyle(),
                                   recognizer: TapGestureRecognizer()
                                     ..onTap = () {
-                                      GoRouter.of(context).push(
+                                      GoRouter.of(context).pushReplacement(
                                           '/${AppRoutes.privacyPolicyScreen}');
                                     }),
                               const TextSpan(

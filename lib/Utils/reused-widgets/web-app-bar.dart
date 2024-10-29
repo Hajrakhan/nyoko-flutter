@@ -12,6 +12,7 @@ import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
+import 'package:nyoko/auth/controller/signup_controller.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/becomeaph/become-photographer-web.dart';
 import 'package:nyoko/becomeaph/widgets/message.dart';
@@ -30,8 +31,8 @@ import 'package:nyoko/splash/auth_controller.dart';
 
 class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
   SettingController settingController = Get.find();
-  bool showButtons;
-  MyAppBar({super.key, this.showButtons = true});
+  bool isLoggedIn;
+  MyAppBar({super.key, this.isLoggedIn = true});
 
   @override
   Widget build(BuildContext context) {
@@ -54,13 +55,17 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                 InkWell(
                     onTap: () {
                       settingController.isSelected.value = 0;
-                      if (showButtons == false) {
-                      } else if (ProfileController().isVerifiedPhotographer) {
-                        GoRouter.of(context).pushReplacement(
-                            '/${AppRoutes.dashbaordScreenWeb}');
+                      if (isLoggedIn == true) {
+                        if (ProfileController().isVerifiedPhotographer) {
+                          GoRouter.of(context).pushReplacement(
+                              '/${AppRoutes.dashbaordScreenWeb}');
+                        } else {
+                          GoRouter.of(context)
+                              .pushReplacement('/${AppRoutes.homeScreenWeb}');
+                        }
                       } else {
                         GoRouter.of(context)
-                            .pushReplacement('/${AppRoutes.homeScreenWeb}');
+                            .pushReplacement('/${AppRoutes.loginScreen}');
                       }
                     },
                     child: Text(AppString.appName,
@@ -68,10 +73,10 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                 const SizedBox(
                   width: 20,
                 ),
-                if (showButtons == true) getButton(context)
+                if (isLoggedIn == false) getButton(context)
               ],
             ),
-            actions: showButtons == true
+            actions: isLoggedIn == true
                 ? [
                     actionButton('Bookings', () {
                       PhotoshootController photoshootController = Get.find();

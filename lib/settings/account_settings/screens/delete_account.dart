@@ -14,6 +14,7 @@ import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/user.dart';
+import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
@@ -24,7 +25,6 @@ import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
-import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
@@ -51,7 +51,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(leading: backButton(context)),
-        body: Container(
+        body: SizedBox(
           width: AlignmentConstants.formWidth,
           child: SingleChildScrollView(
               padding: const EdgeInsets.only(
@@ -267,35 +267,15 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                     error = "";
                   });
                   if (widget.isWeb) {
-                    return showDialog<void>(
+                    return showDialog(
                         context: context,
-                        builder: (context) => AlertDialog(
-                            backgroundColor: ColorConsts.popupColor,
-                            content:
-                                StatefulBuilder(builder: (context, setState) {
-                              return SizedBox(
-                                width: width * 0.35,
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: <Widget>[
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.end,
-                                      children: [
-                                        WebReusedWidgets().backButton(context),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 10),
-                                    ListView.builder(
-                                      shrinkWrap: true,
-                                      itemCount: 1,
-                                      itemBuilder: (context, index) {
-                                        return onOptionSelect(widget.isWeb);
-                                      },
-                                    ),
-                                  ],
-                                ),
-                              );
-                            })));
+                        builder: (context) {
+                          return CustomDialog(
+                            height: MediaQuery.of(context).size.height * 0.4,
+                            width: MediaQuery.of(context).size.width * 0.4,
+                            widget: onOptionSelect(widget.isWeb),
+                          );
+                        });
                   } else {
                     return showModalBottomSheet(
                         isScrollControlled: true,

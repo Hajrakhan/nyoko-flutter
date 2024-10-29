@@ -54,7 +54,7 @@ class _TermsAndConditionsState extends State<TermsAndConditions> {
   Widget build(BuildContext context) {
     return kIsWeb
         ? TermsAndConditionsScreenWidget(
-            showButtons: true,
+            isLoggedIn: true,
           )
         : Scaffold(
             appBar: AppBar(
@@ -77,8 +77,8 @@ class _TermsAndConditionsState extends State<TermsAndConditions> {
 }
 
 class TermsAndConditionsScreenWidget extends StatefulWidget {
-  TermsAndConditionsScreenWidget({super.key, this.showButtons = false});
-  bool showButtons;
+  TermsAndConditionsScreenWidget({super.key, this.isLoggedIn = false});
+  bool isLoggedIn;
   @override
   State<TermsAndConditionsScreenWidget> createState() =>
       _TermsAndConditionsScreenWidgetState();
@@ -133,7 +133,7 @@ class _TermsAndConditionsScreenWidgetState
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: MyAppBar(
-          showButtons: widget.showButtons,
+          isLoggedIn: widget.isLoggedIn,
         ),
         backgroundColor: Colors.black,
         body: ScrollbarTheme(

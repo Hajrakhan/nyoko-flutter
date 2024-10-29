@@ -294,40 +294,46 @@ alertBox(
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        WebReusedWidgets().backButton(context),
+                        InkResponse(
+                          onTap: () {
+                            Navigator.of(context).pop();
+                          },
+                          child: const Icon(
+                            Icons.close,
+                            color: ColorConsts.kBodyTextColor,
+                          ),
+                        ),
                       ],
                     ),
                   const SizedBox(height: 10),
-                  Flexible(
-                    child: ScrollbarTheme(
-                      data: ScrollbarThemeData(
-                        thumbColor: WidgetStateProperty.all(
-                            ColorConsts.kBackgroundColor),
-                        radius: const Radius.circular(20),
-                      ),
-                      child: RawScrollbar(
-                        thumbColor: ColorConsts.kCardsColor,
-                        radius: const Radius.circular(20),
-                        thumbVisibility: true,
+                  ScrollbarTheme(
+                    data: ScrollbarThemeData(
+                      thumbColor:
+                          WidgetStateProperty.all(ColorConsts.kBackgroundColor),
+                      radius: const Radius.circular(20),
+                    ),
+                    child: RawScrollbar(
+                      thumbColor: ColorConsts.kCardsColor,
+                      radius: const Radius.circular(20),
+                      thumbVisibility: true,
+                      controller: yourScrollController,
+                      thickness: 10,
+                      trackVisibility: true,
+                      child: ListView.builder(
+                        shrinkWrap: true,
                         controller: yourScrollController,
-                        thickness: 10,
-                        trackVisibility: true,
-                        child: ListView.builder(
-                          shrinkWrap: true,
-                          controller: yourScrollController,
-                          itemCount: 1,
-                          itemBuilder: (context, index) {
-                            return Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 0,
-                                  horizontal: 15,
-                                ),
-                                child: widget);
-                          },
-                        ),
+                        itemCount: 1,
+                        itemBuilder: (context, index) {
+                          return Padding(
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 0,
+                                horizontal: 15,
+                              ),
+                              child: widget);
+                        },
                       ),
                     ),
-                  )
+                  ),
                 ],
               ),
             );

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 
 import 'package:nyoko/becomeaph/become-photographer-web.dart';
+import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 
 import 'package:nyoko/packages/widgets/create-pkg-form.dart';
 
@@ -38,9 +39,11 @@ class CreatePackage extends StatelessWidget {
 }
 
 createPkgWeb(context) {
-  return alertBox(
-    width: MediaQuery.of(context).size.width * 0.4,
-    context: context,
-    widget: CreatePkgForm(isWeb: true),
-  );
+  showDialog(
+      context: context,
+      builder: (BuildContext context) => CustomDialog(
+            height: MediaQuery.of(context).size.height * 0.7,
+            width: MediaQuery.of(context).size.width * 0.45,
+            widget: CreatePkgForm(isWeb: true),
+          ));
 }

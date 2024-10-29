@@ -138,7 +138,7 @@ class DashboardReusedWidgets {
   Widget topGridWeb(context, {bool isWeb = false}) {
     DashboardController dashboardCOntroller = Get.find();
     double width = MediaQuery.of(context).size.width * 0.14;
-    double width1 = MediaQuery.of(context).size.width * 0.36;
+    double width1 = MediaQuery.of(context).size.width * 0.32;
 
     double height = 220;
     return Obx(() => dashboardCOntroller.isLoading.value == true

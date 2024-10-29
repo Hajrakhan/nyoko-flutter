@@ -16,7 +16,7 @@ class ProfileScreenWeb extends StatelessWidget {
   ProfileScreenWeb({super.key, this.currentIndex = 0});
   int? currentIndex;
   ProfileController profileController = Get.put(ProfileController());
-  GlobalKey<ContainedTabBarViewState> key = GlobalKey();
+  GlobalKey<ContainedTabBarViewState> _key = GlobalKey();
 
   @override
   Widget build(BuildContext context) {
@@ -82,7 +82,7 @@ class ProfileScreenWeb extends StatelessWidget {
                                 width: MediaQuery.of(context).size.width * 0.3,
                                 child: EditProfileWeb(
                                   onPressed: () {
-                                    key.currentState!.previous();
+                                    _key.currentState!.previous();
                                   },
                                 )),
                             if (ProfileController().isVerifiedPhotographer)
