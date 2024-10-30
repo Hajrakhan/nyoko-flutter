@@ -213,7 +213,7 @@ class BookingDetailWidgets {
               context: context,
               showCrossButton: true,
               widget: MapViewWidget(
-                height: MediaQuery.of(context).size.height * 0.67,
+                height: MediaQuery.of(context).size.height * 0.5,
                 width: MediaQuery.of(context).size.width * 0.4,
                 myLocation: LatLng(
                     double.parse(

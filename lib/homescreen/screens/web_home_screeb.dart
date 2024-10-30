@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/functions/tab_bar_properties.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/homescreen/widgets/photographer_card_web.dart';
 import 'package:nyoko/homescreen/widgets/search_photographer.dart';
@@ -100,10 +99,10 @@ class HomeScreenWeb extends StatelessWidget {
 
   Widget photographerTab(context) => Obx(() => Container(
         width: MediaQuery.of(context).size.width,
-        height: MediaQuery.of(context).size.height * 0.77,
+        height: MediaQuery.of(context).size.height * 0.75,
         child: RawScrollbar(
           thumbColor: ColorConsts.kCardsColor,
-          radius: Radius.circular(20),
+          radius: const Radius.circular(20),
           thumbVisibility: true,
           controller: yourScrollController,
           thickness: 10,

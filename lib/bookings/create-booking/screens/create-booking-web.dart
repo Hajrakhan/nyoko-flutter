@@ -138,7 +138,8 @@ class CreateBookingWidgets {
             content: StatefulBuilder(builder: (context, setState) {
               return SizedBox(
                   width: MediaQuery.of(context).size.width * 0.4,
-                  child: Column(children: <Widget>[
+                  child:
+                      Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
@@ -153,9 +154,6 @@ class CreateBookingWidgets {
                         )
                       ],
                     ),
-                    const SizedBox(
-                      height: 20,
-                    ),
                     ListView.builder(
                       shrinkWrap: true,
                       itemCount: 1,
@@ -167,7 +165,6 @@ class CreateBookingWidgets {
                               width: MediaQuery.of(context).size.width * 0.42,
                               child: autoCompleteTextField(false, isWeb: true),
                             ),
-
                             Container(
                               padding: const EdgeInsets.symmetric(
                                 vertical: 0,
@@ -280,9 +277,7 @@ class CreateBookingWidgets {
 
                                       //pick icon in center
                                       Positioned(
-                                        top: MediaQuery.of(context).size.width *
-                                                0.2 -
-                                            25,
+                                        top: height * 0.2 - 25,
                                         left:
                                             MediaQuery.of(context).size.width *
                                                     0.2 -

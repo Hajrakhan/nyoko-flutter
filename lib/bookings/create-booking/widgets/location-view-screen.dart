@@ -128,7 +128,7 @@ class _MapWidgetState extends State<MapViewWidget> {
 
                     //pick icon in center
                     Positioned(
-                      top: widget.height * 0.7 - 25,
+                      top: widget.height * 0.5 - 25,
                       left: widget.width * 0.5 - 25,
                       child: Container(
                         height: 50,

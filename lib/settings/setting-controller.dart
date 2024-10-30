@@ -94,6 +94,8 @@ class SettingController extends GetxController {
                       args.onPressed = () {
                         Navigator.of(context).pop();
                         isSelected.value = 0;
+                        clearFeilds();
+
                         if (ProfileController().isVerifiedPhotographer) {
                           GoRouter.of(context)
                               .replace('/${AppRoutes.dashbaordScreenWeb}');
@@ -124,6 +126,7 @@ class SettingController extends GetxController {
   }
 
   onCancel(context) {
+    clearFeilds();
     Navigator.of(context).pop();
   }
 

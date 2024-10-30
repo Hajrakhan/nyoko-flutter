@@ -152,8 +152,8 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
                         ? ClipOval(
                             child: imageLoader(
                               widget.avatar!,
-                              height: 80,
-                              width: 80,
+                              height: MediaQuery.of(context).size.width * 0.056,
+                              width: MediaQuery.of(context).size.width * 0.056,
                               fit: BoxFit.cover,
                               borderRadius: [12, 12, 12, 12],
                             ),
@@ -179,6 +179,7 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
                 ),
                 Container(
                   width: MediaQuery.of(context).size.width * 0.12,
+                  height: MediaQuery.of(context).size.height * 0.07,
                   child: WebbuttonCustom(
                       title: "View Profile",
                       onPressed: () {

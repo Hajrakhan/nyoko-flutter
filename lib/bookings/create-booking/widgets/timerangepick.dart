@@ -94,12 +94,11 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
   @override
   Widget build(BuildContext context) {
     double width = widget.isWeb
-        ? MediaQuery.of(context).size.width * 0.33
+        ? MediaQuery.of(context).size.width * 0.34
         : MediaQuery.of(context).size.width * 0.9;
     return Dialog(
       backgroundColor: Colors.transparent,
       elevation: 0,
-      // backgroundColor: ColorConsts.kCardsColor,
       insetPadding: const EdgeInsets.all(16),
       shadowColor: Colors.transparent,
       shape: widget.isWeb
@@ -124,7 +123,7 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
                     style:
                         WebStyles.h20Bold(color: ColorConsts.kBodyTextColor)),
                 const SizedBox(
-                  height: 25,
+                  height: 20,
                 ),
                 Container(
                   constraints: BoxConstraints(
@@ -285,7 +284,7 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
           padding: EdgeInsets.symmetric(
               vertical: 8.0,
               horizontal: (widget.isWeb
-                  ? MediaQuery.of(context).size.width * 0.032
+                  ? MediaQuery.of(context).size.width * 0.03
                   : MediaQuery.of(context).size.width * 0.07)),
           child: Text(
             label,

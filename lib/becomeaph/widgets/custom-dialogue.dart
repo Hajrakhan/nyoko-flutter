@@ -11,10 +11,11 @@ class CustomDialog extends StatelessWidget {
   Widget? widget;
   double height;
   bool showCrossButton;
-  final yourScrollController = ScrollController();
 
   @override
   Widget build(BuildContext context) {
+    final yourScrollController = ScrollController();
+
     return AlertDialog(
         backgroundColor: ColorConsts.popupColor,
         content: StatefulBuilder(builder: (context, setState) {
