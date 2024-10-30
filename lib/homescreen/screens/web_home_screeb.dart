@@ -29,10 +29,9 @@ class HomeScreenWeb extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Container(
+                  height: MediaQuery.of(context).size.height * 0.12,
                   alignment: Alignment.center,
                   width: MediaQuery.of(context).size.width * 0.5,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 25, vertical: 25),
                   child: SearchPhotographer(
                     isWeb: true,
                   ),
@@ -101,7 +100,7 @@ class HomeScreenWeb extends StatelessWidget {
 
   Widget photographerTab(context) => Obx(() => Container(
         width: MediaQuery.of(context).size.width,
-        height: MediaQuery.of(context).size.height * 0.75,
+        height: MediaQuery.of(context).size.height * 0.77,
         child: RawScrollbar(
           thumbColor: ColorConsts.kCardsColor,
           radius: Radius.circular(20),
