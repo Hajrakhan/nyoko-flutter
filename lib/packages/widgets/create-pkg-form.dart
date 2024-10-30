@@ -25,7 +25,7 @@ import 'package:shimmer/shimmer.dart';
 
 class CreatePkgForm extends StatelessWidget {
   CreatePkgForm({super.key, required this.isWeb});
-  final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
+  final places = FlutterGooglePlacesSdk("AIzaSyBPeksKlYPwV5r7Xp84EifVReCnqvG6VAE");
   bool isWeb;
   PackagesController packagesController = Get.find();
 

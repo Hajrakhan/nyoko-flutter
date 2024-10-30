@@ -16,7 +16,8 @@ import 'package:nyoko/packages/widgets/reused-widgets.dart';
 
 ViewPackageWeb(context, index) {
   // PackagesController packagesController = Get.find();
-  final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
+  final places =
+      FlutterGooglePlacesSdk("AIzaSyBPeksKlYPwV5r7Xp84EifVReCnqvG6VAE");
   return showDialog(
       context: context,
       builder: (BuildContext context) => CustomDialog(
