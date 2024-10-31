@@ -88,7 +88,7 @@ class _AccountScreenWebState extends State<AccountScreenWeb> {
                                               0.5 +
                                           20,
                                       child:
-                                          revenueScreenWidget(context, true));
+                                          RevenueScreenWidget(isWeb:  true));
                                 }
                                 if (accountController.isSelected.value == 1) {
                                   return Container(

@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:io' show Platform;
 import 'package:flutter/material.dart';
-import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -213,47 +212,6 @@ class CreateBookingWidgets {
                                         onCameraIdle: () async {
                                           FocusManager.instance.primaryFocus
                                               ?.unfocus();
-                                          //user dragged map
-                                          if (isMapDragged!) {
-                                            final GoogleMapController
-                                                controller =
-                                                await _controller.future;
-
-                                            final LatLng latLng =
-                                                await controller.getLatLng(
-                                              ScreenCoordinate(
-                                                x: (MediaQuery.of(context)
-                                                            .size
-                                                            .width *
-                                                        0.5)
-                                                    .floor(),
-                                                y: ((MediaQuery.of(context)
-                                                            .size
-                                                            .height) *
-                                                        0.70 /
-                                                        2)
-                                                    .floor(),
-                                              ),
-                                            );
-
-                                            // final List<Placemark> placemarks =
-                                            //     await placemarkFromCoordinates(
-                                            //         latLng.latitude,
-                                            //         latLng.longitude);
-                                            // setState(() {
-                                            //   // ignore: unnecessary_null_comparison
-                                            //   createBookingController
-                                            //       .searchController
-                                            //       .text = placemarks.first !=
-                                            //           ""
-                                            //       ? '${placemarks.first.street},${placemarks.first.locality},${placemarks.first.name}'
-                                            //       : '';
-                                            // });
-                                          }
-                                          //location changed programatically
-                                          else {
-                                            isMapDragged = true;
-                                          }
                                         },
                                         onMapCreated:
                                             (GoogleMapController controller) {

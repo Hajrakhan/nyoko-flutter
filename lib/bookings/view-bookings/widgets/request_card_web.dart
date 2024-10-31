@@ -7,6 +7,7 @@ import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
@@ -74,22 +75,22 @@ class RequestCardWeb extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    image(),
+                    image(context),
                     const SizedBox(
                       width: 10,
                     ),
                     nameAndLocation(name, context)
                   ],
                 ),
-                SizedBox(
+                const SizedBox(
                   height: 10,
                 ),
                 bookingMessage(),
-                SizedBox(
+                const SizedBox(
                   height: 10,
                 ),
                 dateAndTime(),
-                SizedBox(
+                const SizedBox(
                   height: 20,
                 ),
                 Row(
@@ -102,18 +103,13 @@ class RequestCardWeb extends StatelessWidget {
                             borderRadius: BorderRadius.circular(
                                 AlignmentConstants.borderRadius)),
                       ),
-                      onPressed: () async {
-                        Get.delete<BookingDetailController>();
-                        Get.delete<PhotovaultController>();
-                        BookingDetailController bookingDetailController =
-                            Get.put(BookingDetailController());
-                        bookingDetailController.setSelectedBooking(booking!);
-                        BookingDetailWeb.show(context: context);
-                        print(bookingDetailController.bookingStatus);
-                      },
+                      onPressed: () async {},
                       child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 45, vertical: 12),
+                          padding: EdgeInsets.symmetric(
+                              horizontal:
+                                  MediaQuery.of(context).size.width * 0.03,
+                              vertical:
+                                  MediaQuery.of(context).size.height * 0.0176),
                           child: Text('View Details',
                               style: AppStyles.smallBodySemiBold(
                                 ColorConsts.kBackgroundColor,
@@ -163,10 +159,15 @@ class RequestCardWeb extends StatelessWidget {
         ],
       );
 
-  Widget bookingMessage() => Text(message,
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-      style: WebStyles.h8(ColorConsts.kBodyTextColor, letterspacing: 0.5));
+  Widget bookingMessage() => SizedBox(
+        height: 20,
+        width: double.infinity,
+        child: Text(message,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style:
+                WebStyles.h8(ColorConsts.kBodyTextColor, letterspacing: 0.5)),
+      );
 
   Widget nameAndLocation(String name, context) {
     return Flexible(
@@ -229,44 +230,32 @@ class RequestCardWeb extends StatelessWidget {
     );
   }
 
-  Widget image() => avatar == ''
-      ? const CircleAvatar(
-          radius: 25,
-          backgroundColor: ColorConsts.kCardsColor,
-          child: Icon(
-            Icons.person,
-            color: Colors.black,
-            size: 25,
-          ),
-        )
-      : avatar == null
-          ? defaultUserIcon(
-              size: 74,
-            )
-          : ClipRRect(
-              borderRadius: BorderRadius.circular(50.0),
-              child: CachedNetworkImage(
-                imageUrl: avatar!,
-                fit: BoxFit.cover,
-                width: 74,
-                height: 74,
-                placeholder: (context, url) => Center(
-                  child: Shimmer.fromColors(
-                    baseColor: Colors.grey,
-                    highlightColor: Colors.white,
-                    child: const Icon(
-                      Icons.person,
-                      color: Colors.black,
-                      size: 30,
-                    ),
-                  ),
-                ),
-                errorWidget: (context, url, error) => const Icon(
-                  Icons.error,
-                  color: Colors.red,
+  Widget image(context) => avatar == null || avatar == ""
+      ? defaultUserIcon()
+      : ClipRRect(
+          borderRadius: BorderRadius.circular(50.0),
+          child: CachedNetworkImage(
+            imageUrl: avatar!,
+            fit: BoxFit.cover,
+            width: MediaQuery.of(context).size.width * 0.045,
+            height: MediaQuery.of(context).size.width * 0.045,
+            placeholder: (context, url) => Center(
+              child: Shimmer.fromColors(
+                baseColor: Colors.grey,
+                highlightColor: Colors.white,
+                child: const Icon(
+                  Icons.person,
+                  color: Colors.black,
+                  size: 30,
                 ),
               ),
-            );
+            ),
+            errorWidget: (context, url, error) => const Icon(
+              Icons.error,
+              color: Colors.red,
+            ),
+          ),
+        );
 
   Widget statusWidget() {
     IconData icon;
