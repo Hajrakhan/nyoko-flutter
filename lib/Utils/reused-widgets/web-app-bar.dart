@@ -264,6 +264,8 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
             ? toggleButton()
             : ElevatedButton(
                 onPressed: () async {
+                  await settingController.isProfileSubmittedForApproval();
+
                   if (settingController.isAbleToRequest.value ==
                       "not approved") {
                     return showDialog(

@@ -19,7 +19,6 @@ class UpdateProfile {
       required Function uploadPortfolioPDF,
       required bool isWeb}) {
     BecomePhotographerController controller = Get.find();
-    final yourScrollController = ScrollController();
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: isWeb ? 0 : 20),
@@ -189,66 +188,81 @@ class UpdateProfile {
                             height: 10,
                           ),
 
-                          InkWell(
-                            onTap: () => uploadPortfolioPDF(),
-                            child: Container(
-                              width: MediaQuery.of(context).size.width * 0.9,
-                              decoration: BoxDecoration(
-                                color: ColorConsts.kCardsColor,
-                                borderRadius: BorderRadius.circular(
-                                    AlignmentConstants.borderRadius),
-                                //dash border
-                                border: Border.all(
-                                    color: ColorConsts.kCardsColor,
-                                    width: 2,
-                                    style: BorderStyle.solid),
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 20, vertical: 12),
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    controller.portfolio != null ||
-                                            controller.profileController.profile
-                                                    .value.pdfAttached ==
-                                                true
-                                        ? const Text(
-                                            "Portfolio PDF Attached ",
-                                            style: TextStyle(
-                                              fontSize: 15,
-                                              fontWeight: FontWeight.w600,
-                                              fontFamily: kFontFamily,
-                                              color: Colors.grey,
+                          Obx(
+                            () => InkWell(
+                              onTap: () => uploadPortfolioPDF(),
+                              child: Container(
+                                width: MediaQuery.of(context).size.width * 0.9,
+                                height:
+                                    MediaQuery.of(context).size.height * 0.08,
+                                decoration: BoxDecoration(
+                                  color: ColorConsts.kCardsColor,
+                                  borderRadius: BorderRadius.circular(
+                                      AlignmentConstants.borderRadius),
+                                  //dash border
+                                  border: Border.all(
+                                      color: ColorConsts.kCardsColor,
+                                      width: 2,
+                                      style: BorderStyle.solid),
+                                ),
+                                child: Container(
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: 20,
+                                      vertical:
+                                          MediaQuery.of(context).size.height *
+                                              0.01),
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      controller.portfolio.value != "" ||
+                                              controller
+                                                      .profileController
+                                                      .profile
+                                                      .value
+                                                      .pdfAttached ==
+                                                  true
+                                          ? const Text(
+                                              "Portfolio PDF Attached ",
+                                              style: TextStyle(
+                                                fontSize: 15,
+                                                fontWeight: FontWeight.w600,
+                                                fontFamily: kFontFamily,
+                                                color: Colors.grey,
+                                              ),
+                                            )
+                                          : const Text(
+                                              "Upload Portfolio PDF",
+                                              style: TextStyle(
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w400,
+                                                color:
+                                                    ColorConsts.kBodyTextColor,
+                                              ),
                                             ),
-                                          )
-                                        : const Text(
-                                            "Upload Portfolio PDF",
-                                            style: TextStyle(
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.w400,
+                                      controller.portfolio.value != "" ||
+                                              controller
+                                                      .profileController
+                                                      .profile
+                                                      .value
+                                                      .pdfAttached ==
+                                                  true
+                                          ? const Icon(
+                                              Icons.check,
+                                              size: 25,
+                                              weight: 700,
+                                              color: ColorConsts
+                                                  .kAcceptButtonColor,
+                                            )
+                                          : const Icon(
+                                              Icons.upload,
+                                              size: 30,
                                               color: ColorConsts.kBodyTextColor,
-                                            ),
-                                          ),
-                                    controller.portfolio != null ||
-                                            controller.profileController.profile
-                                                    .value.pdfAttached ==
-                                                true
-                                        ? const Icon(
-                                            Icons.check,
-                                            size: 25,
-                                            weight: 700,
-                                            color:
-                                                ColorConsts.kAcceptButtonColor,
-                                          )
-                                        : const Icon(
-                                            Icons.upload,
-                                            size: 30,
-                                            color: ColorConsts.kBodyTextColor,
-                                          )
-                                  ],
+                                            )
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),

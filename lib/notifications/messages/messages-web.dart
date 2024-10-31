@@ -16,6 +16,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/env_file.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
@@ -688,7 +689,7 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
 
   autoCompleteTextField(FocusNode focus) => GooglePlaceAutoCompleteTextField(
         textEditingController: _searchController,
-        googleAPIKey: dotenv.env['GOOGLE_MAP_API_KEY']!, showError: false,
+        googleAPIKey: envConsts().GOOGLE_MAP_API_KEY, showError: false,
 
         inputDecoration: InputDecoration(
           contentPadding:

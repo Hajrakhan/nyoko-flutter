@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
@@ -11,6 +10,9 @@ import 'package:nyoko/bookings/create-booking/controller/create-booking-controll
 
 autoCompleteTextField(bool isMapDragged, {bool isWeb = false}) {
   CreateBookingController createBookingController = Get.find();
+
+  // final places =
+  // FlutterGooglePlacesSdk();
 
   return GooglePlaceAutoCompleteTextField(
     textEditingController: createBookingController.searchController,

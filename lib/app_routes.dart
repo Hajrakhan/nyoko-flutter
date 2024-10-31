@@ -198,6 +198,12 @@ GoRouter routes = GoRouter(
           GoRoute(
               path: AppRoutes.profileScreenWeb,
               builder: (_, __) => ProfileScreenWeb()),
+
+          GoRoute(
+              path: AppRoutes.profileScreenPortfolioWeb,
+              builder: (_, __) => ProfileScreenWeb(
+                    currentIndex: 2,
+                  )),
           GoRoute(
               path: AppRoutes.profileScreenWebId,
               builder: (_, __) {

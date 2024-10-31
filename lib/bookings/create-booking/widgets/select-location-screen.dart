@@ -10,6 +10,7 @@ import 'package:google_places_flutter/model/prediction.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/env_file.dart';
 
 import '../controller/create-booking-controller.dart';
 
@@ -264,7 +265,7 @@ class _MapScreenState extends State<MapScreen> {
 
   autoCompleteTextField() => GooglePlaceAutoCompleteTextField(
         textEditingController: createBookingController.searchController,
-        googleAPIKey: dotenv.env['GOOGLE_MAP_API_KEY']!, showError: false,
+        googleAPIKey: envConsts().GOOGLE_MAP_API_KEY, showError: false,
         inputDecoration: InputDecoration(
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 20, vertical: 0),

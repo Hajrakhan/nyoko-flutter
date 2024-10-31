@@ -168,7 +168,6 @@ class CreateBookingController extends GetxController {
           button: 'Go To Photoshoots',
         );
         if (isWeb) {
-          Navigator.pop(context);
           photoshootController.getBookingsBe();
           args.onPressed = () {
             SettingController settingController = Get.find();

@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
-import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/becomeaph/become-photo-controller.dart';
 import 'package:nyoko/becomeaph/widgets/become-photo-widgets.dart';
 import 'package:nyoko/becomeaph/widgets/Update-profile.dart';
@@ -35,6 +32,9 @@ class _BecomePhotographerScreenState
 
   @override
   void initState() {
+    becomePhotographerController.error.value = "";
+    becomePhotographerController.isError.value = false;
+
     super.initState();
   }
 
@@ -42,7 +42,6 @@ class _BecomePhotographerScreenState
   bool packageAdded = false;
   bool idcardUploaded = false;
 
-  final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
   bool portfolioattached = false;
 
   @override
@@ -274,7 +273,7 @@ class _BecomePhotographerScreenState
       context: context,
       builder: (context) {
         return CustomDialog(
-            width: MediaQuery.of(context).size.width * 0.4,
+            width: MediaQuery.of(context).size.width * 0.45,
             widget: AddPackage().view(context, () async {
               bool status =
                   await becomePhotographerController.updatePackage(context);

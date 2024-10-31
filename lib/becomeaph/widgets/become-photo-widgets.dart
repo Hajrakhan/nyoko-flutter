@@ -116,6 +116,12 @@ class BecomePhotographerReusedWidgets {
         profileController.error.value = "";
         packagesController.error.value = '';
         profileController.portfolioController.error.value = "";
+
+        profileController.isError.value = false;
+        packagesController.isError.value = false;
+        profileController.portfolioController.isError.value = false;
+        profileController.initializeController();
+        packagesController.resetControllers();
         onPressed!();
       },
       child: Row(

@@ -385,7 +385,7 @@ class PackagesController extends GetxController {
         int status;
         if (kIsWeb) {
           Uint8List bytes = await file!.readAsBytes();
-          status = await Bookings().createnewBookingItem(bookingItem, bytes!);
+          status = await Bookings().createnewBookingItem(bookingItem, bytes);
         } else {
           status = await Bookings().createnewBookingItem(bookingItem, null);
         }

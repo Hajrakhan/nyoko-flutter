@@ -178,14 +178,13 @@ class DashboardReusedWidgets {
                         100) {
                       Get.delete<ProfileController>();
 
-                      await PersistentNavBarNavigator.pushNewScreen(context,
-                          screen: ProfileScreen(
-                            currentIndex: 0,
-                          ));
+                      GoRouter.of(context)
+                          .push('/${AppRoutes.profileScreenWeb}');
+
                       dashboardCOntroller.getDashboardData();
                     } else {
-                      await PersistentNavBarNavigator.pushNewScreen(context,
-                          screen: const ChecklistScreen());
+                      GoRouter.of(context)
+                          .push('/${AppRoutes.checklistScreen}');
                       dashboardCOntroller.getDashboardData();
                     }
                   },

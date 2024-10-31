@@ -11,6 +11,7 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
+import 'package:nyoko/becomeaph/become-photo-controller.dart';
 import 'package:nyoko/becomeaph/becomePhotographer.dart';
 import 'package:nyoko/becomeaph/widgets/message.dart';
 import 'package:nyoko/packages/packages-controller.dart';
@@ -378,6 +379,7 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
           EasyLoading.show(status: "Loading");
           Get.delete<ProfileController>();
           Get.delete<PackagesController>();
+          Get.delete<BecomePhotographerController>();
           ProfileController profileController = Get.put(ProfileController());
           PackagesController packagesController = Get.put(PackagesController());
           await profileController.getProfilePortfolio();

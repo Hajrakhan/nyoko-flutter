@@ -2,11 +2,11 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:nyoko/Utils/consts/env_file.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/packages/packages-controller.dart';
@@ -20,8 +20,9 @@ class BecomePhotographerController extends GetxController {
   RxString nationalId = "".obs;
   RxInt currentIndex = 0.obs;
   final RegExp urlRegex = RegExp(r'^(?:[a-z]+:)?//', caseSensitive: false);
-  final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
-  File? portfolio;
+
+  final places = FlutterGooglePlacesSdk(envConsts().GOOGLE_MAP_API_KEY);
+  RxString portfolio = "".obs;
   RxString error = "".obs;
 
   RxBool isError = false.obs;
@@ -66,8 +67,9 @@ class BecomePhotographerController extends GetxController {
           if (status1 == 200) {
             EasyLoading.dismiss();
             EasyLoading.showSuccess("Uploaded");
+            profileController.profile.value.pdfAttached = true;
 
-            portfolio = File(result.files.single.path!);
+            portfolio.value = result.files.single.name;
           }
         } else {
           String status = await profileController
@@ -76,7 +78,7 @@ class BecomePhotographerController extends GetxController {
           EasyLoading.showSuccess("Uploaded");
 
           if (status == "success") {
-            portfolio = File(result.files.single.path!);
+            portfolio.value = result.files.single.path!;
           } else {}
         }
       }
