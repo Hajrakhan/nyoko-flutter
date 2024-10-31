@@ -103,7 +103,14 @@ class RequestCardWeb extends StatelessWidget {
                             borderRadius: BorderRadius.circular(
                                 AlignmentConstants.borderRadius)),
                       ),
-                      onPressed: () async {},
+                      onPressed: () {
+                        Get.delete<BookingDetailController>();
+                        Get.delete<PhotovaultController>();
+                        BookingDetailController bookingDetailController =
+                            Get.put(BookingDetailController());
+                        bookingDetailController.setSelectedBooking(booking!);
+                        BookingDetailWeb.show(context: context);
+                      },
                       child: Padding(
                           padding: EdgeInsets.symmetric(
                               horizontal:

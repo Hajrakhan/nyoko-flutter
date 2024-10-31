@@ -10,7 +10,6 @@ import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
-import 'package:nyoko/becomeaph/become-photographer-web.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
@@ -154,8 +153,13 @@ class ActionButtons {
               color: ColorConsts.kExtraColor,
               onPressed: () {
                 if (kIsWeb) {
-                  js.context.callMethod(
-                      'open', [photovaultController.folderName!.externalLink]);
+                  try {
+                    js.context.callMethod('open',
+                        [photovaultController.folderName!.externalLink]);
+                  } catch (e) {
+                    showSnackBar("Unable to open this link, Invalid url", false,
+                        context);
+                  }
                 } else {
                   PersistentNavBarNavigator.pushNewScreen(context,
                       screen: ExternalLinkScreen(

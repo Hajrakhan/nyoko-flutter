@@ -14,6 +14,7 @@ import 'package:nyoko/becomeaph/widgets/become-photo-widgets.dart';
 import 'package:nyoko/becomeaph/widgets/Update-profile.dart';
 import 'package:nyoko/becomeaph/widgets/add-idcard.dart';
 import 'package:nyoko/becomeaph/widgets/add-package.dart';
+import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/becomeaph/widgets/message.dart';
 import 'package:nyoko/becomeaph/widgets/portfolio-uplaod.dart';
 
@@ -178,16 +179,20 @@ class _BecomePhotographerScreenState
                                         await becomePhotographerController
                                             .becomePhotographer();
                                     if (status == "success") {
-                                      alertBox(
+                                      showDialog(
                                           context: context,
-                                          showCrossButton: false,
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width *
-                                              0.4,
-                                          widget: MessageBecomePhotographer()
-                                              .sumbitProfileMessage(
-                                                  context, true));
+                                          builder: (c) {
+                                            return CustomDialog(
+                                                showCrossButton: false,
+                                                width: MediaQuery.of(context)
+                                                        .size
+                                                        .width *
+                                                    0.4,
+                                                widget:
+                                                    MessageBecomePhotographer()
+                                                        .sumbitProfileMessage(
+                                                            context, true));
+                                          });
                                     } else {
                                       becomePhotographerController.error.value =
                                           status;
@@ -217,137 +222,87 @@ class _BecomePhotographerScreenState
     );
   }
 
-  updateProfile() => alertBox(
+  updateProfile() => showDialog(
       context: context,
-      width: MediaQuery.of(context).size.width * 0.4,
-      widget: UpdateProfile().view(
-          context: context,
-          onPressed: () async {
-            bool status =
-                await becomePhotographerController.updateProfile(context);
-            if (status == true) {
-              Navigator.of(context).pop();
-              addPortfolio();
-            }
-          },
-          uploadPortfolioPDF: () {
-            becomePhotographerController.uploadPortfolioPdf(true);
-          },
-          isWeb: true));
+      builder: (context) {
+        return CustomDialog(
+            width: MediaQuery.of(context).size.width * 0.5,
+            widget: UpdateProfile().view(
+                context: context,
+                onPressed: () async {
+                  bool status =
+                      await becomePhotographerController.updateProfile(context);
+                  if (status == true) {
+                    Navigator.of(context).pop();
+                    addPortfolio();
+                  }
+                },
+                uploadPortfolioPDF: () {
+                  becomePhotographerController.uploadPortfolioPdf(true);
+                },
+                isWeb: true));
+      });
 
-  addPortfolio() => alertBox(
+  addPortfolio() => showDialog(
       context: context,
-      width: becomePhotographerController.isPortfolioComplete
-          ? MediaQuery.of(context).size.width * 0.6
-          : MediaQuery.of(context).size.width * 0.4,
-      widget: PortfolioUpload().view(context, () {
-        if (becomePhotographerController
-            .profileController.portfolioController.portfolio.isNotEmpty) {
-          Navigator.of(context).pop();
-          if (becomePhotographerController
-              .packagesController.packages.isNotEmpty) {
-            becomePhotographerController.packagesController
-                .initializeEditPackage(0);
-          }
-          addPackage();
-        } else {
-          becomePhotographerController
-                  .profileController.portfolioController.error.value =
-              "Please upload at least one photo to your portfolio and try again";
-          becomePhotographerController
-              .profileController.portfolioController.isError.value = true;
-        }
-      }, true));
+      builder: (context) {
+        return CustomDialog(
+            width: becomePhotographerController.isPortfolioComplete
+                ? MediaQuery.of(context).size.width * 0.6
+                : MediaQuery.of(context).size.width * 0.4,
+            widget: PortfolioUpload().view(context, () {
+              if (becomePhotographerController
+                  .profileController.portfolioController.portfolio.isNotEmpty) {
+                Navigator.of(context).pop();
+                if (becomePhotographerController
+                    .packagesController.packages.isNotEmpty) {
+                  becomePhotographerController.packagesController
+                      .initializeEditPackage(0);
+                }
+                addPackage();
+              } else {
+                becomePhotographerController
+                        .profileController.portfolioController.error.value =
+                    "Please upload at least one photo to your portfolio and try again";
+                becomePhotographerController
+                    .profileController.portfolioController.isError.value = true;
+              }
+            }, true));
+      });
 
-  addPackage() => alertBox(
+  addPackage() => showDialog(
       context: context,
-      width: MediaQuery.of(context).size.width * 0.4,
-      widget: AddPackage().view(context, () async {
-        bool status = await becomePhotographerController.updatePackage(context);
-        if (status == true) {
-          Navigator.of(context).pop();
-          addIdCard();
-        }
-      }, true));
+      builder: (context) {
+        return CustomDialog(
+            width: MediaQuery.of(context).size.width * 0.4,
+            widget: AddPackage().view(context, () async {
+              bool status =
+                  await becomePhotographerController.updatePackage(context);
+              if (status == true) {
+                Navigator.of(context).pop();
+                addIdCard();
+              }
+            }, true));
+      });
 
-  addIdCard() => alertBox(
+  addIdCard() => showDialog(
       context: context,
-      width: MediaQuery.of(context).size.width * 0.4,
-      widget: AddIdCard().view(context, true, () {
-        if (becomePhotographerController.nationalId.value != "" ||
-            becomePhotographerController
-                    .profileController.profile.value.idCard !=
-                null) {
-          EasyLoading.showSuccess("ID Card has been uploaded successfully");
-          Navigator.of(context).pop();
-        } else {
-          becomePhotographerController.uploadIdCardWeb(context);
-        }
-      }, () {
-        becomePhotographerController.uploadIdCardWeb(context);
-      }));
-}
-
-alertBox(
-    {double? width, Widget? widget, bool showCrossButton = true, context}) {
-  final yourScrollController = ScrollController();
-
-  return showDialog<void>(
-      context: context,
-      builder: (context) => AlertDialog(
-          backgroundColor: ColorConsts.popupColor,
-          content: StatefulBuilder(builder: (context, setState) {
-            return SizedBox(
-              width: width,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  if (showCrossButton)
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        InkResponse(
-                          onTap: () {
-                            Navigator.of(context).pop();
-                          },
-                          child: const Icon(
-                            Icons.close,
-                            color: ColorConsts.kBodyTextColor,
-                          ),
-                        ),
-                      ],
-                    ),
-                  const SizedBox(height: 10),
-                  ScrollbarTheme(
-                    data: ScrollbarThemeData(
-                      thumbColor:
-                          WidgetStateProperty.all(ColorConsts.kBackgroundColor),
-                      radius: const Radius.circular(20),
-                    ),
-                    child: RawScrollbar(
-                      thumbColor: ColorConsts.kCardsColor,
-                      radius: const Radius.circular(20),
-                      thumbVisibility: true,
-                      controller: yourScrollController,
-                      thickness: 10,
-                      trackVisibility: true,
-                      child: ListView.builder(
-                        shrinkWrap: true,
-                        controller: yourScrollController,
-                        itemCount: 1,
-                        itemBuilder: (context, index) {
-                          return Padding(
-                              padding: const EdgeInsets.symmetric(
-                                vertical: 0,
-                                horizontal: 15,
-                              ),
-                              child: widget);
-                        },
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            );
-          })));
+      builder: (context) {
+        return CustomDialog(
+            width: MediaQuery.of(context).size.width * 0.45,
+            widget: AddIdCard().view(context, true, () {
+              if (becomePhotographerController.nationalId.value != "" ||
+                  becomePhotographerController
+                          .profileController.profile.value.idCard !=
+                      null) {
+                EasyLoading.showSuccess(
+                    "ID Card has been uploaded successfully");
+                Navigator.of(context).pop();
+              } else {
+                becomePhotographerController.uploadIdCardWeb(context);
+              }
+            }, () {
+              becomePhotographerController.uploadIdCardWeb(context);
+            }));
+      });
 }

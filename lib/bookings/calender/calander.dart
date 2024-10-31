@@ -81,9 +81,8 @@ class _CalenderScreenState extends State<CalenderScreen> {
                 color: ColorConsts.kBodyTextColor,
               ),
               Container(
-                padding: EdgeInsets.only(top: 20),
+                padding: const EdgeInsets.only(top: 20),
                 width: width2,
-                height: MediaQuery.of(context).size.height * 0.63,
                 child: calender(),
               )
             ],
@@ -131,6 +130,7 @@ class _CalenderScreenState extends State<CalenderScreen> {
 
   Widget calender() {
     return Container(
+      height: 380,
       decoration: BoxDecoration(
         color: ColorConsts.kCardsColor,
         borderRadius: BorderRadius.circular(8),

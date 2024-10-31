@@ -2,7 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -29,16 +28,26 @@ class ViewPhotosScreen extends StatelessWidget {
   }
 
   Widget web(context) {
+    final yourScrollController = ScrollController();
+
     return FlutterEasyLoading(
         child: Scaffold(
             appBar: MyAppBar(),
-            body: Container(
-                padding: EdgeInsets.only(
-                  top: 50,
-                  left: AlignmentConstants.getHorizontalPaddingWeb(context),
-                  right: AlignmentConstants.getHorizontalPaddingWeb(context),
-                ),
-                child: SingleChildScrollView(
+            body: RawScrollbar(
+              thumbColor: ColorConsts.kCardsColor,
+              radius: const Radius.circular(20),
+              thumbVisibility: true,
+              controller: yourScrollController,
+              thickness: 10,
+              trackVisibility: true,
+              child: SingleChildScrollView(
+                controller: yourScrollController,
+                child: Container(
+                  padding: EdgeInsets.only(
+                    top: 50,
+                    left: AlignmentConstants.getHorizontalPaddingWeb(context),
+                    right: AlignmentConstants.getHorizontalPaddingWeb(context),
+                  ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -56,7 +65,9 @@ class ViewPhotosScreen extends StatelessWidget {
                       imagesGridView(true)
                     ],
                   ),
-                ))));
+                ),
+              ),
+            )));
   }
 
   Widget app(context) {

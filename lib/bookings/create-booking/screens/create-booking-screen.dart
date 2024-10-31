@@ -31,10 +31,12 @@ class CreateBookingScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CreateReusedWidget.header(
+                  isWeb: false,
                   profilePhoto: profile.profilePhoto,
                   name: '${profile.firstName ?? ''} ${profile.lastName ?? ''}'),
               CreateReusedWidget.divider(),
               CreateReusedWidget.ratingAndPrice(
+                  isWeb: false,
                   price: profile.bookingItems!.first.price!,
                   totalRating: profile.totalRating!,
                   totalReview: profile.totalReviews!),

@@ -4,6 +4,7 @@ import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
@@ -15,15 +16,19 @@ import 'package:nyoko/models/photogapherProfile.dart';
 class CreateReusedWidget {
   PhotoshootController photoshootController = Get.find();
   static CreateBookingController createBookingController = Get.find();
-  static Widget header({String? profilePhoto, String? name}) {
+  static Widget header({String? profilePhoto, String? name, isWeb}) {
     return Obx(() => Container(
-        padding: const EdgeInsets.all(27),
+        padding: isWeb
+            ? const EdgeInsets.only(bottom: 12, left: 27, right: 27)
+            : const EdgeInsets.all(27),
         child: Row(
           children: [
-            CircleAvatar(
-              radius: 40,
-              backgroundImage: NetworkImage(profilePhoto ?? ''),
-            ),
+            profilePhoto == "" || profilePhoto == null
+                ? defaultUserIcon()
+                : CircleAvatar(
+                    radius: 35,
+                    backgroundImage: NetworkImage(profilePhoto ?? ''),
+                  ),
             const SizedBox(
               width: 10,
             ),
@@ -68,10 +73,14 @@ class CreateReusedWidget {
   static ratingAndPrice(
           {required String price,
           double? totalRating,
-          required int totalReview}) =>
+          required int totalReview,
+          required bool isWeb}) =>
       Container(
-        padding:
-            const EdgeInsets.only(top: 30, left: 20, bottom: 27, right: 20),
+        padding: EdgeInsets.only(
+          top: isWeb ? 12 : 30,
+          left: 20,
+          bottom: isWeb ? 12 : 27,
+        ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('Starting at ${price}', style: AppStyles.mediumSemiBoldBody()),
           const SizedBox(height: 10),
@@ -370,7 +379,7 @@ class CreateReusedWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20),
+            padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -394,7 +403,7 @@ class CreateReusedWidget {
                     ),
                   ],
                 ),
-                SizedBox(height: 15),
+                const SizedBox(height: 15),
               ],
             ),
           ),
@@ -439,7 +448,7 @@ class CreateReusedWidget {
 
   static Widget PriceWidget() {
     return Container(
-      margin: EdgeInsets.only(bottom: 10),
+      margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,

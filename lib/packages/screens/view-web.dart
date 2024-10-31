@@ -19,7 +19,6 @@ ViewPackageWeb(context, index) {
   return showDialog(
       context: context,
       builder: (BuildContext context) => CustomDialog(
-          height: MediaQuery.of(context).size.height * 0.7,
           showCrossButton: true,
           width: MediaQuery.of(context).size.width * 0.45,
           widget: Column(
@@ -45,8 +44,6 @@ ViewPackageWeb(context, index) {
                       showDialog<void>(
                           context: context,
                           builder: (context) => CustomDialog(
-                                height:
-                                    MediaQuery.of(context).size.height * 0.3,
                                 widget: Column(
                                   children: [
                                     Padding(

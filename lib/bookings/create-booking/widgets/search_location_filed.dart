@@ -14,7 +14,7 @@ autoCompleteTextField(bool isMapDragged, {bool isWeb = false}) {
 
   return GooglePlaceAutoCompleteTextField(
     textEditingController: createBookingController.searchController,
-    googleAPIKey: dotenv.env['GOOGLE_MAP_API_KEY']!, showError: false,
+    googleAPIKey: "AIzaSyBPeksKlYPwV5r7Xp84EifVReCnqvG6VAE", showError: false,
     inputDecoration: InputDecoration(
       contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
       fillColor: ColorConsts.kInputFieldColor,

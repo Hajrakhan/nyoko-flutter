@@ -42,7 +42,6 @@ createPkgWeb(context) {
   showDialog(
       context: context,
       builder: (BuildContext context) => CustomDialog(
-            height: MediaQuery.of(context).size.height * 0.7,
             width: MediaQuery.of(context).size.width * 0.45,
             widget: CreatePkgForm(isWeb: true),
           ));
