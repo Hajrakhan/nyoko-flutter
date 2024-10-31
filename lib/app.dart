@@ -18,6 +18,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/app_routes.dart';
+import 'package:nyoko/backend/profile_provider.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
@@ -230,151 +231,156 @@ class _MyAppState extends State<MyApp> {
       )
       ..dismissOnTap = false;
 
-    return GetMaterialApp.router(
-      key: Get.key,
-      initialBinding: InitialBindings(),
-      debugShowCheckedModeBanner: false,
-      navigatorObservers: [NavigatorObserver()],
-      themeMode: ThemeMode.dark,
-      // key: navigatorKey,
-      title: 'NYOKO',
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => ProfileP()),
       ],
-      supportedLocales: const [
-        // Locale('en', 'GB'), // English, UK
-        Locale('en', 'IN'), // English, India
-      ],
-      checkerboardRasterCacheImages: false,
-      theme: ThemeData(
-        primaryColor: Colors.white,
-        colorScheme: ColorScheme.fromSwatch()
-            .copyWith(secondary: ColorConsts.kCardsColor)
-            .copyWith(secondary: Colors.white),
-      ),
-      darkTheme: ThemeData(
-        useMaterial3: false,
-        visualDensity: VisualDensity.adaptivePlatformDensity,
-        primaryColor: ColorConsts.kCardsColor,
-        cupertinoOverrideTheme: const NoDefaultCupertinoThemeData(
-          brightness: Brightness.dark,
-          scaffoldBackgroundColor: ColorConsts.kCardsColor,
-          barBackgroundColor: ColorConsts.kCardsColor,
-          applyThemeToAll: true,
+      child: GetMaterialApp.router(
+        key: Get.key,
+        initialBinding: InitialBindings(),
+        debugShowCheckedModeBanner: false,
+        navigatorObservers: [NavigatorObserver()],
+        themeMode: ThemeMode.dark,
+        // key: navigatorKey,
+        title: 'NYOKO',
+        localizationsDelegates: const [
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [
+          // Locale('en', 'GB'), // English, UK
+          Locale('en', 'IN'), // English, India
+        ],
+        checkerboardRasterCacheImages: false,
+        theme: ThemeData(
+          primaryColor: Colors.white,
+          colorScheme: ColorScheme.fromSwatch()
+              .copyWith(secondary: ColorConsts.kCardsColor)
+              .copyWith(secondary: Colors.white),
+        ),
+        darkTheme: ThemeData(
+          useMaterial3: false,
+          visualDensity: VisualDensity.adaptivePlatformDensity,
           primaryColor: ColorConsts.kCardsColor,
-          primaryContrastingColor: ColorConsts.kHeadingsAndLogosColor,
-        ),
-        dialogBackgroundColor: ColorConsts.kCardsColor,
-        timePickerTheme: TimePickerThemeData(
-          backgroundColor: ColorConsts.kCardsColor,
-          dialHandColor: ColorConsts.kCardsColor,
-          dialTextColor: ColorConsts.kHeadingsAndLogosColor,
-          entryModeIconColor: ColorConsts.kHeadingsAndLogosColor,
-          hourMinuteTextColor: ColorConsts.kCardsColor,
-          dayPeriodTextColor: ColorConsts.kCardsColor,
-          hourMinuteColor: ColorConsts.kHeadingsAndLogosColor,
-          dayPeriodColor: ColorConsts.kHeadingsAndLogosColor,
-          cancelButtonStyle: ButtonStyle(
-            backgroundColor: WidgetStateProperty.all(ColorConsts.kCardsColor),
-            foregroundColor: WidgetStateProperty.all(ColorConsts.kCardsColor),
+          cupertinoOverrideTheme: const NoDefaultCupertinoThemeData(
+            brightness: Brightness.dark,
+            scaffoldBackgroundColor: ColorConsts.kCardsColor,
+            barBackgroundColor: ColorConsts.kCardsColor,
+            applyThemeToAll: true,
+            primaryColor: ColorConsts.kCardsColor,
+            primaryContrastingColor: ColorConsts.kHeadingsAndLogosColor,
           ),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
+          dialogBackgroundColor: ColorConsts.kCardsColor,
+          timePickerTheme: TimePickerThemeData(
+            backgroundColor: ColorConsts.kCardsColor,
+            dialHandColor: ColorConsts.kCardsColor,
+            dialTextColor: ColorConsts.kHeadingsAndLogosColor,
+            entryModeIconColor: ColorConsts.kHeadingsAndLogosColor,
+            hourMinuteTextColor: ColorConsts.kCardsColor,
+            dayPeriodTextColor: ColorConsts.kCardsColor,
+            hourMinuteColor: ColorConsts.kHeadingsAndLogosColor,
+            dayPeriodColor: ColorConsts.kHeadingsAndLogosColor,
+            cancelButtonStyle: ButtonStyle(
+              backgroundColor: WidgetStateProperty.all(ColorConsts.kCardsColor),
+              foregroundColor: WidgetStateProperty.all(ColorConsts.kCardsColor),
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
+            ),
+            dialBackgroundColor: ColorConsts.kCardsColor,
+            dayPeriodBorderSide:
+                const BorderSide(color: ColorConsts.kCardsColor, width: 1),
           ),
-          dialBackgroundColor: ColorConsts.kCardsColor,
-          dayPeriodBorderSide:
-              const BorderSide(color: ColorConsts.kCardsColor, width: 1),
-        ),
-        datePickerTheme: DatePickerThemeData(
-          backgroundColor: ColorConsts.kCardsColor,
-          todayBorder: const BorderSide(color: Color(0xFF201F1F), width: 1),
-          headerBackgroundColor: ColorConsts.kCardsColor,
-          headerForegroundColor: ColorConsts.kHeadingsAndLogosColor,
-          elevation: 20,
-          shape: RoundedRectangleBorder(
-            borderRadius:
-                BorderRadius.circular(AlignmentConstants.borderRadius),
+          datePickerTheme: DatePickerThemeData(
+            backgroundColor: ColorConsts.kCardsColor,
+            todayBorder: const BorderSide(color: Color(0xFF201F1F), width: 1),
+            headerBackgroundColor: ColorConsts.kCardsColor,
+            headerForegroundColor: ColorConsts.kHeadingsAndLogosColor,
+            elevation: 20,
+            shape: RoundedRectangleBorder(
+              borderRadius:
+                  BorderRadius.circular(AlignmentConstants.borderRadius),
+            ),
+            weekdayStyle: const TextStyle(
+              color: ColorConsts.kHeadingsAndLogosColor,
+              fontWeight: FontWeight.w500,
+              fontFamily: kFontFamily,
+            ),
+            headerHeadlineStyle: Theme.of(context)
+                .textTheme
+                .apply(bodyColor: ColorConsts.kTextColor)
+                .titleLarge,
+            headerHelpStyle:
+                const TextStyle(color: ColorConsts.kHeadingsAndLogosColor),
+            dayStyle: const TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.w500,
+              fontFamily: kFontFamily,
+            ),
+            todayForegroundColor:
+                WidgetStateProperty.all(ColorConsts.kCardsColor),
+            todayBackgroundColor:
+                WidgetStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
+            yearStyle: const TextStyle(
+              color: ColorConsts.kHeadingsAndLogosColor,
+              fontWeight: FontWeight.w500,
+              fontFamily: kFontFamily,
+            ),
+            dayForegroundColor:
+                WidgetStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
           ),
-          weekdayStyle: const TextStyle(
-            color: ColorConsts.kHeadingsAndLogosColor,
-            fontWeight: FontWeight.w500,
-            fontFamily: kFontFamily,
+          dialogTheme: DialogTheme(
+            backgroundColor: ColorConsts.kHeadingsAndLogosColor,
+            elevation: 10,
+            titleTextStyle: Theme.of(context)
+                .textTheme
+                .apply(bodyColor: ColorConsts.kTextColor)
+                .titleLarge,
+            contentTextStyle: Theme.of(context)
+                .textTheme
+                .apply(bodyColor: Colors.white)
+                .bodyMedium,
           ),
-          headerHeadlineStyle: Theme.of(context)
+          scaffoldBackgroundColor: ColorConsts.kBackgroundColor,
+          textTheme: Theme.of(context)
               .textTheme
-              .apply(bodyColor: ColorConsts.kTextColor)
-              .titleLarge,
-          headerHelpStyle:
-              const TextStyle(color: ColorConsts.kHeadingsAndLogosColor),
-          dayStyle: const TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.w500,
-            fontFamily: kFontFamily,
+              .apply(bodyColor: ColorConsts.kTextColor),
+          appBarTheme: AppBarTheme(
+            color: ColorConsts.kBackgroundColor,
+            elevation: 0,
+            iconTheme: const IconThemeData(color: ColorConsts.kTextColor),
+            systemOverlayStyle: SystemUiOverlayStyle.light,
+            toolbarTextStyle: Theme.of(context)
+                .textTheme
+                .apply(bodyColor: ColorConsts.kTextColor)
+                .copyWith(
+                    titleLarge: Theme.of(context)
+                        .textTheme
+                        .titleLarge!
+                        .copyWith(color: ColorConsts.kTextColor))
+                .bodyMedium,
+            titleTextStyle: Theme.of(context)
+                .textTheme
+                .apply(bodyColor: ColorConsts.kTextColor)
+                .copyWith(
+                    titleLarge: Theme.of(context)
+                        .textTheme
+                        .titleLarge!
+                        .copyWith(color: ColorConsts.kTextColor))
+                .titleLarge,
           ),
-          todayForegroundColor:
-              WidgetStateProperty.all(ColorConsts.kCardsColor),
-          todayBackgroundColor:
-              WidgetStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
-          yearStyle: const TextStyle(
-            color: ColorConsts.kHeadingsAndLogosColor,
-            fontWeight: FontWeight.w500,
-            fontFamily: kFontFamily,
-          ),
-          dayForegroundColor:
-              WidgetStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
+          colorScheme: ColorScheme.fromSwatch()
+              .copyWith(secondary: ColorConsts.kCardsColor)
+              .copyWith(secondary: Colors.white),
         ),
-        dialogTheme: DialogTheme(
-          backgroundColor: ColorConsts.kHeadingsAndLogosColor,
-          elevation: 10,
-          titleTextStyle: Theme.of(context)
-              .textTheme
-              .apply(bodyColor: ColorConsts.kTextColor)
-              .titleLarge,
-          contentTextStyle: Theme.of(context)
-              .textTheme
-              .apply(bodyColor: Colors.white)
-              .bodyMedium,
+        // routerConfig: routes,
+        routeInformationParser: routes.routeInformationParser,
+        routerDelegate: routes.routerDelegate,
+        routeInformationProvider: routes.routeInformationProvider,
+        builder: EasyLoading.init(
+          builder: (context, child) => child!,
         ),
-        scaffoldBackgroundColor: ColorConsts.kBackgroundColor,
-        textTheme: Theme.of(context)
-            .textTheme
-            .apply(bodyColor: ColorConsts.kTextColor),
-        appBarTheme: AppBarTheme(
-          color: ColorConsts.kBackgroundColor,
-          elevation: 0,
-          iconTheme: const IconThemeData(color: ColorConsts.kTextColor),
-          systemOverlayStyle: SystemUiOverlayStyle.light,
-          toolbarTextStyle: Theme.of(context)
-              .textTheme
-              .apply(bodyColor: ColorConsts.kTextColor)
-              .copyWith(
-                  titleLarge: Theme.of(context)
-                      .textTheme
-                      .titleLarge!
-                      .copyWith(color: ColorConsts.kTextColor))
-              .bodyMedium,
-          titleTextStyle: Theme.of(context)
-              .textTheme
-              .apply(bodyColor: ColorConsts.kTextColor)
-              .copyWith(
-                  titleLarge: Theme.of(context)
-                      .textTheme
-                      .titleLarge!
-                      .copyWith(color: ColorConsts.kTextColor))
-              .titleLarge,
-        ),
-        colorScheme: ColorScheme.fromSwatch()
-            .copyWith(secondary: ColorConsts.kCardsColor)
-            .copyWith(secondary: Colors.white),
-      ),
-      // routerConfig: routes,
-      routeInformationParser: routes.routeInformationParser,
-      routerDelegate: routes.routerDelegate,
-      routeInformationProvider: routes.routeInformationProvider,
-      builder: EasyLoading.init(
-        builder: (context, child) => child!,
       ),
     );
   }

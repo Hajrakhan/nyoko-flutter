@@ -11,6 +11,8 @@ import 'package:nyoko/bookings/photovault/screens/upload.dart';
 import 'package:nyoko/bookings/photovault/screens/viewPhotos.dart';
 import 'package:nyoko/bookings/photovault/viewPicture.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings-screen-web.dart';
+import 'package:nyoko/dashboard/dashboard-controller.dart';
+import 'package:nyoko/dashboard/screens/checklist-screen-web.dart';
 import 'package:nyoko/dashboard/screens/dashboard-web.dart';
 import 'package:nyoko/dashboard/screens/dashboard.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
@@ -201,9 +203,11 @@ GoRouter routes = GoRouter(
 
           GoRoute(
               path: AppRoutes.profileScreenPortfolioWeb,
-              builder: (_, __) => ProfileScreenWeb(
-                    currentIndex: 2,
-                  )),
+              builder: (_, __) {
+                return ProfileScreenWeb(
+                  currentIndex: 2,
+                );
+              }),
           GoRoute(
               path: AppRoutes.profileScreenWebId,
               builder: (_, __) {
@@ -440,6 +444,11 @@ GoRouter routes = GoRouter(
           GoRoute(
               path: AppRoutes.checklistScreen,
               builder: (_, __) => const ChecklistScreen()),
+          GoRoute(
+              path: AppRoutes.checklistWeb,
+              builder: (_, __) {
+                return CheckListWeb();
+              }),
           GoRoute(
               path: AppRoutes.onBoardAsPhotographerScreen,
               builder: (_, __) => const OnboardasPhotographer()),

@@ -23,6 +23,7 @@ class AppRoutes {
   static const String onBoardAsPhotographerScreen = 'onboard-as-photographer';
 
   static const checklistScreen = 'checklist';
+  static const checklistWeb = 'checklistWeb';
 
   static const homeScreenPhotographer = 'dashboard';
   static const dashbaordScreen = 'dashboardScreen';

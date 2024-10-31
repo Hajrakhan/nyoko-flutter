@@ -30,6 +30,7 @@ class DashboardController extends GetxController {
 
   Future<void> getChecklist() async {
     isLoading.value = true;
+    print(isLoading.value);
     var response = await UserData().getProfileChecklist();
     checklist = ChecklistModel.fromMap(response);
     isLoading.value = false;

@@ -25,6 +25,7 @@ import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/backend/user.dart';
+import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/models/chat_model.dart';
@@ -782,264 +783,216 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
 
     showDialog<void>(
         context: context,
-        builder: (context) => AlertDialog(
-            backgroundColor: ColorConsts.popupColor,
-            content: StatefulBuilder(
-              builder: (context, setState) {
-                return SizedBox(
-                  width: MediaQuery.of(context).size.width * 0.5,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          WebReusedWidgets().backButton(context),
-                        ],
+        builder: (context) => CustomDialog(
+            width: MediaQuery.of(context).size.width * 0.5,
+            widget: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Column(
+                  children: [
+                    Container(
+                      height: MediaQuery.of(context).size.height * 0.65,
+                      child: SfPdfViewer.memory(
+                        imageFile.files.first.bytes!,
+                        key: _pdfViewerKey,
                       ),
-                      const SizedBox(height: 10),
-                      Stack(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.only(bottom: 60),
-                            child: kIsWeb
-                                ? Container(
-                                    height: MediaQuery.of(context).size.height *
-                                        0.7,
-                                    child: SfPdfViewer.memory(
-                                      imageFile.files.first.bytes!,
-                                      key: _pdfViewerKey,
-                                    ),
-                                  )
-                                : SfPdfViewer.file(
-                                    File(filePicked!.paths.first!),
-                                    key: _pdfViewerKey,
-                                  ),
-                          ),
-                          Positioned(
-                              bottom: 20,
-                              right: 0,
-                              child: sendImageButton("doc", onTap: () {
-                                Navigator.of(context).pop();
-                              })),
-                          Positioned(
-                              left: 20, bottom: 20, child: personNameCard())
-                        ],
-                      )
-                    ],
-                  ),
-                );
-              },
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        personNameCard(),
+                        sendImageButton("doc", onTap: () {
+                          Navigator.of(context).pop();
+                        }),
+                      ],
+                    )
+                  ],
+                )
+              ],
             )));
   }
 
   void _showImagePreview(
     BuildContext context,
   ) {
-    final yourScrollController = ScrollController();
     const maxKb = 19 * 1024; // 19mb
 
     showDialog<void>(
         context: context,
-        builder: (context) => AlertDialog(
-            backgroundColor: ColorConsts.popupColor,
-            content: StatefulBuilder(builder: (context, setState) {
-              return SizedBox(
-                width: MediaQuery.of(context).size.width * 0.4,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        WebReusedWidgets().backButton(context),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    Flexible(
-                        child: Stack(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.only(
-                              bottom: 120), // Adjust for preview at the bottom
-                          child: image.isNotEmpty
-                              ? PageView.builder(
-                                  itemCount: image.length,
-                                  onPageChanged: (index) {
-                                    setState(() {
-                                      currentIndex = index;
-                                    });
-                                  },
-                                  itemBuilder: (context, index) {
-                                    return kIsWeb
-                                        ? Container(
-                                            height: 250,
-                                            width: double.infinity,
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(10),
-                                            ),
-                                            child: Image.network(
-                                              image[currentIndex].path,
-                                              fit: BoxFit.fitWidth,
-                                            ),
-                                          )
-                                        : PhotoView(
-                                            imageProvider: FileImage(
-                                                File(image[index].path)),
-                                            minScale: PhotoViewComputedScale
-                                                    .contained *
+        builder: (context) => CustomDialog(
+              widget: StatefulBuilder(builder: (context, setState) {
+                return Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Container(
+                      width: double.infinity,
+                      height: MediaQuery.of(context).size.height * 0.60,
+                      child: image.isNotEmpty
+                          ? PageView.builder(
+                              itemCount: image.length,
+                              onPageChanged: (index) {
+                                setState(() {
+                                  currentIndex = index;
+                                });
+                              },
+                              itemBuilder: (context, index) {
+                                return kIsWeb
+                                    ? Container(
+                                        height: 250,
+                                        width: double.infinity,
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                        ),
+                                        child: Image.network(
+                                          image[currentIndex].path,
+                                          fit: BoxFit.fitWidth,
+                                        ),
+                                      )
+                                    : PhotoView(
+                                        imageProvider: FileImage(
+                                            File(image[currentIndex].path)),
+                                        minScale:
+                                            PhotoViewComputedScale.contained *
                                                 0.9,
-                                            maxScale:
-                                                PhotoViewComputedScale.covered *
-                                                    2,
-                                            enableRotation: true,
-                                          );
-                                  },
-                                )
-                              : const Center(
-                                  child: Text(
-                                    'No images to display',
-                                    style: TextStyle(color: Colors.white),
+                                        maxScale:
+                                            PhotoViewComputedScale.covered * 2,
+                                        enableRotation: true,
+                                      );
+                              },
+                            )
+                          : const Center(
+                              child: Text(
+                                'No images to display',
+                                style: TextStyle(color: Colors.white),
+                              ),
+                            ),
+                    ),
+                    SizedBox(
+                      height: 50,
+                      child: ListView.builder(
+                        shrinkWrap: true,
+                        scrollDirection: Axis.horizontal,
+                        itemCount: image.length,
+                        itemBuilder: (context, index) {
+                          return GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                currentIndex = index;
+                                print(currentIndex);
+                              });
+                            },
+                            child: Stack(
+                              children: [
+                                Container(
+                                  width: 50,
+                                  margin: const EdgeInsets.only(right: 5),
+                                  height: 45,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(
+                                        AlignmentConstants.borderRadius),
+                                  ),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(
+                                        AlignmentConstants.borderRadius),
+                                    child: kIsWeb
+                                        ? Image.network(
+                                            image[index].path,
+                                            fit: BoxFit.cover,
+                                          )
+                                        : Image.file(
+                                            File(image[index].path),
+                                            fit: BoxFit.cover,
+                                          ),
                                   ),
                                 ),
-                        ),
-                        Positioned(
-                            bottom: 15,
-                            right: 0,
-                            child: sendImageButton("image", onTap: () {
-                              Navigator.of(context).pop();
-                            })),
-                        Positioned(
-                            left: 0, bottom: 15, child: personNameCard()),
-                        Positioned(
-                          bottom: 60, // Adjust this for preview height
-                          left: 0,
-                          right: 0,
-                          child: SizedBox(
-                            height: 50,
-                            child: ListView.builder(
-                              scrollDirection: Axis.horizontal,
-                              itemCount: image.length,
-                              itemBuilder: (context, index) {
-                                return GestureDetector(
-                                  onTap: () {
-                                    setState(() {
-                                      currentIndex = index;
-                                    });
-                                  },
-                                  child: Stack(
-                                    children: [
-                                      Container(
+                                if (currentIndex == index)
+                                  Positioned(
+                                    child: GestureDetector(
+                                      onTap: () {
+                                        setState(() {
+                                          image.removeAt(index);
+                                          if (image.isEmpty) {
+                                            Navigator.of(context).pop();
+                                          } else {
+                                            currentIndex = image.length - 1;
+                                          }
+                                        });
+                                      },
+                                      child: Container(
                                         width: 50,
                                         margin: const EdgeInsets.only(right: 5),
                                         height: 45,
+                                        alignment: Alignment.center,
                                         decoration: BoxDecoration(
                                           borderRadius: BorderRadius.circular(
                                               AlignmentConstants.borderRadius),
+                                          border: Border.all(
+                                            color: ColorConsts.kBodyTextColor,
+                                            width: 1,
+                                          ),
+                                          color: Colors.black.withOpacity(0.5),
                                         ),
-                                        child: ClipRRect(
-                                          borderRadius: BorderRadius.circular(
-                                              AlignmentConstants.borderRadius),
-                                          child: kIsWeb
-                                              ? Image.network(
-                                                  image[index].path,
-                                                  fit: BoxFit.cover,
-                                                )
-                                              : Image.file(
-                                                  File(image[index].path),
-                                                  fit: BoxFit.cover,
-                                                ),
+                                        child: const Icon(
+                                          Icons.delete_outline,
+                                          color: ColorConsts.kBodyTextColor,
+                                          size: 35,
                                         ),
                                       ),
-                                      if (currentIndex == index)
-                                        Positioned(
-                                          child: GestureDetector(
-                                            onTap: () {
-                                              setState(() {
-                                                image.removeAt(index);
-                                                if (image.isEmpty) {
-                                                  Navigator.of(context).pop();
-                                                } else {
-                                                  currentIndex =
-                                                      image.length - 1;
-                                                }
-                                              });
-                                            },
-                                            child: Container(
-                                              width: 50,
-                                              margin: const EdgeInsets.only(
-                                                  right: 5),
-                                              height: 45,
-                                              alignment: Alignment.center,
-                                              decoration: BoxDecoration(
-                                                borderRadius:
-                                                    BorderRadius.circular(
-                                                        AlignmentConstants
-                                                            .borderRadius),
-                                                border: Border.all(
-                                                  color: ColorConsts
-                                                      .kBodyTextColor,
-                                                  width: 1,
-                                                ),
-                                                color: Colors.black
-                                                    .withOpacity(0.5),
-                                              ),
-                                              child: const Icon(
-                                                Icons.delete_outline,
-                                                color:
-                                                    ColorConsts.kBodyTextColor,
-                                                size: 35,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      //size of image
-                                      if (image.isNotEmpty && !kIsWeb)
-                                        Positioned(
-                                          top: 20,
-                                          right: 20,
-                                          child: Container(
-                                            padding: const EdgeInsets.symmetric(
-                                                horizontal: 10, vertical: 5),
-                                            decoration: BoxDecoration(
-                                              color: maxKb >
-                                                      File(image[currentIndex]
-                                                                  .path)
-                                                              .lengthSync() ~/
-                                                          1024
-                                                  ? Colors.black
-                                                      .withOpacity(0.5)
-                                                  : Colors.red.withOpacity(0.5),
-                                              borderRadius:
-                                                  BorderRadius.circular(10),
-                                            ),
-                                            child: Text(
-                                              File(image[currentIndex].path)
-                                                              .lengthSync() ~/
-                                                          1024 >
-                                                      1024
-                                                  ? "${(File(image[currentIndex].path).lengthSync() ~/ 1024 / 1024).toStringAsFixed(2)}mb"
-                                                  : "${File(image[currentIndex].path).lengthSync() ~/ 1024}kb",
-                                              style: AppStyles.h10(
-                                                  color: ColorConsts
-                                                      .kBodyTextColor),
-                                            ),
-                                          ),
-                                        ),
-                                    ],
+                                    ),
                                   ),
-                                );
-                              },
+                                //size of image
+                                if (image.isNotEmpty && !kIsWeb)
+                                  Positioned(
+                                    top: 20,
+                                    right: 20,
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 10, vertical: 5),
+                                      decoration: BoxDecoration(
+                                        color: maxKb >
+                                                File(image[currentIndex].path)
+                                                        .lengthSync() ~/
+                                                    1024
+                                            ? Colors.black.withOpacity(0.5)
+                                            : Colors.red.withOpacity(0.5),
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                      child: Text(
+                                        File(image[currentIndex].path)
+                                                        .lengthSync() ~/
+                                                    1024 >
+                                                1024
+                                            ? "${(File(image[currentIndex].path).lengthSync() ~/ 1024 / 1024).toStringAsFixed(2)}mb"
+                                            : "${File(image[currentIndex].path).lengthSync() ~/ 1024}kb",
+                                        style: AppStyles.h10(
+                                            color: ColorConsts.kBodyTextColor),
+                                      ),
+                                    ),
+                                  ),
+                              ],
                             ),
-                          ),
-                        ),
+                          );
+                        },
+                      ),
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        personNameCard(),
+                        sendImageButton("image", onTap: () {
+                          Navigator.of(context).pop();
+                        }),
                       ],
-                    )),
+                    )
                   ],
-                ),
-              );
-            })));
+                );
+              }),
+              width: MediaQuery.of(context).size.width * 0.45,
+            ));
   }
 
   Widget personNameCard() {

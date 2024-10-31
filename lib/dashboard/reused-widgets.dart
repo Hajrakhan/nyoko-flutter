@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -9,6 +10,7 @@ import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+import 'package:nyoko/becomeaph/become-photo-controller.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/dashboard/screens/checklist.dart';
 import 'package:nyoko/packages/packages-controller.dart';
@@ -180,12 +182,20 @@ class DashboardReusedWidgets {
 
                       GoRouter.of(context)
                           .push('/${AppRoutes.profileScreenWeb}');
-
-                      dashboardCOntroller.getDashboardData();
                     } else {
-                      GoRouter.of(context)
-                          .push('/${AppRoutes.checklistScreen}');
-                      dashboardCOntroller.getDashboardData();
+                      EasyLoading.show(status: "Loading");
+                      Get.delete<ProfileController>();
+                      Get.delete<PackagesController>();
+                      ProfileController profileController =
+                          Get.put(ProfileController());
+                      PackagesController packagesController =
+                          Get.put(PackagesController());
+                      await profileController.getProfilePortfolio();
+                      packagesController.getPackages();
+                      packagesController.resetControllers();
+                      EasyLoading.dismiss();
+                      profileController.initializeController();
+                      GoRouter.of(context).push('/${AppRoutes.checklistWeb}');
                     }
                   },
                 ),
