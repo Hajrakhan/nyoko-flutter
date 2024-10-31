@@ -39,12 +39,13 @@ class WebReusedWidgets {
 
   successMessageBox(context, ScreenArguments args) {
     return showDialog<void>(
+        barrierDismissible: false,
         context: context,
         builder: (context) => AlertDialog(
             backgroundColor: ColorConsts.popupColor,
             content: StatefulBuilder(builder: (context, setState) {
               return SizedBox(
-                  width: MediaQuery.of(context).size.width * 0.28,
+                  width: MediaQuery.of(context).size.width * 0.3,
                   child: ListView.builder(
                       shrinkWrap: true,
                       itemCount: 1,
@@ -54,8 +55,8 @@ class WebReusedWidgets {
                           //background image
 
                           padding: const EdgeInsets.only(
-                            left: 20,
-                            right: 20,
+                            left: 30,
+                            right: 30,
                           ),
 
                           child: SingleChildScrollView(

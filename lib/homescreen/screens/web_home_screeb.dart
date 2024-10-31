@@ -12,10 +12,23 @@ import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
 import 'package:shimmer/shimmer.dart';
 
-class HomeScreenWeb extends StatelessWidget {
+class HomeScreenWeb extends StatefulWidget {
   HomeScreenWeb({super.key});
+
+  @override
+  State<HomeScreenWeb> createState() => _HomeScreenWebState();
+}
+
+class _HomeScreenWebState extends State<HomeScreenWeb> {
   HomeController controller = Get.find();
+
   final yourScrollController = ScrollController();
+
+  @override
+  void initState() {
+    controller.pagingController1.value.refresh();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -235,22 +235,20 @@ class CreateBookingWidgets {
                                                     .floor(),
                                               ),
                                             );
-                                            print('placemark1212s');
 
-                                            final List<Placemark> placemarks =
-                                                await placemarkFromCoordinates(
-                                                    latLng.latitude,
-                                                    latLng.longitude);
-                                            print('placemarks');
-                                            setState(() {
-                                              // ignore: unnecessary_null_comparison
-                                              createBookingController
-                                                  .searchController
-                                                  .text = placemarks.first !=
-                                                      ""
-                                                  ? '${placemarks.first.street},${placemarks.first.locality},${placemarks.first.name}'
-                                                  : '';
-                                            });
+                                            // final List<Placemark> placemarks =
+                                            //     await placemarkFromCoordinates(
+                                            //         latLng.latitude,
+                                            //         latLng.longitude);
+                                            // setState(() {
+                                            //   // ignore: unnecessary_null_comparison
+                                            //   createBookingController
+                                            //       .searchController
+                                            //       .text = placemarks.first !=
+                                            //           ""
+                                            //       ? '${placemarks.first.street},${placemarks.first.locality},${placemarks.first.name}'
+                                            //       : '';
+                                            // });
                                           }
                                           //location changed programatically
                                           else {
