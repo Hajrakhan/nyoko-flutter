@@ -9,8 +9,10 @@ import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:http_parser/http_parser.dart';
 
 class ApiWrapper {
+
   static final String? _baseUrl = envConsts().BASE_URL;
   static final String? _version = envConsts().API_VERSION;
+
 
   static Future<http.Response> get(String path,
       {Map<String, String>? headers,
@@ -19,8 +21,10 @@ class ApiWrapper {
     // final String? baseUrl = dotenv.env['BASE_URL'];
     // final String? version = dotenv.env['API_VERSION'];
 
+
     final String? baseUrl = envConsts().BASE_URL;
     final String? version = envConsts().API_VERSION;
+
     if (isauthenticated) {
       final LocalStorage storage = LocalStorage('nyoko');
       final token = token1 ?? storage.getItem('token');
