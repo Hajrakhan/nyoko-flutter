@@ -65,6 +65,7 @@ Future<void> main() async {
 
     runApp(const RestartWidget(child: MyApp()));
   }, (error, stackTrace) {
+    print('Error captured in web logs: $error, Stack Trace: $stackTrace');
     Sentry.captureException(
       error,
       stackTrace: stackTrace,

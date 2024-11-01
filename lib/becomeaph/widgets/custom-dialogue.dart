@@ -2,50 +2,49 @@ import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 
 class CustomDialog extends StatelessWidget {
-  CustomDialog(
-      {this.widget,
-      this.width,
-      this.showCrossButton = true,
-      required this.height});
+  CustomDialog({
+    this.widget,
+    this.width,
+    this.padding = 15,
+    this.showCrossButton = true,
+  });
   double? width;
   Widget? widget;
-  double height;
   bool showCrossButton;
-  final yourScrollController = ScrollController();
+  double padding;
 
   @override
   Widget build(BuildContext context) {
+    final yourScrollController = ScrollController();
+
     return AlertDialog(
         backgroundColor: ColorConsts.popupColor,
         content: StatefulBuilder(builder: (context, setState) {
-          return Column(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              if (showCrossButton)
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    InkResponse(
-                      onTap: () {
-                        Navigator.of(context).pop();
-                      },
-                      child: const Icon(
-                        Icons.close,
-                        color: ColorConsts.kBodyTextColor,
-                      ),
+          return SizedBox(
+            width: width,
+            child: Stack(
+              children: <Widget>[
+                if (showCrossButton)
+                  Positioned(
+                    top: 0,
+                    right: 0,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        InkResponse(
+                          onTap: () {
+                            Navigator.of(context).pop();
+                          },
+                          child: const Icon(
+                            Icons.close,
+                            color: ColorConsts.kBodyTextColor,
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-              const SizedBox(height: 10),
-              SizedBox(
-                height: height,
-                width: width,
-                child: ScrollbarTheme(
-                  data: ScrollbarThemeData(
-                    thumbColor:
-                        WidgetStateProperty.all(ColorConsts.kBackgroundColor),
-                    radius: const Radius.circular(20),
                   ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 40.0),
                   child: RawScrollbar(
                       thumbColor: ColorConsts.kCardsColor,
                       radius: const Radius.circular(20),
@@ -56,15 +55,12 @@ class CustomDialog extends StatelessWidget {
                       child: SingleChildScrollView(
                         controller: yourScrollController,
                         child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              vertical: 0,
-                              horizontal: 15,
-                            ),
+                            padding:  EdgeInsets.only(left: padding, right: padding),
                             child: widget),
                       )),
                 ),
-              ),
-            ],
+              ],
+            ),
           );
         }));
   }

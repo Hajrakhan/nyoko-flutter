@@ -417,28 +417,13 @@ class AddPackage {
                                 ),
                               ),
                               child: Center(
-                                  child: InkWell(
-                                onTap: () async {
-                                  Get.delete<ProfileController>();
-
-                                  GoRouter.of(context)
-                                      .push('/${AppRoutes.accountScreenWeb}');
-                                  PackagesController packagesController =
-                                      Get.find();
-                                  packagesController.profileController
-                                      .getMyCurrency();
-
-                                  packagesController.getPackages();
-                                },
-                                child: Text(
-                                  controller.packagesController
-                                      .profileController.selectedCurrency.value,
-                                  style:
-                                      AppStyles.mediumSemiBoldBody().copyWith(
-                                    color: ColorConsts.kHeadingsAndLogosColor,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                                  child: Text(
+                                controller.packagesController.profileController
+                                    .selectedCurrency.value,
+                                style: AppStyles.mediumSemiBoldBody().copyWith(
+                                  color: ColorConsts.kHeadingsAndLogosColor,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold,
                                 ),
                               )),
                             ),

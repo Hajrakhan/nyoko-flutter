@@ -84,6 +84,7 @@ class Dispute extends StatelessWidget {
           onTap: () {
             if (isWeb! == true) {
               Navigator.of(context).pop();
+
               GoRouter.of(context).replace('/${AppRoutes.feedbackScreen}');
             } else {
               PersistentNavBarNavigator.pushNewScreen(context,

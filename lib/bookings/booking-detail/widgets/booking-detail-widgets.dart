@@ -8,12 +8,14 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
+import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/photoshoot_detail_action_text.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/becomeaph/become-photographer-web.dart';
+import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/action_widgets.dart';
@@ -51,7 +53,7 @@ class BookingDetailWidgets {
     BookingDetailController bookingDetailController = Get.find();
 
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 15),
+      padding: EdgeInsets.symmetric(vertical: isWeb! ? 0 : 15, horizontal: 15),
       decoration: BoxDecoration(
         color: ColorConsts.kCardsColor,
         borderRadius: BorderRadius.circular(6),
@@ -60,15 +62,7 @@ class BookingDetailWidgets {
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           bookingDetailController.profilePicture == ''
-              ? const CircleAvatar(
-                  radius: 35,
-                  backgroundColor: ColorConsts.darkGrey,
-                  child: Icon(
-                    Icons.person,
-                    color: Colors.black,
-                    size: 50,
-                  ),
-                )
+              ? defaultUserIcon()
               : InkWell(
                   onTap: () {
                     if (isWeb!) {
@@ -90,8 +84,8 @@ class BookingDetailWidgets {
                       child: CachedNetworkImage(
                         imageUrl: bookingDetailController.profilePicture!,
                         fit: BoxFit.cover,
-                        width: 90,
-                        height: 90,
+                        width: MediaQuery.of(context).size.width * 0.048,
+                        height: MediaQuery.of(context).size.width * 0.048,
                         placeholder: (context, url) => Center(
                           child: Shimmer.fromColors(
                             baseColor: Colors.grey,
@@ -209,19 +203,21 @@ class BookingDetailWidgets {
     return InkWell(
       onTap: () {
         if (isWeb) {
-          alertBox(
+          showDialog(
               context: context,
-              showCrossButton: true,
-              widget: MapViewWidget(
-                height: MediaQuery.of(context).size.height * 0.67,
-                width: MediaQuery.of(context).size.width * 0.4,
-                myLocation: LatLng(
-                    double.parse(
-                        bookingDetailController.selectedBooking!.value.lat!),
-                    double.parse(
-                        bookingDetailController.selectedBooking!.value.lng!)),
-              ),
-              width: MediaQuery.of(context).size.width * 0.4);
+              builder: (context) {
+                return CustomDialog(
+                    widget: MapViewWidget(
+                      height: MediaQuery.of(context).size.height * 0.5,
+                      width: MediaQuery.of(context).size.width * 0.4,
+                      myLocation: LatLng(
+                          double.parse(bookingDetailController
+                              .selectedBooking!.value.lat!),
+                          double.parse(bookingDetailController
+                              .selectedBooking!.value.lng!)),
+                    ),
+                    width: MediaQuery.of(context).size.width * 0.4);
+              });
         } else {
           Navigator.of(context).push(MaterialPageRoute(
               builder: (context) => MapViewScreen(

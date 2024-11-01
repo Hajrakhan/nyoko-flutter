@@ -593,15 +593,14 @@ class PhotographerProfileWeb extends StatelessWidget {
                     WebReusedWidgets().backButton(context),
                   ],
                 ),
-                const SizedBox(height: 10),
                 if (snapshot.profilePhoto == null)
                   defaultUserIcon(size: 90, square: true)
                 else
                   ClipOval(
                     child: imageLoader(
                       snapshot.profilePhoto!,
-                      height: 90,
-                      width: 90,
+                      height: MediaQuery.of(context).size.width * 0.06,
+                      width: MediaQuery.of(context).size.width * 0.06,
                       fit: BoxFit.cover,
                       borderRadius: [12, 12, 12, 12],
                     ),
@@ -623,7 +622,7 @@ class PhotographerProfileWeb extends StatelessWidget {
                       color: ColorConsts.kBodyTextColor,
                       fontFamily: kFontFamily),
                 ),
-                const SizedBox(height: 15),
+                const SizedBox(height: 10),
                 blockDialogRow(
                   Icons.block,
                   "They won't be able to message you or find your profile or your content on Nyoko.",
@@ -636,9 +635,10 @@ class PhotographerProfileWeb extends StatelessWidget {
                   Icons.settings,
                   "You can unblock them any time in settings.",
                 ),
-                const SizedBox(height: 15),
+                const SizedBox(height: 10),
                 SizedBox(
                   width: MediaQuery.of(context).size.width * 0.3,
+                  height: MediaQuery.of(context).size.width * 0.03,
                   child: WebbuttonCustom(
                       title: "Block",
                       onPressed: () async {
@@ -648,9 +648,7 @@ class PhotographerProfileWeb extends StatelessWidget {
                           if (value == 201) {
                             HomeController homeController = Get.find();
                             Navigator.of(context).pop();
-
                             homeController.pagingController1.value.refresh();
-
                             showSnackBar(
                                 "The user has been blocked", true, context);
                             if (ProfileController().isVerifiedPhotographer) {
@@ -909,7 +907,7 @@ class PhotographerProfileWeb extends StatelessWidget {
     text,
   ) {
     return Container(
-      padding: const EdgeInsets.only(top: 15, bottom: 15),
+      padding: const EdgeInsets.only(top: 5, bottom: 5),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

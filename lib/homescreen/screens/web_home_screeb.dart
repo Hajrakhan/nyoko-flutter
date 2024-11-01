@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/functions/tab_bar_properties.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/homescreen/widgets/photographer_card_web.dart';
 import 'package:nyoko/homescreen/widgets/search_photographer.dart';
@@ -13,10 +12,23 @@ import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
 import 'package:shimmer/shimmer.dart';
 
-class HomeScreenWeb extends StatelessWidget {
+class HomeScreenWeb extends StatefulWidget {
   HomeScreenWeb({super.key});
+
+  @override
+  State<HomeScreenWeb> createState() => _HomeScreenWebState();
+}
+
+class _HomeScreenWebState extends State<HomeScreenWeb> {
   HomeController controller = Get.find();
+
   final yourScrollController = ScrollController();
+
+  @override
+  void initState() {
+    controller.pagingController1.value.refresh();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,10 +41,9 @@ class HomeScreenWeb extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Container(
+                  height: MediaQuery.of(context).size.height * 0.12,
                   alignment: Alignment.center,
                   width: MediaQuery.of(context).size.width * 0.5,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 25, vertical: 25),
                   child: SearchPhotographer(
                     isWeb: true,
                   ),
@@ -104,7 +115,7 @@ class HomeScreenWeb extends StatelessWidget {
         height: MediaQuery.of(context).size.height * 0.75,
         child: RawScrollbar(
           thumbColor: ColorConsts.kCardsColor,
-          radius: Radius.circular(20),
+          radius: const Radius.circular(20),
           thumbVisibility: true,
           controller: yourScrollController,
           thickness: 10,

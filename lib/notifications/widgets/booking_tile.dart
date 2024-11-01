@@ -364,7 +364,7 @@ class BookingTile extends StatelessWidget {
             ),
             Container(
                 width: isWeb!
-                    ? MediaQuery.of(context).size.width * 0.12
+                    ? MediaQuery.of(context).size.width * 0.1
                     : MediaQuery.of(context).size.width * 0.36,
                 padding: const EdgeInsets.only(left: 7, right: 10),
                 child: Text(bookingModel!.bookingLocation!,

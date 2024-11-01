@@ -1,14 +1,13 @@
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/env_file.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
@@ -18,8 +17,6 @@ import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/widgets/attach-potfolio.dart';
 import 'package:nyoko/packages/widgets/reused-widgets.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
-import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:shimmer/shimmer.dart';
@@ -37,7 +34,7 @@ class EditPackageForm extends StatelessWidget {
   PackagesController packagesController = Get.find();
   ProfileController profileController = Get.put(ProfileController());
   final RegExp urlRegex = RegExp(r'^(?:[a-z]+:)?//', caseSensitive: false);
-  final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
+  final places = FlutterGooglePlacesSdk(envConsts().GOOGLE_MAP_API_KEY);
 
   @override
   Widget build(BuildContext context) {

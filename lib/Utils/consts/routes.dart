@@ -23,6 +23,7 @@ class AppRoutes {
   static const String onBoardAsPhotographerScreen = 'onboard-as-photographer';
 
   static const checklistScreen = 'checklist';
+  static const checklistWeb = 'checklistWeb';
 
   static const homeScreenPhotographer = 'dashboard';
   static const dashbaordScreen = 'dashboardScreen';
@@ -59,6 +60,8 @@ class AppRoutes {
 
   static const profileScreen = 'profile';
   static const profileScreenWeb = 'profileWeb';
+  static const profileScreenPortfolioWeb = 'profileWeb/portfolio';
+
   static const profileScreenWebId = 'profileWeb/:id';
 
   static const blockedUsersScreen = 'Blocked-users';

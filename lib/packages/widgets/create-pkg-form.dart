@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'dart:io';
 
@@ -25,7 +24,8 @@ import 'package:shimmer/shimmer.dart';
 
 class CreatePkgForm extends StatelessWidget {
   CreatePkgForm({super.key, required this.isWeb});
-  final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
+  final places =
+      FlutterGooglePlacesSdk("AIzaSyBPeksKlYPwV5r7Xp84EifVReCnqvG6VAE");
   bool isWeb;
   PackagesController packagesController = Get.find();
 

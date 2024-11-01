@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -8,7 +7,6 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
-import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
@@ -16,11 +14,11 @@ import 'package:nyoko/packages/widgets/reused-widgets.dart';
 
 ViewPackageWeb(context, index) {
   PackagesController packagesController = Get.find();
-  final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
+  final places =
+      FlutterGooglePlacesSdk("AIzaSyBPeksKlYPwV5r7Xp84EifVReCnqvG6VAE");
   return showDialog(
       context: context,
       builder: (BuildContext context) => CustomDialog(
-          height: MediaQuery.of(context).size.height * 0.7,
           showCrossButton: true,
           width: MediaQuery.of(context).size.width * 0.45,
           widget: Column(
@@ -46,8 +44,6 @@ ViewPackageWeb(context, index) {
                       showDialog<void>(
                           context: context,
                           builder: (context) => CustomDialog(
-                                height:
-                                    MediaQuery.of(context).size.height * 0.3,
                                 widget: Column(
                                   children: [
                                     Padding(

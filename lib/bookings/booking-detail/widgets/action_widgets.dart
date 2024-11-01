@@ -83,7 +83,7 @@ class UserActionButtons {
             ActionButtons().attachLink(bookingDetailController.bookingStatus,
                 bookingDetailController.bookingId, context, isWeb),
             SizedBox(
-              width: isWeb ? 30 : 20,
+              width: isWeb ? 10 : 20,
             ),
             ActionButtons().uploadPhotos(context, isWeb)
           ],

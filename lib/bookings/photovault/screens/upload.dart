@@ -50,29 +50,43 @@ class UploadManagerScreen extends StatelessWidget {
   }
 
   Widget web(context) {
+    final yourScrollController = ScrollController();
+
     return FlutterEasyLoading(
         child: Scaffold(
             appBar: MyAppBar(),
-            body: Obx(() => Container(
-                padding: EdgeInsets.only(
-                  top: 30,
-                  left: AlignmentConstants.getHorizontalPaddingWeb(context),
-                  right: AlignmentConstants.getHorizontalPaddingWeb(context),
-                ),
-                child: SingleChildScrollView(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      WebReusedWidgets.headingWidget("Upload Photos"),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 30),
-                        child: totalImages(),
+            body: Obx(() => RawScrollbar(
+                  thumbColor: ColorConsts.kCardsColor,
+                  radius: const Radius.circular(20),
+                  thumbVisibility: true,
+                  controller: yourScrollController,
+                  thickness: 10,
+                  trackVisibility: true,
+                  child: SingleChildScrollView(
+                    controller: yourScrollController,
+                    child: Container(
+                      padding: EdgeInsets.only(
+                        top: 30,
+                        left:
+                            AlignmentConstants.getHorizontalPaddingWeb(context),
+                        right:
+                            AlignmentConstants.getHorizontalPaddingWeb(context),
                       ),
-                      imagesGridView(true)
-                    ],
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          WebReusedWidgets.headingWidget("Upload Photos"),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 30),
+                            child: totalImages(),
+                          ),
+                          imagesGridView(true)
+                        ],
+                      ),
+                    ),
                   ),
-                )))));
+                ))));
   }
 
   getError() {

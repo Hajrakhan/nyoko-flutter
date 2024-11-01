@@ -49,21 +49,22 @@ class MessageBecomePhotographer {
 
   profileInReview(context, isWeb) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment:
             isWeb ? CrossAxisAlignment.center : CrossAxisAlignment.start,
         children: [
           ReusedWidgets.headingWidget("Your Application is in Review "),
-          const SizedBox(height: 27),
+          const SizedBox(height: 15),
           Text(
               'We’re still reviewing your application and appreciate your patience. Once approved, we’ll let you know.',
               textAlign: isWeb ? TextAlign.center : TextAlign.start,
               style: AppStyles.smallBody(ColorConsts.kBodyTextColor)),
-          const SizedBox(height: 50),
+          SizedBox(height: MediaQuery.of(context).size.height * 0.07),
           Container(
-            height: 140, // Adjust the height as needed
+            height: MediaQuery.of(context).size.height *
+                0.25, // Adjust the height as needed
             decoration: const BoxDecoration(
               image: DecorationImage(
                 image: AssetImage("assets/charts/checklist_100.png"),
@@ -71,7 +72,7 @@ class MessageBecomePhotographer {
               ),
             ),
           ),
-          const SizedBox(height: 70),
+          SizedBox(height: MediaQuery.of(context).size.height * 0.07),
           buttonCustom(
             context: context,
             title: 'Done',
@@ -81,7 +82,7 @@ class MessageBecomePhotographer {
             },
           ),
           const SizedBox(
-            height: 30,
+            height: 20,
           ),
         ],
       ),

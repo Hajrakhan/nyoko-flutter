@@ -174,7 +174,6 @@ class MessagingController extends GetxController {
       }
       messageSent1.chatId = chatId;
       if (chats.indexWhere((element) => element.chat!.id == chatId) == -1) {}
-      addMessage(messageSent1);
 
       print(messageSent1.toString());
 

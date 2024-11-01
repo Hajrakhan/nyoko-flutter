@@ -17,7 +17,7 @@ class TransactionsBe {
   static Future<TransactionModel> payments() async {
     try {
       print("getting payments");
-      final response = await ApiWrapper.get('/payment', isauthenticated: true);
+      final response = await ApiWrapper.get('/payment/', isauthenticated: true);
       TransactionModel transaction = transactionModelFromJson(response.body);
       return transaction;
     } catch (e) {

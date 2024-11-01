@@ -1,19 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
-import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/becomeaph/become-photo-controller.dart';
 import 'package:nyoko/becomeaph/widgets/become-photo-widgets.dart';
 import 'package:nyoko/becomeaph/widgets/Update-profile.dart';
 import 'package:nyoko/becomeaph/widgets/add-idcard.dart';
 import 'package:nyoko/becomeaph/widgets/add-package.dart';
+import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/becomeaph/widgets/message.dart';
 import 'package:nyoko/becomeaph/widgets/portfolio-uplaod.dart';
 
@@ -34,6 +32,9 @@ class _BecomePhotographerScreenState
 
   @override
   void initState() {
+    becomePhotographerController.error.value = "";
+    becomePhotographerController.isError.value = false;
+
     super.initState();
   }
 
@@ -41,7 +42,6 @@ class _BecomePhotographerScreenState
   bool packageAdded = false;
   bool idcardUploaded = false;
 
-  final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
   bool portfolioattached = false;
 
   @override
@@ -49,155 +49,171 @@ class _BecomePhotographerScreenState
     return Scaffold(
       appBar: MyAppBar(),
       body: Obx(() => Container(
+            height: MediaQuery.of(context).size.height * 0.9,
             padding: EdgeInsets.only(
-              top: 160,
               left: AlignmentConstants.getHorizontalPaddingWeb(context),
               right: AlignmentConstants.getHorizontalPaddingWeb(context),
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.center,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Text(BecomePhotographerReusedWidgets().checklistString,
-                        style: WebStyles.h20Bold(
-                            color: ColorConsts.kHeadingsAndLogosColor)),
-                    const SizedBox(
-                      height: 25,
-                    ),
-                    BecomePhotographerReusedWidgets().getError(context),
-                    SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.3,
-                      child: becomePhotographerController
-                                  .profileController.isLoading.value ==
-                              true
-                          ? BecomePhotographerReusedWidgets().loadin()
-                          : BecomePhotographerReusedWidgets().getCheckBox(
-                              isWeb: true,
-                              text: "Complete your Profile",
-                              complete: becomePhotographerController
-                                  .isProfileComplete,
-                              onPressed: () {
-                                updateProfile();
-                              },
-                            ),
-                    ),
-                    const SizedBox(
-                      height: 25,
-                    ),
-                    SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.3,
-                      child: becomePhotographerController
-                                  .profileController.isLoading.value ==
-                              true
-                          ? BecomePhotographerReusedWidgets().loadin()
-                          : BecomePhotographerReusedWidgets().getCheckBox(
-                              isWeb: true,
-                              text: "Upload Portfolio Images",
-                              complete: becomePhotographerController
-                                  .isPortfolioComplete,
-                              onPressed: () {
-                                addPortfolio();
-                              }),
-                    ),
-                    const SizedBox(
-                      height: 25,
-                    ),
-                    SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.3,
-                      child: becomePhotographerController
-                                  .packagesController.isLoading.value ==
-                              true
-                          ? BecomePhotographerReusedWidgets().loadin()
-                          : BecomePhotographerReusedWidgets().getCheckBox(
-                              isWeb: true,
-                              text: "Add a Package",
-                              complete: becomePhotographerController
-                                      .packagesController.packages.isNotEmpty
-                                  ? true
-                                  : false,
-                              onPressed: () {
-                                if (becomePhotographerController
-                                    .packagesController.packages.isNotEmpty) {
-                                  becomePhotographerController
-                                      .packagesController
-                                      .initializeEditPackage(0);
-                                }
-                                addPackage();
-                              }),
-                    ),
-                    const SizedBox(
-                      height: 25,
-                    ),
-                    SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.3,
-                      child: becomePhotographerController
-                                  .profileController.isLoading.value ==
-                              true
-                          ? BecomePhotographerReusedWidgets().loadin()
-                          : BecomePhotographerReusedWidgets().getCheckBox(
-                              isWeb: true,
-                              text: "Verify Your Identity",
-                              complete: becomePhotographerController
-                                              .profileController
-                                              .profile
-                                              .value
-                                              .idCard !=
-                                          null ||
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(BecomePhotographerReusedWidgets().checklistString,
+                            style: WebStyles.h20Bold(
+                                color: ColorConsts.kHeadingsAndLogosColor)),
+                        const SizedBox(
+                          height: 25,
+                        ),
+                        BecomePhotographerReusedWidgets().getError(context),
+                        SizedBox(
+                          width: MediaQuery.of(context).size.width * 0.3,
+                          child: becomePhotographerController
+                                      .profileController.isLoading.value ==
+                                  true
+                              ? BecomePhotographerReusedWidgets().loadin()
+                              : BecomePhotographerReusedWidgets().getCheckBox(
+                                  isWeb: true,
+                                  text: "Complete your Profile",
+                                  complete: becomePhotographerController
+                                      .isProfileComplete,
+                                  onPressed: () {
+                                    updateProfile();
+                                  },
+                                ),
+                        ),
+                        const SizedBox(
+                          height: 25,
+                        ),
+                        SizedBox(
+                          width: MediaQuery.of(context).size.width * 0.3,
+                          child: becomePhotographerController
+                                      .profileController.isLoading.value ==
+                                  true
+                              ? BecomePhotographerReusedWidgets().loadin()
+                              : BecomePhotographerReusedWidgets().getCheckBox(
+                                  isWeb: true,
+                                  text: "Upload Portfolio Images",
+                                  complete: becomePhotographerController
+                                      .isPortfolioComplete,
+                                  onPressed: () {
+                                    addPortfolio();
+                                  }),
+                        ),
+                        const SizedBox(
+                          height: 25,
+                        ),
+                        SizedBox(
+                          width: MediaQuery.of(context).size.width * 0.3,
+                          child: becomePhotographerController
+                                      .packagesController.isLoading.value ==
+                                  true
+                              ? BecomePhotographerReusedWidgets().loadin()
+                              : BecomePhotographerReusedWidgets().getCheckBox(
+                                  isWeb: true,
+                                  text: "Add a Package",
+                                  complete: becomePhotographerController
+                                          .packagesController
+                                          .packages
+                                          .isNotEmpty
+                                      ? true
+                                      : false,
+                                  onPressed: () {
+                                    if (becomePhotographerController
+                                        .packagesController
+                                        .packages
+                                        .isNotEmpty) {
                                       becomePhotographerController
-                                              .nationalId.value !=
-                                          ""
-                                  ? true
-                                  : false,
-                              onPressed: () {
-                                addIdCard();
-                              }),
+                                          .packagesController
+                                          .initializeEditPackage(0);
+                                    }
+                                    addPackage();
+                                  }),
+                        ),
+                        const SizedBox(
+                          height: 25,
+                        ),
+                        SizedBox(
+                          width: MediaQuery.of(context).size.width * 0.3,
+                          child: becomePhotographerController
+                                      .profileController.isLoading.value ==
+                                  true
+                              ? BecomePhotographerReusedWidgets().loadin()
+                              : BecomePhotographerReusedWidgets().getCheckBox(
+                                  isWeb: true,
+                                  text: "Verify Your Identity",
+                                  complete: becomePhotographerController
+                                                  .profileController
+                                                  .profile
+                                                  .value
+                                                  .idCard !=
+                                              null ||
+                                          becomePhotographerController
+                                                  .nationalId.value !=
+                                              ""
+                                      ? true
+                                      : false,
+                                  onPressed: () {
+                                    addIdCard();
+                                  }),
+                        ),
+                        const SizedBox(
+                          height: 40,
+                        ),
+                        SizedBox(
+                            width: MediaQuery.of(context).size.width * 0.25,
+                            height: 46,
+                            child: WebbuttonCustom(
+                                title: "Submit",
+                                onPressed: () async {
+                                  if (becomePhotographerController
+                                      .isChecklistComplete) {
+                                    String status =
+                                        await becomePhotographerController
+                                            .becomePhotographer();
+                                    if (status == "success") {
+                                      showDialog(
+                                          context: context,
+                                          builder: (c) {
+                                            return CustomDialog(
+                                                showCrossButton: false,
+                                                width: MediaQuery.of(context)
+                                                        .size
+                                                        .width *
+                                                    0.4,
+                                                widget:
+                                                    MessageBecomePhotographer()
+                                                        .sumbitProfileMessage(
+                                                            context, true));
+                                          });
+                                    } else {
+                                      becomePhotographerController.error.value =
+                                          status;
+                                      becomePhotographerController
+                                          .isError.value = true;
+                                    }
+                                  } else {
+                                    becomePhotographerController.error.value =
+                                        "Please finish all required steps in the checklist to proceed";
+                                    becomePhotographerController.isError.value =
+                                        true;
+                                  }
+                                },
+                                context: context)),
+                      ],
                     ),
-                    const SizedBox(
-                      height: 40,
-                    ),
-                    SizedBox(
-                        width: MediaQuery.of(context).size.width * 0.25,
-                        height: 46,
-                        child: WebbuttonCustom(
-                            title: "Submit",
-                            onPressed: () async {
-                              if (becomePhotographerController
-                                  .isChecklistComplete) {
-                                String status =
-                                    await becomePhotographerController
-                                        .becomePhotographer();
-                                if (status == "success") {
-                                  alertBox(
-                                      context: context,
-                                      showCrossButton: false,
-                                      width: MediaQuery.of(context).size.width *
-                                          0.4,
-                                      widget: MessageBecomePhotographer()
-                                          .sumbitProfileMessage(context, true));
-                                } else {
-                                  becomePhotographerController.error.value =
-                                      status;
-                                  becomePhotographerController.isError.value =
-                                      true;
-                                }
-                              } else {
-                                becomePhotographerController.error.value =
-                                    "Please finish all required steps in the checklist to proceed";
-                                becomePhotographerController.isError.value =
-                                    true;
-                              }
-                            },
-                            context: context)),
+                    Container(
+                      alignment: Alignment.centerRight,
+                      width: MediaQuery.of(context).size.width * 0.4,
+                      child: BecomePhotographerReusedWidgets().getImage(250),
+                    )
                   ],
-                ),
-                Container(
-                  alignment: Alignment.centerRight,
-                  width: MediaQuery.of(context).size.width * 0.4,
-                  child: BecomePhotographerReusedWidgets().getImage(250),
                 )
               ],
             ),
@@ -205,137 +221,87 @@ class _BecomePhotographerScreenState
     );
   }
 
-  updateProfile() => alertBox(
+  updateProfile() => showDialog(
       context: context,
-      width: MediaQuery.of(context).size.width * 0.4,
-      widget: UpdateProfile().view(
-          context: context,
-          onPressed: () async {
-            bool status =
-                await becomePhotographerController.updateProfile(context);
-            if (status == true) {
-              Navigator.of(context).pop();
-              addPortfolio();
-            }
-          },
-          uploadPortfolioPDF: () {
-            becomePhotographerController.uploadPortfolioPdf(true);
-          },
-          isWeb: true));
+      builder: (context) {
+        return CustomDialog(
+            width: MediaQuery.of(context).size.width * 0.5,
+            widget: UpdateProfile().view(
+                context: context,
+                onPressed: () async {
+                  bool status =
+                      await becomePhotographerController.updateProfile(context);
+                  if (status == true) {
+                    Navigator.of(context).pop();
+                    addPortfolio();
+                  }
+                },
+                uploadPortfolioPDF: () {
+                  becomePhotographerController.uploadPortfolioPdf(true);
+                },
+                isWeb: true));
+      });
 
-  addPortfolio() => alertBox(
+  addPortfolio() => showDialog(
       context: context,
-      width: becomePhotographerController.isPortfolioComplete
-          ? MediaQuery.of(context).size.width * 0.6
-          : MediaQuery.of(context).size.width * 0.4,
-      widget: PortfolioUpload().view(context, () {
-        if (becomePhotographerController
-            .profileController.portfolioController.portfolio.isNotEmpty) {
-          Navigator.of(context).pop();
-          if (becomePhotographerController
-              .packagesController.packages.isNotEmpty) {
-            becomePhotographerController.packagesController
-                .initializeEditPackage(0);
-          }
-          addPackage();
-        } else {
-          becomePhotographerController
-                  .profileController.portfolioController.error.value =
-              "Please upload at least one photo to your portfolio and try again";
-          becomePhotographerController
-              .profileController.portfolioController.isError.value = true;
-        }
-      }, true));
+      builder: (context) {
+        return CustomDialog(
+            width: becomePhotographerController.isPortfolioComplete
+                ? MediaQuery.of(context).size.width * 0.6
+                : MediaQuery.of(context).size.width * 0.4,
+            widget: PortfolioUpload().view(context, () {
+              if (becomePhotographerController
+                  .profileController.portfolioController.portfolio.isNotEmpty) {
+                Navigator.of(context).pop();
+                if (becomePhotographerController
+                    .packagesController.packages.isNotEmpty) {
+                  becomePhotographerController.packagesController
+                      .initializeEditPackage(0);
+                }
+                addPackage();
+              } else {
+                becomePhotographerController
+                        .profileController.portfolioController.error.value =
+                    "Please upload at least one photo to your portfolio and try again";
+                becomePhotographerController
+                    .profileController.portfolioController.isError.value = true;
+              }
+            }, true));
+      });
 
-  addPackage() => alertBox(
+  addPackage() => showDialog(
       context: context,
-      width: MediaQuery.of(context).size.width * 0.4,
-      widget: AddPackage().view(context, () async {
-        bool status = await becomePhotographerController.updatePackage(context);
-        if (status == true) {
-          Navigator.of(context).pop();
-          addIdCard();
-        }
-      }, true));
+      builder: (context) {
+        return CustomDialog(
+            width: MediaQuery.of(context).size.width * 0.45,
+            widget: AddPackage().view(context, () async {
+              bool status =
+                  await becomePhotographerController.updatePackage(context);
+              if (status == true) {
+                Navigator.of(context).pop();
+                addIdCard();
+              }
+            }, true));
+      });
 
-  addIdCard() => alertBox(
+  addIdCard() => showDialog(
       context: context,
-      width: MediaQuery.of(context).size.width * 0.4,
-      widget: AddIdCard().view(context, true, () {
-        if (becomePhotographerController.nationalId.value != "" ||
-            becomePhotographerController
-                    .profileController.profile.value.idCard !=
-                null) {
-          EasyLoading.showSuccess("ID Card has been uploaded successfully");
-          Navigator.of(context).pop();
-        } else {
-          becomePhotographerController.uploadIdCardWeb(context);
-        }
-      }, () {
-        becomePhotographerController.uploadIdCardWeb(context);
-      }));
-}
-
-alertBox(
-    {double? width, Widget? widget, bool showCrossButton = true, context}) {
-  final yourScrollController = ScrollController();
-
-  return showDialog<void>(
-      context: context,
-      builder: (context) => AlertDialog(
-          backgroundColor: ColorConsts.popupColor,
-          content: StatefulBuilder(builder: (context, setState) {
-            return SizedBox(
-              width: width,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  if (showCrossButton)
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        InkResponse(
-                          onTap: () {
-                            Navigator.of(context).pop();
-                          },
-                          child: const Icon(
-                            Icons.close,
-                            color: ColorConsts.kBodyTextColor,
-                          ),
-                        ),
-                      ],
-                    ),
-                  const SizedBox(height: 10),
-                  ScrollbarTheme(
-                    data: ScrollbarThemeData(
-                      thumbColor:
-                          WidgetStateProperty.all(ColorConsts.kBackgroundColor),
-                      radius: const Radius.circular(20),
-                    ),
-                    child: RawScrollbar(
-                      thumbColor: ColorConsts.kCardsColor,
-                      radius: const Radius.circular(20),
-                      thumbVisibility: true,
-                      controller: yourScrollController,
-                      thickness: 10,
-                      trackVisibility: true,
-                      child: ListView.builder(
-                        shrinkWrap: true,
-                        controller: yourScrollController,
-                        itemCount: 1,
-                        itemBuilder: (context, index) {
-                          return Padding(
-                              padding: const EdgeInsets.symmetric(
-                                vertical: 0,
-                                horizontal: 15,
-                              ),
-                              child: widget);
-                        },
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            );
-          })));
+      builder: (context) {
+        return CustomDialog(
+            width: MediaQuery.of(context).size.width * 0.45,
+            widget: AddIdCard().view(context, true, () {
+              if (becomePhotographerController.nationalId.value != "" ||
+                  becomePhotographerController
+                          .profileController.profile.value.idCard !=
+                      null) {
+                EasyLoading.showSuccess(
+                    "ID Card has been uploaded successfully");
+                Navigator.of(context).pop();
+              } else {
+                becomePhotographerController.uploadIdCardWeb(context);
+              }
+            }, () {
+              becomePhotographerController.uploadIdCardWeb(context);
+            }));
+      });
 }

@@ -16,7 +16,7 @@ class ProfileScreenWeb extends StatelessWidget {
   ProfileScreenWeb({super.key, this.currentIndex = 0});
   int? currentIndex;
   ProfileController profileController = Get.put(ProfileController());
-  GlobalKey<ContainedTabBarViewState> _key = GlobalKey();
+  final GlobalKey<ContainedTabBarViewState> _key = GlobalKey();
 
   @override
   Widget build(BuildContext context) {

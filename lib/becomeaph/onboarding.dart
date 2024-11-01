@@ -11,6 +11,7 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
+import 'package:nyoko/becomeaph/become-photo-controller.dart';
 import 'package:nyoko/becomeaph/becomePhotographer.dart';
 import 'package:nyoko/becomeaph/widgets/message.dart';
 import 'package:nyoko/packages/packages-controller.dart';
@@ -83,116 +84,138 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
   Widget web(
     context,
   ) {
+    final yourScrollController = ScrollController();
+
     return Scaffold(
         appBar: MyAppBar(),
-        body: SingleChildScrollView(
-          child: Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: AlignmentConstants.getHorizontalPaddingWeb(context),
-              ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.only(top: 40, bottom: 20),
-                    child:
-                        WebReusedWidgets.headingWidget('Become a Photographer'),
-                  ),
-                  CarouselSlider(
-                      options: CarouselOptions(
-                        aspectRatio: 16 / 9,
-                        animateToClosest: false,
-                        viewportFraction: 1.0,
-                        autoPlay: true,
-                        autoPlayInterval: const Duration(seconds: 4),
-                        autoPlayAnimationDuration:
-                            const Duration(milliseconds: 300),
-                        autoPlayCurve: Curves.fastOutSlowIn,
-                        enlargeCenterPage: true,
-                        scrollDirection: Axis.horizontal,
-                      ),
-                      items: data
-                          .asMap()
-                          .map((i, element) => MapEntry(i, Builder(
-                                builder: (BuildContext context) {
-                                  return Column(
-                                    children: [
-                                      Container(
-                                        width:
-                                            MediaQuery.of(context).size.width,
-                                        margin: EdgeInsets.symmetric(
-                                          horizontal: MediaQuery.of(context)
-                                                  .size
-                                                  .width *
-                                              0.09,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(10),
-                                        ),
-                                        child: GestureDetector(
-                                          onTap: () {},
-                                          child: Image.asset(
-                                            data[i]['webImage'],
-                                            fit: BoxFit.cover,
-                                            height: 240,
+        body: RawScrollbar(
+          thumbColor: ColorConsts.kCardsColor,
+          radius: const Radius.circular(20),
+          thumbVisibility: true,
+          controller: yourScrollController,
+          thickness: 10,
+          trackVisibility: true,
+          child: SingleChildScrollView(
+            child: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal:
+                      AlignmentConstants.getHorizontalPaddingWeb(context),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.only(top: 30, bottom: 20),
+                      child: WebReusedWidgets.headingWidget(
+                          'Become a Photographer'),
+                    ),
+                    Container(
+                      child: CarouselSlider(
+                          options: CarouselOptions(
+                            aspectRatio: 16 / 7,
+                            animateToClosest: false,
+                            viewportFraction: 1.0,
+                            autoPlay: true,
+                            autoPlayInterval: const Duration(seconds: 4),
+                            autoPlayAnimationDuration:
+                                const Duration(milliseconds: 300),
+                            autoPlayCurve: Curves.fastOutSlowIn,
+                            enlargeCenterPage: true,
+                            scrollDirection: Axis.horizontal,
+                          ),
+                          items: data
+                              .asMap()
+                              .map((i, element) => MapEntry(i, Builder(
+                                    builder: (BuildContext context) {
+                                      return Column(
+                                        children: [
+                                          Container(
+                                            width: MediaQuery.of(context)
+                                                .size
+                                                .width,
+                                            margin: EdgeInsets.symmetric(
+                                              horizontal: MediaQuery.of(context)
+                                                      .size
+                                                      .width *
+                                                  0.09,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                            ),
+                                            child: GestureDetector(
+                                              onTap: () {},
+                                              child: Image.asset(
+                                                  data[i]['webImage'],
+                                                  fit: BoxFit.cover,
+                                                  height: MediaQuery.of(context)
+                                                          .size
+                                                          .height *
+                                                      0.3),
+                                            ),
                                           ),
-                                        ),
-                                      ),
-                                      Container(
-                                          padding: const EdgeInsets.only(
-                                              top: 20, bottom: 20),
-                                          color: Colors.black54,
-                                          child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              children: List<Widget>.generate(
-                                                  data.length,
-                                                  (index) => Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .symmetric(
-                                                                horizontal: 5),
-                                                        child: InkWell(
-                                                          onTap: () {},
-                                                          child: CircleAvatar(
-                                                            radius: i == index
-                                                                ? 6
-                                                                : 3,
-                                                            backgroundColor: i ==
-                                                                    index
-                                                                ? ColorConsts
-                                                                    .kTextColor
-                                                                : Colors.grey,
-                                                          ),
-                                                        ),
-                                                      )))),
-                                      getTitle(data[i]['title']),
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(
-                                            vertical: 20),
-                                        width:
-                                            MediaQuery.of(context).size.width *
-                                                0.4,
-                                        child: Center(
-                                            child: getDes(
-                                                data[i]['description'], true)),
-                                      ),
-                                      SizedBox(
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width *
-                                              0.2,
-                                          child: letsStartButton(true)),
-                                    ],
-                                  );
-                                },
-                              )))
-                          .values
-                          .toList())
-                ],
-              )),
+                                          Container(
+                                              padding: const EdgeInsets.only(
+                                                  top: 10, bottom: 20),
+                                              color: Colors.black54,
+                                              child: Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
+                                                  children:
+                                                      List<Widget>.generate(
+                                                          data.length,
+                                                          (index) => Padding(
+                                                                padding: const EdgeInsets
+                                                                    .symmetric(
+                                                                    horizontal:
+                                                                        5),
+                                                                child: InkWell(
+                                                                  onTap: () {},
+                                                                  child:
+                                                                      CircleAvatar(
+                                                                    radius: i ==
+                                                                            index
+                                                                        ? 6
+                                                                        : 3,
+                                                                    backgroundColor: i ==
+                                                                            index
+                                                                        ? ColorConsts
+                                                                            .kTextColor
+                                                                        : Colors
+                                                                            .grey,
+                                                                  ),
+                                                                ),
+                                                              )))),
+                                          getTitle(data[i]['title']),
+                                          Container(
+                                            padding: const EdgeInsets.only(
+                                                top: 10, bottom: 20),
+                                            width: MediaQuery.of(context)
+                                                    .size
+                                                    .width *
+                                                0.6,
+                                            child: Center(
+                                                child: getDes(
+                                                    data[i]['description'],
+                                                    true)),
+                                          ),
+                                          SizedBox(
+                                              width: MediaQuery.of(context)
+                                                      .size
+                                                      .width *
+                                                  0.2,
+                                              child: letsStartButton(true)),
+                                        ],
+                                      );
+                                    },
+                                  )))
+                              .values
+                              .toList()),
+                    )
+                  ],
+                )),
+          ),
         ));
   }
 
@@ -356,6 +379,7 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
           EasyLoading.show(status: "Loading");
           Get.delete<ProfileController>();
           Get.delete<PackagesController>();
+          Get.delete<BecomePhotographerController>();
           ProfileController profileController = Get.put(ProfileController());
           PackagesController packagesController = Get.put(PackagesController());
           await profileController.getProfilePortfolio();
