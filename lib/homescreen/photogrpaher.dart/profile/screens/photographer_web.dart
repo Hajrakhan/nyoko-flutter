@@ -481,7 +481,7 @@ class PhotographerProfileWeb extends StatelessWidget {
         context: context,
         builder: (BuildContext context) {
           return CustomDialog(
-            width: MediaQuery.of(context).size.width * 0.45,
+            width: MediaQuery.of(context).size.width * 0.4,
             widget: Column(
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.start,
@@ -568,7 +568,7 @@ class PhotographerProfileWeb extends StatelessWidget {
       builder: (BuildContext context) {
         return CustomDialog(
           padding: 0.0,
-          width: MediaQuery.of(context).size.width * 0.45,
+          width: MediaQuery.of(context).size.width * 0.4,
           widget: Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[

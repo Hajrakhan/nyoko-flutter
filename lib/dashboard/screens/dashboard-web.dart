@@ -13,16 +13,32 @@ import 'package:nyoko/dashboard/reused-widgets.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/not_found.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
-class DashboardWebScreen extends StatelessWidget {
+class DashboardWebScreen extends StatefulWidget {
   DashboardWebScreen({super.key});
+
+  @override
+  State<DashboardWebScreen> createState() => _DashboardWebScreenState();
+}
+
+class _DashboardWebScreenState extends State<DashboardWebScreen> {
   DashboardController dashboardCOntroller = Get.put(DashboardController());
+
   final yourScrollController = ScrollController();
 
   PhotoshootController photoshootController = Get.find();
 
   @override
+  void didChangeDependencies() {
+    // TODO: implement didChangeDependencies
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      dashboardCOntroller.getDashboardData();
+    });
+
+    super.didChangeDependencies();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    dashboardCOntroller.getDashboardData();
     return Scaffold(
         backgroundColor: ColorConsts.kBackgroundColor,
         appBar: MyAppBar(),

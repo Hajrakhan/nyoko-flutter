@@ -29,6 +29,7 @@ class _CalenderScreenState extends State<CalenderScreen> {
   DateTime _rangeEnd = DateTime.now();
   final CalendarFormat _calendarFormat = CalendarFormat.month;
   PhotoshootController photoshootController = Get.find();
+  final yourScrollController = ScrollController();
 
   @override
   void initState() {
@@ -67,11 +68,20 @@ class _CalenderScreenState extends State<CalenderScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SingleChildScrollView(
-                child: Container(
-                  padding: EdgeInsets.only(right: 20),
-                  width: width1,
-                  child: bookingsSection(true),
+              RawScrollbar(
+                thumbColor: ColorConsts.kCardsColor,
+                radius: Radius.circular(20),
+                thumbVisibility: true,
+                controller: yourScrollController,
+                thickness: 10,
+                trackVisibility: true,
+                child: SingleChildScrollView(
+                  controller: yourScrollController,
+                  child: Container(
+                    padding: EdgeInsets.only(right: 20),
+                    width: width1,
+                    child: bookingsSection(true),
+                  ),
                 ),
               ),
               Container(
@@ -395,9 +405,11 @@ class _CalenderScreenState extends State<CalenderScreen> {
           Center(
             child: Container(
               width: MediaQuery.of(context).size.width,
-              height: 200,
-              margin: EdgeInsets.symmetric(vertical: isWeb ? 100 : 20),
-              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+              height: MediaQuery.of(context).size.height * 0.22,
+              margin: EdgeInsets.symmetric(
+                  vertical:
+                      isWeb ? MediaQuery.of(context).size.height * 0.146 : 20),
+              padding: const EdgeInsets.symmetric(horizontal: 20),
               decoration: BoxDecoration(
                 color: ColorConsts.kCardsColor,
                 borderRadius: BorderRadius.circular(10),
@@ -406,7 +418,6 @@ class _CalenderScreenState extends State<CalenderScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  const SizedBox(height: 10),
                   const Text(
                     "No Bookings Found",
                     style: TextStyle(
@@ -434,28 +445,26 @@ class _CalenderScreenState extends State<CalenderScreen> {
           Container(
             margin: const EdgeInsets.symmetric(vertical: 5),
             child: isWeb
-                ? Expanded(
-                    child: RequestCardWeb(
-                      booking: booking,
-                      name: booking.user != null
-                          ? '${booking.user!.firstName}  ${booking.user!.lastName}'
-                          : "",
-                      location: booking.bookingLocation == ''
-                          ? 'No location'
-                          : '${booking.bookingLocation}',
-                      totalPrices: '${booking.priceindigit}',
-                      avatar: booking.user == null
-                          ? null
-                          : booking.user!.profilePhoto ?? null,
-                      time: CommonFunctions.formatTime(
-                          booking.startDate!.hour, booking.startDate!.minute),
-                      date: DateFormat('dd-MM-yyyy').format(booking.startDate!),
-                      message: booking.about!,
-                      price: booking.price ?? "",
-                      isPhotographer: true,
-                      status: booking.bookingStatus!.name,
-                      bookingItem: booking.bookingItemId,
-                    ),
+                ? RequestCardWeb(
+                    booking: booking,
+                    name: booking.user != null
+                        ? '${booking.user!.firstName}  ${booking.user!.lastName}'
+                        : "",
+                    location: booking.bookingLocation == ''
+                        ? 'No location'
+                        : '${booking.bookingLocation}',
+                    totalPrices: '${booking.priceindigit}',
+                    avatar: booking.user == null
+                        ? null
+                        : booking.user!.profilePhoto ?? null,
+                    time: CommonFunctions.formatTime(
+                        booking.startDate!.hour, booking.startDate!.minute),
+                    date: DateFormat('dd-MM-yyyy').format(booking.startDate!),
+                    message: booking.about!,
+                    price: booking.price ?? "",
+                    isPhotographer: true,
+                    status: booking.bookingStatus!.name,
+                    bookingItem: booking.bookingItemId,
                   )
                 : RequestCard().view(
                     context: context,

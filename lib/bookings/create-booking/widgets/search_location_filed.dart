@@ -200,32 +200,3 @@ autoCompleteTextFieldWeb(bool isMapDragged, {bool isWeb = false}) {
     isCrossBtnShown: false,
   );
 }
-
-class CorsAnywhereAPI {
-  Future<http.Response> fetchAutocomplete(String input, String apiKey) async {
-    const String corsApiHost = 'cors-anywhere.herokuapp.com';
-    const String baseUrl =
-        'https://maps.googleapis.com/maps/api/place/autocomplete/json';
-
-    final String corsApiUrl = 'https://$corsApiHost/';
-    final String targetUrl = '$baseUrl?input=$input&key=$apiKey&language=en';
-
-    // Add required headers for CORS
-
-    final response = await http.get(
-      Uri.parse(corsApiUrl + targetUrl),
-      headers: {
-        'Origin': 'http://localhost',
-        'X-Requested-With': 'XMLHttpRequest',
-      },
-    );
-
-    if (response.statusCode == 200) {
-      print('Response data: ${response.body}');
-    } else {
-      print('Error: ${response.statusCode}');
-    }
-
-    return response;
-  }
-}
