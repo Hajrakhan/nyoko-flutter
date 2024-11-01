@@ -1,102 +1,79 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:google_places_flutter/google_places_flutter.dart';
-import 'package:google_places_flutter/model/prediction.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
+import 'package:nyoko/Utils/consts/env_file.dart';
+import 'package:nyoko/Utils/functions/validators.dart';
+import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
+import 'package:http/http.dart' as http;
+import 'dart:convert';
 
-autoCompleteTextField(bool isMapDragged, {bool isWeb = false}) {
-  CreateBookingController createBookingController = Get.find();
+class AutoCompleteTextField extends StatefulWidget {
+  const AutoCompleteTextField({super.key});
 
-  // final places =
-  // FlutterGooglePlacesSdk();
+  @override
+  State<AutoCompleteTextField> createState() => _AutoCompleteTextFieldState();
+}
 
-  return GooglePlaceAutoCompleteTextField(
-    textEditingController: createBookingController.searchController,
-    googleAPIKey: "AIzaSyBPeksKlYPwV5r7Xp84EifVReCnqvG6VAE", showError: false,
-    inputDecoration: InputDecoration(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
-      fillColor: ColorConsts.kInputFieldColor,
-      filled: true,
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
-        borderSide: const BorderSide(
-          color: ColorConsts.kInputFieldColor,
-        ),
-      ),
-      hintText: createBookingController.searchController.text == ""
-          ? 'Search Location'
-          : createBookingController.searchController.text,
-      hintStyle: AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor),
-      prefixIcon: const Icon(
-        Icons.search,
-        color: ColorConsts.kHeadingsAndLogosColor,
-      ),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
-        borderSide: const BorderSide(
-          color: ColorConsts.kInputFieldColor,
-        ),
-      ),
-    ),
-    boxDecoration: BoxDecoration(
-      // color: ColorConsts.kCardsColor,
-      border: Border.all(
-          color: isWeb ? ColorConsts.popupColor : ColorConsts.kBackgroundColor),
-    ),
-    debounceTime: 500, // default 600 ms,
-    isLatLngRequired: true, // if you required coordinates from place detail
-    getPlaceDetailWithLatLng: (Prediction prediction) async {
-      isMapDragged = false;
-      createBookingController.mapController?.animateCamera(
-          CameraUpdate.newCameraPosition(CameraPosition(
-              target: LatLng(
-                  double.parse(prediction.lat!), double.parse(prediction.lng!)),
-              zoom: 17)));
+class _AutoCompleteTextFieldState extends State<AutoCompleteTextField> {
+  @override
+  Widget build(BuildContext context) {
+    var controller = TextEditingController();
+    List<dynamic> placeList = [];
 
-      FocusManager.instance.primaryFocus?.unfocus();
+    void getSuggestion(String input) async {
+      String kPLACES_API_KEY = envConsts().GOOGLE_MAP_API_KEY;
+      String baseURL =
+          'https://maps.googleapis.com/maps/api/place/autocomplete/json';
+      String request = '$baseURL?input=$input&key=$kPLACES_API_KEY';
+      var response = await http.get(Uri.parse(request));
+      if (response.statusCode == 200) {
+        setState(() {
+          placeList = json.decode(response.body)['predictions'];
+        });
+      } else {
+        throw Exception('Failed to load predictions');
+      }
+    }
 
-      createBookingController.searchController.text = prediction.description!;
-    }, // this callback is called when isLatLngRzequired is true
-
-    //if user searched the location then it would take that location, if he drags it, it would detect location from the map.
-    itemClick: (Prediction prediction) {
-      isMapDragged = false;
-      createBookingController.searchController.text = prediction.description!;
-      FocusManager.instance.primaryFocus?.unfocus();
-      createBookingController.searchController.selection =
-          TextSelection.fromPosition(
-              TextPosition(offset: prediction.description!.length));
-    },
-    // if we want to make custom list item builder
-    itemBuilder: (context, index, Prediction prediction) {
-      return Container(
-          decoration: BoxDecoration(
-            color: ColorConsts.kCardsColor.withOpacity(0.8),
-          ),
-          padding: const EdgeInsets.all(0),
-          child: ListTile(
-            contentPadding: EdgeInsets.all(0),
-            leading: const Icon(
-              Icons.location_on_outlined,
-              color: ColorConsts.kCancelButtonColor,
-            ),
-            title: Text(
-              prediction.description!,
-              style: const TextStyle(
-                color: ColorConsts.kBodyTextColor,
-                fontSize: 16,
-                fontWeight: FontWeight.w400,
-                fontFamily: kFontFamily,
-                letterSpacing: 1,
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: <Widget>[
+        inputField(
+            title: 'Search Location',
+            required: true,
+            controller: controller,
+            inputType: TextInputType.text,
+            obscureText: false,
+            enabled: true,
+            onChanged: (value) async {
+              getSuggestion(controller.text);
+            },
+            validator: Validators.locationValidation),
+        Align(
+          alignment: Alignment.topCenter,
+          child: TextField(
+            controller: controller,
+            decoration: InputDecoration(
+              hintText: "Seek your location here",
+              focusColor: Colors.white,
+              floatingLabelBehavior: FloatingLabelBehavior.never,
+              prefixIcon: const Icon(Icons.map),
+              suffixIcon: IconButton(
+                onPressed: () {},
+                icon: Icon(Icons.cancel),
               ),
             ),
-          ));
-    },
-    // want to show close icon
-    isCrossBtnShown: false,
-  );
+          ),
+        ),
+        ListView.builder(
+          physics: NeverScrollableScrollPhysics(),
+          shrinkWrap: true,
+          itemCount: placeList.length,
+          itemBuilder: (context, index) {
+            return ListTile(
+              title: Text(placeList[index]["description"]),
+            );
+          },
+        )
+      ],
+    );
+  }
 }
