@@ -110,7 +110,7 @@ class CreateBookingWidgets {
                   Container(
                     height: height * 0.09,
                     width: MediaQuery.of(context).size.width * 0.42,
-                    child: AutoCompleteTextField(),
+                    child: autoCompleteTextFieldWeb(true),
                   ),
                   Container(
                     padding: const EdgeInsets.symmetric(

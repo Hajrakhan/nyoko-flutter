@@ -1,10 +1,7 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 
-import 'package:nyoko/becomeaph/become-photographer-web.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 
 import 'package:nyoko/packages/widgets/create-pkg-form.dart';
@@ -26,7 +23,7 @@ class CreatePackage extends StatelessWidget {
                         height: 20,
                       ),
                       Container(
-                        margin: EdgeInsets.symmetric(horizontal: 20),
+                        margin: const EdgeInsets.symmetric(horizontal: 20),
                         child: CreatePkgForm(isWeb: false),
                       ),
                       const SizedBox(

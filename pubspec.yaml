@@ -63,7 +63,6 @@ dependencies:
   table_calendar: ^3.0.9
   geocoding: ^2.1.1
   google_maps_flutter: ^2.9.0
-  google_places_flutter: ^2.0.6
   flutter_google_places_sdk: ^0.3.6
   get: ^4.6.6
   mockito: ^5.4.4
