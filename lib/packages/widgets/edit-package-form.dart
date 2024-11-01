@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
@@ -70,7 +71,9 @@ class EditPackageForm extends StatelessWidget {
                       ? PackagesWidgets.pkgCoverButton(
                           context,
                           () async {
-                            bool? temp = await checkForPermissions(context);
+                            bool? temp = kIsWeb == true
+                                ? true
+                                : await checkForPermissions(context);
                             if (temp == true) {
                               pickImage(
                                 source: ImageSource.gallery,
@@ -86,7 +89,9 @@ class EditPackageForm extends StatelessWidget {
                         )
                       : GestureDetector(
                           onTap: () async {
-                            bool? temp = await checkForPermissions(context);
+                            bool? temp = kIsWeb == true
+                                ? true
+                                : await checkForPermissions(context);
                             if (temp == true) {
                               pickImage(
                                 source: ImageSource.gallery,
@@ -119,21 +124,35 @@ class EditPackageForm extends StatelessWidget {
                                       ),
                                     ),
                                   )
-                                : Container(
-                                    height: 200,
-                                    width: double.infinity,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(
-                                          AlignmentConstants.borderRadius),
-                                      image: DecorationImage(
-                                        image: FileImage(
-                                          File(packagesController
-                                              .selectedImagePath.value),
+                                : kIsWeb
+                                    ? Container(
+                                        height: 250,
+                                        width: double.infinity,
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(10),
                                         ),
-                                        fit: BoxFit.cover,
+                                        child: Image.network(
+                                          packagesController
+                                              .selectedImagePath.value,
+                                          fit: BoxFit.fitWidth,
+                                        ),
+                                      )
+                                    : Container(
+                                        height: 200,
+                                        width: double.infinity,
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(
+                                              AlignmentConstants.borderRadius),
+                                          image: DecorationImage(
+                                            image: FileImage(
+                                              File(packagesController
+                                                  .selectedImagePath.value),
+                                            ),
+                                            fit: BoxFit.cover,
+                                          ),
+                                        ),
                                       ),
-                                    ),
-                                  ),
                             Positioned(
                               top: 10,
                               right: 10,
