@@ -8,7 +8,7 @@ import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:http_parser/http_parser.dart';
 
 class ApiWrapper {
-  static final String? _baseUrl = "http://stage.nyoko.com/api/";
+  static final String? _baseUrl = "https://stage.nyoko.com/api/";
   static final String? _version = "v1";
 
   static Future<http.Response> get(String path,
@@ -18,7 +18,7 @@ class ApiWrapper {
     // final String? baseUrl = dotenv.env['BASE_URL'];
     // final String? version = dotenv.env['API_VERSION'];
 
-    final String? baseUrl = "http://stage.nyoko.com/api/";
+    final String? baseUrl = "https://stage.nyoko.com/api/";
     final String? version = "v1";
     if (isauthenticated) {
       final LocalStorage storage = LocalStorage('nyoko');

@@ -18,10 +18,6 @@ class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
       return web;
-      // throw UnsupportedError(
-      //   'DefaultFirebaseOptions have not been configured for web - '
-      //   'you can reconfigure this by running the FlutterFire CLI again.',
-      // );
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
