@@ -31,5 +31,12 @@ self.addEventListener('push', function (event) {
 });
 
 messaging.onBackgroundMessage(function (payload) {
-    console.log('[firebase-messaging-sw.js] Received background message ', payload);
+    const options = {
+        body: payload.notification.body,
+        icon: payload.notification.icon || '/favicon.ico',
+        badge: payload.notification.badge || '/favicon.ico',
+        data: payload.data,
+    };
+
+    self.registration.showNotification(payload.notification.title, options);
 });
