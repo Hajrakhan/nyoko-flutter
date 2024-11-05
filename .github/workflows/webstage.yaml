@@ -104,6 +104,10 @@ jobs:
                 location / {
                     try_files \$uri \$uri/ /index.html;
                 }
+
+                location ~ /.well-known/acme-challenge/ {
+                    root /var/www/certbot;
+                }
             }
             EOF
 
