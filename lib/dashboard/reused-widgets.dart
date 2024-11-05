@@ -213,9 +213,10 @@ class DashboardReusedWidgets {
                         ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
                         : '0',
                     onTap: () async {
-                      await PersistentNavBarNavigator.pushNewScreen(context,
-                          screen: LeaderBoardScreen());
-                      dashboardCOntroller.getDashboardData();
+                      GoRouter.of(context)
+                          .push('/${AppRoutes.leaderBoardScreen}');
+                      // await PersistentNavBarNavigator.pushNewScreen(context,
+                      //     screen: LeaderBoardScreen());
                     },
                   )),
               spacebetween(context),
@@ -236,9 +237,7 @@ class DashboardReusedWidgets {
                     PackagesController packagesController =
                         Get.put(PackagesController());
                     packagesController.getPackages();
-                    await PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: PackagesScreen());
-                    dashboardCOntroller.getDashboardData();
+                    GoRouter.of(context).push('/${AppRoutes.packagesScreen}');
                   },
                 ),
               ),

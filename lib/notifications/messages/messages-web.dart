@@ -22,6 +22,7 @@ import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
+import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
@@ -38,12 +39,49 @@ import 'package:photo_view/photo_view.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 class MessagingScreenWeb extends StatefulWidget {
+  MessagingScreenWeb(
+      {super.key,
+      required this.chatId,
+      this.name,
+      this.avatar,
+      this.id,
+      this.inInbox});
   final int chatId;
   String? name;
   final int? id;
   String? avatar;
   bool? inInbox;
-  MessagingScreenWeb(
+
+  @override
+  State<MessagingScreenWeb> createState() => _MState();
+}
+
+class _MState extends State<MessagingScreenWeb> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        appBar: MyAppBar(),
+        body: Container(
+          padding: EdgeInsets.symmetric(
+              horizontal: AlignmentConstants.getHorizontalPaddingWeb(context)),
+          width: MediaQuery.of(context).size.width,
+          height: MediaQuery.of(context).size.height * 0.9,
+          child: MessagingWebWidget(
+            inInbox: false,
+            id: widget.id,
+            chatId: widget.chatId,
+          ),
+        ));
+  }
+}
+
+class MessagingWebWidget extends StatefulWidget {
+  final int chatId;
+  String? name;
+  final int? id;
+  String? avatar;
+  bool? inInbox;
+  MessagingWebWidget(
       {super.key,
       required this.chatId,
       this.name,
@@ -52,10 +90,10 @@ class MessagingScreenWeb extends StatefulWidget {
       this.inInbox});
 
   @override
-  State<MessagingScreenWeb> createState() => _MessagingScreenState();
+  State<MessagingWebWidget> createState() => _MessagingScreenState();
 }
 
-class _MessagingScreenState extends State<MessagingScreenWeb> {
+class _MessagingScreenState extends State<MessagingWebWidget> {
   bool? bottomsheets = false;
   final TextEditingController _messageController = TextEditingController();
   bool isLoading = false;
@@ -85,6 +123,11 @@ class _MessagingScreenState extends State<MessagingScreenWeb> {
   @override
   void initState() {
     super.initState();
+
+    if (widget.name == null) {
+      _fetchUserData();
+      EasyLoading.show(status: 'Loading...');
+    }
     loadMessages();
   }
 

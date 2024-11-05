@@ -321,7 +321,7 @@ class PhotographerProfileWeb extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               SizedBox(
-                  width: MediaQuery.of(context).size.width * 0.3,
+                  width: MediaQuery.of(context).size.width * 0.36,
                   child: profileDetailSection(context)),
               SizedBox(width: width2, child: ReviewSectionWeb()),
             ]),
@@ -953,24 +953,8 @@ class PhotographerProfileWeb extends StatelessWidget {
                     ChatControllerGetx chatControllerGetx = Get.find();
                     chatControllerGetx.createChat(id, 0).then((value) => {
                           EasyLoading.dismiss(),
-                          PersistentNavBarNavigator.pushNewScreen(context,
-                              screen: Scaffold(
-                                  appBar: MyAppBar(),
-                                  body: Container(
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: AlignmentConstants
-                                            .getHorizontalPaddingWeb(context)),
-                                    width: MediaQuery.of(context).size.width,
-                                    height: MediaQuery.of(context).size.height *
-                                        0.9,
-                                    child: MessagingScreenWeb(
-                                        inInbox: false,
-                                        id: snapshot.id,
-                                        chatId: value.chat!.id,
-                                        name:
-                                            ' ${snapshot.firstName} ${snapshot.lastName}',
-                                        avatar: snapshot.profilePhoto),
-                                  )))
+                          GoRouter.of(context).push(
+                              '/Messages-screen-web/$id/${value.chat!.id}')
                         });
                   },
                   child: RichText(

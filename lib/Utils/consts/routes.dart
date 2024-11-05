@@ -13,6 +13,8 @@ class AppRoutes {
   static String successMessageScreen = 'message';
 
   static const messageDetailScreen = 'Messages-screen/:id/:chatId';
+  static const messageDetailScreenWeb = 'Messages-screen-web/:id/:chatId';
+
   static const inboxScreenWeb = 'inbox-screen';
 
   static const bottomBarNew = 'bottombarnew/:selectedIndex';

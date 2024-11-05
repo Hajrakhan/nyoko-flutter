@@ -24,7 +24,6 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    FlutterUxcam.tagScreenName("Login Screen");
     return Scaffold(
         resizeToAvoidBottomInset: false,
         extendBodyBehindAppBar: true,
@@ -160,6 +159,8 @@ class LoginScreen extends StatelessWidget {
   }
 
   Widget app(context) {
+    FlutterUxcam.tagScreenName("Login Screen");
+
     return GestureDetector(
       onTap: (() => FocusScope.of(context).unfocus()),
       child: Center(

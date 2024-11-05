@@ -19,6 +19,7 @@ import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer_web.dart';
 import 'package:nyoko/homescreen/screens/home_screen.dart';
 import 'package:nyoko/homescreen/screens/web_home_screeb.dart';
+import 'package:nyoko/notifications/messages/messages-web.dart';
 import 'package:nyoko/notifications/screens/chats_screen-web.dart';
 import 'package:nyoko/notifications/screens/notification_screen.dart';
 import 'package:nyoko/notifications/screens/notification_screen_photographer.dart';
@@ -158,6 +159,29 @@ GoRouter routes = GoRouter(
                 Get.delete<SignupInviteController>();
 
                 return SignupInvitationScreen();
+              }),
+
+          GoRoute(
+              path: AppRoutes.messageDetailScreenWeb,
+              builder: (_, __) {
+                int? id;
+                int? chatId;
+                String? name;
+                String? avatar;
+
+                id = int.parse(__.pathParameters['id']!);
+                chatId = int.parse(__.pathParameters['chatId']!);
+                // if (__.extra != null) {
+                //   Map map = __.extra as Map;
+                //   name = map["name"];
+                //   avatar = map["avatar"];
+                // }
+                return MessagingScreenWeb(
+                  id: id,
+                  chatId: chatId,
+                  // name: name,
+                  // avatar: avatar,
+                );
               }),
 
           GoRoute(

@@ -105,7 +105,7 @@ class _ChatScreenWebState extends State<ChatScreenWeb> {
                             final avatar = isVerifiedPhotographer
                                 ? selectedItem.userId!.profilePhoto
                                 : selectedItem.photographerId?.profilePhoto;
-                            print("chat id is: ${selectedItem.id}");
+
                             return MessagingScreenWeb(
                                 inInbox: true,
                                 id: id,
