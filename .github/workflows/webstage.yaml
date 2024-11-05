@@ -96,8 +96,20 @@ jobs:
           script: |
             sudo tee /etc/nginx/sites-available/nyoko <<EOF
             server {
-                listen 80;
-                server_name ${{ secrets.SERVER_NAME_STAGE }};  # Replace with your domain or server IP
+                listen 80 default_server;
+
+                server_name ${{ secrets.SERVER_NAME_STAGE }};
+
+                return 301 https://$host$request_uri;
+            }
+            server {
+                client_max_body_size 20M;
+                listen 443 ssl http2;
+                # use the certificates
+                ssl_certificate     /etc/letsencrypt/live/${{ secrets.SERVER_NAME_STAGE }}/fullchain.pem;
+                ssl_certificate_key /etc/letsencrypt/live/${{ secrets.SERVER_NAME_STAGE }}/privkey.pem;
+
+                server_name ${{ secrets.SERVER_NAME_STAGE }};
                 root /var/www/nyoko;
                 index index.html;
 
