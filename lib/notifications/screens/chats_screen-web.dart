@@ -106,7 +106,7 @@ class _ChatScreenWebState extends State<ChatScreenWeb> {
                                 ? selectedItem.userId!.profilePhoto
                                 : selectedItem.photographerId?.profilePhoto;
 
-                            return MessagingScreenWeb(
+                            return MessagingWebWidget(
                                 inInbox: true,
                                 id: id,
                                 chatId: selectedItem.id,

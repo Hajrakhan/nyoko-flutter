@@ -58,9 +58,10 @@ class Dispute extends StatelessWidget {
                 } else {
                   disputeController.reset();
                   if (isWeb == true) {
-                    startADisputePopup(
-                      context,
-                    );
+                    DisputeReusedWidgets().alertBox(
+                        context,
+                        DisputeReusedWidgets().startADispute(context,
+                            () => onDisputeSubmit(context, true), true));
                   } else {
                     startADisputeBottomSheet(context, width);
                   }
@@ -103,20 +104,6 @@ class Dispute extends StatelessWidget {
               width: width),
         )
     ]);
-  }
-
-  startADisputePopup(
-    context,
-  ) {
-    return DisputeReusedWidgets().alertBox(
-        context,
-        DisputeReusedWidgets().startADispute(
-            context, () => onDisputeSubmit(context, true), true));
-  }
-
-  disputeSubmittedPopup(context, isWeb) {
-    return DisputeReusedWidgets()
-        .alertBox(context, DisputeReusedWidgets().disputeSubmitted(isWeb));
   }
 
   startADisputeBottomSheet(context, width) {
@@ -177,7 +164,8 @@ class Dispute extends StatelessWidget {
       controller.selectedBooking!.value.dispute = true;
       controller.selectedBooking!.refresh();
       if (isWeb) {
-        return disputeSubmittedPopup(context, isWeb);
+        DisputeReusedWidgets()
+            .alertBox(context, DisputeReusedWidgets().disputeSubmitted(isWeb));
       } else {
         return disputeSubmittedBottomSheet(context);
       }

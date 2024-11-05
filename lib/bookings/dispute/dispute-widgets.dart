@@ -9,6 +9,7 @@ import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
+import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/bookings/dispute/dispute-controller.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
@@ -135,7 +136,7 @@ class DisputeReusedWidgets {
             fontFamily: kFontFamily,
           ),
         ),
-        SizedBox(height: isWeb == true ? 20 : 40),
+        SizedBox(height: isWeb == true ? 10 : 40),
       ],
     );
   }
@@ -181,34 +182,15 @@ class DisputeReusedWidgets {
 
   alertBox(context, Widget widget) {
     double width = MediaQuery.of(context).size.width * 0.33;
-    return showDialog<void>(
+    return showDialog(
         context: context,
-        builder: (context) => AlertDialog(
-            backgroundColor: ColorConsts.kCardsColor,
-            content: StatefulBuilder(builder: (context, setState) {
-              return SizedBox(
-                  width: width,
-                  child: ListView.builder(
-                    shrinkWrap: true,
-                    itemCount: 1,
-                    padding: EdgeInsets.zero,
-                    itemBuilder: (context, index) {
-                      return Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.end,
-                              children: [
-                                WebReusedWidgets().backButton(context)
-                              ],
-                            ),
-                            Padding(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 0, vertical: 0),
-                                child: widget)
-                          ]);
-                    },
-                  ));
-            })));
+        builder: (
+          context,
+        ) {
+          return CustomDialog(
+            widget: widget,
+            width: width,
+          );
+        });
   }
 }
