@@ -225,7 +225,7 @@ class UpdateBookingItem {
         photos: json["photos"],
         description: json["description"],
         coverImage: json["cover_image"],
-        portfolioImages: List<int>.from(json["portfolio_images"].map((x) => x)),
+        portfolioImages: List<int>.from(json["related_images"].map((x) => x)),
       );
 
   String toJson() => json.encode(toMap());

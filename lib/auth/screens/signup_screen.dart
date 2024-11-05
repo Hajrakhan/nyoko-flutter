@@ -24,6 +24,7 @@ class SignupScreen extends StatelessWidget {
   SignupScreen({super.key});
   SignupController controller = Get.put(SignupController());
   final yourScrollController = ScrollController();
+  final formKey1 = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +53,7 @@ class SignupScreen extends StatelessWidget {
                   child: Container(
                       width: AlignmentConstants.formWidth,
                       child: Obx(() => Form(
-                            key: controller.formKey1,
+                            key: formKey1,
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -200,7 +201,7 @@ class SignupScreen extends StatelessWidget {
                                           style: AppStyles.linkStyle(),
                                           recognizer: TapGestureRecognizer()
                                             ..onTap = () {
-                                              GoRouter.of(context).pushReplacement(
+                                              GoRouter.of(context).push(
                                                   '/${AppRoutes.termsAndConditionswithourisgnup}');
                                             }),
                                       const TextSpan(
@@ -210,7 +211,7 @@ class SignupScreen extends StatelessWidget {
                                           style: AppStyles.linkStyle(),
                                           recognizer: TapGestureRecognizer()
                                             ..onTap = () {
-                                              GoRouter.of(context).pushReplacement(
+                                              GoRouter.of(context).push(
                                                   '/${AppRoutes.privacyPolicyWithourSignup}');
                                             }),
                                       const TextSpan(
@@ -225,8 +226,13 @@ class SignupScreen extends StatelessWidget {
                                 WebbuttonCustom(
                                     context: context,
                                     title: AppString.signupButton,
-                                    onPressed: () async =>
-                                        controller.signup(context)),
+                                    onPressed: () async {
+                                      if (!formKey1.currentState!.validate()) {
+                                        return;
+                                      } else {
+                                        controller.signup(context);
+                                      }
+                                    }),
                                 const SizedBox(height: 20)
                               ],
                             ),
@@ -250,7 +256,7 @@ class SignupScreen extends StatelessWidget {
             },
             child: SingleChildScrollView(
               child: Obx(() => Form(
-                    key: controller.formKey1,
+                    key: formKey1,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.start,

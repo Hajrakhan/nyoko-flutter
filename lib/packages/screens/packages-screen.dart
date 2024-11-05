@@ -39,150 +39,166 @@ class PackagesScreen extends StatelessWidget {
 
   Widget web(context) {
     var size = MediaQuery.of(context).size;
+    final yourScrollController = ScrollController();
 
     double itemHeight = 400;
     final double itemWidth = (size.width * 0.64) / 2;
     return Scaffold(
-      appBar: MyAppBar(),
-      body: Padding(
-        padding: EdgeInsets.only(
-            top: 30,
-            bottom: 30,
-            left: AlignmentConstants.getHorizontalPaddingWeb(context),
-            right: AlignmentConstants.getHorizontalPaddingWeb(context)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            WebReusedWidgets.headingWidget("Packages"),
-            const SizedBox(
-              height: 30,
-            ),
-            Expanded(
-                flex: 9,
-                child: Obx(() => packagesController.isLoading.value == true
-                    ? Shimmer.fromColors(
-                        baseColor: ColorConsts.kCardsColor,
-                        highlightColor: Colors.grey[100]!,
-                        child: Container(
-                          margin: const EdgeInsets.only(bottom: 20),
-                          width: MediaQuery.of(context).size.width * 0.8,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                child: Container(
-                                    height: 300,
-                                    child: shimmerPackageCard(context)),
-                              ),
-                              const SizedBox(
-                                width: 20,
-                              ),
-                              Expanded(
-                                child: Container(
-                                    height: 300,
-                                    child: shimmerPackageCard(context)),
-                              ),
-                              const SizedBox(
-                                width: 20,
-                              ),
-                              Expanded(
-                                child: Container(
-                                    height: 300,
-                                    child: shimmerPackageCard(context)),
-                              ),
-                            ],
-                          ),
-                        ),
-                      )
-                    : GridView.builder(
-                        shrinkWrap: true,
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount:
-                              MediaQuery.of(context).size.width > 900
-                                  ? 3
-                                  : 2, // Adjust the number of items per row
-                          mainAxisSpacing: 40.0,
-                          crossAxisSpacing: 40.0,
-                          childAspectRatio: (itemWidth / itemHeight),
-                        ),
-                        itemCount: packagesController.packages.length >= 4
-                            ? packagesController.packages.length
-                            : packagesController.packages.length + 1,
-                        padding: EdgeInsets.zero,
-                        itemBuilder: (context, index) {
-                          if (index == 0) {
-                            if (packagesController.packages.length < 4) {
-                              return GestureDetector(
-                                onTap: () {
-                                  PortfolioController portfolioController =
-                                      Get.find();
-                                  portfolioController.getPortfolioBe();
-                                  packagesController.resetControllers();
-                                  createPkgWeb(context);
-                                },
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    color: ColorConsts.kCardsColor,
-                                    borderRadius: BorderRadius.circular(
-                                        AlignmentConstants.borderRadius),
-                                  ),
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      SvgPicture.asset(
-                                        'assets/icons/addicon.svg',
-                                        height: 50,
-                                      ),
-                                      const SizedBox(
-                                        height: 20,
-                                      ),
-                                      Center(
-                                        child: Text('Add Package',
-                                            textAlign: TextAlign.center,
-                                            style: WebStyles.h5(
-                                                color: ColorConsts
-                                                    .kHeadingsAndLogosColor)),
-                                      ),
-                                    ],
-                                  ),
+        appBar: MyAppBar(),
+        body: RawScrollbar(
+            thumbColor: ColorConsts.kCardsColor,
+            radius: const Radius.circular(20),
+            thumbVisibility: true,
+            controller: yourScrollController,
+            thickness: 10,
+            trackVisibility: true,
+            child: Padding(
+              padding: EdgeInsets.only(
+                  top: 30,
+                  bottom: 30,
+                  left: AlignmentConstants.getHorizontalPaddingWeb(context),
+                  right: AlignmentConstants.getHorizontalPaddingWeb(context)),
+              child: SingleChildScrollView(
+                controller: yourScrollController,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    WebReusedWidgets.headingWidget("Packages"),
+                    const SizedBox(
+                      height: 30,
+                    ),
+                    Obx(
+                      () => packagesController.isLoading.value == true
+                          ? Shimmer.fromColors(
+                              baseColor: ColorConsts.kCardsColor,
+                              highlightColor: Colors.grey[100]!,
+                              child: Container(
+                                margin: const EdgeInsets.only(bottom: 20),
+                                width: MediaQuery.of(context).size.width * 0.8,
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Expanded(
+                                      child: Container(
+                                          height: 300,
+                                          child: shimmerPackageCard(context)),
+                                    ),
+                                    const SizedBox(
+                                      width: 20,
+                                    ),
+                                    Expanded(
+                                      child: Container(
+                                          height: 300,
+                                          child: shimmerPackageCard(context)),
+                                    ),
+                                    const SizedBox(
+                                      width: 20,
+                                    ),
+                                    Expanded(
+                                      child: Container(
+                                          height: 300,
+                                          child: shimmerPackageCard(context)),
+                                    ),
+                                  ],
                                 ),
-                              );
-                            } else {}
-                          }
-                          return packageCard(
-                            isWeb: true,
-                            id: packagesController
-                                .packages[
-                                    packagesController.packages.length >= 4
-                                        ? index
-                                        : index - 1]
-                                .bookingItem!
-                                .id!,
-                            title:
-                                '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].bookingItem!.name}',
-                            price:
-                                ' ${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].bookingItem!.price}',
-                            image:
-                                '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].bookingItem!.coverImage}',
-                            location:
-                                '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].location?.first.address}',
-                            category:
-                                '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].catagory?.name}',
-                            onPressed: () async {
-                              ViewPackageWeb(
-                                  context,
-                                  packagesController.packages.length >= 4
-                                      ? index
-                                      : index - 1);
-                            },
-                          );
-                        },
-                      ))),
-          ],
-        ),
-      ),
-    );
+                              ),
+                            )
+                          : GridView.builder(
+                              shrinkWrap: true,
+                              gridDelegate:
+                                  SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: MediaQuery.of(context)
+                                            .size
+                                            .width >
+                                        900
+                                    ? 3
+                                    : 2, // Adjust the number of items per row
+                                mainAxisSpacing: 40.0,
+                                crossAxisSpacing: 40.0,
+                                childAspectRatio: (itemWidth / itemHeight),
+                              ),
+                              itemCount: packagesController.packages.length >= 4
+                                  ? packagesController.packages.length
+                                  : packagesController.packages.length + 1,
+                              padding: EdgeInsets.zero,
+                              itemBuilder: (context, index) {
+                                if (index == 0) {
+                                  if (packagesController.packages.length < 4) {
+                                    return GestureDetector(
+                                      onTap: () {
+                                        PortfolioController
+                                            portfolioController = Get.find();
+                                        portfolioController.getPortfolioBe();
+                                        packagesController.resetControllers();
+                                        createPkgWeb(context);
+                                      },
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          color: ColorConsts.kCardsColor,
+                                          borderRadius: BorderRadius.circular(
+                                              AlignmentConstants.borderRadius),
+                                        ),
+                                        child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            SvgPicture.asset(
+                                              'assets/icons/addicon.svg',
+                                              height: 50,
+                                            ),
+                                            const SizedBox(
+                                              height: 20,
+                                            ),
+                                            Center(
+                                              child: Text('Add Package',
+                                                  textAlign: TextAlign.center,
+                                                  style: WebStyles.h5(
+                                                      color: ColorConsts
+                                                          .kHeadingsAndLogosColor)),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    );
+                                  } else {}
+                                }
+                                return packageCard(
+                                  isWeb: true,
+                                  id: packagesController
+                                      .packages[
+                                          packagesController.packages.length >=
+                                                  4
+                                              ? index
+                                              : index - 1]
+                                      .bookingItem!
+                                      .id!,
+                                  title:
+                                      '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].bookingItem!.name}',
+                                  price:
+                                      ' ${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].bookingItem!.price}',
+                                  image:
+                                      '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].bookingItem!.coverImage}',
+                                  location:
+                                      '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].location?.first.address}',
+                                  category:
+                                      '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].catagory?.name}',
+                                  onPressed: () async {
+                                    ViewPackageWeb(
+                                        context,
+                                        packagesController.packages.length >= 4
+                                            ? index
+                                            : index - 1);
+                                  },
+                                );
+                              },
+                            ),
+                    )
+                  ],
+                ),
+              ),
+            )));
   }
 
   Widget app(context) {

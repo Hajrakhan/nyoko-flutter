@@ -200,7 +200,7 @@ class PackagesController extends GetxController {
           ? durationController.value.text = '60'
           : durationController.value.text;
       bookingItemToBeUpdated = UpdateBookingItem(
-        portfolioImages: portfolioIds.value,
+        portfolioImages: portfolioIds,
         id: packages[index].bookingItem!.id ?? 0,
         name: titleController.value.text,
         description: descriptionController.value.text,
@@ -217,7 +217,15 @@ class PackagesController extends GetxController {
         bookingItem.removeWhere((key, value) => key == 'cover_image');
       }
 
-      int status = await Bookings().updateBookingItem(bookingItem);
+      int status;
+      if (kIsWeb && file != null) {
+        Uint8List bytes = await file!.readAsBytes();
+        status = await Bookings().updateBookingItem(bookingItem, bytes);
+      } else {
+        status = await Bookings().updateBookingItem(bookingItem, null);
+      }
+
+      // int status = await Bookings().updateBookingItem(bookingItem);
       EasyLoading.dismiss();
 
       if (status == 200) {

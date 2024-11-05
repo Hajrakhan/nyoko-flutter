@@ -309,16 +309,24 @@ class Bookings {
 
   //update a package
   // Update booking item by id
-  Future<int> updateBookingItem(Map bookingItem) async {
+  Future<int> updateBookingItem(
+    Map bookingItem,
+    Uint8List? bytes,
+  ) async {
     try {
-      // Make a put request to update booking item on server
-      final response = await ApiWrapper.updatePackageWithMultipart(
-          '/booking/bookingItem/',
-          body: bookingItem,
-          isauthenticated: true);
-      // Decode the response body to a string
-      debugPrint(response.reasonPhrase);
-      return response.statusCode;
+      if (kIsWeb) {
+        final response = await ApiWrapper.updatePackageWithWeb(
+            '/booking/bookingItem/', bytes!,
+            body: bookingItem, isauthenticated: true);
+        return response.statusCode;
+      } else {
+        final response = await ApiWrapper.updatePackageWithMultipart(
+            '/booking/bookingItem/',
+            body: bookingItem,
+            isauthenticated: true);
+
+        return response.statusCode;
+      }
     } catch (e) {
       throw Exception(e);
     }

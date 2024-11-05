@@ -402,51 +402,14 @@ class BookingDetailWidgets {
                 ));
           });
     } else {
-      return showDialog<void>(
+      return showDialog(
           context: context,
-          builder: (context) => AlertDialog(
-              backgroundColor: ColorConsts.kCardsColor,
-              content: StatefulBuilder(builder: (context, setState) {
-                return SizedBox(
-                  width: MediaQuery.of(context).size.width * 0.3,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          WebReusedWidgets().backButton(context),
-                        ],
-                      ),
-                      const SizedBox(height: 10),
-                      Flexible(
-                        child: ScrollbarTheme(
-                          data: ScrollbarThemeData(
-                            thumbColor: WidgetStateProperty.all(
-                                ColorConsts.kBackgroundColor),
-                            radius: const Radius.circular(20),
-                          ),
-                          child: Scrollbar(
-                            child: ListView.builder(
-                              shrinkWrap: true,
-                              itemCount: 1,
-                              itemBuilder: (context, index) {
-                                return Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      vertical: 0,
-                                      horizontal: 20,
-                                    ),
-                                    child: attachALinkWidget(context, bookingId,
-                                        bookingStatus, isWeb));
-                              },
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              })));
+          builder: (contexte) {
+            return CustomDialog(
+                width: MediaQuery.of(context).size.width * 0.3,
+                widget: attachALinkWidget(
+                    context, bookingId, bookingStatus, isWeb));
+          });
     }
   }
 

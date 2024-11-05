@@ -81,6 +81,8 @@ class EditPackageForm extends StatelessWidget {
                                 maxHeight: 1080,
                                 imageQuality: 80,
                               ).then((value) {
+                                packagesController.file = value;
+
                                 packagesController.selectedImagePath.value =
                                     value!.path;
                               });
@@ -99,6 +101,8 @@ class EditPackageForm extends StatelessWidget {
                                 maxHeight: 1080,
                                 imageQuality: 80,
                               ).then((value) {
+                                packagesController.file = value;
+
                                 packagesController.selectedImagePath.value =
                                     value!.path;
                               });

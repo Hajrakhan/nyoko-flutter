@@ -9,10 +9,8 @@ import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:http_parser/http_parser.dart';
 
 class ApiWrapper {
-
   static final String? _baseUrl = envConsts().BASE_URL;
   static final String? _version = envConsts().API_VERSION;
-
 
   static Future<http.Response> get(String path,
       {Map<String, String>? headers,
@@ -20,7 +18,6 @@ class ApiWrapper {
       String? token1}) async {
     // final String? baseUrl = dotenv.env['BASE_URL'];
     // final String? version = dotenv.env['API_VERSION'];
-
 
     final String? baseUrl = envConsts().BASE_URL;
     final String? version = envConsts().API_VERSION;
@@ -178,8 +175,6 @@ class ApiWrapper {
         .replaceAll('[', '')
         .replaceAll(']', '');
 
-    //_InternalLinkedHashMap<String, dynamic> convert body to it
-    //remove cover photo from body
     body.remove('cover_image');
     var bodyMap = Map<String, String>.from(body);
     request.fields.addAll(bodyMap);
@@ -187,7 +182,51 @@ class ApiWrapper {
     return await request.send();
   }
 
-  //package create with multipart
+  static Future<http.StreamedResponse> updatePackageWithWeb(
+      String path, Uint8List imageBytes,
+      {Map<String, String>? headers,
+      body,
+      bool isauthenticated = false}) async {
+    if (isauthenticated) {
+      final LocalStorage storage = LocalStorage('nyoko');
+      final token = storage.getItem('token');
+      headers = {
+        'Content-Type': 'multipart/form-data',
+        'Authorization': 'Bearer $token',
+        'Connection': 'keep-alive'
+      };
+    } else {
+      headers = {
+        'Content-Type': 'multipart/form-data',
+      };
+    }
+    var request =
+        http.MultipartRequest('PUT', Uri.parse(_baseUrl! + _version! + path));
+    //cover photo
+    if (body['cover_image'] != null && body['cover_image'] != '') {
+      request.files.add(http.MultipartFile.fromBytes(
+        "cover_image",
+        imageBytes,
+        filename: 'image_${DateTime.now().millisecondsSinceEpoch}.png',
+        contentType: MediaType(
+          'image',
+          'jpg',
+        ),
+      ));
+    }
+
+    body['related_images'] = body['related_images']
+        .toString()
+        .replaceAll('[', '')
+        .replaceAll(']', '');
+
+    body.remove('cover_image');
+    var bodyMap = Map<String, String>.from(body);
+    request.fields.addAll(bodyMap);
+    request.headers.addAll(headers);
+    return await request.send();
+  }
+
   static Future<http.StreamedResponse> createPackageWithMultipart(String path,
       {Map<String, String>? headers,
       body,
