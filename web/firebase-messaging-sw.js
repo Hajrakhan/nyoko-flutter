@@ -20,8 +20,8 @@ self.addEventListener('push', function (event) {
     if (payload) {
         const options = {
             body: payload.notification.body,
-            icon: '/icons/Icon-192.png',
-            badge: '/icons/Icon-192.png',
+            icon: payload.notification.icon,
+            badge: payload.notification.badge,
             data: payload.data,
             actions: [{
                 action: 'open',
@@ -40,8 +40,8 @@ messaging.onBackgroundMessage(function (payload) {
     console.log(payload);
     const options = {
         body: payload.notification.body,
-        icon: '/icons/Icon-192.png',
-        badge: '/icons/Icon-192.png',
+        icon: payload.notification.icon,
+        badge: payload.notification.badge,
         data: payload.data,
         actions: [{
             action: 'open',
