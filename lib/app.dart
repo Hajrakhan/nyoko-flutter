@@ -2,6 +2,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -195,18 +196,21 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    FlutterUxcam
-        .optIntoSchematicRecordings(); // Confirm that you have user permission for screen recording
-    FlutterUxConfig config = FlutterUxConfig(
-      userAppKey: dotenv.env['UX_CAM_APP_KEY'] ?? '',
-      enableAutomaticScreenNameTagging: true,
-      enableCrashHandling: true,
-      enableNetworkLogging: true,
-    );
-    FlutterUxcam.setUserIdentity(
-      LocalStorage('nyoko').getItem('username') ?? '',
-    );
-    FlutterUxcam.startWithConfiguration(config);
+    if (!kIsWeb) {
+      FlutterUxcam
+          .optIntoSchematicRecordings(); // Confirm that you have user permission for screen recording
+      FlutterUxConfig config = FlutterUxConfig(
+        userAppKey: dotenv.env['UX_CAM_APP_KEY'] ?? '',
+        enableAutomaticScreenNameTagging: true,
+        enableCrashHandling: true,
+        enableNetworkLogging: true,
+      );
+      FlutterUxcam.setUserIdentity(
+        LocalStorage('nyoko').getItem('username') ?? '',
+      );
+
+      FlutterUxcam.startWithConfiguration(config);
+    }
     EasyLoading.instance
       ..displayDuration = const Duration(milliseconds: 2000)
       ..indicatorType = EasyLoadingIndicatorType.wave

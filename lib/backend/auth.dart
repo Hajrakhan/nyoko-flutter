@@ -25,9 +25,10 @@ class Auth {
         storage.setItem('refresh', login.refreshToken);
         if (kIsWeb) {
           try {
+            FirebaseMessaging.instance.requestPermission();
             final webKey = await FirebaseMessaging.instance.getToken(
                     vapidKey:
-                        "BPbzjYTkD7G0iYOmpeGlRBlCRnIIP-_va6Oe-9fACjCqvB6mzfRzSRQY7T2cwHlc-8MZEZKGOdDLhXxUmvVXoEs") ??
+                        "BG8fd2MtMrDgeOesBm1De0g5bJRpMzvmQnf1lSPzddDhF8PHHojkMpNspX1e3_QmtaGl-KBg-YVdXBHrcGZceAI") ??
                 '';
             if (webKey.isNotEmpty) {
               await ApiWrapper.post(
