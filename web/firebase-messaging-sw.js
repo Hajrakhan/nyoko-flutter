@@ -16,12 +16,18 @@ const messaging = firebase.messaging();
 // Optional but recommended: Log background messages
 self.addEventListener('push', function (event) {
     const payload = event.data?.json();
+    console.log(payload);
     if (payload) {
         const options = {
             body: payload.notification.body,
             icon: payload.notification.icon,
             badge: payload.notification.badge,
             data: payload.data,
+            actions: [{
+                action: 'open',
+                title: 'Open',
+                url: payload.data.url
+            }]
         };
 
         event.waitUntil(
@@ -31,5 +37,18 @@ self.addEventListener('push', function (event) {
 });
 
 messaging.onBackgroundMessage(function (payload) {
-    console.log('[firebase-messaging-sw.js] Received background message ', payload);
+    console.log(payload);
+    const options = {
+        body: payload.notification.body,
+        icon: payload.notification.icon,
+        badge: payload.notification.badge,
+        data: payload.data,
+        actions: [{
+            action: 'open',
+            title: 'Open',
+            url: payload.data.url
+        }]
+    };
+
+    self.registration.showNotification(payload.notification.title, options);
 });
