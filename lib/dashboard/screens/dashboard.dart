@@ -24,7 +24,6 @@ class DashboardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: MyAppBar(),
         body: SingleChildScrollView(
             child: Obx(() => Container(
                 margin:
