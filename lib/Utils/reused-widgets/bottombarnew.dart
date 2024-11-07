@@ -112,47 +112,45 @@ class BottomBarNew extends StatelessWidget {
   BottombarController bottombarController = Get.find();
 
   List<Widget> _buildScreens() {
-    return [
-      HomeScreenApp(),
-      PhotoshootScreen(),
-      ChatsScreen(),
-      NotificationsScreenUser(),
-      const SettingScreen(),
-    ];
-  }
-
-  List<Widget> _buildScreensPhotographer() {
-    return [
-      DashboardScreen(),
-      PhotoshootScreen(),
-      const CalenderScreen(),
-      NotificationsScreenPhotographer(),
-      const SettingScreen(),
-    ];
+    if (ProfileController().isVerifiedPhotographer) {
+      return [
+        DashboardScreen(),
+        PhotoshootScreen(),
+        const CalenderScreen(),
+        NotificationsScreenPhotographer(),
+        const SettingScreen(),
+      ];
+    } else {
+      return [
+        HomeScreenApp(),
+        PhotoshootScreen(),
+        ChatsScreen(),
+        NotificationsScreenUser(),
+        const SettingScreen(),
+      ];
+    }
   }
 
   List<PersistentBottomNavBarItem> _navBarsItems(bool notificationOnOtherSide) {
-    return [
-      customNavBarItem(AppIcons.homeIcon, "Home", 0, false),
-      customNavBarItem(AppIcons.photoshootIcon, "Bookings", 1, false),
-      customNavBarInbox(2),
-      customNavBarNotification(3),
-      customNavBarItem(AppIcons.profileIcon, "Profile", 4,
-          notificationOnOtherSide == true ? true : false),
-    ];
-  }
-
-  List<PersistentBottomNavBarItem> _navBarsItemsPhotographer(
-    bool notificationOnOtherSide,
-  ) {
-    return [
-      customNavBarItem(AppIcons.dashboardIcon, "Home", 0, false),
-      customNavBarItem(AppIcons.photoshootIcon, "Bookings", 1, false),
-      customNavBarItem(AppIcons.calenderIcon, "Calender", 2, false),
-      customNavBarInboxPhotographer(3),
-      customNavBarItem(AppIcons.profileIcon, "Profile", 4,
-          notificationOnOtherSide == true ? true : false),
-    ];
+    if (ProfileController().isVerifiedPhotographer) {
+      return [
+        customNavBarItem(AppIcons.dashboardIcon, "Home", 0, false),
+        customNavBarItem(AppIcons.photoshootIcon, "Bookings", 1, false),
+        customNavBarItem(AppIcons.calenderIcon, "Calender", 2, false),
+        customNavBarInboxPhotographer(3),
+        customNavBarItem(AppIcons.profileIcon, "Profile", 4,
+            notificationOnOtherSide == true ? true : false),
+      ];
+    } else {
+      return [
+        customNavBarItem(AppIcons.homeIcon, "Home", 0, false),
+        customNavBarItem(AppIcons.photoshootIcon, "Bookings", 1, false),
+        customNavBarInbox(2),
+        customNavBarNotification(3),
+        customNavBarItem(AppIcons.profileIcon, "Profile", 4,
+            notificationOnOtherSide == true ? true : false),
+      ];
+    }
   }
 
   @override
@@ -169,13 +167,8 @@ class BottomBarNew extends StatelessWidget {
               bottomScreenMargin: 70,
               onItemSelected: (index) => bottombarController.onUpdated(index),
 
-              screens: ProfileController().isVerifiedPhotographer
-                  ? _buildScreensPhotographer()
-                  : _buildScreens(),
-              items: ProfileController().isVerifiedPhotographer
-                  ? _navBarsItemsPhotographer(
-                      bottombarController.notificationOnOtherSide)
-                  : _navBarsItems(bottombarController.notificationOnOtherSide),
+              screens: _buildScreens(),
+              items: _navBarsItems(bottombarController.notificationOnOtherSide),
               confineToSafeArea: true,
               backgroundColor: ColorConsts.kBackgroundColor.withOpacity(0.7),
               handleAndroidBackButtonPress: true,
@@ -408,14 +401,10 @@ class BottomBarNew extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 SvgPicture.asset(
-                  'assets/icons/inbox.svg',
+                  AppIcons.chatIcon,
                   height: 26,
                   fit: BoxFit.fitWidth,
                   allowDrawingOutsideViewBox: true,
-                  // color: bottombarController.selectedIndex.value == index
-                  //     ? ColorConsts.kHeadingsAndLogosColor
-                  //     : ColorConsts.otherGrey,
-
                   colorFilter: ColorFilter.mode(
                       bottombarController.selectedIndex.value == index
                           ? ColorConsts.kHeadingsAndLogosColor
