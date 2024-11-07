@@ -177,7 +177,7 @@ class UploadManagerScreen extends StatelessWidget {
                       context: context,
                       isWeb: isWeb)
                   : webImage(
-                      filerManagerController.allFiles[index - 1]["url"]!,
+                      filerManagerController.allFiles[index - 1]["url"]! + '/',
                     ),
             );
           },
