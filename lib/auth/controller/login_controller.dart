@@ -1,10 +1,10 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
@@ -18,7 +18,6 @@ import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/settings/setting-controller.dart';
-import 'package:nyoko/splash/auth_controller.dart';
 
 import '../../Utils/text_consts/loading_message.dart';
 
@@ -81,10 +80,10 @@ class LoginController extends GetxController {
         bottombarController.onreset();
         EasyLoading.dismiss();
         // analytics.logLogin(loginMethod: "email");
-
-        FlutterUxcam.setUserIdentity(
-          loginModel.email,
-        );
+        if (!kIsWeb)
+          FlutterUxcam.setUserIdentity(
+            loginModel.email,
+          );
         GoRouter.of(context).pushReplacement('/');
         return 200;
       }

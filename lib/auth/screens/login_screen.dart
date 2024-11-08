@@ -159,7 +159,9 @@ class LoginScreen extends StatelessWidget {
   }
 
   Widget app(context) {
-    FlutterUxcam.tagScreenName("Login Screen");
+    if (!kIsWeb) {
+      FlutterUxcam.tagScreenName("Login Screen");
+    }
 
     return GestureDetector(
       onTap: (() => FocusScope.of(context).unfocus()),

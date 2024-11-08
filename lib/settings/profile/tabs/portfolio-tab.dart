@@ -12,7 +12,7 @@ import 'package:nyoko/settings/profile/widgets/portfolio_upload_btton.dart';
 import 'package:photo_view/photo_view.dart';
 
 class PotfolioWidget extends StatelessWidget {
-  PotfolioWidget({super.key, isWeb});
+  PotfolioWidget({super.key, this.isWeb});
   int? currentIndex = 0;
   bool? isWeb;
   PortfolioController portfolioController = Get.find();
@@ -30,7 +30,9 @@ class PotfolioWidget extends StatelessWidget {
           ),
           portfolioController.error.value != ""
               ? Container(
-                  width: MediaQuery.of(context).size.width * 0.3,
+                  width: !isWeb!
+                      ? MediaQuery.of(context).size.width * 0.8
+                      : MediaQuery.of(context).size.width * 0.3,
                   padding: const EdgeInsets.only(bottom: 10),
                   child: InfoWidget(
                     content: portfolioController.error.value,

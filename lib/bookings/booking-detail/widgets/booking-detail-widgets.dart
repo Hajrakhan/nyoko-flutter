@@ -7,6 +7,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
@@ -81,26 +82,10 @@ class BookingDetailWidgets {
                     radius: 50,
                     backgroundColor: ColorConsts.kCardsColor,
                     child: ClipOval(
-                      child: CachedNetworkImage(
-                        imageUrl: bookingDetailController.profilePicture!,
-                        fit: BoxFit.cover,
-                        width: MediaQuery.of(context).size.width * 0.048,
-                        height: MediaQuery.of(context).size.width * 0.048,
-                        placeholder: (context, url) => Center(
-                          child: Shimmer.fromColors(
-                            baseColor: Colors.grey,
-                            highlightColor: Colors.white,
-                            child: const Icon(
-                              Icons.person,
-                              color: Colors.black,
-                              size: 30,
-                            ),
-                          ),
-                        ),
-                        errorWidget: (context, url, error) => const Icon(
-                          Icons.error,
-                          color: Colors.red,
-                        ),
+                      child: imageLoader(
+                        bookingDetailController.profilePicture!,
+                        width: 90,
+                        height: 90,
                       ),
                     ),
                   ),
@@ -312,7 +297,9 @@ class BookingDetailWidgets {
       onPressed: () async => onPressed(),
       icon: icon!,
       label: icon2 == null
-          ? Text(title, style: AppStyles.bodySemiBold())
+          ? FittedBox(
+              fit: BoxFit.fitWidth,
+              child: Text(title, style: AppStyles.bodySemiBold()))
           : Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [Text(title, style: AppStyles.bodySemiBold()), icon2],

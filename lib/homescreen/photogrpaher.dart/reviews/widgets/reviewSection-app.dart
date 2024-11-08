@@ -14,7 +14,10 @@ import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/reviewCard.da
 import 'package:nyoko/settings/setting-controller.dart';
 
 class ReviewSectionWidget extends StatefulWidget {
-  const ReviewSectionWidget({super.key, required this.photographerProfile});
+  ReviewSectionWidget({
+    super.key,
+    required this.photographerProfile,
+  });
   final PhotographerFullProfile photographerProfile;
   @override
   State<ReviewSectionWidget> createState() => _ReviewSectionWidgetState();
@@ -32,7 +35,6 @@ class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
   @override
   Widget build(BuildContext context) {
     ReviewsController reviewController = Get.put(ReviewsController());
-    SettingController settingController = Get.find();
 
     return Obx(() => Column(
           children: [
@@ -61,29 +63,26 @@ class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
                     reviewController.selectedIndex.value = index;
                   },
                   tabs: [
-                    if (ProfileController().ableToRequest != true)
-                      if (photographerProfile!.dataVerified == true)
-                        SizedBox(
-                          width: MediaQuery.of(context).size.width * 0.42,
-                          child: const Tab(
-                            text: 'As a Photographer',
-                          ),
+                    if (photographerProfile.dataVerified == true)
+                      SizedBox(
+                        width: MediaQuery.of(context).size.width * 0.42,
+                        child: const Tab(
+                          text: 'As a Photographer',
                         ),
+                      ),
                     SizedBox(
-                      width: ProfileController().ableToRequest != false ||
-                              photographerProfile!.dataVerified == false
+                      width: photographerProfile!.dataVerified == false
                           ? MediaQuery.of(context).size.width * 0.9
                           : MediaQuery.of(context).size.width * 0.46,
                       child: const Tab(
-                        text: 'As a Photographer',
+                        text: 'As a Client',
                       ),
                     ),
                   ],
                   tabBarProperties: TabBarPropertiesGet.app,
                   views: [
-                    if (ProfileController().ableToRequest != true)
-                      if (photographerProfile!.dataVerified == true)
-                        photographerReviews(),
+                    if (photographerProfile.dataVerified == true)
+                      photographerReviews(),
                     userReviews()
                   ]),
             ),

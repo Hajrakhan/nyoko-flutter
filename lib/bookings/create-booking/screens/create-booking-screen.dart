@@ -50,7 +50,7 @@ class CreateBookingScreen extends StatelessWidget {
               ),
               CreateReusedWidget.bookingDescriptionWidget(context),
               CreateReusedWidget.paymentMethod(),
-              CreateReusedWidget.requestABookingButton(context, true),
+              CreateReusedWidget.requestABookingButton(context, false),
               CreateReusedWidget.divider(),
               CreateReusedWidget.PriceWidget(),
               const SizedBox(height: 40),

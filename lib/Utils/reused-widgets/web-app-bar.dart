@@ -120,7 +120,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                 const PopupMenuDivider(),
                               popupMenuItem(
                                   text: 'Profile',
-                                  iconPath: AppIcons.profileIcon,
+                                  iconPath: AppIcons.profileIconsvg,
                                   onPressed: () {
                                     Get.delete<ProfileController>();
 

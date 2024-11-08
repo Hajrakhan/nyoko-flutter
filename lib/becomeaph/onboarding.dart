@@ -220,89 +220,95 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
   }
 
   Widget app(context) {
-    return FutureBuilder(
-        future: settingController.isProfileSubmittedForApproval(),
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const SizedBox();
-          } else if (snapshot.data == "success") {
-            return Scaffold(
-                appBar: AppBar(
-                  leading: IconButton(
-                    icon: const Icon(Icons.arrow_back_ios),
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-                  ),
+    return Scaffold(
+        appBar: AppBar(
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back_ios),
+            onPressed: () {
+              Navigator.pop(context);
+            },
+          ),
+        ),
+        body: SingleChildScrollView(
+            child: SizedBox(
+          height: 500,
+          child: Onboarding(
+            startPageIndex: 0,
+            pages: [
+              PageModel(
+                widget: SingleChildScrollView(
+                    child: MessageBecomePhotographer()
+                        .profileInReview(context, false)),
+              )
+            ],
+          ),
+        )));
+    // return FutureBuilder(
+    //     future: settingController.isProfileSubmittedForApproval(),
+    //     builder: (context, snapshot) {
+    //       if (snapshot.connectionState == ConnectionState.waiting) {
+    //         return const SizedBox();
+    //       } else if (snapshot.data == "success") {
+
+    //       } else {
+    return Scaffold(
+        appBar: appBar(),
+        body: SingleChildScrollView(
+            child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child:
+                  SettingsReusedWidgets.headingCommon('Become a Photographer'),
+            ),
+            const SizedBox(height: 27),
+            SizedBox(
+              height: 205,
+              child: CarouselSlider(
+                options: CarouselOptions(
+                  height: 205,
+                  pauseAutoPlayOnManualNavigate: true,
+                  viewportFraction: 1,
+                  onPageChanged: (index, reason) {
+                    changeIndex(index);
+                  },
                 ),
-                body: SingleChildScrollView(
-                    child: SizedBox(
-                  height: 500,
-                  child: Onboarding(
-                    startPageIndex: currentIndex1,
-                    pages: [profileSubmitted(context)],
+                items: [
+                  Image.asset(
+                    'assets/onboard1.png',
+                    fit: BoxFit.cover,
                   ),
-                )));
-          } else {
-            return Scaffold(
-                appBar: appBar(),
-                body: SingleChildScrollView(
-                    child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: SettingsReusedWidgets.headingCommon(
-                          'Become a Photographer'),
-                    ),
-                    const SizedBox(height: 27),
-                    SizedBox(
-                      height: 205,
-                      child: CarouselSlider(
-                        options: CarouselOptions(
-                          height: 205,
-                          pauseAutoPlayOnManualNavigate: true,
-                          viewportFraction: 1,
-                          onPageChanged: (index, reason) {
-                            changeIndex(index);
-                          },
-                        ),
-                        items: [
-                          Image.asset(
-                            'assets/onboard1.png',
-                            fit: BoxFit.cover,
-                          ),
-                          Image.asset(
-                            'assets/onboard2.png',
-                            fit: BoxFit.cover,
-                          ),
-                          Image.asset(
-                            'assets/onboard3.png',
-                            fit: BoxFit.cover,
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 20),
-                        child: getTitle(data[currentIndex]['title'])),
-                    Container(
-                      height: 180,
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: Center(
-                          child:
-                              getDes(data[currentIndex]['description'], false)),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(top: 70, bottom: 30),
-                      child: letsStartButton(false),
-                    )
-                  ],
-                )));
-          }
-        });
+                  Image.asset(
+                    'assets/onboard2.png',
+                    fit: BoxFit.cover,
+                  ),
+                  Image.asset(
+                    'assets/onboard3.png',
+                    fit: BoxFit.cover,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 10),
+            Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: getTitle(data[currentIndex]['title'])),
+            Container(
+              height: 180,
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Center(
+                  child: getDes(data[currentIndex]['description'], false)),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 70, bottom: 30),
+              child: letsStartButton(false),
+            )
+          ],
+        )));
+    //   }
+    // });
   }
 
   appBar() {
@@ -397,13 +403,6 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
           }
         },
       ),
-    );
-  }
-
-  PageModel profileSubmitted(context) {
-    return PageModel(
-      widget: SingleChildScrollView(
-          child: MessageBecomePhotographer().profileInReview(context, false)),
     );
   }
 }

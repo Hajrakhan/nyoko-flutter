@@ -14,7 +14,7 @@ class SettingButtons {
       style: ElevatedButton.styleFrom(
         padding: EdgeInsets.symmetric(
           vertical: isWeb ? 17 : 15,
-          horizontal: 52,
+          // horizontal: 52,
         ),
         backgroundColor: ColorConsts.kPrimaryButtonColor,
         shape: RoundedRectangleBorder(

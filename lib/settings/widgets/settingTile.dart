@@ -17,7 +17,7 @@ Widget settingTile(
             color: ColorConsts.kBodyTextColor,
           )
         : SvgPicture.asset(
-            iconPath!,
+            iconPath,
             height: 20,
             fit: BoxFit.fitWidth,
             allowDrawingOutsideViewBox: true,

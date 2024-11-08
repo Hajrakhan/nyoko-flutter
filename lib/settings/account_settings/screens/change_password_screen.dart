@@ -14,8 +14,10 @@ import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
 class ChangePassword extends StatelessWidget {
   final formKey = GlobalKey<FormState>();
+  AccountController accountController = Get.put(AccountController());
 
   ChangePassword({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

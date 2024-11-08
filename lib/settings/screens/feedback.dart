@@ -140,7 +140,7 @@ class FeedBackScreen extends StatelessWidget {
                         onPressed: () => settingController.onCancel(context)),
                   ),
                   const SizedBox(
-                    width: 40,
+                    width: 20,
                   ),
                   Expanded(
                     child: SettingButtons.submitBtnCommon(

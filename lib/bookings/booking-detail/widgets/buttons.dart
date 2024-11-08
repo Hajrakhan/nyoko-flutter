@@ -125,8 +125,6 @@ class ActionButtons {
           ),
           color: const Color(0xff34C759),
           onPressed: () {
-            print("here");
-
             if (kIsWeb) {
               photovaultController.downloadImagesWeb(bookingid);
             } else {

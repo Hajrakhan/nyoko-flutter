@@ -136,9 +136,9 @@ class BottomBarNew extends StatelessWidget {
       return [
         customNavBarItem(AppIcons.dashboardIcon, "Home", 0, false),
         customNavBarItem(AppIcons.photoshootIcon, "Bookings", 1, false),
-        customNavBarItem(AppIcons.calenderIcon, "Calender", 2, false),
+        customNavBarItem(AppIcons.calenderIconpng, "Calender", 2, false),
         customNavBarInboxPhotographer(3),
-        customNavBarItem(AppIcons.profileIcon, "Profile", 4,
+        customNavBarItem(AppIcons.profileIconpng, "Profile", 4,
             notificationOnOtherSide == true ? true : false),
       ];
     } else {
@@ -147,7 +147,7 @@ class BottomBarNew extends StatelessWidget {
         customNavBarItem(AppIcons.photoshootIcon, "Bookings", 1, false),
         customNavBarInbox(2),
         customNavBarNotification(3),
-        customNavBarItem(AppIcons.profileIcon, "Profile", 4,
+        customNavBarItem(AppIcons.profileIconpng, "Profile", 4,
             notificationOnOtherSide == true ? true : false),
       ];
     }
@@ -220,34 +220,10 @@ class BottomBarNew extends StatelessWidget {
         contentPadding: 0,
         icon: Stack(
           children: [
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SvgPicture.asset(
-                  assetName,
-                  height: 26,
-                  fit: BoxFit.fitWidth,
-                  allowDrawingOutsideViewBox: true,
-                  colorFilter: ColorFilter.mode(
-                      bottombarController.selectedIndex == indexNo
-                          ? ColorConsts.kHeadingsAndLogosColor
-                          : ColorConsts.otherGrey,
-                      BlendMode.srcATop),
-                ),
-                const SizedBox(
-                  height: 5,
-                ),
-                Text(
-                  title,
-                  style: TextStyle(
-                    color: bottombarController.selectedIndex == indexNo
-                        ? ColorConsts.kHeadingsAndLogosColor
-                        : ColorConsts.otherGrey,
-                    fontSize: indexNo == 3 ? 11 : 12,
-                    fontWeight: FontWeight.w500,
-                  ),
-                )
-              ],
+            getIcon(
+              assetName,
+              indexNo,
+              title,
             ),
             Positioned(
               top: 0,
@@ -279,34 +255,10 @@ class BottomBarNew extends StatelessWidget {
         contentPadding: 0,
         icon: Stack(
           children: [
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SvgPicture.asset(
-                  AppIcons.chatIcon,
-                  height: 30,
-                  fit: BoxFit.fitWidth,
-                  allowDrawingOutsideViewBox: true,
-                  colorFilter: ColorFilter.mode(
-                      bottombarController.selectedIndex == index
-                          ? ColorConsts.kHeadingsAndLogosColor
-                          : ColorConsts.otherGrey,
-                      BlendMode.srcATop),
-                ),
-                const SizedBox(
-                  height: 1,
-                ),
-                Text(
-                  "Inbox",
-                  style: TextStyle(
-                    color: bottombarController.selectedIndex.value == index
-                        ? ColorConsts.kHeadingsAndLogosColor
-                        : ColorConsts.otherGrey,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                  ),
-                )
-              ],
+            getIcon(
+              AppIcons.chatIcon2,
+              index,
+              "Inbox",
             ),
             Obx(() => Positioned(
                 top: 0,
@@ -337,34 +289,10 @@ class BottomBarNew extends StatelessWidget {
         contentPadding: 0,
         icon: Stack(
           children: [
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SvgPicture.asset(
-                  AppIcons.notificationsIcon,
-                  height: 26,
-                  fit: BoxFit.fitWidth,
-                  allowDrawingOutsideViewBox: true,
-                  colorFilter: ColorFilter.mode(
-                      bottombarController.selectedIndex.value == index
-                          ? ColorConsts.kHeadingsAndLogosColor
-                          : ColorConsts.otherGrey,
-                      BlendMode.srcATop),
-                ),
-                const SizedBox(
-                  height: 5,
-                ),
-                Text(
-                  "Notifications",
-                  style: TextStyle(
-                    color: bottombarController.selectedIndex.value == index
-                        ? ColorConsts.kHeadingsAndLogosColor
-                        : ColorConsts.otherGrey,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w500,
-                  ),
-                )
-              ],
+            getIcon(
+              AppIcons.notificationsIcon,
+              index,
+              "Notifications",
             ),
             Obx(() => Positioned(
                 top: 5,
@@ -397,35 +325,7 @@ class BottomBarNew extends StatelessWidget {
         contentPadding: 0,
         icon: Stack(
           children: [
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SvgPicture.asset(
-                  AppIcons.chatIcon,
-                  height: 26,
-                  fit: BoxFit.fitWidth,
-                  allowDrawingOutsideViewBox: true,
-                  colorFilter: ColorFilter.mode(
-                      bottombarController.selectedIndex.value == index
-                          ? ColorConsts.kHeadingsAndLogosColor
-                          : ColorConsts.otherGrey,
-                      BlendMode.srcATop),
-                ),
-                const SizedBox(
-                  height: 5,
-                ),
-                Text(
-                  "Inbox",
-                  style: TextStyle(
-                    color: bottombarController.selectedIndex.value == index
-                        ? ColorConsts.kHeadingsAndLogosColor
-                        : ColorConsts.otherGrey,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                  ),
-                )
-              ],
-            ),
+            getIcon(AppIcons.chatIcon2, index, "Inbox"),
             Obx(() => Positioned(
                 top: 0,
                 right: 0,
@@ -452,6 +352,49 @@ class BottomBarNew extends StatelessWidget {
         activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
         inactiveColorSecondary: ColorConsts.otherGrey,
       );
+
+  getIcon(String icon, int index, String title) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Image.asset(
+          icon, // Update this to the correct path for your PNG asset
+          // height: 32,
+          // width: 32,
+          fit: BoxFit.contain,
+          color: bottombarController.selectedIndex.value == index
+              ? ColorConsts.kHeadingsAndLogosColor
+              : ColorConsts.otherGrey,
+          colorBlendMode: BlendMode.srcATop,
+        ),
+        // SvgPicture.asset(
+        //   icon,
+        //   // height: 25,
+        //   height: 32, width: 34,
+        //   fit: BoxFit.scaleDown,
+        //   allowDrawingOutsideViewBox: true,
+        //   colorFilter: ColorFilter.mode(
+        //       bottombarController.selectedIndex.value == index
+        //           ? ColorConsts.kHeadingsAndLogosColor
+        //           : ColorConsts.otherGrey,
+        //       BlendMode.srcATop),
+        // ),
+        const SizedBox(
+          height: 5,
+        ),
+        Text(
+          title,
+          style: TextStyle(
+            color: bottombarController.selectedIndex == index
+                ? ColorConsts.kHeadingsAndLogosColor
+                : ColorConsts.otherGrey,
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
+          ),
+        )
+      ],
+    );
+  }
 }
 
 bool isKeyboardOpen(context) {

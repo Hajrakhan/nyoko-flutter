@@ -9,6 +9,8 @@ import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/becomeaph/onboarding.dart';
+import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
+import 'package:nyoko/becomeaph/widgets/message.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
@@ -28,6 +30,7 @@ import 'package:nyoko/settings/widgets/settingTile.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/splash/splash_screen.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
+import 'package:onboarding/onboarding.dart';
 
 class SettingScreen extends StatelessWidget {
   const SettingScreen({super.key});
@@ -74,9 +77,18 @@ class SettingScreen extends StatelessWidget {
                         ? settingTile(
                             title: 'Become a Photographer',
                             icon: Icons.camera_alt_outlined,
-                            onTap: () {
-                              PersistentNavBarNavigator.pushNewScreen(context,
-                                  screen: OnboardasPhotographer());
+                            onTap: () async {
+                              await settingController
+                                  .isProfileSubmittedForApproval();
+
+                              if (settingController.isAbleToRequest.value ==
+                                  "not approved") {
+                                PersistentNavBarNavigator.pushNewScreen(context,
+                                    screen: const ProfileInReviewApp());
+                              } else {
+                                PersistentNavBarNavigator.pushNewScreen(context,
+                                    screen: const OnboardasPhotographer());
+                              }
                             },
                           )
                         : settingTile(
@@ -92,7 +104,7 @@ class SettingScreen extends StatelessWidget {
                     if (settingController.isLogedIn) divider(),
                     settingTile(
                       title: 'Profile',
-                      iconPath: AppIcons.profileIcon,
+                      iconPath: AppIcons.profileIconsvg,
                       onTap: () {
                         Get.delete<ProfileController>();
                         PersistentNavBarNavigator.pushNewScreen(context,

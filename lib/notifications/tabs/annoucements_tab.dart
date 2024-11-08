@@ -48,52 +48,49 @@ class AnnouncementsTab extends StatelessWidget {
             onRefresh: () async {
               await notificationController.fetchAnnouncements(
                   limit: 10, offset: 0);
-
               announcementRefreshController.refreshCompleted();
             },
-            child: Expanded(
-              child: GridView.builder(
-                itemCount: notificationController.announcements.length,
-                padding: isWeb == true
-                    ? EdgeInsets.symmetric(
-                        vertical: 20,
-                        horizontal:
-                            notificationController.announcements.length == 1
-                                ? MediaQuery.of(context).size.width * 0.19
-                                : 0)
-                    : EdgeInsets.zero,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount:
-                      !isWeb || notificationController.announcements.length == 1
-                          ? 1
-                          : 3,
-                  crossAxisSpacing: isWeb ? 40 : 10.0,
-                  mainAxisSpacing: isWeb ? 20 : 10.0,
-                  childAspectRatio: isWeb
-                      ? notificationController.announcements.length == 1
-                          ? 1.5
-                          : 0.87
-                      : 1.05,
-                ),
-                itemBuilder: (context, index) {
-                  return announcementCard(
-                      time: timeAgo(
-                          notificationController.announcements[index].created),
-                      date:
-                          '${notificationController.announcements[index].created!.day}/${notificationController.announcements[index].created!.month}/${notificationController.announcements[index].created!.year}',
-                      title:
-                          '${notificationController.announcements[index].title}',
-                      description:
-                          '${notificationController.announcements[index].description}',
-                      id: '${notificationController.announcements[index].id}',
-                      image:
-                          '${notificationController.announcements[index].featuredImage}',
-                      url: notificationController.announcements[index].url,
-                      location: 'Doha, Qatar',
-                      category: 'Announcement',
-                      context: context);
-                },
+            child: GridView.builder(
+              itemCount: notificationController.announcements.length,
+              padding: isWeb == true
+                  ? EdgeInsets.symmetric(
+                      vertical: 20,
+                      horizontal:
+                          notificationController.announcements.length == 1
+                              ? MediaQuery.of(context).size.width * 0.19
+                              : 0)
+                  : EdgeInsets.zero,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount:
+                    !isWeb || notificationController.announcements.length == 1
+                        ? 1
+                        : 3,
+                crossAxisSpacing: isWeb ? 40 : 10.0,
+                mainAxisSpacing: isWeb ? 20 : 10.0,
+                childAspectRatio: isWeb
+                    ? notificationController.announcements.length == 1
+                        ? 1.5
+                        : 0.87
+                    : 1.05,
               ),
+              itemBuilder: (context, index) {
+                return announcementCard(
+                    time: timeAgo(
+                        notificationController.announcements[index].created),
+                    date:
+                        '${notificationController.announcements[index].created!.day}/${notificationController.announcements[index].created!.month}/${notificationController.announcements[index].created!.year}',
+                    title:
+                        '${notificationController.announcements[index].title}',
+                    description:
+                        '${notificationController.announcements[index].description}',
+                    id: '${notificationController.announcements[index].id}',
+                    image:
+                        '${notificationController.announcements[index].featuredImage}',
+                    url: notificationController.announcements[index].url,
+                    location: 'Doha, Qatar',
+                    category: 'Announcement',
+                    context: context);
+              },
             ),
           ));
     }

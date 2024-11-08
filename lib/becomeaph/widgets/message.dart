@@ -6,6 +6,7 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/becomeaph/widgets/become-photo-widgets.dart';
+import 'package:onboarding/onboarding.dart';
 
 class MessageBecomePhotographer {
   sumbitProfileMessage(context, isWeb) {
@@ -87,5 +88,36 @@ class MessageBecomePhotographer {
         ],
       ),
     );
+  }
+}
+
+class ProfileInReviewApp extends StatelessWidget {
+  const ProfileInReviewApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        appBar: AppBar(
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back_ios),
+            onPressed: () {
+              Navigator.pop(context);
+            },
+          ),
+        ),
+        body: SingleChildScrollView(
+            child: SizedBox(
+          height: 500,
+          child: Onboarding(
+            startPageIndex: 0,
+            pages: [
+              PageModel(
+                widget: SingleChildScrollView(
+                    child: MessageBecomePhotographer()
+                        .profileInReview(context, false)),
+              )
+            ],
+          ),
+        )));
   }
 }

@@ -65,7 +65,7 @@ class BookingDetailCommonWidgets {
                   Container(
                     width: isWeb
                         ? MediaQuery.of(context).size.width * 0.36
-                        : MediaQuery.of(context).size.width * 0.8,
+                        : MediaQuery.of(context).size.width * 0.7,
                     child: Text(bodyText,
                         maxLines: 4,
                         style: const TextStyle(

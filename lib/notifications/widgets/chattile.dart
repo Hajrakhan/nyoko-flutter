@@ -164,7 +164,10 @@ class ChatTile {
       required Function onTap,
       context}) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 10, top: 10, right: 20),
+      margin: const EdgeInsets.only(
+        bottom: 10,
+        top: 10,
+      ),
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
       decoration: BoxDecoration(
         color: !isSeen ? ColorConsts.kCardsColor : Colors.transparent,

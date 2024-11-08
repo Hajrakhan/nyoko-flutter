@@ -249,7 +249,7 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
               ),
             ),
             SizedBox(
-              width: widget.isWeb ? 30 : 20,
+              width: widget.isWeb ? 30 : 10,
             ),
             Expanded(
                 child: SettingButtons.submitBtnCommon(

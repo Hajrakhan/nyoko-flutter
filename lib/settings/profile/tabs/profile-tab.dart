@@ -83,8 +83,8 @@ class ProfileShow extends StatelessWidget {
 
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               profileWidget(
-                rating: profileController.photographerProfile.value.totalRating
-                    .toString(),
+                rating: profileController.photographerProfile.value.totalRating!
+                    .toStringAsFixed(1),
                 totalReviews:
                     profileController.photographerProfile.value.totalReviews,
                 imageUrl: profileController.profile.value.profileImage!,
@@ -185,8 +185,8 @@ class ProfileShow extends StatelessWidget {
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           profileWidget(
             rating: profileController
-                .photographerProfile.value.totalRatingAsUser
-                .toString(),
+                .photographerProfile.value.totalRatingAsUser!
+                .toStringAsFixed(1),
             totalReviews:
                 profileController.photographerProfile.value.totalReviewsAsUser,
             location: profileController.profile.value.homeLocation,
