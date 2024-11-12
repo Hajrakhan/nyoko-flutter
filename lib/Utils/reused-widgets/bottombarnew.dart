@@ -173,7 +173,7 @@ class BottomBarNew extends StatelessWidget {
               backgroundColor: ColorConsts.kBackgroundColor.withOpacity(0.7),
               handleAndroidBackButtonPress: true,
               resizeToAvoidBottomInset: false,
-              // hideNavigationBarWhenKeyboardAppears: true,
+              hideNavigationBarWhenKeyboardAppears: true,
               stateManagement: true,
               isVisible: false,
               popBehaviorOnSelectedNavBarItemPress: PopBehavior.all,

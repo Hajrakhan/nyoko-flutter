@@ -1,5 +1,7 @@
 import 'package:another_flushbar/flushbar.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -23,6 +25,7 @@ class Dispute extends StatelessWidget {
   DisputeController disputeController = Get.put(DisputeController());
   int? bookingId;
   bool? isWeb;
+  final FocusNode screenFocusNode = FocusNode();
   final validStatuses = {
     'Pending',
     'Confirmed',
@@ -36,6 +39,20 @@ class Dispute extends StatelessWidget {
   };
   @override
   Widget build(BuildContext context) {
+    if (kIsWeb) {
+      return KeyboardVisibilityBuilder(builder: (context, isKeyboardVisible) {
+        if (!isKeyboardVisible) {
+          // When the keyboard closes, request focus back on the screen
+          FocusScope.of(context).requestFocus(screenFocusNode);
+        }
+        return disputeScreenWidget(context);
+      });
+    } else {
+      return disputeScreenWidget(context);
+    }
+  }
+
+  Widget disputeScreenWidget(context) {
     double width = isWeb!
         ? MediaQuery.of(context).size.width * 0.3
         : MediaQuery.of(context).size.width;
