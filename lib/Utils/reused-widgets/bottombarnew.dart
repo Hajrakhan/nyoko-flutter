@@ -175,8 +175,7 @@ class BottomBarNew extends StatelessWidget {
               resizeToAvoidBottomInset: false,
               hideNavigationBarWhenKeyboardAppears: true,
               stateManagement: true,
-              isVisible: !isKeyboardOpen(Get.context ?? context),
-              // popAllScreensOnTapAnyTabs: true,
+              // isVisible: !isKeyboardOpen(Get.context ?? context),
               popBehaviorOnSelectedNavBarItemPress: PopBehavior.all,
 
               // hideNavigationBar: //hide if keyboard is open

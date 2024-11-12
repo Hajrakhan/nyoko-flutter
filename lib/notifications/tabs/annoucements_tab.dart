@@ -71,7 +71,7 @@ class AnnouncementsTab extends StatelessWidget {
                     ? notificationController.announcements.length == 1
                         ? 1.5
                         : 0.87
-                    : 610 / 900,
+                    : 610 / 820,
               ),
               itemBuilder: (context, index) {
                 return announcementCard(
