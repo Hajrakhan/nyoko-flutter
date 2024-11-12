@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -359,7 +360,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
   }
 
   selectImageFromGallery() async {
-    bool? temp = await checkForPermissions(context);
+    bool? temp = kIsWeb == true ? true : await checkForPermissions(context);
     if (temp == true) {
       pickImages(
         maxWidth: 1920,
@@ -385,7 +386,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
   }
 
   selectImageFromCamera() async {
-    bool? temp = await checkForPermissions(context);
+    bool? temp = kIsWeb == true ? true : await checkForPermissions(context);
     if (temp == true) {
       pickImage(
         source: ImageSource.camera,
@@ -410,7 +411,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
   }
 
   selectFileFromDocument() async {
-    bool? temp = await checkForPermissions(context);
+    bool? temp = kIsWeb == true ? true : await checkForPermissions(context);
     if (temp == true) {
       FilePickerResult? result = await FilePicker.platform.pickFiles(
         type: FileType.custom,
@@ -423,7 +424,6 @@ class _MessagingScreenState extends State<MessagingScreen> {
       });
 
       if (result != null) {
-        final size = result.files.first.size;
         if (_sizeKbs > maxSizeKbs) {
           showSnackBar(
               "Unable to send file as the file size is greater than 16mb.",

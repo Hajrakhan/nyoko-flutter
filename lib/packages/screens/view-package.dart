@@ -6,6 +6,7 @@ import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/consts/env_file.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
@@ -22,7 +23,7 @@ class ViewPackage extends StatelessWidget {
   PackagesController packagesController = Get.find();
 
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-  final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
+  final places = FlutterGooglePlacesSdk(envConsts().GOOGLE_MAP_API_KEY);
   Future<FindAutocompletePredictionsResponse> predictions =
       Future.value(const FindAutocompletePredictionsResponse([]));
   int currentIndex = 0;

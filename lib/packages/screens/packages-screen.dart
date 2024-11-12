@@ -297,10 +297,6 @@ class PackagesScreen extends StatelessWidget {
                                     PersistentNavBarNavigator.pushNewScreen(
                                         context,
                                         screen: ViewPackage(index: index - 1));
-                                    //   await GoRouter.of(context).push(
-                                    //       '/${AppRoutes.viewPackageScreen}',
-                                    //       extra: packagesController
-                                    //           .packages[index - 1]);
                                   },
                                 );
                               },

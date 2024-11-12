@@ -69,7 +69,7 @@ class ActionButtons {
     return Expanded(
         child: BookingDetailWidgets.actionButton(
       icon: const Icon(Icons.visibility,
-          color: ColorConsts.kAuthButtonColor, size: 15),
+          color: ColorConsts.kAuthButtonColor, size: 20),
       isWeb: isWeb,
       fill: false,
       title: 'Attach Link',

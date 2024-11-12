@@ -449,26 +449,6 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
     );
   }
 
-  Widget _buildBottomSheetOption(
-      BuildContext context, IconData icon, String label, Function() onTap,
-      {Color color = Colors.white}) {
-    return GestureDetector(
-      onTap: onTap(),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          CircleAvatar(
-            radius: 30,
-            backgroundColor: const Color(0xff3A3B3B),
-            child: Icon(icon, size: 30, color: color),
-          ),
-          const SizedBox(height: 5),
-          Text(label, style: AppStyles.h10(color: Colors.white)),
-        ],
-      ),
-    );
-  }
-
   selectImageFromGallery() async {
     bool? temp = kIsWeb == true ? true : await checkForPermissions(context);
     if (temp == true) {
@@ -495,6 +475,26 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
         }
       });
     }
+  }
+
+  Widget _buildBottomSheetOption(
+      BuildContext context, IconData icon, String label, Function() onTap,
+      {Color color = Colors.white}) {
+    return GestureDetector(
+      onTap: onTap(),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          CircleAvatar(
+            radius: 30,
+            backgroundColor: const Color(0xff3A3B3B),
+            child: Icon(icon, size: 30, color: color),
+          ),
+          const SizedBox(height: 5),
+          Text(label, style: AppStyles.h10(color: Colors.white)),
+        ],
+      ),
+    );
   }
 
   selectFileFromDocument() async {

@@ -299,7 +299,7 @@ class BookingDetailWidgets {
       label: icon2 == null
           ? FittedBox(
               fit: BoxFit.fitWidth,
-              child: Text(title, style: AppStyles.bodySemiBold()))
+              child: Text(title, style: AppStyles.mediumSemiBoldBody()))
           : Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [Text(title, style: AppStyles.bodySemiBold()), icon2],
