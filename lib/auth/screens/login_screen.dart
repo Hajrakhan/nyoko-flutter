@@ -166,105 +166,103 @@ class LoginScreen extends StatelessWidget {
     return GestureDetector(
       onTap: (() => FocusScope.of(context).unfocus()),
       child: Center(
-        child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: SingleChildScrollView(
-              child: Obx(() => Form(
-                    key: formKey,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.center,
+        child: Obx(() => Container(
+            padding: EdgeInsets.only(top: 30),
+            child: Form(
+              key: formKey,
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(AppString.appName, style: AppStyles.H1Bold()),
+                    const SizedBox(
+                      height: 50,
+                    ),
+                    controller.getError != ""
+                        ? InfoWidget(
+                            content: MessageText.invalidEmailPassword,
+                            type: AppString.error,
+                          )
+                        : const SizedBox.shrink(),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
                       children: [
-                        Text(AppString.appName, style: AppStyles.H1Bold()),
-                        const SizedBox(
-                          height: 50,
-                        ),
-                        controller.getError != ""
-                            ? InfoWidget(
-                                content: MessageText.invalidEmailPassword,
-                                type: AppString.error,
-                              )
-                            : const SizedBox.shrink(),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            ReusedWidgets.bodyWidget(
-                                title: AppString.recievedInvite,
-                                color: ColorConsts.kBodyTextColor),
-                            GestureDetector(
-                                onTap: () => controller.signup(context),
-                                child: Text(AppString.signupHere,
-                                    style: AppStyles.h8SemiBoldUnderlined(
-                                        ColorConsts.kHeadingsAndLogosColor,
-                                        true))),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        inputField(
-                            title: TextFieldHint.emailFeildHint,
-                            controller: controller.emailController.value,
-                            obscureText: false,
-                            inputType: TextInputType.emailAddress,
-                            validator: Validators.validateEmail),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        inputField(
-                            title: TextFieldHint.passwordFieldHint,
-                            controller: controller.passwordController.value,
-                            // obscureText: false,
-                            obscureText: controller.showPass.value == true
-                                ? false
-                                : true,
-                            trailingIcon: GestureDetector(
-                              onTap: controller.showPassword,
-                              child: Padding(
-                                padding: const EdgeInsets.only(right: 10),
-                                child: Icon(
-                                  controller.showPass.value
-                                      ? Icons.visibility
-                                      : Icons.visibility_off,
-                                  color: Colors.grey,
-                                  size: 20,
-                                ),
-                              ),
-                            ),
-                            inputType: TextInputType.text,
-                            validator: Validators.passwordValidation),
-                        const SizedBox(
-                          height: 43,
-                        ),
-                        buttonCustom(
-                            title: AppString.signInButton,
-                            onPressed: () {
-                              if (formKey.currentState!.validate()) {
-                                controller.login(context);
-                              }
-                            },
-                            context: context),
-                        const SizedBox(
-                          height: 48,
-                        ),
+                        ReusedWidgets.bodyWidget(
+                            title: AppString.recievedInvite,
+                            color: ColorConsts.kBodyTextColor),
                         GestureDetector(
-                          onTap: () => controller.forgetPassword(context),
-                          child: Text(
-                            AppString.forgetPassword,
-                            style: AppStyles.h8SemiBoldUnderlined(
-                                ColorConsts.kHeadingsAndLogosColor, true),
-                          ),
-                        ),
-                        const SizedBox(
-                          height: 48,
-                        ),
+                            onTap: () => controller.signup(context),
+                            child: Text(AppString.signupHere,
+                                style: AppStyles.h8SemiBoldUnderlined(
+                                    ColorConsts.kHeadingsAndLogosColor, true))),
                       ],
                     ),
-                  )),
-            )),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    inputField(
+                        title: TextFieldHint.emailFeildHint,
+                        controller: controller.emailController.value,
+                        obscureText: false,
+                        inputType: TextInputType.emailAddress,
+                        validator: Validators.validateEmail),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    inputField(
+                        title: TextFieldHint.passwordFieldHint,
+                        controller: controller.passwordController.value,
+                        // obscureText: false,
+                        obscureText:
+                            controller.showPass.value == true ? false : true,
+                        trailingIcon: GestureDetector(
+                          onTap: controller.showPassword,
+                          child: Padding(
+                            padding: const EdgeInsets.only(right: 10),
+                            child: Icon(
+                              controller.showPass.value
+                                  ? Icons.visibility
+                                  : Icons.visibility_off,
+                              color: Colors.grey,
+                              size: 20,
+                            ),
+                          ),
+                        ),
+                        inputType: TextInputType.text,
+                        validator: Validators.passwordValidation),
+                    const SizedBox(
+                      height: 43,
+                    ),
+                    buttonCustom(
+                        title: AppString.signInButton,
+                        onPressed: () {
+                          if (formKey.currentState!.validate()) {
+                            controller.login(context);
+                          }
+                        },
+                        context: context),
+                    const SizedBox(
+                      height: 48,
+                    ),
+                    GestureDetector(
+                      onTap: () => controller.forgetPassword(context),
+                      child: Text(
+                        AppString.forgetPassword,
+                        style: AppStyles.h8SemiBoldUnderlined(
+                            ColorConsts.kHeadingsAndLogosColor, true),
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 100,
+                    ),
+                  ],
+                ),
+              ),
+            ))),
       ),
     );
   }
