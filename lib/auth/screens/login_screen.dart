@@ -25,7 +25,7 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        resizeToAvoidBottomInset: false,
+        resizeToAvoidBottomInset: true,
         extendBodyBehindAppBar: true,
         extendBody: true,
         body: LayoutBuilder(builder: (context, constraints) {
@@ -167,7 +167,11 @@ class LoginScreen extends StatelessWidget {
       onTap: (() => FocusScope.of(context).unfocus()),
       child: Center(
         child: Obx(() => Container(
-            padding: EdgeInsets.only(top: 30),
+            padding: const EdgeInsets.only(
+              top: 30,
+              left: 20,
+              right: 20,
+            ),
             child: Form(
               key: formKey,
               child: SingleChildScrollView(

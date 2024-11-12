@@ -30,6 +30,7 @@ class ViewBookingDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+        resizeToAvoidBottomInset: true,
         appBar: getAppBar(context),
         body: SingleChildScrollView(
           child: Container(
