@@ -175,11 +175,8 @@ class BottomBarNew extends StatelessWidget {
               resizeToAvoidBottomInset: false,
               hideNavigationBarWhenKeyboardAppears: true,
               stateManagement: true,
-              isVisible: false,
+              isVisible: true,
               popBehaviorOnSelectedNavBarItemPress: PopBehavior.all,
-
-              // hideNavigationBar: //hide if keyboard is open
-              // MediaQuery.of(context).viewInsets.bottom > 0 ? true : false,
 
               decoration: const NavBarDecoration(
                 colorBehindNavBar: ColorConsts.kBackgroundColor,
@@ -357,27 +354,13 @@ class BottomBarNew extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Image.asset(
-          icon, // Update this to the correct path for your PNG asset
-          // height: 32,
-          // width: 32,
+          icon,
           fit: BoxFit.contain,
           color: bottombarController.selectedIndex.value == index
               ? ColorConsts.kHeadingsAndLogosColor
               : ColorConsts.otherGrey,
           colorBlendMode: BlendMode.srcATop,
         ),
-        // SvgPicture.asset(
-        //   icon,
-        //   // height: 25,
-        //   height: 32, width: 34,
-        //   fit: BoxFit.scaleDown,
-        //   allowDrawingOutsideViewBox: true,
-        //   colorFilter: ColorFilter.mode(
-        //       bottombarController.selectedIndex.value == index
-        //           ? ColorConsts.kHeadingsAndLogosColor
-        //           : ColorConsts.otherGrey,
-        //       BlendMode.srcATop),
-        // ),
         const SizedBox(
           height: 5,
         ),
@@ -387,7 +370,7 @@ class BottomBarNew extends StatelessWidget {
             color: bottombarController.selectedIndex == index
                 ? ColorConsts.kHeadingsAndLogosColor
                 : ColorConsts.otherGrey,
-            fontSize: 12,
+            fontSize: 11.5,
             fontWeight: FontWeight.w500,
           ),
         )

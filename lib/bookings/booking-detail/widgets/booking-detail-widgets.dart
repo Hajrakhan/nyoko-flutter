@@ -23,6 +23,7 @@ import 'package:nyoko/bookings/booking-detail/widgets/action_widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/create-booking/widgets/location-view-screen.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
+import 'package:nyoko/bookings/dispute/dispute-widgets.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/screens/add-review-section.dart';
@@ -34,6 +35,8 @@ import 'package:shimmer/shimmer.dart';
 import '../../../settings/profile/widgets/inpurfeild.dart';
 
 class BookingDetailWidgets {
+  static final formKey = GlobalKey<FormState>();
+
   static Widget errorCard() {
     BookingDetailController bookingDetailController = Get.find();
 
@@ -348,8 +351,6 @@ class BookingDetailWidgets {
   static attachALinkPopup(isWeb, context, bookingId, bookingStatus) {
     if (!isWeb) {
       showModalBottomSheet(
-          // enableDrag: true,
-          // isDismissible: true,
           isScrollControlled: true,
           context: context,
           backgroundColor: ColorConsts.kCardsColor,
@@ -374,6 +375,7 @@ class BookingDetailWidgets {
                     right: 20),
                 width: MediaQuery.of(context).size.width,
                 child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     Center(
                       child: Container(
@@ -384,6 +386,7 @@ class BookingDetailWidgets {
                             thickness: 5, color: ColorConsts.other),
                       ),
                     ),
+                    // Text("wewewe")
                     attachALinkWidget(context, bookingId, bookingStatus, isWeb),
                   ],
                 ));
@@ -405,14 +408,12 @@ class BookingDetailWidgets {
     PhotovaultController photovaultController = Get.find();
 
     link.text = photovaultController.link.value;
-    final formKey = GlobalKey<FormState>();
 
     return Form(
         key: formKey,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Container(
                 padding: EdgeInsets.only(top: isWeb ? 0 : 20, bottom: 5),

@@ -9,7 +9,7 @@ import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:webview_flutter/webview_flutter.dart';
-import 'dart:js' as js;
+import 'dart:js' if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
 
 class PrivacyPolicy extends StatefulWidget {
   const PrivacyPolicy({super.key});

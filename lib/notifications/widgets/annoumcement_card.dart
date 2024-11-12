@@ -7,7 +7,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
-import 'dart:js' as js;
+import 'dart:js' if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
 
 import 'package:webview_flutter/webview_flutter.dart';
 

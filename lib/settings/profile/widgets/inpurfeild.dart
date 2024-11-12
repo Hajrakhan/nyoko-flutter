@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
@@ -42,7 +43,7 @@ Widget inputField(
     },
     enableSuggestions: false,
     cursorColor: ColorConsts.kHeadingsAndLogosColor,
-    textInputAction: TextInputAction.next,
+    textInputAction: kIsWeb ? TextInputAction.none : TextInputAction.next,
     style: TextStyle(
       fontSize: 15,
       fontWeight: FontWeight.w600,

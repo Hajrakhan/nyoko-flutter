@@ -89,7 +89,7 @@ class PackagesController extends GetxController {
                   profileController.getFullProfile(),
                   dashboardController.getDashboardData(),
                   Navigator.pop(context),
-                  Navigator.pop(context)
+                  // Navigator.pop(context)
                 }
             });
   }
