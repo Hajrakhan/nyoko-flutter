@@ -1,3 +1,6 @@
 // html_stub.dart
 // This file will be used for non-web platforms
-class random {}
+
+class WebFunctions {
+  open(String url) {}
+}

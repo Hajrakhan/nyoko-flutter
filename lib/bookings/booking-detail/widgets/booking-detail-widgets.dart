@@ -370,7 +370,7 @@ class BookingDetailWidgets {
                   ),
                 ),
                 padding: EdgeInsets.only(
-                    // bottom: MediaQuery.of(context).viewInsets.bottom,
+                    bottom: MediaQuery.of(context).viewInsets.bottom,
                     left: 20,
                     right: 20),
                 width: MediaQuery.of(context).size.width,

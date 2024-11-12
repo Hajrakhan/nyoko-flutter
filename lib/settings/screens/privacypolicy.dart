@@ -9,8 +9,9 @@ import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:webview_flutter/webview_flutter.dart';
-import 'dart:js' if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
 
+// import 'dart:js' if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
+//
 class PrivacyPolicy extends StatefulWidget {
   const PrivacyPolicy({super.key});
 
@@ -569,9 +570,9 @@ class _PrivacyPolicyScreenWidgetState extends State<PrivacyPolicyScreenWidget> {
                   ),
                   recognizer: TapGestureRecognizer()
                     ..onTap = () {
-                      js.context.callMethod('open', [
-                        "https://ec.europa.eu/newsroom/article29/items/612080"
-                      ]);
+                      // js.context.callMethod('open', [
+                      // "https://ec.europa.eu/newsroom/article29/items/612080"
+                      // ]);
                     },
                 ),
                 const TextSpan(
@@ -595,8 +596,8 @@ class _PrivacyPolicyScreenWidgetState extends State<PrivacyPolicyScreenWidget> {
                   ),
                   recognizer: TapGestureRecognizer()
                     ..onTap = () {
-                      js.context.callMethod('open',
-                          ["https://www.edoeb.admin.ch/edoeb/en/home.html"]);
+                      // js.context.callMethod('open',
+                      // ["https://www.edoeb.admin.ch/edoeb/en/home.html"]);
                     },
                 ),
               ])),
@@ -646,9 +647,9 @@ class _PrivacyPolicyScreenWidgetState extends State<PrivacyPolicyScreenWidget> {
                           ),
                           recognizer: TapGestureRecognizer()
                             ..onTap = () {
-                              js.context.callMethod('open', [
-                                "https://optout.aboutads.info/?c=2&lang=EN"
-                              ]);
+                              // js.context.callMethod('open', [
+                              // "https://optout.aboutads.info/?c=2&lang=EN"
+                              // ]);
                             },
                         ),
                         const TextSpan(

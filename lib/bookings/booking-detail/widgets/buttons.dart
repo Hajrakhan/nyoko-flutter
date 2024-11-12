@@ -23,7 +23,8 @@ import 'package:nyoko/bookings/photovault/screens/upload.dart';
 import 'package:nyoko/bookings/photovault/screens/viewPhotos.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import 'package:shimmer/shimmer.dart';
-import 'dart:js' if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
+import 'package:nyoko/Utils/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
 
 class ActionButtons {
   uploadPhotos(context, isWeb) {
@@ -152,8 +153,9 @@ class ActionButtons {
               onPressed: () {
                 if (kIsWeb) {
                   try {
-                    js.context.callMethod('open',
-                        [photovaultController.folderName!.externalLink]);
+                    js.WebFunctions().open(photovaultController.folderName!
+                        .externalLink!); // js.context.callMethod('open',
+                    // [photovaultController.folderName!.externalLink]);
                   } catch (e) {
                     showSnackBar("Unable to open this link, Invalid url", false,
                         context);
