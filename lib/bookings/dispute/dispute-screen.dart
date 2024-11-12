@@ -237,6 +237,7 @@ class Dispute extends StatelessWidget {
 
   bookingInDisputeBottomSheet(context, width) {
     return showModalBottomSheet(
+
         // enableDrag: true,
         // isDismissible: true,
         isScrollControlled: true,

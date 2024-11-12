@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -18,47 +19,57 @@ class CreateBookingScreen extends StatelessWidget {
   final PhotographerFullProfile profile;
   PhotoshootController photoshootController = Get.find();
   CreateBookingController createBookingController = Get.find();
+  final FocusNode screenFocusNode = FocusNode();
 
   @override
   Widget build(BuildContext context) {
     createBookingController.getCurrency();
-    return Scaffold(
-      appBar: AppBar(),
-      body: SingleChildScrollView(
-        child: GestureDetector(
-          onTap: (() => FocusScope.of(context).unfocus()),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              CreateReusedWidget.header(
-                  isWeb: false,
-                  profilePhoto: profile.profilePhoto,
-                  name: '${profile.firstName ?? ''} ${profile.lastName ?? ''}'),
-              CreateReusedWidget.divider(),
-              CreateReusedWidget.ratingAndPrice(
-                  isWeb: false,
-                  price: profile.bookingItems!.first.price!,
-                  totalRating: profile.totalRating!,
-                  totalReview: profile.totalReviews!),
-              CreateReusedWidget.errorSuccess(),
-              CreateReusedWidget.dateTimePackageForm(context, profile, false),
-              CreateReusedWidget.locationWidget(
-                context,
-                () => onLocationTap(
+    return KeyboardVisibilityBuilder(builder: (context, isKeyboardVisible) {
+      if (!isKeyboardVisible) {
+        // When the keyboard closes, request focus back on the screen
+        FocusScope.of(context).requestFocus(screenFocusNode);
+      }
+
+      return Scaffold(
+        resizeToAvoidBottomInset: true,
+        appBar: AppBar(),
+        body: SingleChildScrollView(
+          child: GestureDetector(
+            onTap: (() => FocusScope.of(context).unfocus()),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CreateReusedWidget.header(
+                    isWeb: false,
+                    profilePhoto: profile.profilePhoto,
+                    name:
+                        '${profile.firstName ?? ''} ${profile.lastName ?? ''}'),
+                CreateReusedWidget.divider(),
+                CreateReusedWidget.ratingAndPrice(
+                    isWeb: false,
+                    price: profile.bookingItems!.first.price!,
+                    totalRating: profile.totalRating!,
+                    totalReview: profile.totalReviews!),
+                CreateReusedWidget.errorSuccess(),
+                CreateReusedWidget.dateTimePackageForm(context, profile, false),
+                CreateReusedWidget.locationWidget(
                   context,
+                  () => onLocationTap(
+                    context,
+                  ),
                 ),
-              ),
-              CreateReusedWidget.bookingDescriptionWidget(context),
-              CreateReusedWidget.paymentMethod(),
-              CreateReusedWidget.requestABookingButton(context, false),
-              CreateReusedWidget.divider(),
-              CreateReusedWidget.PriceWidget(),
-              const SizedBox(height: 40),
-            ],
+                CreateReusedWidget.bookingDescriptionWidget(context),
+                CreateReusedWidget.paymentMethod(),
+                CreateReusedWidget.requestABookingButton(context, false),
+                CreateReusedWidget.divider(),
+                CreateReusedWidget.PriceWidget(),
+                const SizedBox(height: 40),
+              ],
+            ),
           ),
         ),
-      ),
-    );
+      );
+    });
   }
 
   onLocationTap(context) => Navigator.push(
