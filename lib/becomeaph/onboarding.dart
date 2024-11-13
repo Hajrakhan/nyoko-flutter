@@ -221,37 +221,6 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
 
   Widget app(context) {
     return Scaffold(
-        appBar: AppBar(
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back_ios),
-            onPressed: () {
-              Navigator.pop(context);
-            },
-          ),
-        ),
-        body: SingleChildScrollView(
-            child: SizedBox(
-          height: 500,
-          child: Onboarding(
-            startPageIndex: 0,
-            pages: [
-              PageModel(
-                widget: SingleChildScrollView(
-                    child: MessageBecomePhotographer()
-                        .profileInReview(context, false)),
-              )
-            ],
-          ),
-        )));
-    // return FutureBuilder(
-    //     future: settingController.isProfileSubmittedForApproval(),
-    //     builder: (context, snapshot) {
-    //       if (snapshot.connectionState == ConnectionState.waiting) {
-    //         return const SizedBox();
-    //       } else if (snapshot.data == "success") {
-
-    //       } else {
-    return Scaffold(
         appBar: appBar(),
         body: SingleChildScrollView(
             child: Column(
@@ -307,8 +276,6 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
             )
           ],
         )));
-    //   }
-    // });
   }
 
   appBar() {

@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -888,7 +889,10 @@ class PhotographerProfile extends StatelessWidget {
                             if (fromChat! == true) {
                               Navigator.of(context).pop();
                             }
-                            chatControllerGetx.pagingController.value.refresh();
+                            if (!kIsWeb) {
+                              chatControllerGetx.pagingController.value
+                                  .refresh();
+                            }
                             homeController.pagingController1.value.refresh();
                             homeController.getBookMarkedPhotographers();
                             bottombarController.onUpdated(0);

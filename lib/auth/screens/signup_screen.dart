@@ -244,6 +244,7 @@ class SignupScreen extends StatelessWidget {
 
   Widget app(context) {
     return Scaffold(
+        resizeToAvoidBottomInset: false,
         extendBodyBehindAppBar: true,
         extendBody: true,
         body: Container(

@@ -59,7 +59,6 @@ Widget changeEmailWidget(context, isWeb) {
             : ReusedWidgets.headingWidget(
                 AppString.changeEmailHeading,
               ),
-        Text(MediaQuery.of(context).viewInsets.toString()),
         SizedBox(
           height: isWeb ? 10 : 20,
         ),

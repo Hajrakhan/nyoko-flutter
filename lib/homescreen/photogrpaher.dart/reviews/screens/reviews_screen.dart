@@ -108,7 +108,9 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
 
   Widget _buildAverageRatingSection() {
     return const Padding(
-      padding: EdgeInsets.symmetric(vertical: 10, horizontal: 18),
+      padding: EdgeInsets.symmetric(
+        vertical: 10,
+      ),
       child: Text("Average Rating",
           style: TextStyle(
             fontSize: 20,

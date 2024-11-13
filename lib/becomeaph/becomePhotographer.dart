@@ -12,6 +12,7 @@ import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/env_file.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
@@ -59,7 +60,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
   bool packageAdded = false;
   bool idcardUploaded = false;
 
-  final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
+  final places = FlutterGooglePlacesSdk(envConsts().GOOGLE_MAP_API_KEY);
   String nationalId = '';
   File? portfolio;
   int currentIndex = 0;
