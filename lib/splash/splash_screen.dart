@@ -71,6 +71,7 @@ class _SplashScreenState extends State<SplashScreen> {
             return LayoutBuilder(builder: (context, constraints) {
               if (constraints.maxWidth > 600) {
                 return Scaffold(
+                  resizeToAvoidBottomInset: false,
                   body: Center(
                     child: Container(
                       decoration: const BoxDecoration(),
@@ -79,6 +80,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 );
               } else {
                 return Scaffold(
+                  resizeToAvoidBottomInset: false,
                   body: Center(
                     child: Container(
                       decoration: const BoxDecoration(
