@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
@@ -13,24 +14,49 @@ import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-co
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import '../../../../Utils/consts/alignment_consts.dart';
 
-class ViewBookingDetailScreen extends StatelessWidget {
+class ViewBookingDetailScreen extends StatefulWidget {
   final int bookingId;
   Function()? onPressed;
 
   ViewBookingDetailScreen({super.key, required this.bookingId, this.onPressed});
+
+  @override
+  State<ViewBookingDetailScreen> createState() =>
+      _ViewBookingDetailScreenState();
+}
+
+class _ViewBookingDetailScreenState extends State<ViewBookingDetailScreen> {
   PhotovaultController photovaultController = Get.find();
 
   BookingDetailController bookingDetailController = Get.find();
 
   ReviewsController reviewsController = Get.put(ReviewsController());
+
   PhotoshootController photoshootController = Get.find();
+
+  final TextEditingController _passController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
+    // return Scaffold(
+    //     appBar: getAppBar(context),
+    //     body: SingleChildScrollView(
+    //         child: Container(
+    //       width: MediaQuery.of(context).size.width,
+    //       margin: const EdgeInsets.only(
+    //         left: AlignmentConstants.horizontalPadding,
+    //         right: AlignmentConstants.horizontalPadding,
+    //       ),
+    //       child: Column(
+    //         children: [
+
+    //         ],
+    //       ),
+    //     )));
     return Scaffold(
-        resizeToAvoidBottomInset: true,
         appBar: getAppBar(context),
         body: SingleChildScrollView(
           child: Container(
@@ -77,17 +103,13 @@ class ViewBookingDetailScreen extends StatelessWidget {
                                 isWeb: false,
                                 context: context,
                               ),
-
                               BookingDetailWidgets.dateTimeDurationCard(context,
                                   false, MediaQuery.of(context).size.width),
-                              //devider line
                               BookingDetailCommonWidgets.dividerLine(),
                               BookingDetailWidgets.locationWidget(
                                   context, false),
                               BookingDetailCommonWidgets.dividerLine(),
-
                               BookingDetailWidgets.description(false, context),
-
                               BookingDetailCommonWidgets.dividerLine(),
                               BookingDetailWidgets.paymentMethod(
                                   false, context),
@@ -146,8 +168,8 @@ class ViewBookingDetailScreen extends StatelessWidget {
         padding: const EdgeInsets.only(left: 10),
         child: IconButton(
           icon: const Icon(Icons.arrow_back_ios),
-          onPressed: onPressed != null
-              ? () => onPressed!()
+          onPressed: widget.onPressed != null
+              ? () => widget.onPressed!()
               : () {
                   Navigator.of(context).pop();
                 },

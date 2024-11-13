@@ -5,19 +5,20 @@ import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lottie/lottie.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
-import 'package:nyoko/auth/widgets/web-resued-widget.dart';
+import 'package:nyoko/Utils/functions/validators.dart';
+import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/dispute/dispute-controller.dart';
 import 'package:nyoko/bookings/dispute/dispute-widgets.dart';
+import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/screens/feedback.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
-import 'package:nyoko/settings/setting-controller.dart';
 
 class Dispute extends StatelessWidget {
   Dispute({this.isWeb});
@@ -39,17 +40,7 @@ class Dispute extends StatelessWidget {
   };
   @override
   Widget build(BuildContext context) {
-    if (kIsWeb) {
-      return KeyboardVisibilityBuilder(builder: (context, isKeyboardVisible) {
-        if (!isKeyboardVisible) {
-          // When the keyboard closes, request focus back on the screen
-          FocusScope.of(context).requestFocus(screenFocusNode);
-        }
-        return disputeScreenWidget(context);
-      });
-    } else {
-      return disputeScreenWidget(context);
-    }
+    return disputeScreenWidget(context);
   }
 
   Widget disputeScreenWidget(context) {
@@ -77,7 +68,7 @@ class Dispute extends StatelessWidget {
                   if (isWeb == true) {
                     DisputeReusedWidgets().alertBox(
                         context,
-                        DisputeReusedWidgets().startADispute(context,
+                        startADispute(context,
                             () => onDisputeSubmit(context, true), true));
                   } else {
                     startADisputeBottomSheet(context, width);
@@ -136,41 +127,113 @@ class Dispute extends StatelessWidget {
           ),
         ),
         builder: (context) {
-          return Container(
-            decoration: const BoxDecoration(
-              color: ColorConsts.kCardsColor,
-              borderRadius: BorderRadius.all(
-                Radius.circular(20),
+          return StatefulBuilder(builder: (context, se) {
+            return Container(
+              decoration: const BoxDecoration(
+                color: ColorConsts.kCardsColor,
+                borderRadius: BorderRadius.all(
+                  Radius.circular(20),
+                ),
+              ),
+              padding: EdgeInsets.only(
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                  left: 20,
+                  right: 20),
+              width: width,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Center(
+                    child: Container(
+                      alignment: Alignment.center,
+                      padding: EdgeInsets.only(top: 7),
+                      width: 40,
+                      child:
+                          const Divider(thickness: 5, color: ColorConsts.other),
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 40,
+                  ),
+                  startADispute(
+                      context, () => onDisputeSubmit(context, false), false)
+                ],
+              ),
+            );
+          });
+        });
+  }
+
+  startADispute(context, Function onSubmit, bool? isWeb) {
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Container(
+          padding: const EdgeInsets.only(bottom: 5),
+          child: Text("Why do you want to start a dispute?",
+              style:
+                  WebStyles.h6Bold(color: ColorConsts.kHeadingsAndLogosColor))),
+      Text(
+          "Your dispute is handled anonymously. If you're reporting an intellectual property infringement, your identity may be disclosed. For immediate danger, contact local emergency services—do not delay.",
+          style: isWeb == true
+              ? WebStyles.h9(ColorConsts.kBodyTextColor, letterspacing: 0.5)
+              : AppStyles.h10(color: ColorConsts.kBodyTextColor)),
+      const SizedBox(
+        height: 15,
+      ),
+      disputeController.error.value != ""
+          ? Container(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: InfoWidget(
+                content: disputeController.error.value,
+                type: disputeController.isError.value == true
+                    ? AppString.error
+                    : AppString.success,
+              ),
+            )
+          : const SizedBox.shrink(),
+      Form(
+        child: inputField(
+          title: 'Please provide details of your dispute here',
+          controller: disputeController.detailsController,
+          inputType: TextInputType.text,
+          obscureText: false,
+          maxLines: 5,
+          validator: Validators.detailValidation,
+        ),
+      ),
+      const SizedBox(
+        height: 20,
+      ),
+      SizedBox(
+        width: MediaQuery.of(context).size.width * 0.9,
+        child: TextButton(
+          onPressed: () => onSubmit(),
+          style: ButtonStyle(
+            backgroundColor:
+                WidgetStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
+            shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+              RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(7),
               ),
             ),
-            padding: EdgeInsets.only(
-                bottom: MediaQuery.of(context).viewInsets.bottom,
-                left: 20,
-                right: 20),
-            width: width,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Center(
-                  child: Container(
-                    alignment: Alignment.center,
-                    padding: EdgeInsets.only(top: 7),
-                    width: 40,
-                    child:
-                        const Divider(thickness: 5, color: ColorConsts.other),
-                  ),
-                ),
-                const SizedBox(
-                  height: 40,
-                ),
-                DisputeReusedWidgets().startADispute(
-                    context, () => onDisputeSubmit(context, false), false)
-              ],
+            padding: WidgetStateProperty.all(
+              EdgeInsets.symmetric(
+                  vertical: isWeb == true ? 20 : 10, horizontal: 25),
             ),
-          );
-        });
+          ),
+          child: const Text(
+            'Submit',
+            style: TextStyle(
+              color: Colors.black,
+              fontWeight: FontWeight.bold,
+              fontSize: 16,
+            ),
+          ),
+        ),
+      ),
+      SizedBox(height: isWeb == true ? 20 : 40),
+    ]);
   }
 
   onDisputeSubmit(context, isWeb) async {
@@ -236,8 +299,7 @@ class Dispute extends StatelessWidget {
   }
 
   bookingInDisputeBottomSheet(context, width) {
-    return showModalBottomSheet(
-
+    showModalBottomSheet(
         // enableDrag: true,
         // isDismissible: true,
         isScrollControlled: true,
