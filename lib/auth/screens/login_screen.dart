@@ -220,7 +220,6 @@ class LoginScreen extends StatelessWidget {
                     inputField(
                         title: TextFieldHint.passwordFieldHint,
                         controller: controller.passwordController.value,
-                        // obscureText: false,
                         obscureText:
                             controller.showPass.value == true ? false : true,
                         trailingIcon: GestureDetector(

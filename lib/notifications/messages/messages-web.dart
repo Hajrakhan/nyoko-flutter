@@ -882,29 +882,17 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
                                 });
                               },
                               itemBuilder: (context, index) {
-                                return kIsWeb
-                                    ? Container(
-                                        height: 250,
-                                        width: double.infinity,
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(10),
-                                        ),
-                                        child: Image.network(
-                                          image[currentIndex].path,
-                                          fit: BoxFit.fitWidth,
-                                        ),
-                                      )
-                                    : PhotoView(
-                                        imageProvider: FileImage(
-                                            File(image[currentIndex].path)),
-                                        minScale:
-                                            PhotoViewComputedScale.contained *
-                                                0.9,
-                                        maxScale:
-                                            PhotoViewComputedScale.covered * 2,
-                                        enableRotation: true,
-                                      );
+                                return Container(
+                                  height: 250,
+                                  width: double.infinity,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Image.network(
+                                    image[currentIndex].path,
+                                    fit: BoxFit.fitWidth,
+                                  ),
+                                );
                               },
                             )
                           : const Center(
@@ -931,27 +919,20 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
                             child: Stack(
                               children: [
                                 Container(
-                                  width: 50,
-                                  margin: const EdgeInsets.only(right: 5),
-                                  height: 45,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(
-                                        AlignmentConstants.borderRadius),
-                                  ),
-                                  child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(
-                                        AlignmentConstants.borderRadius),
-                                    child: kIsWeb
-                                        ? Image.network(
-                                            image[index].path,
-                                            fit: BoxFit.cover,
-                                          )
-                                        : Image.file(
-                                            File(image[index].path),
-                                            fit: BoxFit.cover,
-                                          ),
-                                  ),
-                                ),
+                                    width: 50,
+                                    margin: const EdgeInsets.only(right: 5),
+                                    height: 45,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(
+                                          AlignmentConstants.borderRadius),
+                                    ),
+                                    child: ClipRRect(
+                                        borderRadius: BorderRadius.circular(
+                                            AlignmentConstants.borderRadius),
+                                        child: Image.network(
+                                          image[index].path,
+                                          fit: BoxFit.cover,
+                                        ))),
                                 if (currentIndex == index)
                                   Positioned(
                                     child: GestureDetector(
@@ -988,34 +969,6 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
                                     ),
                                   ),
                                 //size of image
-                                if (image.isNotEmpty && !kIsWeb)
-                                  Positioned(
-                                    top: 20,
-                                    right: 20,
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 10, vertical: 5),
-                                      decoration: BoxDecoration(
-                                        color: maxKb >
-                                                File(image[currentIndex].path)
-                                                        .lengthSync() ~/
-                                                    1024
-                                            ? Colors.black.withOpacity(0.5)
-                                            : Colors.red.withOpacity(0.5),
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
-                                      child: Text(
-                                        File(image[currentIndex].path)
-                                                        .lengthSync() ~/
-                                                    1024 >
-                                                1024
-                                            ? "${(File(image[currentIndex].path).lengthSync() ~/ 1024 / 1024).toStringAsFixed(2)}mb"
-                                            : "${File(image[currentIndex].path).lengthSync() ~/ 1024}kb",
-                                        style: AppStyles.h10(
-                                            color: ColorConsts.kBodyTextColor),
-                                      ),
-                                    ),
-                                  ),
                               ],
                             ),
                           );

@@ -752,10 +752,15 @@ class _MessagingScreenState extends State<MessagingScreen> {
               ),
               Container(
                 padding: const EdgeInsets.only(bottom: 60),
-                child: SfPdfViewer.file(
-                  File(filePicked!.paths.first!),
-                  key: _pdfViewerKey,
-                ),
+                child: kIsWeb
+                    ? SfPdfViewer.memory(
+                        imageFile.files.first.bytes!,
+                        key: _pdfViewerKey,
+                      )
+                    : SfPdfViewer.file(
+                        File(filePicked!.paths.first!),
+                        key: _pdfViewerKey,
+                      ),
               ),
               Positioned(
                   top: 10,
@@ -795,11 +800,11 @@ class _MessagingScreenState extends State<MessagingScreen> {
   void _showImagePreview(
     BuildContext context,
   ) {
+    const maxKb = 19 * 1024;
+
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        const maxKb = 19 * 1024; // 19mb
-
         return Dialog(
           backgroundColor: Colors.transparent,
           insetPadding: const EdgeInsets.only(bottom: 69),
@@ -821,14 +826,28 @@ class _MessagingScreenState extends State<MessagingScreen> {
                               });
                             },
                             itemBuilder: (context, index) {
-                              return PhotoView(
-                                imageProvider:
-                                    FileImage(File(image[index].path)),
-                                minScale:
-                                    PhotoViewComputedScale.contained * 0.9,
-                                maxScale: PhotoViewComputedScale.covered * 2,
-                                enableRotation: true,
-                              );
+                              return kIsWeb
+                                  ? Container(
+                                      height: 250,
+                                      width: double.infinity,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                      child: Image.network(
+                                        image[currentIndex].path,
+                                        fit: BoxFit.fitWidth,
+                                      ),
+                                    )
+                                  : PhotoView(
+                                      imageProvider:
+                                          FileImage(File(image[index].path)),
+                                      minScale:
+                                          PhotoViewComputedScale.contained *
+                                              0.9,
+                                      maxScale:
+                                          PhotoViewComputedScale.covered * 2,
+                                      enableRotation: true,
+                                    );
                             },
                           )
                         : const Center(
@@ -859,8 +878,8 @@ class _MessagingScreenState extends State<MessagingScreen> {
                       ),
                     ),
                   ),
-                  //size of image
-                  if (image.isNotEmpty)
+                  // //size of image
+                  if (image.isNotEmpty && !kIsWeb)
                     Positioned(
                       top: 20,
                       right: 20,
@@ -922,10 +941,15 @@ class _MessagingScreenState extends State<MessagingScreen> {
                                   child: ClipRRect(
                                     borderRadius: BorderRadius.circular(
                                         AlignmentConstants.borderRadius),
-                                    child: Image.file(
-                                      File(image[index].path),
-                                      fit: BoxFit.cover,
-                                    ),
+                                    child: kIsWeb
+                                        ? Image.network(
+                                            image[index].path,
+                                            fit: BoxFit.cover,
+                                          )
+                                        : Image.file(
+                                            File(image[index].path),
+                                            fit: BoxFit.cover,
+                                          ),
                                   ),
                                 ),
                                 if (currentIndex == index)
