@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -196,8 +197,10 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                                     )
                                   : GestureDetector(
                                       onTap: () async {
-                                        bool? temp =
-                                            await checkForPermissions(context);
+                                        bool? temp = kIsWeb == true
+                                            ? true
+                                            : await checkForPermissions(
+                                                context);
                                         if (temp == true) {
                                           pickImage(
                                             maxWidth: 1920,

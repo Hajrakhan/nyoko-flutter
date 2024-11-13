@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -379,57 +380,61 @@ class EditProfile extends StatelessWidget {
 
 Future<bool?> checkForPermissions(context) async {
   // Check if permission to access gallery is granted
-  PermissionStatus status = await Permission.photos.request();
-  print(status);
-  if (status.isGranted || status.isLimited) {
-    // Permission is granted, proceed with picking image
+  if (kIsWeb) {
     return true;
-  } else if (status.isDenied ||
-      status.isPermanentlyDenied ||
-      status.isRestricted) {
-    if (Platform.isIOS) {
-      showCupertinoModalPopup<void>(
-        context: context,
-        builder: (BuildContext context) => CupertinoAlertDialog(
-          content: const Text(
-            "Nyoko doesn't have access to your photos or videos. To enable access, tap Settings and turn on Photos.",
-            style: TextStyle(
-                fontSize: 14,
-                fontFamily: kFontFamily,
-                fontWeight: FontWeight.w500),
-          ),
-          actions: <CupertinoDialogAction>[
-            CupertinoDialogAction(
-              /// This parameter indicates this action is the default,
-              /// and turns the action's text to bold text.
-              isDestructiveAction: true,
-              onPressed: () {
-                Navigator.pop(context);
-              },
-              child: const Text(
-                'Cancel',
-              ),
-            ),
-            CupertinoDialogAction(
-              textStyle: const TextStyle(
-                color: Colors.blue,
-              ),
-              isDestructiveAction: true,
-              onPressed: () {
-                openAppSettings();
-              },
-              child: const Text(
-                'Settings',
-              ),
-            ),
-          ],
-        ),
-      );
-    } else {
-      return true;
-    }
   } else {
-    await Permission.photos.request();
+    PermissionStatus status = await Permission.photos.request();
+
+    if (status.isGranted || status.isLimited) {
+      // Permission is granted, proceed with picking image
+      return true;
+    } else if (status.isDenied ||
+        status.isPermanentlyDenied ||
+        status.isRestricted) {
+      if (Platform.isIOS) {
+        showCupertinoModalPopup<void>(
+          context: context,
+          builder: (BuildContext context) => CupertinoAlertDialog(
+            content: const Text(
+              "Nyoko doesn't have access to your photos or videos. To enable access, tap Settings and turn on Photos.",
+              style: TextStyle(
+                  fontSize: 14,
+                  fontFamily: kFontFamily,
+                  fontWeight: FontWeight.w500),
+            ),
+            actions: <CupertinoDialogAction>[
+              CupertinoDialogAction(
+                /// This parameter indicates this action is the default,
+                /// and turns the action's text to bold text.
+                isDestructiveAction: true,
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child: const Text(
+                  'Cancel',
+                ),
+              ),
+              CupertinoDialogAction(
+                textStyle: const TextStyle(
+                  color: Colors.blue,
+                ),
+                isDestructiveAction: true,
+                onPressed: () {
+                  openAppSettings();
+                },
+                child: const Text(
+                  'Settings',
+                ),
+              ),
+            ],
+          ),
+        );
+      } else {
+        return true;
+      }
+    } else {
+      await Permission.photos.request();
+    }
+    return null;
   }
-  return null;
 }

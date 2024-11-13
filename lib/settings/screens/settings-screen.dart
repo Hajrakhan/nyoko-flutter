@@ -111,7 +111,6 @@ class SettingScreen extends StatelessWidget {
                             screen: ProfileScreen());
                       },
                     ),
-                    //divider
                     divider(),
                     settingTile(
                       title: 'Account',
@@ -121,8 +120,6 @@ class SettingScreen extends StatelessWidget {
                             screen: AccountScreen());
                       },
                     ),
-
-                    //divider
                     divider(),
                     settingController.isLogedIn &&
                             !settingController.isPhotographer
@@ -135,7 +132,6 @@ class SettingScreen extends StatelessWidget {
                             },
                           )
                         : const SizedBox(),
-
                     if (settingController.isLogedIn &&
                         settingController.isPhotographer)
                       settingTile(
@@ -146,7 +142,6 @@ class SettingScreen extends StatelessWidget {
                               screen: PackagesScreen());
                         },
                       ),
-
                     const Divider(
                       color: ColorConsts.kCardsColor,
                       thickness: 0.5,
@@ -181,7 +176,6 @@ class SettingScreen extends StatelessWidget {
                             screen: const PrivacyPolicy());
                       },
                     ),
-
                     divider(),
                     settingTile(
                       title: 'Terms and Conditions',

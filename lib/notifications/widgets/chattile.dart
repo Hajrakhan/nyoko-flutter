@@ -163,22 +163,23 @@ class ChatTile {
       required bool isSeen,
       required Function onTap,
       context}) {
-    return Container(
-      margin: const EdgeInsets.only(
-        bottom: 10,
-        top: 10,
-      ),
-      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
-      decoration: BoxDecoration(
-        color: !isSeen ? ColorConsts.kCardsColor : Colors.transparent,
-        borderRadius: BorderRadius.circular(3),
-        border: Border.all(
-          color: !isSeen ? ColorConsts.kCardsColor : ColorConsts.kBodyTextColor,
-          width: 0.1,
+    return GestureDetector(
+      onTap: () => onTap(),
+      child: Container(
+        margin: const EdgeInsets.only(
+          bottom: 10,
+          top: 10,
         ),
-      ),
-      child: GestureDetector(
-        onTap: () => onTap(),
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+        decoration: BoxDecoration(
+          color: !isSeen ? ColorConsts.kCardsColor : Colors.transparent,
+          borderRadius: BorderRadius.circular(3),
+          border: Border.all(
+            color:
+                !isSeen ? ColorConsts.kCardsColor : ColorConsts.kBodyTextColor,
+            width: 0.1,
+          ),
+        ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [

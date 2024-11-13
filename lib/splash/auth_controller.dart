@@ -54,6 +54,4 @@ class AuthController extends GetxController {
     }
     return false;
   }
-
-  //user id
 }
