@@ -131,10 +131,12 @@ class BottomBarNew extends StatelessWidget {
     }
   }
 
-  List<PersistentBottomNavBarItem> _navBarsItems(bool notificationOnOtherSide) {
+  List<PersistentBottomNavBarItem> _navBarsItems(
+      bool notificationOnOtherSide, context) {
     if (ProfileController().isVerifiedPhotographer) {
       return [
-        customNavBarItem(AppIcons.dashboardIcon, "Home", 0, false),
+        customNavBarItem(AppIcons.dashboardIcon,
+            MediaQuery.of(context).viewInsets.bottom.toString(), 0, false),
         customNavBarItem(AppIcons.photoshootIcon, "Bookings", 1, false),
         customNavBarItem(AppIcons.calenderIconpng, "Calender", 2, false),
         customNavBarInboxPhotographer(3),
@@ -168,12 +170,13 @@ class BottomBarNew extends StatelessWidget {
               onItemSelected: (index) => bottombarController.onUpdated(index),
 
               screens: _buildScreens(),
-              items: _navBarsItems(bottombarController.notificationOnOtherSide),
+              items: _navBarsItems(
+                  bottombarController.notificationOnOtherSide, context),
               confineToSafeArea: true,
               backgroundColor: ColorConsts.kBackgroundColor.withOpacity(0.7),
               handleAndroidBackButtonPress: true,
               resizeToAvoidBottomInset: false,
-              hideNavigationBarWhenKeyboardAppears: true,
+              hideNavigationBarWhenKeyboardAppears: false,
               stateManagement: true,
               isVisible: true,
               popBehaviorOnSelectedNavBarItemPress: PopBehavior.all,

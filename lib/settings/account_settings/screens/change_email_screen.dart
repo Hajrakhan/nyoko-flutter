@@ -19,7 +19,7 @@ class ChangeEmailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset: false,
+      // resizeToAvoidBottomInset: false,
       appBar: AppBar(),
       body: GestureDetector(
         onTap: (() => FocusScope.of(context).unfocus()),
@@ -49,93 +49,97 @@ class ChangeEmailScreen extends StatelessWidget {
 Widget changeEmailWidget(context, isWeb) {
   AccountController accountController = Get.find();
 
-  return Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      isWeb
-          ? WebReusedWidgets.headingWidget(AppString.changeEmailHeading)
-          : ReusedWidgets.headingWidget(
-              AppString.changeEmailHeading,
-            ),
-      SizedBox(
-        height: isWeb ? 10 : 20,
-      ),
-      accountController.error.value != ""
-          ? Container(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: InfoWidget(
-                content: accountController.error.value,
-                type: accountController.isError.value == true
-                    ? AppString.error
-                    : AppString.success,
+  return Padding(
+    padding: EdgeInsets.only(top: MediaQuery.of(context).viewInsets.bottom),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        isWeb
+            ? WebReusedWidgets.headingWidget(AppString.changeEmailHeading)
+            : ReusedWidgets.headingWidget(
+                AppString.changeEmailHeading,
               ),
-            )
-          : const SizedBox.shrink(),
-      const SizedBox(
-        height: 20,
-      ),
-      inputField(
-          isWeb: isWeb,
-          inputType: TextInputType.visiblePassword,
-          title: TextFieldHint.currentPassword,
-          controller: accountController.passwordController,
-          obscureText: accountController.showPassword.value ? false : true,
-          maxLines: 1,
-          trailingIcon: GestureDetector(
-            onTap: accountController.onIconClick,
-            child: Padding(
-              padding: const EdgeInsets.only(right: 5, top: 5),
-              child: Icon(
-                accountController.showPassword.value
-                    ? Icons.visibility
-                    : Icons.visibility_off,
-                color: Colors.grey,
-                size: 20,
+        Text(MediaQuery.of(context).viewInsets.toString()),
+        SizedBox(
+          height: isWeb ? 10 : 20,
+        ),
+        accountController.error.value != ""
+            ? Container(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: InfoWidget(
+                  content: accountController.error.value,
+                  type: accountController.isError.value == true
+                      ? AppString.error
+                      : AppString.success,
+                ),
+              )
+            : const SizedBox.shrink(),
+        const SizedBox(
+          height: 20,
+        ),
+        inputField(
+            isWeb: isWeb,
+            inputType: TextInputType.visiblePassword,
+            title: TextFieldHint.currentPassword,
+            controller: accountController.passwordController,
+            obscureText: accountController.showPassword.value ? false : true,
+            maxLines: 1,
+            trailingIcon: GestureDetector(
+              onTap: accountController.onIconClick,
+              child: Padding(
+                padding: const EdgeInsets.only(right: 5, top: 5),
+                child: Icon(
+                  accountController.showPassword.value
+                      ? Icons.visibility
+                      : Icons.visibility_off,
+                  color: Colors.grey,
+                  size: 20,
+                ),
               ),
             ),
-          ),
-          // keyboardType: TextInputType.visiblePassword,
-          validator: Validators.passwordValidation),
-      const SizedBox(height: 20),
-      inputField(
-        isWeb: isWeb,
-        title: TextFieldHint.newEmail,
-        controller: accountController.newEmailController,
-        obscureText: false,
-        inputType: TextInputType.emailAddress,
-        validator: Validators.validateEmail,
-        maxLines: 1,
-      ),
-      const SizedBox(height: 20),
-      inputField(
+            // keyboardType: TextInputType.visiblePassword,
+            validator: Validators.passwordValidation),
+        const SizedBox(height: 20),
+        inputField(
           isWeb: isWeb,
-          title: TextFieldHint.repeatEmail,
-          controller: accountController.repatEmailController,
+          title: TextFieldHint.newEmail,
+          controller: accountController.newEmailController,
           obscureText: false,
           inputType: TextInputType.emailAddress,
-          validator: Validators.validateEmail),
-      const SizedBox(height: 30),
-      Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Expanded(
-            child: SettingButtons.cancelBtnCommon(
-                isWeb: isWeb,
-                text: AppString.accountSettingCancelButton,
-                onPressed: () => accountController.onCancel(context, isWeb)),
-          ),
-          SizedBox(
-            width: isWeb ? 30 : 20,
-          ),
-          Expanded(
-            child: SettingButtons.submitBtnCommon(
-                isWeb: isWeb,
-                text: AppString.accountSettingSubmitButton,
-                onPressed: () =>
-                    accountController.onChangeEmail(context, isWeb)),
-          ),
-        ],
-      )
-    ],
+          validator: Validators.validateEmail,
+          maxLines: 1,
+        ),
+        const SizedBox(height: 20),
+        inputField(
+            isWeb: isWeb,
+            title: TextFieldHint.repeatEmail,
+            controller: accountController.repatEmailController,
+            obscureText: false,
+            inputType: TextInputType.emailAddress,
+            validator: Validators.validateEmail),
+        const SizedBox(height: 30),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: SettingButtons.cancelBtnCommon(
+                  isWeb: isWeb,
+                  text: AppString.accountSettingCancelButton,
+                  onPressed: () => accountController.onCancel(context, isWeb)),
+            ),
+            SizedBox(
+              width: isWeb ? 30 : 20,
+            ),
+            Expanded(
+              child: SettingButtons.submitBtnCommon(
+                  isWeb: isWeb,
+                  text: AppString.accountSettingSubmitButton,
+                  onPressed: () =>
+                      accountController.onChangeEmail(context, isWeb)),
+            ),
+          ],
+        )
+      ],
+    ),
   );
 }

@@ -43,7 +43,7 @@ Widget inputField(
     },
     enableSuggestions: false,
     cursorColor: ColorConsts.kHeadingsAndLogosColor,
-    textInputAction: kIsWeb ? TextInputAction.none : TextInputAction.next,
+    textInputAction: TextInputAction.next,
     style: TextStyle(
       fontSize: 15,
       fontWeight: FontWeight.w600,
