@@ -50,7 +50,8 @@ attachPortfolio(
                               child: attachPortfolioWidget(context, isWeb)),
                         ),
                       )
-                    : attachPortfolioWidget(context, isWeb)));
+                    : SingleChildScrollView(
+                        child: attachPortfolioWidget(context, isWeb))));
           },
         ),
       );

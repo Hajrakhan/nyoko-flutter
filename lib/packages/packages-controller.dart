@@ -225,7 +225,6 @@ class PackagesController extends GetxController {
         status = await Bookings().updateBookingItem(bookingItem, null);
       }
 
-      // int status = await Bookings().updateBookingItem(bookingItem);
       EasyLoading.dismiss();
 
       if (status == 200) {

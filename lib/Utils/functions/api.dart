@@ -170,11 +170,10 @@ class ApiWrapper {
           'cover_image', body['cover_image']));
     }
 
-    body['related_images'] = body['related_images']
+    body['portfolio_images'] = body['portfolio_images']
         .toString()
         .replaceAll('[', '')
         .replaceAll(']', '');
-
     body.remove('cover_image');
     var bodyMap = Map<String, String>.from(body);
     request.fields.addAll(bodyMap);
