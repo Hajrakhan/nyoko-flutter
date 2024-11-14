@@ -125,8 +125,6 @@ class _GooglePlaceAutoCompleteTextFieldState
         "https://maps.googleapis.com/maps/api/place/autocomplete/json?input=$text&key=${widget.googleAPIKey}&language=${widget.language}";
 
     if (widget.countries != null) {
-      // in
-
       for (int i = 0; i < widget.countries!.length; i++) {
         String country = widget.countries![i];
 
@@ -142,8 +140,6 @@ class _GooglePlaceAutoCompleteTextFieldState
       _cancelToken?.cancel();
       _cancelToken = CancelToken();
     }
-
-    print("urlll $apiURL");
 
     try {
       const String corsApiHost = 'cors-anywhere.herokuapp.com';
@@ -164,7 +160,9 @@ class _GooglePlaceAutoCompleteTextFieldState
       final response = await http.get(
         Uri.parse(url),
         headers: {
-          'Origin': 'http://localhost',
+          // 'Origin': 'http://localhost',
+          'Origin': 'https://beta.nyoko.com',
+
           'X-Requested-With': 'XMLHttpRequest',
         },
       );
