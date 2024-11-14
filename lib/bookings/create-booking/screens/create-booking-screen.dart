@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/create-booking/widgets/CreateReusedWidget.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
@@ -54,7 +52,7 @@ class CreateBookingScreen extends StatelessWidget {
                 CreateReusedWidget.dateTimePackageForm(context, profile, false),
                 CreateReusedWidget.locationWidget(
                   context,
-                  () => onLocationTap(
+                  () => onLocationTapApp(
                     context,
                   ),
                 ),
@@ -72,7 +70,7 @@ class CreateBookingScreen extends StatelessWidget {
     });
   }
 
-  onLocationTap(context) => Navigator.push(
+  onLocationTapApp(context) => Navigator.push(
       context,
       MaterialPageRoute(
           builder: (context) => MapScreen(

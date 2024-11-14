@@ -43,7 +43,7 @@ class CreateBookingWidgets {
                 CreateReusedWidget.dateTimePackageForm(context, profile, true),
                 CreateReusedWidget.locationWidget(
                     context,
-                    () => onLocationTap(
+                    () => onLocationTapWeb(
                         context: context,
                         myLocation: createBookingController.myLocation.value,
                         isMapDragged:
@@ -91,7 +91,7 @@ class CreateBookingWidgets {
         });
   }
 
-  onLocationTap(
+  onLocationTapWeb(
       {context,
       LatLng? myLocation,
       final OnLocationSelected? onLocationSelected,
@@ -228,171 +228,5 @@ class CreateBookingWidgets {
                 ]);
               }),
             ));
-
-    //  AlertDialog(
-    //     backgroundColor: ColorConsts.popupColor,
-    //     content: StatefulBuilder(builder: (context, setState) {
-    //       return SizedBox(
-    //           width: MediaQuery.of(context).size.width * 0.4,
-    //           child:
-    //               Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
-    //             Row(
-    //               mainAxisAlignment: MainAxisAlignment.end,
-    //               children: [
-    //                 InkResponse(
-    //                   onTap: () {
-    //                     Navigator.of(context).pop();
-    //                   },
-    //                   child: const Icon(
-    //                     Icons.close,
-    //                     color: ColorConsts.kBodyTextColor,
-    //                   ),
-    //                 )
-    //               ],
-    //             ),
-    //             ListView.builder(
-    //               shrinkWrap: true,
-    //               itemCount: 1,
-    //               itemBuilder: (context, snapshot) {
-    //                 return Column(
-    //                   children: [
-    //                     Container(
-    //                       height: height * 0.09,
-    //                       width: MediaQuery.of(context).size.width * 0.42,
-    //                       child: autoCompleteTextField(false, isWeb: true),
-    //                     ),
-    //                     // Container(
-    //                     //   padding: const EdgeInsets.symmetric(
-    //                     //     vertical: 0,
-    //                     //     horizontal: 10,
-    //                     //   ),
-    //                     //   child: Stack(children: [
-    //                     //     Container(
-    //                     //       height: height * 0.5,
-    //                     //       width:
-    //                     //           MediaQuery.of(context).size.width * 0.4,
-    //                     //       color: ColorConsts.kCardsColor,
-    //                     //       child: Stack(
-    //                     //         children: <Widget>[
-    //                     //           GoogleMap(
-    //                     //             mapType: MapType.normal,
-    //                     //             liteModeEnabled: false,
-    //                     //             initialCameraPosition: CameraPosition(
-    //                     //               target: myLocation!,
-    //                     //               zoom: 15,
-    //                     //             ),
-    //                     //             mapToolbarEnabled: false,
-    //                     //             myLocationEnabled: false,
-    //                     //             myLocationButtonEnabled: false,
-    //                     //             buildingsEnabled: false,
-    //                     //             scrollGesturesEnabled: true,
-    //                     //             zoomControlsEnabled: false,
-    //                     //             zoomGesturesEnabled: true,
-    //                     //             cameraTargetBounds:
-    //                     //                 CameraTargetBounds.unbounded,
-    //                     //             onCameraMove: (position) async {
-    //                     //               FocusManager.instance.primaryFocus
-    //                     //                   ?.unfocus();
-    //                     //               // Make center of the map as the picked location
-    //                     //               setState(() {
-    //                     //                 myLocation = createBookingController
-    //                     //                         .searchController
-    //                     //                         .text
-    //                     //                         .isNotEmpty
-    //                     //                     ? LatLng(
-    //                     //                         position.target.latitude,
-    //                     //                         position.target.longitude,
-    //                     //                       )
-    //                     //                     : myLocation;
-    //                     //               });
-    //                     //             },
-    //                     //             onCameraIdle: () async {
-    //                     //               FocusManager.instance.primaryFocus
-    //                     //                   ?.unfocus();
-    //                     //             },
-    //                     //             onMapCreated:
-    //                     //                 (GoogleMapController controller) {
-    //                     //               setState(() {
-    //                     //                 createBookingController
-    //                     //                     .mapController = controller;
-    //                     //                 controller.moveCamera(
-    //                     //                   CameraUpdate.newCameraPosition(
-    //                     //                     CameraPosition(
-    //                     //                       target: myLocation!,
-    //                     //                       zoom: 15,
-    //                     //                     ),
-    //                     //                   ),
-    //                     //                 );
-    //                     //               });
-    //                     //               _controller.complete(controller);
-    //                     //             },
-    //                     //           ),
-
-    //                     //           //pick icon in center
-    //                     //           Positioned(
-    //                     //             top: height * 0.2 - 25,
-    //                     //             left:
-    //                     //                 MediaQuery.of(context).size.width *
-    //                     //                         0.2 -
-    //                     //                     25,
-    //                     //             child: Container(
-    //                     //               height: 50,
-    //                     //               width: 50,
-    //                     //               decoration: BoxDecoration(
-    //                     //                 borderRadius:
-    //                     //                     BorderRadius.circular(50),
-    //                     //                 //little shadow
-    //                     //                 boxShadow: [
-    //                     //                   BoxShadow(
-    //                     //                     color: Colors.black
-    //                     //                         .withOpacity(0.3),
-    //                     //                     spreadRadius: 0.5,
-    //                     //                     blurRadius: 10,
-    //                     //                     offset: const Offset(0,
-    //                     //                         25), // changes position of shadow
-    //                     //                   ),
-    //                     //                 ],
-    //                     //               ),
-    //                     //               child: const Icon(
-    //                     //                 Icons.location_on,
-    //                     //                 size: 50,
-    //                     //                 color:
-    //                     //                     ColorConsts.kCancelButtonColor,
-    //                     //               ),
-    //                     //             ),
-    //                     //           ),
-    //                     //         ],
-    //                     //       ),
-    //                     //     ),
-    //                     //   ]),
-    //                     // ),
-    //                     // const SizedBox(
-    //                     //   height: 20,
-    //                     // ),
-    //                     // //Confirm button
-    //                     // Container(
-    //                     //   padding: const EdgeInsets.symmetric(
-    //                     //     vertical: 0,
-    //                     //     horizontal: 10,
-    //                     //   ),
-    //                     //   child: WebbuttonCustom(
-    //                     //       title: "Select Location",
-    //                     //       onPressed: () {
-    //                     //         onLocationSelected!(
-    //                     //           createBookingController
-    //                     //               .searchController.text,
-    //                     //           myLocation!,
-    //                     //         );
-    //                     //         Navigator.of(context).pop();
-    //                     //       },
-    //                     //       context: context),
-    //                     // )
-
-    //                   ],
-    //                 );
-    //               },
-    //             )
-    //           ]));
-    //     })));
   }
 }

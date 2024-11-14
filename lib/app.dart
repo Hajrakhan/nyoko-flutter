@@ -245,7 +245,6 @@ class _MyAppState extends State<MyApp> {
         debugShowCheckedModeBanner: false,
         navigatorObservers: [NavigatorObserver()],
         themeMode: ThemeMode.dark,
-        // key: navigatorKey,
         title: 'NYOKO',
         localizationsDelegates: const [
           GlobalMaterialLocalizations.delegate,

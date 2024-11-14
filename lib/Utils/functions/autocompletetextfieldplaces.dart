@@ -163,7 +163,7 @@ class _GooglePlaceAutoCompleteTextFieldState
         Uri.parse(url),
         headers: {
           // 'Origin': 'http://localhost',
-          'Origin': 'http://localhost',
+          'Origin': 'https://beta.nyoko.com/',
 
           'X-Requested-With': 'XMLHttpRequest',
         },

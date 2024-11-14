@@ -1,7 +1,7 @@
 import 'dart:async' show Completer, Future;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -122,54 +122,55 @@ class _MapScreenState extends State<MapScreen> {
                                   y: ((Get.size.height) * 0.70 / 2).floor(),
                                 ),
                               );
-                              print(latLng.latitude.toString());
-                              print(latLng.longitude.toString());
+                              if (kIsWeb) {
+                                final List<Placemark> placemarks =
+                                    await placemarkFromCoordinates(
+                                        latLng.latitude, latLng.longitude);
 
-                              final List<Placemark> placemarks =
-                                  await placemarkFromCoordinates(
-                                      latLng.latitude, latLng.longitude);
+                                String address = '';
+                                if (placemarks.first.street != null &&
+                                    placemarks.first.street!.isNotEmpty) {
+                                  address += '${placemarks.first.street!}, ';
+                                }
 
-                              String address = '';
-                              if (placemarks.first.street != null &&
-                                  placemarks.first.street!.isNotEmpty) {
-                                address += '${placemarks.first.street!}, ';
+                                if (placemarks.first.subLocality != null &&
+                                    placemarks.first.subLocality!.isNotEmpty) {
+                                  address +=
+                                      '${placemarks.first.subLocality!}, ';
+                                }
+
+                                if (placemarks.first.locality != null &&
+                                    placemarks.first.locality!.isNotEmpty) {
+                                  address += '${placemarks.first.locality!}, ';
+                                }
+
+                                if (placemarks.first.administrativeArea !=
+                                        null &&
+                                    placemarks
+                                        .first.administrativeArea!.isNotEmpty) {
+                                  address +=
+                                      '${placemarks.first.administrativeArea!}, ';
+                                }
+
+                                if (placemarks.first.country != null) {
+                                  address += placemarks.first.country!;
+                                }
+                                // if between , two names are same, remove one
+                                List<String> addressList = address.split(', ');
+                                addressList = addressList.toSet().toList();
+                                setState(() {
+                                  // ignore: unnecessary_null_comparison
+                                  createBookingController.searchController
+                                      .text = placemarks.first !=
+                                          ""
+                                      ? '${placemarks.first.street},${placemarks.first.locality},${placemarks.first.name}'
+                                      : '';
+                                });
                               }
-
-                              if (placemarks.first.subLocality != null &&
-                                  placemarks.first.subLocality!.isNotEmpty) {
-                                address += '${placemarks.first.subLocality!}, ';
+                              //location changed programatically
+                              else {
+                                widget.isMapDragged = true;
                               }
-
-                              if (placemarks.first.locality != null &&
-                                  placemarks.first.locality!.isNotEmpty) {
-                                address += '${placemarks.first.locality!}, ';
-                              }
-
-                              if (placemarks.first.administrativeArea != null &&
-                                  placemarks
-                                      .first.administrativeArea!.isNotEmpty) {
-                                address +=
-                                    '${placemarks.first.administrativeArea!}, ';
-                              }
-
-                              if (placemarks.first.country != null) {
-                                address += placemarks.first.country!;
-                              }
-                              // if between , two names are same, remove one
-                              List<String> addressList = address.split(', ');
-                              addressList = addressList.toSet().toList();
-                              setState(() {
-                                // ignore: unnecessary_null_comparison
-                                createBookingController
-                                    .searchController.text = placemarks.first !=
-                                        ""
-                                    ? '${placemarks.first.street},${placemarks.first.locality},${placemarks.first.name}'
-                                    : '';
-                              });
-                            }
-                            //location changed programatically
-                            else {
-                              widget.isMapDragged = true;
                             }
                           },
                           onMapCreated: (GoogleMapController controller) {

@@ -558,7 +558,7 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
                               child: GestureDetector(
                                 onTap: () {
                                   if (isWeb) {
-                                    CreateBookingWidgets().onLocationTap(
+                                    CreateBookingWidgets().onLocationTapWeb(
                                       context: context,
                                       myLocation: createBookingController
                                           .myLocation.value,
