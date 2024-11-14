@@ -147,21 +147,23 @@ class _GooglePlaceAutoCompleteTextFieldState
 
       // String proxyURL = "https://cors-anywhere.herokuapp.com/";
 
-      String url = kIsWeb ? corsApiUrl + apiURL : apiURL;
+      String url =
+          // kIsWeb ? corsApiUrl + apiURL :
+          apiURL;
 
       /// Add the custom header to the options
-      final options = kIsWeb
-          ? Options(headers: {
-              'Origin': 'http://localhost',
-              'X-Requested-With': 'XMLHttpRequest',
-            })
-          : null;
+      final options =
+          // kIsWeb? Options(headers: {
+          //         'Origin': 'http://localhost',
+          //         'X-Requested-With': 'XMLHttpRequest',
+          //       }) :
+          null;
       // Response response = await _dio.get(url);
       final response = await http.get(
         Uri.parse(url),
         headers: {
           // 'Origin': 'http://localhost',
-          'Origin': 'https://beta.nyoko.com',
+          'Origin': 'http://localhost',
 
           'X-Requested-With': 'XMLHttpRequest',
         },
