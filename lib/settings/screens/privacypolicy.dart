@@ -6,11 +6,12 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
-import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-// import 'dart:js' if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
+import 'package:nyoko/Utils/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
+
 //
 class PrivacyPolicy extends StatefulWidget {
   const PrivacyPolicy({super.key});
@@ -79,8 +80,12 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
 }
 
 class PrivacyPolicyScreenWidget extends StatefulWidget {
-  PrivacyPolicyScreenWidget({super.key, this.isLoggedIn = false});
+  PrivacyPolicyScreenWidget({
+    super.key,
+    this.isLoggedIn = false,
+  });
   bool isLoggedIn;
+
   @override
   State<PrivacyPolicyScreenWidget> createState() =>
       _PrivacyPolicyScreenWidgetState();
@@ -117,10 +122,24 @@ class _PrivacyPolicyScreenWidgetState extends State<PrivacyPolicyScreenWidget> {
 
   @override
   Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, constraints) {
+      if (constraints.maxWidth > 600) {
+        return privacyPolicyWidget(true);
+      } else {
+        return privacyPolicyWidget(false);
+      }
+    });
+  }
+
+  Widget privacyPolicyWidget(isWeb) {
     return Scaffold(
-        appBar: MyAppBar(
-          isLoggedIn: widget.isLoggedIn,
-        ),
+        appBar: isWeb
+            ? MyAppBar(
+                isLoggedIn: widget.isLoggedIn,
+              )
+            : AppBar(
+                leading: backButton(context),
+              ),
         backgroundColor: Colors.black,
         body: ScrollbarTheme(
             data: ScrollbarThemeData(
@@ -420,7 +439,7 @@ class _PrivacyPolicyScreenWidgetState extends State<PrivacyPolicyScreenWidget> {
         children: [
           const Text('-  '),
           SizedBox(
-            width: MediaQuery.of(context).size.width * 0.8,
+            width: MediaQuery.of(context).size.width * 0.7,
             child: Text(item,
                 style: WebStyles.h8(ColorConsts.kHeadingsAndLogosColor)),
           ),
@@ -570,9 +589,8 @@ class _PrivacyPolicyScreenWidgetState extends State<PrivacyPolicyScreenWidget> {
                   ),
                   recognizer: TapGestureRecognizer()
                     ..onTap = () {
-                      // js.context.callMethod('open', [
-                      // "https://ec.europa.eu/newsroom/article29/items/612080"
-                      // ]);
+                      js.WebFunctions().open(
+                          "https://ec.europa.eu/newsroom/article29/items/612080");
                     },
                 ),
                 const TextSpan(
@@ -596,8 +614,8 @@ class _PrivacyPolicyScreenWidgetState extends State<PrivacyPolicyScreenWidget> {
                   ),
                   recognizer: TapGestureRecognizer()
                     ..onTap = () {
-                      // js.context.callMethod('open',
-                      // ["https://www.edoeb.admin.ch/edoeb/en/home.html"]);
+                      js.WebFunctions().open(
+                          "https://www.edoeb.admin.ch/edoeb/en/home.html");
                     },
                 ),
               ])),
@@ -647,9 +665,8 @@ class _PrivacyPolicyScreenWidgetState extends State<PrivacyPolicyScreenWidget> {
                           ),
                           recognizer: TapGestureRecognizer()
                             ..onTap = () {
-                              // js.context.callMethod('open', [
-                              // "https://optout.aboutads.info/?c=2&lang=EN"
-                              // ]);
+                              js.WebFunctions().open(
+                                  "https://optout.aboutads.info/?c=2&lang=EN");
                             },
                         ),
                         const TextSpan(

@@ -131,10 +131,24 @@ class _TermsAndConditionsScreenWidgetState
 
   @override
   Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, constraints) {
+      if (constraints.maxWidth > 600) {
+        return termsandconiditions(true);
+      } else {
+        return termsandconiditions(false);
+      }
+    });
+  }
+
+  Widget termsandconiditions(isWeb) {
     return Scaffold(
-        appBar: MyAppBar(
-          isLoggedIn: widget.isLoggedIn,
-        ),
+        appBar: isWeb
+            ? MyAppBar(
+                isLoggedIn: widget.isLoggedIn,
+              )
+            : AppBar(
+                leading: backButton(context),
+              ),
         backgroundColor: Colors.black,
         body: ScrollbarTheme(
             data: ScrollbarThemeData(

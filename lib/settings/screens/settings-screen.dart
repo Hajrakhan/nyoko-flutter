@@ -9,7 +9,6 @@ import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/becomeaph/onboarding.dart';
-import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/becomeaph/widgets/message.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
@@ -122,7 +121,7 @@ class SettingScreen extends StatelessWidget {
                     ),
                     divider(),
                     settingController.isLogedIn &&
-                            !settingController.isPhotographer
+                            !ProfileController().isVerifiedPhotographer
                         ? settingTile(
                             title: 'Saved Photographers',
                             icon: Icons.favorite_border_outlined,
