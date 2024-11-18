@@ -237,7 +237,7 @@ class _BecomePhotographerScreenState
                   }
                 },
                 uploadPortfolioPDF: () {
-                  becomePhotographerController.uploadPortfolioPdf(true);
+                  becomePhotographerController.uploadPortfolioPdf(context);
                 },
                 isWeb: true));
       });

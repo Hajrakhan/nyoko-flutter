@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
@@ -48,8 +49,8 @@ class BecomePhotographerController extends GetxController {
     }
   }
 
-  uploadPortfolioPdf(isWeb) async {
-    bool? temp = isWeb ? true : await checkForPermissions(context);
+  uploadPortfolioPdf(context) async {
+    bool? temp = await checkForPermissions(context);
     if (temp == true) {
       FilePickerResult? result = await FilePicker.platform.pickFiles(
         type: FileType.custom,
@@ -58,28 +59,32 @@ class BecomePhotographerController extends GetxController {
         ],
       );
       if (result != null) {
-        EasyLoading.show(status: "uploading");
+        if (result.files.first.name.endsWith('.pdf')) {
+          EasyLoading.show(status: "uploading");
 
-        if (isWeb) {
-          Uint8List imageBytes = result.files.single.bytes!;
+          if (kIsWeb) {
+            Uint8List imageBytes = result.files.single.bytes!;
 
-          int status1 = await Profile.updatePortfolioWeb(imageBytes);
-          if (status1 == 200) {
+            int status1 = await Profile.updatePortfolioWeb(imageBytes);
+            if (status1 == 200) {
+              EasyLoading.dismiss();
+              EasyLoading.showSuccess("Uploaded");
+              profileController.profile.value.pdfAttached = true;
+
+              portfolio.value = result.files.single.name;
+            }
+          } else {
+            String status = await profileController
+                .uplaodPortfolioPdf(result.files.single.path!);
             EasyLoading.dismiss();
             EasyLoading.showSuccess("Uploaded");
-            profileController.profile.value.pdfAttached = true;
 
-            portfolio.value = result.files.single.name;
+            if (status == "success") {
+              portfolio.value = result.files.single.path!;
+            } else {}
           }
         } else {
-          String status = await profileController
-              .uplaodPortfolioPdf(result.files.single.path!);
-          EasyLoading.dismiss();
-          EasyLoading.showSuccess("Uploaded");
-
-          if (status == "success") {
-            portfolio.value = result.files.single.path!;
-          } else {}
+          showSnackBar("Please select a valid PDF file.", false, context);
         }
       }
     }

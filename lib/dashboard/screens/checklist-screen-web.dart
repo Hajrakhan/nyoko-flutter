@@ -193,7 +193,7 @@ class _BecomePhotographerScreenState extends State<CheckListWeb> {
                   }
                 },
                 uploadPortfolioPDF: () {
-                  becomePhotographerController.uploadPortfolioPdf(true);
+                  becomePhotographerController.uploadPortfolioPdf(context);
                 },
                 isWeb: true));
       });

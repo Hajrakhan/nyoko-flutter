@@ -237,7 +237,6 @@ class SettingController extends GetxController {
       EasyLoading.dismiss();
       isSelected.value = 0;
       BottombarController bottombarController = Get.find();
-      html.window.location.reload();
       chatControllerGetx.reinitializePagingController();
       bottombarController.onUpdated(0);
       if (!isWeb) {

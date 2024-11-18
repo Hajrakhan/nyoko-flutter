@@ -20,6 +20,9 @@ import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
+import 'package:nyoko/backend/profile.dart';
+import 'package:nyoko/becomeaph/become-photo-controller.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/widgets/attach-potfolio.dart';
@@ -48,9 +51,12 @@ class BecomePhotographerScreen extends StatefulWidget {
 
 class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
   ProfileController profileController = Get.find();
+
   PackagesController packagesController = Get.put(PackagesController());
   final ScrollController _scrollController = ScrollController();
   final RegExp urlRegex = RegExp(r'^(?:[a-z]+:)?//', caseSensitive: false);
+  BecomePhotographerController becomephotographerController =
+      Get.put(BecomePhotographerController());
 
   @override
   void initState() {
@@ -1082,33 +1088,64 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
 
                             InkWell(
                               onTap: () async {
-                                bool? temp = await checkForPermissions(context);
-                                if (temp == true) {
-                                  FilePickerResult? result =
-                                      await FilePicker.platform.pickFiles(
-                                    type: FileType.custom,
-                                    allowedExtensions: [
-                                      'pdf',
-                                    ],
-                                  );
-                                  if (result != null) {
-                                    EasyLoading.show(status: "uploading");
+                                becomephotographerController
+                                    .uploadPortfolioPdf(context);
 
-                                    String status = await ProfileController()
-                                        .uplaodPortfolioPdf(
-                                            result.files.single.path!);
-                                    EasyLoading.dismiss();
-                                    EasyLoading.showSuccess("Uploaded");
+                                // bool? temp = await checkForPermissions(context);
+                                // if (temp == true) {
+                                //   FilePickerResult? result =
+                                //       await FilePicker.platform.pickFiles(
+                                //           // type: FileType.custom
 
-                                    if (status == "success") {
-                                      portfolio =
-                                          File(result.files.single.path!);
-                                      setState(() {
-                                        portfolioattached = true;
-                                      });
-                                    } else {}
-                                  }
-                                }
+                                //           // allowedExtensions: [
+                                //           //   'pdf',
+                                //           // ],
+                                //           );
+                                //   if (result != null) {
+                                //     if (kIsWeb) {
+                                //       if (filePath.endsWith('.pdf')) {
+                                //         Uint8List imageBytes =
+                                //             result.files.single.bytes!;
+
+                                //         int status1 =
+                                //             await Profile.updatePortfolioWeb(
+                                //                 imageBytes);
+                                //         if (status1 == 200) {
+                                //           EasyLoading.dismiss();
+                                //           EasyLoading.showSuccess("Uploaded");
+                                //           profileController
+                                //               .profile.value.pdfAttached = true;
+
+                                //           portfolio =
+                                //               File(result.files.single.name);
+                                //         } else {
+                                //           showSnackBar(
+                                //               "Please select a valid PDF file.",
+                                //               false,
+                                //               context);
+                                //         }
+                                //       }
+                                //     } else {
+                                //       String filePath =
+                                //           result.files.single.path!;
+
+                                //       EasyLoading.show(status: "uploading");
+
+                                //       String status = await ProfileController()
+                                //           .uplaodPortfolioPdf(filePath!);
+                                //       EasyLoading.dismiss();
+                                //       EasyLoading.showSuccess("Uploaded");
+
+                                //       if (status == "success") {
+                                //         portfolio =
+                                //             File(result.files.single.path!);
+                                //         setState(() {
+                                //           portfolioattached = true;
+                                //         });
+                                //       }
+                                //     }
+                                //   }
+                                // }
                               },
                               child: Container(
                                 width: MediaQuery.of(context).size.width * 0.9,
