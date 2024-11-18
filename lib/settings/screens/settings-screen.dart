@@ -164,7 +164,7 @@ class SettingScreen extends StatelessWidget {
                         settingController.clearFeilds();
 
                         PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: SendInviteScreen());
+                            screen: InviteScreen());
                       },
                     ),
                     divider(),
