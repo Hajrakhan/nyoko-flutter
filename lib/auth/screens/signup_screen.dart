@@ -263,7 +263,7 @@ class SignupScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         const SizedBox(
-                          height: 100,
+                          height: kIsWeb ? 40 : 100,
                         ),
                         ReusedWidgets.headingWidget(
                           AppString.signupHeading,
