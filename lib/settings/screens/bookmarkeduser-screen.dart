@@ -21,19 +21,15 @@ class BookMarkedUserScreen extends StatelessWidget {
   BookMarkedUserScreen({super.key});
   Widget build(BuildContext context) {
     homeController.getBookMarkedPhotographers();
-    return Scaffold(
-        resizeToAvoidBottomInset: false,
-        extendBodyBehindAppBar: true,
-        extendBody: true,
-        body: LayoutBuilder(builder: (context, constraints) {
-          if (constraints.maxWidth > 600) {
-            // Use a wider layout for larger screens
-            return web(context);
-          } else {
-            // Use a narrower layout for smaller screens
-            return app(context);
-          }
-        }));
+    return LayoutBuilder(builder: (context, constraints) {
+      if (constraints.maxWidth > 600) {
+        // Use a wider layout for larger screens
+        return web(context);
+      } else {
+        // Use a narrower layout for smaller screens
+        return app(context);
+      }
+    });
   }
 
   Widget web(context) {
@@ -142,6 +138,9 @@ class BookMarkedUserScreen extends StatelessWidget {
 
   Widget app(context) {
     return Scaffold(
+        resizeToAvoidBottomInset: false,
+        extendBodyBehindAppBar: true,
+        extendBody: true,
         appBar: AppBar(
           leading: backButton(context),
         ),

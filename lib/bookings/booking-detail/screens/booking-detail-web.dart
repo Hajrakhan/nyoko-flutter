@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
@@ -10,8 +9,6 @@ class BookingDetailWeb {
   static show({
     context,
   }) {
-    final yourScrollController = ScrollController();
-
     return showDialog<void>(
         context: context,
         builder: (context) => CustomDialog(
