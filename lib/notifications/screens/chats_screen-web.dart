@@ -10,6 +10,7 @@ import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/tabs/chat_tab.dart';
 import 'package:nyoko/notifications/widgets/nothing-found.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class ChatScreenWeb extends StatefulWidget {
   @override
@@ -92,7 +93,7 @@ class _ChatScreenWebState extends State<ChatScreenWeb> {
                                 .itemList![chatControllerGetx.isSelected.value]
                                 .chat!;
                             final isVerifiedPhotographer =
-                                profileController.isVerifiedPhotographer;
+                                AuthController().isVerifiedPhotographer;
                             final id = isVerifiedPhotographer
                                 ? selectedItem.userId!.id
                                 : selectedItem.photographerId!.id;

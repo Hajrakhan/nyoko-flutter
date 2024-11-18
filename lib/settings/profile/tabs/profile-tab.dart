@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/reused-widgets/default_image_placeholder.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
@@ -14,6 +13,7 @@ import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/about-section.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/rating-widget.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/reviewSection-app.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import 'package:transparent_image/transparent_image.dart';
 
 class ProfileShow extends StatelessWidget {
@@ -25,7 +25,7 @@ class ProfileShow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-        child: ProfileController().isVerifiedPhotographer == true
+        child: AuthController().isVerifiedPhotographer == true
             ? photographerProfile()
             : userProfile());
   }
@@ -98,7 +98,7 @@ class ProfileShow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   //if you are a photographer
-                  ProfileController().isVerifiedPhotographer
+                  AuthController().isVerifiedPhotographer
                       ? ProfileHeading.app('Packages')
                       : const SizedBox(),
 

@@ -10,12 +10,12 @@ import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
-import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/review-section-web.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/reviewCard.dart';
 import 'package:nyoko/homescreen/widgets/package_slider_web.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/about-section.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/rating-widget.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import 'package:transparent_image/transparent_image.dart';
 
 class ProfileShowWeb extends StatelessWidget {
@@ -42,7 +42,7 @@ class ProfileShowWeb extends StatelessWidget {
           physics: const AlwaysScrollableScrollPhysics(),
           child: Container(
             padding: const EdgeInsets.only(top: 10, right: 20),
-            child: ProfileController().isVerifiedPhotographer == true
+            child: AuthController().isVerifiedPhotographer == true
                 ? photographerProfile(context)
                 : userProfile(context),
           )),

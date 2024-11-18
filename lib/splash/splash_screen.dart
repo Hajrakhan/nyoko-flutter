@@ -51,7 +51,7 @@ class _SplashScreenState extends State<SplashScreen> {
             if (snapshot.data == 1) {
               return LayoutBuilder(builder: (context, constraints) {
                 if (constraints.maxWidth > 600) {
-                  if (ProfileController().isVerifiedPhotographer) {
+                  if (AuthController().isVerifiedPhotographer) {
                     return DashboardWebScreen();
                   } else {
                     return HomeScreenWeb();

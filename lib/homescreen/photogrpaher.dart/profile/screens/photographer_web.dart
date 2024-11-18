@@ -38,6 +38,7 @@ import 'package:nyoko/settings/profile/widgets/about-section.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/settings/widgets/settingTile.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:transparent_image/transparent_image.dart';
 
@@ -630,7 +631,7 @@ class PhotographerProfileWeb extends StatelessWidget {
                           homeController.pagingController1.value.refresh();
                           showSnackBar(
                               "The user has been blocked", true, context);
-                          if (ProfileController().isVerifiedPhotographer) {
+                          if (AuthController().isVerifiedPhotographer) {
                             GoRouter.of(context)
                                 .replace('/${AppRoutes.dashbaordScreenWeb}');
                           } else {
@@ -752,8 +753,7 @@ class PhotographerProfileWeb extends StatelessWidget {
                                       'Your feedback is important in helping us keep the Nyoko community safe.',
                                       context);
 
-                                  if (ProfileController()
-                                      .isVerifiedPhotographer) {
+                                  if (AuthController().isVerifiedPhotographer) {
                                     GoRouter.of(context).replace(
                                         '/${AppRoutes.dashbaordScreenWeb}');
                                   } else {

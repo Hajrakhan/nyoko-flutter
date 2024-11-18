@@ -13,9 +13,7 @@ import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/photoshoot_detail_action_text.dart';
-import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/backend/bookings.dart';
-import 'package:nyoko/becomeaph/become-photographer-web.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
@@ -23,15 +21,12 @@ import 'package:nyoko/bookings/booking-detail/widgets/action_widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/create-booking/widgets/location-view-screen.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/bookings/dispute/dispute-widgets.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/screens/add-review-section.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
-import 'package:shimmer/shimmer.dart';
-
+import 'package:nyoko/splash/auth_controller.dart';
 import '../../../settings/profile/widgets/inpurfeild.dart';
 
 class BookingDetailWidgets {
@@ -277,7 +272,7 @@ class BookingDetailWidgets {
             ],
           ),
           Text(
-              ProfileController().isVerifiedPhotographer
+              AuthController().isVerifiedPhotographer
                   ? '${statusGuidesPhotographer.firstWhere((element) => element['status'] == bookingDetailController.selectedBooking!.value.bookingStatus?.name)['description']}'
                   : '${statusGuidesUser.firstWhere((element) => element['status'] == bookingDetailController.selectedBooking!.value.bookingStatus?.name)['description']}',
               style: AppStyles.smallBody(ColorConsts.kHeadingsAndLogosColor))
@@ -329,7 +324,7 @@ class BookingDetailWidgets {
     if (bookingDetailController.dispute == true) {
       return const SizedBox.shrink();
     } else {
-      if (ProfileController().isVerifiedPhotographer == true) {
+      if (AuthController().isVerifiedPhotographer == true) {
         return UserActionButtons().show(context, isWeb);
       } else {
         return UserActionButtons().show(context, isWeb);

@@ -106,7 +106,7 @@ class InitializationController extends GetxController {
   refreshApp() {
     notificationController.getNotifications();
     chatControllerGetx.getChats();
-    if (ProfileController().isVerifiedPhotographer) {
+    if (AuthController().isVerifiedPhotographer) {
       photoshootController.getBookingsBe();
       dashboardController.getDashboardData();
     } else {}

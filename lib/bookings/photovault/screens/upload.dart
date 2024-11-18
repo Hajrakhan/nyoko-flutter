@@ -304,8 +304,12 @@ class UploadManagerScreen extends StatelessWidget {
   }
 
   Widget webImage(String image) {
+    String updatedUrl = image.replaceFirst(
+        "https://www.dropbox.com", "http://dl.dropboxusercontent.com");
+
+    print(updatedUrl);
     return CachedNetworkImage(
-      imageUrl: image,
+      imageUrl: updatedUrl,
       placeholder: (context, url) => Shimmer.fromColors(
         baseColor: ColorConsts.kCardsColor,
         highlightColor: ColorConsts.kBodyTextColor.withOpacity(0.3),

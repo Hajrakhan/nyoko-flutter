@@ -1,6 +1,5 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
@@ -19,6 +18,7 @@ import 'package:nyoko/bookings/calender/calander.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings_screen.dart';
 import 'package:nyoko/settings/screens/settings-screen.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class BottombarController extends GetxController {
   RxInt selectedIndex = 0.obs;
@@ -38,7 +38,7 @@ class BottombarController extends GetxController {
           : true;
 
   onUpdated(int index) {
-    if (ProfileController().isVerifiedPhotographer) {
+    if (AuthController().isVerifiedPhotographer) {
       if (index == 0) {
         photoshootController.getBookingsBe();
         dashboardController.getDashboardData();
@@ -67,7 +67,7 @@ class BottombarController extends GetxController {
   }
 
   _screenName(int index) {
-    if (ProfileController().isVerifiedPhotographer) {
+    if (AuthController().isVerifiedPhotographer) {
       switch (index) {
         case 0:
           return 'Dashboard';
@@ -112,13 +112,15 @@ class BottomBarNew extends StatelessWidget {
   BottombarController bottombarController = Get.find();
 
   List<Widget> _buildScreens() {
-    if (ProfileController().isVerifiedPhotographer) {
+    if (AuthController().isVerifiedPhotographer) {
       return [
         DashboardScreen(),
         PhotoshootScreen(),
         const CalenderScreen(),
         NotificationsScreenPhotographer(),
-        const SettingScreen(),
+        SettingScreen(
+          isPhotographer: AuthController().isVerifiedPhotographer,
+        ),
       ];
     } else {
       return [
@@ -126,13 +128,15 @@ class BottomBarNew extends StatelessWidget {
         PhotoshootScreen(),
         ChatsScreen(),
         NotificationsScreenUser(),
-        const SettingScreen(),
+        SettingScreen(
+          isPhotographer: AuthController().isVerifiedPhotographer,
+        ),
       ];
     }
   }
 
   List<PersistentBottomNavBarItem> _navBarsItems(bool notificationOnOtherSide) {
-    if (ProfileController().isVerifiedPhotographer) {
+    if (AuthController().isVerifiedPhotographer) {
       return [
         customNavBarItem(AppIcons.dashboardIcon, "Home", 0, false),
         customNavBarItem(AppIcons.photoshootIcon, "Bookings", 1, false),

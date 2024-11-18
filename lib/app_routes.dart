@@ -270,10 +270,6 @@ GoRouter routes = GoRouter(
               }),
 
           GoRoute(
-              path: AppRoutes.settingsScreen,
-              builder: (context, __) => const SettingScreen()),
-
-          GoRoute(
               path: AppRoutes.signupScreen, builder: (_, __) => SignupScreen()),
           GoRoute(
               path: AppRoutes.forgotPassword,

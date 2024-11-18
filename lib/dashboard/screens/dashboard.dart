@@ -13,6 +13,7 @@ import 'package:nyoko/bookings/view-bookings/widgets/request_card.dart';
 import 'package:nyoko/dashboard/screens/dashboard-web.dart';
 
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 import '../dashboard-controller.dart';
 
@@ -120,8 +121,8 @@ class DashboardScreen extends StatelessWidget {
                                   price: photoshootController
                                           .pendingBookings[index - 1].price ??
                                       "",
-                                  isPhotographer: ProfileController()
-                                      .isVerifiedPhotographer,
+                                  isPhotographer:
+                                      AuthController().isVerifiedPhotographer,
                                   status: photoshootController
                                       .pendingBookings[index - 1]
                                       .bookingStatus

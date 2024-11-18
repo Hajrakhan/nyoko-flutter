@@ -16,6 +16,7 @@ import 'package:nyoko/common.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/profile/widgets/profilewidgets.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class EditProfile extends StatelessWidget {
@@ -297,7 +298,7 @@ class EditProfile extends StatelessWidget {
                               required: true,
                               validator: Validators.bioValidation),
 
-                          if (ProfileController().isVerifiedPhotographer)
+                          if (AuthController().isVerifiedPhotographer)
                             Column(
                               children: [
                                 const SizedBox(

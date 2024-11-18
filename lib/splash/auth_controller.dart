@@ -43,13 +43,14 @@ class AuthController extends GetxController {
     return await Auth.verifyToken();
   }
 
-  bool isVerifiedPhotographer() {
+  bool get isVerifiedPhotographer {
     LocalStorage storage = LocalStorage('nyoko');
     if (storage.getItem('data_verified') != null) {
       if (storage.getItem('data_verified') &&
           storage.getItem('role') == 'photographer') {
         return true;
       }
+
       return false;
     }
     return false;

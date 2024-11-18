@@ -117,6 +117,7 @@ class ViewPhotosScreen extends StatelessWidget {
         mainAxisSpacing: 20,
       ),
       itemBuilder: (context, index) {
+        print(photovaultController.files);
         return GestureDetector(
           onTap: () {
             BookingImagePreviews().view(

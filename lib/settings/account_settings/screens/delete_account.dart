@@ -419,8 +419,7 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                             Navigator.of(context).pop();
                             Navigator.of(context).pop();
                             AuthController().logout().then((value) => {
-                                  if (ProfileController()
-                                          .isVerifiedPhotographer ==
+                                  if (AuthController().isVerifiedPhotographer ==
                                       true)
                                     {
                                       Profile.switchToUser(),

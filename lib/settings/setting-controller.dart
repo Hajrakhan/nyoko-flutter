@@ -24,6 +24,7 @@ import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/splash/splash_screen.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
+import 'dart:html' as html;
 
 class SettingController extends GetxController {
   RxInt selectedTab = 0.obs;
@@ -32,7 +33,6 @@ class SettingController extends GetxController {
   RxInt isSelected = 0.obs;
 
   bool get isLogedIn => authController.isAuth;
-  bool get isPhotographer => authController.isVerifiedPhotographer();
 
   String termsAndConditionsUrl = 'https://nyoko.com/terms-and-conditions';
   String privacyPolicyUrl = 'https://nyoko.com/privacy-policy';
@@ -96,7 +96,7 @@ class SettingController extends GetxController {
                         isSelected.value = 0;
                         clearFeilds();
 
-                        if (ProfileController().isVerifiedPhotographer) {
+                        if (AuthController().isVerifiedPhotographer) {
                           GoRouter.of(context)
                               .replace('/${AppRoutes.dashbaordScreenWeb}');
                         } else {
@@ -167,7 +167,7 @@ class SettingController extends GetxController {
                           args.onPressed = () {
                             Navigator.of(context).pop();
                             isSelected.value = 0;
-                            if (ProfileController().isVerifiedPhotographer) {
+                            if (AuthController().isVerifiedPhotographer) {
                               GoRouter.of(context)
                                   .replace('/${AppRoutes.dashbaordScreenWeb}');
                             } else {
@@ -233,12 +233,11 @@ class SettingController extends GetxController {
 
   Future<void> switchProfile(context, isWeb) async {
     EasyLoading.show(status: 'Switching');
-
     Profile.switchProfile().then((value) {
       EasyLoading.dismiss();
       isSelected.value = 0;
       BottombarController bottombarController = Get.find();
-
+      html.window.location.reload();
       chatControllerGetx.reinitializePagingController();
       bottombarController.onUpdated(0);
       if (!isWeb) {

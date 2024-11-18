@@ -12,6 +12,7 @@ import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class AccountController extends GetxController {
   RxInt isSelected = 0.obs;
@@ -38,7 +39,7 @@ class AccountController extends GetxController {
   RxBool isLoading = false.obs;
   RxList<BlockedModel> blockedUsers = <BlockedModel>[].obs;
 
-  bool isPhotographer(context) => ProfileController().isVerifiedPhotographer;
+  bool isPhotographer(context) => AuthController().isVerifiedPhotographer;
 
   onIconClick() {
     isError.value = false;

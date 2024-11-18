@@ -5,7 +5,6 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
-import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/rating-widget.dart';
@@ -13,7 +12,7 @@ import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/reviewCard.da
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class addReviewScreen extends StatelessWidget {
   addReviewScreen({super.key});
@@ -23,7 +22,7 @@ class addReviewScreen extends StatelessWidget {
   ReviewsController reviewsController = Get.put(ReviewsController());
   @override
   Widget build(BuildContext context) {
-    return ProfileController().isVerifiedPhotographer
+    return AuthController().isVerifiedPhotographer
         ? reviewSectionPhotographer(
             'Completed', bookingDetailController.selectedBooking!.value.id!)
         : reviewSectionUser(

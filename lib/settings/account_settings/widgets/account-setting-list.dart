@@ -7,6 +7,7 @@ import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/settings/account_settings/account_setting_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class AccountSettinWidgets {
   settingsList(context) {
@@ -19,7 +20,7 @@ class AccountSettinWidgets {
               const SizedBox(
                 height: 20,
               ),
-              if (ProfileController().isVerifiedPhotographer)
+              if (AuthController().isVerifiedPhotographer)
                 listTile(
                     number: 0,
                     title: "Revenue",

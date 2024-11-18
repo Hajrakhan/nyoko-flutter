@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/settings/account_settings/account_setting_controller.dart';
 import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';
@@ -16,6 +17,7 @@ import 'package:nyoko/settings/widgets/settingTile.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class AccountScreen extends StatelessWidget {
   const AccountScreen({super.key});
@@ -52,7 +54,7 @@ class AccountScreen extends StatelessWidget {
               const SizedBox(
                 height: 20,
               ),
-              if (settingController.isPhotographer)
+              if (AuthController().isVerifiedPhotographer)
                 settingTile(
                     title: 'Revenue',
                     icon: Icons.attach_money_outlined,
@@ -62,7 +64,7 @@ class AccountScreen extends StatelessWidget {
                       PersistentNavBarNavigator.pushNewScreen(context,
                           screen: const RevenueScreen());
                     }),
-              if (settingController.isPhotographer) divider(),
+              if (AuthController().isVerifiedPhotographer) divider(),
               settingTile(
                   title: 'Change Email Address',
                   icon: Icons.email_outlined,

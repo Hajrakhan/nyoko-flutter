@@ -14,6 +14,7 @@ import 'package:nyoko/models/notification.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class NotificationController extends GetxController {
   PhotoshootController photoshootController = Get.find();
@@ -41,7 +42,7 @@ class NotificationController extends GetxController {
   }
 
   List<NotificationModel> get notifications {
-    if (ProfileController().isVerifiedPhotographer) {
+    if (AuthController().isVerifiedPhotographer) {
       return notificationsList
           .where((notification) => notification.forRole == 'photographer')
           .toList();
@@ -207,7 +208,7 @@ class NotificationController extends GetxController {
   }
 
   NotificationModel? get haveNewNotificationsOnOtherSide {
-    if (ProfileController().isVerifiedPhotographer) {
+    if (AuthController().isVerifiedPhotographer) {
       return notificationsList.firstWhereOrNull((notification) =>
           notification.forRole == 'user' && notification.read == false);
     } else {
@@ -225,9 +226,9 @@ class NotificationController extends GetxController {
   notificationRecieved(NotificationModel notification) {
     addNotification(notification);
     if ((notification.forRole == "photographer" &&
-            ProfileController().isVerifiedPhotographer) ||
+            AuthController().isVerifiedPhotographer) ||
         (notification.forRole == "user" &&
-            !ProfileController().isVerifiedPhotographer)) {
+            !AuthController().isVerifiedPhotographer)) {
       //check for notification type and refresh data
       if (notification.type == 'new_chat') {
         chatControllerGetx.getChats();

@@ -3,6 +3,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class ChatControllerGetx extends GetxController {
   static const _pageSize = 5;
@@ -91,7 +92,7 @@ class ChatControllerGetx extends GetxController {
     if (chats.length < 0) {
       return 0;
     }
-    if (ProfileController().isVerifiedPhotographer) {
+    if (AuthController().isVerifiedPhotographer) {
       int messagesCount = chats
           .where((e) =>
               e.message?.seen == false &&
@@ -131,18 +132,18 @@ class ChatControllerGetx extends GetxController {
     }
   }
 
-  get getName => ProfileController().isVerifiedPhotographer
+  get getName => AuthController().isVerifiedPhotographer
       ? '${chat.value.chat!.userId?.firstName} ${chat.value.chat!.userId?.lastName}'
       : '${chat.value.chat!.photographerId?.firstName} ${chat.value.chat!.photographerId?.lastName}';
 
   get getLocation => "Qatar";
 
-  get getId => ProfileController().isVerifiedPhotographer
+  get getId => AuthController().isVerifiedPhotographer
       ? chat.value.chat!.userId!.id!
       : chat.value.chat!.photographerId!.id!;
   get chatId => chat.value.chat!.id;
 
-  get avatar => ProfileController().isVerifiedPhotographer
+  get avatar => AuthController().isVerifiedPhotographer
       ? chat.value.chat!.userId?.profilePhoto
       : chat.value.chat!.photographerId!.profilePhoto;
 }

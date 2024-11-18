@@ -12,6 +12,7 @@ import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/dashboard/reused-widgets.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/not_found.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class DashboardWebScreen extends StatefulWidget {
   DashboardWebScreen({super.key});
@@ -177,9 +178,8 @@ class _DashboardWebScreenState extends State<DashboardWebScreen> {
                                                               index]
                                                           .price ??
                                                       "",
-                                                  isPhotographer:
-                                                      ProfileController()
-                                                          .isVerifiedPhotographer,
+                                                  isPhotographer: AuthController()
+                                                      .isVerifiedPhotographer,
                                                   status: photoshootController
                                                       .pendingBookings[index]
                                                       .bookingStatus

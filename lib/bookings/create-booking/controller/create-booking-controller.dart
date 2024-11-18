@@ -17,9 +17,9 @@ import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import 'package:nyoko/settings/setting-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class CreateBookingController extends GetxController {
   //create booking
@@ -297,7 +297,7 @@ class CreateBookingController extends GetxController {
           lat: myLocation.value.latitude.toString(),
           lng: myLocation.value.longitude.toString(),
           booking_id: bookingid);
-      if (!ProfileController().isVerifiedPhotographer) {
+      if (!AuthController().isVerifiedPhotographer) {
         int status = await Bookings().revisePackage(model.toMap());
 
         EasyLoading.dismiss();

@@ -18,6 +18,7 @@ import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class BookingTile extends StatelessWidget {
   final bool isMe;
@@ -103,11 +104,11 @@ class BookingTile extends StatelessWidget {
                   children: [
                     bookingDetails(context),
                     if (bookingModel?.bookingStatus != null)
-                      if (ProfileController().isVerifiedPhotographer &&
+                      if (AuthController().isVerifiedPhotographer &&
                           !isMe &&
                           bookingModel!.bookingStatus!.name == "Pending")
                         requestARevision(context, isWeb),
-                    if (!ProfileController().isVerifiedPhotographer &&
+                    if (!AuthController().isVerifiedPhotographer &&
                         !isMe &&
                         message.type != "revision_accepted" &&
                         message.type != "revision_rejected")
@@ -344,7 +345,7 @@ class BookingTile extends StatelessWidget {
                   return Padding(
                     padding: const EdgeInsets.only(left: 7),
                     child: Text(
-                        '${snapshot.data} ${ProfileController().isVerifiedPhotographer ? bookingModel.photographerCurrencyPrice : bookingModel.userCurrencyPrice!}',
+                        '${snapshot.data} ${AuthController().isVerifiedPhotographer ? bookingModel.photographerCurrencyPrice : bookingModel.userCurrencyPrice!}',
                         style: AppStyles.h10(
                             color: ColorConsts.kHeadingsAndLogosColor)),
                   );
@@ -418,12 +419,12 @@ class BookingTile extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   child: Text(
                     type == "booking"
-                        ? ProfileController().isVerifiedPhotographer == true
+                        ? AuthController().isVerifiedPhotographer == true
                             ? "Booking Request Recieved"
                             : "Booking Request Initiated"
                         : type == "booking_revision_request"
                             ? "Booking Revised"
-                            : ProfileController().isVerifiedPhotographer == true
+                            : AuthController().isVerifiedPhotographer == true
                                 ? 'Revision Request Sent'
                                 : 'Revision Request Recieved',
                     style: AppStyles.smallBodyBold(

@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class PhotoshootController extends GetxController {
   List<String> get pendingBookingStatus => [
@@ -97,7 +98,7 @@ class PhotoshootController extends GetxController {
 
   get pendingBookings12 => bookings.length;
 
-  bool get isPhotographer => ProfileController().isVerifiedPhotographer;
+  bool get isPhotographer => AuthController().isVerifiedPhotographer;
   bool isOwner(int id) {
     return ProfileController().isMe(id);
   }

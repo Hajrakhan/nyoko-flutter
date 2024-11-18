@@ -6,6 +6,7 @@ import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controll
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/buttons.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 import 'common-widgets.dart';
 
@@ -13,7 +14,7 @@ class UserActionButtons {
   show(context, isWeb) {
     BookingDetailController bookingDetailController = Get.find();
 
-    if (!ProfileController().isVerifiedPhotographer) {
+    if (!AuthController().isVerifiedPhotographer) {
       if (bookingDetailController.userActionStatuses
           .contains(bookingDetailController.bookingStatus)) {
         return Column(

@@ -16,6 +16,7 @@ import 'package:nyoko/settings/account_settings/screens/revenue.dart';
 import 'package:nyoko/settings/account_settings/widgets/account-setting-list.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/setting-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class AccountScreenWeb extends StatefulWidget {
   AccountScreenWeb({super.key, index});
@@ -35,14 +36,13 @@ class _AccountScreenWebState extends State<AccountScreenWeb> {
   @override
   void initState() {
     // TODO: implement initState
-    accountController.isSelected.value =
-        ProfileController().isVerifiedPhotographer
-            ? index != null
-                ? index!
-                : 0
-            : index != null
-                ? index!
-                : 1;
+    accountController.isSelected.value = AuthController().isVerifiedPhotographer
+        ? index != null
+            ? index!
+            : 0
+        : index != null
+            ? index!
+            : 1;
     super.initState();
   }
 
@@ -87,8 +87,7 @@ class _AccountScreenWebState extends State<AccountScreenWeb> {
                                       width: MediaQuery.of(context).size.width *
                                               0.5 +
                                           20,
-                                      child:
-                                          RevenueScreenWidget(isWeb:  true));
+                                      child: RevenueScreenWidget(isWeb: true));
                                 }
                                 if (accountController.isSelected.value == 1) {
                                   return Container(

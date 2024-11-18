@@ -10,6 +10,7 @@ import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-web.dart';
 import 'package:nyoko/settings/profile/tabs/portfolio-tab.dart';
 import 'package:nyoko/settings/profile/tabs/profile-tab-web.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 // ignore: must_be_immutable
 class ProfileScreenWeb extends StatelessWidget {
@@ -54,18 +55,18 @@ class ProfileScreenWeb extends StatelessWidget {
                           },
                           tabs: [
                             SizedBox(
-                              width: ProfileController().isVerifiedPhotographer
+                              width: AuthController().isVerifiedPhotographer
                                   ? size * 0.28
                                   : size * 0.4,
                               child: const Tab(text: "Profile"),
                             ),
                             SizedBox(
-                              width: ProfileController().isVerifiedPhotographer
+                              width: AuthController().isVerifiedPhotographer
                                   ? size * 0.28
                                   : size * 0.4,
                               child: const Tab(text: "Edit Profile"),
                             ),
-                            if (ProfileController().isVerifiedPhotographer)
+                            if (AuthController().isVerifiedPhotographer)
                               SizedBox(
                                 width: MediaQuery.of(context).size.width * 0.27,
                                 child: const Tab(
@@ -85,7 +86,7 @@ class ProfileScreenWeb extends StatelessWidget {
                                     _key.currentState!.previous();
                                   },
                                 )),
-                            if (ProfileController().isVerifiedPhotographer)
+                            if (AuthController().isVerifiedPhotographer)
                               PotfolioWidget(
                                 isWeb: true,
                               )

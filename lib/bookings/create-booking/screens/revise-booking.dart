@@ -16,7 +16,7 @@ import 'package:nyoko/bookings/create-booking/widgets/select-location-screen.dar
 
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import 'package:shimmer/shimmer.dart';
 
 class ReviseBookingScreen extends StatelessWidget {
@@ -48,7 +48,7 @@ Widget header(BookingModel bookingModel) {
               ? defaultUserIcon(size: 40)
               : CircleAvatar(
                   radius: 40,
-                  backgroundImage: ProfileController().isVerifiedPhotographer
+                  backgroundImage: AuthController().isVerifiedPhotographer
                       ? NetworkImage(bookingModel.user!.profilePhoto ?? '')
                       : NetworkImage(
                           bookingModel.photographer!.profilePhoto ?? ''),
@@ -88,7 +88,7 @@ Widget header(BookingModel bookingModel) {
                           ),
                         ),
                         TextSpan(
-                          text: ProfileController().isVerifiedPhotographer
+                          text: AuthController().isVerifiedPhotographer
                               ? '${bookingModel.user!.firstName ?? ''} ${bookingModel.user!.lastName ?? ''}'
                                   .capitalize
                               : '${bookingModel.photographer!.firstName ?? ''} ${bookingModel.photographer!.lastName ?? ''}'
@@ -128,7 +128,7 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           header(bookingModel),
-          if (!ProfileController().isVerifiedPhotographer)
+          if (!AuthController().isVerifiedPhotographer)
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const Padding(
                 padding: EdgeInsets.only(left: 20, right: 20, bottom: 27),
@@ -747,7 +747,7 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
                 ),
               ),
               child: Text(
-                ProfileController().isVerifiedPhotographer
+                AuthController().isVerifiedPhotographer
                     ? 'Request a Revision'
                     : 'Send Revision Request',
                 style: const TextStyle(

@@ -9,7 +9,7 @@ import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart'
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/not_found.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/request_card.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class BookingCradsList extends StatelessWidget {
@@ -115,7 +115,7 @@ class BookingCradsList extends StatelessWidget {
                   .format(bookings[index - 1].startDate!),
               message: bookings[index - 1].about!,
               price: bookings[index - 1].price ?? "",
-              isPhotographer: ProfileController().isVerifiedPhotographer,
+              isPhotographer: AuthController().isVerifiedPhotographer,
               status: bookings[index - 1].bookingStatus?.name,
               bookingItem: bookings[index - 1].bookingItemId,
             );

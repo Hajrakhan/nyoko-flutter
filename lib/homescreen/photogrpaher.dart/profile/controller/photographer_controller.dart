@@ -4,6 +4,7 @@ import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class PhotographerController extends GetxController {
   Rx<PhotographerFullProfile> photographerProfile =
@@ -18,7 +19,7 @@ class PhotographerController extends GetxController {
   }
 
   bool isPhotographer(context) {
-    return ProfileController().isVerifiedPhotographer;
+    return AuthController().isVerifiedPhotographer;
   }
 
   bool isMe(int? id, {String? username}) {
@@ -43,7 +44,7 @@ class PhotographerController extends GetxController {
   String? get coverPhoto => photographerProfile.value.coverPhoto ?? null;
   String? get homeLocation => photographerProfile.value.homeLocation ?? null;
   String? get about => photographerProfile.value.about ?? null;
-  String get getRating => ProfileController().isVerifiedPhotographer
+  String get getRating => AuthController().isVerifiedPhotographer
       ? '${photographerProfile.value.totalRatingAsUser!.toStringAsFixed(1)} (${photographerProfile.value.totalReviewsAsUser})'
       : '${photographerProfile.value.totalRating!.toStringAsFixed(1)} (${photographerProfile.value.totalReviews})';
 }

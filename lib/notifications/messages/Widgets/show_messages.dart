@@ -12,6 +12,7 @@ import 'package:nyoko/notifications/widgets/image_tile.dart';
 import 'package:nyoko/notifications/widgets/map_tile.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 Widget showMessages(int chatId, MessagingController messagingController,
     String name, bool isWeb, ScrollController scrollController) {
@@ -38,7 +39,7 @@ Widget showMessages(int chatId, MessagingController messagingController,
           );
         } else if (messageTypeBookings.contains(message.type)) {
           return BookingTile(
-            price: ProfileController().isVerifiedPhotographer
+            price: AuthController().isVerifiedPhotographer
                 ? message.bookingModel!.photographerCurrencyPrice!.toString()
                 : message.bookingModel!.userCurrencyPrice!.toString(),
             index: index,

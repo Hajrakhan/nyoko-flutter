@@ -19,6 +19,7 @@ import 'package:nyoko/models/transection.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class ProfileController extends GetxController {
   var formKey = GlobalKey<FormState>();
@@ -66,19 +67,6 @@ class ProfileController extends GetxController {
     isProfileLoadin.value = false;
   }
 
-  bool get isVerifiedPhotographer {
-    LocalStorage storage = LocalStorage('nyoko');
-    if (storage.getItem('data_verified') != null) {
-      if (storage.getItem('data_verified') &&
-          storage.getItem('role') == 'photographer') {
-        return true;
-      }
-
-      return false;
-    }
-    return false;
-  }
-
   getFullProfile() async {
     isLoading.value = true;
     await getProfile();
@@ -88,7 +76,7 @@ class ProfileController extends GetxController {
         .then((value) => {
               photographerProfile.value = value,
             });
-    if (isVerifiedPhotographer == true) {
+    if (AuthController().isVerifiedPhotographer == true) {
       await portfolioController.getPortfolioBe();
     }
     isLoading.value = false;

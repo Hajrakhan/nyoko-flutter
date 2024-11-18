@@ -54,7 +54,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                     onTap: () {
                       settingController.isSelected.value = 0;
                       if (isLoggedIn == true) {
-                        if (ProfileController().isVerifiedPhotographer) {
+                        if (AuthController().isVerifiedPhotographer) {
                           GoRouter.of(context).pushReplacement(
                               '/${AppRoutes.dashbaordScreenWeb}');
                         } else {
@@ -138,7 +138,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                         .push('/${AppRoutes.accountScreenWeb}');
                                   }),
                               const PopupMenuDivider(),
-                              ProfileController().isVerifiedPhotographer
+                              AuthController().isVerifiedPhotographer
                                   ? popupMenuItem(
                                       text: 'Packages',
                                       iconPath: AppIcons.packagesIcon,
@@ -155,7 +155,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                             '/${AppRoutes.bookmarkedUserScreen}');
                                       }),
                               const PopupMenuDivider(),
-                              if (ProfileController().isVerifiedPhotographer)
+                              if (AuthController().isVerifiedPhotographer)
                                 popupMenuItem(
                                     text: 'Calender',
                                     iconPath: AppIcons.calenderIcon,
@@ -163,7 +163,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                       GoRouter.of(context)
                                           .push('/${AppRoutes.calenderScreen}');
                                     }),
-                              if (ProfileController().isVerifiedPhotographer)
+                              if (AuthController().isVerifiedPhotographer)
                                 const PopupMenuDivider(),
                               popupMenuItem(
                                   text: 'Feedback',
@@ -322,7 +322,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                 padding: const EdgeInsets.symmetric(vertical: 5),
                 alignment: Alignment.center,
                 child: Text(
-                  !ProfileController().isVerifiedPhotographer
+                  !AuthController().isVerifiedPhotographer
                       ? "Photographer Mode"
                       : "Client Mode",
                   style: WebStyles.h10(
@@ -341,7 +341,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              ProfileController().isVerifiedPhotographer
+              AuthController().isVerifiedPhotographer
                   ? "Photographer Mode"
                   : "Client Mode",
               style: WebStyles.h10(

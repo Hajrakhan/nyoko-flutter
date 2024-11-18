@@ -10,6 +10,7 @@ import 'package:nyoko/common.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class BookingDetailController extends GetxController {
   //Rating
@@ -50,7 +51,7 @@ class BookingDetailController extends GetxController {
     super.onInit();
   }
 
-  isVerifiedPhotographer(context) => ProfileController().isVerifiedPhotographer;
+  isVerifiedPhotographer(context) => AuthController().isVerifiedPhotographer;
 
   onRatingUpdate(rating) {
     ratingSelected.value = int.parse(rating.toString().split('.').first);
@@ -152,20 +153,18 @@ class BookingDetailController extends GetxController {
     return response;
   }
 
-  String? get profilePicture =>
-      ProfileController().isVerifiedPhotographer == false
-          ? selectedBooking!.value.photographer?.profilePhoto!
-          : selectedBooking!.value.user!.profilePhoto!;
+  String? get profilePicture => AuthController().isVerifiedPhotographer == false
+      ? selectedBooking!.value.photographer?.profilePhoto!
+      : selectedBooking!.value.user!.profilePhoto!;
 
-  int? get userId => ProfileController().isVerifiedPhotographer
+  int? get userId => AuthController().isVerifiedPhotographer
       ? selectedBooking!.value.user?.id!
       : selectedBooking!.value.photographer?.id;
 
   String? get pacakgeName => selectedBooking!.value.bookingItemId?.name;
   int? get bookingId => selectedBooking!.value.id!;
 
-
-  String? get name => ProfileController().isVerifiedPhotographer
+  String? get name => AuthController().isVerifiedPhotographer
       ? "${selectedBooking!.value.user!.firstName!} ${selectedBooking!.value.user!.lastName!}"
       : '${selectedBooking!.value.photographer!.firstName!} ${selectedBooking!.value.photographer!.lastName!}';
 
