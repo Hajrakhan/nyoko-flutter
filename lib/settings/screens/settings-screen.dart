@@ -101,7 +101,7 @@ class SettingScreen extends StatelessWidget {
                             onTap: () => settingController.switchProfile(
                                 context, false)),
                     if (settingController.isLogedIn) divider(),
-                    Text(settingController.isPhotographer.toString()),
+                    Text(ProfileController().isVerifiedPhotographer.toString()),
                     settingTile(
                       title: 'Profile',
                       iconPath: AppIcons.profileIconsvg,

@@ -234,20 +234,22 @@ class AccountController extends GetxController {
   }
 
   unBlockAccount(int userId, index, context) async {
+    EasyLoading.show(status: "Loading");
     await UserData().unblockUser(userId).then((value) async {
       if (value == 200) {
+        HomeController homeController = Get.find();
+        homeController.pagingController1.value.refresh();
+        blockedUsers.removeAt(index);
+        print(blockedUsers.length);
+        blockedUsers.refresh();
+        EasyLoading.dismiss();
         error.value = "The user has been unblocked";
         isError.value = false;
         await Future.delayed(const Duration(seconds: 3));
         error.value = "";
-
-        HomeController homeController = Get.find();
-        homeController.pagingController1.value.refresh();
-
-        blockedUsers.removeAt(index);
-        print(blockedUsers.length);
-        blockedUsers.refresh();
       } else {
+        EasyLoading.dismiss();
+
         error.value = "Failed to unblock user. Try again later";
       }
     });
