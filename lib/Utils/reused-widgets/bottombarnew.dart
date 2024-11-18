@@ -159,59 +159,57 @@ class BottomBarNew extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        restorationId: 'bottombarnew',
-        body: Obx(() => SafeArea(
-                child: PersistentTabView(
-              context,
-              controller: bottombarController.controller,
-              padding: EdgeInsets.zero,
+    return Obx(() => SafeArea(
+            child: PersistentTabView(
+          context,
+          controller: bottombarController.controller,
+          padding: EdgeInsets.zero,
 
-              margin: const EdgeInsets.all(0),
-              bottomScreenMargin: 70,
-              onItemSelected: (index) => bottombarController.onUpdated(index),
+          margin: const EdgeInsets.all(0),
+          bottomScreenMargin: 70,
+          onItemSelected: (index) => bottombarController.onUpdated(index),
 
-              screens: _buildScreens(),
-              items: _navBarsItems(bottombarController.notificationOnOtherSide),
-              confineToSafeArea: true,
-              backgroundColor: ColorConsts.kBackgroundColor.withOpacity(0.7),
-              handleAndroidBackButtonPress: true,
-              resizeToAvoidBottomInset: false,
-              hideNavigationBarWhenKeyboardAppears: true,
-              stateManagement: true,
-              isVisible: true,
-              popBehaviorOnSelectedNavBarItemPress: PopBehavior.all,
+          screens: _buildScreens(),
+          items: _navBarsItems(bottombarController.notificationOnOtherSide),
+          confineToSafeArea: true,
+          backgroundColor: ColorConsts.kBackgroundColor.withOpacity(0.7),
+          handleAndroidBackButtonPress: true,
+          resizeToAvoidBottomInset: false,
+          hideNavigationBarWhenKeyboardAppears: true,
+          stateManagement: true,
+          isVisible: true,
+          popBehaviorOnSelectedNavBarItemPress: PopBehavior.all,
 
-              decoration: const NavBarDecoration(
-                colorBehindNavBar: ColorConsts.kBackgroundColor,
-                border: Border(
-                  top: BorderSide(
-                    color: ColorConsts.kCardsColor,
-                    width: 0.8,
-                  ),
-                ),
-              ), //if keyboard is open if open set margin to 0 else set margin to 50
-              popAllScreensOnTapAnyTabs: true,
-              // popAllScreensOnTapOfSelectedTab: true,
-              // popActionScreens: PopActionScreensType.all,
-
-              animationSettings: const NavBarAnimationSettings(
-                navBarItemAnimation: ItemAnimationSettings(
-                  // Navigation Bar's items animation properties.
-                  duration: Duration(milliseconds: 200),
-                  curve: Curves.ease,
-                ),
-                screenTransitionAnimation: ScreenTransitionAnimationSettings(
-                  // Screen transition animation on change of selected tab.
-                  animateTabTransition: true,
-                  duration: Duration(milliseconds: 200),
-                  screenTransitionAnimationType:
-                      ScreenTransitionAnimationType.fadeIn,
-                ),
+          decoration: const NavBarDecoration(
+            colorBehindNavBar: ColorConsts.kBackgroundColor,
+            border: Border(
+              top: BorderSide(
+                color: ColorConsts.kCardsColor,
+                width: 0.8,
               ),
-              navBarHeight: 70,
-              navBarStyle: NavBarStyle.style3,
-            ))));
+            ),
+          ), //if keyboard is open if open set margin to 0 else set margin to 50
+          popAllScreensOnTapAnyTabs: true,
+          // popAllScreensOnTapOfSelectedTab: true,
+          // popActionScreens: PopActionScreensType.all,
+
+          animationSettings: const NavBarAnimationSettings(
+            navBarItemAnimation: ItemAnimationSettings(
+              // Navigation Bar's items animation properties.
+              duration: Duration(milliseconds: 200),
+              curve: Curves.ease,
+            ),
+            screenTransitionAnimation: ScreenTransitionAnimationSettings(
+              // Screen transition animation on change of selected tab.
+              animateTabTransition: true,
+              duration: Duration(milliseconds: 200),
+              screenTransitionAnimationType:
+                  ScreenTransitionAnimationType.fadeIn,
+            ),
+          ),
+          navBarHeight: 70,
+          navBarStyle: NavBarStyle.style3,
+        )));
   }
 
   PersistentBottomNavBarItem customNavBarItem(
