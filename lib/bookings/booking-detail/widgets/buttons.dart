@@ -127,7 +127,8 @@ class ActionButtons {
           color: const Color(0xff34C759),
           onPressed: () {
             if (kIsWeb) {
-              photovaultController.downloadImagesWeb(bookingid);
+              js.WebFunctions().downloadImagesWeb(
+                  bookingid, photovaultController.folderName);
             } else {
               Platform.isIOS
                   ? photovaultController.downloadImagesIOS(bookingid)

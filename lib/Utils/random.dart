@@ -3,4 +3,5 @@
 
 class WebFunctions {
   open(String url) {}
+  downloadImagesWeb(bookingid, folderName) async {}
 }

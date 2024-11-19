@@ -202,14 +202,14 @@ class CreateBookingController extends GetxController {
     }
   }
 
-  cancelARevision(messageId, status, context, index) async {
+  cancelARevision(messageId, context, index) async {
     MessagingController chatController = Get.find();
 
     int status = await Bookings().updateRevisionStatus(messageId, "rejected");
     if (status == 200) {
-      chatController.messages.value[index].type = "revision_rejected";
-      chatController.messages.refresh();
-      chatController.messages.value[index].type = "revision_rejected";
+      chatController.messagesPagingController.value.itemList![index].type =
+          "revision_rejected";
+      chatController.messagesPagingController.refresh();
 
       showSnackBar("Revision request cancelled", true, context);
     } else {

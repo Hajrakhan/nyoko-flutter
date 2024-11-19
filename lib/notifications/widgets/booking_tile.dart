@@ -169,7 +169,7 @@ class BookingTile extends StatelessWidget {
                 CreateBookingController createBookingController =
                     Get.put(CreateBookingController());
                 createBookingController.cancelARevision(
-                    messageId, "cancelled", context, index);
+                    messageId, context, index);
               }),
           const SizedBox(
             width: 10,

@@ -19,7 +19,7 @@ class MessagingController extends GetxController {
   List<ChatModel> paginatedChats = [];
   ChatControllerGetx chatControllerGetx = Get.find();
   int? unreadMessageLength;
-  RxList<Message> messages = <Message>[].obs;
+  RxList<Message> messages1 = <Message>[].obs;
   Rx<PagingController<int, Message>> messagesPagingController =
       Rx(PagingController(firstPageKey: 0, invisibleItemsThreshold: 5));
   RxInt currentChatId = 0.obs;
@@ -47,7 +47,6 @@ class MessagingController extends GetxController {
           addMessage(messageNew);
         }
       });
-      messages.refresh();
     } catch (e) {
       FlutterUxcam.logEvent('Error connecting to chat $e');
     }
@@ -60,9 +59,9 @@ class MessagingController extends GetxController {
 
   void addMessage(Message message) {
     // Check if the message ID is not already present in _messages list
-    bool isMessagePresent = messages.any((msg) => msg.id == message.id);
+    bool isMessagePresent = messagesPagingController.value.itemList!
+        .any((msg) => msg.id == message.id);
     if (!isMessagePresent) {
-      messages.insert(0, message);
       messagesPagingController.value.itemList?.insert(0, message);
     }
     messagesPagingController.value.notifyListeners();
@@ -197,7 +196,6 @@ class MessagingController extends GetxController {
   }
 
   void clearMessages() {
-    messages.value = [];
     messagesPagingController.value.itemList?.clear();
     messagesPagingController.value.refresh();
     messagesPagingController.value.dispose();

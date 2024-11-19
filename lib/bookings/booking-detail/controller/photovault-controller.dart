@@ -18,13 +18,6 @@ import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:flutter/foundation.dart';
-import 'dart:html' if (dart.library.io) 'package:nyoko/Utils/random.dart'
-    as html;
-
-// import
-
-import 'package:http/http.dart' as http;
 
 class PhotovaultController extends GetxController {
   List<String> files = [];
@@ -197,40 +190,6 @@ class PhotovaultController extends GetxController {
           ),
         ),
         payload: filePath);
-  }
-
-  downloadImagesWeb(bookingid) async {
-    // if (kIsWeb) {
-    //   var dio = Dio();
-    //   var downloadLink =
-    //       folderName!.downloadLink; // Assuming folderName has the downloadLink
-    //   var fileName = '${bookingid.toString()}_${DateTime.now().toString()}.zip';
-
-    //   // Start download using an HTML anchor element for web
-    //   html.AnchorElement anchorElement = html.AnchorElement(href: downloadLink);
-    //   anchorElement.download = fileName;
-    //   anchorElement.click();
-
-    //   // If you want to show download progress, Dio can handle that
-    //   DateTime time1 = DateTime.now();
-    //   await dio.download(folderName!.downloadLink!, fileName,
-    //       onReceiveProgress: (rec, total) {
-    //     //show download progress in the UI or console (optional)
-    //     final int progress = ((rec / total) * 100).toInt();
-
-    //     DateTime time2 = DateTime.now();
-    //     if (time2.difference(time1).inSeconds > 5) {
-    //       time1 = time2;
-    //       // Optionally, update a UI element to show progress
-    //       print(
-    //           'Downloaded $progress% (${rec ~/ 1024}KB / ${total ~/ 1024}KB)');
-    //     }
-
-    //     if (progress == 100) {
-    //       print('Download complete');
-    //     }
-    //   });
-    // }
   }
 
   downloadImagesIOS(bookingid) async {
