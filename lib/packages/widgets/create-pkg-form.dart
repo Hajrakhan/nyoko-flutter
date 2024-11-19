@@ -52,8 +52,7 @@ class CreatePkgForm extends StatelessWidget {
 
               packagesController.selectedImagePath.value == ""
                   ? PackagesWidgets.pkgCoverButton(context, () async {
-                      bool? temp =
-                          kIsWeb ? true : await checkForPermissions(context);
+                      bool? temp = await checkForPermissions(context);
                       if (temp == true) {
                         await pickImage(
                           source: ImageSource.gallery,
