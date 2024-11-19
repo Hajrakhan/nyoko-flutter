@@ -159,7 +159,7 @@ class BottomBarNew extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        // resizeToAvoidBottomInset: false,
+        resizeToAvoidBottomInset: false,
         restorationId: 'bottombarnew',
         body: Obx(() => SafeArea(
                 child: PersistentTabView(
