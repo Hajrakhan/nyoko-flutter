@@ -11,20 +11,14 @@ import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/backend/common.dart';
 import 'package:nyoko/backend/profile.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/models/feedback.dart';
 import 'package:nyoko/models/invite.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
-import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/settings/profile/profile-screen.dart';
 import 'package:nyoko/splash/auth_controller.dart';
-import 'package:nyoko/splash/splash_screen.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
-import 'dart:html' as html;
 
 class SettingController extends GetxController {
   RxInt selectedTab = 0.obs;

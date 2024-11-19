@@ -179,7 +179,7 @@ class BottomBarNew extends StatelessWidget {
               resizeToAvoidBottomInset: false,
               hideNavigationBarWhenKeyboardAppears: true,
               stateManagement: true,
-              isVisible: true,
+              isVisible: isKeyboardOpen(context) ? false : true,
               popBehaviorOnSelectedNavBarItemPress: PopBehavior.all,
 
               decoration: const NavBarDecoration(
