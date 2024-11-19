@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -309,7 +310,7 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
         builder: (BuildContext context, StateSetter setState) {
       return Container(
         padding: EdgeInsets.only(
-            bottom: MediaQuery.of(context).viewInsets.bottom,
+            bottom: kIsWeb ? 0 : MediaQuery.of(context).viewInsets.bottom,
             left: 20,
             right: 20),
         decoration: BoxDecoration(
