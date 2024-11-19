@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
@@ -20,25 +22,22 @@ class ChangeEmailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      // resizeToAvoidBottomInset: false,
-      appBar: AppBar(),
-      body: GestureDetector(
-        onTap: (() => FocusScope.of(context).unfocus()),
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.only(
-                left: AlignmentConstants.horizontalPadding,
-                right: AlignmentConstants.horizontalPadding),
-            child: Form(
-              key: formKey,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(height: 20),
-                  Obx(() => changeEmailWidget(context, false))
-                ],
-              ),
+      appBar: AppBar(leading: backButton(context)),
+      body: Padding(
+        padding: const EdgeInsets.only(
+            left: AlignmentConstants.horizontalPadding,
+            right: AlignmentConstants.horizontalPadding),
+        child: GestureDetector(
+          onTap: (() => FocusScope.of(context).unfocus()),
+          child: Form(
+            key: formKey,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 20),
+                Obx(() => changeEmailWidget(context, false))
+              ],
             ),
           ),
         ),
@@ -51,7 +50,9 @@ Widget changeEmailWidget(context, isWeb) {
   AccountController accountController = Get.find();
 
   return Padding(
-    padding: EdgeInsets.only(top: MediaQuery.of(context).viewInsets.bottom),
+    padding: kIsWeb
+        ? EdgeInsets.zero
+        : EdgeInsets.only(top: MediaQuery.of(context).viewInsets.bottom),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
