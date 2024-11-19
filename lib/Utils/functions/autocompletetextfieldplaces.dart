@@ -121,8 +121,9 @@ class _GooglePlaceAutoCompleteTextFieldState
   }
 
   getLocation(String text) async {
-    String apiURL =
-        "https://maps.googleapis.com/maps/api/place/autocomplete/json?input=$text&key=${widget.googleAPIKey}&language=${widget.language}";
+    String apiURL = kIsWeb
+        ? "https://stage.nyoko.com/api/v1/google-places?input=$text"
+        : "https://maps.googleapis.com/maps/api/place/autocomplete/json?input=$text&key=${widget.googleAPIKey}&language=${widget.language}";
 
     if (widget.countries != null) {
       for (int i = 0; i < widget.countries!.length; i++) {
@@ -142,42 +143,39 @@ class _GooglePlaceAutoCompleteTextFieldState
     }
 
     try {
-      const String corsApiHost = 'cors-anywhere.herokuapp.com';
-      final String corsApiUrl = 'https://$corsApiHost/';
-
-      // String proxyURL = "https://cors-anywhere.herokuapp.com/";
-
-      String url =
-          // kIsWeb ? corsApiUrl + apiURL :
-          apiURL;
-
-      /// Add the custom header to the options
-      final options =
-          // kIsWeb? Options(headers: {
-          //         'Origin': 'http://localhost',
-          //         'X-Requested-With': 'XMLHttpRequest',
-          //       }) :
-          null;
-      // Response response = await _dio.get(url);
-      final response = await http.get(
-        Uri.parse(url),
-        headers: {
-          // 'Origin': 'http://localhost',
-          'Origin': 'https://beta.nyoko.com/',
-
-          'X-Requested-With': 'XMLHttpRequest',
-        },
-      );
+      final response;
+      if (kIsWeb) {
+        response = await _dio.get(apiURL);
+      } else {
+        response = await http.get(
+          Uri.parse(apiURL),
+          headers: {
+            'Origin': 'http://localhost',
+            'X-Requested-With': 'XMLHttpRequest',
+          },
+        );
+      }
       ScaffoldMessenger.of(context).hideCurrentSnackBar();
 
-      Map map = json.decode(response.body);
-      if (map.containsKey("error_message")) {
-        throw response.body;
+      if (kIsWeb) {
+        Map<String, dynamic> map = response.data;
+        if (map.containsKey("error_message")) {
+          throw response.body;
+        }
+      } else {
+        Map map = json.decode(response.body);
+        if (map.containsKey("error_message")) {
+          throw response.body;
+        }
       }
-
-      PlacesAutocompleteResponse subscriptionResponse =
-          PlacesAutocompleteResponse.fromJson(json.decode(response.body));
-
+      PlacesAutocompleteResponse subscriptionResponse;
+      if (kIsWeb) {
+        subscriptionResponse =
+            PlacesAutocompleteResponse.fromJson(response.data);
+      } else {
+        subscriptionResponse =
+            PlacesAutocompleteResponse.fromJson(json.decode(response.body));
+      }
       if (text.length == 0) {
         alPredictions.clear();
         this._overlayEntry!.remove();

@@ -96,9 +96,12 @@ attachPortfolioWidget(context, isWeb) {
             SizedBox(
               height: packagesController.imagesFromGallery.isEmpty ? 0 : 20,
             ),
-            Text(
-              "Portfolio Images",
-              style: AppStyles.bodySemiBold(),
+            Padding(
+              padding: const EdgeInsets.only(top: 15),
+              child: Text(
+                "Portfolio Images",
+                style: AppStyles.bodySemiBold(),
+              ),
             ),
             GridView.builder(
               shrinkWrap: true,
@@ -133,10 +136,10 @@ attachPortfolioWidget(context, isWeb) {
               packagesController.attachImagesFromGallery(context);
             },
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 20),
+              padding: EdgeInsets.symmetric(horizontal: 15),
               width: isWeb
                   ? MediaQuery.of(context).size.width * 0.3
-                  : MediaQuery.of(context).size.width * 0.9,
+                  : MediaQuery.of(context).size.width * 0.92,
               height: 50,
               alignment: Alignment.center,
               decoration: BoxDecoration(
@@ -147,23 +150,18 @@ attachPortfolioWidget(context, isWeb) {
               child: const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Padding(
-                    padding: EdgeInsets.only(left: 20),
-                    child: Text(
-                      "Upload From Gallery",
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w400,
-                        color: ColorConsts.kHeadingsAndLogosColor,
-                      ),
+                  Text(
+                    "Upload From Gallery",
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                      color: ColorConsts.kHeadingsAndLogosColor,
                     ),
                   ),
-                  Padding(
-                      padding: EdgeInsets.only(right: 20),
-                      child: Icon(
-                        Icons.open_in_new,
-                        color: ColorConsts.kHeadingsAndLogosColor,
-                      ))
+                  Icon(
+                    Icons.open_in_new,
+                    color: ColorConsts.kHeadingsAndLogosColor,
+                  )
                 ],
               ),
             ),
