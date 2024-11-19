@@ -23,7 +23,6 @@ import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
-import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
@@ -35,7 +34,6 @@ import 'package:nyoko/notifications/messages/Widgets/show_messages.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 
-import 'package:photo_view/photo_view.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 class MessagingScreenWeb extends StatefulWidget {

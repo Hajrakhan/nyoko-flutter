@@ -1,8 +1,10 @@
 // ignore: must_be_immutable
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
@@ -37,6 +39,7 @@ class _ViewBookingDetailScreenState extends State<ViewBookingDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+        resizeToAvoidBottomInset: kIsWeb ? false : true,
         appBar: getAppBar(context),
         body: SingleChildScrollView(
           child: Container(

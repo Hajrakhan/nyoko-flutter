@@ -29,7 +29,6 @@ class _ChatScreenWebState extends State<ChatScreenWeb> {
     MessagingController messagingController = Get.find();
 
     messagingController.disconnectFromChat();
-    print('dispise');
     super.dispose();
   }
 

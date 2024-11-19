@@ -1,4 +1,5 @@
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -24,6 +25,7 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     bool isVefiedPhotographer = AuthController().isVerifiedPhotographer;
     return Scaffold(
+        resizeToAvoidBottomInset: kIsWeb ? false : true,
         appBar: AppBar(
           title: const Text('Profile'),
           centerTitle: false,

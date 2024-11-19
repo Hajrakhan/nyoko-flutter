@@ -1044,58 +1044,65 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
   }
 
   PageModel idCard() => PageModel(
-          widget: SingleChildScrollView(
-              child: AddIdCard().view(context, false, () async {
-        if (becomephotographerController.nationalId.value != "" ||
-            becomephotographerController
-                    .profileController.profile.value.idCard !=
-                null) {
-          EasyLoading.showSuccess("ID Card has been uploaded successfully");
-          await Future.delayed(Duration(seconds: 2));
-          EasyLoading.dismiss();
-          if (becomephotographerController.profileController.profile.value.profileImage != "" &&
-              becomephotographerController.profileController.profile.value.coverImage !=
-                  "" &&
+          widget: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: SingleChildScrollView(
+            child: AddIdCard().view(context, false, () async {
+          if (becomephotographerController.nationalId.value != "" ||
               becomephotographerController
-                      .profileController.profile.value.firstName !=
-                  "" &&
-              becomephotographerController.profileController.profile.value.lastName !=
-                  "" &&
-              becomephotographerController
-                      .profileController.profile.value.homeLocation !=
-                  "" &&
-              becomephotographerController
-                      .profileController.profile.value.about !=
-                  "" &&
-              becomephotographerController
-                  .profileController.portfolioController.portfolio.isNotEmpty &&
-              becomephotographerController
-                  .packagesController.packages.isNotEmpty &&
-              becomephotographerController
-                  .profileController.profile.value.cardAttached!) {
-            String status =
-                await becomephotographerController.becomePhotographer();
-            if (status == "success") {
-              FocusScope.of(context).unfocus();
+                      .profileController.profile.value.idCard !=
+                  null) {
+            EasyLoading.showSuccess("ID Card has been uploaded successfully");
+            await Future.delayed(Duration(seconds: 2));
+            EasyLoading.dismiss();
+            if (becomephotographerController
+                        .profileController.profile.value.profileImage !=
+                    "" &&
+                becomephotographerController
+                        .profileController.profile.value.coverImage !=
+                    "" &&
+                becomephotographerController
+                        .profileController.profile.value.firstName !=
+                    "" &&
+                becomephotographerController
+                        .profileController.profile.value.lastName !=
+                    "" &&
+                becomephotographerController
+                        .profileController.profile.value.homeLocation !=
+                    "" &&
+                becomephotographerController
+                        .profileController.profile.value.about !=
+                    "" &&
+                becomephotographerController.profileController
+                    .portfolioController.portfolio.isNotEmpty &&
+                becomephotographerController
+                    .packagesController.packages.isNotEmpty &&
+                becomephotographerController
+                    .profileController.profile.value.cardAttached!) {
+              String status =
+                  await becomephotographerController.becomePhotographer();
+              if (status == "success") {
+                FocusScope.of(context).unfocus();
 
-              setState(() {
-                currentIndex = 5;
-              });
+                setState(() {
+                  currentIndex = 5;
+                });
+              } else {
+                becomephotographerController.profileController.error.value =
+                    status;
+                becomephotographerController.profileController.isError.value =
+                    true;
+              }
             } else {
-              becomephotographerController.profileController.error.value =
-                  status;
-              becomephotographerController.profileController.isError.value =
-                  true;
+              setState(() {
+                currentIndex = 0;
+              });
             }
           } else {
-            setState(() {
-              currentIndex = 0;
-            });
+            uploadIdCard();
           }
-        } else {
-          uploadIdCard();
-        }
-      }, uploadIdCard)));
+        }, uploadIdCard)),
+      ));
 
   uploadIdCard() async {
     if (kIsWeb) {

@@ -178,8 +178,6 @@ GoRouter routes = GoRouter(
                 return MessagingScreenWeb(
                   id: id,
                   chatId: chatId,
-                  // name: name,
-                  // avatar: avatar,
                 );
               }),
 
