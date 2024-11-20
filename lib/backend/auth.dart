@@ -101,10 +101,14 @@ class Auth {
   //verify token
   static Future<int> verifyToken() async {
     try {
+      String? token = await storage.getItem('token');
+      if (token == null) {
+        throw Exception('Token not found');
+      }
       final response = await ApiWrapper.post(
         '/auth/jwt/verify/',
         body: {
-          'token': storage.getItem('token'),
+          'token': await storage.getItem('token'),
         },
       );
       if (response.statusCode == 200) {
