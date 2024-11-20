@@ -8,6 +8,7 @@ import 'package:nyoko/common.dart';
 import 'package:nyoko/models/notification.dart';
 import 'package:nyoko/notifications/notification_controller.dart';
 import 'package:nyoko/notifications/widgets/nothing-found.dart';
+import 'package:nyoko/settings/setting-controller.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class NotificationTab extends StatelessWidget {
@@ -15,6 +16,7 @@ class NotificationTab extends StatelessWidget {
   final RefreshController notificationRefreshController =
       RefreshController(initialRefresh: false);
   final NotificationController notificationController = Get.find();
+  final SettingController settingController = Get.find();
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -58,6 +60,11 @@ class NotificationTab extends StatelessWidget {
                           return notificationTile(
                               notificationController.notifications[index],
                               context, () {
+                            if (notificationController
+                                    .notifications[index].type ==
+                                'approval_request_approved') {
+                              settingController.switchProfile(context);
+                            }
                             notificationController.onTapNotification(
                                 notificationController.notifications[index],
                                 context);
