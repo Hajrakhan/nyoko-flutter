@@ -51,7 +51,7 @@ class ReviseBookingScreen extends StatelessWidget {
                     left: 20,
                   ),
                   child: Text(
-                      'Starting at ${createBookingController.profileController.photographerProfile.value.bookingItems?.first.price}',
+                      'Starting at ${createBookingController.profileController.photographerProfile.value.bookingItems?.last.price}',
                       style: AppStyles.mediumBoldBody()),
                 ),
                 const SizedBox(height: 10),
@@ -693,6 +693,8 @@ class ReviseBookingScreen extends StatelessWidget {
                                           fontWeight: FontWeight.w600,
                                         ),
                                       ))
+                                  .toList()
+                                  .reversed
                                   .toList();
                             },
                             items: [
@@ -724,6 +726,8 @@ class ReviseBookingScreen extends StatelessWidget {
                                               ),
                                             ),
                                           ))
+                                      .toList()
+                                      .reversed
                                       .toList() ??
                                   [],
                             ],

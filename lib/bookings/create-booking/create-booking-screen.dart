@@ -49,7 +49,7 @@ class CreateBookingScreen extends StatelessWidget {
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Starting at ${profile.bookingItems?.first.price}',
+                      Text('Starting at ${profile.bookingItems?.last.price}',
                           style: AppStyles.mediumBoldBody()),
                       const SizedBox(height: 10),
                       Row(
@@ -722,6 +722,8 @@ class CreateBookingScreen extends StatelessWidget {
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ))
+                            .toList()
+                            .reversed
                             .toList();
                       },
                       items: [
@@ -750,6 +752,8 @@ class CreateBookingScreen extends StatelessWidget {
                                         ),
                                       ),
                                     ))
+                                .toList()
+                                .reversed
                                 .toList() ??
                             [],
                       ],
