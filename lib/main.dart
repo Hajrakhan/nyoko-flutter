@@ -39,8 +39,6 @@ void callbackDispatcher() {
   });
 }
 
-final LocalStorage storage = LocalStorage('nyoko');
-
 // firebase notifications
 // used to pass messages from event handler to the UI
 
@@ -50,6 +48,7 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
 Future<void> main() async {
   // Wrap everything in a single zone
+  final LocalStorage storage = LocalStorage('nyoko');
   runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized();
 
