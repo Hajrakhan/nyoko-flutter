@@ -298,7 +298,7 @@ Widget ratingWidget({int? totalReviews, String? rating}) {
       ),
       const SizedBox(width: 5),
       Text(
-        '${double.parse(rating!).toStringAsFixed(1)} (${totalReviews.toString()})',
+        '${double.parse(rating != 'null' ? rating! : '0').toStringAsFixed(1)} (${totalReviews.toString()})',
         style: const TextStyle(
           fontSize: 12,
           fontFamily: kFontFamily,
