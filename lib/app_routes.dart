@@ -518,7 +518,5 @@ GoRouter routes = GoRouter(
 String? _redirect(BuildContext context) {
   bool? isLoggedIn = Get.find<AuthController>().isLoggedIn;
 
-  return isLoggedIn == true
-      ? null
-      : context.namedLocation(AppRoutes.initialRoute);
+  return isLoggedIn == true ? null : AppRoutes.initialRoute;
 }

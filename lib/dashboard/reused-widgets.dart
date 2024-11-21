@@ -180,8 +180,7 @@ class DashboardReusedWidgets {
                         100) {
                       Get.delete<ProfileController>();
 
-                      GoRouter.of(context)
-                          .push('/${AppRoutes.profileScreenWeb}');
+                      GoRouter.of(context).go('/${AppRoutes.profileScreenWeb}');
                     } else {
                       EasyLoading.show(status: "Loading");
                       Get.delete<ProfileController>();
@@ -195,7 +194,7 @@ class DashboardReusedWidgets {
                       packagesController.resetControllers();
                       EasyLoading.dismiss();
                       profileController.initializeController();
-                      GoRouter.of(context).push('/${AppRoutes.checklistWeb}');
+                      GoRouter.of(context).go('/${AppRoutes.checklistWeb}');
                     }
                   },
                 ),
@@ -214,7 +213,7 @@ class DashboardReusedWidgets {
                         : '0',
                     onTap: () async {
                       GoRouter.of(context)
-                          .push('/${AppRoutes.leaderBoardScreen}');
+                          .go('/${AppRoutes.leaderBoardScreen}');
                       // await PersistentNavBarNavigator.pushNewScreen(context,
                       //     screen: LeaderBoardScreen());
                     },
@@ -237,7 +236,7 @@ class DashboardReusedWidgets {
                     PackagesController packagesController =
                         Get.put(PackagesController());
                     packagesController.getPackages();
-                    GoRouter.of(context).push('/${AppRoutes.packagesScreen}');
+                    GoRouter.of(context).go('/${AppRoutes.packagesScreen}');
                   },
                 ),
               ),
