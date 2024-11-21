@@ -9,6 +9,7 @@ import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-web.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/models/announcement.dart';
 import 'package:nyoko/models/notification.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
@@ -191,7 +192,11 @@ class NotificationController extends GetxController {
             Get.put(BookingDetailController());
         photoshootController.selectedBooking == null;
         await photoshootController.getBookingByIdBe(bookingId);
-        BookingDetailWeb.show(context: context);
+        if (photoshootController.selectedBooking == null) {
+          showSnackBar("Booking not found", false, context);
+        } else {
+          BookingDetailWeb.show(context: context);
+        }
       } else {
         GoRouter.of(context).push(url, extra: {"app": true});
         await getNotifications();

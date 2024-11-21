@@ -37,7 +37,7 @@ class Bookings {
   Future<BookingModel?> getBookingById(id) async {
     try {
       final response =
-          await ApiWrapper.get('/booking/booking/$id', isauthenticated: true);
+          await ApiWrapper.get('/booking/booking/$id/', isauthenticated: true);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
         // BookingModel? bookings;

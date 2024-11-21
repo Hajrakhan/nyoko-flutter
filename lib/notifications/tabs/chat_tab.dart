@@ -91,12 +91,16 @@ class _ChatTabState extends State<ChatTab> {
                               ? false
                               : true,
                       onTap: () {
-                        chats.message!.seen = true;
                         MessagingController messagingController = Get.find();
-                        messagingController.currentChatId.value =
-                            chats.chat!.id;
-                        chatControllerGetx.isSelected.value = index;
-                        messagingController.disconnectFromChat();
+
+                        if (messagingController.currentChatId.value !=
+                            chats.chat!.id) {
+                          chats.message!.seen = true;
+                          messagingController.currentChatId.value =
+                              chats.chat!.id;
+                          chatControllerGetx.isSelected.value = index;
+                          messagingController.disconnectFromChat();
+                        }
                       },
                     )
                   : ChatTile().app(

@@ -89,10 +89,8 @@ class SignupController extends GetxController {
                     {
                       isError.value = false,
                       error.value = "",
-                      GoRouter.of(context).go(
-                        '/${AppRoutes.otpScreen}',
-                        // extra: {"email": emailController.value.text}
-                      )
+                      GoRouter.of(context).go('/${AppRoutes.otpScreen}',
+                          extra: {"email": emailController.value.text})
                       // Navigator.of(context).push(
                       //     MaterialPageRoute(builder: (BuildContext context) {
                       //   return OtpVerificationScreen(
