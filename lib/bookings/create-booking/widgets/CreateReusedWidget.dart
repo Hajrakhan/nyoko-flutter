@@ -183,7 +183,7 @@ class CreateReusedWidget {
                     Obx(
                       () => Expanded(
                         child: GestureDetector(
-                          onTap: () => onTap(),
+                          onTap: onTap,
                           child: Text(
                             createBookingController.location.value == ""
                                 ? 'Select Location'
