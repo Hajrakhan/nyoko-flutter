@@ -172,6 +172,7 @@ class CreateBookingController extends GetxController {
           args.onPressed = () {
             SettingController settingController = Get.find();
             settingController.isSelected.value = 1;
+            photoshootController.selectedIndex.value = 0;
             GoRouter.of(context).go('/${AppRoutes.bookingsWeb}');
           };
           WebReusedWidgets().successMessageBox(context, args);
@@ -329,13 +330,14 @@ class CreateBookingController extends GetxController {
           photoshootController.getBookingsBe();
 
           if (isWeb) {
+            photoshootController.getBookingsBe();
             args.onPressed = () {
-              Navigator.pop(context);
-
               SettingController settingController = Get.find();
               settingController.isSelected.value = 1;
-
-              GoRouter.of(context).go('/${AppRoutes.bookingsWeb}');
+              photoshootController.selectedIndex.value = 0;
+              GoRouter.of(context).pop();
+              GoRouter.of(context).pop();
+              GoRouter.of(context).pop();
             };
             WebReusedWidgets().successMessageBox(context, args);
           } else {

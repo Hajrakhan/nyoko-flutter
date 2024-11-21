@@ -28,7 +28,6 @@ class PhotoshootScreenWeb extends StatelessWidget {
   Widget build(BuildContext context) {
     chatRefreshController = RefreshController(initialRefresh: false);
     double width1 = MediaQuery.of(context).size.width * 0.12;
-    double width2 = MediaQuery.of(context).size.width * 0.64;
 
     return Scaffold(
         resizeToAvoidBottomInset: false,
