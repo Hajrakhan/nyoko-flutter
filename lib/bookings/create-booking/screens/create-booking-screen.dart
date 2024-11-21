@@ -39,7 +39,7 @@ class CreateBookingScreen extends StatelessWidget {
               CreateReusedWidget.divider(),
               CreateReusedWidget.ratingAndPrice(
                   isWeb: false,
-                  price: profile.bookingItems!.first.price!,
+                  price: profile.bookingItems!.last.price!,
                   totalRating: profile.totalRating!,
                   totalReview: profile.totalReviews!),
               CreateReusedWidget.errorSuccess(),

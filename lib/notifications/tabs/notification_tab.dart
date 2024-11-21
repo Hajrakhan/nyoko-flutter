@@ -172,6 +172,11 @@ class NotificationTab extends StatelessWidget {
                     return notificationTile(
                         notificationController.notifications[index], context,
                         () {
+                      if (notificationController.notifications[index].type ==
+                          'approval_request_approved') {
+                        settingController.switchProfile(
+                            context, isWeb ?? false);
+                      }
                       notificationController.onTapNotification(
                           notificationController.notifications[index], context);
                       notificationController.notifications[index].read = true;

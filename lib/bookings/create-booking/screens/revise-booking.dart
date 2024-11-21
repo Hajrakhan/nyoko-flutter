@@ -142,7 +142,7 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
                   left: 20,
                 ),
                 child: Text(
-                    'Starting at ${createBookingController.profileController.photographerProfile.value.bookingItems?.first.price}',
+                    'Starting at ${createBookingController.profileController.photographerProfile.value.bookingItems?.last.price}',
                     style: AppStyles.mediumSemiBoldBody()),
               ),
               const SizedBox(height: 10),
@@ -468,6 +468,8 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
                                               fontWeight: FontWeight.w600,
                                             ),
                                           ))
+                                      .toList()
+                                      .reversed
                                       .toList();
                                 },
                                 items: [
@@ -505,6 +507,8 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
                                                   ),
                                                 ),
                                               ))
+                                          .toList()
+                                          .reversed
                                           .toList() ??
                                       [],
                                 ],
