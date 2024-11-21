@@ -122,7 +122,7 @@ class _MapScreenState extends State<MapScreen> {
                                   y: ((Get.size.height) * 0.70 / 2).floor(),
                                 ),
                               );
-                              if (kIsWeb) {
+                              if (!kIsWeb) {
                                 final List<Placemark> placemarks =
                                     await placemarkFromCoordinates(
                                         latLng.latitude, latLng.longitude);
