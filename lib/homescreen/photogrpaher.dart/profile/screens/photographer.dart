@@ -143,7 +143,7 @@ class PhotographerProfile extends StatelessWidget {
                             padding: const EdgeInsets.symmetric(
                                 horizontal:
                                     AlignmentConstants.horizontalPadding),
-                            child: ProfileWidgets.profileHeading('Packages'),
+                            child: ProfileHeading.app('Packages'),
                           ),
                           profileController.photographerProfile.value
                                   .bookingItems!.isNotEmpty
