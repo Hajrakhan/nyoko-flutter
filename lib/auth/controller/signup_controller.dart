@@ -49,10 +49,12 @@ class SignupController extends GetxController {
         error.value = "";
         otpController.value.text = "";
         resendOTP();
-        Navigator.of(context)
-            .push(MaterialPageRoute(builder: (BuildContext context) {
-          return OtpVerificationScreen(email: emailController.value.text);
-        }));
+        GoRouter.of(context).go('/${AppRoutes.otpScreen}',
+            extra: {"email": emailController.value.text});
+        // Navigator.of(context)
+        //     .push(MaterialPageRoute(builder: (BuildContext context) {
+        //   return OtpVerificationScreen(email: emailController.value.text);
+        // }));
         //resend otp
         resendOTP();
       } else if (value != 200) {
@@ -87,11 +89,13 @@ class SignupController extends GetxController {
                     {
                       isError.value = false,
                       error.value = "",
-                      Navigator.of(context).push(
-                          MaterialPageRoute(builder: (BuildContext context) {
-                        return OtpVerificationScreen(
-                            email: emailController.value.text);
-                      }))
+                      GoRouter.of(context).go('/${AppRoutes.otpScreen}',
+                          extra: {"email": emailController.value.text})
+                      // Navigator.of(context).push(
+                      //     MaterialPageRoute(builder: (BuildContext context) {
+                      //   return OtpVerificationScreen(
+                      //       email: emailController.value.text);
+                      // }))
                     },
                   if (value.statusCode == 400)
                     {

@@ -558,7 +558,7 @@ class DashboardReusedWidgets {
             ),
             onPressed: () {
               if (isWeb) {
-                GoRouter.of(context).push('/${AppRoutes.photoshootsScreenWeb}');
+                GoRouter.of(context).go('/${AppRoutes.bookingsWeb}');
               } else {
                 BottombarController bottombarController = Get.find();
                 bottombarController.onUpdated(1);

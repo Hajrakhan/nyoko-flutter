@@ -41,14 +41,13 @@ class LoginController extends GetxController {
 
   signup(context) {
     reset();
-    GoRouter.of(context).push('/${AppRoutes.signupinviteScreen}');
+    GoRouter.of(context).go('/${AppRoutes.signupinviteScreen}');
   }
 
   forgetPassword(context) {
     reset();
-
     Get.delete<ResetPasswordController>();
-    GoRouter.of(context).push('/${AppRoutes.forgotPassword}');
+    GoRouter.of(context).go('/${AppRoutes.forgotPassword}');
   }
 
   Future<int> login(context, {String? email, String? password}) async {
@@ -84,7 +83,7 @@ class LoginController extends GetxController {
           FlutterUxcam.setUserIdentity(
             loginModel.email,
           );
-        GoRouter.of(context).pushReplacement('/');
+        GoRouter.of(context).pushReplacement(AppRoutes.initialRoute);
         return 200;
       }
       if (status == 401) {

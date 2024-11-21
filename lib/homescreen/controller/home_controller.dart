@@ -94,8 +94,7 @@ class HomeController extends GetxController {
     if (isWeb == true) {
       PhotographerController profileController =
           Get.put(PhotographerController());
-      profileController.getPhotographerProfileById(id);
-      GoRouter.of(context).push('/photographerProfileWeb/${id}/${false}');
+      GoRouter.of(context).go('/photographer-Profile/${id}/${false}');
     } else {
       PersistentNavBarNavigator.pushNewScreen(context,
           screen: PhotographerProfile(

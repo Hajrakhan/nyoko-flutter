@@ -201,7 +201,7 @@ class SignupScreen extends StatelessWidget {
                                           style: AppStyles.linkStyle(),
                                           recognizer: TapGestureRecognizer()
                                             ..onTap = () {
-                                              GoRouter.of(context).push(
+                                              GoRouter.of(context).go(
                                                   '/${AppRoutes.termsAndConditionswithourisgnup}');
                                             }),
                                       const TextSpan(
@@ -211,7 +211,7 @@ class SignupScreen extends StatelessWidget {
                                           style: AppStyles.linkStyle(),
                                           recognizer: TapGestureRecognizer()
                                             ..onTap = () {
-                                              GoRouter.of(context).push(
+                                              GoRouter.of(context).go(
                                                   '/${AppRoutes.privacyPolicyWithourSignup}');
                                             }),
                                       const TextSpan(
@@ -381,7 +381,7 @@ class SignupScreen extends StatelessWidget {
                                   style: AppStyles.linkStyle(),
                                   recognizer: TapGestureRecognizer()
                                     ..onTap = () {
-                                      GoRouter.of(context).pushReplacement(
+                                      GoRouter.of(context).go(
                                           '/${AppRoutes.termsAndConditions}');
                                     }),
                               const TextSpan(
@@ -391,7 +391,7 @@ class SignupScreen extends StatelessWidget {
                                   style: AppStyles.linkStyle(),
                                   recognizer: TapGestureRecognizer()
                                     ..onTap = () {
-                                      GoRouter.of(context).pushReplacement(
+                                      GoRouter.of(context).go(
                                           '/${AppRoutes.privacyPolicyScreen}');
                                     }),
                               const TextSpan(

@@ -75,7 +75,8 @@ class ForgotPasswordScreen extends StatelessWidget {
                       WebbuttonCustom(
                           context: context,
                           title: "Send Reset Link",
-                          onPressed: () => controller.forgetPassword(context)),
+                          onPressed: () =>
+                              controller.forgetPassword(context, true)),
                     ],
                   )),
             )),
@@ -155,7 +156,8 @@ class ForgotPasswordScreen extends StatelessWidget {
                       buttonCustom(
                           context: context,
                           title: AppString.forgotPasswordButton,
-                          onPressed: () => controller.forgetPassword(context)),
+                          onPressed: () =>
+                              controller.forgetPassword(context, false)),
                     ],
                   ),
                 ),

@@ -50,7 +50,7 @@ class SignupInviteController extends GetxController {
       if (value == 200) {
         Get.delete<SignupController>();
         EasyLoading.dismiss();
-        GoRouter.of(context).pushReplacement('/${AppRoutes.signupScreen}');
+        GoRouter.of(context).go('/${AppRoutes.signupScreen}');
       } else {
         EasyLoading.dismiss();
         isError.value = true;

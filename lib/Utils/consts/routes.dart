@@ -1,26 +1,26 @@
 class AppRoutes {
-  static String splash = '/';
-  static String splashScreen = 'splash';
+  static String initialRoute = '/';
   static String loginScreen = 'login';
-  static String signupinviteScreen = 'sign-up-invitation';
-  static String inviteScreen = 'invitation';
-  static String sendinviteScreen = 'invitationsend';
+  static String signupinviteScreen = 'redeem-invitation';
+  static String sendinviteScreen = 'send-invite';
 
-  static String forgotPassword = 'forgotpass';
+  static String forgotPassword = 'forgot-password';
   static String signupScreen = 'signup';
-  static String otpScreen = 'otp-screen';
-  static String resetPasswordScreen = 'resetpass/:code';
-  static String successMessageScreen = 'message';
+  static String otpScreen = 'otp-verification-screen';
+  static String resetPasswordScreen = 'reset-password/:code';
+  static String successMessageScreen = 'success';
+  static const bookingsWeb = 'bookings';
+  static const photoshootsScreen = 'photoshoots';
+
+  static const inboxScreenWeb = 'inbox';
 
   static const messageDetailScreen = 'Messages-screen/:id/:chatId';
   static const messageDetailScreenWeb = 'Messages-screen-web/:id/:chatId';
 
-  static const inboxScreenWeb = 'inbox-screen';
-
   static const bottomBarNew = 'bottombarnew/:selectedIndex';
 
   static const String becomePhotographerScreen = 'become-photographer';
-  static const String becomePhotographerScreenWeb = 'become-photographerWeb';
+  static const String becomePhotographerScreenWeb = 'become-a-photographer';
 
   static const String onBoardAsPhotographerScreen = 'onboard-as-photographer';
 
@@ -42,9 +42,6 @@ class AppRoutes {
 
   static const photographerProfileScreen = 'photographer-profile/:id';
 
-  static const photoshootsScreen = 'photoshoots';
-  static const photoshootsScreenWeb = 'photoshootsWeb';
-
   static const photoshootDetailScreen = 'photoshoot-details/:id';
   static const viewPhotosScreen = 'view-photos-screen';
   static const uploadPhotosScreen = 'upload-screen/:bookingId/:bookingStatus';
@@ -57,21 +54,21 @@ class AppRoutes {
   static const createPackageScreen = 'createPkg';
 
   static const settingsScreen = 'settings';
-  static const accountScreen = 'account';
-  static const accountScreenWeb = 'accountWeb';
+  static const accountScreen = 'account-page';
+  static const accountScreenWeb = 'account';
 
-  static const profileScreen = 'profile';
-  static const profileScreenWeb = 'profileWeb';
-  static const profileScreenPortfolioWeb = 'profileWeb/portfolio';
+  static const profileScreen = 'profile-page';
+  static const profileScreenWeb = 'profile';
+  static const profileScreenPortfolioWeb = 'portfolio';
 
-  static const profileScreenWebId = 'profileWeb/:id';
+  static const profileScreenWebId = 'profile/:id';
 
   static const blockedUsersScreen = 'Blocked-users';
   static const changeCurrencyScreen = 'change_currency';
   static const changeEmailScreen = 'change_email';
   static const changepasswordScreen = 'change_password';
-  static const chatsScreen = 'notifications';
-  static const notificationUser = 'notificationUser';
+  static const chatsScreen = 'notifications-page';
+  static const notificationUser = 'notifications';
 
   static const contactUsScreen = 'contactUs';
   static const feedbackScreen = 'feedback';
@@ -85,15 +82,13 @@ class AppRoutes {
   static const addPaymentScreen = 'add_payment';
 
   static String termsAndConditions = 'TermsAndConditions';
-  static String termsAndConditionswithourisgnup =
-      'TermsAndConditionsWithourSignup';
+  static String termsAndConditionswithourisgnup = 'Terms-And-Conditions';
 
-  static String privacyPolicyScreen = 'privacy-policy';
-  static String privacyPolicyWithourSignup = 'privacy-policy-without-signup';
+  static String privacyPolicyScreen = 'privacyPolicy';
+  static String privacyPolicyWithourSignup = 'privacy-policy';
 
   static const leaderBoardScreen = 'leaderboard';
 
   //web routes
-  static const photographerProfileWeb = 'photographerProfileWeb/:id/:fromChat';
-  static const bookingsWeb = 'bookingsWeb';
+  static const photographerProfileWeb = 'photographer-profile/:id/:fromChat';
 }

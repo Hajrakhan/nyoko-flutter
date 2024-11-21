@@ -51,7 +51,7 @@ class ActionButtons {
                 color: ColorConsts.kHighlightColor,
                 onPressed: () {
                   if (isWeb) {
-                    GoRouter.of(context).push(
+                    GoRouter.of(context).go(
                         '/upload-screen/${photovaultController.folderName!.folder!.split('/')[1]}/${bookingDetailController.bookingStatus}');
                   } else {
                     PersistentNavBarNavigator.pushNewScreen(context,
@@ -103,7 +103,7 @@ class ActionButtons {
             color: ColorConsts.kHighlightColor,
             onPressed: () {
               if (isWeb) {
-                GoRouter.of(context).push('/${AppRoutes.viewPhotosScreen}');
+                GoRouter.of(context).go('/${AppRoutes.viewPhotosScreen}');
               } else {
                 PersistentNavBarNavigator.pushNewScreen(context,
                     screen: ViewPhotosScreen());

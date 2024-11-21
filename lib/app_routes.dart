@@ -54,9 +54,9 @@ import 'package:nyoko/settings/screens/bookmarkeduser-screen.dart';
 import 'package:nyoko/settings/screens/feedback.dart';
 import 'package:nyoko/settings/screens/invite.dart';
 import 'package:nyoko/settings/screens/privacypolicy.dart';
-import 'package:nyoko/settings/screens/settings-screen.dart';
 import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
 import 'package:nyoko/settings/setting-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/splash/no_connection.dart';
 import 'package:nyoko/splash/splash_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
@@ -84,7 +84,7 @@ GoRouter routes = GoRouter(
         (BuildContext context, GoRouterState state, dynamic exception) {},
     routes: [
       GoRoute(
-        path: AppRoutes.splash,
+        path: AppRoutes.initialRoute,
         pageBuilder: (context, GoRouterState state) => MaterialPage<void>(
           key: state.pageKey,
           child: FutureBuilder(
@@ -132,10 +132,6 @@ GoRouter routes = GoRouter(
             ),
           ),
           GoRoute(
-            path: AppRoutes.splashScreen,
-            builder: (context, __) => const SplashScreen(),
-          ),
-          GoRoute(
               path: AppRoutes.homeScreenWeb,
               builder: (_, __) => HomeScreenWeb()),
           GoRoute(
@@ -149,15 +145,10 @@ GoRouter routes = GoRouter(
 
           GoRoute(
               path: AppRoutes.otpScreen,
-              builder: (_, __) => OtpVerificationScreen(
-                    email: __.extra as String,
-                  )),
-          GoRoute(
-              path: AppRoutes.inviteScreen,
               builder: (_, __) {
-                Get.delete<SignupInviteController>();
-
-                return SignupInvitationScreen();
+                Map map = __.extra as Map;
+                String email = map["email"];
+                return OtpVerificationScreen(email: email);
               }),
 
           GoRoute(
@@ -165,8 +156,6 @@ GoRouter routes = GoRouter(
               builder: (_, __) {
                 int? id;
                 int? chatId;
-                String? name;
-                String? avatar;
 
                 id = int.parse(__.pathParameters['id']!);
                 chatId = int.parse(__.pathParameters['chatId']!);
@@ -312,9 +301,7 @@ GoRouter routes = GoRouter(
               builder: (_, __) => BottomBarNew(
                     selectedIndex: 1,
                   )),
-          GoRoute(
-              path: AppRoutes.photoshootsScreenWeb,
-              builder: (_, __) => PhotoshootScreenWeb()),
+
           GoRoute(
               path: AppRoutes.chatsScreen,
               builder: (_, __) => NotificationsScreenPhotographer()),
@@ -472,3 +459,10 @@ GoRouter routes = GoRouter(
         ],
       ),
     ]);
+String? _redirect(BuildContext context) {
+  bool? isLoggedIn = Get.find<AuthController>().isLoggedIn;
+
+  return isLoggedIn == false
+      ? null
+      : context.namedLocation(AppRoutes.initialRoute);
+}

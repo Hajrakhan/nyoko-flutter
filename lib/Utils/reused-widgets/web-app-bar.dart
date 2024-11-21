@@ -76,17 +76,16 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                     actionButton('Bookings', () {
                       PhotoshootController photoshootController = Get.find();
                       photoshootController.getBookingsBe();
-                      GoRouter.of(context).push('/${AppRoutes.bookingsWeb}');
+                      GoRouter.of(context).go('/${AppRoutes.bookingsWeb}');
                     }, 1),
                     actionButton('Notifications', () {
-                      GoRouter.of(context)
-                          .push('/${AppRoutes.notificationUser}');
+                      GoRouter.of(context).go('/${AppRoutes.notificationUser}');
                     }, 2),
                     actionButton('Inbox', () {
                       Get.delete<MessagingController>();
                       Get.delete<ChatControllerGetx>();
 
-                      GoRouter.of(context).push('/${AppRoutes.inboxScreenWeb}');
+                      GoRouter.of(context).go('/${AppRoutes.inboxScreenWeb}');
                     }, 3),
                     Theme(
                       data: Theme.of(context).copyWith(
@@ -122,7 +121,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                     Get.delete<ProfileController>();
 
                                     GoRouter.of(context)
-                                        .push('/${AppRoutes.profileScreenWeb}');
+                                        .go('/${AppRoutes.profileScreenWeb}');
                                   }),
                               const PopupMenuDivider(),
                               popupMenuItem(
@@ -132,7 +131,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                     Get.delete<AccountController>();
 
                                     GoRouter.of(context)
-                                        .push('/${AppRoutes.accountScreenWeb}');
+                                        .go('/${AppRoutes.accountScreenWeb}');
                                   }),
                               const PopupMenuDivider(),
                               AuthController().isVerifiedPhotographer
@@ -141,14 +140,14 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                       iconPath: AppIcons.packagesIcon,
                                       onPressed: () {
                                         Get.put(PackagesController());
-                                        GoRouter.of(context).push(
-                                            '/${AppRoutes.packagesScreen}');
+                                        GoRouter.of(context)
+                                            .go('/${AppRoutes.packagesScreen}');
                                       })
                                   : popupMenuItem(
                                       text: 'Saved Photographers',
                                       icon: Icons.favorite,
                                       onPressed: () {
-                                        GoRouter.of(context).push(
+                                        GoRouter.of(context).go(
                                             '/${AppRoutes.bookmarkedUserScreen}');
                                       }),
                               const PopupMenuDivider(),
@@ -158,7 +157,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                     iconPath: AppIcons.calenderIcon,
                                     onPressed: () {
                                       GoRouter.of(context)
-                                          .push('/${AppRoutes.calenderScreen}');
+                                          .go('/${AppRoutes.calenderScreen}');
                                     }),
                               if (AuthController().isVerifiedPhotographer)
                                 const PopupMenuDivider(),
@@ -168,7 +167,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                   onPressed: () {
                                     settingController.clearFeilds();
                                     GoRouter.of(context)
-                                        .push('/${AppRoutes.feedbackScreen}');
+                                        .go('/${AppRoutes.feedbackScreen}');
                                   }),
                               const PopupMenuDivider(),
                               popupMenuItem(
@@ -177,14 +176,14 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                   onPressed: () {
                                     settingController.clearFeilds();
                                     GoRouter.of(context)
-                                        .push('/${AppRoutes.sendinviteScreen}');
+                                        .go('/${AppRoutes.sendinviteScreen}');
                                   }),
                               const PopupMenuDivider(),
                               popupMenuItem(
                                   text: 'Privacy Policy',
                                   iconPath: AppIcons.privacyPolicyIcon,
                                   onPressed: () {
-                                    GoRouter.of(context).replace(
+                                    GoRouter.of(context).go(
                                         '/${AppRoutes.privacyPolicyScreen}');
                                   }),
                               const PopupMenuDivider(),
@@ -192,8 +191,8 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                   text: 'Terms and conditions',
                                   iconPath: AppIcons.termsandconditionsIcon,
                                   onPressed: () {
-                                    GoRouter.of(context).replace(
-                                        '/${AppRoutes.termsAndConditions}');
+                                    GoRouter.of(context)
+                                        .go('/${AppRoutes.termsAndConditions}');
                                   }),
                               const PopupMenuDivider(),
                               popupMenuItem(
@@ -278,7 +277,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                         });
                   } else {
                     GoRouter.of(context)
-                        .push('/${AppRoutes.onBoardAsPhotographerScreen}');
+                        .go('/${AppRoutes.onBoardAsPhotographerScreen}');
                   }
                 },
                 style: ElevatedButton.styleFrom(
@@ -426,8 +425,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   Widget switchAccount(context, text) => ElevatedButton(
         onPressed: () {
-          GoRouter.of(context)
-              .push('/${AppRoutes.onBoardAsPhotographerScreen}');
+          GoRouter.of(context).go('/${AppRoutes.onBoardAsPhotographerScreen}');
         },
         style: ElevatedButton.styleFrom(
           backgroundColor: const Color.fromARGB(255, 53, 50, 50),
