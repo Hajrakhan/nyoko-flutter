@@ -39,6 +39,12 @@ Future<void> main() async {
   final LocalStorage storage = LocalStorage('nyoko');
   runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized();
+    await storage.ready;
+    AuthController authController = Get.put(AuthController());
+    print('inside main');
+
+    await authController.tryAutoLogin();
+    print('inside main+${authController.isLoggedIn}');
 
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
