@@ -307,7 +307,6 @@ class UploadManagerScreen extends StatelessWidget {
     String updatedUrl = image.replaceFirst(
         "https://www.dropbox.com", "http://dl.dropboxusercontent.com");
 
-    print(updatedUrl);
     return CachedNetworkImage(
       imageUrl: updatedUrl,
       placeholder: (context, url) => Shimmer.fromColors(
