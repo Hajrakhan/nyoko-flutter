@@ -289,6 +289,28 @@ class ProfileShow extends StatelessWidget {
   }
 }
 
+Widget ratingWidget({int? totalReviews, String? rating}) {
+  return Row(
+    children: [
+      const Icon(
+        Icons.star_rounded,
+        size: 16,
+        color: ColorConsts.kPendingButtonColor,
+      ),
+      const SizedBox(width: 5),
+      Text(
+        '${double.parse(rating != 'null' ? rating! : '0').toStringAsFixed(1)} (${totalReviews.toString()})',
+        style: const TextStyle(
+          fontSize: 12,
+          fontFamily: kFontFamily,
+          color: ColorConsts.kHeadingsAndLogosColor,
+          fontWeight: FontWeight.w400,
+        ),
+      ),
+    ],
+  );
+}
+
 class PortfolioScroll extends StatefulWidget {
   PortfolioScroll({super.key, this.portflio});
   List<PortfolioModel>? portflio;

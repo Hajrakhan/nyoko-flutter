@@ -27,8 +27,6 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 const fetchBackground = "fetchBackground";
 // Mandatory if the App is obfuscated or using Flutter 3.1+
 
-final LocalStorage storage = LocalStorage('nyoko');
-
 // firebase notifications
 // used to pass messages from event handler to the UI
 
@@ -38,6 +36,7 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
 Future<void> main() async {
   // Wrap everything in a single zone
+  final LocalStorage storage = LocalStorage('nyoko');
   runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized();
 

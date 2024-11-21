@@ -49,131 +49,136 @@ class PhotographerProfile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    photographerController.getPhotographerProfileById(id);
-    return Obx(() => photographerController.loading.value == true
-        ? shimmerEffect(context)
-        : Scaffold(
-            backgroundColor: ColorConsts.kBackgroundColor,
-            appBar: AppBar(
-              automaticallyImplyLeading: false,
-              backgroundColor: Colors.transparent,
-              elevation: 20,
-              actions: [
-                if (!photographerController.isMe(id))
-                  IconButton(
-                      onPressed: () => {
-                            _showBottomSheet(
-                                photographerController
-                                    .photographerProfile.value,
-                                context)
-                          },
-                      icon: const Icon(Icons.more_vert)),
-              ],
-              leading: IconButton(
-                icon: const Icon(Icons.arrow_back_ios_new),
-                onPressed: () {
-                  Navigator.pop(context);
-                },
+    PhotographerController profileController =
+        Get.put(PhotographerController());
+    return FutureBuilder(
+        future: profileController.getPhotographerProfileById(id),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return shimmerEffect(context);
+          }
+          return Obx(() => Scaffold(
+              backgroundColor: ColorConsts.kBackgroundColor,
+              appBar: AppBar(
+                automaticallyImplyLeading: false,
+                backgroundColor: Colors.transparent,
+                elevation: 20,
+                actions: [
+                  if (!profileController.isMe(id))
+                    IconButton(
+                        onPressed: () => {
+                              _showBottomSheet(
+                                  profileController.photographerProfile.value,
+                                  context)
+                            },
+                        icon: const Icon(Icons.more_vert)),
+                ],
+                leading: IconButton(
+                  icon: const Icon(Icons.arrow_back_ios_new),
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                ),
               ),
-            ),
-            body: SingleChildScrollView(
-                child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                  Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: AlignmentConstants.horizontalPadding),
-                      child: photographerController.loading.value == true
-                          ? Shimmer.fromColors(
-                              baseColor: Colors.grey,
-                              highlightColor: Colors.white,
-                              child: Container(
-                                height: 330,
-                                width: MediaQuery.of(context).size.width * 0.9,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(12),
-                                  color: ColorConsts.kCardsColor,
-                                ),
-                              ),
-                            )
-                          : ImagesSlider(
-                              portfolio: photographerController
-                                  .photographerProfile.value)),
-                  const SizedBox(
-                    height: 40,
-                  ),
-                  Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: AlignmentConstants.horizontalPadding),
-                      child: header(
-                          photographerController.photographerProfile.value,
-                          context)),
-                  photographerController.photographerProfile.value.about == null
-                      ? const SizedBox()
-                      : Padding(
-                          padding: const EdgeInsets.only(
-                              left: AlignmentConstants.horizontalPadding,
-                              right: AlignmentConstants.horizontalPadding,
-                              top: 20),
-                          child: ProfileWidgets.about(photographerController
-                              .photographerProfile.value.about!)),
-                  const SizedBox(height: 20),
-                  if (photographerController
-                              .photographerProfile.value.dataVerified ==
-                          true &&
-                      photographerController
-                          .photographerProfile.value.bookingItems!.isNotEmpty)
-                    Column(
+              body: SingleChildScrollView(
+                  child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Padding(
+                    Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: AlignmentConstants.horizontalPadding),
+                        child: profileController.loading.value == true
+                            ? Shimmer.fromColors(
+                                baseColor: Colors.grey,
+                                highlightColor: Colors.white,
+                                child: Container(
+                                  height: 330,
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.9,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(12),
+                                    color: ColorConsts.kCardsColor,
+                                  ),
+                                ),
+                              )
+                            : ImagesSlider(
+                                portfolio: profileController
+                                    .photographerProfile.value)),
+                    const SizedBox(
+                      height: 40,
+                    ),
+                    Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: AlignmentConstants.horizontalPadding),
+                        child: header(
+                            profileController.photographerProfile.value,
+                            context)),
+                    profileController.photographerProfile.value.about == null
+                        ? const SizedBox()
+                        : Padding(
+                            padding: const EdgeInsets.only(
+                                left: AlignmentConstants.horizontalPadding,
+                                right: AlignmentConstants.horizontalPadding,
+                                top: 20),
+                            child: ProfileWidgets.about(profileController
+                                .photographerProfile.value.about!)),
+                    const SizedBox(height: 20),
+                    if (profileController
+                                .photographerProfile.value.dataVerified ==
+                            true &&
+                        profileController
+                            .photographerProfile.value.bookingItems!.isNotEmpty)
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal:
+                                      AlignmentConstants.horizontalPadding),
+                              child: requestABooking(
+                                  profileController.photographerProfile.value,
+                                  context)),
+                          const SizedBox(height: 20),
+                          Padding(
                             padding: const EdgeInsets.symmetric(
                                 horizontal:
                                     AlignmentConstants.horizontalPadding),
-                            child: requestABooking(
-                                photographerController
-                                    .photographerProfile.value,
-                                context)),
-                        const SizedBox(height: 20),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: AlignmentConstants.horizontalPadding),
-                          child: ProfileHeading.app('Packages'),
-                        ),
-                        photographerController.photographerProfile.value
-                                .bookingItems!.isNotEmpty
-                            ? Padding(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal:
-                                        AlignmentConstants.horizontalPadding -
-                                            5),
-                                child: PackagesSlider(
-                                  photographerFullProfile:
-                                      photographerController
-                                          .photographerProfile.value,
-                                ),
-                              )
-                            : const Center(
-                                child: Text(
-                                  'This photographer has no packages',
-                                  style: TextStyle(
-                                    fontSize: 15,
-                                    color: ColorConsts.kBodyTextColor,
-                                    fontFamily: kFontFamily,
-                                    fontWeight: FontWeight.w600,
+                            child: ProfileWidgets.profileHeading('Packages'),
+                          ),
+                          profileController.photographerProfile.value
+                                  .bookingItems!.isNotEmpty
+                              ? Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal:
+                                          AlignmentConstants.horizontalPadding -
+                                              5),
+                                  child: PackagesSlider(
+                                    photographerFullProfile: profileController
+                                        .photographerProfile.value,
+                                  ),
+                                )
+                              : const Center(
+                                  child: Text(
+                                    'This photographer has no packages',
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      color: ColorConsts.kBodyTextColor,
+                                      fontFamily: kFontFamily,
+                                      fontWeight: FontWeight.w600,
+                                    ),
                                   ),
                                 ),
-                              ),
-                      ],
-                    ),
-                  Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: AlignmentConstants.horizontalPadding),
-                      child: ReviewSectionWidget(
-                          photographerProfile: photographerController
-                              .photographerProfile.value)),
-                  const SizedBox(height: 20),
-                ]))));
+                        ],
+                      ),
+                    Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: AlignmentConstants.horizontalPadding),
+                        child: ReviewSectionWidget(
+                            photographerProfile:
+                                profileController.photographerProfile.value)),
+                    const SizedBox(height: 20),
+                  ]))));
+        });
   }
 
   Widget header(PhotographerFullProfile profile, context) => Row(

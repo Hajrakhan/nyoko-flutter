@@ -10,6 +10,7 @@ import 'package:nyoko/common.dart';
 import 'package:nyoko/models/notification.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/notifications/widgets/nothing-found.dart';
+import 'package:nyoko/settings/setting-controller.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class NotificationTab extends StatelessWidget {
@@ -18,6 +19,7 @@ class NotificationTab extends StatelessWidget {
   final RefreshController notificationRefreshController =
       RefreshController(initialRefresh: false);
   final NotificationController notificationController = Get.find();
+  final SettingController settingController = Get.find();
   final yourScrollController = ScrollController();
 
   @override

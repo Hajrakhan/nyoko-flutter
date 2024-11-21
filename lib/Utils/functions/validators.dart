@@ -40,15 +40,17 @@ class Validators {
   static String? fullNameValidation(String? value) {
     // Remove leading and trailing spaces and print the value
     String trimmedValue = value!.trim();
-    print(trimmedValue.replaceAll(" ", ""));
 
     // Check if the input is empty
     if (trimmedValue.isEmpty) {
       return 'Please add your name';
     }
-
-    // Check if the input has exactly two words
-    if (trimmedValue.split(' ').length != 2) {
+    //30 char limit
+    if (trimmedValue.length > 40) {
+      return 'Name is too long';
+    }
+    // Check if the input has at least two words
+    if (trimmedValue.split(' ').length < 2) {
       return 'Please add your full name';
     }
 
