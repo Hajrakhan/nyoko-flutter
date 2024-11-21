@@ -37,53 +37,84 @@ class _ChatTabState extends State<ChatTab> {
           chatControllerGetx.pagingController.refresh();
           chatRefreshController.refreshCompleted();
         },
-        child: Obx(() => chatControllerGetx.chats.isEmpty
-            ? Container(
+        child: Obx(() => PagedListView<int, ChatModel>(
+            pagingController: chatControllerGetx.pagingController.value,
+            padding: const EdgeInsets.only(top: 0),
+            builderDelegate: PagedChildBuilderDelegate<ChatModel>(
+                noItemsFoundIndicatorBuilder: (context) {
+              return Container(
                 alignment: Alignment.topCenter,
                 padding: const EdgeInsets.only(top: 20, bottom: 140),
                 child: nothingFound(
                     'You don\'t have any new messages yet, but when you do, you\'ll see them here',
                     widget.isWeb!,
                     context),
-              )
-            : PagedListView<int, ChatModel>(
-                pagingController: chatControllerGetx.pagingController.value,
-                padding: const EdgeInsets.only(top: 0),
-                builderDelegate: PagedChildBuilderDelegate<ChatModel>(
-                    noItemsFoundIndicatorBuilder: (context) {
-                  return Container(
-                    alignment: Alignment.topCenter,
-                    padding: const EdgeInsets.only(top: 20, bottom: 140),
-                    child: nothingFound(
-                        'You don\'t have any new messages yet, but when you do, you\'ll see them here',
-                        widget.isWeb!,
-                        context),
-                  );
-                }, firstPageProgressIndicatorBuilder: (context) {
-                  return chatLazyLoading();
-                }, firstPageErrorIndicatorBuilder: (context) {
-                  return chatLazyLoading();
-                }, itemBuilder: (context, chats, index) {
-                  return widget.isWeb == true
-                      ? ChatTile().web(
-                          index: index,
-                          isSelected:
-                              chatControllerGetx.isSelected.value == index
-                                  ? true
-                                  : false,
-                          image: isPhotographer
-                              ? chats.chat?.userId?.profilePhoto
-                              : chats.chat?.photographerId?.profilePhoto,
-                          title: isPhotographer
-                              ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
-                              : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
-                          time: timeAgo(chats.message?.created),
-                          context: context,
-                          subtitle: chats.message!.type == 'text'
+              );
+            }, firstPageProgressIndicatorBuilder: (context) {
+              return chatLazyLoading();
+            }, firstPageErrorIndicatorBuilder: (context) {
+              return chatLazyLoading();
+            }, itemBuilder: (context, chats, index) {
+              return widget.isWeb == true
+                  ? ChatTile().web(
+                      index: index,
+                      isSelected: chatControllerGetx.isSelected.value == index
+                          ? true
+                          : false,
+                      image: isPhotographer
+                          ? chats.chat?.userId?.profilePhoto
+                          : chats.chat?.photographerId?.profilePhoto,
+                      title: isPhotographer
+                          ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
+                          : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
+                      time: timeAgo(chats.message?.created),
+                      context: context,
+                      subtitle: chats.message!.type == 'text'
+                          ? chats.message?.message
+                          : messageTypeBookings.contains(chats.message!.type)
+                              ? chats.message!.bookingModel!.about ?? ""
+                              : messageImageTypes.contains(chats.message!.type)
+                                  ? "Photo"
+                                  : messageDocTypes
+                                          .contains(chats.message!.type)
+                                      ? "File"
+                                      : "Location",
+                      isSeen: isPhotographer
+                          ? (chats.message?.seen == false &&
+                                  chats.message?.userId!.id !=
+                                      chats.chat?.photographerId!.id)
+                              ? false
+                              : true
+                          : (chats.message?.seen == false &&
+                                  chats.message?.userId!.id !=
+                                      chats.chat?.userId!.id)
+                              ? false
+                              : true,
+                      onTap: () {
+                        chats.message!.seen = true;
+                        MessagingController messagingController = Get.find();
+                        messagingController.currentChatId.value =
+                            chats.chat!.id;
+                        chatControllerGetx.isSelected.value = index;
+                        messagingController.disconnectFromChat();
+                      },
+                    )
+                  : ChatTile().app(
+                      image: isPhotographer
+                          ? chats.chat?.userId?.profilePhoto
+                          : chats.chat?.photographerId?.profilePhoto,
+                      title: isPhotographer
+                          ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
+                          : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
+                      time: timeAgo(chats.message?.created),
+                      context: context,
+                      subtitle:
+                          // chats.message!.type,
+                          chats.message!.type == 'text'
                               ? chats.message?.message
                               : messageTypeBookings
                                       .contains(chats.message!.type)
-                                  ? chats.message!.bookingModel!.about ?? ""
+                                  ? chats.message!.bookingModel!.about!
                                   : messageImageTypes
                                           .contains(chats.message!.type)
                                       ? "Photo"
@@ -91,88 +122,43 @@ class _ChatTabState extends State<ChatTab> {
                                               .contains(chats.message!.type)
                                           ? "File"
                                           : "Location",
-                          isSeen: isPhotographer
-                              ? (chats.message?.seen == false &&
-                                      chats.message?.userId!.id !=
-                                          chats.chat?.photographerId!.id)
-                                  ? false
-                                  : true
-                              : (chats.message?.seen == false &&
-                                      chats.message?.userId!.id !=
-                                          chats.chat?.userId!.id)
-                                  ? false
-                                  : true,
-                          onTap: () {
-                            chats.message!.seen = true;
-                            MessagingController messagingController =
-                                Get.find();
-                            messagingController.currentChatId.value =
-                                chats.chat!.id;
-                            chatControllerGetx.isSelected.value = index;
-                            messagingController.disconnectFromChat();
-                          },
-                        )
-                      : ChatTile().app(
-                          image: isPhotographer
-                              ? chats.chat?.userId?.profilePhoto
-                              : chats.chat?.photographerId?.profilePhoto,
-                          title: isPhotographer
-                              ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
-                              : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
-                          time: timeAgo(chats.message?.created),
-                          context: context,
-                          subtitle:
-                              // chats.message!.type,
-                              chats.message!.type == 'text'
-                                  ? chats.message?.message
-                                  : messageTypeBookings
-                                          .contains(chats.message!.type)
-                                      ? chats.message!.bookingModel!.about!
-                                      : messageImageTypes
-                                              .contains(chats.message!.type)
-                                          ? "Photo"
-                                          : messageDocTypes
-                                                  .contains(chats.message!.type)
-                                              ? "File"
-                                              : "Location",
-                          isSeen: isPhotographer
-                              ? (chats.message?.seen == false &&
-                                      chats.message?.userId!.id !=
-                                          chats.chat?.photographerId!.id)
-                                  ? false
-                                  : true
-                              : (chats.message?.seen == false &&
-                                      chats.message?.userId!.id !=
-                                          chats.chat?.userId!.id)
-                                  ? false
-                                  : true,
-                          onTap: () {
-                            int? id = 0;
-                            if (isPhotographer) {
-                              id = chats.chat!.userId!.id;
-                            } else {
-                              id = chats.chat!.photographerId!.id;
-                            }
-                            setState(() {
-                              chats.message!.seen = true;
-                            });
-                            PersistentNavBarNavigator.pushNewScreen(context,
-                                // withNavBar: false,
-                                screen: MessagingScreen(
-                                  id: isPhotographer
-                                      ? chats.chat!.userId!.id!
-                                      : chats.chat!.photographerId!.id!,
-                                  chatId: chats.chat!.id,
-                                  name: isPhotographer
-                                      ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
-                                      : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
-                                  avatar: isPhotographer
-                                      ? chats.chat?.userId?.profilePhoto
-                                      : chats
-                                          .chat?.photographerId?.profilePhoto,
-                                ));
-                          });
-                }))));
+                      isSeen: isPhotographer
+                          ? (chats.message?.seen == false &&
+                                  chats.message?.userId!.id !=
+                                      chats.chat?.photographerId!.id)
+                              ? false
+                              : true
+                          : (chats.message?.seen == false &&
+                                  chats.message?.userId!.id !=
+                                      chats.chat?.userId!.id)
+                              ? false
+                              : true,
+                      onTap: () {
+                        int? id = 0;
+                        if (isPhotographer) {
+                          id = chats.chat!.userId!.id;
+                        } else {
+                          id = chats.chat!.photographerId!.id;
+                        }
+                        setState(() {
+                          chats.message!.seen = true;
+                        });
+                        PersistentNavBarNavigator.pushNewScreen(context,
+                            // withNavBar: false,
+                            screen: MessagingScreen(
+                              id: isPhotographer
+                                  ? chats.chat!.userId!.id!
+                                  : chats.chat!.photographerId!.id!,
+                              chatId: chats.chat!.id,
+                              name: isPhotographer
+                                  ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
+                                  : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
+                              avatar: isPhotographer
+                                  ? chats.chat?.userId?.profilePhoto
+                                  : chats.chat?.photographerId?.profilePhoto,
+                            ));
+                      });
+            }))));
   }
 }
 

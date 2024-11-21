@@ -49,9 +49,12 @@ class ChatControllerGetx extends GetxController {
     try {
       List<ChatModel> newItems =
           await ChatController.getChats(pageKey, _pageSize);
+
       if (pageKey == 0) {
         isSelected.value = 0;
-        chat.value = newItems[0];
+        if (newItems.isNotEmpty) {
+          chat.value = newItems[0];
+        }
       }
       List<ChatModel> filteredNewItems = newItems;
       if (pagingController.value.itemList != null) {

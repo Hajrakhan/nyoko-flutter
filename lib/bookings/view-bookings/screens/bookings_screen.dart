@@ -50,15 +50,6 @@ class PhotoshootScreen extends StatelessWidget {
               flex: 9,
               child: Obx(
                 () => ContainedTabBarView(
-                  //       onChange: (int index) {
-                  //         if (index == 0) {
-                  //           controller.getPendingBookingsAndSet();
-                  //         } else if (index == 1) {
-                  //           controller.getPastBookingsAndSet();
-                  //         } else if (index == 2) {
-                  //           controller.getCancelledBookingsAndSet();
-                  //         }
-                  //       },
                   tabs: tabList,
                   tabBarProperties: TabBarPropertiesGet.app,
                   views: [

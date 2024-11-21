@@ -61,26 +61,29 @@ class PhotographerProfileWeb extends StatelessWidget {
   Widget build(BuildContext context) {
     double width1 = MediaQuery.of(context).size.width * 0.38;
     double width2 = MediaQuery.of(context).size.width * 0.38;
-    return FutureBuilder(
-        future: profileController.getPhotographerProfileById(id),
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: AlignmentConstants.getHorizontalPaddingWeb(context),
-              ),
-              child: shimmerLoading(width1, width2, context),
-            );
-          }
-          return Scaffold(
-              resizeToAvoidBottomInset: false,
-              extendBodyBehindAppBar: true,
-              extendBody: true,
-              body: LayoutBuilder(builder: (context, constraints) {
-                if (constraints.maxWidth > 600) {
-                  return Scaffold(
-                    appBar: MyAppBar(),
-                    body: Obx(() => profileController.loading.value == true
+
+    return Scaffold(
+        resizeToAvoidBottomInset: false,
+        extendBodyBehindAppBar: true,
+        extendBody: true,
+        body: LayoutBuilder(builder: (context, constraints) {
+          if (constraints.maxWidth > 600) {
+            return Scaffold(
+              appBar: MyAppBar(),
+              body: FutureBuilder(
+                  future: profileController.getPhotographerProfileById(id),
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal:
+                              AlignmentConstants.getHorizontalPaddingWeb(
+                                  context),
+                        ),
+                        child: shimmerLoading(width1, width2, context),
+                      );
+                    }
+                    return Obx(() => profileController.loading.value == true
                         ? Padding(
                             padding: EdgeInsets.symmetric(
                               horizontal:
@@ -248,14 +251,14 @@ class PhotographerProfileWeb extends StatelessWidget {
                                           ],
                                         )),
                             ),
-                          )),
-                  );
-                } else {
-                  // Use a narrower layout for smaller screens
-                  return BottomBarNew();
-                }
-              }));
-        });
+                          ));
+                  }),
+            );
+          } else {
+            // Use a narrower layout for smaller screens
+            return BottomBarNew();
+          }
+        }));
   }
 
   Widget profileDetailSection(context) {
