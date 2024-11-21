@@ -89,7 +89,7 @@ class _MapScreenState extends State<MapScreen> {
                           myLocationEnabled: false,
                           myLocationButtonEnabled: false,
                           buildingsEnabled: false,
-                          scrollGesturesEnabled: true,
+                          scrollGesturesEnabled: kIsWeb ? false : true,
                           zoomControlsEnabled: false,
                           zoomGesturesEnabled: true,
                           cameraTargetBounds: CameraTargetBounds.unbounded,

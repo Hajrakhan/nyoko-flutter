@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/bookmark.dart';
 import 'package:nyoko/models/user.dart';
-import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
@@ -94,11 +94,15 @@ class HomeController extends GetxController {
     if (isWeb == true) {
       GoRouter.of(context).go('/photographer-Profile/${id}/${false}');
     } else {
-      PersistentNavBarNavigator.pushNewScreen(context,
-          screen: PhotographerProfile(
-            fromChat: false,
-            id: id,
-          ));
+      PersistentNavBarNavigator.pushNewScreenWithRouteSettings(
+        context,
+        screen: PhotographerProfile(
+          fromChat: false,
+          id: id,
+        ),
+        settings:
+            const RouteSettings(name: AppRoutes.photographerProfileScreen),
+      );
     }
   }
 

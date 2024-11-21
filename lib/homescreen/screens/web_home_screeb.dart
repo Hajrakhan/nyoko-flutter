@@ -5,6 +5,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
+import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/homescreen/widgets/photographer_card_web.dart';
 import 'package:nyoko/homescreen/widgets/search_photographer.dart';
 import 'package:nyoko/homescreen/widgets/user-lazy-loading.dart';
@@ -21,13 +22,38 @@ class HomeScreenWeb extends StatefulWidget {
 
 class _HomeScreenWebState extends State<HomeScreenWeb> {
   HomeController controller = Get.find();
+  int pageSize = 5;
 
+  Rx<PagingController<int, SearchedUserModel>> pagingController1 =
+      Rx(PagingController(firstPageKey: 0));
   final yourScrollController = ScrollController();
 
   @override
   void initState() {
-    controller.pagingController1.value.refresh();
+    pagingController1.value.addPageRequestListener((pageKey) {
+      getPaginatedPhotographers(
+        pageKey,
+      );
+    });
     super.initState();
+  }
+
+  Future<void> getPaginatedPhotographers(int pageKey) async {
+    try {
+      List<SearchedUserModel> newItems = await SearchData()
+          .searchUser('Qatar', pageKey: pageKey, pageSize: pageSize);
+      List<SearchedUserModel> filteredNewItems = newItems;
+
+      final isLastPage = filteredNewItems.length < pageSize;
+      if (isLastPage) {
+        pagingController1.value.appendLastPage(filteredNewItems);
+      } else {
+        final nextPageKey = pageKey + filteredNewItems.length;
+        pagingController1.value.appendPage(filteredNewItems, nextPageKey);
+      }
+    } catch (error) {
+      pagingController1.value.error = error;
+    }
   }
 
   @override
@@ -121,7 +147,7 @@ class _HomeScreenWebState extends State<HomeScreenWeb> {
           thickness: 10,
           trackVisibility: true,
           child: PagedGridView<int, SearchedUserModel>(
-              pagingController: controller.pagingController1.value,
+              pagingController: pagingController1.value,
               scrollController: yourScrollController,
               padding: const EdgeInsets.symmetric(
                 vertical: 10.0,
@@ -150,14 +176,14 @@ class _HomeScreenWebState extends State<HomeScreenWeb> {
                     child: PhotographerCardWeb(
                       onBookmark: () async {
                         bool? isBookmarked = await controller.bookmarkUser(
-                            controller.pagingController1.value.itemList![index]
-                                .photographer!.id);
+                            pagingController1
+                                .value.itemList![index].photographer!.id);
                         if (isBookmarked == true) {
                           searched.isBookmarked = !searched.isBookmarked!;
-                          controller.pagingController1.refresh();
+                          pagingController1.refresh();
                         }
                       },
-                      user: controller.pagingController1.value.itemList![index],
+                      user: pagingController1.value.itemList![index],
                     ));
               })),
         ),

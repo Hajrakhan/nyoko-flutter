@@ -68,12 +68,14 @@ class BookingDetailWidgets {
                       HomeController().openPhotographerProfile(
                           context, bookingDetailController.userId!, true);
                     } else {
-                      PersistentNavBarNavigator.pushNewScreen(context,
-                          withNavBar: true,
-                          screen: PhotographerProfile(
-                            id: bookingDetailController.userId!,
-                            fromChat: true,
-                          ));
+                      PersistentNavBarNavigator.pushNewScreen(
+                        context,
+                        withNavBar: true,
+                        screen: PhotographerProfile(
+                          id: bookingDetailController.userId!,
+                          fromChat: true,
+                        ),
+                      );
                     }
                   },
                   child: CircleAvatar(

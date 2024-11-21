@@ -23,10 +23,8 @@ class BookMarkedUserScreen extends StatelessWidget {
     homeController.getBookMarkedPhotographers();
     return LayoutBuilder(builder: (context, constraints) {
       if (constraints.maxWidth > 600) {
-        // Use a wider layout for larger screens
         return web(context);
       } else {
-        // Use a narrower layout for smaller screens
         return app(context);
       }
     });
@@ -124,6 +122,7 @@ class BookMarkedUserScreen extends StatelessWidget {
                                             homeController
                                                 .pagingController1.value
                                                 .refresh();
+
                                             homeController.bookmarkedUsers
                                                 .removeAt(index);
 

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io' show Platform;
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -135,7 +136,7 @@ class CreateBookingWidgets {
                               myLocationEnabled: false,
                               myLocationButtonEnabled: false,
                               buildingsEnabled: false,
-                              scrollGesturesEnabled: true,
+                              scrollGesturesEnabled: kIsWeb ? false : true,
                               zoomControlsEnabled: false,
                               zoomGesturesEnabled: true,
                               cameraTargetBounds: CameraTargetBounds.unbounded,
