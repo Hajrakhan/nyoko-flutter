@@ -43,17 +43,21 @@ class Auth {
             print(e);
           }
         } else {
-          String deviceToken =
-              await FirebaseMessaging.instance.getToken() ?? '';
-          if (deviceToken.isNotEmpty) {
-            await ApiWrapper.post(
-              '/user/add/device/token/',
-              body: {
-                'device_token': deviceToken,
-              },
-              isauthenticated: true,
-            );
-            storage.setItem('device_token', deviceToken);
+          try {
+            String deviceToken =
+                await FirebaseMessaging.instance.getToken() ?? '';
+            if (deviceToken.isNotEmpty) {
+              await ApiWrapper.post(
+                '/user/add/device/token/',
+                body: {
+                  'device_token': deviceToken,
+                },
+                isauthenticated: true,
+              );
+              storage.setItem('device_token', deviceToken);
+            }
+          } catch (e) {
+            print(e);
           }
         }
 
