@@ -41,10 +41,13 @@ Future<void> main() async {
     WidgetsFlutterBinding.ensureInitialized();
     await storage.ready;
     AuthController authController = Get.put(AuthController());
-// /    print('inside main');
-
-    await authController.tryAutoLogin();
-    // print('inside main+${authController.isLoggedIn}');
+    print('inside main');
+    try {
+      await authController.tryAutoLogin();
+    } catch (e) {
+      print(e);
+    }
+    print('inside main+${authController.isLoggedIn}');
 
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,

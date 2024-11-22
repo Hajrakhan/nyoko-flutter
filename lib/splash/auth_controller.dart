@@ -14,7 +14,6 @@ class AuthController extends GetxController {
       isLoggedIn = true;
       return true;
     } else {
-      //refresh token
       int response = await Auth.refreshToken();
       if (response == 200) {
         isLoggedIn = true;
