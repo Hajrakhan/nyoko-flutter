@@ -9,6 +9,7 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/app_routes.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
@@ -202,8 +203,8 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                     AuthController().logout().then(
                                           (value) => {
                                             Notifications.disconnect(),
-                                            Navigator.of(context).popUntil(
-                                                (route) => route.isFirst),
+                                            // Navigator.of(context).popUntil(
+                                            //     (route) => route.isFirst),
                                             Get.delete<LoginController>(),
                                             Get.delete<PhotoshootController>(),
                                             Get.delete<
@@ -217,9 +218,9 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                             Get.delete<MessagingController>(),
                                             settingController.isSelected.value =
                                                 0,
-                                            GoRouter.of(context)
-                                                .pushReplacement(
-                                                    '/${AppRoutes.loginScreen}')
+                                            // clearAndNavigate(
+                                            //     AppRoutes.initialRoute),
+                                            GoRouter.of(context).go('/')
                                           },
                                         );
                                   }),
@@ -406,15 +407,11 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           alignment: Alignment.centerLeft),
       onPressed: () {
-        if (settingController.isSelected.value != index) {
-          settingController.isSelected.value = index!;
-          if (ProfileController().ableToRequest == true) {
-            settingController.isProfileSubmittedForApproval();
-          }
-          onPressed();
-        } else {
-          print("Tab $index is already selected");
+        settingController.isSelected.value = index!;
+        if (ProfileController().ableToRequest == true) {
+          settingController.isProfileSubmittedForApproval();
         }
+        onPressed();
       },
       child: Text(text,
           style: settingController.isSelected.value == index

@@ -379,6 +379,7 @@ class _MyAppState extends State<MyApp> {
         ),
         // routerConfig: routes,
         routeInformationParser: routes.routeInformationParser,
+
         routerDelegate: routes.routerDelegate,
         routeInformationProvider: routes.routeInformationProvider,
         builder: EasyLoading.init(

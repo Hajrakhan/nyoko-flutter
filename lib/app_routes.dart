@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -77,6 +78,7 @@ void retryInternetConnection(BuildContext context) async {
 }
 
 GoRouter routes = GoRouter(
+    initialLocation: AppRoutes.initialRoute,
     navigatorKey: navigatorKey,
     debugLogDiagnostics: true,
     routerNeglect: true,
@@ -87,24 +89,26 @@ GoRouter routes = GoRouter(
         path: AppRoutes.initialRoute,
         pageBuilder: (context, GoRouterState state) => MaterialPage<void>(
           key: state.pageKey,
-          child: FutureBuilder(
-            future: internetConnection(),
-            builder: (context, snapshot) {
-              if (snapshot.hasData && snapshot.data == true) {
-                return const SplashScreen();
-              } else {
-                if (snapshot.hasError) {
-                  return const SplashScreen();
-                }
-                if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const SplashScreen();
-                }
-                return NoInternetPage(
-                  onRetry: () => retryInternetConnection(context),
-                );
-              }
-            },
-          ),
+          child: kIsWeb
+              ? SplashScreen()
+              : FutureBuilder(
+                  future: internetConnection(),
+                  builder: (context, snapshot) {
+                    if (snapshot.hasData && snapshot.data == true) {
+                      return const SplashScreen();
+                    } else {
+                      if (snapshot.hasError) {
+                        return const SplashScreen();
+                      }
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return const SplashScreen();
+                      }
+                      return NoInternetPage(
+                        onRetry: () => retryInternetConnection(context),
+                      );
+                    }
+                  },
+                ),
         ),
         routes: [
           GoRoute(
