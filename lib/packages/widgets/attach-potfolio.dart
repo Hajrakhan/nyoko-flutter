@@ -28,7 +28,7 @@ attachPortfolio(
           builder: (context, setState) {
             return Obx(() => Container(
                 width: isWeb
-                    ? MediaQuery.of(context).size.width * 0.3
+                    ? MediaQuery.of(context).size.width * 0.4
                     : double.infinity,
                 height: MediaQuery.of(context).size.height * 0.85,
                 margin: EdgeInsets.symmetric(
@@ -138,7 +138,7 @@ attachPortfolioWidget(context, isWeb) {
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: 15),
               width: isWeb
-                  ? MediaQuery.of(context).size.width * 0.3
+                  ? MediaQuery.of(context).size.width * 0.35
                   : MediaQuery.of(context).size.width * 0.92,
               height: 50,
               alignment: Alignment.center,
