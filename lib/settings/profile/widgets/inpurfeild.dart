@@ -25,6 +25,9 @@ Widget inputField(
     Widget? trailingIcon,
     bool required = false}) {
   return TextFormField(
+    onTapOutside: (value) {
+      FocusScope.of(context!).nextFocus();
+    },
     initialValue: initialValue,
     controller: controller,
     maxLines: maxLines,
