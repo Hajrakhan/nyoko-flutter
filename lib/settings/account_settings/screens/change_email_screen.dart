@@ -52,7 +52,7 @@ Widget changeEmailWidget(context, isWeb) {
   return Padding(
     padding: kIsWeb
         ? EdgeInsets.zero
-        : EdgeInsets.only(top: MediaQuery.of(context).viewInsets.bottom),
+        : EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
