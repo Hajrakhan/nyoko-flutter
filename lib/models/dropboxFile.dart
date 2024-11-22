@@ -36,7 +36,7 @@ class DropboxFileModel {
             ? null
             : BookingDiliverable.fromMap(json["booking_diliverable"]),
         file: json["file"].replaceFirst(
-            "https://www.dropbox.com", "http://dl.dropboxusercontent.com"),
+            "https://www.dropbox.com", "https://dl.dropboxusercontent.com"),
         name: json["name"],
         size: json["size"],
         dateCreated: json["date_created"],
