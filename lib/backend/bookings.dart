@@ -136,7 +136,7 @@ class Bookings {
   getDisputeDetails(bookingId) async {
     try {
       final response = await ApiWrapper.get(
-          '/booking/dispute?booking_id=$bookingId/',
+          '/booking/dispute/?booking_id=$bookingId',
           isauthenticated: true);
       final data = json.decode(utf8.decode(response.bodyBytes)) as List;
 
