@@ -182,7 +182,7 @@ class ApiWrapper {
   }
 
   static Future<http.StreamedResponse> updatePackageWithWeb(
-      String path, Uint8List imageBytes,
+      String path, Uint8List? imageBytes,
       {Map<String, String>? headers,
       body,
       bool isauthenticated = false}) async {
@@ -205,7 +205,7 @@ class ApiWrapper {
     if (body['cover_image'] != null && body['cover_image'] != '') {
       request.files.add(http.MultipartFile.fromBytes(
         "cover_image",
-        imageBytes,
+        imageBytes!,
         filename: 'image_${DateTime.now().millisecondsSinceEpoch}.png',
         contentType: MediaType(
           'image',

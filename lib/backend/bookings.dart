@@ -315,10 +315,17 @@ class Bookings {
   ) async {
     try {
       if (kIsWeb) {
-        final response = await ApiWrapper.updatePackageWithWeb(
-            '/booking/bookingItem/', bytes!,
-            body: bookingItem, isauthenticated: true);
-        return response.statusCode;
+        if (bytes == null) {
+          final response = await ApiWrapper.updatePackageWithWeb(
+              '/booking/bookingItem/', null,
+              body: bookingItem, isauthenticated: true);
+          return response.statusCode;
+        } else {
+          final response = await ApiWrapper.updatePackageWithWeb(
+              '/booking/bookingItem/', bytes!,
+              body: bookingItem, isauthenticated: true);
+          return response.statusCode;
+        }
       } else {
         final response = await ApiWrapper.updatePackageWithMultipart(
             '/booking/bookingItem/',

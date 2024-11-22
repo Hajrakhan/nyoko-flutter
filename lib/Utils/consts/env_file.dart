@@ -4,6 +4,7 @@ class envConsts {
   String APP_NAME = "Nyoko";
   String APP_VERSION = "0.1";
   String BASE_URL = "https://stage.nyoko.com/api/";
+
   String WSS_URL = "wss://stage.nyoko.com";
   String API_VERSION = "v1";
   String GOOGLE_MAP_API_KEY = "AIzaSyBPeksKlYPwV5r7Xp84EifVReCnqvG6VAE";

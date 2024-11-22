@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:nyoko/Utils/consts/env_file.dart';
 import 'package:nyoko/models/prediction.dart';
 
 import 'package:rxdart/subjects.dart';
@@ -122,7 +123,7 @@ class _GooglePlaceAutoCompleteTextFieldState
 
   getLocation(String text) async {
     String apiURL = kIsWeb
-        ? "https://stage.nyoko.com/api/v1/google-places?input=$text"
+        ? "${envConsts().BASE_URL}${envConsts().API_VERSION}/google-places?input=$text"
         : "https://maps.googleapis.com/maps/api/place/autocomplete/json?input=$text&key=${widget.googleAPIKey}&language=${widget.language}";
 
     if (widget.countries != null) {
@@ -268,11 +269,13 @@ class _GooglePlaceAutoCompleteTextFieldState
     }
   }
 
+// ............
   Future<Response?> getPlaceDetailsFromPlaceId(Prediction prediction) async {
     //String key = GlobalConfiguration().getString('google_maps_key');
 
-    var url =
-        "https://maps.googleapis.com/maps/api/place/details/json?placeid=${prediction.placeId}&key=${widget.googleAPIKey}";
+    var url = kIsWeb
+        ? "${envConsts().BASE_URL}${envConsts().API_VERSION}/address-from-place-id?place_id=${prediction.placeId}"
+        : "https://maps.googleapis.com/maps/api/place/details/json?placeid=${prediction.placeId}&key=${widget.googleAPIKey}";
     try {
       Response response = await _dio.get(
         url,
