@@ -9,19 +9,18 @@ import 'package:get/get.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/app.dart';
-import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:url_strategy/url_strategy.dart';
+
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 // ignore: depend_on_referenced_packages
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'package:timezone/data/latest.dart' as tz;
-import 'package:workmanager/workmanager.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 
 const fetchBackground = "fetchBackground";
@@ -70,7 +69,7 @@ Future<void> main() async {
         options.profilesSampleRate = 1.0;
       },
     );
-
+    setPathUrlStrategy();
     runApp(const RestartWidget(child: MyApp()));
   }, (error, stackTrace) {
     print('Error captured in web logs: $error, Stack Trace: $stackTrace');
