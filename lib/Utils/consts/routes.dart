@@ -1,7 +1,7 @@
 class AppRoutes {
   static String initialRoute = '/';
   static String loginScreen = 'login';
-  static String signupinviteScreen = 'redeem-invitation';
+  // static String signupinviteScreen = 'redeem-invitation';
   static String sendinviteScreen = 'send-invite';
 
   static String forgotPassword = 'forgot-password';

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/app.dart';
+import 'package:nyoko/auth/screens/otp_verification_screen.dart';
 import 'package:nyoko/becomeaph/become-photographer-web.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
@@ -34,10 +35,8 @@ import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart
 import 'package:nyoko/settings/account_settings/payment/payment.dart';
 import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/account_settings/screens/revenue.dart';
-import 'package:nyoko/auth/screens/invitation_screen.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
 import 'package:nyoko/auth/message.dart';
-import 'package:nyoko/auth/screens/otp_verification_screen.dart';
 import 'package:nyoko/auth/screens/reset_password_screen.dart';
 import 'package:nyoko/auth/screens/signup_screen.dart';
 import 'package:nyoko/becomeaph/becomePhotographer.dart';
@@ -46,7 +45,6 @@ import 'package:nyoko/bookings/calender/calander.dart';
 import 'package:nyoko/notifications/messages/messaging.dart';
 import 'package:nyoko/dashboard/screens/checklist.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/auth/controller/invite_controller.dart';
 import 'package:nyoko/dashboard/screens/leaderboard.dart';
 import 'package:nyoko/settings/profile/profile-screen-web.dart';
 import 'package:nyoko/settings/profile/profile-screen.dart';
@@ -169,7 +167,6 @@ GoRouter routes = GoRouter(
               return OtpVerificationScreen(email: email);
             },
           ),
-
           GoRoute(
               path: AppRoutes.messageDetailScreenWeb,
               redirect: (context, state) => _redirect(context),
@@ -222,13 +219,6 @@ GoRouter routes = GoRouter(
             redirect: (context, state) => _redirect(context),
             builder: (context, __) => PhotoshootScreenWeb(),
           ),
-          GoRoute(
-              path: AppRoutes.signupinviteScreen,
-              builder: (_, __) {
-                Get.delete<SignupInviteController>();
-
-                return SignupInvitationScreen();
-              }),
           GoRoute(
               path: AppRoutes.profileScreenWeb,
               redirect: (context, state) => _redirect(context),
