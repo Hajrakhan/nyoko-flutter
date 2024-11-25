@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
@@ -125,7 +126,7 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
   createBookingController.getCurrency();
 
   return Obx(() => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           header(bookingModel),
           if (!AuthController().isVerifiedPhotographer)
@@ -727,41 +728,37 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
                 )),
           ),
 
-          const SizedBox(
-            height: 10,
+          SizedBox(
+            height: isWeb ? 20 : 10,
           ),
 
           // // //fourth section payment method
           Container(
-            width: MediaQuery.of(context).size.width,
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: TextButton(
-              onPressed: () => createBookingController.revise(
-                  context, bookingModel.id, chatId, isWeb),
-              style: ButtonStyle(
-                backgroundColor:
-                    WidgetStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
-                shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                  RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(7),
-                  ),
-                ),
-                padding: WidgetStateProperty.all(
-                  const EdgeInsets.symmetric(vertical: 13, horizontal: 40),
-                ),
-              ),
-              child: Text(
-                AuthController().isVerifiedPhotographer
-                    ? 'Request a Revision'
-                    : 'Send Revision Request',
-                style: const TextStyle(
-                  color: Colors.black,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16,
-                ),
-              ),
-            ),
-          ),
+              width: isWeb
+                  ? MediaQuery.of(context).size.width * 0.32
+                  : MediaQuery.of(context).size.width,
+              child: isWeb
+                  ? WebbuttonCustom(
+                      color: ColorConsts.kHeadingsAndLogosColor,
+                      title: AuthController().isVerifiedPhotographer
+                          ? 'Request a Revision'
+                          : 'Send Revision Request',
+                      onPressed: () {
+                        createBookingController.revise(
+                            context, bookingModel.id, chatId, isWeb);
+                      },
+                      context: context)
+                  : WebbuttonCustom(
+                      color: ColorConsts.kHeadingsAndLogosColor,
+                      title: AuthController().isVerifiedPhotographer
+                          ? 'Request a Revision'
+                          : 'Send Revision Request',
+                      onPressed: () {
+                        createBookingController.revise(
+                            context, bookingModel.id, chatId, isWeb);
+                      },
+                      context: context)),
+
           const Padding(
             padding: EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 0),
             child: Divider(

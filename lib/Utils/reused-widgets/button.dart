@@ -4,15 +4,19 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 
-Widget buttonCustom(
-    {required String title, required Function()? onPressed, required context}) {
+Widget buttonCustom({
+  required String title,
+  required Function()? onPressed,
+  required context,
+  Color color = ColorConsts.kPrimaryButtonColor,
+}) {
   return SizedBox(
     width: double.infinity,
     height: 46,
     child: ElevatedButton(
       onPressed: () => {FocusScope.of(context).unfocus(), onPressed!()},
       style: ElevatedButton.styleFrom(
-        backgroundColor: ColorConsts.kPrimaryButtonColor,
+        backgroundColor: color,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         ),
@@ -23,15 +27,19 @@ Widget buttonCustom(
   );
 }
 
-Widget WebbuttonCustom(
-    {required String title, required Function()? onPressed, required context}) {
+Widget WebbuttonCustom({
+  required String title,
+  required Function()? onPressed,
+  required context,
+  Color color = ColorConsts.kPrimaryButtonColor,
+}) {
   return SizedBox(
     width: double.infinity,
     height: 46,
     child: ElevatedButton(
       onPressed: () => {FocusScope.of(context).unfocus(), onPressed!()},
       style: ElevatedButton.styleFrom(
-        backgroundColor: ColorConsts.kPrimaryButtonColor,
+        backgroundColor: color,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
         ),

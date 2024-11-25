@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/create-booking/screens/create-booking-web.dart';
 import 'package:nyoko/bookings/create-booking/widgets/CreateReusedWidget.dart';
@@ -9,6 +11,7 @@ import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/bookings/create-booking/widgets/select-location-screen.dart';
 
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class CreateBookingScreen extends StatelessWidget {
   CreateBookingScreen({
@@ -52,7 +55,18 @@ class CreateBookingScreen extends StatelessWidget {
               ),
               CreateReusedWidget.bookingDescriptionWidget(context),
               CreateReusedWidget.paymentMethod(),
-              CreateReusedWidget.requestABookingButton(context, false),
+              // CreateReusedWidget.requestABookingButton(context, false),
+              Container(
+                  width: MediaQuery.of(context).size.width,
+                  child: buttonCustom(
+                      color: ColorConsts.kHeadingsAndLogosColor,
+                      title: 'Request a Booking',
+                      onPressed: () {
+                        createBookingController.createPhotoshoot(
+                            context, false);
+                      },
+                      context: context)),
+
               CreateReusedWidget.divider(),
               CreateReusedWidget.PriceWidget(),
               const SizedBox(height: 40),

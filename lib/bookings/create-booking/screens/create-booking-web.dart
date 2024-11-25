@@ -14,6 +14,7 @@ import 'package:nyoko/bookings/create-booking/widgets/search_location_filed.dart
 import 'package:nyoko/bookings/create-booking/widgets/select-location-screen.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class CreateBookingWidgets {
   CreateBooking({context, required PhotographerFullProfile profile}) {
@@ -64,11 +65,17 @@ class CreateBookingWidgets {
                         })),
                 CreateReusedWidget.bookingDescriptionWidget(context),
                 CreateReusedWidget.paymentMethod(),
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8.0),
-                  child:
-                      CreateReusedWidget.requestABookingButton(context, true),
-                ),
+                Container(
+                    width: MediaQuery.of(context).size.width * 0.32,
+                    margin: const EdgeInsets.symmetric(vertical: 8),
+                    child: WebbuttonCustom(
+                        color: ColorConsts.kHeadingsAndLogosColor,
+                        title: 'Request a Booking',
+                        onPressed: () {
+                          createBookingController.createPhotoshoot(
+                              context, true);
+                        },
+                        context: context)),
                 CreateReusedWidget.divider(),
                 CreateReusedWidget.PriceWidget(),
               ],
@@ -86,7 +93,7 @@ class CreateBookingWidgets {
         builder: (context) {
           return CustomDialog(
             padding: 0.0,
-            width: MediaQuery.of(context).size.width * 0.4,
+            width: MediaQuery.of(context).size.width * 0.45,
             widget: reviseBookingForm(bookingModel, context, true, chatId),
           );
         });

@@ -412,40 +412,6 @@ class CreateReusedWidget {
     );
   }
 
-  static Widget requestABookingButton(context, bool isWeb) {
-    return Container(
-      width: isWeb == true
-          ? MediaQuery.of(context).size.width * 0.25
-          : MediaQuery.of(context).size.width,
-      height: isWeb == true ? 40 : null,
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: TextButton(
-        onPressed: () =>
-            createBookingController.createPhotoshoot(context, isWeb),
-        style: ButtonStyle(
-          backgroundColor:
-              WidgetStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
-          shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-            RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(7),
-            ),
-          ),
-          padding: WidgetStateProperty.all(
-            const EdgeInsets.symmetric(vertical: 13, horizontal: 40),
-          ),
-        ),
-        child: const Text(
-          'Request a Booking',
-          style: TextStyle(
-            color: Colors.black,
-            fontWeight: FontWeight.bold,
-            fontSize: 16,
-          ),
-        ),
-      ),
-    );
-  }
-
   static Widget PriceWidget() {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
