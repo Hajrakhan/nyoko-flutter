@@ -37,7 +37,7 @@ class CreateBookingWidgets {
                 CreateReusedWidget.divider(),
                 CreateReusedWidget.ratingAndPrice(
                     isWeb: true,
-                    price: profile.bookingItems!.first.price!,
+                    price: profile.bookingItems!.last.price!,
                     totalRating: profile.totalRating!,
                     totalReview: profile.totalReviews!),
                 CreateReusedWidget.errorSuccess(),

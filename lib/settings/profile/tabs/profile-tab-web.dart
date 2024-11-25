@@ -41,7 +41,7 @@ class ProfileShowWeb extends StatelessWidget {
           controller: yourScrollController,
           physics: const AlwaysScrollableScrollPhysics(),
           child: Container(
-            padding: const EdgeInsets.only(top: 10, right: 20),
+            padding: const EdgeInsets.only(right: 20),
             child: AuthController().isVerifiedPhotographer == true
                 ? photographerProfile(context)
                 : userProfile(context),
@@ -150,7 +150,7 @@ class ProfileShowWeb extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(
-          height: 20,
+          height: 10,
         ),
         profileController.error.value != ""
             ? Container(
@@ -165,7 +165,7 @@ class ProfileShowWeb extends StatelessWidget {
             : const SizedBox.shrink(),
         Center(
           child: profileController.profile!.value.coverImage == ""
-              ? defaultCoverImage(height: 300)
+              ? defaultCoverImage(height: 350)
               : Container(
                   width: double.infinity,
                   height: 300,
