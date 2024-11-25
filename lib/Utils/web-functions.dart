@@ -1,12 +1,66 @@
+import 'dart:convert';
 import 'dart:js' if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
 
 import 'package:dio/dio.dart';
 import 'dart:html' if (dart.library.io) 'package:nyoko/Utils/random.dart'
     as html;
 
+import 'package:http/http.dart' as http;
+
 class WebFunctions {
   open(String url) {
     js.context.callMethod('open', [url]);
+  }
+
+  downloadOneImageWeb(String imageUrl) async {
+    try {
+      final http.Response r = await http.get(
+        Uri.parse(imageUrl),
+      );
+
+      final data = r.bodyBytes;
+      final base64data = base64Encode(data);
+
+      // then we create and AnchorElement with the html package
+      final a = html.AnchorElement(href: 'data:image/jpeg;base64,$base64data');
+
+      a.download = 'download.jpg';
+
+      // and we click the AnchorElement which downloads the image
+      a.click();
+      // finally we remove the AnchorElement
+      a.remove();
+    } catch (e) {
+      print(e);
+    }
+  }
+
+  Future<void> downloadOnePDFWeb(String pdfUrl) async {
+    try {
+      // Fetch the PDF from the given URL
+      final http.Response response = await http.get(Uri.parse(pdfUrl));
+
+      // Get the data as bytes
+      final data = response.bodyBytes;
+
+      // Encode the data in base64
+      final base64data = base64Encode(data);
+
+      // Create an AnchorElement with the PDF data
+      final a =
+          html.AnchorElement(href: 'data:application/pdf;base64,$base64data');
+
+      // Set the download attribute for the anchor element
+      a.download = 'download.pdf';
+
+      // Trigger the download by clicking the AnchorElement
+      a.click();
+
+      // Remove the element afterward
+      a.remove();
+    } catch (e) {
+      print(e);
+    }
   }
 
   downloadImagesWeb(bookingid, folderName) async {

@@ -11,6 +11,9 @@ import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/notifications/widgets/pdf_view_screen.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
+import 'package:nyoko/Utils/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/random.dart' as functions;
+
 class ImageTile extends StatelessWidget {
   final bool isMe;
   int? index;
@@ -105,7 +108,9 @@ class ImageTile extends StatelessWidget {
             child: GestureDetector(
               onTap: () async {
                 if (kIsWeb) {
-                  await PhotovaultController().downloadOneImageWeb(imageUrl);
+                  await functions.WebFunctions().downloadOneImageWeb(
+                    imageUrl,
+                  );
                 } else {
                   await PhotovaultController().downloadOneImage(imageUrl);
                 }
@@ -157,7 +162,9 @@ class ImageTile extends StatelessWidget {
           child: GestureDetector(
             onTap: () async {
               if (kIsWeb) {
-                await PhotovaultController().downloadOnePDFWeb(fileUrl);
+                await functions.WebFunctions().downloadOnePDFWeb(
+                  fileUrl,
+                );
               }
               await PhotovaultController().downloadOnePDF(fileUrl);
             },

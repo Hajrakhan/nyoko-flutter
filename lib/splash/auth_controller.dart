@@ -9,7 +9,6 @@ class AuthController extends GetxController {
   //try auto login
   Future<bool> tryAutoLogin() async {
     int status = await Auth.verifyToken();
-    print("status" + status.toString());
     if (status == 200) {
       isLoggedIn = true;
       return true;

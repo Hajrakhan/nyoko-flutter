@@ -11,7 +11,6 @@ import 'package:nyoko/bookings/view-bookings/widgets/request_card_web.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/dashboard/reused-widgets.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/not_found.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 class DashboardWebScreen extends StatefulWidget {
@@ -30,7 +29,6 @@ class _DashboardWebScreenState extends State<DashboardWebScreen> {
 
   @override
   void didChangeDependencies() {
-    // TODO: implement didChangeDependencies
     WidgetsBinding.instance.addPostFrameCallback((_) {
       dashboardCOntroller.getDashboardData();
     });

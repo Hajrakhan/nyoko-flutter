@@ -12,6 +12,9 @@ import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.d
 import 'package:nyoko/bookings/photovault/screens/images-preview.dart';
 import 'package:shimmer/shimmer.dart';
 
+import 'package:nyoko/Utils/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/random.dart' as functions;
+
 class ViewPhotosScreen extends StatelessWidget {
   ViewPhotosScreen({super.key});
   PhotovaultController photovaultController = Get.find();
@@ -170,7 +173,7 @@ class ViewPhotosScreen extends StatelessWidget {
                 child: GestureDetector(
                   onTap: () {
                     kIsWeb
-                        ? photovaultController.downloadOneImageWeb(
+                        ? functions.WebFunctions().downloadOneImageWeb(
                             photovaultController.files[index],
                           )
                         : photovaultController.downloadOneImage(
