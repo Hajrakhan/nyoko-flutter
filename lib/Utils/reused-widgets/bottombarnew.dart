@@ -171,7 +171,7 @@ class BottomBarNew extends StatelessWidget {
           screens: _buildScreens(),
           items: _navBarsItems(bottombarController.notificationOnOtherSide),
           confineToSafeArea: true,
-          backgroundColor: ColorConsts.kExtraColor.withOpacity(0.7),
+          backgroundColor: ColorConsts.kBackgroundColor.withOpacity(0.7),
           handleAndroidBackButtonPress: true,
           resizeToAvoidBottomInset: false,
           hideNavigationBarWhenKeyboardAppears: true,
