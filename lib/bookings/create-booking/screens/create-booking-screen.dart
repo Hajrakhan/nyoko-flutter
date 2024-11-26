@@ -1,17 +1,14 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/bookings/create-booking/screens/create-booking-web.dart';
 import 'package:nyoko/bookings/create-booking/widgets/CreateReusedWidget.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/bookings/create-booking/widgets/select-location-screen.dart';
 
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:nyoko/splash/auth_controller.dart';
 
 class CreateBookingScreen extends StatelessWidget {
   CreateBookingScreen({
@@ -55,9 +52,11 @@ class CreateBookingScreen extends StatelessWidget {
               ),
               CreateReusedWidget.bookingDescriptionWidget(context),
               CreateReusedWidget.paymentMethod(),
-              // CreateReusedWidget.requestABookingButton(context, false),
               Container(
                   width: MediaQuery.of(context).size.width,
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                  ),
                   child: buttonCustom(
                       color: ColorConsts.kHeadingsAndLogosColor,
                       title: 'Request a Booking',
@@ -66,7 +65,6 @@ class CreateBookingScreen extends StatelessWidget {
                             context, false);
                       },
                       context: context)),
-
               CreateReusedWidget.divider(),
               CreateReusedWidget.PriceWidget(),
               const SizedBox(height: 40),
@@ -86,20 +84,11 @@ class CreateBookingScreen extends StatelessWidget {
                   createBookingController.location.value == "" ? true : false,
               location: createBookingController.location.value,
               onLocationSelected: (value, _myLocation) {
-                if (kIsWeb) {
-                  String lat = _myLocation.latitude.toString();
-                  String lng = _myLocation.longitude.toString();
-                  createBookingController.location.value = value;
-                  createBookingController.myLocation.value = LatLng(
-                      double.parse(lat.length > 9 ? lat.substring(0, 9) : lat),
-                      double.parse(lng.length > 9 ? lng.substring(0, 9) : lng));
-                } else {
-                  String lat = _myLocation.latitude.toString();
-                  String lng = _myLocation.longitude.toString();
-                  createBookingController.location.value = value;
-                  createBookingController.myLocation.value = LatLng(
-                      double.parse(lat.length > 9 ? lat.substring(0, 9) : lat),
-                      double.parse(lng.length > 9 ? lng.substring(0, 9) : lng));
-                }
+                String lat = _myLocation.latitude.toString();
+                String lng = _myLocation.longitude.toString();
+                createBookingController.location.value = value;
+                createBookingController.myLocation.value = LatLng(
+                    double.parse(lat.length > 9 ? lat.substring(0, 9) : lat),
+                    double.parse(lng.length > 9 ? lng.substring(0, 9) : lng));
               })));
 }

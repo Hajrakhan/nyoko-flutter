@@ -15,8 +15,9 @@ import 'package:nyoko/models/photogapherProfile.dart';
 
 class CreateReusedWidget {
   PhotoshootController photoshootController = Get.find();
-  static CreateBookingController createBookingController = Get.find();
   static Widget header({String? profilePhoto, String? name, isWeb}) {
+    CreateBookingController createBookingController = Get.find();
+
     return Obx(() => Container(
         padding: isWeb
             ? const EdgeInsets.only(bottom: 12, left: 27, right: 27)
@@ -103,6 +104,8 @@ class CreateReusedWidget {
       );
 
   static Widget errorSuccess() {
+    CreateBookingController createBookingController = Get.find();
+
     return Obx(
       () => createBookingController.error.value != ""
           ? Container(
@@ -152,6 +155,8 @@ class CreateReusedWidget {
   }
 
   static Widget locationWidget(context, Function() onTap) {
+    CreateBookingController createBookingController = Get.find();
+
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
       width: double.infinity,
@@ -212,6 +217,8 @@ class CreateReusedWidget {
   }
 
   static Widget bookingDescriptionWidget(context) {
+    CreateBookingController createBookingController = Get.find();
+
     return Container(
       decoration: BoxDecoration(
         border: Border.all(
@@ -269,6 +276,8 @@ class CreateReusedWidget {
   }
 
   static timePickerWidget(context, busyHours1, isWeb) {
+    CreateBookingController createBookingController = Get.find();
+
     return Expanded(
         child: Padding(
       padding: const EdgeInsets.only(top: 10, bottom: 10),
@@ -413,6 +422,8 @@ class CreateReusedWidget {
   }
 
   static Widget PriceWidget() {
+    CreateBookingController createBookingController = Get.find();
+
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -441,6 +452,8 @@ class CreateReusedWidget {
   }
 
   static Widget datePicker(context) {
+    CreateBookingController createBookingController = Get.find();
+
     return Expanded(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -488,6 +501,8 @@ class CreateReusedWidget {
   }
 
   static Widget packagedropdown(List<BookingItem> bookingItems) {
+    CreateBookingController createBookingController = Get.find();
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
       child: Column(

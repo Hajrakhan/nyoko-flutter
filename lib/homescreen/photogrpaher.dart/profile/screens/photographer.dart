@@ -369,7 +369,7 @@ class PhotographerProfile extends StatelessWidget {
           Get.delete<CreateBookingController>();
           CreateBookingController createBookingControlelr =
               Get.put(CreateBookingController());
-          // createBookingControlelr.reset();
+          createBookingControlelr.reset();
 
           PersistentNavBarNavigator.pushNewScreen(context,
               screen: CreateBookingScreen(profile: snapshot));
