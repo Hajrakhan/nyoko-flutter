@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 
 class CustomDialog extends StatelessWidget {
-  CustomDialog({
-    this.widget,
-    this.width,
-    this.padding = 15,
-    this.showCrossButton = true,
-  });
+  CustomDialog(
+      {this.widget,
+      this.width,
+      this.padding = 15,
+      this.showCrossButton = true,
+      this.leftIcon});
   double? width;
   Widget? widget;
   bool showCrossButton;
   double padding;
-
+  Widget? leftIcon;
   @override
   Widget build(BuildContext context) {
     final yourScrollController = ScrollController();
@@ -43,6 +43,12 @@ class CustomDialog extends StatelessWidget {
                       ],
                     ),
                   ),
+                Positioned(
+                    top: 0,
+                    left: 0,
+                    child: Container(
+                        padding: EdgeInsets.only(left: padding),
+                        child: leftIcon ?? SizedBox())),
                 Padding(
                   padding: const EdgeInsets.only(top: 40.0),
                   child: RawScrollbar(
@@ -55,7 +61,8 @@ class CustomDialog extends StatelessWidget {
                       child: SingleChildScrollView(
                         controller: yourScrollController,
                         child: Padding(
-                            padding:  EdgeInsets.only(left: padding, right: padding),
+                            padding:
+                                EdgeInsets.only(left: padding, right: padding),
                             child: widget),
                       )),
                 ),

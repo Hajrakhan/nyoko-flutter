@@ -10,6 +10,7 @@ class AppRoutes {
   static String resetPasswordScreen = 'reset-password/:code';
   static String successMessageScreen = 'success';
   static const bookingsWeb = 'bookings';
+  static const bookingsHistory = 'bookings-history';
   static const photoshootsScreen = 'photoshoots';
 
   static const inboxScreenWeb = 'inbox';

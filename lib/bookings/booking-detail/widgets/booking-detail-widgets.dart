@@ -52,7 +52,7 @@ class BookingDetailWidgets {
     BookingDetailController bookingDetailController = Get.find();
 
     return Container(
-      padding: EdgeInsets.symmetric(vertical: isWeb! ? 0 : 15, horizontal: 15),
+      padding: EdgeInsets.symmetric(vertical: isWeb! ? 10 : 15, horizontal: 15),
       decoration: BoxDecoration(
         color: ColorConsts.kCardsColor,
         borderRadius: BorderRadius.circular(6),

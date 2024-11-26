@@ -523,6 +523,7 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
             widget: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 const Text("Send Location",
                     style: TextStyle(
@@ -532,17 +533,15 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
                       color: ColorConsts.kBodyTextColor,
                       fontWeight: FontWeight.bold,
                     )),
-                Container(
-                  height: 65,
-                  padding: EdgeInsets.only(top: 20, bottom: 20),
-                  width: width,
-                  child: autoCompleteTextField(_locationFocusNode),
+                const SizedBox(
+                  height: 20,
                 ),
+                autoCompleteTextField(_locationFocusNode),
+
                 Container(
-                  padding: EdgeInsets.only(top: 20),
+                  margin: const EdgeInsets.only(top: 20, bottom: 20),
                   height: MediaQuery.of(context).size.height * 0.48,
                   width: width,
-                  color: ColorConsts.kCardsColor,
                   child: Stack(
                     children: <Widget>[
                       GoogleMap(

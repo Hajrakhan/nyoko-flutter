@@ -125,7 +125,7 @@ class _ViewBookingDetailScreenState extends State<ViewBookingDetailScreen> {
             "Discarded")
           if (bookingDetailController.selectedBooking?.value.revisedForm !=
               null)
-            Padding(
+            Container(
               padding: const EdgeInsets.only(right: 20, top: 10, bottom: 10),
               child: InkWell(
                   onTap: () {
@@ -134,20 +134,19 @@ class _ViewBookingDetailScreenState extends State<ViewBookingDetailScreen> {
                         bookingDetailController
                             .selectedBooking!.value.revisedForm);
                     PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: const BookingHistory());
-                    // Handle View History button press
+                        screen: BookingHistory());
                   },
                   child: Container(
                       height: 20,
                       padding: const EdgeInsets.symmetric(horizontal: 5),
                       child: const Icon(
                         Icons.history,
-                        size: 30,
-                        color: ColorConsts.kBodyTextColor,
+                        size: 27,
+                        color: ColorConsts.kHeadingsAndLogosColor,
                       ))),
             ),
       ],
-      leading: Padding(
+      leading: Container(
         padding: const EdgeInsets.only(left: 10),
         child: IconButton(
           icon: const Icon(Icons.arrow_back_ios),

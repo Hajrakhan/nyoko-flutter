@@ -39,7 +39,7 @@ class PhotoshootScreenWeb extends StatelessWidget {
               appBar: MyAppBar(),
               body: RawScrollbar(
                 thumbColor: ColorConsts.kCardsColor,
-                radius: Radius.circular(20),
+                radius: const Radius.circular(20),
                 controller: yourScrollController,
                 thumbVisibility: true,
                 thickness: 10,
@@ -137,8 +137,6 @@ class PhotoshootScreenWeb extends StatelessWidget {
   }
 
   Widget loading(BuildContext context) {
-    const int itemsPerRow = 2;
-
     var size = MediaQuery.of(context).size;
     final double itemHeight = (size.height - kToolbarHeight - 80) / 2;
     final double itemWidth = (size.width * 0.64) / 2;

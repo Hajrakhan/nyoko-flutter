@@ -12,6 +12,7 @@ import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart
 import 'package:nyoko/bookings/photovault/screens/upload.dart';
 import 'package:nyoko/bookings/photovault/screens/viewPhotos.dart';
 import 'package:nyoko/bookings/photovault/viewPicture.dart';
+import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings-screen-web.dart';
 import 'package:nyoko/dashboard/screens/checklist-screen-web.dart';
 import 'package:nyoko/dashboard/screens/dashboard-web.dart';
@@ -143,6 +144,10 @@ GoRouter routes = GoRouter(
               path: AppRoutes.homeScreenUser,
               redirect: (context, state) => _redirect(context),
               builder: (_, __) => HomeScreenApp()),
+          GoRoute(
+              path: AppRoutes.bookingsHistory,
+              redirect: (context, state) => _redirect(context),
+              builder: (_, __) => BookingHistory()),
           GoRoute(
               path: AppRoutes.loginScreen, builder: (_, __) => LoginScreen()),
           GoRoute(
