@@ -219,13 +219,12 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
           ? EdgeInsets.zero
           : const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
       decoration: BoxDecoration(
-        color: ColorConsts.kBackgroundColor,
         borderRadius: BorderRadius.circular(
             AlignmentConstants.borderRadius), //border corner radius
         boxShadow: [
           BoxShadow(
             color:
-                ColorConsts.kBackgroundColor.withOpacity(0.3), //color of shadow
+                ColorConsts.kBackgroundColor.withOpacity(0.1), //color of shadow
             spreadRadius: 3,
             blurRadius: 5,
             offset: Offset(0, 2),

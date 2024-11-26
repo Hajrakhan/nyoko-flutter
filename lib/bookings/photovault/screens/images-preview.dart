@@ -281,7 +281,6 @@ class BookingImagePreviews {
             child: Icon(Icons.close, color: Colors.white),
           ),
         ),
-        const SizedBox(width: 50),
       ],
     );
   }

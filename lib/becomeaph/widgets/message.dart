@@ -64,12 +64,13 @@ class MessageBecomePhotographer {
               style: AppStyles.smallBody(ColorConsts.kBodyTextColor)),
           SizedBox(height: MediaQuery.of(context).size.height * 0.07),
           Container(
+            width: MediaQuery.of(context).size.width * 0.9,
             height: MediaQuery.of(context).size.height *
                 0.25, // Adjust the height as needed
             decoration: const BoxDecoration(
               image: DecorationImage(
                 image: AssetImage("assets/charts/checklist_100.png"),
-                fit: BoxFit.fitHeight,
+                fit: BoxFit.contain,
               ),
             ),
           ),

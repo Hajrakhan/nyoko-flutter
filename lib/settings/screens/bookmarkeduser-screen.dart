@@ -138,10 +138,9 @@ class BookMarkedUserScreen extends StatelessWidget {
   Widget app(context) {
     return Scaffold(
         resizeToAvoidBottomInset: false,
-        extendBodyBehindAppBar: true,
         extendBody: true,
         appBar: AppBar(
-          leading: backButton(context),
+          leading: backButton((context)),
         ),
         body: Container(
             padding:

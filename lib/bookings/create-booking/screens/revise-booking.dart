@@ -734,6 +734,9 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
 
           // // //fourth section payment method
           Container(
+              margin: const EdgeInsets.symmetric(
+                horizontal: 20,
+              ),
               width: isWeb
                   ? MediaQuery.of(context).size.width * 0.32
                   : MediaQuery.of(context).size.width,
