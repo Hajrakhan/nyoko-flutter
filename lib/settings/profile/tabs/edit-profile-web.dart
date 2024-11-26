@@ -182,33 +182,32 @@ class EditProfileWeb extends StatelessWidget {
                                             onTap: () async {
                                               final DateTime? picked =
                                                   await showDatePicker(
-                                                      builder:
-                                                          (context, child) {
-                                                        return Theme(
-                                                            data: Theme.of(context).copyWith(
-                                                                colorScheme: Theme.of(
-                                                                        context)
-                                                                    .colorScheme
-                                                                    .copyWith(
-                                                                        onSurface:
-                                                                            ColorConsts.kHeadingsAndLogosColor)), //change to your desired color
-                                                            child: child!);
-                                                      },
-                                                      initialEntryMode:
-                                                          DatePickerEntryMode
-                                                              .input,
-                                                      context: context,
-                                                      locale: const Locale(
-                                                          'en', 'IN'),
-                                                      initialDate:
-                                                          profileController
-                                                              .initialValue
-                                                              .value,
-                                                      firstDate:
-                                                          DateTime(1920, 1),
-                                                      lastDate: DateTime(
-                                                          (DateTime.now().year -
-                                                              18)));
+                                                builder: (context, child) {
+                                                  return Theme(
+                                                      data: Theme.of(context).copyWith(
+                                                          colorScheme: Theme.of(
+                                                                  context)
+                                                              .colorScheme
+                                                              .copyWith(
+                                                                  onSurface:
+                                                                      ColorConsts
+                                                                          .kHeadingsAndLogosColor)), //change to your desired color
+                                                      child: child!);
+                                                },
+                                                initialEntryMode:
+                                                    DatePickerEntryMode.input,
+                                                context: context,
+                                                locale:
+                                                    const Locale('en', 'IN'),
+                                                initialDate: profileController
+                                                    .initialValue.value,
+                                                firstDate: DateTime(1920, 1),
+                                                lastDate: DateTime(
+                                                  DateTime.now().year - 18,
+                                                  DateTime.now().month,
+                                                  DateTime.now().day,
+                                                ),
+                                              );
                                               if (picked != null) {
                                                 profileController.dobController
                                                         .value.text =

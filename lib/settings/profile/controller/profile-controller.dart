@@ -41,7 +41,11 @@ class ProfileController extends GetxController {
   RxString gender = "".obs;
   TextEditingController homeAdress = TextEditingController();
   Rx<TextEditingController> dobController = TextEditingController().obs;
-  Rx<DateTime> initialValue = DateTime((DateTime.now().year - 18)).obs;
+  Rx<DateTime> initialValue = DateTime(
+    DateTime.now().year - 18,
+    DateTime.now().month,
+    DateTime.now().day,
+  ).obs;
   TextEditingController phoneController = TextEditingController();
   TextEditingController languageController = TextEditingController();
   TextEditingController bioController = TextEditingController();
