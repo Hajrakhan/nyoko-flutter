@@ -19,8 +19,8 @@ class BookingDetailWeb {
                     BookingDetailWidgets.errorCard(),
                     BookingDetailWidgets()
                         .topCard(isWeb: true, context: context),
-                    BookingDetailWidgets.dateTimeDurationCard(
-                        context, true, MediaQuery.of(context).size.width * 0.4),
+                    BookingDetailWidgets.dateTimeDurationCard(context, true,
+                        MediaQuery.of(context).size.width * 0.45),
                     BookingDetailCommonWidgets.dividerLine(),
                     BookingDetailWidgets.locationWidget(context, true),
                     BookingDetailCommonWidgets.dividerLine(),
