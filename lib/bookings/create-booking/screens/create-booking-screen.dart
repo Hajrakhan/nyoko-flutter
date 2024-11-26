@@ -24,7 +24,6 @@ class CreateBookingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     createBookingController.getCurrency();
     return Scaffold(
-      resizeToAvoidBottomInset: false,
       appBar: AppBar(),
       body: SingleChildScrollView(
         child: GestureDetector(
