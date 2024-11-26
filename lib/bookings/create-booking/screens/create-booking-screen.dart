@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
@@ -22,6 +23,8 @@ class CreateBookingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // setEnabledSystemUIOverlays
+    // SystemChrome.setEnabledSystemUIMode([SystemUiOverlay.bottom]);
     createBookingController.getCurrency();
     return Scaffold(
       appBar: AppBar(),
