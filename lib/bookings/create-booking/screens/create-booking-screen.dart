@@ -25,59 +25,63 @@ class CreateBookingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     bool isKeyboardOpen = MediaQuery.of(context).viewInsets.bottom > 0;
     createBookingController.getCurrency();
-    return Scaffold(
-      resizeToAvoidBottomInset: true,
-      appBar: AppBar(),
-      body: Padding(
-        padding:
-            // isKeyboardOpen
-            //     ? EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom)
-            //     :
-            const EdgeInsets.all(1.0),
-        child: SingleChildScrollView(
-          child: GestureDetector(
-            onTap: (() => FocusScope.of(context).unfocus()),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CreateReusedWidget.header(
-                    isWeb: false,
-                    profilePhoto: profile.profilePhoto,
-                    name:
-                        '${profile.firstName ?? ''} ${profile.lastName ?? ''}'),
-                CreateReusedWidget.divider(),
-                CreateReusedWidget.ratingAndPrice(
-                    isWeb: false,
-                    price: profile.bookingItems!.last.price!,
-                    totalRating: profile.totalRating!,
-                    totalReview: profile.totalReviews!),
-                CreateReusedWidget.errorSuccess(),
-                CreateReusedWidget.dateTimePackageForm(context, profile, false),
-                CreateReusedWidget.locationWidget(
-                  context,
-                  () => onLocationTapApp(
+    return SafeArea(
+      child: Scaffold(
+        resizeToAvoidBottomInset: true,
+        appBar: AppBar(),
+        body: Padding(
+          padding:
+              // isKeyboardOpen
+              //     ? EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom)
+              //     :
+              const EdgeInsets.all(1.0),
+          child: SingleChildScrollView(
+            child: GestureDetector(
+              onTap: (() => FocusScope.of(context).unfocus()),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CreateReusedWidget.header(
+                      isWeb: false,
+                      profilePhoto: profile.profilePhoto,
+                      name:
+                          '${profile.firstName ?? ''} ${profile.lastName ?? ''}'),
+                  CreateReusedWidget.divider(),
+                  Text('ISkEYBOARD OPEN: $isKeyboardOpen'),
+                  CreateReusedWidget.ratingAndPrice(
+                      isWeb: false,
+                      price: profile.bookingItems!.last.price!,
+                      totalRating: profile.totalRating!,
+                      totalReview: profile.totalReviews!),
+                  CreateReusedWidget.errorSuccess(),
+                  CreateReusedWidget.dateTimePackageForm(
+                      context, profile, false),
+                  CreateReusedWidget.locationWidget(
                     context,
-                  ),
-                ),
-                CreateReusedWidget.bookingDescriptionWidget(context),
-                CreateReusedWidget.paymentMethod(),
-                Container(
-                    width: MediaQuery.of(context).size.width,
-                    margin: const EdgeInsets.symmetric(
-                      horizontal: 20,
+                    () => onLocationTapApp(
+                      context,
                     ),
-                    child: buttonCustom(
-                        color: ColorConsts.kHeadingsAndLogosColor,
-                        title: 'Request a Booking',
-                        onPressed: () {
-                          createBookingController.createPhotoshoot(
-                              context, false);
-                        },
-                        context: context)),
-                CreateReusedWidget.divider(),
-                CreateReusedWidget.PriceWidget(),
-                const SizedBox(height: 40),
-              ],
+                  ),
+                  CreateReusedWidget.bookingDescriptionWidget(context),
+                  CreateReusedWidget.paymentMethod(),
+                  Container(
+                      width: MediaQuery.of(context).size.width,
+                      margin: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                      ),
+                      child: buttonCustom(
+                          color: ColorConsts.kHeadingsAndLogosColor,
+                          title: 'Request a Booking',
+                          onPressed: () {
+                            createBookingController.createPhotoshoot(
+                                context, false);
+                          },
+                          context: context)),
+                  CreateReusedWidget.divider(),
+                  CreateReusedWidget.PriceWidget(),
+                  const SizedBox(height: 40),
+                ],
+              ),
             ),
           ),
         ),

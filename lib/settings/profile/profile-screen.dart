@@ -25,7 +25,7 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     bool isVefiedPhotographer = AuthController().isVerifiedPhotographer;
     return Scaffold(
-        resizeToAvoidBottomInset: kIsWeb ? false : true,
+        resizeToAvoidBottomInset: true,
         appBar: AppBar(
           title: const Text('Profile'),
           centerTitle: false,
