@@ -26,7 +26,7 @@ Widget inputField(
     bool required = false}) {
   return TextFormField(
     onTapOutside: (value) {
-      FocusScope.of(context!).nextFocus();
+      if (!isWeb) FocusScope.of(context!).nextFocus();
     },
     initialValue: initialValue,
     controller: controller,
@@ -39,11 +39,6 @@ Widget inputField(
     keyboardType: inputType,
     validator: (value) => validator(value!),
     autofocus: false,
-    onFieldSubmitted: (value) {
-      if (context != null) {
-        FocusScope.of(context).nextFocus();
-      }
-    },
     enableSuggestions: false,
     cursorColor: ColorConsts.kHeadingsAndLogosColor,
     textInputAction: TextInputAction.next,
@@ -56,7 +51,7 @@ Widget inputField(
     ),
     readOnly: readOnly!,
     onEditingComplete: () {
-      FocusScope.of(context).nextFocus();
+      if (!isWeb) FocusScope.of(context!).nextFocus();
     },
     decoration: InputDecoration(
         suffixIcon: trailingIcon,

@@ -56,46 +56,44 @@ class UploadManagerScreen extends StatelessWidget {
     return FlutterEasyLoading(
         child: Scaffold(
             appBar: MyAppBar(),
-            body: Obx(() => RawScrollbar(
-                  thumbColor: ColorConsts.kCardsColor,
-                  radius: const Radius.circular(20),
-                  thumbVisibility: true,
-                  controller: yourScrollController,
-                  thickness: 10,
-                  trackVisibility: true,
-                  child: SingleChildScrollView(
-                    controller: yourScrollController,
-                    child: Container(
-                      padding: EdgeInsets.only(
-                        top: 30,
-                        left:
-                            AlignmentConstants.getHorizontalPaddingWeb(context),
-                        right:
-                            AlignmentConstants.getHorizontalPaddingWeb(context),
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          WebReusedWidgets.headingWidget("Upload Photos"),
-                          if (photovaultController.files.isEmpty)
-                            FutureBuilder(
-                                future: photovaultController
-                                    .getDeliverables(bookingId),
-                                builder: (context, snapshot) {
-                                  if (snapshot.connectionState ==
-                                      ConnectionState.waiting) {
-                                    return loading();
-                                  } else {
-                                    return webWidget();
-                                  }
-                                }),
-                          if (photovaultController.files.isNotEmpty) webWidget()
-                        ],
-                      ),
-                    ),
+            body: RawScrollbar(
+              thumbColor: ColorConsts.kCardsColor,
+              radius: const Radius.circular(20),
+              thumbVisibility: true,
+              controller: yourScrollController,
+              thickness: 10,
+              trackVisibility: true,
+              child: SingleChildScrollView(
+                controller: yourScrollController,
+                child: Container(
+                  padding: EdgeInsets.only(
+                    top: 30,
+                    left: AlignmentConstants.getHorizontalPaddingWeb(context),
+                    right: AlignmentConstants.getHorizontalPaddingWeb(context),
                   ),
-                ))));
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      WebReusedWidgets.headingWidget("Upload Photos"),
+                      if (photovaultController.files.isEmpty)
+                        FutureBuilder(
+                            future:
+                                photovaultController.getDeliverables(bookingId),
+                            builder: (context, snapshot) {
+                              if (snapshot.connectionState ==
+                                  ConnectionState.waiting) {
+                                return loading();
+                              } else {
+                                return webWidget();
+                              }
+                            }),
+                      if (photovaultController.files.isNotEmpty) webWidget()
+                    ],
+                  ),
+                ),
+              ),
+            )));
   }
 
   Widget webWidget() {
@@ -157,10 +155,10 @@ class UploadManagerScreen extends StatelessWidget {
                 ))));
   }
 
-  Widget totalImages() => Text(
+  Widget totalImages() => Obx(() => Text(
         '${filerManagerController.allFiles.length} Images total,${filerManagerController.pendingPhotos} uploading, ${filerManagerController.uploaded.value} uploaded',
         style: WebStyles.h6(),
-      );
+      ));
 
   Widget imagesGridView(isWeb) {
     print('length is ${filerManagerController.allFiles.length}');

@@ -435,23 +435,22 @@ class PackagesScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    child: Container(
-                      child: Padding(
-                        padding: isWeb
-                            ? const EdgeInsets.only(left: 15, right: 10)
-                            : const EdgeInsets.symmetric(horizontal: 20),
-                        child: Text(title.capitalize!,
-                            style: isWeb
-                                ? WebStyles.h6Bold()
-                                : WebStyles.h7bold()),
-                      ),
+                    flex: 3,
+                    child: Padding(
+                      padding:
+                          EdgeInsets.symmetric(horizontal: isWeb ? 10 : 20),
+                      child: Text(title.capitalize!,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style:
+                              isWeb ? WebStyles.h6Bold() : WebStyles.h7bold()),
                     ),
                   ),
                   Expanded(
+                    flex: 2,
                     child: Container(
-                      margin: isWeb
-                          ? const EdgeInsets.only(left: 10, right: 15)
-                          : const EdgeInsets.symmetric(horizontal: 20),
+                      padding:
+                          EdgeInsets.symmetric(horizontal: isWeb ? 10 : 20),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
@@ -485,7 +484,7 @@ class PackagesScreen extends StatelessWidget {
               const SizedBox(height: 10),
               Padding(
                 padding: isWeb
-                    ? const EdgeInsets.symmetric(horizontal: 15)
+                    ? const EdgeInsets.symmetric(horizontal: 10)
                     : const EdgeInsets.symmetric(horizontal: 20),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,

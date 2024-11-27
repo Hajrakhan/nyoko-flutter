@@ -12,6 +12,7 @@ import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/reviewCard.da
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
+import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 class addReviewScreen extends StatelessWidget {
@@ -181,40 +182,15 @@ class addReviewScreen extends StatelessWidget {
             onRatingUpdate: bookingDetailController.onRatingUpdate,
           ),
           const SizedBox(height: 20),
-          TextFormField(
-            textCapitalization: TextCapitalization.sentences,
-            controller: bookingDetailController.reviewController,
-            cursorColor: ColorConsts.kHeadingsAndLogosColor,
-            validator: Validators.reviewValidation,
-            decoration: InputDecoration(
-              hintText: 'Write a Review',
-              hintStyle:
-                  AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor),
-              fillColor: ColorConsts.kCardsColor,
-              filled: true,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: const BorderSide(
-                  color: ColorConsts.kCardsColor,
-                ),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: const BorderSide(
-                  color: ColorConsts.kCardsColor,
-                ),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: const BorderSide(
-                  color: ColorConsts.kBodyTextColor,
-                ),
-              ),
-            ),
-            textInputAction: TextInputAction.done,
-            maxLines: 5,
-            minLines: 3,
-          ),
+          inputField(
+              context: context,
+              inputType: TextInputType.text,
+              controller: bookingDetailController.reviewController,
+              title: 'Write a Review',
+              obscureText: false,
+              maxLines: 5,
+              minLines: 3,
+              validator: Validators.reviewValidation),
           const SizedBox(height: 30),
           buttonCustom(
             context: context,

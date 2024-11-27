@@ -226,17 +226,23 @@ class ProfileShowWeb extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Padding(
+                Container(
+                  width: MediaQuery.of(context).size.width * 0.2,
                   padding: const EdgeInsets.only(top: 10),
                   child: Text(
                       '${profileController.profile.value.firstName} ${profileController.profile.value.lastName}',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                       style: WebStyles.h3Bold()),
                 ),
                 if (profileController.photographerProfile.value.homeLocation !=
                     null)
-                  Padding(
+                  Container(
+                    width: MediaQuery.of(context).size.width * 0.2,
                     padding: const EdgeInsets.only(top: 10, bottom: 10),
                     child: Text(profileController.profile.value.homeLocation!,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                         style: WebStyles.h4()),
                   ),
                 RatingWidgets.web(rating: rating)

@@ -126,6 +126,8 @@ GoRouter routes = GoRouter(
             redirect: (context, state) => _redirect(context),
             builder: (_, __) {
               Map map = __.pathParameters as Map;
+              Get.lazyPut(() => PhotovaultController());
+
               return UploadManagerScreen(
                   bookingStatus: map['bookingStatus'],
                   bookingId: int.parse(map['bookingId']));
