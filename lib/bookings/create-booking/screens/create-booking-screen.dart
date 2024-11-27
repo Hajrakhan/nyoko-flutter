@@ -26,12 +26,14 @@ class CreateBookingScreen extends StatelessWidget {
     bool isKeyboardOpen = MediaQuery.of(context).viewInsets.bottom > 0;
     createBookingController.getCurrency();
     return Scaffold(
-      resizeToAvoidBottomInset: false,
+      resizeToAvoidBottomInset: true,
       appBar: AppBar(),
       body: Padding(
-        padding: isKeyboardOpen
-            ? EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom)
-            : const EdgeInsets.all(1.0),
+        padding:
+            // isKeyboardOpen
+            //     ? EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom)
+            //     :
+            const EdgeInsets.all(1.0),
         child: SingleChildScrollView(
           child: GestureDetector(
             onTap: (() => FocusScope.of(context).unfocus()),
