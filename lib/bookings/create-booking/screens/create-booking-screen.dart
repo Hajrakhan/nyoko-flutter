@@ -36,6 +36,7 @@ class CreateBookingScreen extends StatelessWidget {
               //     :
               const EdgeInsets.all(1.0),
           child: SingleChildScrollView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             child: GestureDetector(
               onTap: (() => FocusScope.of(context).unfocus()),
               child: Column(

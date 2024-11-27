@@ -24,6 +24,8 @@ Widget inputField(
     Function(String)? onChanged,
     Widget? trailingIcon,
     bool required = false}) {
+  final focusNode = FocusNode();
+
   return TextFormField(
     onTapOutside: (value) {
       FocusScope.of(context!).nextFocus();

@@ -5,9 +5,7 @@ import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
 import 'package:nyoko/dashboard/screens/dashboard-web.dart';
-import 'package:nyoko/dashboard/screens/dashboard.dart';
 import 'package:nyoko/homescreen/screens/web_home_screeb.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 
