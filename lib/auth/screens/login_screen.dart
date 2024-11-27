@@ -150,9 +150,6 @@ class LoginScreen extends StatelessWidget {
                               true),
                         ),
                       ),
-                      const SizedBox(
-                        height: 48,
-                      ),
                     ],
                   ),
                 )),
@@ -262,9 +259,6 @@ class LoginScreen extends StatelessWidget {
                         style: AppStyles.h8SemiBoldUnderlined(
                             ColorConsts.kHeadingsAndLogosColor, true),
                       ),
-                    ),
-                    const SizedBox(
-                      height: 100,
                     ),
                   ],
                 ),
