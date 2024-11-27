@@ -161,15 +161,16 @@ class LoginScreen extends StatelessWidget {
     if (!kIsWeb) {
       FlutterUxcam.tagScreenName("Login Screen");
     }
-
+    print(MediaQuery.of(context).viewInsets.bottom);
     return GestureDetector(
       onTap: (() => FocusScope.of(context).unfocus()),
       child: Center(
         child: Obx(() => Container(
-            padding: const EdgeInsets.only(
+            padding: EdgeInsets.only(
               top: 30,
               left: 20,
               right: 20,
+              bottom: MediaQuery.of(context).viewInsets.bottom + 20,
             ),
             child: SingleChildScrollView(
               child: Form(
