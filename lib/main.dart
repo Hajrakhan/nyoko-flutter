@@ -23,6 +23,9 @@ import 'firebase_options.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:firebase_messaging/firebase_messaging.dart';
 
+import 'package:nyoko/Utils/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
+
 const fetchBackground = "fetchBackground";
 // Mandatory if the App is obfuscated or using Flutter 3.1+
 
@@ -70,6 +73,7 @@ Future<void> main() async {
       },
     );
     setPathUrlStrategy();
+    js.WebFunctions().addSafariFocusOutListener();
     runApp(const RestartWidget(child: MyApp()));
   }, (error, stackTrace) {
     print('Error captured in web logs: $error, Stack Trace: $stackTrace');

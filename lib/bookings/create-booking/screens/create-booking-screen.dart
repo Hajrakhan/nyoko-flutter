@@ -19,7 +19,6 @@ class CreateBookingScreen extends StatelessWidget {
   final PhotographerFullProfile profile;
   PhotoshootController photoshootController = Get.find();
   CreateBookingController createBookingController = Get.find();
-  final FocusNode screenFocusNode = FocusNode();
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +35,6 @@ class CreateBookingScreen extends StatelessWidget {
               //     :
               const EdgeInsets.all(1.0),
           child: SingleChildScrollView(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             child: GestureDetector(
               onTap: (() => FocusScope.of(context).unfocus()),
               child: Column(
@@ -48,7 +46,6 @@ class CreateBookingScreen extends StatelessWidget {
                       name:
                           '${profile.firstName ?? ''} ${profile.lastName ?? ''}'),
                   CreateReusedWidget.divider(),
-                  Text('ISkEYBOARD OPEN: $isKeyboardOpen'),
                   CreateReusedWidget.ratingAndPrice(
                       isWeb: false,
                       price: profile.bookingItems!.last.price!,

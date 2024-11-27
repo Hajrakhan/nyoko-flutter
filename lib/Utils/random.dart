@@ -8,4 +8,5 @@ class WebFunctions {
   downloadOneImageWeb(String imageUrl) async {}
 
   Future<void> downloadOnePDFWeb(String pdfUrl) async {}
+  void addSafariFocusOutListener() {}
 }
