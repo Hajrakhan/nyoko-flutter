@@ -27,7 +27,7 @@ class CreateBookingScreen extends StatelessWidget {
 
     return SafeArea(
       child: Scaffold(
-        resizeToAvoidBottomInset: kIsWeb ? true : false,
+        resizeToAvoidBottomInset: kIsWeb ? false : true,
         appBar: AppBar(),
         body: SingleChildScrollView(
           reverse: true,

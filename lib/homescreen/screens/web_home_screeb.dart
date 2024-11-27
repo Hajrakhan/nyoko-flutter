@@ -21,7 +21,7 @@ class HomeScreenWeb extends StatefulWidget {
 }
 
 class _HomeScreenWebState extends State<HomeScreenWeb> {
-  HomeController controller = Get.find();
+  HomeController controller = Get.put(HomeController());
   int pageSize = 5;
 
   Rx<PagingController<int, SearchedUserModel>> pagingController1 =

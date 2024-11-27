@@ -5,6 +5,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
@@ -83,7 +84,8 @@ class LoginController extends GetxController {
           FlutterUxcam.setUserIdentity(
             loginModel.email,
           );
-        GoRouter.of(context).pushReplacement(AppRoutes.initialRoute);
+        GoRouter.of(context).go('/?home');
+
         return 200;
       }
       if (status == 401) {

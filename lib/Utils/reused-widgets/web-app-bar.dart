@@ -203,8 +203,6 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                     AuthController().logout().then(
                                           (value) => {
                                             Notifications.disconnect(),
-                                            // Navigator.of(context).popUntil(
-                                            //     (route) => route.isFirst),
                                             Get.delete<LoginController>(),
                                             Get.delete<PhotoshootController>(),
                                             Get.delete<
@@ -214,13 +212,12 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                             Get.delete<
                                                 NotificationController>(),
                                             Get.delete<ChatControllerGetx>(),
-                                            Get.delete<HomeController>(),
                                             Get.delete<MessagingController>(),
                                             settingController.isSelected.value =
                                                 0,
                                             // clearAndNavigate(
                                             //     AppRoutes.initialRoute),
-                                            GoRouter.of(context).go('/')
+                                            GoRouter.of(context).go('/?login')
                                           },
                                         );
                                   }),
