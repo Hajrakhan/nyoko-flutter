@@ -79,6 +79,7 @@ class FeedBackScreen extends StatelessWidget {
               const SizedBox(height: 20),
               profileController.isLoading.value == false
                   ? inputField(
+                      context: context,
                       isWeb: isWeb,
                       title: "Full Name",
                       readOnly: true,
@@ -93,6 +94,7 @@ class FeedBackScreen extends StatelessWidget {
               const SizedBox(height: 20),
               profileController.isLoading.value == false
                   ? inputField(
+                      context: context,
                       isWeb: isWeb,
                       title: TextFieldHint.emailFeildHint,
                       readOnly: true,
@@ -106,6 +108,7 @@ class FeedBackScreen extends StatelessWidget {
               const SizedBox(height: 20),
               inputField(
                   isWeb: isWeb,
+                  context: context,
                   title: TextFieldHint.question,
                   controller: settingController.questionController,
                   obscureText: false,
@@ -114,6 +117,7 @@ class FeedBackScreen extends StatelessWidget {
                   validator: Validators.questionValidation),
               const SizedBox(height: 20),
               inputField(
+                  context: context,
                   isWeb: isWeb,
                   title: TextFieldHint.aditionalinformation,
                   maxLines: 5,

@@ -86,6 +86,7 @@ class ResetPassScreen extends StatelessWidget {
                           : const SizedBox.shrink(),
 
                       inputField(
+                          context: context,
                           title: TextFieldHint.codeField,
                           controller: controller.codeController.value,
                           obscureText: false,
@@ -99,6 +100,7 @@ class ResetPassScreen extends StatelessWidget {
                         height: 20,
                       ),
                       inputField(
+                          context: context,
                           title: TextFieldHint.newPassword,
                           controller: controller.passController.value,
                           inputType: TextInputType.text,
@@ -122,6 +124,7 @@ class ResetPassScreen extends StatelessWidget {
                         height: 20,
                       ),
                       inputField(
+                        context: context,
                         obscureText:
                             controller.showPass2.value == true ? false : true,
                         trailingIcon: GestureDetector(
@@ -224,6 +227,7 @@ class ResetPassScreen extends StatelessWidget {
                               height: 20,
                             ),
                             inputField(
+                                context: context,
                                 title: TextFieldHint.codeField,
                                 controller: controller.codeController.value,
                                 obscureText: false,
@@ -237,6 +241,7 @@ class ResetPassScreen extends StatelessWidget {
                               height: 20,
                             ),
                             inputField(
+                                context: context,
                                 title: TextFieldHint.newPassword,
                                 controller: controller.passController.value,
                                 inputType: TextInputType.text,
@@ -261,6 +266,7 @@ class ResetPassScreen extends StatelessWidget {
                               height: 20,
                             ),
                             inputField(
+                              context: context,
                               obscureText: controller.showPass2.value == true
                                   ? false
                                   : true,

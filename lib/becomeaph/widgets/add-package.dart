@@ -14,13 +14,8 @@ import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/becomeaph/become-photo-controller.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
-import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/widgets/attach-potfolio.dart';
 import 'package:nyoko/packages/widgets/reused-widgets.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
-import 'package:nyoko/settings/account_settings/account-web.dart';
-import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:shimmer/shimmer.dart';
@@ -370,6 +365,7 @@ class AddPackage {
                                       ))),
                         const SizedBox(height: 20),
                         inputField(
+                            context: context,
                             title: 'Title',
                             controller: controller
                                 .packagesController.titleController.value,
@@ -381,6 +377,7 @@ class AddPackage {
                         const SizedBox(height: 12),
 
                         inputField(
+                            context: context,
                             title: 'Package Description',
                             controller: controller
                                 .packagesController.descriptionController.value,
@@ -437,6 +434,7 @@ class AddPackage {
                             ? Padding(
                                 padding: const EdgeInsets.only(bottom: 20),
                                 child: inputField(
+                                    context: context,
                                     title: 'Search Location',
                                     required: true,
                                     inputType: TextInputType.text,

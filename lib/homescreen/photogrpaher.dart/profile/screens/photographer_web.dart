@@ -741,6 +741,7 @@ class PhotographerProfileWeb extends StatelessWidget {
                   height: 20,
                 ),
                 inputField(
+                  context: context,
                   maxLines: 8,
                   minLines: 4,
                   title: 'Share additional details',

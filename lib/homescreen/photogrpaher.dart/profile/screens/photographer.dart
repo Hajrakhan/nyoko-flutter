@@ -1039,6 +1039,7 @@ class PhotographerProfile extends StatelessWidget {
                   height: 20,
                 ),
                 inputField(
+                  context: context,
                   title: 'Share additional details',
                   controller: _detailsController,
                   inputType: TextInputType.text,

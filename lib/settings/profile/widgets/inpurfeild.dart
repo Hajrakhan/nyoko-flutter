@@ -15,7 +15,7 @@ Widget inputField(
     int? maxLength,
     int? minLines = 1,
     bool? readOnly = false,
-    BuildContext? context,
+    required BuildContext context,
     bool showCounter = false,
     TextEditingController? controller,
     required TextInputType inputType,

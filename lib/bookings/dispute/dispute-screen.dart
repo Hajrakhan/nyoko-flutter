@@ -192,6 +192,7 @@ class Dispute extends StatelessWidget {
           : const SizedBox.shrink(),
       Form(
         child: inputField(
+          context: context,
           title: 'Please provide details of your dispute here',
           controller: disputeController.detailsController,
           inputType: TextInputType.text,

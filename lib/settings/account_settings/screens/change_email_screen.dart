@@ -79,6 +79,7 @@ Widget changeEmailWidget(context, isWeb) {
           height: 20,
         ),
         inputField(
+            context: context,
             isWeb: isWeb,
             inputType: TextInputType.visiblePassword,
             title: TextFieldHint.currentPassword,
@@ -102,6 +103,7 @@ Widget changeEmailWidget(context, isWeb) {
             validator: Validators.passwordValidation),
         const SizedBox(height: 20),
         inputField(
+          context: context,
           isWeb: isWeb,
           title: TextFieldHint.newEmail,
           controller: accountController.newEmailController,
@@ -112,6 +114,7 @@ Widget changeEmailWidget(context, isWeb) {
         ),
         const SizedBox(height: 20),
         inputField(
+            context: context,
             isWeb: isWeb,
             title: TextFieldHint.repeatEmail,
             controller: accountController.repatEmailController,

@@ -127,6 +127,7 @@ class UpdateProfile {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           inputField(
+                              context: context,
                               title: "First Name",
                               showCounter: true,
                               controller:
@@ -141,6 +142,7 @@ class UpdateProfile {
                             height: 10,
                           ),
                           inputField(
+                              context: context,
                               title: "Last Name",
                               controller: controller.profileController.lastName,
                               showCounter: true,
@@ -156,6 +158,7 @@ class UpdateProfile {
                           //home town
 
                           inputField(
+                              context: context,
                               showCounter: true,
                               title: 'Home Address',
                               controller:

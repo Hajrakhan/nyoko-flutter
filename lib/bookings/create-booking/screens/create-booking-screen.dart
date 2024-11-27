@@ -24,20 +24,17 @@ class CreateBookingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     bool isKeyboardOpen = MediaQuery.of(context).viewInsets.bottom > 0;
-    // setEnabledSystemUIOverlays
-    // SystemChrome.setEnabledSystemUIMode([SystemUiOverlay.bottom]);
     createBookingController.getCurrency();
     return Scaffold(
       resizeToAvoidBottomInset: false,
       appBar: AppBar(),
-      body: SingleChildScrollView(
-        child: GestureDetector(
-          onTap: (() => FocusScope.of(context).unfocus()),
-          child: Padding(
-            padding: isKeyboardOpen
-                ? EdgeInsets.only(
-                    bottom: MediaQuery.of(context).viewInsets.bottom)
-                : const EdgeInsets.all(1.0),
+      body: Padding(
+        padding: isKeyboardOpen
+            ? EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom)
+            : const EdgeInsets.all(1.0),
+        child: SingleChildScrollView(
+          child: GestureDetector(
+            onTap: (() => FocusScope.of(context).unfocus()),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

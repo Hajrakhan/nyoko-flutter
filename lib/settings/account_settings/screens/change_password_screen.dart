@@ -72,6 +72,7 @@ Widget changePassword(context, isWeb) {
           : const SizedBox.shrink(),
       const SizedBox(height: 20),
       inputField(
+          context: context,
           isWeb: isWeb,
           title: TextFieldHint.currentPassword,
           controller: accountController.passwordController,
@@ -90,6 +91,7 @@ Widget changePassword(context, isWeb) {
           validator: Validators.passwordValidation),
       const SizedBox(height: 20),
       inputField(
+          context: context,
           isWeb: isWeb,
           title: TextFieldHint.newPassword,
           controller: accountController.newPasswordController,
@@ -110,6 +112,7 @@ Widget changePassword(context, isWeb) {
       const SizedBox(height: 20),
       inputField(
           isWeb: isWeb,
+          context: context,
           title: TextFieldHint.repeatPassword,
           controller: accountController.confirmPasswordController,
           obscureText: accountController.showPassword2.value ? false : true,

@@ -485,6 +485,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             inputField(
+                                context: context,
                                 title: "First Name",
                                 showCounter: true,
                                 controller: profileController.firstName,
@@ -498,6 +499,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                               height: 10,
                             ),
                             inputField(
+                                context: context,
                                 title: "Last Name",
                                 controller: profileController.lastName,
                                 showCounter: true,
@@ -513,6 +515,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                             //home town
 
                             inputField(
+                                context: context,
                                 showCounter: true,
                                 title: 'Home Address',
                                 controller: profileController.homeAdress,

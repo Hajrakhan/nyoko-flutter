@@ -121,6 +121,7 @@ class SignupScreen extends StatelessWidget {
                                 ),
 
                                 inputField(
+                                    context: context,
                                     title: TextFieldHint.fullnameFieldHint,
                                     controller: controller.nameController.value,
                                     obscureText: false,
@@ -130,6 +131,7 @@ class SignupScreen extends StatelessWidget {
                                   height: 20,
                                 ),
                                 inputField(
+                                    context: context,
                                     title: TextFieldHint.emailFeildHint,
                                     controller:
                                         controller.emailController.value,
@@ -143,6 +145,7 @@ class SignupScreen extends StatelessWidget {
                                 //note: Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Also, username cannot be less than 8 and greater than 20 characters.
 
                                 inputField(
+                                    context: context,
                                     title: TextFieldHint.usernameFieldHint,
                                     controller:
                                         controller.usernameController.value,
@@ -159,6 +162,7 @@ class SignupScreen extends StatelessWidget {
                                   height: 20,
                                 ),
                                 inputField(
+                                    context: context,
                                     title: TextFieldHint.passwordFieldHint,
                                     controller:
                                         controller.passwordController.value,
@@ -304,6 +308,7 @@ class SignupScreen extends StatelessWidget {
                           height: 40,
                         ),
                         inputField(
+                            context: context,
                             title: TextFieldHint.fullnameFieldHint,
                             controller: controller.nameController.value,
                             obscureText: false,
@@ -313,6 +318,7 @@ class SignupScreen extends StatelessWidget {
                           height: 20,
                         ),
                         inputField(
+                            context: context,
                             title: TextFieldHint.emailFeildHint,
                             controller: controller.emailController.value,
                             obscureText: false,
@@ -325,6 +331,7 @@ class SignupScreen extends StatelessWidget {
                         //note: Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Also, username cannot be less than 8 and greater than 20 characters.
 
                         inputField(
+                            context: context,
                             title: TextFieldHint.usernameFieldHint,
                             controller: controller.usernameController.value,
                             obscureText: false,
@@ -340,6 +347,7 @@ class SignupScreen extends StatelessWidget {
                           height: 20,
                         ),
                         inputField(
+                            context: context,
                             title: TextFieldHint.passwordFieldHint,
                             controller: controller.passwordController.value,
                             obscureText: controller.showPass.value,

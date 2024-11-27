@@ -90,6 +90,7 @@ class LoginScreen extends StatelessWidget {
                         height: 20,
                       ),
                       inputField(
+                          context: context,
                           title: TextFieldHint.emailFeildHint,
                           controller: controller.emailController.value,
                           obscureText: false,
@@ -103,6 +104,7 @@ class LoginScreen extends StatelessWidget {
                         height: 20,
                       ),
                       inputField(
+                          context: context,
                           title: TextFieldHint.passwordFieldHint,
                           controller: controller.passwordController.value,
                           // obscureText: false,
@@ -209,6 +211,7 @@ class LoginScreen extends StatelessWidget {
                       height: 20,
                     ),
                     inputField(
+                        context: context,
                         title: TextFieldHint.emailFeildHint,
                         controller: controller.emailController.value,
                         obscureText: false,
@@ -218,6 +221,7 @@ class LoginScreen extends StatelessWidget {
                       height: 20,
                     ),
                     inputField(
+                        context: context,
                         title: TextFieldHint.passwordFieldHint,
                         controller: controller.passwordController.value,
                         obscureText:

@@ -429,6 +429,7 @@ class BookingDetailWidgets {
               height: 15,
             ),
             inputField(
+              context: context,
               isWeb: isWeb,
               title: 'Add a link here',
               controller: link,

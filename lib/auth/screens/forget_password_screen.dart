@@ -63,6 +63,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                         height: 30,
                       ),
                       inputField(
+                          context: context,
                           maxLines: 1,
                           title: TextFieldHint.emailFeildHint,
                           controller: controller.emailController.value,
@@ -144,6 +145,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                         height: 40,
                       ),
                       inputField(
+                          context: context,
                           maxLines: 1,
                           title: TextFieldHint.emailFeildHint,
                           controller: controller.emailController.value,

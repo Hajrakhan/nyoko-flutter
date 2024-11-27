@@ -275,6 +275,7 @@ class CreatePkgForm extends StatelessWidget {
                             ))),
               const SizedBox(height: 20),
               inputField(
+                  context: context,
                   title: 'Title',
                   required: true,
                   controller: packagesController.titleController.value,
@@ -285,6 +286,7 @@ class CreatePkgForm extends StatelessWidget {
 
               const SizedBox(height: 12),
               inputField(
+                  context: context,
                   title: 'Package Description',
                   required: true,
                   controller: packagesController.descriptionController.value,
@@ -341,6 +343,7 @@ class CreatePkgForm extends StatelessWidget {
                   ? Padding(
                       padding: const EdgeInsets.only(bottom: 20),
                       child: inputField(
+                          context: context,
                           title: 'Search Location',
                           required: true,
                           controller:

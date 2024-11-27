@@ -71,6 +71,7 @@ Widget changeUsernameWidget(context, isWeb) {
           const SizedBox(height: 20),
           profileController.isLoading.value == false
               ? inputField(
+                  context: context,
                   isWeb: isWeb,
                   title: "Current Username",
                   initialValue: profileController.profile.value.username,
@@ -82,6 +83,7 @@ Widget changeUsernameWidget(context, isWeb) {
               : textFieldLoading(),
           const SizedBox(height: 20),
           inputField(
+              context: context,
               isWeb: isWeb,
               title: TextFieldHint.currentPassword,
               controller: accountController.passwordController,
@@ -104,6 +106,7 @@ Widget changeUsernameWidget(context, isWeb) {
           const SizedBox(height: 20),
           inputField(
               isWeb: isWeb,
+              context: context,
               title: TextFieldHint.newUsername,
               controller: accountController.usernameController,
               obscureText: false,

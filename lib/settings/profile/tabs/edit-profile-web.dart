@@ -142,6 +142,7 @@ class EditProfileWeb extends StatelessWidget {
                                       children: [
                                         Expanded(
                                           child: inputField(
+                                              context: context,
                                               title: "First Name",
                                               showCounter: true,
                                               controller:
@@ -158,6 +159,7 @@ class EditProfileWeb extends StatelessWidget {
                                         ),
                                         Expanded(
                                           child: inputField(
+                                              context: context,
                                               title: "Last Name",
                                               controller:
                                                   profileController.lastName,
@@ -219,6 +221,7 @@ class EditProfileWeb extends StatelessWidget {
                                             },
 
                                             child: inputField(
+                                                context: context,
                                                 title: "Date of Birth",
                                                 controller: profileController
                                                     .dobController.value,
@@ -332,6 +335,7 @@ class EditProfileWeb extends StatelessWidget {
                                       height: 20,
                                     ),
                                     inputField(
+                                        context: context,
                                         isWeb: true,
                                         showCounter: true,
                                         title: 'Home Address',
@@ -345,6 +349,7 @@ class EditProfileWeb extends StatelessWidget {
 
                                     //phone
                                     inputField(
+                                        context: context,
                                         isWeb: true,
                                         title: "Phone Number",
                                         maxLength: 15,
@@ -356,6 +361,7 @@ class EditProfileWeb extends StatelessWidget {
                                         required: false),
 
                                     inputField(
+                                        context: context,
                                         isWeb: true,
                                         title: "Preferred Languages",
                                         controller: profileController
@@ -391,6 +397,7 @@ class EditProfileWeb extends StatelessWidget {
                                             height: 20,
                                           ),
                                           inputField(
+                                              context: context,
                                               isWeb: true,
                                               title: "Camera",
                                               controller: profileController
@@ -402,6 +409,7 @@ class EditProfileWeb extends StatelessWidget {
                                                   Validators.cameraValidation,
                                               required: false),
                                           inputField(
+                                              context: context,
                                               isWeb: true,
                                               title: "Other Equipment",
                                               controller: profileController

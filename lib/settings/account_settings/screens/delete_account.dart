@@ -11,7 +11,6 @@ import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
-import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/user.dart';
@@ -366,6 +365,7 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
             Padding(
               padding: EdgeInsets.only(top: widget.isWeb ? 0 : 20),
               child: inputField(
+                  context: context,
                   isWeb: widget.isWeb,
                   title: 'Current Password',
                   controller: _passController,

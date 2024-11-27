@@ -115,6 +115,7 @@ class EditProfile extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           inputField(
+                              context: context,
                               title: "First Name",
                               showCounter: true,
                               controller: profileController.firstName,
@@ -127,6 +128,7 @@ class EditProfile extends StatelessWidget {
                             height: 10,
                           ),
                           inputField(
+                              context: context,
                               title: "Last Name",
                               controller: profileController.lastName,
                               showCounter: true,
@@ -210,6 +212,7 @@ class EditProfile extends StatelessWidget {
                           ),
                           //home town
                           inputField(
+                              context: context,
                               showCounter: true,
                               title: 'Home Address',
                               controller: profileController.homeAdress,
@@ -252,6 +255,7 @@ class EditProfile extends StatelessWidget {
                               }
                             },
                             child: inputField(
+                                context: context,
                                 title: "Date of Birth",
                                 controller:
                                     profileController.dobController.value,
@@ -267,6 +271,7 @@ class EditProfile extends StatelessWidget {
                           ),
                           //phone
                           inputField(
+                              context: context,
                               title: "Phone Number",
                               maxLength: 15,
                               controller: profileController.phoneController,
@@ -276,6 +281,7 @@ class EditProfile extends StatelessWidget {
                               required: false),
 
                           inputField(
+                              context: context,
                               title: "Preferred Languages",
                               controller: profileController.languageController,
                               inputType: TextInputType.text,
@@ -305,6 +311,7 @@ class EditProfile extends StatelessWidget {
                                   height: 20,
                                 ),
                                 inputField(
+                                    context: context,
                                     title: "Camera",
                                     controller:
                                         profileController.cameraController,
@@ -314,6 +321,7 @@ class EditProfile extends StatelessWidget {
                                     validator: Validators.cameraValidation,
                                     required: false),
                                 inputField(
+                                    context: context,
                                     title: "Other Equipment",
                                     controller: profileController
                                         .otherEquipmentController,

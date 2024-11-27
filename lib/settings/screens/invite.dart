@@ -72,6 +72,7 @@ class InviteScreen extends StatelessWidget {
         const SizedBox(height: 20),
         inputField(
             isWeb: isWeb,
+            context: context,
             title: TextFieldHint.emailFeildHint,
             controller: settingController.emailController,
             obscureText: false,

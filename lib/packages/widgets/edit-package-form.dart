@@ -330,6 +330,7 @@ class EditPackageForm extends StatelessWidget {
 
                   const SizedBox(height: 20),
                   inputField(
+                      context: context,
                       isWeb: true,
                       title: 'Title',
                       required: true,
@@ -381,6 +382,7 @@ class EditPackageForm extends StatelessWidget {
 
                   const SizedBox(height: 20),
                   inputField(
+                      context: context,
                       isWeb: true,
                       title: 'Package Description',
                       controller:
@@ -397,6 +399,7 @@ class EditPackageForm extends StatelessWidget {
                       ? Padding(
                           padding: const EdgeInsets.only(bottom: 20),
                           child: inputField(
+                              context: context,
                               title: 'Search Location',
                               required: true,
                               controller:
