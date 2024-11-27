@@ -23,13 +23,14 @@ class CreateBookingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool isKeyboardOpen = MediaQuery.of(context).viewInsets.bottom > 0;
     createBookingController.getCurrency();
+
     return SafeArea(
       child: Scaffold(
-        resizeToAvoidBottomInset: true,
+        resizeToAvoidBottomInset: kIsWeb ? true : false,
         appBar: AppBar(),
         body: SingleChildScrollView(
+          reverse: true,
           child: GestureDetector(
             onTap: (() => FocusScope.of(context).unfocus()),
             child: Column(

@@ -20,6 +20,7 @@ import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/bookings/photovault/screens/images-preview.dart';
+import 'package:nyoko/bookings/photovault/screens/viewPhotos.dart';
 import 'package:shimmer/shimmer.dart';
 
 class UploadManagerScreen extends StatelessWidget {
@@ -77,16 +78,36 @@ class UploadManagerScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           WebReusedWidgets.headingWidget("Upload Photos"),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 30),
-                            child: totalImages(),
-                          ),
-                          imagesGridView(true)
+                          if (photovaultController.files.isEmpty)
+                            FutureBuilder(
+                                future: photovaultController
+                                    .getDeliverables(bookingId),
+                                builder: (context, snapshot) {
+                                  if (snapshot.connectionState ==
+                                      ConnectionState.waiting) {
+                                    return loading();
+                                  } else {
+                                    return webWidget();
+                                  }
+                                }),
+                          if (photovaultController.files.isNotEmpty) webWidget()
                         ],
                       ),
                     ),
                   ),
                 ))));
+  }
+
+  Widget webWidget() {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 30),
+          child: totalImages(),
+        ),
+        imagesGridView(true)
+      ],
+    );
   }
 
   getError() {

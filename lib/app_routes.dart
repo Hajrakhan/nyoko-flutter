@@ -158,7 +158,6 @@ GoRouter routes = GoRouter(
               redirect: (context, state) => _redirect(context),
               builder: (_, __) {
                 Get.lazyPut(() => PhotovaultController());
-
                 Map map = __.pathParameters as Map;
                 return ViewPhotosScreen(
                   bookingId: int.parse(decodeBookingId(map["bookingId"])),
@@ -492,10 +491,11 @@ GoRouter routes = GoRouter(
               redirect: (context, state) => _redirect(context),
               builder: (_, __) => BecomePhotographerScreen(
                   onPressed: () => GoRouter.of(_).push('/bottombarnew/${0}'))),
+
           GoRoute(
-              path: AppRoutes.becomePhotographerScreenWeb,
+              path: AppRoutes.viewPhotosScreen,
               redirect: (context, state) => _redirect(context),
-              builder: (_, __) => BecomePhotographerScreenWeb()),
+              builder: (_, __) => ViewPhotosScreen()),
 
           GoRoute(
               path: AppRoutes.leaderBoardScreen,

@@ -28,6 +28,7 @@ class EditProfile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     ProfileController profileController = Get.find();
+
     return GestureDetector(
         onTap: (() => FocusScope.of(context).unfocus()),
         child: SingleChildScrollView(

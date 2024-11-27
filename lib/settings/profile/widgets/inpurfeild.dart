@@ -24,8 +24,6 @@ Widget inputField(
     Function(String)? onChanged,
     Widget? trailingIcon,
     bool required = false}) {
-  final focusNode = FocusNode();
-
   return TextFormField(
     onTapOutside: (value) {
       FocusScope.of(context!).nextFocus();
@@ -57,6 +55,9 @@ Widget inputField(
           readOnly == true ? Colors.grey : ColorConsts.kHeadingsAndLogosColor,
     ),
     readOnly: readOnly!,
+    onEditingComplete: () {
+      FocusScope.of(context).nextFocus();
+    },
     decoration: InputDecoration(
         suffixIcon: trailingIcon,
         label: Row(

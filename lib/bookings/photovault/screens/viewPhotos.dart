@@ -224,29 +224,36 @@ class ViewPhotosScreen extends StatelessWidget {
 }
 
 loading() {
-  return GridView.builder(
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: 5,
-      shrinkWrap: true,
-      gridDelegate: //auto increase the main axis count
-          const SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: 300,
-        childAspectRatio: 1 / 1,
-        crossAxisSpacing: 20,
-        mainAxisSpacing: 20,
+  return Column(
+    children: [
+      Padding(
+        padding: const EdgeInsets.symmetric(vertical: 30),
       ),
-      itemBuilder: (context, index) {
-        return Shimmer.fromColors(
-          baseColor: Colors.grey.withOpacity(0.5),
-          highlightColor: Colors.grey.withOpacity(0.3),
-          child: Container(
-            width: MediaQuery.of(context).size.width,
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              color: ColorConsts.kCardsColor,
-            ),
+      GridView.builder(
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: 5,
+          shrinkWrap: true,
+          gridDelegate: //auto increase the main axis count
+              const SliverGridDelegateWithMaxCrossAxisExtent(
+            maxCrossAxisExtent: 300,
+            childAspectRatio: 1 / 1,
+            crossAxisSpacing: 20,
+            mainAxisSpacing: 20,
           ),
-        );
-      });
+          itemBuilder: (context, index) {
+            return Shimmer.fromColors(
+              baseColor: Colors.grey.withOpacity(0.5),
+              highlightColor: Colors.grey.withOpacity(0.3),
+              child: Container(
+                width: MediaQuery.of(context).size.width,
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  color: ColorConsts.kCardsColor,
+                ),
+              ),
+            );
+          }),
+    ],
+  );
 }

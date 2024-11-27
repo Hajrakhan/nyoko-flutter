@@ -105,7 +105,7 @@ class ActionButtons {
             onPressed: () {
               if (isWeb) {
                 GoRouter.of(context).go(
-                    '/${AppRoutes.viewPhotosScreen}/${encodeBookingId(bookingId.toString())}');
+                    '/${AppRoutes.viewPhotosScreenWeb}/${encodeBookingId(bookingId.toString())}');
               } else {
                 PersistentNavBarNavigator.pushNewScreen(context,
                     screen: ViewPhotosScreen(

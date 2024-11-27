@@ -44,7 +44,9 @@ class AppRoutes {
   static const photographerProfileScreen = 'photographer-profile/:id';
 
   static const photoshootDetailScreen = 'photoshoot-details/:id';
+  static const viewPhotosScreenWeb = 'viewPphotosScreen';
   static const viewPhotosScreen = 'view-photos-screen';
+
   static const uploadPhotosScreen = 'upload-screen/:bookingId/:bookingStatus';
 
   static const viewPictureScreen = 'viewPictureScreen';
