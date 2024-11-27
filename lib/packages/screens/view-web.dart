@@ -26,13 +26,16 @@ ViewPackageWeb(context, index) {
             children: [
               PackagesWidgets.coverImage(index),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Padding(
+                Container(
+                  width: MediaQuery.of(context).size.width * 0.3,
                   padding: const EdgeInsets.only(top: 30, bottom: 30),
                   child: Text(
                       packagesController.packages[index].bookingItem?.name!
                               .toString()
                               .capitalize ??
                           "",
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                       style: WebStyles.h4BoldLato()),
                 ),
                 PopupMenuButton<String>(

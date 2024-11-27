@@ -332,7 +332,9 @@ class EditPackageForm extends StatelessWidget {
                   inputField(
                       context: context,
                       isWeb: true,
+                      maxLength: 60,
                       title: 'Title',
+                      showCounter: true,
                       required: true,
                       controller: packagesController.titleController.value,
                       inputType: TextInputType.text,
@@ -383,12 +385,14 @@ class EditPackageForm extends StatelessWidget {
                   const SizedBox(height: 20),
                   inputField(
                       context: context,
+                      showCounter: true,
                       isWeb: true,
                       title: 'Package Description',
                       controller:
                           packagesController.descriptionController.value,
                       inputType: TextInputType.text,
                       obscureText: false,
+                      maxLength: 500,
                       maxLines: 8,
                       minLines: 4,
                       required: true,

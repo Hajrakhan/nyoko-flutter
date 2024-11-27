@@ -23,7 +23,6 @@ class TextFieldHint {
   static String firstName = 'First Name';
   static String lastname = 'Last Name';
   static String question = 'What is your Feedback about?';
-  static String helpQuestion = 'What is your question about?';
   static String aditionalinformation =
       'Provide any additional information here.';
 }

@@ -87,7 +87,7 @@ Widget inputField(
         counterStyle: showCounter == false
             ? null
             : const TextStyle(
-                color: ColorConsts.kHeadingsAndLogosColor,
+                color: ColorConsts.kBodyTextColor,
                 fontFamily: kFontFamily,
                 fontWeight: FontWeight.w400,
                 fontSize: 11,
