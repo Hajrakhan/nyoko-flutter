@@ -12,11 +12,12 @@ import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.d
 import 'package:nyoko/bookings/photovault/screens/images-preview.dart';
 import 'package:shimmer/shimmer.dart';
 
-import 'package:nyoko/Utils/web-functions.dart'
-    if (dart.library.io) 'package:nyoko/Utils/random.dart' as functions;
+// import 'package:nyoko/Utils/web-functions.dart'
+// if (dart.library.io) 'package:nyoko/Utils/random.dart' as functions;
 
 class ViewPhotosScreen extends StatelessWidget {
-  ViewPhotosScreen({super.key});
+  ViewPhotosScreen({super.key, this.bookingId});
+  int? bookingId;
   PhotovaultController photovaultController = Get.find();
 
   @override
@@ -46,31 +47,52 @@ class ViewPhotosScreen extends StatelessWidget {
               child: SingleChildScrollView(
                 controller: yourScrollController,
                 child: Container(
-                  padding: EdgeInsets.only(
-                    top: 50,
-                    left: AlignmentConstants.getHorizontalPaddingWeb(context),
-                    right: AlignmentConstants.getHorizontalPaddingWeb(context),
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      WebReusedWidgets.headingWidget("View Photos"),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 30),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            totalImages(),
-                          ],
-                        ),
-                      ),
-                      imagesGridView(true)
-                    ],
-                  ),
-                ),
+                    padding: EdgeInsets.only(
+                      top: 50,
+                      left: AlignmentConstants.getHorizontalPaddingWeb(context),
+                      right:
+                          AlignmentConstants.getHorizontalPaddingWeb(context),
+                    ),
+                    child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          WebReusedWidgets.headingWidget("View Photos"),
+                          if (photovaultController.files.isEmpty)
+                            FutureBuilder(
+                                future: photovaultController
+                                    .getDeliverables(bookingId),
+                                builder: (context, snapshot) {
+                                  if (snapshot.connectionState ==
+                                      ConnectionState.waiting) {
+                                    return loading();
+                                  } else {
+                                    return webWidget();
+                                  }
+                                }),
+                          if (photovaultController.files.isNotEmpty) webWidget()
+                        ])),
               ),
             )));
+  }
+
+  webWidget() {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 30),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              totalImages(),
+            ],
+          ),
+        ),
+        imagesGridView(true)
+      ],
+    );
   }
 
   Widget app(context) {
@@ -172,13 +194,13 @@ class ViewPhotosScreen extends StatelessWidget {
                 top: 7,
                 child: GestureDetector(
                   onTap: () {
-                    kIsWeb
-                        ? functions.WebFunctions().downloadOneImageWeb(
-                            photovaultController.files[index],
-                          )
-                        : photovaultController.downloadOneImage(
-                            photovaultController.files[index],
-                          );
+                    //   kIsWeb
+                    //       ? functions.WebFunctions().downloadOneImageWeb(
+                    //           photovaultController.files[index],
+                    //         )
+                    //       : photovaultController.downloadOneImage(
+                    //           photovaultController.files[index],
+                    //         );
                   },
                   child: CircleAvatar(
                     radius: 15,
@@ -199,4 +221,32 @@ class ViewPhotosScreen extends StatelessWidget {
       },
     );
   }
+}
+
+loading() {
+  return GridView.builder(
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: 5,
+      shrinkWrap: true,
+      gridDelegate: //auto increase the main axis count
+          const SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: 300,
+        childAspectRatio: 1 / 1,
+        crossAxisSpacing: 20,
+        mainAxisSpacing: 20,
+      ),
+      itemBuilder: (context, index) {
+        return Shimmer.fromColors(
+          baseColor: Colors.grey.withOpacity(0.5),
+          highlightColor: Colors.grey.withOpacity(0.3),
+          child: Container(
+            width: MediaQuery.of(context).size.width,
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+              color: ColorConsts.kCardsColor,
+            ),
+          ),
+        );
+      });
 }

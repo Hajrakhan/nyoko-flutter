@@ -130,7 +130,7 @@ class Auth {
     try {
       String? token = await storage.getItem('token');
       if (token == null) {
-        throw Exception('Token not found');
+        return 0;
       }
       final response = await ApiWrapper.post(
         '/auth/jwt/verify/',

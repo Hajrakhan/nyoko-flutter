@@ -157,7 +157,7 @@ class UserActionButtons {
             if (photovaultController.folderName!.totalFiles! > 0)
               Row(
                 children: [
-                  ActionButtons().viewButton(context, isWeb),
+                  ActionButtons().viewButton(context, isWeb, bookingid),
                   const SizedBox(
                     width: 10,
                   ),

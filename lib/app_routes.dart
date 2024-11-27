@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/app.dart';
 import 'package:nyoko/auth/screens/otp_verification_screen.dart';
 import 'package:nyoko/becomeaph/become-photographer-web.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
 import 'package:nyoko/bookings/photovault/screens/upload.dart';
 import 'package:nyoko/bookings/photovault/screens/viewPhotos.dart';
@@ -150,25 +152,34 @@ GoRouter routes = GoRouter(
               builder: (_, __) => BookingHistory()),
           GoRoute(
               path: AppRoutes.loginScreen, builder: (_, __) => LoginScreen()),
+
           GoRoute(
-              path: AppRoutes.viewPhotosScreen,
+              path: 'view-photos-screen/:bookingId',
               redirect: (context, state) => _redirect(context),
-              builder: (_, __) => ViewPhotosScreen()),
+              builder: (_, __) {
+                Get.lazyPut(() => PhotovaultController());
+
+                Map map = __.pathParameters as Map;
+                return ViewPhotosScreen(
+                  bookingId: int.parse(decodeBookingId(map["bookingId"])),
+                );
+              }),
 
           GoRoute(
             path: AppRoutes.otpScreen,
             redirect: (context, state) {
+              print(state.extra);
               if (state.extra == null) {
-                return AppRoutes.signupScreen;
+                return '/${AppRoutes.signupScreen}';
               }
-              return null; // No redirect needed
+              return null;
             },
             builder: (_, state) {
-              // Extract the `extra` parameter as a Map
-              final Map map = state.extra as Map;
-              final String email = map["email"];
+              print(state.extra);
 
-              // Render OtpVerificationScreen with the email
+              final Map map = state.extra as Map;
+              print(map);
+              final String email = map["email"];
               return OtpVerificationScreen(email: email);
             },
           ),
@@ -429,6 +440,7 @@ GoRouter routes = GoRouter(
               builder: (_, __) => BookMarkedUserScreen()),
           GoRoute(
               path: AppRoutes.termsAndConditions,
+              redirect: (context, state) => _redirect(context),
               builder: (_, __) => TermsAndConditions()),
 
           GoRoute(
@@ -436,6 +448,7 @@ GoRouter routes = GoRouter(
               builder: (_, __) => TermsAndConditionsScreenWidget()),
           GoRoute(
               path: AppRoutes.privacyPolicyScreen,
+              redirect: (context, state) => _redirect(context),
               builder: (_, __) => const PrivacyPolicy()),
           GoRoute(
               path: AppRoutes.privacyPolicyWithourSignup,

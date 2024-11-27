@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
@@ -93,7 +94,7 @@ class ActionButtons {
         ),
       );
 
-  Widget viewButton(context, isWeb) => Expanded(
+  Widget viewButton(context, isWeb, bookingId) => Expanded(
         child: BookingDetailWidgets.actionButton(
             fill: false,
             isWeb: isWeb,
@@ -103,10 +104,13 @@ class ActionButtons {
             color: ColorConsts.kHighlightColor,
             onPressed: () {
               if (isWeb) {
-                GoRouter.of(context).go('/${AppRoutes.viewPhotosScreen}');
+                GoRouter.of(context).go(
+                    '/${AppRoutes.viewPhotosScreen}/${encodeBookingId(bookingId.toString())}');
               } else {
                 PersistentNavBarNavigator.pushNewScreen(context,
-                    screen: ViewPhotosScreen());
+                    screen: ViewPhotosScreen(
+                      bookingId: bookingId,
+                    ));
               }
             }),
       );
