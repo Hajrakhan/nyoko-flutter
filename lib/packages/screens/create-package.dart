@@ -11,27 +11,28 @@ class CreatePackage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(),
-        body: SingleChildScrollView(
-            child: Container(
-                padding: EdgeInsets.only(
-                    bottom: MediaQuery.of(context).viewInsets.bottom),
-                child: Column(children: [
-                  Column(
-                    children: [
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 20),
-                        child: CreatePkgForm(isWeb: false),
-                      ),
-                      const SizedBox(
-                        height: AlignmentConstants.bottomPadding,
-                      )
-                    ],
-                  )
-                ]))));
+      appBar: AppBar(),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Column(
+              children: [
+                const SizedBox(
+                  height: 20,
+                ),
+                Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 20),
+                  child: CreatePkgForm(isWeb: false),
+                ),
+                const SizedBox(
+                  height: AlignmentConstants.bottomPadding,
+                )
+              ],
+            )
+          ],
+        ),
+      ),
+    );
   }
 }
 
