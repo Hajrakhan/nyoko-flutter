@@ -161,7 +161,6 @@ class UploadManagerScreen extends StatelessWidget {
       ));
 
   Widget imagesGridView(isWeb) {
-    print('length is ${filerManagerController.allFiles.length}');
     return Obx(() => GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -242,8 +241,9 @@ class UploadManagerScreen extends StatelessWidget {
         : Stack(
             children: [
               ImageFiltered(
-                  imageFilter: ImageFilter.blur(sigmaX: 6.0, sigmaY: 6.0),
+                  imageFilter: ImageFilter.blur(sigmaX: 5.0, sigmaY: 5.0),
                   child: Container(
+                    margin: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(
                           AlignmentConstants.borderRadius),

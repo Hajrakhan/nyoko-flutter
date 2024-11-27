@@ -142,7 +142,6 @@ class ViewPhotosScreen extends StatelessWidget {
         mainAxisSpacing: 20,
       ),
       itemBuilder: (context, index) {
-        print(photovaultController.files);
         return GestureDetector(
           onTap: () {
             BookingImagePreviews().view(
@@ -246,6 +245,7 @@ loading() {
               highlightColor: Colors.grey.withOpacity(0.3),
               child: Container(
                 width: MediaQuery.of(context).size.width,
+                margin: EdgeInsets.all(8),
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
