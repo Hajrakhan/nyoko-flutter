@@ -26,10 +26,11 @@ class CreateBookingScreen extends StatelessWidget {
     createBookingController.getCurrency();
     return SafeArea(
       child: Scaffold(
-        resizeToAvoidBottomInset: true,
+        resizeToAvoidBottomInset: false,
         appBar: AppBar(),
         body: Padding(
           padding:
+
               // isKeyboardOpen
               //     ? EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom)
               //     :
