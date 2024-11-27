@@ -93,30 +93,4 @@ class WebFunctions {
       }
     });
   }
-
-  void addSafariFocusOutListener() {
-    if (DeviceInfo.isSafari() && DeviceInfo.isIOS()) {
-      html.window.addEventListener('focusout', (event) {
-        // Manually unfocus the TextField
-        html.document.activeElement?.blur();
-      });
-    }
-  }
-}
-
-class DeviceInfo {
-  static bool isChromeInIOS() {
-    return isIOS() && !isSafari();
-  }
-
-  static bool isSafari() {
-    final userAgent = html.window.navigator.userAgent.toLowerCase();
-    if (userAgent.contains('crios')) return false; // Chrome on iOS
-    return userAgent.contains('safari');
-  }
-
-  static bool isIOS() {
-    final userAgent = html.window.navigator.userAgent.toLowerCase();
-    return userAgent.contains('iphone') || userAgent.contains('ipad');
-  }
 }
