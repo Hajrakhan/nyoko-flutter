@@ -21,8 +21,8 @@ class Auth {
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
         final login = LoginModel.fromJson(data);
-        await storage.setItem('token', login.token);
-        await storage.setItem('refresh', login.refreshToken);
+        storage.setItem('token', login.token);
+        storage.setItem('refresh', login.refreshToken);
         if (kIsWeb) {
           try {
             FirebaseMessaging.instance.requestPermission();
@@ -191,19 +191,19 @@ class Auth {
       final response = await ApiWrapper.get('/user/me/', isauthenticated: true);
       //set object in storage
       if (response.statusCode == 200) {
-        await storage.setItem(
+        storage.setItem(
             'id', json.decode(utf8.decode(response.bodyBytes))['id']);
-        await storage.setItem('username',
+        storage.setItem('username',
             json.decode(utf8.decode(response.bodyBytes))['username']);
-        await storage.setItem(
+        storage.setItem(
             'email', json.decode(utf8.decode(response.bodyBytes))['email']);
-        await storage.setItem('data_verified',
+        storage.setItem('data_verified',
             json.decode(utf8.decode(response.bodyBytes))['data_verified']);
-        await storage.setItem('published',
+        storage.setItem('published',
             json.decode(utf8.decode(response.bodyBytes))['published']);
-        await storage.setItem(
+        storage.setItem(
             'role', json.decode(utf8.decode(response.bodyBytes))['role']);
-        await storage.setItem('currency',
+        storage.setItem('currency',
             json.decode(utf8.decode(response.bodyBytes))['currency']['code']);
       }
       return response.statusCode;

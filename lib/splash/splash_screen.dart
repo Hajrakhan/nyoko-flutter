@@ -24,11 +24,6 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   void initState() {
-    js.FocusOutDetector(
-      onFocusOut: () {
-        print("Focus out detected");
-      },
-    );
     super.initState();
   }
 

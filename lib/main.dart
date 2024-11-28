@@ -48,9 +48,11 @@ Future<void> main() async {
     } catch (e) {
       print(e);
     }
-    js.FocusOutDetector(
-      onFocusOut: () {},
-    );
+    if (js.isMobileBrowser()) {
+      js.FocusOutDetector(
+        onFocusOut: () {},
+      );
+    }
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
