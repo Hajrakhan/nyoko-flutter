@@ -19,3 +19,7 @@ class FocusOutDetector {
   }
   void dispose() {}
 }
+
+bool isMobileBrowser() {
+  return false;
+}
