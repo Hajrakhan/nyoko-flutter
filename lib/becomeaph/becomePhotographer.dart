@@ -59,7 +59,6 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
   bool idcardUploaded = false;
 
   final places = FlutterGooglePlacesSdk(envConsts().GOOGLE_MAP_API_KEY);
-  String nationalId = '';
   File? portfolio;
   int currentIndex = 0;
   bool portfolioattached = false;
@@ -260,7 +259,8 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                     : getFields(
                         "Verify Your Identity",
                         profileController.profile.value.idCard != null ||
-                                nationalId != ""
+                                becomephotographerController.nationalId.value !=
+                                    ""
                             ? true
                             : false, () {
                         setState(() {
@@ -1122,9 +1122,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
             EasyLoading.show(status: "Uploading");
             String status = await ProfileController().uplaodIdCard(value.path);
             if (status == "success") {
-              setState(() {
-                nationalId = value.path;
-              });
+              becomephotographerController.nationalId.value = value.path;
               EasyLoading.dismiss();
               profileController.isError.value = false;
               profileController.profile.value.cardAttached = true;
