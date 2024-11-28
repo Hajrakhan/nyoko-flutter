@@ -84,7 +84,11 @@ class LoginController extends GetxController {
           FlutterUxcam.setUserIdentity(
             loginModel.email,
           );
-        GoRouter.of(context).go('/?home');
+        if (kIsWeb) {
+          GoRouter.of(context).go('/?home');
+        } else {
+          GoRouter.of(context).pushReplacement(AppRoutes.initialRoute);
+        }
 
         return 200;
       }

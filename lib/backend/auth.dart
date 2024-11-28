@@ -21,8 +21,8 @@ class Auth {
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
         final login = LoginModel.fromJson(data);
-        storage.setItem('token', login.token);
-        storage.setItem('refresh', login.refreshToken);
+        await storage.setItem('token', login.token);
+        await storage.setItem('refresh', login.refreshToken);
         if (kIsWeb) {
           try {
             FirebaseMessaging.instance.requestPermission();
@@ -54,7 +54,7 @@ class Auth {
                 },
                 isauthenticated: true,
               );
-              storage.setItem('device_token', deviceToken);
+              await storage.setItem('device_token', deviceToken);
             }
           } catch (e) {
             print(e);
@@ -191,19 +191,19 @@ class Auth {
       final response = await ApiWrapper.get('/user/me/', isauthenticated: true);
       //set object in storage
       if (response.statusCode == 200) {
-        storage.setItem(
+        await storage.setItem(
             'id', json.decode(utf8.decode(response.bodyBytes))['id']);
-        storage.setItem('username',
+        await storage.setItem('username',
             json.decode(utf8.decode(response.bodyBytes))['username']);
-        storage.setItem(
+        await storage.setItem(
             'email', json.decode(utf8.decode(response.bodyBytes))['email']);
-        storage.setItem('data_verified',
+        await storage.setItem('data_verified',
             json.decode(utf8.decode(response.bodyBytes))['data_verified']);
-        storage.setItem('published',
+        await storage.setItem('published',
             json.decode(utf8.decode(response.bodyBytes))['published']);
-        storage.setItem(
+        await storage.setItem(
             'role', json.decode(utf8.decode(response.bodyBytes))['role']);
-        storage.setItem('currency',
+        await storage.setItem('currency',
             json.decode(utf8.decode(response.bodyBytes))['currency']['code']);
       }
       return response.statusCode;
