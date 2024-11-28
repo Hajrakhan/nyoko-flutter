@@ -124,6 +124,6 @@ class FocusOutDetector {
 bool isMobileBrowser() {
   final userAgent = html.window.navigator.userAgent.toLowerCase();
   return userAgent.contains('iphone') ||
-      userAgent.contains('android') ||
+      // userAgent.contains('android') ||
       userAgent.contains('ipad');
 }

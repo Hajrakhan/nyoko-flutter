@@ -455,12 +455,11 @@ class Bookings {
       required String endDate,
       required int packageId}) async {
     try {
-      print(packageId.toString() + "is the package id");
       if (packageId == 0) {
         return {'total': 0, 'calculated': 0, 'difference': 0};
       }
       final response = await ApiWrapper.get(
-          '/booking/total?start_date=$startDate&end_date=$endDate&package_id=$packageId',
+          '/booking/total/?start_date=$startDate&end_date=$endDate&package_id=$packageId',
           isauthenticated: true);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
