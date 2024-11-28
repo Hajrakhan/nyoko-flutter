@@ -159,7 +159,7 @@ class SettingScreen extends StatelessWidget {
                 iconPath: AppIcons.privacyPolicyIcon,
                 onTap: () {
                   PersistentNavBarNavigator.pushNewScreen(context,
-                      screen: const PrivacyPolicy());
+                      screen: PrivacyPolicy());
                 },
               ),
               divider(),

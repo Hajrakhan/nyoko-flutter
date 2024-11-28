@@ -1,81 +1,26 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
-import 'package:webview_flutter/webview_flutter.dart';
-
+import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/web-functions.dart'
     if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
 
-//
-class PrivacyPolicy extends StatefulWidget {
-  const PrivacyPolicy({super.key});
+class PrivacyPolicy extends StatelessWidget {
+  PrivacyPolicy({super.key});
 
-  @override
-  State<PrivacyPolicy> createState() => _PrivacyPolicyState();
-}
-
-class _PrivacyPolicyState extends State<PrivacyPolicy> {
-  late final WebViewController controller;
-  bool isLoading = true;
-
-  @override
-  void initState() {
-    if (!kIsWeb) {
-      super.initState();
-      controller = WebViewController()
-        ..setJavaScriptMode(JavaScriptMode.unrestricted)
-        ..setBackgroundColor(ColorConsts.kBackgroundColor)
-        ..setNavigationDelegate(
-          NavigationDelegate(
-            onPageStarted: (String url) {
-              setState(() {
-                isLoading = true;
-              });
-            },
-            onPageFinished: (String url) {
-              setState(() {
-                isLoading = false;
-              });
-            },
-            onWebResourceError: (WebResourceError error) {},
-            onNavigationRequest: (NavigationRequest request) {
-              return NavigationDecision.navigate;
-            },
-          ),
-        )
-        ..loadRequest(Uri.parse('https://nyoko.com/privacy-policy'));
-    }
-  }
+  bool? isLoggedIn = Get.find<AuthController>().isLoggedIn;
 
   @override
   Widget build(BuildContext context) {
-    return kIsWeb
-        ? PrivacyPolicyScreenWidget(
-            isLoggedIn: true,
-          )
-        : Scaffold(
-            appBar: AppBar(
-              leading: backButton(context),
-            ),
-            body: Stack(
-              children: [
-                WebViewWidget(
-                  controller: controller,
-                  layoutDirection: TextDirection.ltr,
-                ),
-                if (isLoading)
-                  const Center(
-                    child: CircularProgressIndicator(),
-                  ),
-              ],
-            ),
-          );
+    return PrivacyPolicyScreenWidget(
+      isLoggedIn: isLoggedIn!,
+    );
   }
 }
 

@@ -24,15 +24,11 @@ class CreateBookingScreenDump extends StatelessWidget {
   CreateBookingScreenDump({
     super.key,
   });
-  PhotoshootController photoshootController = Get.find();
-  CreateBookingController createBookingController = Get.find();
   AccountController accountController = Get.put(AccountController());
   bool isWeb = true;
 
   @override
   Widget build(BuildContext context) {
-    createBookingController.getCurrency();
-
     return Scaffold(
         resizeToAvoidBottomInset: true,
         appBar: AppBar(leading: backButton(context)),
@@ -135,13 +131,9 @@ class CreateBookingScreenDump1 extends StatelessWidget {
     required this.profile,
   });
   final PhotographerFullProfile profile;
-  PhotoshootController photoshootController = Get.find();
-  CreateBookingController createBookingController = Get.find();
 
   @override
   Widget build(BuildContext context) {
-    createBookingController.getCurrency();
-
     return SafeArea(
       child: Scaffold(
         resizeToAvoidBottomInset: false,

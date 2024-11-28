@@ -447,7 +447,6 @@ GoRouter routes = GoRouter(
               builder: (_, __) => BookMarkedUserScreen()),
           GoRoute(
               path: AppRoutes.termsAndConditions,
-              redirect: (context, state) => _redirect(context),
               builder: (_, __) => TermsAndConditions()),
 
           GoRoute(
@@ -456,7 +455,7 @@ GoRouter routes = GoRouter(
           GoRoute(
               path: AppRoutes.privacyPolicyScreen,
               redirect: (context, state) => _redirect(context),
-              builder: (_, __) => const PrivacyPolicy()),
+              builder: (_, __) => PrivacyPolicy()),
           GoRoute(
               path: AppRoutes.privacyPolicyWithourSignup,
               builder: (_, __) => PrivacyPolicyScreenWidget()),

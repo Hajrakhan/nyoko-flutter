@@ -1,6 +1,5 @@
-import 'package:flutter/foundation.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -8,84 +7,25 @@ import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/settings/screens/privacypolicy.dart';
-import 'package:webview_flutter/webview_flutter.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
-class TermsAndConditions extends StatefulWidget {
-  const TermsAndConditions({super.key});
+class TermsAndConditions extends StatelessWidget {
+  TermsAndConditions({super.key});
 
-  @override
-  State<TermsAndConditions> createState() => _TermsAndConditionsState();
-}
-
-class _TermsAndConditionsState extends State<TermsAndConditions> {
-  late final WebViewController controller;
-  bool isLoading = true;
-
-  @override
-  void initState() {
-    if (!kIsWeb) {
-      super.initState();
-      controller = WebViewController()
-        ..setJavaScriptMode(JavaScriptMode.unrestricted)
-        ..setBackgroundColor(ColorConsts.kBackgroundColor)
-        ..setNavigationDelegate(
-          NavigationDelegate(
-            onPageStarted: (String url) {
-              setState(() {
-                isLoading = true;
-              });
-            },
-            onPageFinished: (String url) {
-              setState(() {
-                isLoading = false;
-              });
-            },
-            onWebResourceError: (WebResourceError error) {},
-            onNavigationRequest: (NavigationRequest request) {
-              return NavigationDecision.navigate;
-            },
-          ),
-        )
-        ..loadRequest(Uri.parse('https://nyoko.com/terms-and-conditions'));
-    }
-  }
+  bool? isLoggedIn = Get.find<AuthController>().isLoggedIn;
 
   @override
   Widget build(BuildContext context) {
-    return kIsWeb
-        ? TermsAndConditionsScreenWidget(
-            isLoggedIn: true,
-          )
-        : Scaffold(
-            appBar: AppBar(
-              leading: backButton(context),
-            ),
-            body: Stack(
-              children: [
-                WebViewWidget(
-                  controller: controller,
-                  layoutDirection: TextDirection.ltr,
-                ),
-                if (isLoading)
-                  const Center(
-                    child: CircularProgressIndicator(),
-                  ),
-              ],
-            ),
-          );
+    return TermsAndConditionsScreenWidget(
+      isLoggedIn: isLoggedIn!,
+    );
   }
 }
 
-class TermsAndConditionsScreenWidget extends StatefulWidget {
+class TermsAndConditionsScreenWidget extends StatelessWidget {
   TermsAndConditionsScreenWidget({super.key, this.isLoggedIn = false});
   bool isLoggedIn;
-  @override
-  State<TermsAndConditionsScreenWidget> createState() =>
-      _TermsAndConditionsScreenWidgetState();
-}
 
-class _TermsAndConditionsScreenWidgetState
-    extends State<TermsAndConditionsScreenWidget> {
   GlobalKey section1 = GlobalKey();
 
   GlobalKey section2 = GlobalKey();
@@ -133,18 +73,18 @@ class _TermsAndConditionsScreenWidgetState
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, constraints) {
       if (constraints.maxWidth > 600) {
-        return termsandconiditions(true);
+        return termsandconiditions(true, context);
       } else {
-        return termsandconiditions(false);
+        return termsandconiditions(false, context);
       }
     });
   }
 
-  Widget termsandconiditions(isWeb) {
+  Widget termsandconiditions(isWeb, context) {
     return Scaffold(
         appBar: isWeb
             ? MyAppBar(
-                isLoggedIn: widget.isLoggedIn,
+                isLoggedIn: isLoggedIn,
               )
             : AppBar(
                 leading: backButton(context),
@@ -356,22 +296,6 @@ class _TermsAndConditionsScreenWidgetState
                 ),
               ),
             )));
-  }
-
-  Widget _buildListItem(String item) {
-    return Container(
-      padding: const EdgeInsets.only(top: 2.0, bottom: 2, left: 30),
-      child: Row(
-        children: [
-          const Text('-  '),
-          SizedBox(
-            width: MediaQuery.of(context).size.width * 0.8,
-            child: Text(item,
-                style: WebStyles.h8(ColorConsts.kHeadingsAndLogosColor)),
-          ),
-        ],
-      ),
-    );
   }
 
   Widget _buildLink(String text, String section, int index) {
