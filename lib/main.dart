@@ -49,9 +49,7 @@ Future<void> main() async {
       print(e);
     }
     js.FocusOutDetector(
-      onFocusOut: () {
-        print("Focus out detected");
-      },
+      onFocusOut: () {},
     );
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,

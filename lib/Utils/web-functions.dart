@@ -102,25 +102,20 @@ class FocusOutDetector {
   final VoidCallback? onFocusOut;
 
   FocusOutDetector({this.onFocusOut}) {
-    print('html focusing out');
-    html.document.addEventListener('click', (event) {
-      print('Event type: ${event.type}');
-    });
     html.document.addEventListener('focusout', (html.Event event) {
-      print("Focusout event fired: ${event.target}");
-      // Unfocus any active element
-      // FocusManager.instance.primaryFocus?.unfocus();
-      onFocusOut?.call();
+      if (event.target is html.InputElement) {
+        print("Focusout event fired: ${event.target}");
+        FocusManager.instance.primaryFocus?.unfocus();
+      }
     });
   }
 
   void dispose() {
-    html.document.removeEventListener('focusout', _handleFocusOut);
+    // html.document.removeEventListener('focusout', _handleFocusOut);
   }
 
   void _handleFocusOut(html.Event event) {
     print("Focusout detected");
-    // Unfocus any active element
     FocusManager.instance.primaryFocus?.unfocus();
     onFocusOut?.call();
   }
