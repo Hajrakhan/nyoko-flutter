@@ -126,8 +126,6 @@ class _MyAppState extends State<MyApp> {
         .then((NotificationSettings settings) {});
     FirebaseMessaging.instance.getToken().then((String? token) {
       assert(token != null);
-
-      // Store the token or send it to your server
     });
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {

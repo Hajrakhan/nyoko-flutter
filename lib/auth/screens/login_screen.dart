@@ -261,15 +261,6 @@ class LoginScreen extends StatelessWidget {
                             ColorConsts.kHeadingsAndLogosColor, true),
                       ),
                     ),
-                    GestureDetector(
-                      onTap: () =>
-                          GoRouter.of(context).pushReplacement('/dump'),
-                      child: Text(
-                        AppString.forgetPassword,
-                        style: AppStyles.h8SemiBoldUnderlined(
-                            ColorConsts.kHeadingsAndLogosColor, true),
-                      ),
-                    ),
                   ],
                 ),
               ),

@@ -11,10 +11,8 @@ import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
-import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/bookings/create-booking/screens/createdump.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/template.dart';
@@ -286,8 +284,6 @@ class PhotographerProfile extends StatelessWidget {
           ? Column(
               children: [
                 requestABookingButton(snapshot, context),
-                requestABookingButton2(snapshot, context),
-                requestABookingButton3(snapshot, context),
                 const SizedBox(height: 20),
                 InkWell(
                   onTap: () {
@@ -360,85 +356,6 @@ class PhotographerProfile extends StatelessWidget {
                 ),
               ),
             );
-  requestABookingButton3(PhotographerFullProfile snapshot, context) {
-    return SizedBox(
-      width: MediaQuery.of(context).size.width,
-      child: TextButton(
-        onPressed: () {
-          FirebaseAnalytics.instance.logEvent(
-              name: 'RequestBooking',
-              parameters: {'photographerId': snapshot.id ?? 0});
-          Get.delete<CreateBookingController>();
-          CreateBookingController createBookingControlelr =
-              Get.put(CreateBookingController());
-          createBookingControlelr.reset();
-
-          PersistentNavBarNavigator.pushNewScreen(context,
-              screen: CreateBookingScreenDump1(profile: snapshot));
-        },
-        style: ButtonStyle(
-          backgroundColor:
-              WidgetStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
-          shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-            RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(7),
-            ),
-          ),
-          padding: WidgetStateProperty.all(
-            const EdgeInsets.symmetric(vertical: 13, horizontal: 40),
-          ),
-        ),
-        child: const Text(
-          'Request a Booking',
-          style: TextStyle(
-            color: Colors.black,
-            fontWeight: FontWeight.bold,
-            fontSize: 16,
-          ),
-        ),
-      ),
-    );
-  }
-
-  requestABookingButton2(PhotographerFullProfile snapshot, context) {
-    return SizedBox(
-      width: MediaQuery.of(context).size.width,
-      child: TextButton(
-        onPressed: () {
-          FirebaseAnalytics.instance.logEvent(
-              name: 'RequestBooking',
-              parameters: {'photographerId': snapshot.id ?? 0});
-          Get.delete<CreateBookingController>();
-          CreateBookingController createBookingControlelr =
-              Get.put(CreateBookingController());
-          createBookingControlelr.reset();
-
-          PersistentNavBarNavigator.pushNewScreen(context,
-              screen: CreateBookingScreenDump());
-        },
-        style: ButtonStyle(
-          backgroundColor:
-              WidgetStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
-          shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-            RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(7),
-            ),
-          ),
-          padding: WidgetStateProperty.all(
-            const EdgeInsets.symmetric(vertical: 13, horizontal: 40),
-          ),
-        ),
-        child: const Text(
-          'Request a Booking',
-          style: TextStyle(
-            color: Colors.black,
-            fontWeight: FontWeight.bold,
-            fontSize: 16,
-          ),
-        ),
-      ),
-    );
-  }
 
   requestABookingButton(PhotographerFullProfile snapshot, context) {
     return SizedBox(

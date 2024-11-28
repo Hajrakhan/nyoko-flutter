@@ -48,7 +48,6 @@ Future<void> main() async {
     } catch (e) {
       print(e);
     }
-    print('inside main+${authController.isLoggedIn}');
     js.FocusOutDetector detector = js.FocusOutDetector(
       onFocusOut: () {
         print("Focus out detected");

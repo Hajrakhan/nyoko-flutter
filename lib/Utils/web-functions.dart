@@ -3,10 +3,12 @@ import 'dart:js' if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
 import 'dart:ui';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'dart:html' if (dart.library.io) 'package:nyoko/Utils/random.dart'
     as html;
 
 import 'package:http/http.dart' as http;
+import 'package:path/path.dart';
 
 class WebFunctions {
   open(String url) {
@@ -100,6 +102,7 @@ class FocusOutDetector {
   final VoidCallback? onFocusOut;
 
   FocusOutDetector({this.onFocusOut}) {
+    print('html focusing out');
     html.document.addEventListener('focusout', _handleFocusOut);
   }
 
