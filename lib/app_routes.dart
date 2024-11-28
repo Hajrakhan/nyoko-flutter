@@ -11,6 +11,7 @@ import 'package:nyoko/becomeaph/become-photographer-web.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
+import 'package:nyoko/bookings/create-booking/screens/createdump.dart';
 import 'package:nyoko/bookings/photovault/screens/upload.dart';
 import 'package:nyoko/bookings/photovault/screens/viewPhotos.dart';
 import 'package:nyoko/bookings/photovault/viewPicture.dart';
@@ -231,6 +232,11 @@ GoRouter routes = GoRouter(
                   return NotificationsScreenPhotographer();
                 }
               }),
+          GoRoute(
+            path: 'dump',
+            builder: (context, __) => CreateBookingScreenDump(),
+          ),
+
           GoRoute(
             path: AppRoutes.bookingsWeb,
             redirect: (context, state) => _redirect(context),

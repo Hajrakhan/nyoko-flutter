@@ -414,7 +414,13 @@ class SignupScreen extends StatelessWidget {
                         buttonCustom(
                             context: context,
                             title: AppString.signupButton,
-                            onPressed: () async => controller.signup(context)),
+                            onPressed: () {
+                              if (!formKey1.currentState!.validate()) {
+                                return;
+                              } else {
+                                controller.signup(context);
+                              }
+                            }),
                         const SizedBox(height: 20)
                       ],
                     ),

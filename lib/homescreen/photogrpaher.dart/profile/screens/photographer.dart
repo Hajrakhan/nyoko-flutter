@@ -414,7 +414,7 @@ class PhotographerProfile extends StatelessWidget {
           createBookingControlelr.reset();
 
           PersistentNavBarNavigator.pushNewScreen(context,
-              screen: CreateBookingScreenDump(profile: snapshot));
+              screen: CreateBookingScreenDump());
         },
         style: ButtonStyle(
           backgroundColor:

@@ -10,6 +10,7 @@ import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/auth/controller/reset_password_controller.dart';
+import 'package:nyoko/auth/controller/signup_controller.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/auth/models/login.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
@@ -42,6 +43,7 @@ class LoginController extends GetxController {
 
   signup(context) {
     reset();
+    Get.delete<SignupController>();
     GoRouter.of(context).go('/${AppRoutes.signupScreen}');
   }
 
