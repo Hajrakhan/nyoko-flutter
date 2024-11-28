@@ -117,7 +117,7 @@ class SignupController extends GetxController {
     });
   }
 
-  Future<void> verifyOtp(BuildContext context, String email) async {
+  Future<void> verifyOtp(BuildContext context, String email, bool isWeb) async {
     try {
       EasyLoading.show(status: LoadingMessage.logginIn);
 
@@ -139,7 +139,8 @@ class SignupController extends GetxController {
       if (passwordController.value.text.isNotEmpty) {
         int status = await LoginController().login(context,
             email: emailController.value.text,
-            password: passwordController.value.text);
+            password: passwordController.value.text,
+            isWeb: isWeb);
         final loginResult =
             await Auth.login(email, passwordController.value.text);
 

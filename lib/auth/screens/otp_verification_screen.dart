@@ -171,7 +171,8 @@ class OtpVerificationScreen extends StatelessWidget {
                         child: WebbuttonCustom(
                           title: AppString.otpVerificationButton,
                           context: context,
-                          onPressed: () => controller.verifyOtp(context, email),
+                          onPressed: () =>
+                              controller.verifyOtp(context, email, true),
                         ),
                       ),
                     ],
@@ -323,7 +324,8 @@ class OtpVerificationScreen extends StatelessWidget {
                   child: buttonCustom(
                       context: context,
                       title: AppString.otpVerificationButton,
-                      onPressed: () => controller.verifyOtp(context, email)),
+                      onPressed: () =>
+                          controller.verifyOtp(context, email, false)),
                 ),
               ],
             )),

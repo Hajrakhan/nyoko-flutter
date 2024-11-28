@@ -132,7 +132,7 @@ class LoginScreen extends StatelessWidget {
                           title: AppString.signInButton,
                           onPressed: () {
                             if (formKey.currentState!.validate()) {
-                              controller.login(context);
+                              controller.login(context, isWeb: true);
                             }
                           },
                           context: context),
@@ -245,7 +245,7 @@ class LoginScreen extends StatelessWidget {
                         title: AppString.signInButton,
                         onPressed: () {
                           if (formKey.currentState!.validate()) {
-                            controller.login(context);
+                            controller.login(context, isWeb: false);
                           }
                         },
                         context: context),

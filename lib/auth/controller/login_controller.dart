@@ -51,7 +51,8 @@ class LoginController extends GetxController {
     GoRouter.of(context).go('/${AppRoutes.forgotPassword}');
   }
 
-  Future<int> login(context, {String? email, String? password}) async {
+  Future<int> login(context,
+      {String? email, String? password, required bool isWeb}) async {
     try {
       EasyLoading.show(status: LoadingMessage.signingIn);
       LoginModel loginModel = LoginModel(
@@ -84,7 +85,7 @@ class LoginController extends GetxController {
           FlutterUxcam.setUserIdentity(
             loginModel.email,
           );
-        if (kIsWeb) {
+        if (isWeb) {
           GoRouter.of(context).go('/?home');
         } else {
           GoRouter.of(context).pushReplacement(AppRoutes.initialRoute);
