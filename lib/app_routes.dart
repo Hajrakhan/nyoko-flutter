@@ -156,7 +156,7 @@ GoRouter routes = GoRouter(
               path: AppRoutes.loginScreen, builder: (_, __) => LoginScreen()),
 
           GoRoute(
-              path: 'view-photos-screen/:bookingId',
+              path: 'viewPhotosScreen/:bookingId',
               redirect: (context, state) => _redirect(context),
               builder: (_, __) {
                 Get.lazyPut(() => PhotovaultController());

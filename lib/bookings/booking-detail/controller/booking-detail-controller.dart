@@ -128,6 +128,7 @@ class BookingDetailController extends GetxController {
     error.value = "";
     int response =
         await Bookings().updateStatus(selectedBooking!.value.id!, status);
+
     EasyLoading.dismiss();
 
     if (response == 200) {
