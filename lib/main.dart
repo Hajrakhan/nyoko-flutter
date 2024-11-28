@@ -14,6 +14,8 @@ import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:url_strategy/url_strategy.dart';
+import 'package:nyoko/Utils/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
 
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
@@ -47,7 +49,11 @@ Future<void> main() async {
       print(e);
     }
     print('inside main+${authController.isLoggedIn}');
-
+    js.FocusOutDetector detector = js.FocusOutDetector(
+      onFocusOut: () {
+        print("Focus out detected");
+      },
+    );
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );

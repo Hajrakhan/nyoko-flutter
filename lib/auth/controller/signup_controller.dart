@@ -141,8 +141,8 @@ class SignupController extends GetxController {
             email: emailController.value.text,
             password: passwordController.value.text,
             isWeb: isWeb);
-        final loginResult =
-            await Auth.login(email, passwordController.value.text);
+        // final loginResult =
+        //     await Auth.login(email, passwordController.value.text);
 
         if (status == 200) {
         } else {

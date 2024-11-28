@@ -1,6 +1,8 @@
 // html_stub.dart
 // This file will be used for non-web platforms
 
+import 'dart:ui';
+
 class WebFunctions {
   open(String url) {}
   downloadImagesWeb(bookingid, folderName) async {}
@@ -9,4 +11,9 @@ class WebFunctions {
 
   Future<void> downloadOnePDFWeb(String pdfUrl) async {}
   void addSafariFocusOutListener() {}
+}
+
+class FocusOutDetector {
+  FocusOutDetector({VoidCallback? onFocusOut});
+  void dispose() {}
 }

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:js' if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
+import 'dart:ui';
 
 import 'package:dio/dio.dart';
 import 'dart:html' if (dart.library.io) 'package:nyoko/Utils/random.dart'
@@ -92,5 +93,21 @@ class WebFunctions {
         print('Download complete');
       }
     });
+  }
+}
+
+class FocusOutDetector {
+  final VoidCallback? onFocusOut;
+
+  FocusOutDetector({this.onFocusOut}) {
+    html.document.addEventListener('focusout', _handleFocusOut);
+  }
+
+  void dispose() {
+    html.document.removeEventListener('focusout', _handleFocusOut);
+  }
+
+  void _handleFocusOut(html.Event event) {
+    onFocusOut?.call();
   }
 }

@@ -52,7 +52,7 @@ class ActionButtons {
                 color: ColorConsts.kHighlightColor,
                 onPressed: () {
                   if (isWeb) {
-                    GoRouter.of(context).go(
+                    GoRouter.of(context).push(
                         '/upload-screen/${photovaultController.folderName!.folder!.split('/')[1]}/${bookingDetailController.bookingStatus}');
                   } else {
                     PersistentNavBarNavigator.pushNewScreen(context,

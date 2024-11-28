@@ -240,6 +240,7 @@ class AccountController extends GetxController {
       if (value == 200) {
         HomeController homeController = Get.find();
         homeController.pagingController1.value.refresh();
+
         blockedUsers.removeAt(index);
         print(blockedUsers.length);
         blockedUsers.refresh();
