@@ -48,7 +48,7 @@ Future<void> main() async {
     } catch (e) {
       print(e);
     }
-    js.FocusOutDetector detector = js.FocusOutDetector(
+    js.FocusOutDetector(
       onFocusOut: () {
         print("Focus out detected");
       },

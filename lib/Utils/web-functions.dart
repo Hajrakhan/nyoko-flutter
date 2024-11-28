@@ -103,7 +103,13 @@ class FocusOutDetector {
 
   FocusOutDetector({this.onFocusOut}) {
     print('html focusing out');
-    html.document.addEventListener('focusout', _handleFocusOut);
+    html.document.addEventListener('click', (event) {
+      print('Event type: ${event.type}');
+    });
+    html.document.addEventListener('focusout', (html.Event event) {
+      print("Focusout event fired: ${event.target}");
+      _handleFocusOut;
+    });
   }
 
   void dispose() {

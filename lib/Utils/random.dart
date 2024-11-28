@@ -14,6 +14,8 @@ class WebFunctions {
 }
 
 class FocusOutDetector {
-  FocusOutDetector({VoidCallback? onFocusOut});
+  FocusOutDetector({VoidCallback? onFocusOut}) {
+    print('IOS function');
+  }
   void dispose() {}
 }
