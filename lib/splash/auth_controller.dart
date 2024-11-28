@@ -28,7 +28,6 @@ class AuthController extends GetxController {
 
   Future<void> logout() async {
     await Auth.storage.clear();
-    Auth.storage.dispose();
   }
 
   int get getUserId {

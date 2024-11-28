@@ -291,7 +291,7 @@ class PhotographerProfileWeb extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Container(
-                  width: MediaQuery.of(context).size.width * 0.25,
+                  width: MediaQuery.of(context).size.width * 0.2,
                   padding: const EdgeInsets.only(top: 10),
                   child: Text(profileController.fullName,
                       maxLines: 2,
@@ -300,7 +300,7 @@ class PhotographerProfileWeb extends StatelessWidget {
                 ),
                 if (profileController.homeLocation != null)
                   Container(
-                    width: MediaQuery.of(context).size.width * 0.25,
+                    width: MediaQuery.of(context).size.width * 0.2,
                     padding: const EdgeInsets.only(
                       top: 10,
                     ),

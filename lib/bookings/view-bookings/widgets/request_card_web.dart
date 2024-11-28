@@ -183,7 +183,7 @@ class RequestCardWeb extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            width: 200,
+            width: 150,
             padding: const EdgeInsets.only(
               left: 4,
             ),
@@ -215,7 +215,7 @@ class RequestCardWeb extends StatelessWidget {
               ),
               SizedBox(
                 height: 40,
-                width: MediaQuery.of(context).size.width * 0.15,
+                width: MediaQuery.of(context).size.width * 0.11,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
