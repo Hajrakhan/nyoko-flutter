@@ -8,13 +8,11 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/tab_bar_properties.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
-import 'package:nyoko/models/reviews.dart';
-import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/settings/profile/tabs/profile-tab.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/reviewCard.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/rating-widget.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/setting-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 import '../../../../models/photogapherProfile.dart';
 
@@ -75,6 +73,8 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
             List<Review>? reviewList = widget.selectedTab == 0
                 ? reviewController.reviewsByUserId!.photographer
                 : reviewController.reviewsByUserId!.user!;
+            double rating =
+                widget.selectedTab == 0 ? widget.rating! : widget.ratingAsUser!;
 
             List<Map<String, String>> reviewsPercentage =
                 calculateReviewPercentages(reviewList ?? []);
@@ -87,11 +87,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildAverageRatingSection(),
-                  RatingBarWidget(
-                    rating: widget.selectedTab == 0
-                        ? widget.rating!
-                        : widget.ratingAsUser!,
-                  ),
+                  RatingBarWidget(rating: rating),
                   RatingDivisionWidget(reviewsPercentage: reviewsPercentage),
                   _buildRatingWidget(),
                   const SizedBox(height: 20),
@@ -196,7 +192,9 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
     ];
 
     for (var i = 0; i < reviewList.length; i++) {
-      var star = reviewList[i].rating.toString();
+      var star = AuthController().isVerifiedPhotographer
+          ? reviewList[i].rating.toString()
+          : reviewList[i].photographerRating.toString();
       var found = false;
       for (var j = 0; j < reviewsPercentage.length; j++) {
         if (reviewsPercentage[j]["star"] == star) {
@@ -208,8 +206,13 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
         reviewsPercentage.add({"star": star, "percentage": "0"});
       }
       var totalReviews = reviewList.length;
-      var starReviews =
-          reviewList.where((r) => r.rating.toString() == star).toList();
+      var starReviews = reviewList
+          .where((r) =>
+              (AuthController().isVerifiedPhotographer
+                  ? r.rating.toString()
+                  : r.photographerRating.toString()) ==
+              star)
+          .toList();
       var starReviewsCount = starReviews.length;
       var starReviewsPercentage = (starReviewsCount / totalReviews) * 100;
       reviewsPercentage
@@ -228,6 +231,7 @@ class RatingBarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // print(rating);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 18),
       child: RatingBar(
@@ -257,6 +261,7 @@ class RatingDivisionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print(reviewsPercentage);
     return Column(
       children: [
         const SizedBox(height: 20),

@@ -117,7 +117,7 @@ class FeedBackScreen extends StatelessWidget {
                   showCounter: true,
                   inputType: TextInputType.text,
                   validator: Validators.questionValidation),
-              const SizedBox(height: 20),
+              const SizedBox(height: 10),
               inputField(
                   context: context,
                   isWeb: isWeb,
@@ -131,14 +131,13 @@ class FeedBackScreen extends StatelessWidget {
                   trailingIcon: null,
                   inputType: TextInputType.text,
                   validator: Validators.detailValidation),
-              const SizedBox(height: 20),
               SettingsReusedWidgets.checkboxCommon(
                 value: settingController.areYouPhotographer.value,
                 onChanged: (value) {
                   settingController.areYouPhotographer.value = value!;
                 },
               ),
-              const SizedBox(height: 30),
+              const SizedBox(height: 20),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
