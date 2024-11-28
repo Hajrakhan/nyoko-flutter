@@ -360,4 +360,11 @@ class CreateBookingController extends GetxController {
       }
     }
   }
+
+  Future<Map<String, int>> getTotalPrice() async {
+    return await Bookings().getTotalPrice(
+        startDate: startDateTime.value.toString(),
+        endDate: endDateTime.value.toString(),
+        packageId: selectedPkg!.value.id ?? 0);
+  }
 }
