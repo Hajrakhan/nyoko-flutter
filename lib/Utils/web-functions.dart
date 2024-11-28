@@ -117,6 +117,9 @@ class FocusOutDetector {
   }
 
   void _handleFocusOut(html.Event event) {
+    print("Focusout detected");
+    // Unfocus any active element
+    FocusManager.instance.primaryFocus?.unfocus();
     onFocusOut?.call();
   }
 }

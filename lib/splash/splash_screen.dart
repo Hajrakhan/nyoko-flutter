@@ -9,6 +9,9 @@ import 'package:nyoko/homescreen/screens/web_home_screeb.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 
+import 'package:nyoko/Utils/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
+
 class SplashScreen extends StatefulWidget {
   const SplashScreen({Key? key}) : super(key: key);
 
@@ -21,6 +24,11 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   void initState() {
+    js.FocusOutDetector(
+      onFocusOut: () {
+        print("Focus out detected");
+      },
+    );
     super.initState();
   }
 
