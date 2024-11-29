@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/notifications/widgets/nothing-found.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/widgets/packages-photo-element.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
@@ -103,29 +104,32 @@ attachPortfolioWidget(context, isWeb) {
                 style: AppStyles.bodySemiBold(),
               ),
             ),
-            GridView.builder(
-              shrinkWrap: true,
-              scrollDirection: Axis.vertical,
-              itemCount: portfolioController.portfolio.length,
-              padding: const EdgeInsets.only(top: 10),
-              gridDelegate: //auto increase the main axis count
-                  const SliverGridDelegateWithMaxCrossAxisExtent(
-                maxCrossAxisExtent: 170,
-                childAspectRatio: 1 / 0.8,
-                crossAxisSpacing: 20,
-                mainAxisSpacing: 20,
-              ),
-              itemBuilder: (context, index) {
-                return PackagesPortfolioElement(
-                  index: index,
-                  url: portfolioController.portfolio[index].file,
-                  uploadFromGallery: false,
-                  thumbnail:
-                      portfolioController.portfolio[index].thumbnail ?? '',
-                  id: portfolioController.portfolio[index].id,
-                );
-              },
-            ),
+            portfolioController.portfolio.isEmpty
+                ? nothingFound("No Images Attached", true, context)
+                : GridView.builder(
+                    shrinkWrap: true,
+                    scrollDirection: Axis.vertical,
+                    itemCount: portfolioController.portfolio.length,
+                    padding: const EdgeInsets.only(top: 10),
+                    gridDelegate: //auto increase the main axis count
+                        const SliverGridDelegateWithMaxCrossAxisExtent(
+                      maxCrossAxisExtent: 170,
+                      childAspectRatio: 1 / 0.8,
+                      crossAxisSpacing: 20,
+                      mainAxisSpacing: 20,
+                    ),
+                    itemBuilder: (context, index) {
+                      return PackagesPortfolioElement(
+                        index: index,
+                        url: portfolioController.portfolio[index].file,
+                        uploadFromGallery: false,
+                        thumbnail:
+                            portfolioController.portfolio[index].thumbnail ??
+                                '',
+                        id: portfolioController.portfolio[index].id,
+                      );
+                    },
+                  ),
           ],
         ),
       ),
@@ -178,8 +182,6 @@ attachPortfolioWidget(context, isWeb) {
                   InkWell(
                       onTap: () {
                         packagesController.localportfolioIds.clear();
-                        print(packagesController.portfolioIds);
-
                         Navigator.of(context).pop();
                       },
                       child: Text(
@@ -199,29 +201,6 @@ attachPortfolioWidget(context, isWeb) {
                     onTap: () {
                       packagesController.portfolioIds.value =
                           List.from(packagesController.localportfolioIds.value);
-
-                      print(packagesController.portfolioIds);
-                      // for (var element
-                      //     in portfolioController
-                      //         .portfolio) {
-                      //   if (element.isSelected == true &&
-                      //       packagesController
-                      //               .portfolioIds.length <
-                      //           20) {
-                      //     packagesController.portfolioIds
-                      //         .add(element.id);
-                      //   }
-                      // }
-
-                      // for (var element in packagesController
-                      //     .imagesFromGallery) {
-                      //   if (packagesController
-                      //           .portfolioIds.length <
-                      //       20) {
-                      //     packagesController.portfolioIds
-                      //         .add(element.id);
-                      //   }
-                      // }
                       Navigator.of(context).pop();
                     },
                     child: Text("Attach",

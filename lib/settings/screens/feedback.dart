@@ -131,6 +131,7 @@ class FeedBackScreen extends StatelessWidget {
                   trailingIcon: null,
                   inputType: TextInputType.text,
                   validator: Validators.detailValidation),
+              const SizedBox(height: 10),
               SettingsReusedWidgets.checkboxCommon(
                 value: settingController.areYouPhotographer.value,
                 onChanged: (value) {

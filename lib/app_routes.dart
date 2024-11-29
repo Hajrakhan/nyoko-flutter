@@ -193,11 +193,7 @@ GoRouter routes = GoRouter(
 
                 id = int.parse(__.pathParameters['id']!);
                 chatId = int.parse(__.pathParameters['chatId']!);
-                // if (__.extra != null) {
-                //   Map map = __.extra as Map;
-                //   name = map["name"];
-                //   avatar = map["avatar"];
-                // }
+
                 return MessagingScreenWeb(
                   id: id,
                   chatId: chatId,
@@ -488,7 +484,18 @@ GoRouter routes = GoRouter(
                   onPressed: () => GoRouter.of(_).push('/bottombarnew/${0}'))),
           GoRoute(
               path: AppRoutes.becomePhotographerScreenWeb,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) {
+                bool? isLoggedIn = Get.find<AuthController>().isLoggedIn;
+
+                if (isLoggedIn == false) {
+                  return AppRoutes.initialRoute;
+                } else {
+                  if (state.extra == null) {
+                    return '/${AppRoutes.onBoardAsPhotographerScreen}';
+                  }
+                  return null;
+                }
+              },
               builder: (_, __) => BecomePhotographerScreenWeb()),
 
           GoRoute(

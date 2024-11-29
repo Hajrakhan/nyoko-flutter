@@ -269,20 +269,22 @@ class _BecomePhotographerScreenState
             }, true));
       });
 
-  addPackage() => showDialog(
-      context: context,
-      builder: (context) {
-        return CustomDialog(
-            width: MediaQuery.of(context).size.width * 0.45,
-            widget: AddPackage().view(context, () async {
-              bool status =
-                  await becomePhotographerController.updatePackage(context);
-              if (status == true) {
-                Navigator.of(context).pop();
-                addIdCard();
-              }
-            }, true));
-      });
+  addPackage() {
+    showDialog(
+        context: context,
+        builder: (context) {
+          return CustomDialog(
+              width: MediaQuery.of(context).size.width * 0.45,
+              widget: AddPackage().view(context, () async {
+                bool status =
+                    await becomePhotographerController.updatePackage(context);
+                if (status == true) {
+                  Navigator.of(context).pop();
+                  addIdCard();
+                }
+              }, true));
+        });
+  }
 
   addIdCard() => showDialog(
       context: context,

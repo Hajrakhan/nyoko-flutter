@@ -12,8 +12,8 @@ import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.d
 import 'package:nyoko/bookings/photovault/screens/images-preview.dart';
 import 'package:shimmer/shimmer.dart';
 
-// import 'package:nyoko/Utils/web-functions.dart'
-// if (dart.library.io) 'package:nyoko/Utils/random.dart' as functions;
+import 'package:nyoko/Utils/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/random.dart' as functions;
 
 class ViewPhotosScreen extends StatelessWidget {
   ViewPhotosScreen({super.key, this.bookingId});
@@ -193,13 +193,13 @@ class ViewPhotosScreen extends StatelessWidget {
                 top: 7,
                 child: GestureDetector(
                   onTap: () {
-                    //   kIsWeb
-                    //       ? functions.WebFunctions().downloadOneImageWeb(
-                    //           photovaultController.files[index],
-                    //         )
-                    //       : photovaultController.downloadOneImage(
-                    //           photovaultController.files[index],
-                    //         );
+                    kIsWeb
+                        ? functions.WebFunctions().downloadOneImageWeb(
+                            photovaultController.files[index],
+                          )
+                        : photovaultController.downloadOneImage(
+                            photovaultController.files[index],
+                          );
                   },
                   child: CircleAvatar(
                     radius: 15,
@@ -225,8 +225,8 @@ class ViewPhotosScreen extends StatelessWidget {
 loading() {
   return Column(
     children: [
-      Padding(
-        padding: const EdgeInsets.symmetric(vertical: 30),
+      const Padding(
+        padding: EdgeInsets.symmetric(vertical: 30),
       ),
       GridView.builder(
           physics: const NeverScrollableScrollPhysics(),

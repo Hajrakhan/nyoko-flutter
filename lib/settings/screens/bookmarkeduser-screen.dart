@@ -119,9 +119,6 @@ class BookMarkedUserScreen extends StatelessWidget {
                                                     .bookmarkedUsers[index]
                                                     .bookmarkedUser!
                                                     .id);
-                                            homeController
-                                                .pagingController1.value
-                                                .refresh();
 
                                             homeController.bookmarkedUsers
                                                 .removeAt(index);
@@ -240,9 +237,9 @@ class BookMarkedUserScreen extends StatelessWidget {
                                                       .bookmarkedUsers[index]
                                                       .bookmarkedUser!
                                                       .id);
-                                              homeController
-                                                  .pagingController1.value
-                                                  .refresh();
+                                              // homeController
+                                              //     .pagingController1.value
+                                              //     .refresh();
                                               homeController.bookmarkedUsers
                                                   .removeAt(index);
 

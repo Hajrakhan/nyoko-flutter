@@ -82,12 +82,14 @@ class AddPackage {
                                       maxHeight: 1080,
                                       imageQuality: 80,
                                     ).then((value) async {
-                                      controller.packagesController.file =
-                                          value;
-                                      controller
-                                          .packagesController
-                                          .selectedImagePath
-                                          .value = value!.path;
+                                      if (value != null) {
+                                        controller.packagesController.file =
+                                            value;
+                                        controller
+                                            .packagesController
+                                            .selectedImagePath
+                                            .value = value!.path;
+                                      }
                                     });
                                   }
                                 },
