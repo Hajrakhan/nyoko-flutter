@@ -450,7 +450,7 @@ class PackagesScreen extends StatelessWidget {
                     flex: 2,
                     child: Container(
                       padding:
-                          EdgeInsets.symmetric(horizontal: isWeb ? 10 : 20),
+                          EdgeInsets.symmetric(horizontal: isWeb ? 10 : 19),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
