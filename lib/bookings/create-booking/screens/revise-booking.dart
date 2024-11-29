@@ -787,9 +787,25 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
                 ),
                 Obx(() => createBookingController.selectedPkg != null &&
                         createBookingController.currency.value != null
-                    ? Text(
-                        '${createBookingController.currency.value} ${(createBookingController.startDateTime.value.difference(createBookingController.endDateTime.value).inHours * double.parse(createBookingController.selectedPkg!.value.priceindigits ?? '0.0')).abs().round()}',
-                        style: AppStyles.bodySemiBold())
+                    ? FutureBuilder<Map<String, int>>(
+                        future: createBookingController.getTotalPrice(),
+                        builder: (context, snapshot) {
+                          if (snapshot.connectionState ==
+                              ConnectionState.waiting) {
+                            return Text(
+                                '${createBookingController.currency.value} 0',
+                                style: AppStyles.bodySemiBold());
+                          } else if (snapshot.hasData) {
+                            return Text(
+                                '${createBookingController.currency.value} ${snapshot.data?['total']}',
+                                style: AppStyles.bodySemiBold());
+                          } else {
+                            return Text(
+                                '${createBookingController.currency.value} 0',
+                                style: AppStyles.bodySemiBold());
+                          }
+                        },
+                      )
                     : Text('${createBookingController.currency.value} 0',
                         style: AppStyles.bodySemiBold()))
               ],
