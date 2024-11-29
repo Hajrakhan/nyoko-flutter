@@ -246,7 +246,6 @@ class PhotovaultController extends GetxController {
     var fileName = '${bookingid.toString()}_${DateTime.now().toString()}.zip';
     //get external storage directory
     var dir = await getTemporaryDirectory();
-    print(dir.path);
     //create path to save file
     var filePath = '${dir.path}/$fileName';
     final notificationPush = FlutterLocalNotificationsPlugin();
@@ -301,10 +300,7 @@ class PhotovaultController extends GetxController {
           );
         }
       });
-
-      //move file to downloads folder
     } else {
-      //if permission is not granted
       print('Permission not granted');
     }
   }

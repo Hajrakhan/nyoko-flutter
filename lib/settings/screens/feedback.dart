@@ -38,6 +38,7 @@ class FeedBackScreen extends StatelessWidget {
     return GestureDetector(
       onTap: (() => FocusScope.of(context).unfocus()),
       child: Scaffold(
+        resizeToAvoidBottomInset: true,
         appBar: AppBar(leading: backButton(context)),
         body: SingleChildScrollView(
           child: Padding(
