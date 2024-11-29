@@ -1,18 +1,21 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/web-styles.dart';
 
 Widget inputField(
     {String? title,
     String? initialValue,
+    bool isWeb = false,
     String? errorText,
     int? maxLines = 1,
     bool? enabled,
     int? maxLength,
     int? minLines = 1,
     bool? readOnly = false,
-    BuildContext? context,
+    required BuildContext context,
     bool showCounter = false,
     TextEditingController? controller,
     required TextInputType inputType,
@@ -22,6 +25,9 @@ Widget inputField(
     Widget? trailingIcon,
     bool required = false}) {
   return TextFormField(
+    onTapOutside: (value) {
+      if (!isWeb) FocusScope.of(context!).nextFocus();
+    },
     initialValue: initialValue,
     controller: controller,
     maxLines: maxLines,
@@ -33,11 +39,6 @@ Widget inputField(
     keyboardType: inputType,
     validator: (value) => validator(value!),
     autofocus: false,
-    onFieldSubmitted: (value) {
-      if (context != null) {
-        FocusScope.of(context).nextFocus();
-      }
-    },
     enableSuggestions: false,
     cursorColor: ColorConsts.kHeadingsAndLogosColor,
     textInputAction: TextInputAction.next,
@@ -49,6 +50,9 @@ Widget inputField(
           readOnly == true ? Colors.grey : ColorConsts.kHeadingsAndLogosColor,
     ),
     readOnly: readOnly!,
+    onEditingComplete: () {
+      if (!isWeb) FocusScope.of(context!).nextFocus();
+    },
     decoration: InputDecoration(
         suffixIcon: trailingIcon,
         label: Row(
@@ -58,10 +62,10 @@ Widget inputField(
             Text(
               title!,
               style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w400,
-                color: ColorConsts.kBodyTextColor,
-              ),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  color: ColorConsts.kBodyTextColor,
+                  letterSpacing: 0.3),
             ),
             if (required) // Show red asterisk if required
               const Text(
@@ -76,14 +80,14 @@ Widget inputField(
         ),
         alignLabelWithHint: true,
         isDense: true,
-        contentPadding:
-            const EdgeInsets.only(left: 20, top: 20, bottom: 10, right: 20),
+        contentPadding: EdgeInsets.only(
+            left: 20, top: isWeb ? 20 : 20, bottom: isWeb ? 15 : 10, right: 20),
         fillColor: ColorConsts.kCardsColor,
         filled: true,
         counterStyle: showCounter == false
             ? null
             : const TextStyle(
-                color: ColorConsts.kHeadingsAndLogosColor,
+                color: ColorConsts.kBodyTextColor,
                 fontFamily: kFontFamily,
                 fontWeight: FontWeight.w400,
                 fontSize: 11,
@@ -115,29 +119,18 @@ Widget inputField(
   );
 }
 
-Widget textfieldHeading(title, required) {
+Widget textfieldHeading(title, required, {bool isWeb = false}) {
   return Padding(
     padding: const EdgeInsets.only(left: 2),
     child: Row(
       children: [
-        Text(
-          title,
-          style: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.bold,
-            fontFamily: kFontFamily,
-            color: ColorConsts.kBodyTextColor,
-          ),
-        ),
+        Text(title,
+            style: isWeb == false
+                ? WebStyles.h8Bold(ColorConsts.kBodyTextColor)
+                : WebStyles.h6(color: ColorConsts.kHeadingsAndLogosColor)),
         if (required) // Show red asterisk if required
-          const Text(
-            ' *',
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.bold,
-              color: Colors.red,
-            ),
-          ),
+          Text(' *',
+              style: WebStyles.h6(color: ColorConsts.kCancelButtonColor)),
       ],
     ),
   );

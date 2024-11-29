@@ -3,7 +3,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/common.dart';
-import 'package:nyoko/notifications/notification_controller.dart';
+import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/notifications/widgets/annoumcement_card.dart';
 import 'package:nyoko/notifications/widgets/nothing-found.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -16,12 +16,21 @@ class AnnouncementsTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, constraints) {
+      if (constraints.maxWidth > 600) {
+        return announcementWidget(context, true);
+      } else {
+        return announcementWidget(context, false);
+      }
+    });
+  }
+
+  Widget announcementWidget(context, isWeb) {
     if (notificationController.announcements.isEmpty) {
-      return Container(
-          alignment: Alignment.topCenter,
-          child: nothingFound(
-            'You don\'t have any new announcements yet, but when you do, you\'ll see them here',
-          ));
+      return nothingFound(
+          'You don\'t have any new announcements yet, but when you do, you\'ll see them here',
+          false,
+          context);
     }
     // return Container();
     if (notificationController.announcementsLoading.value == true) {
@@ -39,17 +48,37 @@ class AnnouncementsTab extends StatelessWidget {
             onRefresh: () async {
               await notificationController.fetchAnnouncements(
                   limit: 10, offset: 0);
-
               announcementRefreshController.refreshCompleted();
             },
-            child: ListView.builder(
-              itemCount: notificationController.announcements.value.length,
+            child: GridView.builder(
+              itemCount: notificationController.announcements.length,
+              padding: isWeb == true
+                  ? EdgeInsets.symmetric(
+                      vertical: 20,
+                      horizontal:
+                          notificationController.announcements.length == 1
+                              ? MediaQuery.of(context).size.width * 0.19
+                              : 0)
+                  : EdgeInsets.zero,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount:
+                    !isWeb || notificationController.announcements.length == 1
+                        ? 1
+                        : 3,
+                crossAxisSpacing: isWeb ? 40 : 10.0,
+                mainAxisSpacing: isWeb ? 20 : 10.0,
+                childAspectRatio: isWeb
+                    ? notificationController.announcements.length == 1
+                        ? 1.5
+                        : 0.87
+                    : 610 / 820,
+              ),
               itemBuilder: (context, index) {
                 return announcementCard(
-                    time: timeAgo(notificationController
-                        .announcements.value[index].created),
+                    time: timeAgo(
+                        notificationController.announcements[index].created),
                     date:
-                        '${notificationController.announcements.value[index].created!.day}/${notificationController.announcements[index].created!.month}/${notificationController.announcements[index].created!.year}',
+                        '${notificationController.announcements[index].created!.day}/${notificationController.announcements[index].created!.month}/${notificationController.announcements[index].created!.year}',
                     title:
                         '${notificationController.announcements[index].title}',
                     description:

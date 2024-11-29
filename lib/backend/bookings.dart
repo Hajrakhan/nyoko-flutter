@@ -1,9 +1,13 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
+import 'package:http/http.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/backend/dispute.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
+import 'package:nyoko/models/portfolio.dart';
 
 class Bookings {
   //call the getBookings api on init
@@ -33,7 +37,7 @@ class Bookings {
   Future<BookingModel?> getBookingById(id) async {
     try {
       final response =
-          await ApiWrapper.get('/booking/booking/$id', isauthenticated: true);
+          await ApiWrapper.get('/booking/booking/$id/', isauthenticated: true);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
         // BookingModel? bookings;
@@ -132,7 +136,7 @@ class Bookings {
   getDisputeDetails(bookingId) async {
     try {
       final response = await ApiWrapper.get(
-          '/booking/dispute?booking_id=$bookingId',
+          '/booking/dispute/?booking_id=$bookingId',
           isauthenticated: true);
       final data = json.decode(utf8.decode(response.bodyBytes)) as List;
 
@@ -193,9 +197,7 @@ class Bookings {
     try {
       final response =
           await ApiWrapper.get('/booking/bookingItem/', isauthenticated: true);
-      //check if the response was successfull
       if (response.statusCode == 200) {
-        //decode the response data
         final data = json.decode(utf8.decode(response.bodyBytes));
         //create a list of packages
         final List<PackageModel> packages = [];
@@ -307,32 +309,76 @@ class Bookings {
 
   //update a package
   // Update booking item by id
-  Future<int> updateBookingItem(Map bookingItem) async {
+  Future<int> updateBookingItem(
+    Map bookingItem,
+    Uint8List? bytes,
+  ) async {
     try {
-      // Make a put request to update booking item on server
-      final response = await ApiWrapper.updatePackageWithMultipart(
-          '/booking/bookingItem/',
-          body: bookingItem,
-          isauthenticated: true);
-      // Decode the response body to a string
-      debugPrint(response.reasonPhrase);
-      return response.statusCode;
+      if (kIsWeb) {
+        if (bytes == null) {
+          final response = await ApiWrapper.updatePackageWithWeb(
+              '/booking/bookingItem/', null,
+              body: bookingItem, isauthenticated: true);
+          return response.statusCode;
+        } else {
+          final response = await ApiWrapper.updatePackageWithWeb(
+              '/booking/bookingItem/', bytes!,
+              body: bookingItem, isauthenticated: true);
+          return response.statusCode;
+        }
+      } else {
+        final response = await ApiWrapper.updatePackageWithMultipart(
+            '/booking/bookingItem/',
+            body: bookingItem,
+            isauthenticated: true);
+
+        return response.statusCode;
+      }
     } catch (e) {
       throw Exception(e);
     }
   }
 
-  //create a booking item
-  Future<int> createnewBookingItem(CreateBookingItem bookingItem) async {
+  Future<PortfolioModel> addPackageImages(XFile file) async {
     try {
-      final response = await ApiWrapper.createPackageWithMultipart(
-          '/booking/bookingItem/',
-          body: bookingItem.toMap(),
-          isauthenticated: true);
+      Uint8List imageBytes = await file.readAsBytes();
+      final response = await ApiWrapper.uploadImageByUint8(
+          '/files/upload-file/',
+          isauthenticated: true,
+          imagesBytes: imageBytes!,
+          body: {"type": "package"},
+          fieldName: 'file',
+          imageName: 'image_${DateTime.now().millisecondsSinceEpoch}.png');
       // response.stream.transform(utf8.decoder).listen((value) {});
-      // debugPrint(response.reasonPhrase);
+      String m = await response.stream.bytesToString();
+      final message = PortfolioModel.fromJson(m);
+      return message;
+    } catch (e, s) {
+      throw Exception(e);
+    }
+  }
 
-      return response.statusCode;
+  //create a booking item
+  Future<int> createnewBookingItem(
+    CreateBookingItem bookingItem,
+    Uint8List? bytes,
+  ) async {
+    try {
+      if (kIsWeb) {
+        final response = await ApiWrapper.createPackageWithWeb(
+            '/booking/bookingItem/', bytes!,
+            body: bookingItem.toMap(), isauthenticated: true);
+        return response.statusCode;
+      } else {
+        final response = await ApiWrapper.createPackageWithMultipart(
+            '/booking/bookingItem/',
+            body: bookingItem.toMap(),
+            isauthenticated: true);
+        response.stream.transform(utf8.decoder).listen((value) {});
+        debugPrint(response.reasonPhrase);
+
+        return response.statusCode;
+      }
     } catch (e) {
       throw Exception(e);
     }
@@ -399,6 +445,36 @@ class Bookings {
           isauthenticated: true);
       debugPrint(utf8.decode(response.bodyBytes));
       return response.statusCode;
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  Future<Map<String, int>> getTotalPrice(
+      {required String startDate,
+      required String endDate,
+      required int packageId}) async {
+    try {
+      if (packageId == 0) {
+        return {'total': 0, 'calculated': 0, 'difference': 0};
+      }
+      final response = await ApiWrapper.get(
+          '/booking/total/?start_date=$startDate&end_date=$endDate&package_id=$packageId',
+          isauthenticated: true);
+      if (response.statusCode == 200) {
+        final data = json.decode(utf8.decode(response.bodyBytes));
+        return {
+          'total': data['total'],
+          'calculated': data['calculated'],
+          'difference': data['difference']
+        };
+      } else {
+        return {
+          'total': 0,
+          'calculated': 0,
+          'difference': 0,
+        };
+      }
     } catch (e) {
       throw Exception(e);
     }

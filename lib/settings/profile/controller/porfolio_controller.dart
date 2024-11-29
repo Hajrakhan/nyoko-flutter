@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -20,8 +23,10 @@ class PortfolioController extends GetxController {
     return portfolio.value;
   }
 
-  uploadPortfolio(context) async {
-    bool? temp = await checkForPermissions(context);
+  uploadPortfolio(
+    context,
+  ) async {
+    bool? temp = kIsWeb ? true : await checkForPermissions(context);
     if (temp == true) {
       pickImages(
         //landscape
@@ -63,8 +68,13 @@ class PortfolioController extends GetxController {
   }
 
   Future<int> addPortfolioBe(XFile pf) async {
-    var response = await Portfolio.addPortfolio(pf.path);
-    //if the portfolio is added successfully
+    var response;
+    if (kIsWeb) {
+      Uint8List imageBytes = await pf.readAsBytes();
+      response = await Portfolio.addPortfolioWeb(imageBytes);
+    } else {
+      response = await Portfolio.addPortfolio(pf.path);
+    }
     if (response.statusCode == 201) {
       getPortfolioBe();
     }

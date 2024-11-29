@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -9,6 +10,9 @@ import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/notifications/widgets/pdf_view_screen.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
+
+import 'package:nyoko/Utils/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/random.dart' as functions;
 
 class ImageTile extends StatelessWidget {
   final bool isMe;
@@ -56,6 +60,7 @@ class ImageTile extends StatelessWidget {
             const SizedBox(width: 10),
             if (type == "Photo" && fileMessage?.file != null)
               showImageShared(fileMessage!.file!, context),
+            if (type == "pdf") showFileShared(context, message.file!),
             if (type == "File" && fileMessage?.file != null)
               showFileShared(context, fileMessage!.file!),
             const SizedBox(width: 10),
@@ -102,7 +107,13 @@ class ImageTile extends StatelessWidget {
             top: 7,
             child: GestureDetector(
               onTap: () async {
-                await PhotovaultController().downloadOneImage(imageUrl);
+                if (kIsWeb) {
+                  await functions.WebFunctions().downloadOneImageWeb(
+                    imageUrl,
+                  );
+                } else {
+                  await PhotovaultController().downloadOneImage(imageUrl);
+                }
               },
               child: CircleAvatar(
                 radius: 15,
@@ -150,6 +161,11 @@ class ImageTile extends StatelessWidget {
           top: 7,
           child: GestureDetector(
             onTap: () async {
+              if (kIsWeb) {
+                await functions.WebFunctions().downloadOnePDFWeb(
+                  fileUrl,
+                );
+              }
               await PhotovaultController().downloadOnePDF(fileUrl);
             },
             child: CircleAvatar(

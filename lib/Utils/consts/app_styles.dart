@@ -15,7 +15,7 @@ class AppStyles {
       TextStyle(
           color: color,
           fontSize: 22,
-          fontWeight: FontWeight.w600,
+          fontWeight: FontWeight.w500,
           fontFamily: kFontFamily);
 
   static TextStyle bodyLarge(
@@ -68,11 +68,13 @@ class AppStyles {
         color: ColorConsts.kBodyTextColor,
       );
 
-  static TextStyle mediumBoldBody() => const TextStyle(
+  static TextStyle mediumSemiBoldBody(
+          {Color color = ColorConsts.kHeadingsAndLogosColor}) =>
+      TextStyle(
         fontSize: 15,
         fontFamily: kFontFamily,
         fontWeight: FontWeight.w600,
-        color: ColorConsts.kHeadingsAndLogosColor,
+        color: color,
       );
 
   static TextStyle smallBodySemiBold(Color color,
@@ -99,8 +101,7 @@ class AppStyles {
         fontFamily: kFontFamily,
       );
 
-  static TextStyle smallBodySemiBoldUnderlined(
-          Color? color, bool? underlined) =>
+  static TextStyle h8SemiBoldUnderlined(Color? color, bool? underlined) =>
       TextStyle(
         fontSize: 14,
         decoration: TextDecoration.underline,
@@ -111,28 +112,40 @@ class AppStyles {
         overflow: TextOverflow.ellipsis,
       );
 
-  static TextStyle captionBold({Color color = ColorConsts.kBodyTextColor}) =>
+  static TextStyle h10Bold({Color color = ColorConsts.kBodyTextColor}) =>
       TextStyle(
         color: color,
         fontWeight: FontWeight.w700,
         fontSize: 12.0,
       );
 
-  static TextStyle captionSemiBold(
+  static TextStyle h10SemiBoldAlphabatic(
           {Color color = ColorConsts.kBodyTextColor}) =>
+      TextStyle(
+        fontFamily: kFontFamily,
+        fontSize: 12,
+        color: color,
+        textBaseline: TextBaseline.alphabetic,
+        fontWeight: FontWeight.w600,
+      );
+
+  static TextStyle h10SemiBold({Color color = ColorConsts.kBodyTextColor}) =>
       TextStyle(
         color: color,
         fontWeight: FontWeight.w600,
         fontSize: 12.0,
       );
 
-  static TextStyle caption({Color color = ColorConsts.kBodyTextColor}) =>
+  static TextStyle h10(
+          {Color color = ColorConsts.kBodyTextColor,
+          double letterSpacing = 0.0}) =>
       TextStyle(
         color: color,
+        letterSpacing: letterSpacing,
         fontFamily: kFontFamily,
         fontSize: 12,
       );
-  static TextStyle captionLightBold({
+  static TextStyle h10LightBold({
     Color color = ColorConsts.kTextColor,
   }) =>
       TextStyle(

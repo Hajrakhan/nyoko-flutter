@@ -17,11 +17,7 @@ class ShimmerBookingCard extends StatelessWidget {
         badgeStyle: const badges.BadgeStyle(
           padding: EdgeInsets.all(5),
           shape: badges.BadgeShape.square,
-
           badgeColor: Colors.transparent,
-
-          // borderGradient: BadgeGradient.linear(
-          // colors: [kSecondaryButtonColor, kSecondaryButtonColor]),
           borderRadius: BorderRadius.all(
               Radius.circular(AlignmentConstants.borderRadius)),
         ),
@@ -111,7 +107,7 @@ class ShimmerBookingCard extends StatelessWidget {
                             ),
                             SizedBox(
                               height: 35,
-                              width: MediaQuery.of(context).size.width * 0.5,
+                              width: MediaQuery.of(context).size.width * 0.21,
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [

@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/reused-widgets/default_image_placeholder.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
@@ -12,7 +11,9 @@ import 'package:nyoko/models/portfolio.dart';
 import 'package:nyoko/packages/widgets/packageslider.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/about-section.dart';
-import 'package:nyoko/settings/profile/widgets/reviewSection.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/rating-widget.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/reviewSection-app.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import 'package:transparent_image/transparent_image.dart';
 
 class ProfileShow extends StatelessWidget {
@@ -24,7 +25,7 @@ class ProfileShow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-        child: ProfileController().isVerifiedPhotographer == true
+        child: AuthController().isVerifiedPhotographer == true
             ? photographerProfile()
             : userProfile());
   }
@@ -58,7 +59,7 @@ class ProfileShow extends StatelessWidget {
                       )
                     : profileController.profile.value.coverImage == "" ||
                             profileController.profile.value.coverImage == null
-                        ? defaultImagePlaceholder()
+                        ? defaultCoverImage(height: 200)
                         : Container(
                             height: 200,
                             decoration: BoxDecoration(
@@ -82,8 +83,8 @@ class ProfileShow extends StatelessWidget {
 
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               profileWidget(
-                rating: profileController.photographerProfile.value.totalRating
-                    .toString(),
+                rating: profileController.photographerProfile.value.totalRating!
+                    .toStringAsFixed(1),
                 totalReviews:
                     profileController.photographerProfile.value.totalReviews,
                 imageUrl: profileController.profile.value.profileImage!,
@@ -97,8 +98,8 @@ class ProfileShow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   //if you are a photographer
-                  ProfileController().isVerifiedPhotographer
-                      ? ProfileWidgets.profileHeading('Packages')
+                  AuthController().isVerifiedPhotographer
+                      ? ProfileHeading.app('Packages')
                       : const SizedBox(),
 
                   profileController
@@ -166,7 +167,7 @@ class ProfileShow extends StatelessWidget {
             ),
             child: profileController.profile.value.coverImage == "" ||
                     profileController.profile.value.coverImage == null
-                ? defaultImagePlaceholder()
+                ? defaultCoverImage(height: 200)
                 : ClipRRect(
                     borderRadius:
                         BorderRadius.circular(AlignmentConstants.borderRadius),
@@ -184,8 +185,8 @@ class ProfileShow extends StatelessWidget {
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           profileWidget(
             rating: profileController
-                .photographerProfile.value.totalRatingAsUser
-                .toString(),
+                .photographerProfile.value.totalRatingAsUser!
+                .toStringAsFixed(1),
             totalReviews:
                 profileController.photographerProfile.value.totalReviewsAsUser,
             location: profileController.profile.value.homeLocation,
@@ -279,7 +280,7 @@ class ProfileShow extends StatelessWidget {
               const SizedBox(
                 height: 10,
               ),
-              ratingWidget(rating: rating, totalReviews: totalReviews)
+              RatingWidgets.app(rating: rating, totalReviews: totalReviews)
             ],
           ),
         ),

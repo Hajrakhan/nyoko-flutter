@@ -50,17 +50,8 @@ class PhotoshootScreen extends StatelessWidget {
               flex: 9,
               child: Obx(
                 () => ContainedTabBarView(
-                  //       onChange: (int index) {
-                  //         if (index == 0) {
-                  //           controller.getPendingBookingsAndSet();
-                  //         } else if (index == 1) {
-                  //           controller.getPastBookingsAndSet();
-                  //         } else if (index == 2) {
-                  //           controller.getCancelledBookingsAndSet();
-                  //         }
-                  //       },
                   tabs: tabList,
-                  tabBarProperties: tabBarProperties,
+                  tabBarProperties: TabBarPropertiesGet.app,
                   views: [
                     controller.isLoading.value == true
                         ? loading()
@@ -103,10 +94,10 @@ class PhotoshootScreen extends StatelessWidget {
           children: [
             Text(
               '($length)',
-              style: AppStyles.captionSemiBold(
+              style: AppStyles.h10SemiBold(
                   color: ColorConsts.kHeadingsAndLogosColor),
             ),
-            Text(title, style: AppStyles.captionSemiBold()),
+            Text(title, style: AppStyles.h10SemiBold()),
           ],
         ),
       );

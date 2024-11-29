@@ -31,13 +31,9 @@ dependencies:
   permission_handler: ^11.0.0
   cached_network_image: ^3.2.3
   lottie: ^3.1.0
-  workmanager:
-    git:
-      url: https://github.com/absar/flutter_workmanager.git
-      ref: ios-bg-tasks-enh-final
   flutter_local_notifications: ^17.2.2
   webview_flutter: ^4.7.0
-  web_socket_channel: ^2.2.0
+  web_socket_channel: ^3.0.1
   dotted_border: ^2.0.0+3
   readmore: ^2.2.0
   carousel_slider_plus: ^6.0.0
@@ -48,7 +44,6 @@ dependencies:
   path: ^1.9.0
   flutter_easyloading: ^3.0.5
   flutter_typeahead: ^4.3.7
-  google_fonts: ^6.1.0
   flutter_markdown: ^0.6.14
   # persistent_bottom_nav_bar: ^6.2.1
   pull_to_refresh: ^2.0.0
@@ -63,24 +58,24 @@ dependencies:
   infinite_scroll_pagination: ^4.0.0
   table_calendar: ^3.0.9
   geocoding: ^2.1.1
-  google_maps_flutter: ^2.2.3
-  google_places_flutter: ^2.0.6
+  google_maps_flutter: ^2.9.0
   flutter_google_places_sdk: ^0.3.6
   get: ^4.6.6
   mockito: ^5.4.4
-  firebase_core: ^3.5.0
-  firebase_analytics: ^11.3.0
+  firebase_core: ^3.8.0
+  firebase_analytics: ^11.3.5
+  firebase_messaging: ^15.1.5
   open_file_manager: ^1.0.2
+
   flutter_localizations:
     sdk: flutter
-  firebase_messaging: ^15.1.0
-  firebase_in_app_messaging: ^0.8.0+3
   rxdart: ^0.27.7
   internet_connection_checker: 1.0.0+1
   dio: any
   timezone: any
   flutter_uxcam: ^2.5.5
   carousel_slider: ^5.0.0
+  url_strategy: ^0.3.0
 
 dev_dependencies:
   flutter_test:
@@ -94,5 +89,25 @@ flutter:
     - assets/
     - assets/icons/
     - assets/charts/
-    - assets/explore/
+    - assets/onboard/
+    - assets/fonts/
+    - assets/fonts/inter/
+    - assets/fonts/lato/
     - .env
+
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/inter/Inter-Bold.otf
+          weight: 700
+        - asset: assets/fonts/inter/Inter-Regular.otf
+          weight: 400
+
+    - family: Lato
+      fonts:
+        - asset: assets/fonts/lato/Lato-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/lato/Lato-Light.ttf
+          weight: 500
+        - asset: assets/fonts/lato/Lato-Regular.ttf
+          weight: 400

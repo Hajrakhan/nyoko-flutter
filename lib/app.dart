@@ -2,6 +2,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -18,13 +19,15 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/app_routes.dart';
+import 'package:nyoko/backend/profile_provider.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
+import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/main.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/notification_controller.dart';
+import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/providers/profile_p.dart';
-import 'package:nyoko/search/controller/home_controller.dart';
+import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/splash/lifecycle-controller.dart';
 import 'package:open_file_manager/open_file_manager.dart';
@@ -47,6 +50,8 @@ class InitialBindings extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut<AuthController>(() => AuthController());
+    Get.lazyPut<SettingController>(() => SettingController());
+
     Get.lazyPut<PhotoshootController>(() => PhotoshootController());
     Get.lazyPut<HomeController>(() => HomeController());
     Get.lazyPut<NotificationController>(() => NotificationController());
@@ -121,8 +126,6 @@ class _MyAppState extends State<MyApp> {
         .then((NotificationSettings settings) {});
     FirebaseMessaging.instance.getToken().then((String? token) {
       assert(token != null);
-
-      // Store the token or send it to your server
     });
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
@@ -191,18 +194,21 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    FlutterUxcam
-        .optIntoSchematicRecordings(); // Confirm that you have user permission for screen recording
-    FlutterUxConfig config = FlutterUxConfig(
-      userAppKey: dotenv.env['UX_CAM_APP_KEY'] ?? '',
-      enableAutomaticScreenNameTagging: true,
-      enableCrashHandling: true,
-      enableNetworkLogging: true,
-    );
-    FlutterUxcam.setUserIdentity(
-      LocalStorage('nyoko').getItem('username') ?? '',
-    );
-    FlutterUxcam.startWithConfiguration(config);
+    if (!kIsWeb) {
+      FlutterUxcam
+          .optIntoSchematicRecordings(); // Confirm that you have user permission for screen recording
+      FlutterUxConfig config = FlutterUxConfig(
+        userAppKey: dotenv.env['UX_CAM_APP_KEY'] ?? '',
+        enableAutomaticScreenNameTagging: true,
+        enableCrashHandling: true,
+        enableNetworkLogging: true,
+      );
+      FlutterUxcam.setUserIdentity(
+        LocalStorage('nyoko').getItem('username') ?? '',
+      );
+
+      FlutterUxcam.startWithConfiguration(config);
+    }
     EasyLoading.instance
       ..displayDuration = const Duration(milliseconds: 2000)
       ..indicatorType = EasyLoadingIndicatorType.wave
@@ -237,7 +243,6 @@ class _MyAppState extends State<MyApp> {
         debugShowCheckedModeBanner: false,
         navigatorObservers: [NavigatorObserver()],
         themeMode: ThemeMode.dark,
-        // key: navigatorKey,
         title: 'NYOKO',
         localizationsDelegates: const [
           GlobalMaterialLocalizations.delegate,
@@ -372,6 +377,7 @@ class _MyAppState extends State<MyApp> {
         ),
         // routerConfig: routes,
         routeInformationParser: routes.routeInformationParser,
+
         routerDelegate: routes.routerDelegate,
         routeInformationProvider: routes.routeInformationProvider,
         builder: EasyLoading.init(

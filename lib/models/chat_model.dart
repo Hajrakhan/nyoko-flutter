@@ -180,6 +180,7 @@ class Message {
       this.latlng,
       this.bookingModel,
       this.fileMessage,
+      this.file,
       this.type});
 
   int? id;
@@ -195,13 +196,14 @@ class Message {
   String? type;
   LatLng? latlng;
   String toJson() => json.encode(toMap());
+  String? file;
 
   factory Message.fromJson(
     Map<String, dynamic> json,
   ) =>
       Message(
         id: json["id"],
-        type: json["type"],
+        type: json['type'] != null ? json["type"] : json["file_type"],
         latlng: json["type"] == "location"
             ? json["message"].split(',').length == 2
                 ? LatLng(double.parse(json["message"].split(',')[0]),
@@ -221,6 +223,7 @@ class Message {
                     messageImageTypes.contains(json["type"])
                 ? FileMessage.fromJson(json["data"])
                 : null,
+        file: json["file_type"] == 'pdf' ? json["file"] : null,
         seen: json["seen"],
         seenByUser: json["seen_by_user"],
         message: json["message"],

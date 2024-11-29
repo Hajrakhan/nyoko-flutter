@@ -8,6 +8,10 @@ Widget imageLoader(String imageUrl,
   String? fileName = imageUrl.split('/').last.split('?')[0];
   return CachedNetworkImage(
     imageUrl: imageUrl,
+    httpHeaders: const {
+      'Origin': 'https://stage.nyoko.com',
+      'Access-Control-Allow-Origin': '*',
+    },
     width: width,
     height: height,
     fit: fit ?? BoxFit.cover,

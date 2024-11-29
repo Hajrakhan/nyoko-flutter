@@ -1,37 +1,54 @@
 class AppRoutes {
-  static String splash = '/';
-  static String splashScreen = 'splash';
+  static String initialRoute = '/';
   static String loginScreen = 'login';
-  static String inviteScreen = 'sign-up-invitation';
-  static String forgotPassword = 'forgotpass';
+  // static String signupinviteScreen = 'redeem-invitation';
+  static String sendinviteScreen = 'send-invite';
+
+  static String forgotPassword = 'forgot-password';
   static String signupScreen = 'signup';
-  static String otpScreen = 'otp-screen';
-  static String resetPasswordScreen = 'resetpass/:code';
-  static String successMessageScreen = 'message';
+  static String otpScreen = 'otp-verification-screen';
+  static String resetPasswordScreen = 'reset-password/:code';
+  static String successMessageScreen = 'success';
+  static const bookingsWeb = 'bookings';
+  static const bookingsHistory = 'bookings-history';
+  static const photoshootsScreen = 'photoshoots';
+
+  static const inboxScreenWeb = 'inbox';
 
   static const messageDetailScreen = 'Messages-screen/:id/:chatId';
+  static const messageDetailScreenWeb = 'Messages-screen-web/:id/:chatId';
 
   static const bottomBarNew = 'bottombarnew/:selectedIndex';
 
   static const String becomePhotographerScreen = 'become-photographer';
+  static const String becomePhotographerScreenWeb = 'become-a-photographer';
+
   static const String onBoardAsPhotographerScreen = 'onboard-as-photographer';
 
   static const checklistScreen = 'checklist';
+  static const checklistWeb = 'checklistWeb';
 
   static const homeScreenPhotographer = 'dashboard';
+  static const dashbaordScreen = 'dashboardScreen';
+  static const dashbaordScreenWeb = 'dashboardScreenWeb';
+  static const dashbaordScreenWeb2 = 'dashboardScreenWeb2';
+
   static const exploreScreen = 'explore';
   static const homeScreenUser = 'home';
   static const searchScreen = 'searched/:searched';
   static const String calenderScreen = 'calender';
+  static const homeScreenWeb = 'homeScreenWeb';
 
   static const bookingDetailsScreen = 'booking-details';
 
   static const photographerProfileScreen = 'photographer-profile/:id';
 
-  static const photoshootsScreen = 'photoshoots';
   static const photoshootDetailScreen = 'photoshoot-details/:id';
+  static const viewPhotosScreenWeb = 'viewPhotosScreen';
   static const viewPhotosScreen = 'view-photos-screen';
-  static const uploadPhotosScreen = 'upload-screen';
+
+  static const uploadPhotosScreen = 'upload-screen/:bookingId/:bookingStatus';
+
   static const viewPictureScreen = 'viewPictureScreen';
 
   static const packagesScreen = 'packages';
@@ -40,15 +57,21 @@ class AppRoutes {
   static const createPackageScreen = 'createPkg';
 
   static const settingsScreen = 'settings';
-  static const accountScreen = 'account';
-  static const profileScreen = 'profile';
+  static const accountScreen = 'account-page';
+  static const accountScreenWeb = 'account';
+
+  static const profileScreen = 'profile-page';
+  static const profileScreenWeb = 'profile';
+  static const profileScreenPortfolioWeb = 'portfolio';
+
+  static const profileScreenWebId = 'profile/:id';
 
   static const blockedUsersScreen = 'Blocked-users';
   static const changeCurrencyScreen = 'change_currency';
   static const changeEmailScreen = 'change_email';
   static const changepasswordScreen = 'change_password';
-  static const chatsScreen = 'notifications';
-  static const sendInviteScreen = 'invite';
+  static const chatsScreen = 'notifications-page';
+  static const notificationUser = 'notifications';
 
   static const contactUsScreen = 'contactUs';
   static const feedbackScreen = 'feedback';
@@ -62,7 +85,11 @@ class AppRoutes {
   static const addPaymentScreen = 'add_payment';
 
   static String termsAndConditions = 'TermsAndConditions';
-  static String privacyPolicyScreen = 'privacy-policy';
+
+  static String privacyPolicyScreen = 'privacyPolicy';
 
   static const leaderBoardScreen = 'leaderboard';
+
+  //web routes
+  static const photographerProfileWeb = 'photographer-profile/:id/:fromChat';
 }

@@ -1,13 +1,16 @@
 import 'dart:async';
-
-import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
+import 'package:nyoko/dashboard/screens/dashboard-web.dart';
+import 'package:nyoko/homescreen/screens/web_home_screeb.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+
+import 'package:nyoko/Utils/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({Key? key}) : super(key: key);
@@ -47,12 +50,17 @@ class _SplashScreenState extends State<SplashScreen> {
         builder: (context, AsyncSnapshot<int> snapshot) {
           if (snapshot.hasData) {
             if (snapshot.data == 1) {
-              FirebaseAnalytics.instance
-                  .setUserId(id: controller.userId.toString());
-
-              return BottomBarNew(
-                selectedIndex: 0,
-              );
+              return LayoutBuilder(builder: (context, constraints) {
+                if (constraints.maxWidth > 600) {
+                  if (AuthController().isVerifiedPhotographer) {
+                    return DashboardWebScreen();
+                  } else {
+                    return HomeScreenWeb();
+                  }
+                } else {
+                  return BottomBarNew();
+                }
+              });
             } else {
               return LoginScreen();
             }
@@ -61,18 +69,32 @@ class _SplashScreenState extends State<SplashScreen> {
             return LoginScreen();
           }
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return Scaffold(
-              body: Center(
-                child: Container(
-                  decoration: const BoxDecoration(
-                    image: DecorationImage(
-                      image: AssetImage('assets/splash.gif'),
-                      fit: BoxFit.fitWidth,
+            return LayoutBuilder(builder: (context, constraints) {
+              if (constraints.maxWidth > 600) {
+                return Scaffold(
+                  resizeToAvoidBottomInset: false,
+                  body: Center(
+                    child: Container(
+                      decoration: const BoxDecoration(),
                     ),
                   ),
-                ),
-              ),
-            );
+                );
+              } else {
+                return Scaffold(
+                  resizeToAvoidBottomInset: false,
+                  body: Center(
+                    child: Container(
+                      decoration: const BoxDecoration(
+                        image: DecorationImage(
+                          image: AssetImage('assets/splash.gif'),
+                          fit: BoxFit.fitWidth,
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              }
+            });
           }
           return LoginScreen();
         });

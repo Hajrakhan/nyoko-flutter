@@ -2,10 +2,13 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:localstorage/localstorage.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/auth/message.dart';
+import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
@@ -13,9 +16,10 @@ import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
-import 'package:nyoko/search/photogrpaher_profile.dart/photographer_controller.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/settings/setting-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class CreateBookingController extends GetxController {
   //create booking
@@ -28,12 +32,15 @@ class CreateBookingController extends GetxController {
   Rx<DateTime> endDateTime = DateTime.now().add(const Duration(hours: 2)).obs;
   RxBool isToday = true.obs;
   RxString location = "".obs;
-  Rx<LatLng> myLocation = const LatLng(25.270192, 51.528550).obs;
+  Rx<LatLng> myLocation = const LatLng(25.271252, 51.527233).obs;
   Rx<BookingItem>? selectedPkg = BookingItem().obs;
   RxDouble price = 0.0.obs;
   RxString currency = "".obs;
   Rx<TextEditingController> descriptionController = TextEditingController().obs;
   PhotographerController profileController = Get.put(PhotographerController());
+  TextEditingController searchController = TextEditingController();
+  GoogleMapController? mapController;
+
   onRefresh() async {}
   @override
   void onInit() {
@@ -57,6 +64,29 @@ class CreateBookingController extends GetxController {
           .where((element) => element.id == bookingModel.bookingItemId!.id)
           .first;
     }
+    DateTime today = DateTime.now();
+
+    startDateTime.value = bookingModel.startDate!;
+    isToday.value = startDateTime.value.year == today.year &&
+        startDateTime.value.month == today.month &&
+        startDateTime.value.day == today.day;
+    endDateTime.value = bookingModel.endDate!;
+    myLocation.value = LatLng(
+        double.parse(bookingModel.lat!), double.parse(bookingModel.lng!));
+
+    location.value = bookingModel.bookingLocation!;
+    descriptionController.value.text = bookingModel.about!;
+  }
+
+  reset() {
+    isError.value = false;
+    error.value = "";
+    selectedPkg!.value = BookingItem();
+    startDateTime = DateTime.now().add(const Duration(hours: 1)).obs;
+    endDateTime = DateTime.now().add(const Duration(hours: 2)).obs;
+    location.value = "";
+    descriptionController.value.text = "";
+    searchController.text = "";
   }
 
   onDateChanged(DateTime value) {
@@ -88,7 +118,7 @@ class CreateBookingController extends GetxController {
     currency.value = storage.getItem('currency') ?? 'USD';
   }
 
-  createPhotoshoot(context) async {
+  createPhotoshoot(context, isWeb) async {
     //check if the package is selected
     if (selectedPkg!.value.id == null) {
       isError.value = true;
@@ -117,43 +147,53 @@ class CreateBookingController extends GetxController {
           id: selectedPkg!.value.id,
         ),
         about: descriptionController.value.text,
-        lat: myLocation.value.latitude.toString(),
-        lng: myLocation.value.longitude.toString(),
+        lat: myLocation.value.latitude.toStringAsFixed(6),
+        lng: myLocation.value.longitude.toStringAsFixed(6),
       ));
       EasyLoading.dismiss();
 
       if (status == "success") {
-        chatControllerGetx.pagingController.value.refresh();
+        ScreenArguments args = ScreenArguments(
+          onBack: () {
+            Navigator.pop(context);
+            Navigator.pop(context);
 
-        PhotoshootController photoshootController = Get.find();
-        photoshootController.getBookingsBe();
-        PersistentNavBarNavigator.pushNewScreen(context,
-            screen: SuccessMessageScreen(
-                args: ScreenArguments(
-                    onBack: () {
-                      Navigator.pop(context);
-                      Navigator.pop(context);
+            Navigator.pop(context);
+          },
+          title: 'Booking Request Sent',
+          message:
+              'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
+          message2:
+              'Your request will be automatically rejected if no response is received from the photographer within 24 hours.',
+          button: 'Go To Photoshoots',
+        );
+        if (isWeb) {
+          photoshootController.getBookingsBe();
+          args.onPressed = () {
+            SettingController settingController = Get.find();
+            settingController.isSelected.value = 1;
+            photoshootController.selectedIndex.value = 0;
+            GoRouter.of(context).go('/${AppRoutes.bookingsWeb}');
+          };
+          WebReusedWidgets().successMessageBox(context, args);
+        } else {
+          args.onPressed = () {
+            Navigator.pop(context);
+            Navigator.pop(context);
 
-                      Navigator.pop(context);
-                    },
-                    title: 'Booking Request Sent',
-                    message:
-                        'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
-                    message2:
-                        'Your request will be automatically rejected if no response is received from the photographer within 24 hours.',
-                    button: 'Go To Photoshoots',
-                    onPressed: () {
-                      Navigator.pop(context);
-                      Navigator.pop(context);
+            Navigator.pop(context);
+            BottombarController bottombarController = Get.find();
 
-                      Navigator.pop(context);
-                      BottombarController bottombarController = Get.find();
+            bottombarController.onUpdated(1);
+          };
+          chatControllerGetx.pagingController.value.refresh();
 
-                      bottombarController.onUpdated(1);
-                      // PersistentNavBarNavigator.pushNewScreen(context,
-                      //     withNavBar: false, screen: BottomBarNew());
-                    })));
+          PhotoshootController photoshootController = Get.find();
+          photoshootController.getBookingsBe();
 
+          PersistentNavBarNavigator.pushNewScreen(context,
+              screen: SuccessMessageScreen(args: args));
+        }
         // ignore: use_build_context_synchronously
       } else {
         isError.value = true;
@@ -163,14 +203,14 @@ class CreateBookingController extends GetxController {
     }
   }
 
-  cancelARevision(messageId, status, context, index) async {
+  cancelARevision(messageId, context, index) async {
     MessagingController chatController = Get.find();
 
     int status = await Bookings().updateRevisionStatus(messageId, "rejected");
     if (status == 200) {
-      chatController.messages.value[index].type = "revision_rejected";
-      chatController.messages.refresh();
-      chatController.messages.value[index].type = "revision_rejected";
+      chatController.messagesPagingController.value.itemList![index].type =
+          "revision_rejected";
+      chatController.messagesPagingController.refresh();
 
       showSnackBar("Revision request cancelled", true, context);
     } else {
@@ -219,7 +259,7 @@ class CreateBookingController extends GetxController {
     }
   }
 
-  revise(context, bookingid, chatId) async {
+  revise(context, bookingid, chatId, isWeb) async {
     //check if the package is selected
     if (selectedPkg == null) {
       isError.value = true;
@@ -258,7 +298,7 @@ class CreateBookingController extends GetxController {
           lat: myLocation.value.latitude.toString(),
           lng: myLocation.value.longitude.toString(),
           booking_id: bookingid);
-      if (!ProfileController().isVerifiedPhotographer) {
+      if (!AuthController().isVerifiedPhotographer) {
         int status = await Bookings().revisePackage(model.toMap());
 
         EasyLoading.dismiss();
@@ -269,26 +309,41 @@ class CreateBookingController extends GetxController {
             'package_id': selectedPkg!.value.id ?? 0,
             'location': location.value,
           });
+          ScreenArguments args = ScreenArguments(
+              title: 'Booking Request Revised',
+              message:
+                  'Your booking request has been revised successfully. We will notify you once the photgrapher responds to your request.',
+              message2:
+                  'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
+              button: 'Go To Photoshoots',
+              onPressed: () {
+                BottombarController bottombarController = Get.find();
+                Navigator.pop(context);
+                Navigator.pop(context);
+
+                Navigator.pop(context);
+
+                bottombarController.onUpdated(1);
+              });
           PhotoshootController photoshootController = Get.find();
+
           photoshootController.getBookingsBe();
-          PersistentNavBarNavigator.pushNewScreen(context,
-              screen: SuccessMessageScreen(
-                  args: ScreenArguments(
-                      title: 'Booking Request Revised',
-                      message:
-                          'Your booking request has been revised successfully. We will notify you once the photgrapher responds to your request.',
-                      message2:
-                          'Your Request will be automatically rejected if no response is received from the photographer within 24 hours.',
-                      button: 'Go To Photoshoots',
-                      onPressed: () {
-                        BottombarController bottombarController = Get.find();
-                        Navigator.pop(context);
-                        Navigator.pop(context);
 
-                        Navigator.pop(context);
-
-                        bottombarController.onUpdated(1);
-                      })));
+          if (isWeb) {
+            photoshootController.getBookingsBe();
+            args.onPressed = () {
+              SettingController settingController = Get.find();
+              settingController.isSelected.value = 1;
+              photoshootController.selectedIndex.value = 0;
+              GoRouter.of(context).pop();
+              GoRouter.of(context).pop();
+              GoRouter.of(context).pop();
+            };
+            WebReusedWidgets().successMessageBox(context, args);
+          } else {
+            PersistentNavBarNavigator.pushNewScreen(context,
+                screen: SuccessMessageScreen(args: args));
+          }
 
           // ignore: use_build_context_synchronously
         } else {
@@ -304,5 +359,12 @@ class CreateBookingController extends GetxController {
         );
       }
     }
+  }
+
+  Future<Map<String, int>> getTotalPrice() async {
+    return await Bookings().getTotalPrice(
+        startDate: startDateTime.value.toString(),
+        endDate: endDateTime.value.toString(),
+        packageId: selectedPkg!.value.id ?? 0);
   }
 }

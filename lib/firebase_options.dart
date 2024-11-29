@@ -18,10 +18,6 @@ class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
       return web;
-      // throw UnsupportedError(
-      //   'DefaultFirebaseOptions have not been configured for web - '
-      //   'you can reconfigure this by running the FlutterFire CLI again.',
-      // );
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
@@ -55,7 +51,7 @@ class DefaultFirebaseOptions {
     appId: '1:757625573314:android:6634d5f828175ac6f8d05b',
     messagingSenderId: '757625573314',
     projectId: 'nyoko-c6c4d',
-    storageBucket: 'nyoko-c6c4d.appspot.com',
+    storageBucket: 'nyoko-c6c4d.firebasestorage.app',
   );
 
   static const FirebaseOptions web = FirebaseOptions(
@@ -66,12 +62,13 @@ class DefaultFirebaseOptions {
       messagingSenderId: "757625573314",
       appId: "1:757625573314:web:4a4b2812c4ea1f82f8d05b",
       measurementId: "G-4VDGBN398S");
+
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyBSOswMnnjUUd9k8JNTpsLjrQmj45OUUU0',
     appId: '1:757625573314:ios:879129f662ddb72cf8d05b',
     messagingSenderId: '757625573314',
     projectId: 'nyoko-c6c4d',
-    storageBucket: 'nyoko-c6c4d.appspot.com',
+    storageBucket: 'nyoko-c6c4d.firebasestorage.app',
     iosBundleId: 'nyoko.nyoko',
   );
 }

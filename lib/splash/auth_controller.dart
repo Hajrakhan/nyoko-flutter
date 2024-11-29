@@ -5,16 +5,22 @@ import '../backend/auth.dart';
 
 class AuthController extends GetxController {
   int? userId;
+  bool? isLoggedIn;
   //try auto login
   Future<bool> tryAutoLogin() async {
-    if (await Auth.verifyToken() == 200) {
+    int status = await Auth.verifyToken();
+    if (status == 200) {
+      isLoggedIn = true;
       return true;
     } else {
-      //refresh token
       int response = await Auth.refreshToken();
       if (response == 200) {
+        isLoggedIn = true;
+
         return true;
       } else {
+        isLoggedIn = false;
+
         return false;
       }
     }
@@ -43,17 +49,16 @@ class AuthController extends GetxController {
     return await Auth.verifyToken();
   }
 
-  bool isVerifiedPhotographer() {
+  bool get isVerifiedPhotographer {
     LocalStorage storage = LocalStorage('nyoko');
     if (storage.getItem('data_verified') != null) {
       if (storage.getItem('data_verified') &&
           storage.getItem('role') == 'photographer') {
         return true;
       }
+
       return false;
     }
     return false;
   }
-
-  //user id
 }

@@ -3,6 +3,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class ChatControllerGetx extends GetxController {
   static const _pageSize = 5;
@@ -11,14 +12,22 @@ class ChatControllerGetx extends GetxController {
 
   RxList<ChatModel> chats = <ChatModel>[].obs;
   ChatController chatController = ChatController();
+  Rx<ChatModel> chat = ChatModel().obs;
+  RxInt isSelected = (-1).obs;
 
+  RxBool isLoading = false.obs;
   @override
   void onInit() {
+    isLoading.value = true;
+
+    getChats();
+
     pagingController.value.addPageRequestListener((pageKey) {
       getPaginatedChats(
         pageKey,
       );
     });
+
     super.onInit();
   }
 
@@ -33,19 +42,26 @@ class ChatControllerGetx extends GetxController {
         pageKey,
       );
     });
+    getChats();
   }
 
   Future<void> getPaginatedChats(int pageKey) async {
     try {
       List<ChatModel> newItems =
           await ChatController.getChats(pageKey, _pageSize);
+
+      if (pageKey == 0) {
+        isSelected.value = 0;
+        if (newItems.isNotEmpty) {
+          chat.value = newItems[0];
+        }
+      }
       List<ChatModel> filteredNewItems = newItems;
       if (pagingController.value.itemList != null) {
         filteredNewItems = newItems.where((newItem) {
           return !pagingController.value.itemList!
               .any((currentItem) => currentItem.chat!.id == newItem.chat!.id);
         }).toList();
-        print("filteredNewItems.length ${filteredNewItems.length}");
       } else {
         filteredNewItems = newItems;
       }
@@ -66,7 +82,7 @@ class ChatControllerGetx extends GetxController {
   Future<void> getChats() async {
     try {
       await ChatController.getChats(null, null).then((value) => {
-            if (chats != value) {chats.value = value}
+            if (chats != value) {chats.value = value, isLoading.value = false}
           });
     } catch (e) {
       rethrow;
@@ -74,11 +90,12 @@ class ChatControllerGetx extends GetxController {
   }
 
   int get newMessagesCount {
+    // await getChats();
     // ignore: prefer_is_empty
     if (chats.length < 0) {
       return 0;
     }
-    if (ProfileController().isVerifiedPhotographer) {
+    if (AuthController().isVerifiedPhotographer) {
       int messagesCount = chats
           .where((e) =>
               e.message?.seen == false &&
@@ -117,4 +134,19 @@ class ChatControllerGetx extends GetxController {
       rethrow;
     }
   }
+
+  get getName => AuthController().isVerifiedPhotographer
+      ? '${chat.value.chat!.userId?.firstName} ${chat.value.chat!.userId?.lastName}'
+      : '${chat.value.chat!.photographerId?.firstName} ${chat.value.chat!.photographerId?.lastName}';
+
+  get getLocation => "Qatar";
+
+  get getId => AuthController().isVerifiedPhotographer
+      ? chat.value.chat!.userId!.id!
+      : chat.value.chat!.photographerId!.id!;
+  get chatId => chat.value.chat!.id;
+
+  get avatar => AuthController().isVerifiedPhotographer
+      ? chat.value.chat!.userId?.profilePhoto
+      : chat.value.chat!.photographerId!.profilePhoto;
 }

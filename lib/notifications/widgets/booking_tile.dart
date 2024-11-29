@@ -7,15 +7,18 @@ import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
+import 'package:nyoko/bookings/booking-detail/screens/booking-detail-web.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/bookings/create-booking/revise-booking.dart';
+import 'package:nyoko/bookings/create-booking/screens/create-booking-web.dart';
+import 'package:nyoko/bookings/create-booking/screens/revise-booking.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class BookingTile extends StatelessWidget {
   final bool isMe;
@@ -26,11 +29,13 @@ class BookingTile extends StatelessWidget {
   int? bookingId;
   int? messageId;
   String? price;
+  bool? isWeb;
 
   BookingModel? booking;
   BookingTile(
       {super.key,
       this.messageId,
+      this.isWeb,
       this.price,
       this.index,
       required this.type,
@@ -72,8 +77,12 @@ class BookingTile extends StatelessWidget {
                   BookingDetailController bookingDetailController =
                       Get.put(BookingDetailController());
                   bookingDetailController.setSelectedBooking(booking!);
-                  PersistentNavBarNavigator.pushNewScreen(context,
-                      screen: ViewBookingDetailScreen(bookingId: bookingId!));
+                  if (isWeb!) {
+                    BookingDetailWeb.show(context: context);
+                  } else {
+                    PersistentNavBarNavigator.pushNewScreen(context,
+                        screen: ViewBookingDetailScreen(bookingId: bookingId!));
+                  }
                 }
               },
               child: Container(
@@ -81,7 +90,9 @@ class BookingTile extends StatelessWidget {
                   left: 15,
                   right: 15,
                 ),
-                width: MediaQuery.of(context).size.width * 0.8,
+                width: isWeb!
+                    ? MediaQuery.of(context).size.width * 0.23
+                    : MediaQuery.of(context).size.width * 0.8,
                 decoration: BoxDecoration(
                   color: ColorConsts.kCardsColor,
                   borderRadius:
@@ -93,11 +104,11 @@ class BookingTile extends StatelessWidget {
                   children: [
                     bookingDetails(context),
                     if (bookingModel?.bookingStatus != null)
-                      if (ProfileController().isVerifiedPhotographer &&
+                      if (AuthController().isVerifiedPhotographer &&
                           !isMe &&
                           bookingModel!.bookingStatus!.name == "Pending")
-                        requestARevision(context),
-                    if (!ProfileController().isVerifiedPhotographer &&
+                        requestARevision(context, isWeb),
+                    if (!AuthController().isVerifiedPhotographer &&
                         !isMe &&
                         message.type != "revision_accepted" &&
                         message.type != "revision_rejected")
@@ -116,7 +127,7 @@ class BookingTile extends StatelessWidget {
     });
   }
 
-  Widget requestARevision(context) {
+  Widget requestARevision(context, isWeb) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(
@@ -128,9 +139,14 @@ class BookingTile extends StatelessWidget {
               CreateBookingController createBookingController =
                   Get.put(CreateBookingController());
               createBookingController.initialize(booking!);
-              PersistentNavBarNavigator.pushNewScreen(context,
-                  screen: ReviseBookingScreen(
-                      bookingModel: booking!, chatId: chatId));
+              if (isWeb) {
+                return CreateBookingWidgets().reviseBooking(
+                    context: context, chatId: chatId, bookingModel: booking!);
+              } else {
+                PersistentNavBarNavigator.pushNewScreen(context,
+                    screen: ReviseBookingScreen(
+                        bookingModel: booking!, chatId: chatId));
+              }
             },
             text: "Request a Revision",
           ),
@@ -153,7 +169,7 @@ class BookingTile extends StatelessWidget {
                 CreateBookingController createBookingController =
                     Get.put(CreateBookingController());
                 createBookingController.cancelARevision(
-                    messageId, "cancelled", context, index);
+                    messageId, context, index);
               }),
           const SizedBox(
             width: 10,
@@ -198,18 +214,25 @@ class BookingTile extends StatelessWidget {
   }
 
   Widget status(Message message) {
-    return Row(
+    return Column(
       children: [
-        if (message.type == "revision_accepted")
-          button2(
-              text: "Accepted",
-              color: ColorConsts.kAcceptButtonColor,
-              onPressed: () {}),
-        if (message.type == "revision_rejected")
-          button2(
-              text: "Cancelled",
-              color: ColorConsts.kCancelButtonColor,
-              onPressed: () {}),
+        Row(
+          children: [
+            if (message.type == "revision_accepted")
+              button2(
+                  text: "Accepted",
+                  color: ColorConsts.kAcceptButtonColor,
+                  onPressed: () {}),
+            if (message.type == "revision_rejected")
+              button2(
+                  text: "Cancelled",
+                  color: ColorConsts.kCancelButtonColor,
+                  onPressed: () {}),
+          ],
+        ),
+        const SizedBox(
+          height: 10,
+        )
       ],
     );
   }
@@ -229,7 +252,7 @@ class BookingTile extends StatelessWidget {
               color: color,
             ),
           ),
-          padding: const EdgeInsets.symmetric(vertical: 0),
+          padding: EdgeInsets.symmetric(vertical: isWeb! ? 10 : 0),
         ),
         child: Text(text,
             style: const TextStyle(
@@ -251,8 +274,7 @@ class BookingTile extends StatelessWidget {
         ),
         child: Center(
           child: Text(text,
-              style: AppStyles.captionBold(
-                  color: ColorConsts.kHeadingsAndLogosColor)),
+              style: AppStyles.h10(color: ColorConsts.kHeadingsAndLogosColor)),
         ),
       ),
     );
@@ -275,7 +297,7 @@ class BookingTile extends StatelessWidget {
               padding: const EdgeInsets.only(left: 7, right: 10),
               child: Text(
                   '${bookingModel.startDate!.year}-${bookingModel.startDate!.month}-${bookingModel.startDate!.day}',
-                  style: AppStyles.caption(
+                  style: AppStyles.h10(
                     color: ColorConsts.kHeadingsAndLogosColor,
                   )),
             ),
@@ -295,7 +317,7 @@ class BookingTile extends StatelessWidget {
               padding: const EdgeInsets.only(left: 7),
               child: Text(
                   '${CommonFunctions.formatTime(bookingModel.startDate!.hour, bookingModel.startDate!.minute)} - ${CommonFunctions.formatTime(bookingModel.endDate!.hour, bookingModel.endDate!.minute)}',
-                  style: AppStyles.caption(
+                  style: AppStyles.h10(
                     color: ColorConsts.kHeadingsAndLogosColor,
                   )),
             ),
@@ -323,8 +345,8 @@ class BookingTile extends StatelessWidget {
                   return Padding(
                     padding: const EdgeInsets.only(left: 7),
                     child: Text(
-                        '${snapshot.data} ${ProfileController().isVerifiedPhotographer ? bookingModel.photographerCurrencyPrice : bookingModel.userCurrencyPrice!}',
-                        style: AppStyles.caption(
+                        '${snapshot.data} ${AuthController().isVerifiedPhotographer ? bookingModel.photographerCurrencyPrice : bookingModel.userCurrencyPrice!}',
+                        style: AppStyles.h10(
                             color: ColorConsts.kHeadingsAndLogosColor)),
                   );
                 })
@@ -342,7 +364,9 @@ class BookingTile extends StatelessWidget {
               size: 16,
             ),
             Container(
-                width: MediaQuery.of(context).size.width * 0.36,
+                width: isWeb!
+                    ? MediaQuery.of(context).size.width * 0.1
+                    : MediaQuery.of(context).size.width * 0.36,
                 padding: const EdgeInsets.only(left: 7, right: 10),
                 child: Text(bookingModel!.bookingLocation!,
                     style: const TextStyle(
@@ -366,12 +390,14 @@ class BookingTile extends StatelessWidget {
           size: 16,
         ),
         Container(
-          width: MediaQuery.of(context).size.width * 0.65,
+          width: isWeb!
+              ? MediaQuery.of(context).size.width * 0.15
+              : MediaQuery.of(context).size.width * 0.65,
           padding: const EdgeInsets.only(left: 7, right: 10),
           child: Text(booking!.about!,
               maxLines: 5,
               overflow: TextOverflow.visible,
-              style: AppStyles.caption(
+              style: AppStyles.h10(
                 color: ColorConsts.kHeadingsAndLogosColor,
               )),
         ),
@@ -393,12 +419,12 @@ class BookingTile extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   child: Text(
                     type == "booking"
-                        ? ProfileController().isVerifiedPhotographer == true
+                        ? AuthController().isVerifiedPhotographer == true
                             ? "Booking Request Recieved"
                             : "Booking Request Initiated"
                         : type == "booking_revision_request"
                             ? "Booking Revised"
-                            : ProfileController().isVerifiedPhotographer == true
+                            : AuthController().isVerifiedPhotographer == true
                                 ? 'Revision Request Sent'
                                 : 'Revision Request Recieved',
                     style: AppStyles.smallBodyBold(
@@ -407,7 +433,8 @@ class BookingTile extends StatelessWidget {
                 ),
               ),
               booking!.bookingStatus != null
-                  ? CommonWidgets.statusWidget(booking!.bookingStatus!.name)
+                  ? BookingDetailCommonWidgets.statusWidget(
+                      booking!.bookingStatus!.name)
                   : SizedBox()
             ],
           ),

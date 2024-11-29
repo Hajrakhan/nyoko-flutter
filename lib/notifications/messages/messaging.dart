@@ -3,27 +3,28 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:google_places_flutter/google_places_flutter.dart';
-import 'package:google_places_flutter/model/prediction.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/env_file.dart';
+import 'package:nyoko/Utils/functions/autocompletetextfieldplaces.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
 import 'package:nyoko/models/chat_model.dart';
+import 'package:nyoko/models/prediction.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/messages/Widgets/show_messages.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
-import 'package:nyoko/search/photogrpaher_profile.dart/photographer.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
@@ -173,6 +174,12 @@ class _MessagingScreenState extends State<MessagingScreen> {
                             fontWeight: FontWeight.bold,
                           ),
                         ),
+                        Text(
+                          messagingController.connectionStatus.value,
+                          style: const TextStyle(
+                            fontSize: 12,
+                          ),
+                        ),
                       ],
                     ),
                   ],
@@ -196,7 +203,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                   children: [
                     Expanded(
                       child: showMessages(widget.chatId, messagingController,
-                          widget.name ?? ''),
+                          widget.name ?? '', false, ScrollController()),
                     ),
                     Container(
                       // padding: MediaQuery.of(context).viewInsets,
@@ -346,14 +353,14 @@ class _MessagingScreenState extends State<MessagingScreen> {
             child: Icon(icon, size: 30, color: color),
           ),
           const SizedBox(height: 5),
-          Text(label, style: AppStyles.captionBold(color: Colors.white)),
+          Text(label, style: AppStyles.h10(color: Colors.white)),
         ],
       ),
     );
   }
 
   selectImageFromGallery() async {
-    bool? temp = await checkForPermissions(context);
+    bool? temp = kIsWeb == true ? true : await checkForPermissions(context);
     if (temp == true) {
       pickImages(
         maxWidth: 1920,
@@ -379,7 +386,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
   }
 
   selectImageFromCamera() async {
-    bool? temp = await checkForPermissions(context);
+    bool? temp = kIsWeb == true ? true : await checkForPermissions(context);
     if (temp == true) {
       pickImage(
         source: ImageSource.camera,
@@ -404,7 +411,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
   }
 
   selectFileFromDocument() async {
-    bool? temp = await checkForPermissions(context);
+    bool? temp = kIsWeb == true ? true : await checkForPermissions(context);
     if (temp == true) {
       FilePickerResult? result = await FilePicker.platform.pickFiles(
         type: FileType.custom,
@@ -417,7 +424,6 @@ class _MessagingScreenState extends State<MessagingScreen> {
       });
 
       if (result != null) {
-        final size = result.files.first.size;
         if (_sizeKbs > maxSizeKbs) {
           showSnackBar(
               "Unable to send file as the file size is greater than 16mb.",
@@ -627,7 +633,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                             })),
                         Positioned(
                             left: 20, bottom: 20, child: personNameCard())
-                        //map
+                        //     //map
                       ],
                     ),
                   ),
@@ -640,7 +646,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
 
   autoCompleteTextField(FocusNode focus) => GooglePlaceAutoCompleteTextField(
         textEditingController: _searchController,
-        googleAPIKey: dotenv.env['GOOGLE_MAP_API_KEY']!, showError: false,
+        googleAPIKey: envConsts().GOOGLE_MAP_API_KEY, showError: false,
 
         inputDecoration: InputDecoration(
           contentPadding:
@@ -746,10 +752,15 @@ class _MessagingScreenState extends State<MessagingScreen> {
               ),
               Container(
                 padding: const EdgeInsets.only(bottom: 60),
-                child: SfPdfViewer.file(
-                  File(filePicked!.paths.first!),
-                  key: _pdfViewerKey,
-                ),
+                child: kIsWeb
+                    ? SfPdfViewer.memory(
+                        imageFile.files.first.bytes!,
+                        key: _pdfViewerKey,
+                      )
+                    : SfPdfViewer.file(
+                        File(filePicked!.paths.first!),
+                        key: _pdfViewerKey,
+                      ),
               ),
               Positioned(
                   top: 10,
@@ -789,11 +800,11 @@ class _MessagingScreenState extends State<MessagingScreen> {
   void _showImagePreview(
     BuildContext context,
   ) {
+    const maxKb = 19 * 1024;
+
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        const maxKb = 19 * 1024; // 19mb
-
         return Dialog(
           backgroundColor: Colors.transparent,
           insetPadding: const EdgeInsets.only(bottom: 69),
@@ -815,14 +826,28 @@ class _MessagingScreenState extends State<MessagingScreen> {
                               });
                             },
                             itemBuilder: (context, index) {
-                              return PhotoView(
-                                imageProvider:
-                                    FileImage(File(image[index].path)),
-                                minScale:
-                                    PhotoViewComputedScale.contained * 0.9,
-                                maxScale: PhotoViewComputedScale.covered * 2,
-                                enableRotation: true,
-                              );
+                              return kIsWeb
+                                  ? Container(
+                                      height: 250,
+                                      width: double.infinity,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                      child: Image.network(
+                                        image[currentIndex].path,
+                                        fit: BoxFit.fitWidth,
+                                      ),
+                                    )
+                                  : PhotoView(
+                                      imageProvider:
+                                          FileImage(File(image[index].path)),
+                                      minScale:
+                                          PhotoViewComputedScale.contained *
+                                              0.9,
+                                      maxScale:
+                                          PhotoViewComputedScale.covered * 2,
+                                      enableRotation: true,
+                                    );
                             },
                           )
                         : const Center(
@@ -853,8 +878,8 @@ class _MessagingScreenState extends State<MessagingScreen> {
                       ),
                     ),
                   ),
-                  //size of image
-                  if (image.isNotEmpty)
+                  // //size of image
+                  if (image.isNotEmpty && !kIsWeb)
                     Positioned(
                       top: 20,
                       right: 20,
@@ -874,8 +899,8 @@ class _MessagingScreenState extends State<MessagingScreen> {
                                   1024
                               ? "${(File(image[currentIndex].path).lengthSync() ~/ 1024 / 1024).toStringAsFixed(2)}mb"
                               : "${File(image[currentIndex].path).lengthSync() ~/ 1024}kb",
-                          style: AppStyles.captionBold(
-                              color: ColorConsts.kBodyTextColor),
+                          style:
+                              AppStyles.h10(color: ColorConsts.kBodyTextColor),
                         ),
                       ),
                     ),
@@ -916,10 +941,15 @@ class _MessagingScreenState extends State<MessagingScreen> {
                                   child: ClipRRect(
                                     borderRadius: BorderRadius.circular(
                                         AlignmentConstants.borderRadius),
-                                    child: Image.file(
-                                      File(image[index].path),
-                                      fit: BoxFit.cover,
-                                    ),
+                                    child: kIsWeb
+                                        ? Image.network(
+                                            image[index].path,
+                                            fit: BoxFit.cover,
+                                          )
+                                        : Image.file(
+                                            File(image[index].path),
+                                            fit: BoxFit.cover,
+                                          ),
                                   ),
                                 ),
                                 if (currentIndex == index)
@@ -993,7 +1023,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
           const SizedBox(
               width: 8.0), // Adds some space between the avatar and the name
           Text(widget.name!,
-              style: AppStyles.captionBold(color: ColorConsts.kBodyTextColor)),
+              style: AppStyles.h10(color: ColorConsts.kBodyTextColor)),
         ],
       ),
     );
@@ -1007,7 +1037,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
           await messagingController.sendImage(image, widget.chatId, context);
         } else if (type == "doc") {
           await messagingController.sendFile(
-              filePicked!.paths.first!, widget.chatId, context);
+              filePicked!, widget.chatId, context);
         } else if (type == "location") {
           final message = Message(
             message: "${myLocation!.latitude},${myLocation!.longitude}",

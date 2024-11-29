@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -13,24 +14,25 @@ import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/settings/profile/widgets/cover_image.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
-import 'package:nyoko/settings/profile/widgets/profilepic.dart';
+import 'package:nyoko/settings/profile/widgets/profilewidgets.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class EditProfile extends StatelessWidget {
   final ScrollController _scrollController = ScrollController();
+  Function? onPressed;
 
-  EditProfile({
-    super.key,
-  });
+  EditProfile({super.key, this.onPressed});
 
   @override
   Widget build(BuildContext context) {
     ProfileController profileController = Get.find();
+
     return GestureDetector(
         onTap: (() => FocusScope.of(context).unfocus()),
         child: SingleChildScrollView(
+          reverse: true,
           controller: _scrollController,
           physics: const AlwaysScrollableScrollPhysics(),
           child: Obx(() => Column(
@@ -56,8 +58,9 @@ class EditProfile extends StatelessWidget {
                     children: [
                       textfieldHeading('Profile Photo', true),
                       TextButton(
-                        onPressed: () =>
-                            profileController.uploadProfileImage(context),
+                        onPressed: () => profileController.uploadProfileImage(
+                          context,
+                        ),
                         child: const Text(
                           'Edit Photo',
                           style: TextStyle(
@@ -74,7 +77,7 @@ class EditProfile extends StatelessWidget {
                   profileController.profile.value.profileImage == null ||
                           profileController.profile.value.profileImage == ''
                       ? defaultUserIcon(size: 50)
-                      : profilePic(
+                      : ProfileWidgets().profilePic(
                           url: profileController.profile.value.profileImage ??
                               '',
                         ),
@@ -86,8 +89,9 @@ class EditProfile extends StatelessWidget {
                     children: [
                       textfieldHeading('Cover Photo', true),
                       TextButton(
-                        onPressed: () =>
-                            profileController.uploadCoverPhoto(context),
+                        onPressed: () => profileController.uploadCoverPhoto(
+                          context,
+                        ),
                         child: const Text(
                           'Edit Photo',
                           style: TextStyle(
@@ -98,12 +102,8 @@ class EditProfile extends StatelessWidget {
                       ),
                     ],
                   ),
-                  profileController.profile.value.coverImage == null ||
-                          profileController.profile.value.coverImage == ''
-                      ? defaultImagePlaceholder(height: 150)
-                      : coverPic(
-                          url:
-                              profileController.profile.value.coverImage ?? ''),
+                  ProfileWidgets().coverPic(
+                      url: profileController.profile.value.coverImage ?? ''),
                   const SizedBox(
                     height: 20,
                   ),
@@ -117,6 +117,7 @@ class EditProfile extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           inputField(
+                              context: context,
                               title: "First Name",
                               showCounter: true,
                               controller: profileController.firstName,
@@ -129,6 +130,7 @@ class EditProfile extends StatelessWidget {
                             height: 10,
                           ),
                           inputField(
+                              context: context,
                               title: "Last Name",
                               controller: profileController.lastName,
                               showCounter: true,
@@ -212,6 +214,7 @@ class EditProfile extends StatelessWidget {
                           ),
                           //home town
                           inputField(
+                              context: context,
                               showCounter: true,
                               title: 'Home Address',
                               controller: profileController.homeAdress,
@@ -226,7 +229,6 @@ class EditProfile extends StatelessWidget {
 
                           //dob
                           GestureDetector(
-                            // Inside the GestureDetector for Date of Birth
                             onTap: () async {
                               final DateTime? picked = await showDatePicker(
                                   builder: (context, child) {
@@ -254,8 +256,8 @@ class EditProfile extends StatelessWidget {
                                 profileController.selectedDate = picked;
                               }
                             },
-
                             child: inputField(
+                                context: context,
                                 title: "Date of Birth",
                                 controller:
                                     profileController.dobController.value,
@@ -271,6 +273,7 @@ class EditProfile extends StatelessWidget {
                           ),
                           //phone
                           inputField(
+                              context: context,
                               title: "Phone Number",
                               maxLength: 15,
                               controller: profileController.phoneController,
@@ -280,6 +283,7 @@ class EditProfile extends StatelessWidget {
                               required: false),
 
                           inputField(
+                              context: context,
                               title: "Preferred Languages",
                               controller: profileController.languageController,
                               inputType: TextInputType.text,
@@ -302,13 +306,14 @@ class EditProfile extends StatelessWidget {
                               required: true,
                               validator: Validators.bioValidation),
 
-                          if (ProfileController().isVerifiedPhotographer)
+                          if (AuthController().isVerifiedPhotographer)
                             Column(
                               children: [
                                 const SizedBox(
                                   height: 20,
                                 ),
                                 inputField(
+                                    context: context,
                                     title: "Camera",
                                     controller:
                                         profileController.cameraController,
@@ -318,6 +323,7 @@ class EditProfile extends StatelessWidget {
                                     validator: Validators.cameraValidation,
                                     required: false),
                                 inputField(
+                                    context: context,
                                     title: "Other Equipment",
                                     controller: profileController
                                         .otherEquipmentController,
@@ -335,9 +341,13 @@ class EditProfile extends StatelessWidget {
                             width: double.infinity,
                             height: 46,
                             child: ElevatedButton(
-                              onPressed: () {
+                              onPressed: () async {
                                 _scrollToTop();
-                                profileController.editProfile(context);
+                                bool temp = await profileController
+                                    .editProfile(context);
+                                if (temp == true) {
+                                  onPressed!();
+                                }
                               },
                               style: ElevatedButton.styleFrom(
                                 backgroundColor:
@@ -381,57 +391,61 @@ class EditProfile extends StatelessWidget {
 
 Future<bool?> checkForPermissions(context) async {
   // Check if permission to access gallery is granted
-  PermissionStatus status = await Permission.photos.request();
-  print(status);
-  if (status.isGranted || status.isLimited) {
-    // Permission is granted, proceed with picking image
+  if (kIsWeb) {
     return true;
-  } else if (status.isDenied ||
-      status.isPermanentlyDenied ||
-      status.isRestricted) {
-    if (Platform.isIOS) {
-      showCupertinoModalPopup<void>(
-        context: context,
-        builder: (BuildContext context) => CupertinoAlertDialog(
-          content: const Text(
-            "Nyoko doesn't have access to your photos or videos. To enable access, tap Settings and turn on Photos.",
-            style: TextStyle(
-                fontSize: 14,
-                fontFamily: kFontFamily,
-                fontWeight: FontWeight.w500),
-          ),
-          actions: <CupertinoDialogAction>[
-            CupertinoDialogAction(
-              /// This parameter indicates this action is the default,
-              /// and turns the action's text to bold text.
-              isDestructiveAction: true,
-              onPressed: () {
-                Navigator.pop(context);
-              },
-              child: const Text(
-                'Cancel',
-              ),
-            ),
-            CupertinoDialogAction(
-              textStyle: const TextStyle(
-                color: Colors.blue,
-              ),
-              isDestructiveAction: true,
-              onPressed: () {
-                openAppSettings();
-              },
-              child: const Text(
-                'Settings',
-              ),
-            ),
-          ],
-        ),
-      );
-    } else {
-      return true;
-    }
   } else {
-    await Permission.photos.request();
+    PermissionStatus status = await Permission.photos.request();
+
+    if (status.isGranted || status.isLimited) {
+      // Permission is granted, proceed with picking image
+      return true;
+    } else if (status.isDenied ||
+        status.isPermanentlyDenied ||
+        status.isRestricted) {
+      if (Platform.isIOS) {
+        showCupertinoModalPopup<void>(
+          context: context,
+          builder: (BuildContext context) => CupertinoAlertDialog(
+            content: const Text(
+              "Nyoko doesn't have access to your photos or videos. To enable access, tap Settings and turn on Photos.",
+              style: TextStyle(
+                  fontSize: 14,
+                  fontFamily: kFontFamily,
+                  fontWeight: FontWeight.w500),
+            ),
+            actions: <CupertinoDialogAction>[
+              CupertinoDialogAction(
+                /// This parameter indicates this action is the default,
+                /// and turns the action's text to bold text.
+                isDestructiveAction: true,
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child: const Text(
+                  'Cancel',
+                ),
+              ),
+              CupertinoDialogAction(
+                textStyle: const TextStyle(
+                  color: Colors.blue,
+                ),
+                isDestructiveAction: true,
+                onPressed: () {
+                  openAppSettings();
+                },
+                child: const Text(
+                  'Settings',
+                ),
+              ),
+            ],
+          ),
+        );
+      } else {
+        return true;
+      }
+    } else {
+      await Permission.photos.request();
+    }
+    return null;
   }
-  return null;
 }
