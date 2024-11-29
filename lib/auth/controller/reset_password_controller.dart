@@ -94,7 +94,9 @@ class ResetPasswordController extends GetxController {
     EasyLoading.show(status: LoadingMessage.inProgress);
     FocusScope.of(context).unfocus();
     ScreenArguments args = ScreenArguments(
-      onBack: () {},
+      onBack: () {
+        GoRouter.of(context).go(AppRoutes.initialRoute);
+      },
       title: MessageText.resetPasswordLinkSent,
       message: MessageText.resetPasswordLinkSentBody,
       message2: null,

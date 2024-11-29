@@ -81,6 +81,11 @@ class BecomePhotographerController extends GetxController {
 
             if (status == "success") {
               portfolio.value = result.files.single.path!;
+              profileController.profile.update((val) {
+                if (val != null) {
+                  val.pdfAttached = true;
+                }
+              });
             } else {}
           }
         } else {

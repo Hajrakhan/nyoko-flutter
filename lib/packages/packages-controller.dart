@@ -225,8 +225,6 @@ class PackagesController extends GetxController {
         status = await Bookings().updateBookingItem(bookingItem, null);
       }
 
-      EasyLoading.dismiss();
-
       if (status == 200) {
         await getPackages();
         isLoading.value = false;
@@ -240,12 +238,14 @@ class PackagesController extends GetxController {
           profileController.getFullProfile();
 
           dashboardController.getDashboardData();
-
+          EasyLoading.dismiss();
           Navigator.of(context).pop();
           Navigator.of(context).pop();
         }
         return true;
       }
+      EasyLoading.dismiss();
+
       if (status == 400) {
         EasyLoading.dismiss();
         isLoading.value = false;
@@ -397,8 +397,6 @@ class PackagesController extends GetxController {
           status = await Bookings().createnewBookingItem(bookingItem, null);
         }
 
-        EasyLoading.dismiss();
-
         if (status == 201) {
           getPackages();
           error.value = 'Package created successfully';
@@ -410,10 +408,12 @@ class PackagesController extends GetxController {
           if (pop == true) {
             profileController.getFullProfile();
             dashboardController.getDashboardData();
+            EasyLoading.dismiss();
             Navigator.of(context).pop();
           }
           return true;
         }
+        EasyLoading.dismiss();
         if (status == 400) {
           error.value = 'Try again later';
           isError.value = true;
