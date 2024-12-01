@@ -8,12 +8,14 @@ import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/settings/account_settings/blocked_model.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/user.dart';
-import 'package:nyoko/search/controller/home_controller.dart';
+import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class AccountController extends GetxController {
+  RxInt isSelected = 0.obs;
   RxBool showPassword = false.obs;
   RxBool showPassword1 = false.obs;
   RxBool showPassword2 = false.obs;
@@ -37,7 +39,7 @@ class AccountController extends GetxController {
   RxBool isLoading = false.obs;
   RxList<BlockedModel> blockedUsers = <BlockedModel>[].obs;
 
-  bool isPhotographer(context) => ProfileController().isVerifiedPhotographer;
+  bool isPhotographer(context) => AuthController().isVerifiedPhotographer;
 
   onIconClick() {
     isError.value = false;
@@ -57,9 +59,9 @@ class AccountController extends GetxController {
     showPassword2.value = !showPassword2.value;
   }
 
-  onChangeEmail(context) {
+  onChangeEmail(context, isWeb) {
     error.value = "";
-    FocusScope.of(context).unfocus();
+    if (!isWeb) FocusScope.of(context).unfocus();
 
     if (passwordController.text.isNotEmpty &&
         newEmailController.text.isNotEmpty &&
@@ -98,8 +100,8 @@ class AccountController extends GetxController {
     }
   }
 
-  onChangePassword(context) {
-    FocusScope.of(context).unfocus();
+  onChangePassword(context, isWeb) {
+    if (!isWeb) FocusScope.of(context).unfocus();
 
     error.value = "";
     if (newPasswordController.text.isNotEmpty &&
@@ -192,9 +194,11 @@ class AccountController extends GetxController {
     }
   }
 
-  onCancel(context) {
-    emptyAllFields();
-    FocusScope.of(context).unfocus();
+  onCancel(context, isWeb) {
+    if (!isWeb) {
+      emptyAllFields();
+      FocusScope.of(context).unfocus();
+    }
     Navigator.of(context).pop();
   }
 
@@ -204,6 +208,16 @@ class AccountController extends GetxController {
     repatEmailController.text = "";
     confirmPasswordController.text = "";
     newPasswordController.text = "";
+  }
+
+  restartController() {
+    emptyAllFields();
+    usernameController.text = "";
+    error.value = "";
+    isError.value = false;
+    showPassword = false.obs;
+    showPassword1 = false.obs;
+    showPassword2 = false.obs;
   }
 
   @override
@@ -221,20 +235,23 @@ class AccountController extends GetxController {
   }
 
   unBlockAccount(int userId, index, context) async {
+    EasyLoading.show(status: "Loading");
     await UserData().unblockUser(userId).then((value) async {
       if (value == 200) {
-        error.value = "The user has been unblocked";
-        isError.value = false;
-        await Future.delayed(const Duration(seconds: 3));
-        error.value = "";
-
         HomeController homeController = Get.find();
         homeController.pagingController1.value.refresh();
 
         blockedUsers.removeAt(index);
         print(blockedUsers.length);
         blockedUsers.refresh();
+        EasyLoading.dismiss();
+        error.value = "The user has been unblocked";
+        isError.value = false;
+        await Future.delayed(const Duration(seconds: 3));
+        error.value = "";
       } else {
+        EasyLoading.dismiss();
+
         error.value = "Failed to unblock user. Try again later";
       }
     });

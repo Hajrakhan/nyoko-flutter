@@ -1,0 +1,121 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/backend/bookings.dart';
+import 'package:nyoko/backend/search.dart';
+import 'package:nyoko/backend/user.dart';
+import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
+import 'package:nyoko/models/bookmark.dart';
+import 'package:nyoko/models/user.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
+import 'package:nyoko/homescreen/models/searchedUser.dart';
+import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
+
+class HomeController extends GetxController {
+  int pageSize = 5;
+
+  Rx<PagingController<int, SearchedUserModel>> pagingController1 =
+      Rx(PagingController(firstPageKey: 0));
+  late TabController tabController;
+  List<SearchedUserModel>? allSearchedUsers;
+  RxList<BookmarkedUserModel> bookmarkedUsers = <BookmarkedUserModel>[].obs;
+  RxBool isLoading = false.obs;
+  RxList<BookingCatagory> catagories = <BookingCatagory>[].obs;
+
+  Future<bool?>? bookmarkUser(photographerId) async {
+    int? response = await UserData().bookmarkUser(photographerId);
+
+    if (response == 200) {
+      return true;
+    }
+    return null;
+  }
+
+  @override
+  void onInit() {
+    print('here');
+    getAllCatagories();
+    pagingController1.value.addPageRequestListener((pageKey) {
+      getPaginatedPhotographers(
+        pageKey,
+      );
+    });
+    super.onInit();
+  }
+
+  void reinitializePagingController() {
+    pagingController1.value.itemList = null;
+    pagingController1.value.dispose();
+    getAllCatagories();
+
+    pagingController1.value = PagingController(firstPageKey: 0);
+    pagingController1.value.addPageRequestListener((pageKey) {
+      getPaginatedPhotographers(
+        pageKey,
+      );
+    });
+  }
+
+  getAllCatagories() async {
+    catagories.value = await Bookings().getCatagories();
+
+    catagories.refresh();
+  }
+
+  Future<void> getPaginatedPhotographers(int pageKey) async {
+    try {
+      List<SearchedUserModel> newItems = await SearchData()
+          .searchUser('Qatar', pageKey: pageKey, pageSize: pageSize);
+      List<SearchedUserModel> filteredNewItems = newItems;
+      if (pagingController1.value.itemList != null) {
+        filteredNewItems = newItems.where((newItem) {
+          return !pagingController1.value.itemList!.any((currentItem) =>
+              currentItem.photographer!.id == newItem.photographer!.id);
+        }).toList();
+      } else {
+        filteredNewItems = newItems;
+      }
+
+      final isLastPage = filteredNewItems.length < pageSize;
+      if (isLastPage) {
+        pagingController1.value.appendLastPage(filteredNewItems);
+      } else {
+        final nextPageKey = pageKey + filteredNewItems.length;
+        pagingController1.value.appendPage(filteredNewItems, nextPageKey);
+      }
+    } catch (error) {
+      pagingController1.value.error = error;
+    }
+  }
+
+  openPhotographerProfile(context, id, bool? isWeb) {
+    if (isWeb == true) {
+      GoRouter.of(context).go('/photographer-Profile/${id}/${false}');
+    } else {
+      PersistentNavBarNavigator.pushNewScreenWithRouteSettings(
+        context,
+        screen: PhotographerProfile(
+          fromChat: false,
+          id: id,
+        ),
+        settings:
+            const RouteSettings(name: AppRoutes.photographerProfileScreen),
+      );
+    }
+  }
+
+  getBookMarkedPhotographers() async {
+    isLoading.value = true;
+    bookmarkedUsers.value = await UserData().getBookmarkUser();
+    isLoading.value = false;
+  }
+
+  //get searched photographers bu username retern usermodel list
+  Future<List<UserModel>> getPhotographerByUsername(String search) async {
+    List<UserModel> searched =
+        await SearchData().searchPhotographerUsername(search);
+    return searched;
+  }
+}

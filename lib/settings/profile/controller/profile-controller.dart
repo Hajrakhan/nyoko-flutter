@@ -1,5 +1,7 @@
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:localstorage/localstorage.dart';
@@ -9,6 +11,7 @@ import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/transactions.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
+
 import 'package:nyoko/models/currency.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/profile.dart';
@@ -16,6 +19,7 @@ import 'package:nyoko/models/transection.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class ProfileController extends GetxController {
   var formKey = GlobalKey<FormState>();
@@ -27,7 +31,6 @@ class ProfileController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isProfileLoadin = false.obs;
   RxString error = "".obs;
-  GlobalKey<ContainedTabBarViewState> key = GlobalKey();
 
   RxBool isError = false.obs;
   Rx<TransactionModel> transactions = TransactionModel().obs;
@@ -38,7 +41,11 @@ class ProfileController extends GetxController {
   RxString gender = "".obs;
   TextEditingController homeAdress = TextEditingController();
   Rx<TextEditingController> dobController = TextEditingController().obs;
-  Rx<DateTime> initialValue = DateTime((DateTime.now().year - 18)).obs;
+  Rx<DateTime> initialValue = DateTime(
+    DateTime.now().year - 18,
+    DateTime.now().month,
+    DateTime.now().day,
+  ).obs;
   TextEditingController phoneController = TextEditingController();
   TextEditingController languageController = TextEditingController();
   TextEditingController bioController = TextEditingController();
@@ -64,19 +71,6 @@ class ProfileController extends GetxController {
     isProfileLoadin.value = false;
   }
 
-  bool get isVerifiedPhotographer {
-    LocalStorage storage = LocalStorage('nyoko');
-    if (storage.getItem('data_verified') != null) {
-      if (storage.getItem('data_verified') &&
-          storage.getItem('role') == 'photographer') {
-        return true;
-      }
-
-      return false;
-    }
-    return false;
-  }
-
   getFullProfile() async {
     isLoading.value = true;
     await getProfile();
@@ -86,8 +80,8 @@ class ProfileController extends GetxController {
         .then((value) => {
               photographerProfile.value = value,
             });
-    if (isVerifiedPhotographer == true) {
-      await getPortfolio();
+    if (AuthController().isVerifiedPhotographer == true) {
+      await portfolioController.getPortfolioBe();
     }
     isLoading.value = false;
   }
@@ -96,11 +90,9 @@ class ProfileController extends GetxController {
     isLoading.value = true;
     await getProfile();
 
-    await getPortfolio();
+    await portfolioController.getPortfolioBe();
     isLoading.value = false;
   }
-
-  getPortfolio() => portfolioController.getPortfolioBe();
 
   get portflio => portfolioController.portfolio;
 
@@ -170,9 +162,6 @@ class ProfileController extends GetxController {
           error.value = "Your profile has been updated successfully";
           isError.value = false;
           getProfile();
-          if (goBackToFirstTab) {
-            key.currentState!.previous();
-          }
           return true;
 
           //alert
@@ -224,6 +213,11 @@ class ProfileController extends GetxController {
           storage.setItem('currency', currency.value);
           isError.value = false;
           error.value = 'Currency updated successfully';
+
+          Future.delayed(const Duration(seconds: 3), () {
+            error.value = "";
+            isError.value = false;
+          });
           EasyLoading.dismiss();
         } else {
           isError.value = false;
@@ -253,26 +247,29 @@ class ProfileController extends GetxController {
   }
 
   uploadCoverPhoto(context) async {
-    bool? temp = await checkForPermissions(context);
+    bool? temp = kIsWeb ? true : await checkForPermissions(context);
     if (temp == true) {
-      await pickImage().then((value) {
+      await pickImage().then((value) async {
         if (value != null) {
           EasyLoading.show(status: 'Uploading');
-          Profile.updateCoverPhoto(value.path).then((value) async => {
-                if (value == 200)
-                  {
-                    getProfile(),
-                    EasyLoading.dismiss(),
-                    error.value = "Cover photo updated successfuly",
-                    isError.value = false
-                  }
-                else
-                  {
-                    EasyLoading.dismiss(),
-                    error.value = "Failed to update cover photo. Try again",
-                    isError.value = true
-                  }
-              });
+          int status;
+          if (kIsWeb) {
+            Uint8List imageBytes = await value.readAsBytes();
+
+            status = await Profile.updateCoverImageWeb(imageBytes);
+          } else {
+            status = await Profile.updateCoverPhoto(value.path);
+          }
+          if (status == 200) {
+            getProfile();
+            EasyLoading.dismiss();
+            error.value = "Cover photo updated successfuly";
+            isError.value = false;
+          } else {
+            EasyLoading.dismiss();
+            error.value = "Failed to update cover photo. Try again";
+            isError.value = true;
+          }
         }
       }).onError((err, stackTrace) {
         EasyLoading.dismiss();
@@ -297,32 +294,43 @@ class ProfileController extends GetxController {
     return false;
   }
 
-  uploadProfileImage(context) async {
-    bool? temp = await checkForPermissions(context);
+  uploadProfileImage(
+    context,
+  ) async {
+    bool? temp;
+    temp = !kIsWeb ? await checkForPermissions(context) : temp = true;
     if (temp == true) {
       await pickImage(
         maxSizeMB: 10,
         maxWidth: 600,
         maxHeight: 600,
         imageQuality: 80,
-      ).then((value) {
+      ).then((value) async {
         if (value != null) {
           EasyLoading.show(status: 'Uploading');
-          Profile.updateProfileImage(value.path).then((value) => {
-                if (value == 200)
-                  {
-                    getProfile(),
-                    EasyLoading.dismiss(),
-                    error.value = "Profile photo updated successfully",
-                    isError.value = false
-                  }
-                else
-                  {
-                    EasyLoading.dismiss(),
-                    error.value = "Failed to update profile photo. Try again",
-                    isError.value = true
-                  }
-              });
+
+          int status;
+          if (kIsWeb) {
+            Uint8List imageBytes = await value.readAsBytes();
+
+            status = await Profile.updateProfileImageWeb(imageBytes);
+          } else {
+            status = await Profile.updateProfileImage(value.path);
+          }
+          Future.delayed(const Duration(seconds: 4), () {
+            error.value = "";
+            isError.value = false;
+          });
+          if (status == 200) {
+            getProfile();
+            EasyLoading.dismiss();
+            error.value = "Profile photo updated successfully";
+            isError.value = false;
+          } else {
+            EasyLoading.dismiss();
+            error.value = "Failed to update profile photo. Try again";
+            isError.value = true;
+          }
         }
       }).onError((err, stackTrace) {
         EasyLoading.dismiss();

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/common.dart';
@@ -11,19 +12,19 @@ import 'package:nyoko/notifications/widgets/image_tile.dart';
 import 'package:nyoko/notifications/widgets/map_tile.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
-Widget showMessages(
-    int chatId, MessagingController messagingController, String name) {
+Widget showMessages(int chatId, MessagingController messagingController,
+    String name, bool isWeb, ScrollController scrollController) {
   return PagedListView<int, Message>(
+    scrollController: scrollController,
     pagingController: messagingController.messagesPagingController.value,
     reverse: true,
     restorationId: "messages",
     builderDelegate: PagedChildBuilderDelegate<Message>(
       //loading initial
       firstPageProgressIndicatorBuilder: (context) => Scaffold(
-        body: Center(
-          child: shimmerMessages,
-        ),
+        body: Center(child: shimmerMessages(isWeb)),
       ),
       noItemsFoundIndicatorBuilder: (context) => Center(child: Container()),
       itemBuilder: (context, message, index) {
@@ -38,7 +39,7 @@ Widget showMessages(
           );
         } else if (messageTypeBookings.contains(message.type)) {
           return BookingTile(
-            price: ProfileController().isVerifiedPhotographer
+            price: AuthController().isVerifiedPhotographer
                 ? message.bookingModel!.photographerCurrencyPrice!.toString()
                 : message.bookingModel!.userCurrencyPrice!.toString(),
             index: index,
@@ -46,6 +47,7 @@ Widget showMessages(
             type: message.type!,
             name: name,
             chatId: message.chatId!,
+            isWeb: isWeb,
             isMe: ProfileController()
                 .isMe(null, username: message.userId?.username),
             booking: message.bookingModel,
@@ -71,8 +73,19 @@ Widget showMessages(
             isMe: ProfileController()
                 .isMe(null, username: message.userId?.username),
           );
+        } else if (message.type == "pdf") {
+          return ImageTile(
+            index: index,
+            messageId: message.id,
+            type: "pdf",
+            name: name,
+            chatId: message.chatId!,
+            isMe: ProfileController()
+                .isMe(null, username: message.userId?.username),
+          );
         } else {
           return MapTile(
+            isWeb: isWeb,
             cameraPosition: CameraPosition(
               target: message.latlng!,
               zoom: 16,

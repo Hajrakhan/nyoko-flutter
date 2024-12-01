@@ -9,7 +9,7 @@ import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart'
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/not_found.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/request_card.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class BookingCradsList extends StatelessWidget {
@@ -101,9 +101,9 @@ class BookingCradsList extends StatelessWidget {
             if (index == 0) {
               return heading(bookings.length, typeText);
             }
-            return RequestCard(
+            return RequestCard().view(
               booking: bookings[index - 1],
-              key: ValueKey(bookings[index - 1].id),
+              context: context,
               name: getname(bookings[index - 1]),
               location: getLocation(bookings[index - 1]),
               totalPrices: '${bookings[index - 1].priceindigit}',
@@ -115,7 +115,7 @@ class BookingCradsList extends StatelessWidget {
                   .format(bookings[index - 1].startDate!),
               message: bookings[index - 1].about!,
               price: bookings[index - 1].price ?? "",
-              isPhotographer: ProfileController().isVerifiedPhotographer,
+              isPhotographer: AuthController().isVerifiedPhotographer,
               status: bookings[index - 1].bookingStatus?.name,
               bookingItem: bookings[index - 1].bookingItemId,
             );
@@ -133,10 +133,10 @@ Widget heading(int length, title) => Padding(
         children: [
           Text(
             '($length)',
-            style: AppStyles.captionSemiBold(
+            style: AppStyles.h10SemiBold(
                 color: ColorConsts.kHeadingsAndLogosColor),
           ),
-          Text(title, style: AppStyles.captionSemiBold()),
+          Text(title, style: AppStyles.h10SemiBold()),
         ],
       ),
     );

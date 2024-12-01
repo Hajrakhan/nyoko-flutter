@@ -6,13 +6,15 @@ import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/consts/env_file.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
+import 'package:nyoko/packages/widgets/reused-widgets.dart';
 import 'package:photo_view/photo_view.dart';
 
 import '../../Utils/consts/color_consts.dart';
+import '../../persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 class ViewPackage extends StatelessWidget {
   //get package as argument
@@ -21,14 +23,12 @@ class ViewPackage extends StatelessWidget {
   PackagesController packagesController = Get.find();
 
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-  final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
+  final places = FlutterGooglePlacesSdk(envConsts().GOOGLE_MAP_API_KEY);
   Future<FindAutocompletePredictionsResponse> predictions =
       Future.value(const FindAutocompletePredictionsResponse([]));
   int currentIndex = 0;
   @override
   Widget build(BuildContext context) {
-    // packagesController.location.value =
-    //     packagesController.packages[index].location!;
     return SafeArea(
       child: Scaffold(
           extendBodyBehindAppBar: true,
@@ -42,18 +42,7 @@ class ViewPackage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  //cover image 30 percent of screen
-                  Hero(
-                    tag:
-                        'packageImage${packagesController.packages[index].bookingItem?.coverImage}',
-                    child: imageLoader(
-                      packagesController
-                              .packages[index].bookingItem?.coverImage ??
-                          "",
-                      height: MediaQuery.of(context).size.height * 0.4,
-                      borderRadius: [10, 10, 0, 0],
-                    ),
-                  ),
+                  PackagesWidgets.coverImage(index),
                   const SizedBox(
                     height: 30,
                   ),
@@ -147,7 +136,7 @@ class ViewPackage extends StatelessWidget {
 
                                     PersistentNavBarNavigator.pushNewScreen(
                                         context,
-                                        screen: EditPkgWidget(index: index));
+                                        screen: EditPkgApp(index: index));
                                   }
                                 },
                                 itemBuilder: (BuildContext context) =>
@@ -182,7 +171,7 @@ class ViewPackage extends StatelessWidget {
                                     height: 30,
                                   ),
                                   Text('Portfolio Images',
-                                      style: AppStyles.mediumBoldBody()),
+                                      style: AppStyles.mediumSemiBoldBody()),
                                   const SizedBox(
                                       height:
                                           AlignmentConstants.spaceBetweenCards +
@@ -242,12 +231,13 @@ class ViewPackage extends StatelessWidget {
                                     );
                                   }),
                                 ]),
+
                           const SizedBox(
                             height: 30,
                           ),
                           //heading for package details
                           Text('Package Details',
-                              style: AppStyles.mediumBoldBody()),
+                              style: AppStyles.mediumSemiBoldBody()),
 
                           const SizedBox(
                             height: AlignmentConstants.spaceBetweenCards,
@@ -260,7 +250,7 @@ class ViewPackage extends StatelessWidget {
                           const SizedBox(
                             height: AlignmentConstants.spaceBetweenCards,
                           ),
-                          Text('Price', style: AppStyles.mediumBoldBody()),
+                          Text('Price', style: AppStyles.mediumSemiBoldBody()),
                           const SizedBox(
                             height: AlignmentConstants.spaceBetweenCards,
                           ),
@@ -281,201 +271,8 @@ class ViewPackage extends StatelessWidget {
                                         MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text('Location',
-                                          style: AppStyles.mediumBoldBody()),
-                                      //add location button
-                                      InkWell(
-                                        onTap: () {
-                                          showModalBottomSheet(
-                                            isScrollControlled: true,
-                                            showDragHandle: true,
-                                            useSafeArea: true,
-                                            context: context,
-                                            shape: const RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.only(
-                                                topLeft: Radius.circular(10),
-                                                topRight: Radius.circular(10),
-                                              ),
-                                            ),
-                                            backgroundColor:
-                                                ColorConsts.kBackgroundColor,
-                                            builder: (BuildContext context) =>
-                                                Container(
-                                              padding: const EdgeInsets.all(10),
-                                              child: SizedBox(
-                                                height: MediaQuery.of(context)
-                                                        .size
-                                                        .height *
-                                                    0.6,
-                                                child: Column(
-                                                  mainAxisSize:
-                                                      MainAxisSize.min,
-                                                  children: [
-                                                    //heading
-                                                    const Text(
-                                                      'Choose Location',
-                                                      style: TextStyle(
-                                                        fontSize: 18,
-                                                        fontWeight:
-                                                            FontWeight.w600,
-                                                        fontFamily: kFontFamily,
-                                                        color: ColorConsts
-                                                            .kHeadingsAndLogosColor,
-                                                      ),
-                                                    ),
-                                                    const SizedBox(
-                                                      height: 20,
-                                                    ),
-                                                    //form to add location
-                                                    Form(
-                                                      child: Column(
-                                                        children: [
-                                                          TypeAheadField(
-                                                            suggestionsBoxDecoration:
-                                                                SuggestionsBoxDecoration(
-                                                              borderRadius:
-                                                                  BorderRadius.circular(
-                                                                      AlignmentConstants
-                                                                          .borderRadius),
-                                                              color: ColorConsts
-                                                                  .kCardsColor,
-                                                            ),
-                                                            minCharsForSuggestions:
-                                                                3,
-                                                            hideOnEmpty: true,
-                                                            scrollController:
-                                                                ScrollController(),
-                                                            textFieldConfiguration:
-                                                                TextFieldConfiguration(
-                                                              decoration:
-                                                                  InputDecoration(
-                                                                hintText:
-                                                                    'Search Location',
-                                                                fillColor:
-                                                                    ColorConsts
-                                                                        .kCardsColor,
-                                                                filled: true,
-                                                                hintStyle: const TextStyle(
-                                                                    fontSize:
-                                                                        15,
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .w600,
-                                                                    color: ColorConsts
-                                                                        .kBodyTextColor,
-                                                                    fontFamily:
-                                                                        kFontFamily),
-                                                                border:
-                                                                    OutlineInputBorder(
-                                                                  borderRadius:
-                                                                      BorderRadius
-                                                                          .circular(
-                                                                              10),
-                                                                ),
-                                                              ),
-                                                            ),
-                                                            suggestionsCallback:
-                                                                (pattern) async {
-                                                              final response =
-                                                                  await places
-                                                                      .findAutocompletePredictions(
-                                                                          pattern);
-                                                              return response
-                                                                  .predictions;
-                                                            },
-                                                            itemBuilder:
-                                                                (context,
-                                                                    suggestion) {
-                                                              return Container(
-                                                                decoration:
-                                                                    BoxDecoration(
-                                                                  borderRadius:
-                                                                      BorderRadius
-                                                                          .circular(
-                                                                              10),
-                                                                  color: ColorConsts
-                                                                      .kCardsColor,
-                                                                  border: Border.all(
-                                                                      color: ColorConsts
-                                                                          .kCardsColor),
-                                                                ),
-                                                                padding:
-                                                                    const EdgeInsets
-                                                                        .all(
-                                                                        10),
-                                                                margin: const EdgeInsets
-                                                                    .symmetric(
-                                                                    vertical:
-                                                                        3),
-                                                                child: ListTile(
-                                                                  title: Column(
-                                                                    crossAxisAlignment:
-                                                                        CrossAxisAlignment
-                                                                            .start,
-                                                                    children: [
-                                                                      Text(
-                                                                        suggestion
-                                                                            .fullText,
-                                                                        style:
-                                                                            const TextStyle(
-                                                                          color:
-                                                                              ColorConsts.kHeadingsAndLogosColor,
-                                                                          fontWeight:
-                                                                              FontWeight.bold,
-                                                                          fontSize:
-                                                                              16,
-                                                                          letterSpacing:
-                                                                              1,
-                                                                        ),
-                                                                      ),
-                                                                      const Text(
-                                                                        '',
-                                                                        style:
-                                                                            TextStyle(
-                                                                          color:
-                                                                              ColorConsts.kHeadingsAndLogosColor,
-                                                                          fontWeight:
-                                                                              FontWeight.w300,
-                                                                          fontSize:
-                                                                              14,
-                                                                          letterSpacing:
-                                                                              1,
-                                                                        ),
-                                                                      ),
-                                                                    ],
-                                                                  ),
-                                                                ),
-                                                              );
-                                                            },
-                                                            onSuggestionSelected:
-                                                                (suggestion) {
-                                                              packagesController
-                                                                  .onLocationUpdated(
-                                                                      suggestion,
-                                                                      index);
-                                                              Navigator.of(
-                                                                      context)
-                                                                  .pop();
-                                                            },
-                                                          ),
-                                                          const SizedBox(
-                                                            height: 10,
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          );
-                                        },
-                                        child: const Icon(
-                                          Icons.add,
-                                          size: 20,
-                                          color: ColorConsts
-                                              .kHeadingsAndLogosColor,
-                                        ),
-                                      ),
+                                          style:
+                                              AppStyles.mediumSemiBoldBody()),
                                     ],
                                   ),
 

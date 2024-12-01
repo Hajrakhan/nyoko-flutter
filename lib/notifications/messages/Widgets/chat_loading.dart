@@ -1,20 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
-Widget shimmerMessages = ListView.builder(
-  itemCount: 7,
-  itemBuilder: (context, index) {
-    return MessageTileShimmer(isMe: index.isEven);
-  },
-);
+Widget shimmerMessages(isWeb) => ListView.builder(
+      itemCount: 7,
+      itemBuilder: (context, index) {
+        return MessageTileShimmer(
+          isMe: index.isEven,
+          isWeb: isWeb,
+        );
+      },
+    );
 
 class MessageTileShimmer extends StatelessWidget {
   final bool isMe;
+  final bool isWeb;
 
-  const MessageTileShimmer({
-    Key? key,
-    required this.isMe,
-  }) : super(key: key);
+  const MessageTileShimmer({Key? key, required this.isMe, required this.isWeb})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +33,9 @@ class MessageTileShimmer extends StatelessWidget {
             if (!isMe) _buildShimmerCircle(),
             const SizedBox(width: 10),
             Container(
-              width: MediaQuery.of(context).size.width * 0.6,
+              width: isWeb
+                  ? MediaQuery.of(context).size.width * 0.2
+                  : MediaQuery.of(context).size.width * 0.6,
               height: 60,
               decoration: BoxDecoration(
                 color: Colors.white,

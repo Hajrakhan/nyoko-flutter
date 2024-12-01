@@ -1,16 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
+import 'package:nyoko/backend/profile_provider.dart';
+import 'package:nyoko/becomeaph/widgets/become-photo-widgets.dart';
+import 'package:nyoko/dashboard/dashboard-controller.dart';
+import 'package:nyoko/models/checklist.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
-import 'package:nyoko/providers/profile_p.dart';
+import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/settings/profile/profile-screen.dart';
 
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
+
+import '../../Utils/consts/web-styles.dart';
 
 class ChecklistScreen extends StatefulWidget {
   const ChecklistScreen({super.key});
@@ -194,7 +204,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                             packagesController.resetControllers();
                             await PersistentNavBarNavigator.pushNewScreen(
                                 context,
-                                screen: CreatePkgWidget());
+                                screen: CreatePackage());
 
                             setState(() {});
                             Provider.of<ProfileP>(context, listen: false)
@@ -216,46 +226,116 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
           }
         }));
   }
+}
 
-  Widget getFields(
-    String? text,
-    bool? complete,
-  ) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
-      children: [
-        const SizedBox(
-          width: 20,
-        ),
-        complete == true
-            ? SvgPicture.asset(
-                'assets/icons/checkbox.svg',
-                height: 25,
-                width: 27,
-              )
-            : SvgPicture.asset(
-                'assets/icons/checkbox_unchecked.svg',
-                height: 25,
-                width: 27,
-              ),
-        const SizedBox(width: 16),
-        Text(
-          text!,
-          style: const TextStyle(
-              color: ColorConsts.kHeadingsAndLogosColor,
-              fontFamily: kFontFamily,
-              fontWeight: FontWeight.w500,
-              fontSize: 16),
-        ),
-        const Text(
-          ' *',
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.bold,
-            color: Colors.red,
+Widget loading() {
+  return Shimmer.fromColors(
+    baseColor: ColorConsts.kCardsColor, // Light grey
+    highlightColor: ColorConsts.kBodyTextColor, // Light black
+    child: Container(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          const SizedBox(height: 50),
+          // Placeholder Container for PieChart
+          Container(
+            height: 150, // Adjust the height as needed
+            width: double.infinity,
+            color: Colors.grey[300], // Light grey
+          ),
+          const SizedBox(height: 50),
+          // Placeholder Container for Text
+          Container(
+            height: 20, // Adjust the height as needed
+            width: double.infinity,
+            color: Colors.grey[300], // Light grey
+          ),
+          const SizedBox(height: 43),
+          // Rest of your shimmer loading sections...
+        ],
+      ),
+    ),
+  );
+}
+
+Widget getImage(ChecklistModel checklist, height) {
+  return Column(
+    children: [
+      Container(
+        height: height, // Adjust the height as needed
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: checklist!.profileCompletionPercentage == 0
+                ? const AssetImage('assets/charts/checklist_25.png')
+                : checklist!.profileCompletionPercentage == 50
+                    ? const AssetImage('assets/charts/checklist_50.png')
+                    : checklist!.profileCompletionPercentage == 75
+                        ? const AssetImage('assets/charts/checklist_75.png')
+                        : checklist!.profileCompletionPercentage == 100
+                            ? const AssetImage(
+                                'assets/charts/checklist_100.png')
+                            : const AssetImage(
+                                'assets/charts/checklist_25.png'),
+            fit: BoxFit.fitHeight,
           ),
         ),
-      ],
-    );
-  }
+      ),
+      const SizedBox(height: 10),
+      SizedBox(
+        width: 243,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 5),
+              child: Text('0',
+                  style:
+                      AppStyles.h10(color: ColorConsts.kHeadingsAndLogosColor)),
+            ),
+            Text('Complete',
+                style:
+                    AppStyles.h10SemiBold(color: ColorConsts.kBodyTextColor)),
+            Text('100',
+                style:
+                    AppStyles.h10(color: ColorConsts.kHeadingsAndLogosColor)),
+          ],
+        ),
+      ),
+    ],
+  );
+}
+
+Widget getFields(String? text, bool? complete, {isWeb = false}) {
+  return Row(
+    mainAxisAlignment: MainAxisAlignment.start,
+    children: [
+      SizedBox(
+        width: isWeb ? 0 : 20,
+      ),
+      complete == true
+          ? SvgPicture.asset(
+              'assets/icons/checkbox.svg',
+              height: 25,
+              width: 27,
+            )
+          : SvgPicture.asset(
+              'assets/icons/checkbox_unchecked.svg',
+              height: 25,
+              width: 27,
+            ),
+      const SizedBox(width: 16),
+      Text(text!,
+          style: isWeb
+              ? AppStyles.bodyLarge(color: ColorConsts.kHeadingsAndLogosColor)
+              : AppStyles.bodySemiBold(
+                  color: ColorConsts.kHeadingsAndLogosColor,
+                )),
+      Text(' *',
+          style: AppStyles.smallBodySemiBold(
+            ColorConsts.kCancelButtonColor,
+          )),
+    ],
+  );
 }

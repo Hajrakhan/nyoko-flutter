@@ -1,6 +1,6 @@
 class AppString {
   //LOGIN
-  static String appName = 'Nyoko';
+  static String appName = 'NYOKO';
   static String recievedInvite = 'Recieved an invite? ';
   static String signupHere = 'Sign up here';
   static String signInButton = 'Sign in';
@@ -88,4 +88,6 @@ class AppString {
   static const String profile = 'Profile';
   static const String calender = 'Calender';
   static const String bottombarnew = 'bottombarnew';
+
+  static const String dateTimeAndDuration = 'DATE, TIME & DURATION';
 }

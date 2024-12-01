@@ -14,37 +14,21 @@ import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
-// ignore: must_be_immutable
-class RequestCard extends StatelessWidget {
-  final String name;
-  final String location;
-  final String time;
-  final String date;
-  final String message;
-  final String avatar;
-  final String price;
-  final String? totalPrices;
-  final bool isPhotographer;
-  final BookingItemBookingModel? bookingItem;
-  BookingModel? booking;
-  String? status;
-  RequestCard(
-      {super.key,
-      required this.name,
-      required this.location,
-      required this.time,
-      required this.avatar,
-      required this.price,
-      required this.totalPrices,
-      required this.message,
-      required this.date,
-      required this.isPhotographer,
-      this.status = 'Pending',
-      this.bookingItem,
-      this.booking});
-
-  @override
-  Widget build(BuildContext context) {
+class RequestCard {
+  Widget view(
+      {required String name,
+      required String location,
+      required String time,
+      required String date,
+      required String message,
+      required String avatar,
+      required String price,
+      required String? totalPrices,
+      required BuildContext context,
+      required bool isPhotographer,
+      required BookingItemBookingModel? bookingItem,
+      BookingModel? booking,
+      String? status}) {
     return badges.Badge(
       badgeStyle: const badges.BadgeStyle(
         padding: EdgeInsets.all(5),
@@ -54,7 +38,7 @@ class RequestCard extends StatelessWidget {
             BorderRadius.all(Radius.circular(AlignmentConstants.borderRadius)),
       ),
       position: badges.BadgePosition.topEnd(top: 28, end: 15),
-      badgeContent: statusWidget(),
+      badgeContent: statusWidget(status),
       child: Container(
         width: double.infinity,
         margin: const EdgeInsets.symmetric(
@@ -72,17 +56,30 @@ class RequestCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                image(),
+                image(avatar, 25),
                 const SizedBox(
                   width: 10,
                 ),
-                nameAndLocation(name, context)
+                Flexible(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      nameWidget(name),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      locationWidget(location, context,
+                          MediaQuery.of(context).size.width * 0.5)
+                    ],
+                  ),
+                ),
               ],
             ),
             Padding(
                 padding: const EdgeInsets.only(top: 20, bottom: 10),
-                child: bookingMessage()),
-            dateAndTime(),
+                child: bookingMessage(message)),
+            dateAndTime(date, time),
             //Devider
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
@@ -100,6 +97,7 @@ class RequestCard extends StatelessWidget {
                             AlignmentConstants.borderRadius)),
                   ),
                   onPressed: () {
+                    print('idjsndjsjda');
                     Get.delete<BookingDetailController>();
                     Get.delete<PhotovaultController>();
                     BookingDetailController bookingDetailController =
@@ -107,8 +105,7 @@ class RequestCard extends StatelessWidget {
                     bookingDetailController.setSelectedBooking(booking!);
                     PersistentNavBarNavigator.pushNewScreen(context,
                         screen: ViewBookingDetailScreen(
-                            bookingId: (key as ValueKey).value,
-                            onPressed: null));
+                            bookingId: booking.id!, onPressed: null));
                     // await GoRouter.of(context).push(
                     //     '/photoshoot-details/${(key as ValueKey).value}',
                     //     extra: {"app": true});
@@ -135,7 +132,7 @@ class RequestCard extends StatelessWidget {
     );
   }
 
-  Widget dateAndTime() => Row(
+  Widget dateAndTime(String date, String time) => Row(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           const Icon(
@@ -165,99 +162,12 @@ class RequestCard extends StatelessWidget {
         ],
       );
 
-  Widget bookingMessage() => Text(message,
+  Widget bookingMessage(String message) => Text(message,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       style: AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor));
 
-  Widget nameAndLocation(String name, context) {
-    int wordIndex = 0;
-    return Flexible(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 140,
-            padding: const EdgeInsets.only(
-              left: 4,
-            ),
-            child: Text(name.capitalize!,
-                overflow: TextOverflow.ellipsis,
-                maxLines: 2,
-                style: AppStyles.bodySemiBold(
-                    color: ColorConsts.kHeadingsAndLogosColor)),
-          ),
-          const SizedBox(
-            height: 5,
-          ),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Column(
-                children: [
-                  const SizedBox(
-                    height: 2,
-                  ),
-                  Image.asset(
-                    'assets/icons/location.png',
-                    height: 12,
-                  ),
-                ],
-              ),
-              const SizedBox(
-                width: 4,
-              ),
-              SizedBox(
-                width: MediaQuery.of(context).size.width * 0.5,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                        location == "null"
-                            ? 'No Location'
-                            : location.split(' ').map((e) {
-                                if (wordIndex == 2) {
-                                  if (e.length > 2) {
-                                    wordIndex = wordIndex + 1;
-                                    return '\n$e ';
-                                  } else {
-                                    wordIndex = wordIndex + 1;
-                                    return ' $e\n';
-                                  }
-                                } else if (e.length > 3) {
-                                  wordIndex = wordIndex + 1;
-                                  return '$e ';
-                                } else {
-                                  return '$e ';
-                                }
-                              }).join(),
-                        overflow: TextOverflow.ellipsis,
-                        style: AppStyles.smallBody(
-                          ColorConsts.kBodyTextColor,
-                        )),
-                  ],
-                ),
-              ),
-            ],
-          )
-        ],
-      ),
-    );
-  }
-
-  Widget image() => avatar == ''
-      ? defaultUserIcon(size: 25, bgcolor: ColorConsts.kBackgroundColor)
-      : CircleAvatar(
-          radius: 25,
-          backgroundColor: ColorConsts.kCardsColor,
-          child: ClipOval(
-            child: imageLoader(avatar, height: 60, width: 60),
-          ),
-        );
-
-  Widget statusWidget() {
+  Widget statusWidget(status) {
     IconData icon;
     Color color;
     if (status == AppString.pending) {
@@ -291,7 +201,88 @@ class RequestCard extends StatelessWidget {
       const SizedBox(
         width: 2,
       ),
-      Text(status!.toUpperCase(), style: AppStyles.caption(color: color)),
+      Text(status!.toUpperCase(), style: AppStyles.h10(color: color)),
     ]);
+  }
+
+  Widget image(avatar, double radius) => avatar == ''
+      ? defaultUserIcon(size: 25, bgcolor: ColorConsts.kBackgroundColor)
+      : CircleAvatar(
+          radius: 25,
+          backgroundColor: ColorConsts.kCardsColor,
+          child: ClipOval(
+            child: imageLoader(avatar, height: 60, width: 60),
+          ),
+        );
+
+  Widget locationWidget(location, context, width) {
+    int wordIndex = 0;
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: [
+        Column(
+          children: [
+            const SizedBox(
+              height: 2,
+            ),
+            Image.asset(
+              'assets/icons/location.png',
+              height: 12,
+            ),
+          ],
+        ),
+        const SizedBox(
+          width: 4,
+        ),
+        SizedBox(
+          // height: 40,
+          width: width,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                  location == "null" || location == null
+                      ? 'No Location'
+                      : location.split(' ').map((e) {
+                          if (wordIndex == 2) {
+                            if (e.length > 2) {
+                              wordIndex = wordIndex + 1;
+                              return '\n$e ';
+                            } else {
+                              wordIndex = wordIndex + 1;
+                              return ' $e\n';
+                            }
+                          } else if (e.length > 3) {
+                            wordIndex = wordIndex + 1;
+                            return '$e ';
+                          } else {
+                            return '$e ';
+                          }
+                        }).join(),
+                  overflow: TextOverflow.ellipsis,
+                  style: AppStyles.smallBody(
+                    ColorConsts.kBodyTextColor,
+                  )),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget nameWidget(String text) {
+    return Container(
+      width: 200,
+      padding: const EdgeInsets.only(
+        left: 4,
+      ),
+      child: Text(text.capitalize!,
+          overflow: TextOverflow.ellipsis,
+          maxLines: 2,
+          style: AppStyles.bodySemiBold(
+              color: ColorConsts.kHeadingsAndLogosColor)),
+    );
   }
 }

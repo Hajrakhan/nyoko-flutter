@@ -1,9 +1,8 @@
 import 'dart:io';
 import 'dart:ui';
 
-import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:flutter_svg/svg.dart';
@@ -12,27 +11,28 @@ import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/env_file.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
+import 'package:nyoko/becomeaph/become-photo-controller.dart';
+import 'package:nyoko/becomeaph/widgets/add-idcard.dart';
+import 'package:nyoko/becomeaph/widgets/add-package.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/widgets/attach-potfolio.dart';
-import 'package:nyoko/packages/widgets/cover.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
-import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
+import 'package:nyoko/packages/widgets/reused-widgets.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
-import 'package:nyoko/settings/profile/widgets/cover_image.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/profile/widgets/portfolio_element.dart';
 import 'package:nyoko/settings/profile/widgets/portfolio_upload_btton.dart';
-import 'package:nyoko/settings/profile/widgets/profilepic.dart';
+import 'package:nyoko/settings/profile/widgets/profilewidgets.dart';
 import 'package:onboarding/onboarding.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 import 'package:shimmer/shimmer.dart';
 
@@ -47,21 +47,18 @@ class BecomePhotographerScreen extends StatefulWidget {
 
 class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
   ProfileController profileController = Get.find();
+
   PackagesController packagesController = Get.put(PackagesController());
   final ScrollController _scrollController = ScrollController();
   final RegExp urlRegex = RegExp(r'^(?:[a-z]+:)?//', caseSensitive: false);
-
-  @override
-  void initState() {
-    super.initState();
-  }
+  BecomePhotographerController becomephotographerController =
+      Get.put(BecomePhotographerController());
 
   bool profileCompleted = false;
   bool packageAdded = false;
   bool idcardUploaded = false;
 
-  final places = FlutterGooglePlacesSdk(dotenv.env['GOOGLE_MAP_API_KEY']!);
-  String nationalId = '';
+  final places = FlutterGooglePlacesSdk(envConsts().GOOGLE_MAP_API_KEY);
   File? portfolio;
   int currentIndex = 0;
   bool portfolioattached = false;
@@ -69,6 +66,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: kIsWeb ? false : true,
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios),
@@ -128,568 +126,19 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
   PageModel addPackage() {
     return PageModel(
         widget: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: GestureDetector(
-          onTap: (() => FocusScope.of(context).unfocus()),
-          child: SingleChildScrollView(
-            controller: _scrollController,
-            physics: const AlwaysScrollableScrollPhysics(),
-            child: Obx(() => Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    ReusedWidgets.headingWidget('Add a Package'),
-                    const SizedBox(height: 10),
-                    const Text(
-                      'Elevate your presence by adding a package to showcase your profile.',
-                      style: TextStyle(
-                        color: ColorConsts.kBodyTextColor,
-                        fontSize: 14,
-                        fontFamily: kFontFamily,
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
-                    Form(
-                      key: packagesController.formKey,
-                      child: SingleChildScrollView(
-                          child: SingleChildScrollView(
-                        child: Container(
-                          padding: EdgeInsets.only(
-                              bottom: MediaQuery.of(context).viewInsets.bottom),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const SizedBox(height: 10),
-                              packagesController.error.value != ""
-                                  ? Container(
-                                      padding:
-                                          const EdgeInsets.only(bottom: 10),
-                                      child: InfoWidget(
-                                        content: packagesController.error.value,
-                                        type:
-                                            packagesController.isError.value ==
-                                                    true
-                                                ? AppString.error
-                                                : AppString.success,
-                                      ),
-                                    )
-                                  : const SizedBox.shrink(),
-                              const SizedBox(height: 20),
-                              packagesController.selectedImagePath.value == ""
-                                  ? pkgCoverButton(
-                                      context,
-                                      () async {
-                                        bool? temp =
-                                            await checkForPermissions(context);
-                                        if (temp == true) {
-                                          pickImage(
-                                            maxWidth: 1920,
-                                            maxHeight: 1080,
-                                            imageQuality: 80,
-                                          ).then((value) {
-                                            packagesController.selectedImagePath
-                                                .value = value!.path;
-                                          });
-                                        }
-                                      },
-                                    )
-                                  : GestureDetector(
-                                      onTap: () async {
-                                        bool? temp =
-                                            await checkForPermissions(context);
-                                        if (temp == true) {
-                                          pickImage(
-                                            maxWidth: 1920,
-                                            maxHeight: 1080,
-                                            imageQuality: 80,
-                                          ).then((value) {
-                                            packagesController.selectedImagePath
-                                                .value = value!.path;
-                                          });
-                                        }
-                                      },
-                                      child: Stack(children: [
-                                        //math the _selectedImagePath with urlRegEx
-                                        urlRegex.hasMatch(packagesController
-                                                .selectedImagePath.value)
-                                            ? Container(
-                                                height: AlignmentConstants
-                                                    .packageImageHeight,
-                                                width: double.infinity,
-                                                decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          AlignmentConstants
-                                                              .borderRadius),
-                                                  image: DecorationImage(
-                                                    image: NetworkImage(
-                                                      packagesController
-                                                          .selectedImagePath
-                                                          .value,
-                                                    ),
-                                                    fit: BoxFit.cover,
-                                                  ),
-                                                ),
-                                              )
-                                            : Container(
-                                                height: 200,
-                                                width: double.infinity,
-                                                decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          AlignmentConstants
-                                                              .borderRadius),
-                                                  image: DecorationImage(
-                                                    image: FileImage(
-                                                      File(packagesController
-                                                          .selectedImagePath
-                                                          .value),
-                                                    ),
-                                                    fit: BoxFit.cover,
-                                                  ),
-                                                ),
-                                              ),
-                                        Positioned(
-                                          top: 10,
-                                          right: 10,
-                                          child: GestureDetector(
-                                            onTap: () => {
-                                              packagesController
-                                                  .selectedImagePath.value = ""
-                                            },
-                                            child: Container(
-                                              height: 30,
-                                              width: 30,
-                                              decoration: BoxDecoration(
-                                                color: ColorConsts.kCardsColor
-                                                    .withOpacity(0.7),
-                                                borderRadius:
-                                                    BorderRadius.circular(
-                                                        AlignmentConstants
-                                                            .borderRadius),
-                                              ),
-                                              child: const Icon(Icons.delete,
-                                                  color: Colors.red),
-                                            ),
-                                          ),
-                                        ),
-                                      ]),
-                                    ),
-                              const SizedBox(height: 20),
-                              Container(
-                                  width: double.infinity,
-                                  height: 50,
-                                  alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                    color: ColorConsts.kCardsColor,
-                                    borderRadius: BorderRadius.circular(
-                                        AlignmentConstants.borderRadius),
-                                  ),
-                                  child: InkWell(
-                                    onTap: () {
-                                      attachPortfolio(context);
-                                    },
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        const Padding(
-                                          padding: EdgeInsets.only(left: 20),
-                                          child: Text(
-                                            "Attach Portfolio Images",
-                                            style: TextStyle(
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.w400,
-                                              color: ColorConsts.kBodyTextColor,
-                                            ),
-                                          ),
-                                        ),
-                                        Padding(
-                                            padding: const EdgeInsets.only(
-                                                right: 20),
-                                            child: packagesController
-                                                    .portfolioIds
-                                                    .value
-                                                    .isNotEmpty
-                                                ? const Icon(
-                                                    Icons.done,
-                                                    color: ColorConsts
-                                                        .kAcceptButtonColor,
-                                                  )
-                                                : const Icon(
-                                                    Icons.link,
-                                                    color: ColorConsts
-                                                        .kBodyTextColor,
-                                                  ))
-                                      ],
-                                    ),
-                                  )),
-
-                              const SizedBox(height: 20),
-                              Container(
-                                  width: double.infinity,
-                                  height: 50,
-                                  decoration: BoxDecoration(
-                                    color: ColorConsts.kCardsColor,
-                                    borderRadius: BorderRadius.circular(
-                                        AlignmentConstants.borderRadius),
-                                  ),
-                                  child: Center(
-                                      child: packagesController
-                                              .catagories.isNotEmpty
-                                          ? DropdownButtonFormField(
-                                              isExpanded: true,
-                                              dropdownColor:
-                                                  ColorConsts.kCardsColor,
-                                              value: packagesController
-                                                  .selectedCategory?.value,
-                                              menuMaxHeight: 300,
-                                              alignment: Alignment.centerLeft,
-                                              decoration: InputDecoration(
-                                                label: const Row(
-                                                  children: [
-                                                    Text(
-                                                      "Category",
-                                                      style: TextStyle(
-                                                        fontSize: 14,
-                                                        fontWeight:
-                                                            FontWeight.w400,
-                                                        color: ColorConsts
-                                                            .kBodyTextColor,
-                                                      ),
-                                                    ),
-                                                    Text(
-                                                      ' *',
-                                                      style: TextStyle(
-                                                        fontSize: 14,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                        color: Colors.red,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                                focusedBorder:
-                                                    OutlineInputBorder(
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          AlignmentConstants
-                                                              .borderRadius),
-                                                  borderSide: const BorderSide(
-                                                    color: ColorConsts
-                                                        .kInputFieldColor,
-                                                  ),
-                                                ),
-                                                enabledBorder:
-                                                    OutlineInputBorder(
-                                                  borderSide: const BorderSide(
-                                                      color: ColorConsts
-                                                          .kCardsColor,
-                                                      width: 2),
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          AlignmentConstants
-                                                              .borderRadius),
-                                                ),
-                                                contentPadding:
-                                                    const EdgeInsets.symmetric(
-                                                        vertical: 10,
-                                                        horizontal: 20),
-                                                border: OutlineInputBorder(
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          AlignmentConstants
-                                                              .borderRadius),
-                                                ),
-                                                filled: true,
-                                                fillColor:
-                                                    ColorConsts.kCardsColor,
-                                              ),
-                                              borderRadius:
-                                                  BorderRadius.circular(6),
-                                              iconSize: 30,
-                                              iconEnabledColor:
-                                                  ColorConsts.kBodyTextColor,
-                                              items: packagesController
-                                                  .catagories
-                                                  .map((e) => DropdownMenuItem<
-                                                          BookingCatagory>(
-                                                        value: e,
-                                                        child: Text(
-                                                          e.name,
-                                                          style:
-                                                              const TextStyle(
-                                                            fontSize: 15,
-                                                            color: Colors.white,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                          ),
-                                                        ),
-                                                      ))
-                                                  .toList(),
-                                              onChanged: (value) {
-                                                packagesController
-                                                        .selectedCategory =
-                                                    (value!).obs;
-                                              },
-                                            )
-                                          : Shimmer.fromColors(
-                                              baseColor: Colors.black26,
-                                              highlightColor: Colors.grey[300]!,
-                                              child: Container(
-                                                width: double.infinity,
-                                                height: 60,
-                                                decoration: const BoxDecoration(
-                                                  color:
-                                                      ColorConsts.kCardsColor,
-                                                  borderRadius:
-                                                      BorderRadius.all(
-                                                    Radius.circular(
-                                                        AlignmentConstants
-                                                            .borderRadius),
-                                                  ),
-                                                ),
-                                              ),
-                                            ))),
-                              const SizedBox(height: 20),
-                              inputField(
-                                  title: 'Title',
-                                  controller:
-                                      packagesController.titleController.value,
-                                  maxLength: 100,
-                                  inputType: TextInputType.text,
-                                  obscureText: false,
-                                  validator: Validators.titleValidation,
-                                  required: true),
-                              const SizedBox(height: 12),
-
-                              inputField(
-                                  title: 'Package Description',
-                                  controller: packagesController
-                                      .descriptionController.value,
-                                  inputType: TextInputType.text,
-                                  obscureText: false,
-                                  maxLines: 8,
-                                  minLines: 4,
-                                  required: true,
-                                  validator: Validators.descriptionValidation),
-                              //price Feild with trailing icon
-                              const SizedBox(height: 12),
-
-                              inputField(
-                                title: 'Price Per Hour',
-                                required: true,
-                                trailingIcon: GestureDetector(
-                                  onTap: () {},
-                                  child: Container(
-                                    width: 60,
-                                    height: 60,
-                                    decoration: const BoxDecoration(
-                                      color: ColorConsts.other,
-                                      borderRadius: BorderRadius.only(
-                                        bottomRight: Radius.circular(
-                                            AlignmentConstants.borderRadius),
-                                        topRight: Radius.circular(
-                                            AlignmentConstants.borderRadius),
-                                      ),
-                                    ),
-                                    child: Center(
-                                        child: InkWell(
-                                      onTap: () async {
-                                        Get.delete<ProfileController>();
-                                        await PersistentNavBarNavigator
-                                            .pushNewScreen(context,
-                                                screen: ChangeCurrency());
-                                        PackagesController packagesController =
-                                            Get.find();
-                                        packagesController.profileController
-                                            .getMyCurrency();
-
-                                        packagesController.getPackages();
-                                      },
-                                      child: Text(
-                                        packagesController.profileController
-                                            .selectedCurrency.value,
-                                        style:
-                                            AppStyles.mediumBoldBody().copyWith(
-                                          color: ColorConsts
-                                              .kHeadingsAndLogosColor,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    )),
-                                  ),
-                                ),
-                                controller:
-                                    packagesController.priceController.value,
-                                inputType: TextInputType.number,
-                                obscureText: false,
-                                context: context,
-                                validator: Validators.priceValidation,
-                              ),
-
-                              const SizedBox(height: 20),
-                              //A feild to search for a location
-                              //hide the feild is locationids is not empty
-                              packagesController.locationIds.value == -1
-                                  ? Padding(
-                                      padding:
-                                          const EdgeInsets.only(bottom: 20),
-                                      child: inputField(
-                                          title: 'Search Location',
-                                          required: true,
-                                          inputType: TextInputType.text,
-                                          obscureText: false,
-                                          enabled: packagesController
-                                                      .locationLoading.value ==
-                                                  true
-                                              ? false
-                                              : true,
-                                          onChanged: (value) async {
-                                            packagesController
-                                                    .predictions.value =
-                                                await places
-                                                    .findAutocompletePredictions(
-                                              value,
-                                            );
-                                          },
-                                          validator:
-                                              Validators.locationValidation),
-                                    )
-                                  : const SizedBox(),
-
-                              packagesController.predictions.value.predictions
-                                          .isNotEmpty &&
-                                      packagesController.locationIds.value == -1
-                                  ? ListView.builder(
-                                      shrinkWrap: true,
-                                      itemCount: packagesController
-                                          .predictions.value.predictions.length,
-                                      itemBuilder: (context, index) {
-                                        return ListTile(
-                                            title: Text(
-                                                packagesController
-                                                    .predictions
-                                                    .value
-                                                    .predictions[index]
-                                                    .fullText,
-                                                style: const TextStyle(
-                                                  color: ColorConsts
-                                                      .kHeadingsAndLogosColor,
-                                                  fontSize: 14,
-                                                  fontWeight: FontWeight.w500,
-                                                  fontFamily: kFontFamily,
-                                                )),
-                                            onTap: () => {
-                                                  if (packagesController
-                                                      .packages.isNotEmpty)
-                                                    {
-                                                      packagesController
-                                                          .onLocationUpdated(
-                                                              packagesController
-                                                                      .predictions
-                                                                      .value
-                                                                      .predictions[
-                                                                  index],
-                                                              0)
-                                                    }
-                                                  else
-                                                    {
-                                                      packagesController
-                                                          .onLocationSelected(
-                                                              context, index)
-                                                    }
-                                                });
-                                      },
-                                    )
-                                  : const SizedBox(),
-                              //show locations selected in chips
-
-                              packagesController.locationIds.value == -1
-                                  ? const SizedBox()
-                                  : Chip(
-                                      backgroundColor:
-                                          ColorConsts.kBackgroundColor,
-                                      shape: RoundedRectangleBorder(
-                                        side: const BorderSide(
-                                            color: ColorConsts
-                                                .kHeadingsAndLogosColor),
-                                        borderRadius: BorderRadius.circular(
-                                            AlignmentConstants.borderRadius),
-                                      ),
-                                      label: Text(
-                                        '${packagesController.location.value.address}',
-                                        style: const TextStyle(
-                                            color: ColorConsts
-                                                .kHeadingsAndLogosColor,
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w600),
-                                      ),
-                                      deleteIcon: const Icon(
-                                        Icons.cancel_outlined,
-                                        size: 16,
-                                        color:
-                                            ColorConsts.kHeadingsAndLogosColor,
-                                      ),
-                                      onDeleted: () {
-                                        packagesController.deleteLocation(
-                                            packagesController.location.value);
-                                      },
-                                    ),
-
-                              const SizedBox(height: 20),
-                              //button to  submit the form
-                              buttonCustom(
-                                  context: context,
-                                  title: 'Submit',
-                                  onPressed: () async {
-                                    bool status = false;
-                                    _scrollToTop();
-                                    if (packagesController
-                                        .packages.isNotEmpty) {
-                                      status = await packagesController
-                                          .updatePackage(
-                                              pop: false, context, 0);
-                                      if (status == true) {
-                                        packagesController.error.value = "";
-                                        EasyLoading.showSuccess(
-                                            "Package updated successfully");
-                                        await Future.delayed(
-                                            const Duration(seconds: 2));
-                                        setState(() {
-                                          currentIndex = 4;
-                                        });
-                                      }
-                                    } else {
-                                      status = await packagesController
-                                          .createPackage(context, pop: false);
-                                      if (status == true) {
-                                        packagesController.error.value = "";
-
-                                        EasyLoading.showSuccess(
-                                            "Package created successfully");
-                                        await Future.delayed(
-                                            const Duration(seconds: 2));
-                                        setState(() {
-                                          currentIndex = 4;
-                                        });
-                                      }
-                                    }
-                                  }),
-                              const SizedBox(
-                                height: 20,
-                              ),
-                            ],
-                          ),
-                        ),
-                      )),
-                    ),
-                  ],
-                )),
-          )),
-    ));
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: SingleChildScrollView(
+                child: AddPackage().view(context, () async {
+              bool status = false;
+              _scrollToTop();
+              status =
+                  await becomephotographerController.updatePackage(context);
+              if (status == true) {
+                setState(() {
+                  currentIndex = 4;
+                });
+              }
+            }, false))));
   }
 
   PageModel checklist() {
@@ -810,7 +259,8 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                     : getFields(
                         "Verify Your Identity",
                         profileController.profile.value.idCard != null ||
-                                nationalId != ""
+                                becomephotographerController.nationalId.value !=
+                                    ""
                             ? true
                             : false, () {
                         setState(() {
@@ -997,7 +447,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                     const SizedBox(
                       height: 10,
                     ),
-                    profilePic(
+                    ProfileWidgets().profilePic(
                       url: profileController.profile.value.profileImage ?? '',
                     ),
                     const SizedBox(
@@ -1020,7 +470,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                         ),
                       ],
                     ),
-                    coverPic(
+                    ProfileWidgets().coverPic(
                         url: profileController.profile.value.coverImage ?? ''),
                     const SizedBox(
                       height: 20,
@@ -1035,6 +485,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             inputField(
+                                context: context,
                                 title: "First Name",
                                 showCounter: true,
                                 controller: profileController.firstName,
@@ -1048,6 +499,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                               height: 10,
                             ),
                             inputField(
+                                context: context,
                                 title: "Last Name",
                                 controller: profileController.lastName,
                                 showCounter: true,
@@ -1063,6 +515,7 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
                             //home town
 
                             inputField(
+                                context: context,
                                 showCounter: true,
                                 title: 'Home Address',
                                 controller: profileController.homeAdress,
@@ -1095,33 +548,64 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
 
                             InkWell(
                               onTap: () async {
-                                bool? temp = await checkForPermissions(context);
-                                if (temp == true) {
-                                  FilePickerResult? result =
-                                      await FilePicker.platform.pickFiles(
-                                    type: FileType.custom,
-                                    allowedExtensions: [
-                                      'pdf',
-                                    ],
-                                  );
-                                  if (result != null) {
-                                    EasyLoading.show(status: "uploading");
+                                becomephotographerController
+                                    .uploadPortfolioPdf(context);
 
-                                    String status = await ProfileController()
-                                        .uplaodPortfolioPdf(
-                                            result.files.single.path!);
-                                    EasyLoading.dismiss();
-                                    EasyLoading.showSuccess("Uploaded");
+                                // bool? temp = await checkForPermissions(context);
+                                // if (temp == true) {
+                                //   FilePickerResult? result =
+                                //       await FilePicker.platform.pickFiles(
+                                //           // type: FileType.custom
 
-                                    if (status == "success") {
-                                      portfolio =
-                                          File(result.files.single.path!);
-                                      setState(() {
-                                        portfolioattached = true;
-                                      });
-                                    } else {}
-                                  }
-                                }
+                                //           // allowedExtensions: [
+                                //           //   'pdf',
+                                //           // ],
+                                //           );
+                                //   if (result != null) {
+                                //     if (kIsWeb) {
+                                //       if (filePath.endsWith('.pdf')) {
+                                //         Uint8List imageBytes =
+                                //             result.files.single.bytes!;
+
+                                //         int status1 =
+                                //             await Profile.updatePortfolioWeb(
+                                //                 imageBytes);
+                                //         if (status1 == 200) {
+                                //           EasyLoading.dismiss();
+                                //           EasyLoading.showSuccess("Uploaded");
+                                //           profileController
+                                //               .profile.value.pdfAttached = true;
+
+                                //           portfolio =
+                                //               File(result.files.single.name);
+                                //         } else {
+                                //           showSnackBar(
+                                //               "Please select a valid PDF file.",
+                                //               false,
+                                //               context);
+                                //         }
+                                //       }
+                                //     } else {
+                                //       String filePath =
+                                //           result.files.single.path!;
+
+                                //       EasyLoading.show(status: "uploading");
+
+                                //       String status = await ProfileController()
+                                //           .uplaodPortfolioPdf(filePath!);
+                                //       EasyLoading.dismiss();
+                                //       EasyLoading.showSuccess("Uploaded");
+
+                                //       if (status == "success") {
+                                //         portfolio =
+                                //             File(result.files.single.path!);
+                                //         setState(() {
+                                //           portfolioattached = true;
+                                //         });
+                                //       }
+                                //     }
+                                //   }
+                                // }
                               },
                               child: Container(
                                 width: MediaQuery.of(context).size.width * 0.9,
@@ -1562,173 +1046,93 @@ class _BecomePhotographerScreenState extends State<BecomePhotographerScreen> {
     );
   }
 
-  PageModel idCard() {
-    return PageModel(
-        widget: SingleChildScrollView(
-      child: Padding(
+  PageModel idCard() => PageModel(
+          widget: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ReusedWidgets.headingWidget('Upload ID Card '),
-            const SizedBox(height: 10),
-            Center(
-              child: Text(
-                  'Ensure your ID card is included for documentation and verification purposes. This helps us check that you are really you.',
-                  style: AppStyles.smallBody(ColorConsts.kBodyTextColor)),
-            ),
-            const SizedBox(height: 20),
-            profileController.error.value != ""
-                ? Container(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: InfoWidget(
-                      content: profileController.error.value,
-                      type: profileController.isError.value == true
-                          ? AppString.error
-                          : AppString.success,
-                    ),
-                  )
-                : const SizedBox.shrink(),
-            const SizedBox(height: 10),
-            Stack(
-              children: [
-                nationalId != ""
-                    ? GestureDetector(
-                        onTap: uploadIdCard,
-                        child: Container(
-                          height: 250,
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
-                            image: DecorationImage(
-                              image:
-                                  FileImage(File(nationalId)) as ImageProvider,
-                              fit: BoxFit.fitWidth,
-                            ),
-                          ),
-                        ),
-                      )
-                    : profileController.profile.value.idCard != "" &&
-                            profileController.profile.value.idCard != null
-                        ? GestureDetector(
-                            onTap: uploadIdCard,
-                            child: SizedBox(
-                              height: 250,
-                              width: double.infinity,
-                              child: imageLoader(
-                                  profileController.profile.value.idCard!),
-                            ),
-                          )
-                        : Container(
-                            height: 250,
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              image: DecorationImage(
-                                image: nationalId == ''
-                                    ? const AssetImage(
-                                        'assets/idacrd-placeholder.png')
-                                    : FileImage(File(nationalId))
-                                        as ImageProvider,
-                                fit: BoxFit.fitWidth,
-                              ),
-                            ),
-                          ),
-              ],
-            ),
-            const SizedBox(height: 20),
-            buttonCustom(
-                context: context,
-                title: nationalId != "" ||
-                        profileController.profile.value.idCard != null
-                    ? "Next"
-                    : "Upload ID Card",
-                // nationalId != "" ||
-                //         profileController.profile.value.idCard != null
-                //     ? "ID Card Attached"
-                //     : 'Upload ID Card',
-                onPressed: () async {
-                  if (nationalId != "" ||
-                      profileController.profile.value.idCard != null) {
-                    EasyLoading.showSuccess(
-                        "ID Card has been uploaded successfully");
-                    await Future.delayed(const Duration(seconds: 2));
-                    EasyLoading.dismiss();
-                    if (profileController.profile.value.profileImage != "" &&
-                        profileController.profile.value.coverImage != "" &&
-                        profileController.profile.value.firstName != "" &&
-                        profileController.profile.value.lastName != "" &&
-                        profileController.profile.value.homeLocation != "" &&
-                        profileController.profile.value.about != "" &&
-                        profileController
-                            .portfolioController.portfolio.isNotEmpty &&
-                        packagesController.packages.isNotEmpty &&
-                        profileController.profile.value.cardAttached!) {
-                      String status =
-                          await profileController.becomePhotographer();
-                      if (status == "success") {
-                        FocusScope.of(context).unfocus();
+        child: SingleChildScrollView(
+            child: AddIdCard().view(context, false, () async {
+          if (becomephotographerController.nationalId.value != "" ||
+              becomephotographerController
+                      .profileController.profile.value.idCard !=
+                  null) {
+            EasyLoading.showSuccess("ID Card has been uploaded successfully");
+            await Future.delayed(Duration(seconds: 2));
+            EasyLoading.dismiss();
+            if (becomephotographerController
+                        .profileController.profile.value.profileImage !=
+                    "" &&
+                becomephotographerController
+                        .profileController.profile.value.coverImage !=
+                    "" &&
+                becomephotographerController
+                        .profileController.profile.value.firstName !=
+                    "" &&
+                becomephotographerController
+                        .profileController.profile.value.lastName !=
+                    "" &&
+                becomephotographerController
+                        .profileController.profile.value.homeLocation !=
+                    "" &&
+                becomephotographerController
+                        .profileController.profile.value.about !=
+                    "" &&
+                becomephotographerController.profileController
+                    .portfolioController.portfolio.isNotEmpty &&
+                becomephotographerController
+                    .packagesController.packages.isNotEmpty &&
+                becomephotographerController
+                    .profileController.profile.value.cardAttached!) {
+              String status =
+                  await becomephotographerController.becomePhotographer();
+              if (status == "success") {
+                FocusScope.of(context).unfocus();
 
-                        setState(() {
-                          currentIndex = 5;
-                        });
-                      } else {
-                        profileController.error.value = status;
-                        profileController.isError.value = true;
-                      }
-                    } else {
-                      setState(() {
-                        currentIndex = 0;
-                      });
-                    }
-                  } else {
-                    uploadIdCard();
-                  }
-                  print(profileController.profile.value.profileImage == "" &&
-                      profileController.profile.value.coverImage == "" &&
-                      profileController.profile.value.firstName == "" &&
-                      profileController.profile.value.lastName == "" &&
-                      profileController.profile.value.homeLocation == "" &&
-                      profileController.profile.value.about == "" &&
-                      profileController
-                          .portfolioController.portfolio.isNotEmpty &&
-                      packagesController.packages.isNotEmpty &&
-                      profileController.profile.value.cardAttached!);
-                }),
-            const SizedBox(
-              height: 30,
-            )
-          ],
-        ),
-      ),
-    ));
-  }
+                setState(() {
+                  currentIndex = 5;
+                });
+              } else {
+                becomephotographerController.profileController.error.value =
+                    status;
+                becomephotographerController.profileController.isError.value =
+                    true;
+              }
+            } else {
+              setState(() {
+                currentIndex = 0;
+              });
+            }
+          } else {
+            uploadIdCard();
+          }
+        }, uploadIdCard)),
+      ));
 
   uploadIdCard() async {
-    bool? temp = await checkForPermissions(context);
-    if (temp == true) {
-      pickImage(
-        maxWidth: 1920,
-        maxHeight: 1080,
-        imageQuality: 80,
-      ).then((value) async {
-        if (value != null) {
-          EasyLoading.show(status: "Uploading");
-          String status = await ProfileController().uplaodIdCard(value.path);
-          if (status == "success") {
-            setState(() {
-              nationalId = value.path;
-            });
-            EasyLoading.dismiss();
-            profileController.isError.value = false;
-            profileController.profile.value.cardAttached = true;
-          } else {
-            profileController.error.value = status;
-            profileController.isError.value = false;
+    if (kIsWeb) {
+      becomephotographerController.uploadIdCardWeb(context);
+    } else {
+      bool? temp = await checkForPermissions(context);
+      if (temp == true) {
+        pickImage(
+          maxWidth: 1920,
+          maxHeight: 1080,
+          imageQuality: 80,
+        ).then((value) async {
+          if (value != null) {
+            EasyLoading.show(status: "Uploading");
+            String status = await ProfileController().uplaodIdCard(value.path);
+            if (status == "success") {
+              becomephotographerController.nationalId.value = value.path;
+              EasyLoading.dismiss();
+              profileController.isError.value = false;
+              profileController.profile.value.cardAttached = true;
+            } else {
+              profileController.error.value = status;
+              profileController.isError.value = false;
+            }
           }
-        }
-      });
+        });
+      }
     }
   }
 

@@ -5,11 +5,11 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/loading_message.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/auth/message.dart';
+import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
@@ -79,7 +79,7 @@ class ResetPasswordController extends GetxController {
     }
   }
 
-  Future<void> forgetPassword(context) async {
+  Future<void> forgetPassword(context, isWeb) async {
     if (emailController.value.text.isEmpty) {
       iserr.value = true;
       error.value = MessageText.pleaseFillAllFields;
@@ -92,28 +92,38 @@ class ResetPasswordController extends GetxController {
     }
 
     EasyLoading.show(status: LoadingMessage.inProgress);
-    //close the keyboard
     FocusScope.of(context).unfocus();
-
+    ScreenArguments args = ScreenArguments(
+      onBack: () {
+        GoRouter.of(context).go(AppRoutes.initialRoute);
+      },
+      title: MessageText.resetPasswordLinkSent,
+      message: MessageText.resetPasswordLinkSentBody,
+      message2: null,
+      button: null,
+    );
     Auth.forgotPassword(emailController.value.text).then((value) => {
           iserr.value = false,
           error.value = "",
           EasyLoading.dismiss(),
-
-          //status codde changed from 204 to 200
           if (value == 200)
             {
-              Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => SuccessMessageScreen(
-                            args: ScreenArguments(
-                              message2: null,
-                              title: MessageText.resetPasswordLinkSent,
-                              message: MessageText.resetPasswordLinkSentBody,
-                              button: null,
-                            ),
-                          )))
+              if (isWeb)
+                {
+                  args.button = "Go to Login Page",
+                  args.onPressed = () {
+                    GoRouter.of(context).go(AppRoutes.initialRoute);
+                  },
+                  WebReusedWidgets().successMessageBox(context, args)
+                }
+              else
+                {
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) =>
+                              SuccessMessageScreen(args: args)))
+                }
             }
           else
             {iserr.value = true, error.value = MessageText.emailNotFound}

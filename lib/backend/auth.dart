@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/functions/api.dart';
@@ -22,16 +23,42 @@ class Auth {
         final login = LoginModel.fromJson(data);
         storage.setItem('token', login.token);
         storage.setItem('refresh', login.refreshToken);
-        String deviceToken = await FirebaseMessaging.instance.getToken() ?? '';
-        if (deviceToken.isNotEmpty) {
-          await ApiWrapper.post(
-            '/user/add/device/token/',
-            body: {
-              'device_token': deviceToken,
-            },
-            isauthenticated: true,
-          );
-          storage.setItem('device_token', deviceToken);
+        if (kIsWeb) {
+          try {
+            FirebaseMessaging.instance.requestPermission();
+            final webKey = await FirebaseMessaging.instance.getToken(
+                    vapidKey:
+                        "BG8fd2MtMrDgeOesBm1De0g5bJRpMzvmQnf1lSPzddDhF8PHHojkMpNspX1e3_QmtaGl-KBg-YVdXBHrcGZceAI") ??
+                '';
+            if (webKey.isNotEmpty) {
+              await ApiWrapper.post(
+                '/user/add/device/token/',
+                body: {
+                  'device_token': webKey,
+                },
+                isauthenticated: true,
+              );
+            }
+          } catch (e) {
+            print(e);
+          }
+        } else {
+          try {
+            String deviceToken =
+                await FirebaseMessaging.instance.getToken() ?? '';
+            if (deviceToken.isNotEmpty) {
+              await ApiWrapper.post(
+                '/user/add/device/token/',
+                body: {
+                  'device_token': deviceToken,
+                },
+                isauthenticated: true,
+              );
+              await storage.setItem('device_token', deviceToken);
+            }
+          } catch (e) {
+            print(e);
+          }
         }
 
         return response.statusCode;
@@ -101,10 +128,14 @@ class Auth {
   //verify token
   static Future<int> verifyToken() async {
     try {
+      String? token = await storage.getItem('token');
+      if (token == null) {
+        return 0;
+      }
       final response = await ApiWrapper.post(
         '/auth/jwt/verify/',
         body: {
-          'token': storage.getItem('token'),
+          'token': await storage.getItem('token'),
         },
       );
       if (response.statusCode == 200) {

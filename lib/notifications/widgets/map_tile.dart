@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' as gms;
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/bookings/booking-detail/screens/map-view-screen.dart';
+import 'package:nyoko/bookings/create-booking/widgets/location-view-screen.dart';
 import 'package:nyoko/notifications/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
@@ -14,10 +14,11 @@ class MapTile extends StatelessWidget {
   int? index;
   CameraPosition? cameraPosition;
   LatLng? latLng;
-
+  bool? isWeb;
   MapTile({
     super.key,
     this.latLng,
+    this.isWeb,
     this.cameraPosition,
     this.index,
     required this.isMe,
@@ -70,7 +71,9 @@ class MapTile extends StatelessWidget {
               },
               child: Container(
                 height: MediaQuery.of(context).size.height * 0.3,
-                width: MediaQuery.of(context).size.width * 0.5,
+                width: isWeb!
+                    ? MediaQuery.of(context).size.width * 0.23
+                    : MediaQuery.of(context).size.width * 0.5,
                 color: ColorConsts.kCardsColor,
                 child: Stack(
                   children: <Widget>[

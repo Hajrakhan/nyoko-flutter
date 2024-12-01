@@ -29,7 +29,7 @@ class DashbaordData {
   });
 
   factory DashbaordData.fromJson(Map<String, dynamic> json) => DashbaordData(
-        rating: json["rating"]?.toDouble(),
+        rating: json["rating"] == null ? 0.0 : json["rating"]?.toDouble(),
         packages: json["packages"],
         completedBookings: json["completed_bookings"],
         totalEarning: json["total_earning"],

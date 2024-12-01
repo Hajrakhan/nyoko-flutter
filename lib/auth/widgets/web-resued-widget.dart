@@ -1,0 +1,114 @@
+import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/reused-widgets/button.dart';
+import 'package:nyoko/auth/message.dart';
+import 'package:nyoko/auth/widgets/reused_widgets.dart';
+import 'package:nyoko/becomeaph/become-photographer-web.dart';
+
+class WebReusedWidgets {
+  static Widget headingWidget(String title) =>
+      Text(title, style: WebStyles.h2SemiBold(letterspacing: 0.2));
+
+  static Widget bodyWidget(
+      {required String title,
+      int? maxLines,
+      double? fontSize,
+      Color color = ColorConsts.kBodyTextColor}) {
+    return Text(title,
+        maxLines: maxLines ?? 1,
+        overflow: TextOverflow.ellipsis,
+        style: WebStyles.h8(color, letterspacing: 0.3));
+  }
+
+  Widget backButton(context) {
+    return Positioned(
+      right: 0,
+      child: InkResponse(
+        onTap: () {
+          Navigator.of(context).pop();
+        },
+        child: const Icon(
+          Icons.close,
+          color: ColorConsts.kBodyTextColor,
+        ),
+      ),
+    );
+  }
+
+  successMessageBox(context, ScreenArguments args) {
+    return showDialog<void>(
+        barrierDismissible: false,
+        context: context,
+        builder: (context) => AlertDialog(
+            backgroundColor: ColorConsts.popupColor,
+            content: StatefulBuilder(builder: (context, setState) {
+              return SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.3,
+                  child: ListView.builder(
+                      shrinkWrap: true,
+                      itemCount: 1,
+                      itemBuilder: (context, index) {
+                        return Container(
+                          width: MediaQuery.of(context).size.width,
+                          //background image
+
+                          padding: const EdgeInsets.only(
+                            left: 30,
+                            right: 30,
+                          ),
+
+                          child: SingleChildScrollView(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                headingWidget(args.title),
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                                Text(args.message,
+                                    maxLines: 8,
+                                    textAlign: TextAlign.center,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: WebStyles.h8(
+                                        ColorConsts.kBodyTextColor,
+                                        letterspacing: 0.3)),
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                                args.message2 != null
+                                    ? Padding(
+                                        padding: const EdgeInsets.only(
+                                          bottom: 20,
+                                        ),
+                                        child: Text(args.message2!,
+                                            maxLines: 8,
+                                            textAlign: TextAlign.center,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: WebStyles.h8(
+                                                ColorConsts.kBodyTextColor,
+                                                letterspacing: 0.3)),
+                                      )
+                                    : const SizedBox(),
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                                args.button != null
+                                    ? WebbuttonCustom(
+                                        context: context,
+                                        title: args.button!,
+                                        onPressed: args.onPressed)
+                                    : const SizedBox(),
+                                const SizedBox(
+                                  height: 20,
+                                )
+                              ],
+                            ),
+                          ),
+                        );
+                      }));
+            })));
+  }
+}

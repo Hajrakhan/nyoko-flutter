@@ -68,7 +68,7 @@ class SettingsReusedWidgets {
   //     enableSuggestions: true,
   //     cursorColor: ColorConsts.kHeadingsAndLogosColor,
   //     textInputAction: TextInputAction.next,
-  //     style: AppStyles.mediumBoldBody(),
+  //     style: AppStyles.mediumSemiBoldBody(),
   //     decoration: InputDecoration(
   //       enabledBorder: OutlineInputBorder(
   //         borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),

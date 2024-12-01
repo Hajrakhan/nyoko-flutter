@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_uxcam/flutter_uxcam.dart';
@@ -17,12 +19,12 @@ class MessagingController extends GetxController {
   List<ChatModel> paginatedChats = [];
   ChatControllerGetx chatControllerGetx = Get.find();
   int? unreadMessageLength;
-  RxList<Message> messages = <Message>[].obs;
+  RxList<Message> messages1 = <Message>[].obs;
   Rx<PagingController<int, Message>> messagesPagingController =
       Rx(PagingController(firstPageKey: 0, invisibleItemsThreshold: 5));
   RxInt currentChatId = 0.obs;
   RxBool messagesIsLoading = true.obs;
-  RxString connectingToChat = 'Connecting...'.obs;
+  RxString connectionStatus = 'Connecting'.obs;
 
   final ScrollController scrollController = ScrollController();
   @override
@@ -31,26 +33,20 @@ class MessagingController extends GetxController {
   }
 
   Future<void> connectToChat(int id) async {
-    connectingToChat.value = 'Connecting...';
     try {
       final chat = await chatController.connectToChat(id);
+
       chat.stream
           .where((event) => event != 'messages_past')
           .listen((event) async {
-        //listen to new messages
-        try {
-          connectingToChat.value = 'Connected';
-        } catch (e) {
-          debugPrint(e.toString());
-        }
         var newMessage = json.decode(event);
+        connectionStatus.value = "Connected";
         if (newMessage['message'] != null) {
           final messageNew = Message.fromJson(newMessage['message']);
 
           addMessage(messageNew);
         }
       });
-      messages.refresh();
     } catch (e) {
       FlutterUxcam.logEvent('Error connecting to chat $e');
     }
@@ -63,9 +59,9 @@ class MessagingController extends GetxController {
 
   void addMessage(Message message) {
     // Check if the message ID is not already present in _messages list
-    bool isMessagePresent = messages.any((msg) => msg.id == message.id);
+    bool isMessagePresent = messagesPagingController.value.itemList!
+        .any((msg) => msg.id == message.id);
     if (!isMessagePresent) {
-      messages.insert(0, message);
       messagesPagingController.value.itemList?.insert(0, message);
     }
     messagesPagingController.value.notifyListeners();
@@ -140,9 +136,19 @@ class MessagingController extends GetxController {
   ) async {
     for (int i = 0; i < images.length; i++) {
       try {
-        Message messageSent =
-            await chatController.sendFile(images[i].path, chatId);
+        Uint8List bytes = await images[i].readAsBytes();
+        Message messageSent1;
+
+        if (kIsWeb) {
+          messageSent1 =
+              await chatController.sendFileByWeb(bytes, chatId, false);
+        } else {
+          messageSent1 = await chatController.sendFile(images[i].path, chatId);
+        }
+        messageSent1.chatId = chatId;
         if (chats.indexWhere((element) => element.chat!.id == chatId) == -1) {}
+        // addMessage(messageSent1);
+
         chatControllerGetx.pagingController.value.refresh();
       } catch (e) {
         rethrow;
@@ -152,13 +158,24 @@ class MessagingController extends GetxController {
   }
 
   sendFile(
-    String file,
+    FilePickerResult file,
     chatId,
     context,
   ) async {
     try {
-      Message messageSent = await chatController.sendFile(file, chatId);
+      Message messageSent1;
+      if (kIsWeb) {
+        messageSent1 = await chatController.sendFileByWeb(
+            file.files.first.bytes!, chatId, true);
+      } else {
+        messageSent1 =
+            await chatController.sendFile(file!.paths.first!, chatId);
+      }
+      messageSent1.chatId = chatId;
       if (chats.indexWhere((element) => element.chat!.id == chatId) == -1) {}
+
+      print(messageSent1.toString());
+
       chatControllerGetx.pagingController.value.refresh();
     } catch (e) {
       rethrow;
@@ -179,7 +196,6 @@ class MessagingController extends GetxController {
   }
 
   void clearMessages() {
-    messages.value = [];
     messagesPagingController.value.itemList?.clear();
     messagesPagingController.value.refresh();
     messagesPagingController.value.dispose();
@@ -189,6 +205,8 @@ class MessagingController extends GetxController {
   void dispose() {
     super.dispose();
     clearMessages();
+    connectionStatus.value = "Connecting";
+
     chatController.disconnectFromChat();
   }
 }

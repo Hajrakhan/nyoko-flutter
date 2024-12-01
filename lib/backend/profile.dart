@@ -8,6 +8,7 @@ import 'package:nyoko/models/dashboard-data.dart';
 import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
+import 'dart:typed_data';
 
 class Profile {
   static final LocalStorage storage = LocalStorage('nyoko');
@@ -69,6 +70,33 @@ class Profile {
       final response = await ApiWrapper.multipart('/user/profilepic/',
           isauthenticated: true, body: {'profile_photo': image});
       return response.statusCode;
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  static Future<int> updateProfileImageWeb(Uint8List imageBytes) async {
+    try {
+      final request = await ApiWrapper.uploadImageByUint8('/user/profilepic/',
+          isauthenticated: true,
+          imagesBytes: imageBytes,
+          fieldName: 'profile_photo',
+          imageName: 'image_${DateTime.now().millisecondsSinceEpoch}.png');
+      String? m = await request.stream.bytesToString();
+      return request.statusCode;
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  static Future<int> updateCoverImageWeb(Uint8List imageBytes) async {
+    try {
+      final request = await ApiWrapper.uploadImageByUint8('/user/cover/',
+          isauthenticated: true,
+          imagesBytes: imageBytes,
+          imageName: 'image_${DateTime.now().millisecondsSinceEpoch}.png',
+          fieldName: "cover_photo");
+      return request.statusCode;
     } catch (e) {
       throw Exception(e);
     }
@@ -142,7 +170,32 @@ class Profile {
         return "success";
       } else {
         String? m = await response.stream.bytesToString();
-        print(m);
+
+        Map map = json.decode(m);
+        if (map.containsKey('error')) {
+          return map["error"];
+        } else {
+          return "Try again";
+        }
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  static Future<String> uploadIdCardWeb(
+    Uint8List imagesBytes,
+  ) async {
+    try {
+      final response = await ApiWrapper.uploadImageByUint8('/user/add/idcard/',
+          isauthenticated: true,
+          fieldName: "id_card",
+          imageName: 'image_${DateTime.now().millisecondsSinceEpoch}.png',
+          imagesBytes: imagesBytes);
+      if (response.statusCode == 200) {
+        return "success";
+      } else {
+        String? m = await response.stream.bytesToString();
 
         Map map = json.decode(m);
         if (map.containsKey('error')) {
@@ -177,6 +230,20 @@ class Profile {
           return "Try again";
         }
       }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  static Future<int> updatePortfolioWeb(Uint8List imageBytes) async {
+    try {
+      final request = await ApiWrapper.uploadImageByUint8(
+          '/user/add/pdfportfolio/',
+          isauthenticated: true,
+          imagesBytes: imageBytes,
+          imageName: 'image_${DateTime.now().millisecondsSinceEpoch}.pdf',
+          fieldName: "pdf_portfolio");
+      return request.statusCode;
     } catch (e) {
       throw Exception(e);
     }
@@ -228,7 +295,15 @@ class Profile {
       var decodedJson = json.decode(response.body);
 
       if (response.statusCode == 200) {
-        return "success";
+        if (decodedJson.containsKey('approved')) {
+          if (decodedJson['approved'] == true) {
+            return 'approved';
+          } else {
+            return 'not approved';
+          }
+        } else {
+          return "success";
+        }
       } else if (decodedJson.containsKey('error')) {
         return decodedJson["error"];
       } else {
@@ -270,7 +345,7 @@ class Profile {
   static Future<DashbaordData?> getDashboardData() async {
     try {
       final response =
-          await ApiWrapper.get('/user/dashboard', isauthenticated: true);
+          await ApiWrapper.get('/user/dashboard/', isauthenticated: true);
       DashbaordData dashbaordData = dashbaordDataFromJson(response.body);
       return dashbaordData;
     } catch (e) {

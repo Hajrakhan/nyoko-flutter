@@ -4,14 +4,17 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 
 class SettingButtons {
-  static Widget submitBtnCommon(
-      {required String text, required Function() onPressed}) {
+  static Widget submitBtnCommon({
+    required String text,
+    required Function() onPressed,
+    bool isWeb = false,
+  }) {
     return ElevatedButton(
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
-        padding: const EdgeInsets.symmetric(
-          vertical: 15,
-          horizontal: 52,
+        padding: EdgeInsets.symmetric(
+          vertical: isWeb ? 17 : 15,
+          // horizontal: 52,
         ),
         backgroundColor: ColorConsts.kPrimaryButtonColor,
         shape: RoundedRectangleBorder(
@@ -20,7 +23,9 @@ class SettingButtons {
       ),
       child: Text(
         text,
-        style: AppStyles.bodySemiBold(color: ColorConsts.kBackgroundColor),
+        style: isWeb
+            ? AppStyles.bodyBold(color: ColorConsts.kBackgroundColor)
+            : AppStyles.bodySemiBold(color: ColorConsts.kBackgroundColor),
       ),
     );
   }
@@ -29,12 +34,13 @@ class SettingButtons {
   static Widget cancelBtnCommon({
     required String text,
     required Function() onPressed,
+    bool isWeb = false,
   }) {
     return ElevatedButton(
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
-        padding: const EdgeInsets.symmetric(
-          vertical: 15,
+        padding: EdgeInsets.symmetric(
+          vertical: isWeb ? 17 : 15,
           horizontal: 52,
         ),
         backgroundColor: Colors.transparent,
@@ -44,7 +50,9 @@ class SettingButtons {
         ),
       ),
       child: Text(text,
-          style: AppStyles.bodySemiBold(color: ColorConsts.kBodyTextColor)),
+          style: isWeb
+              ? AppStyles.bodyBold(color: ColorConsts.kHeadingsAndLogosColor)
+              : AppStyles.bodySemiBold(color: ColorConsts.kBodyTextColor)),
     );
   }
 }

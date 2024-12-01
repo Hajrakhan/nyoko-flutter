@@ -89,7 +89,7 @@ class PhotovaultBackend {
 
   Future<DeliverableModel?> getFolder(bookingId) async {
     try {
-      final response = await ApiWrapper.get('/files/get-dilivry/$bookingId',
+      final response = await ApiWrapper.get('/files/get-dilivry/$bookingId/',
           isauthenticated: true);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
@@ -112,6 +112,24 @@ class PhotovaultBackend {
           '/files/upload-file-to-dropbox/',
           body: {'booking_id': bookingId.toString(), 'files': file},
           isauthenticated: true);
+      debugPrint(response.statusCode.toString());
+      return response.statusCode;
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  Future<int> uploadFileToDropboxFromWeb(int bookingId, Uint8List file) async {
+    try {
+      final response = await ApiWrapper.uploadImageByUint8(
+          '/files/upload-file-to-dropbox/',
+          isauthenticated: true,
+          body: {'booking_id': bookingId.toString()},
+          imagesBytes: file!,
+          fieldName: 'files',
+          imageName: 'image_${DateTime.now().millisecondsSinceEpoch}.png');
+      debugPrint(response.reasonPhrase.toString());
+
       debugPrint(response.statusCode.toString());
       return response.statusCode;
     } catch (e) {

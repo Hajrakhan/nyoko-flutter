@@ -59,8 +59,8 @@ class ScreenArguments {
   final String message;
   final String? message2;
 
-  final String? button;
-  final Function()? onPressed;
+  String? button;
+  Function()? onPressed;
   final Function()? onBack;
 
   ScreenArguments({

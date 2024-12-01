@@ -1,0 +1,139 @@
+name: Web Stage
+
+on:
+  push:
+    branches:
+      - ios-dev-hajra
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Cache Flutter dependencies
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.pub-cache
+            ~/.flutter
+          key: ${{ runner.os }}-flutter-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-flutter-
+
+      - name: Install Flutter
+        uses: subosito/flutter-action@v1
+        with:
+          flutter-version: 3.24.1
+
+      - name: Clear Flutter Cache
+        run: flutter clean
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Build Release Web
+        run: flutter build web --release --dart-define-from-file=env
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-stage
+          path: ./build/web
+
+  deploy:
+    name: Deploy to Digital Ocean
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: web-stage
+          path: ./build/web
+
+      - name: Deploy to Digital Ocean
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST_STAGE }}
+          username: ${{ secrets.SSH_USERNAME_STAGE }}
+          password: ${{ secrets.SSH_PASSWORD_STAGE }}
+          port: 22
+          script: |
+            rm -rf /var/www/nyoko/*
+            mkdir -p /var/www/nyoko
+
+      - name: Copy files to server
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.SSH_HOST_STAGE }}
+          username: ${{ secrets.SSH_USERNAME_STAGE }}
+          password: ${{ secrets.SSH_PASSWORD_STAGE }}
+          port: 22
+          source: "./build/web/*"
+          target: "/var/www/nyoko/"
+          strip_components: 2
+
+      - name: Restart Nginx
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST_STAGE }}
+          username: ${{ secrets.SSH_USERNAME_STAGE }}
+          password: ${{ secrets.SSH_PASSWORD_STAGE }}
+          port: 22
+          script: |
+            service nginx restart
+
+      - name: Configure Nginx for Nyoko
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST_STAGE }}
+          username: ${{ secrets.SSH_USERNAME_STAGE }}
+          password: ${{ secrets.SSH_PASSWORD_STAGE }}
+          port: 22
+          script: |
+            sudo tee /etc/nginx/sites-available/nyoko <<EOF
+            server {
+                listen 80 default_server;
+
+                server_name ${{ secrets.SERVER_NAME_STAGE }};
+
+                return 301 https://$server_name$request_uri;
+            }
+            server {
+                client_max_body_size 20M;
+                listen 443 ssl http2;
+                # use the certificates
+                ssl_certificate     /etc/letsencrypt/live/${{ secrets.SERVER_NAME_STAGE }}/fullchain.pem;
+                ssl_certificate_key /etc/letsencrypt/live/${{ secrets.SERVER_NAME_STAGE }}/privkey.pem;
+
+                server_name ${{ secrets.SERVER_NAME_STAGE }};
+                root /var/www/nyoko;
+                index index.html;
+
+                location / {
+                    try_files \$uri \$uri/ /index.html;
+                }
+
+                location ~ /.well-known/acme-challenge/ {
+                    root /var/www/certbot;
+                }
+            }
+            EOF
+
+            sudo ln -sf /etc/nginx/sites-available/nyoko /etc/nginx/sites-enabled/
+            sudo rm -f /etc/nginx/sites-enabled/default
+            sudo nginx -t && sudo systemctl reload nginx
+
+      - name: Set permissions
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST_STAGE }}
+          username: ${{ secrets.SSH_USERNAME_STAGE }}
+          password: ${{ secrets.SSH_PASSWORD_STAGE }}
+          port: 22
+          script: |
+            sudo chown -R www-data:www-data /var/www/nyoko
+            sudo chmod -R 755 /var/www/nyoko

@@ -1,22 +1,25 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:localstorage/localstorage.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/auth/controller/reset_password_controller.dart';
+import 'package:nyoko/auth/controller/signup_controller.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/auth/models/login.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/main.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/notification_controller.dart';
-import 'package:nyoko/search/controller/home_controller.dart';
+import 'package:nyoko/notifications/controller/notification_controller.dart';
+import 'package:nyoko/homescreen/controller/home_controller.dart';
+import 'package:nyoko/settings/setting-controller.dart';
 
 import '../../Utils/text_consts/loading_message.dart';
 
@@ -40,17 +43,18 @@ class LoginController extends GetxController {
 
   signup(context) {
     reset();
-    GoRouter.of(context).push('/${AppRoutes.inviteScreen}');
+    Get.delete<SignupController>();
+    GoRouter.of(context).go('/${AppRoutes.signupScreen}');
   }
 
   forgetPassword(context) {
     reset();
-
     Get.delete<ResetPasswordController>();
-    GoRouter.of(context).push('/${AppRoutes.forgotPassword}');
+    GoRouter.of(context).go('/${AppRoutes.forgotPassword}');
   }
 
-  Future<int> login(context, {String? email, String? password}) async {
+  Future<int> login(context,
+      {String? email, String? password, required bool isWeb}) async {
     try {
       EasyLoading.show(status: LoadingMessage.signingIn);
       LoginModel loginModel = LoginModel(
@@ -69,6 +73,8 @@ class LoginController extends GetxController {
         Get.lazyPut<DashboardController>(() => DashboardController());
         Get.lazyPut<HomeController>(() => HomeController());
         Get.lazyPut<BottombarController>(() => BottombarController());
+        Get.lazyPut<SettingController>(() => SettingController());
+
         BottombarController bottombarController =
             Get.find<BottombarController>();
         InitializationController initializationController =
@@ -76,12 +82,17 @@ class LoginController extends GetxController {
         initializationController.refreshApp();
         bottombarController.onreset();
         EasyLoading.dismiss();
-        analytics.logLogin(loginMethod: "email");
+        // analytics.logLogin(loginMethod: "email");
+        if (!kIsWeb)
+          FlutterUxcam.setUserIdentity(
+            loginModel.email,
+          );
+        if (isWeb) {
+          GoRouter.of(context).go('/?home');
+        } else {
+          GoRouter.of(context).pushReplacement(AppRoutes.initialRoute);
+        }
 
-        FlutterUxcam.setUserIdentity(
-          loginModel.email,
-        );
-        GoRouter.of(context).pushReplacement('/');
         return 200;
       }
       if (status == 401) {

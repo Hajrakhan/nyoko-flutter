@@ -1,12 +1,13 @@
-import 'dart:typed_data';
 import 'dart:io';
 import 'dart:async';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:gal/gal.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+
 import 'package:nyoko/backend/photovault.dart';
 import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
 import 'package:nyoko/models/deliverable.dart';
@@ -84,6 +85,7 @@ class PhotovaultController extends GetxController {
   Future getDeliverables(bookingId) async {
     isLoading.value = true;
     PhotovaultBackend photovaultBackend = PhotovaultBackend();
+
     folderName = await photovaultBackend.getFolder(bookingId);
     if (folderName!.externalLink != null) {
       link.value = folderName!.externalLink!;
@@ -119,7 +121,7 @@ class PhotovaultController extends GetxController {
   }
 
   uploadImages(context, bookingId) async {
-    bool? temp = await checkForPermissions(context);
+    bool? temp = kIsWeb ? true : await checkForPermissions(context);
     if (temp == true) {
       ImagePicker()
           .pickMultiImage(imageQuality: 100, requestFullMetadata: false)
@@ -129,20 +131,27 @@ class PhotovaultController extends GetxController {
                     .any((element) => element.bookingId == bookingId))
                   {
                     //add the files to the job
-                    filerManagerController.addFilesToJob(bookingId, value),
+                    print("file uploaded "),
+                    await filerManagerController.addFilesToJob(
+                      bookingId,
+                      value,
+                    ),
                     setVariables(bookingId),
                   }
                 else
                   {
-                    //create a new job
                     filerManagerController.createJob(bookingId),
-                    //add the files to the job
-                    filerManagerController.addFilesToJob(bookingId, value),
+                    await filerManagerController.addFilesToJob(
+                      bookingId,
+                      value,
+                    ),
                     setVariables(bookingId),
                   },
+                print("moving to upload "),
 
                 await filerManagerController.uploadFiles(bookingId),
               });
+
       setVariables(bookingId);
     }
     EasyLoading.dismiss();
@@ -237,7 +246,6 @@ class PhotovaultController extends GetxController {
     var fileName = '${bookingid.toString()}_${DateTime.now().toString()}.zip';
     //get external storage directory
     var dir = await getTemporaryDirectory();
-    print(dir.path);
     //create path to save file
     var filePath = '${dir.path}/$fileName';
     final notificationPush = FlutterLocalNotificationsPlugin();
@@ -292,38 +300,8 @@ class PhotovaultController extends GetxController {
           );
         }
       });
-
-      //move file to downloads folder
     } else {
-      //if permission is not granted
       print('Permission not granted');
-    }
-  }
-
-  Future<void> downloadImagesIOSAndSaveToGallery(bookingId, token) async {
-    var dio = Dio();
-
-    notify(
-        text1: 'Downloading started',
-        progress: 1,
-        text2: 'Downloading files',
-        sound: true,
-        filePath: 'gallery');
-    // final requestGranted = await Gal.requestAccess(toAlbum: true);
-    for (int i = 0; i < dropboxFile.length; i++) {
-      try {
-        await downloadAndSaveToGallery(dropboxFile[i].file!);
-
-        notify(
-            text1: 'Downloading files',
-            filePath: 'gallery',
-            progress: i + 1,
-            text2: 'Downloaded ${i + 1} of ${dropboxFile.length}',
-            sound: i == dropboxFile.length - 1 ? true : false);
-      } catch (e, stackTrace) {
-        print("Error saving image: $e");
-        print(stackTrace);
-      }
     }
   }
 

@@ -21,21 +21,7 @@ class _HomePagePDF extends State<HomePagePDFPDF> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-          // title: const Text('Syncfusion Flutter PDF Viewer'),
-          // actions: <Widget>[
-          //   IconButton(
-          //     icon: const Icon(
-          //       Icons.bookmark,
-          //       color: Colors.white,
-          //       semanticLabel: 'Bookmark',
-          //     ),
-          //     onPressed: () {
-          //       _pdfViewerKey.currentState?.openBookmarkView();
-          //     },
-          //   ),
-          // ],
-          ),
+      appBar: AppBar(),
       body: SfPdfViewer.network(
         widget.url!,
         key: _pdfViewerKey,

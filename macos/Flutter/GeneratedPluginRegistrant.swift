@@ -16,7 +16,7 @@ import open_file_mac
 import package_info_plus
 import path_provider_foundation
 import sentry_flutter
-import sqflite
+import sqflite_darwin
 import syncfusion_pdfviewer_macos
 import url_launcher_macos
 import webview_flutter_wkwebview

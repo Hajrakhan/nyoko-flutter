@@ -1,0 +1,8 @@
+APP_NAME = "Nyoko"
+APP_VERSION = "0.1"
+BASE_URL = "http://stage.nyoko.com/api/"
+WSS_URL = "ws://stage.nyoko.com"
+API_VERSION = "v1"
+GOOGLE_MAP_API_KEY= "AIzaSyBPeksKlYPwV5r7Xp84EifVReCnqvG6VAE"
+UX_CAM_APP_KEY = "9b4kalqmdtbvsc5"
+
