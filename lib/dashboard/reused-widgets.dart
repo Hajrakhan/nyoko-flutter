@@ -11,7 +11,7 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
-import 'package:nyoko/dashboard/screens/checklist.dart';
+import 'package:nyoko/dashboard/screens/checklist/checklist.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/packages-screen.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
@@ -19,7 +19,7 @@ import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/screens/profile-screen.dart';
 import 'package:shimmer/shimmer.dart';
 
-import 'screens/leaderboard.dart';
+import 'screens/rank/leaderboard.dart';
 
 class DashboardReusedWidgets {
   Widget topGridApp(context, {bool isWeb = false}) {
@@ -193,7 +193,7 @@ class DashboardReusedWidgets {
                       packagesController.resetControllers();
                       EasyLoading.dismiss();
                       profileController.initializeController();
-                      GoRouter.of(context).go('/${AppRoutes.checklistWeb}');
+                      GoRouter.of(context).go('/${AppRoutes.checklistScreen}');
                     }
                   },
                 ),

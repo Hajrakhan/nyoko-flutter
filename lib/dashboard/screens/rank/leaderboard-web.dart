@@ -1,0 +1,39 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/dashboard/dashboard-controller.dart';
+import 'package:nyoko/dashboard/screens/rank/leader-board-widget.dart';
+
+import '../../../Utils/reused-widgets/web-app-bar.dart';
+
+class LeaderboardScreenWeb extends StatelessWidget {
+  LeaderboardScreenWeb({super.key});
+
+  DashboardController dashboardController = Get.put(DashboardController());
+
+  @override
+  Widget build(BuildContext context) {
+    dashboardController.getTop10();
+
+    return Scaffold(
+      appBar: MyAppBar(),
+      body: Obx(() => dashboardController.toptenLoading.value == true
+          ? const SizedBox()
+          : Container(
+              margin: const EdgeInsets.only(top: 25),
+              padding: const EdgeInsets.symmetric(
+                  horizontal: AlignmentConstants.horizontalPadding),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    width: MediaQuery.of(context).size.width * 0.5,
+                    child: LeaderboardWidget(
+                      isWeb: true,
+                    ),
+                  ),
+                ],
+              ))),
+    );
+  }
+}

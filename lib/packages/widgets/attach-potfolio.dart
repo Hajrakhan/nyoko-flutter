@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/notifications/widgets/nothing-found.dart';
+import 'package:nyoko/packages/notifications/widgets/nothing-found.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/widgets/packages-photo-element.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';

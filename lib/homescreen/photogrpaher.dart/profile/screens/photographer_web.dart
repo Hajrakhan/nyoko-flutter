@@ -27,8 +27,8 @@ import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/rating-widget.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/template.dart';
-import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/messages/messages-web.dart';
+import 'package:nyoko/packages/notifications/controller/chat_controller.dart';
+import 'package:nyoko/packages/notifications/screens/messages/messages-web.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/review-section-web.dart';
 import 'package:nyoko/homescreen/widgets/package_slider_web.dart';
@@ -991,8 +991,8 @@ class PhotographerScreenWeb extends StatelessWidget {
                     ChatControllerGetx chatControllerGetx = Get.find();
                     chatControllerGetx.createChat(id, 0).then((value) => {
                           EasyLoading.dismiss(),
-                          GoRouter.of(context).push(
-                              '/Messages-screen-web/$id/${value.chat!.id}')
+                          GoRouter.of(context).go(
+                              '/${AppRoutes.messageDetailScreen}/$id/${value.chat!.id}')
                         });
                   },
                   child: RichText(

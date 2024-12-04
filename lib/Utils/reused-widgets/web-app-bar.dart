@@ -16,9 +16,9 @@ import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/becomeaph/widgets/message.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
-import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/controller/notification_controller.dart';
-import 'package:nyoko/notifications/messages/messaging-controller.dart';
+import 'package:nyoko/packages/notifications/controller/chat_controller.dart';
+import 'package:nyoko/packages/notifications/controller/notification_controller.dart';
+import 'package:nyoko/packages/notifications/screens/messages/messaging-controller.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/settings/account_settings/account_setting_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
@@ -81,13 +81,14 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                           .go('/${AppRoutes.photoshootsScreen}');
                     }, 1),
                     actionButton('Notifications', () {
-                      GoRouter.of(context).go('/${AppRoutes.notificationUser}');
+                      GoRouter.of(context)
+                          .go('/${AppRoutes.notificationScreen}');
                     }, 2),
                     actionButton('Inbox', () {
                       Get.delete<MessagingController>();
                       Get.delete<ChatControllerGetx>();
 
-                      GoRouter.of(context).go('/${AppRoutes.inboxScreenWeb}');
+                      GoRouter.of(context).go('/${AppRoutes.inboxScreen}');
                     }, 3),
                     Theme(
                       data: Theme.of(context).copyWith(
@@ -133,7 +134,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                     Get.delete<AccountController>();
 
                                     GoRouter.of(context)
-                                        .go('/${AppRoutes.accountScreenWeb}');
+                                        .go('/${AppRoutes.accountScreen}');
                                   }),
                               const PopupMenuDivider(),
                               AuthController().isVerifiedPhotographer

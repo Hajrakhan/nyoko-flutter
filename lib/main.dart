@@ -11,8 +11,8 @@ import 'package:nyoko/Common/restart.dart';
 import 'package:nyoko/app.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
-import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/controller/notification_controller.dart';
+import 'package:nyoko/packages/notifications/controller/chat_controller.dart';
+import 'package:nyoko/packages/notifications/controller/notification_controller.dart';
 import 'package:url_strategy/url_strategy.dart';
 import 'package:nyoko/Utils/web-functions.dart'
     if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;

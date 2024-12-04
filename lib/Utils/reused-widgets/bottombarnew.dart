@@ -5,14 +5,14 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
-import 'package:nyoko/dashboard/screens/screens/dashboard.dart';
+import 'package:nyoko/dashboard/screens/dashboard/dashboard.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/screens/home_screen.dart';
-import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/controller/notification_controller.dart';
-import 'package:nyoko/notifications/screens/chats_screen.dart';
-import 'package:nyoko/notifications/screens/notification_screen.dart';
-import 'package:nyoko/notifications/screens/notification_screen_photographer.dart';
+import 'package:nyoko/packages/notifications/controller/chat_controller.dart';
+import 'package:nyoko/packages/notifications/controller/notification_controller.dart';
+import 'package:nyoko/packages/notifications/screens/inbox/inbox-user/inbox_screen.dart';
+import 'package:nyoko/packages/notifications/screens/notifications/notifications.dart';
+import 'package:nyoko/packages/notifications/screens/inbox/inbox-photographer-app.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import 'package:nyoko/bookings/calender/calander.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings_screen.dart';
@@ -116,7 +116,7 @@ class BottomBarNew extends StatelessWidget {
         DashboardScreen(),
         PhotoshootScreen(),
         const CalenderScreen(),
-        NotificationsScreenPhotographer(),
+        InboxPhotographerApp(),
         SettingScreen(
           isPhotographer: AuthController().isVerifiedPhotographer,
         ),
@@ -125,8 +125,8 @@ class BottomBarNew extends StatelessWidget {
       return [
         HomeScreen(),
         PhotoshootScreen(),
-        ChatsScreen(),
-        NotificationsScreenUser(),
+        InboxScreen(),
+        NotificationsScreen(),
         SettingScreen(
           isPhotographer: AuthController().isVerifiedPhotographer,
         ),

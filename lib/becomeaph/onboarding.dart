@@ -362,8 +362,8 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
 
           profileController.initializeController();
           if (isWeb) {
-            GoRouter.of(context).go('/${AppRoutes.becomePhotographerScreenWeb}',
-                extra: "inapp");
+            GoRouter.of(context)
+                .go('/${AppRoutes.becomePhotographerScreen}', extra: "inapp");
           } else {
             PersistentNavBarNavigator.pushNewScreen(context,
                 screen: const BecomePhotographerScreen());

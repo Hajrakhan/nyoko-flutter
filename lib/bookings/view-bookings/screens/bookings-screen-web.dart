@@ -14,7 +14,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/not_found.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/request_card_web.dart';
-import 'package:nyoko/notifications/widgets/nothing-found.dart';
+import 'package:nyoko/packages/notifications/widgets/nothing-found.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class PhotoshootScreenWeb extends StatelessWidget {
