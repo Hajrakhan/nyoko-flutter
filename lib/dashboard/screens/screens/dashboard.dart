@@ -1,0 +1,18 @@
+import 'package:flutter/material.dart';
+import 'package:nyoko/dashboard/screens/screens/dashboard-web.dart';
+import 'package:nyoko/dashboard/screens/screens/dashbaord-app.dart';
+
+class DashboardScreen extends StatelessWidget {
+  const DashboardScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, constraints) {
+      if (constraints.maxWidth > 600) {
+        return DashboardWebScreen();
+      } else {
+        return DashboardScreenApp();
+      }
+    });
+  }
+}

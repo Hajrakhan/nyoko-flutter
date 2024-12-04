@@ -23,6 +23,7 @@ import 'package:nyoko/bookings/create-booking/widgets/location-view-screen.dart'
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer_app.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/screens/add-review-section.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
@@ -71,7 +72,7 @@ class BookingDetailWidgets {
                       PersistentNavBarNavigator.pushNewScreen(
                         context,
                         withNavBar: true,
-                        screen: PhotographerProfile(
+                        screen: PhotographerScreen(
                           id: bookingDetailController.userId!,
                           fromChat: true,
                         ),
@@ -123,7 +124,7 @@ class BookingDetailWidgets {
                                   PersistentNavBarNavigator.pushNewScreen(
                                       context,
                                       withNavBar: true,
-                                      screen: PhotographerProfile(
+                                      screen: PhotographerScreen(
                                         id: bookingDetailController.userId!,
                                         fromChat: true,
                                       ));

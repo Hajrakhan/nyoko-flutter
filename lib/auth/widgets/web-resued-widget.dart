@@ -5,7 +5,7 @@ import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
-import 'package:nyoko/becomeaph/become-photographer-web.dart';
+import 'package:nyoko/becomeaph/screens/become-photographer-web.dart';
 
 class WebReusedWidgets {
   static Widget headingWidget(String title) =>

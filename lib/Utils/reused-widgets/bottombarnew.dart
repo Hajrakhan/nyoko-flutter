@@ -5,7 +5,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
-import 'package:nyoko/dashboard/screens/dashboard.dart';
+import 'package:nyoko/dashboard/screens/screens/dashboard.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/screens/home_screen.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
@@ -123,7 +123,7 @@ class BottomBarNew extends StatelessWidget {
       ];
     } else {
       return [
-        HomeScreenApp(),
+        HomeScreen(),
         PhotoshootScreen(),
         ChatsScreen(),
         NotificationsScreenUser(),

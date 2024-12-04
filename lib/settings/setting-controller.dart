@@ -92,10 +92,10 @@ class SettingController extends GetxController {
 
                         if (AuthController().isVerifiedPhotographer) {
                           GoRouter.of(context)
-                              .replace('/${AppRoutes.dashbaordScreenWeb}');
+                              .replace('/${AppRoutes.dashbaordScreen}');
                         } else {
                           GoRouter.of(context)
-                              .replace('/${AppRoutes.homeScreenWeb}');
+                              .replace('/${AppRoutes.homeScreen}');
                         }
                       },
                       args.button = "Go back to Homepage",
@@ -163,10 +163,10 @@ class SettingController extends GetxController {
                             isSelected.value = 0;
                             if (AuthController().isVerifiedPhotographer) {
                               GoRouter.of(context)
-                                  .replace('/${AppRoutes.dashbaordScreenWeb}');
+                                  .replace('/${AppRoutes.dashbaordScreen}');
                             } else {
                               GoRouter.of(context)
-                                  .replace('/${AppRoutes.homeScreenWeb}');
+                                  .replace('/${AppRoutes.homeScreen}');
                             }
                           },
                           args.button = "Go back to Homepage",
@@ -220,7 +220,7 @@ class SettingController extends GetxController {
       if (!isWeb) {
         GoRouter.of(context).replace('/');
       } else {
-        GoRouter.of(context).replace('/${AppRoutes.profileScreenWeb}');
+        GoRouter.of(context).replace('/${AppRoutes.profileScreen}');
       }
     });
   }
@@ -237,9 +237,9 @@ class SettingController extends GetxController {
         GoRouter.of(context).replace('/');
       } else {
         if (value == "user") {
-          GoRouter.of(context).replace('/${AppRoutes.homeScreenWeb}');
+          GoRouter.of(context).replace('/${AppRoutes.homeScreen}');
         } else {
-          GoRouter.of(context).replace('/${AppRoutes.dashbaordScreenWeb}');
+          GoRouter.of(context).replace('/${AppRoutes.dashbaordScreen}');
         }
 
         // PersistentNavBarNavigator.pushNewScreen(context,

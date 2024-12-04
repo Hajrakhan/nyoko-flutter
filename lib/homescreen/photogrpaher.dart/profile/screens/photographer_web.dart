@@ -44,14 +44,14 @@ import 'package:transparent_image/transparent_image.dart';
 
 import '../../../../../Utils/consts/color_consts.dart';
 
-class PhotographerProfileWeb extends StatelessWidget {
+class PhotographerScreenWeb extends StatelessWidget {
   final int id;
   bool? fromChat;
   final TextEditingController _detailsController = TextEditingController();
   PhotographerController profileController = Get.put(PhotographerController());
   final yourScrollController = ScrollController();
 
-  PhotographerProfileWeb({
+  PhotographerScreenWeb({
     Key? key,
     required this.fromChat,
     required this.id,
@@ -670,10 +670,10 @@ class PhotographerProfileWeb extends StatelessWidget {
                               "The user has been blocked", true, context);
                           if (AuthController().isVerifiedPhotographer) {
                             GoRouter.of(context)
-                                .replace('/${AppRoutes.dashbaordScreenWeb}');
+                                .replace('/${AppRoutes.dashbaordScreen}');
                           } else {
                             GoRouter.of(context)
-                                .replace('/${AppRoutes.homeScreenWeb}');
+                                .replace('/${AppRoutes.homeScreen}');
                             homeController.pagingController1.value.refresh();
                           }
                         } else {
@@ -793,10 +793,10 @@ class PhotographerProfileWeb extends StatelessWidget {
 
                                   if (AuthController().isVerifiedPhotographer) {
                                     GoRouter.of(context).replace(
-                                        '/${AppRoutes.dashbaordScreenWeb}');
+                                        '/${AppRoutes.dashbaordScreen}');
                                   } else {
                                     GoRouter.of(context)
-                                        .replace('/${AppRoutes.homeScreenWeb}');
+                                        .replace('/${AppRoutes.homeScreen}');
                                   }
                                 } else {
                                   Navigator.of(context).pop();

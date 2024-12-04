@@ -20,6 +20,7 @@ import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer_app.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/models/prediction.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
@@ -148,7 +149,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                 onTap: () {
                   PersistentNavBarNavigator.pushNewScreen(context,
                       withNavBar: true,
-                      screen: PhotographerProfile(
+                      screen: PhotographerScreen(
                         id: widget.id!,
                         fromChat: false,
                       ));

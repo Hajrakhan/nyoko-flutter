@@ -1,26 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/backend/profile_provider.dart';
-import 'package:nyoko/becomeaph/widgets/become-photo-widgets.dart';
-import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/models/checklist.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
-import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
-import 'package:nyoko/settings/profile/profile-screen.dart';
+import 'package:nyoko/settings/profile/screens/profile-screen.dart';
 
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
-
-import '../../Utils/consts/web-styles.dart';
 
 class ChecklistScreen extends StatefulWidget {
   const ChecklistScreen({super.key});

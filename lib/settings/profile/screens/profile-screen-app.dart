@@ -1,5 +1,4 @@
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -14,12 +13,11 @@ import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 // ignore: must_be_immutable
-class ProfileScreen extends StatelessWidget {
-  Function()? onPressed;
-  ProfileScreen({super.key, this.onPressed, this.currentIndex = 0});
+class ProfileScreenApp extends StatelessWidget {
+  ProfileScreenApp({super.key, this.currentIndex = 0});
   int? currentIndex;
-  ProfileController profileController = Get.put(ProfileController());
-  GlobalKey<ContainedTabBarViewState> _key = GlobalKey();
+  ProfileController profileController = Get.find();
+  final GlobalKey<ContainedTabBarViewState> _key = GlobalKey();
 
   @override
   Widget build(BuildContext context) {

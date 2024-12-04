@@ -12,7 +12,7 @@ import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/becomeaph/become-photo-controller.dart';
-import 'package:nyoko/becomeaph/becomePhotographer.dart';
+import 'package:nyoko/becomeaph/screens/becomePhotographer.dart';
 import 'package:nyoko/becomeaph/widgets/message.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';

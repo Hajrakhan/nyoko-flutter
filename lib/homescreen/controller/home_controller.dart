@@ -7,9 +7,10 @@ import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
 import 'package:nyoko/models/bookmark.dart';
 import 'package:nyoko/models/user.dart';
-import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer_app.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
 import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
@@ -92,11 +93,12 @@ class HomeController extends GetxController {
 
   openPhotographerProfile(context, id, bool? isWeb) {
     if (isWeb == true) {
-      GoRouter.of(context).go('/photographer-Profile/${id}/${false}');
+      GoRouter.of(context)
+          .go('/photographer-Profile/$id', extra: {"fromChat": false});
     } else {
       PersistentNavBarNavigator.pushNewScreenWithRouteSettings(
         context,
-        screen: PhotographerProfile(
+        screen: PhotographerScreen(
           fromChat: false,
           id: id,
         ),

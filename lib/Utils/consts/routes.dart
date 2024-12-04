@@ -9,7 +9,6 @@ class AppRoutes {
   static String otpScreen = 'otp-verification-screen';
   static String resetPasswordScreen = 'reset-password/:code';
   static String successMessageScreen = 'success';
-  static const bookingsWeb = 'bookings';
   static const bookingsHistory = 'bookings-history';
   static const photoshootsScreen = 'photoshoots';
 
@@ -29,15 +28,13 @@ class AppRoutes {
   static const checklistWeb = 'checklistWeb';
 
   static const homeScreenPhotographer = 'dashboard';
+
   static const dashbaordScreen = 'dashboardScreen';
-  static const dashbaordScreenWeb = 'dashboardScreenWeb';
-  static const dashbaordScreenWeb2 = 'dashboardScreenWeb2';
 
   static const exploreScreen = 'explore';
-  static const homeScreenUser = 'home';
+  static const homeScreen = 'home';
   static const searchScreen = 'searched/:searched';
   static const String calenderScreen = 'calender';
-  static const homeScreenWeb = 'homeScreenWeb';
 
   static const bookingDetailsScreen = 'booking-details';
 
@@ -60,9 +57,7 @@ class AppRoutes {
   static const accountScreen = 'account-page';
   static const accountScreenWeb = 'account';
 
-  static const profileScreen = 'profile-page';
-  static const profileScreenWeb = 'profile';
-  static const profileScreenPortfolioWeb = 'portfolio';
+  static const profileScreen = 'profile';
 
   static const profileScreenWebId = 'profile/:id';
 
@@ -91,5 +86,5 @@ class AppRoutes {
   static const leaderBoardScreen = 'leaderboard';
 
   //web routes
-  static const photographerProfileWeb = 'photographer-profile/:id/:fromChat';
+  // static const photographerProfileWeb = 'photographer-profile/:id/:fromChat';
 }

@@ -34,7 +34,7 @@ class MessageBecomePhotographer {
             onPressed: () async {
               //pop two screens
               if (isWeb) {
-                GoRouter.of(context).go('/${AppRoutes.homeScreenWeb}');
+                GoRouter.of(context).go('/${AppRoutes.homeScreen}');
               } else {
                 GoRouter.of(context).push('/bottombarnew/${0}');
               }

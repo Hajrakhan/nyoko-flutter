@@ -173,7 +173,7 @@ class CreateBookingController extends GetxController {
             SettingController settingController = Get.find();
             settingController.isSelected.value = 1;
             photoshootController.selectedIndex.value = 0;
-            GoRouter.of(context).go('/${AppRoutes.bookingsWeb}');
+            GoRouter.of(context).go('/${AppRoutes.photoshootsScreen}');
           };
           WebReusedWidgets().successMessageBox(context, args);
         } else {

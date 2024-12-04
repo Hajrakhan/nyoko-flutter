@@ -53,11 +53,11 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                       settingController.isSelected.value = 0;
                       if (isLoggedIn == true) {
                         if (AuthController().isVerifiedPhotographer) {
-                          GoRouter.of(context).pushReplacement(
-                              '/${AppRoutes.dashbaordScreenWeb}');
+                          GoRouter.of(context)
+                              .pushReplacement('/${AppRoutes.dashbaordScreen}');
                         } else {
                           GoRouter.of(context)
-                              .pushReplacement('/${AppRoutes.homeScreenWeb}');
+                              .pushReplacement('/${AppRoutes.homeScreen}');
                         }
                       } else {
                         GoRouter.of(context)
@@ -77,7 +77,8 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                     actionButton('Bookings', () {
                       PhotoshootController photoshootController = Get.find();
                       photoshootController.getBookingsBe();
-                      GoRouter.of(context).go('/${AppRoutes.bookingsWeb}');
+                      GoRouter.of(context)
+                          .go('/${AppRoutes.photoshootsScreen}');
                     }, 1),
                     actionButton('Notifications', () {
                       GoRouter.of(context).go('/${AppRoutes.notificationUser}');
@@ -122,7 +123,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                     Get.delete<ProfileController>();
 
                                     GoRouter.of(context)
-                                        .go('/${AppRoutes.profileScreenWeb}');
+                                        .go('/${AppRoutes.profileScreen}');
                                   }),
                               const PopupMenuDivider(),
                               popupMenuItem(
