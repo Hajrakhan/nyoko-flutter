@@ -14,9 +14,7 @@ import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart'
 // ignore: must_be_immutable
 class PhotoshootScreen extends StatelessWidget {
   PhotoshootScreen({super.key});
-
-  PhotoshootController controller = Get.find();
-
+  PhotoshootController photoshootController = Get.put(PhotoshootController());
   final tabList = [
     SizedBox(
       width: Get.width * 0.29,
@@ -35,6 +33,9 @@ class PhotoshootScreen extends StatelessWidget {
   ];
   @override
   Widget build(BuildContext context) {
+    photoshootController.getBookingsBe();
+
+    print('photoshoorts');
     return Scaffold(
       body: Container(
         padding: const EdgeInsets.only(
@@ -53,29 +54,29 @@ class PhotoshootScreen extends StatelessWidget {
                   tabs: tabList,
                   tabBarProperties: TabBarPropertiesGet.app,
                   views: [
-                    controller.isLoading.value == true
+                    photoshootController.isLoading.value == true
                         ? loading()
                         : BookingCradsList(
-                            bookings: controller.pendingBookings,
-                            isPhotographer: controller.isPhotographer,
+                            bookings: photoshootController.pendingBookings,
+                            isPhotographer: photoshootController.isPhotographer,
                             headingIndex: 1,
-                            controller: controller,
+                            controller: photoshootController,
                           ),
-                    controller.isLoading.value == true
+                    photoshootController.isLoading.value == true
                         ? loading()
                         : BookingCradsList(
-                            bookings: controller.pastBookings,
-                            isPhotographer: controller.isPhotographer,
+                            bookings: photoshootController.pastBookings,
+                            isPhotographer: photoshootController.isPhotographer,
                             headingIndex: 2,
-                            controller: controller,
+                            controller: photoshootController,
                           ),
-                    controller.isLoading.value == true
+                    photoshootController.isLoading.value == true
                         ? loading()
                         : BookingCradsList(
-                            bookings: controller.cancelledBookings,
-                            isPhotographer: controller.isPhotographer,
+                            bookings: photoshootController.cancelledBookings,
+                            isPhotographer: photoshootController.isPhotographer,
                             headingIndex: 3,
-                            controller: controller,
+                            controller: photoshootController,
                           ),
                   ],
                 ),

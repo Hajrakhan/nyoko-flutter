@@ -13,13 +13,10 @@ import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/becomeaph/become-photo-controller.dart';
 import 'package:nyoko/becomeaph/screens/becomePhotographer.dart';
-import 'package:nyoko/becomeaph/widgets/message.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
-import 'package:onboarding/onboarding.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 class OnboardasPhotographer extends StatefulWidget {
   const OnboardasPhotographer({super.key});
@@ -365,8 +362,8 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
             GoRouter.of(context)
                 .go('/${AppRoutes.becomePhotographerScreen}', extra: "inapp");
           } else {
-            PersistentNavBarNavigator.pushNewScreen(context,
-                screen: const BecomePhotographerScreen());
+            Navigator.of(context).push(MaterialPageRoute(
+                builder: (context) => const BecomePhotographerScreen()));
           }
         },
       ),

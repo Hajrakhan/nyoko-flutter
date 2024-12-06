@@ -163,7 +163,7 @@ class _HomeScreenWebState extends State<HomeScreenWeb> {
               ),
               builderDelegate: PagedChildBuilderDelegate<SearchedUserModel>(
                   noItemsFoundIndicatorBuilder: (context) {
-                controller.pagingController1.value.refresh();
+                pagingController1.value.refresh();
                 return UserCardLazyLoading.web(context);
               }, firstPageProgressIndicatorBuilder: (context) {
                 return UserCardLazyLoading.web(context);

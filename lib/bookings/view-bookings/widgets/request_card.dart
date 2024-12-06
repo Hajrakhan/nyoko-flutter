@@ -12,7 +12,6 @@ import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controll
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 class RequestCard {
   Widget view(
@@ -103,12 +102,9 @@ class RequestCard {
                     BookingDetailController bookingDetailController =
                         Get.put(BookingDetailController());
                     bookingDetailController.setSelectedBooking(booking!);
-                    PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: ViewBookingDetailScreen(
-                            bookingId: booking.id!, onPressed: null));
-                    // await GoRouter.of(context).push(
-                    //     '/photoshoot-details/${(key as ValueKey).value}',
-                    //     extra: {"app": true});
+                    Navigator.of(context).push(MaterialPageRoute(
+                        builder: (context) => ViewBookingDetailScreen(
+                            bookingId: booking.id!, onPressed: null)));
                   },
                   child: Padding(
                       padding: const EdgeInsets.symmetric(

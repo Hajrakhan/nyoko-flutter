@@ -16,15 +16,14 @@ import 'package:nyoko/bookings/create-booking/controller/create-booking-controll
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/template.dart';
-import 'package:nyoko/packages/notifications/controller/chat_controller.dart';
-import 'package:nyoko/packages/notifications/screens/messages/messaging.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
+import 'package:nyoko/notifications/screens/messages/messaging.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
 import 'package:nyoko/bookings/create-booking/screens/create-booking-screen.dart';
 import 'package:nyoko/packages/widgets/packageslider.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/widgets/loading-app.dart';
 import 'package:nyoko/homescreen/widgets/slider.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/about-section.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
@@ -291,13 +290,13 @@ class PhotographerScreenApp extends StatelessWidget {
                     ChatControllerGetx chatControllerGetx = Get.find();
                     chatControllerGetx.createChat(id, 0).then((value) => {
                           EasyLoading.dismiss(),
-                          PersistentNavBarNavigator.pushNewScreen(context,
-                              screen: MessagingScreen(
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (context) => MessagingScreen(
                                   id: snapshot.id,
                                   chatId: value.chat!.id,
                                   name:
                                       ' ${snapshot.firstName} ${snapshot.lastName}',
-                                  avatar: snapshot.profilePhoto))
+                                  avatar: snapshot.profilePhoto)))
                         });
                   },
                   child: RichText(
@@ -370,8 +369,8 @@ class PhotographerScreenApp extends StatelessWidget {
               Get.put(CreateBookingController());
           createBookingControlelr.reset();
 
-          PersistentNavBarNavigator.pushNewScreen(context,
-              screen: CreateBookingScreen(profile: snapshot));
+          Navigator.of(context).push(MaterialPageRoute(
+              builder: (Co) => CreateBookingScreen(profile: snapshot)));
         },
         style: ButtonStyle(
           backgroundColor:
@@ -899,7 +898,6 @@ class PhotographerScreenApp extends StatelessWidget {
                               chatControllerGetx.pagingController.value
                                   .refresh();
                             }
-                            homeController.pagingController1.value.refresh();
                             homeController.getBookMarkedPhotographers();
                             bottombarController.onUpdated(0);
 
@@ -1083,8 +1081,6 @@ class PhotographerScreenApp extends StatelessWidget {
                                     .refresh();
                                 homeController.getBookMarkedPhotographers();
 
-                                homeController.pagingController1.value
-                                    .refresh();
                                 bottombarController.onUpdated(0);
 
                                 // PersistentNavBarNavigator.pushNewScreen(context,

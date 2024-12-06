@@ -22,7 +22,6 @@ import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
 import 'package:nyoko/bookings/photovault/screens/external-linkk-screen.dart';
 import 'package:nyoko/bookings/photovault/screens/upload.dart';
 import 'package:nyoko/bookings/photovault/screens/viewPhotos.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:nyoko/Utils/web-functions.dart'
     if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
@@ -55,13 +54,14 @@ class ActionButtons {
                     GoRouter.of(context).go(
                         '/upload-screen/${photovaultController.folderName!.folder!.split('/')[1]}/${bookingDetailController.bookingStatus}');
                   } else {
-                    PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: UploadManagerScreen(
-                          bookingStatus: bookingDetailController.bookingStatus,
-                          bookingId: int.parse(photovaultController
-                              .folderName!.folder!
-                              .split('/')[1]),
-                        ));
+                    Navigator.of(context).push(MaterialPageRoute(
+                        builder: (context) => UploadManagerScreen(
+                              bookingStatus:
+                                  bookingDetailController.bookingStatus,
+                              bookingId: int.parse(photovaultController
+                                  .folderName!.folder!
+                                  .split('/')[1]),
+                            )));
                   }
                 },
               )));
@@ -107,10 +107,10 @@ class ActionButtons {
                 GoRouter.of(context).go(
                     '/${AppRoutes.viewPhotosScreenWeb}/${encodeBookingId(bookingId.toString())}');
               } else {
-                PersistentNavBarNavigator.pushNewScreen(context,
-                    screen: ViewPhotosScreen(
-                      bookingId: bookingId,
-                    ));
+                Navigator.of(context).push(MaterialPageRoute(
+                    builder: (context) => ViewPhotosScreen(
+                          bookingId: bookingId,
+                        )));
               }
             }),
       );
@@ -166,9 +166,9 @@ class ActionButtons {
                         context);
                   }
                 } else {
-                  PersistentNavBarNavigator.pushNewScreen(context,
-                      screen: ExternalLinkScreen(
-                          photovaultController.folderName!.externalLink!));
+                  Navigator.of(context).push(MaterialPageRoute(
+                      builder: (context) => ExternalLinkScreen(
+                          photovaultController.folderName!.externalLink!)));
                 }
               },
               icon2: InkWell(
@@ -386,11 +386,11 @@ class ActionButtons {
                     bookingModel:
                         bookingDetailController.selectedBooking!.value);
               } else {
-                PersistentNavBarNavigator.pushNewScreen(context,
-                    screen: ReviseBookingScreen(
+                Navigator.of(context).push(MaterialPageRoute(
+                    builder: (context) => ReviseBookingScreen(
                         chatId: null,
                         bookingModel:
-                            bookingDetailController.selectedBooking!.value));
+                            bookingDetailController.selectedBooking!.value)));
               }
             }));
   }

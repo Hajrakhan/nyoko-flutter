@@ -11,7 +11,6 @@ import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 class AccountController extends GetxController {
@@ -238,11 +237,7 @@ class AccountController extends GetxController {
     EasyLoading.show(status: "Loading");
     await UserData().unblockUser(userId).then((value) async {
       if (value == 200) {
-        HomeController homeController = Get.find();
-        homeController.pagingController1.value.refresh();
-
         blockedUsers.removeAt(index);
-        print(blockedUsers.length);
         blockedUsers.refresh();
         EasyLoading.dismiss();
         error.value = "The user has been unblocked";

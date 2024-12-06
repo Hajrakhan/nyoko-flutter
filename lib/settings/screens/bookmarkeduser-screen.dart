@@ -5,12 +5,10 @@ import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
-import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer_app.dart';
 import 'package:nyoko/homescreen/widgets/photographer_card_app.dart';
 import 'package:nyoko/homescreen/widgets/photographer_card_web.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 import 'package:shimmer/shimmer.dart';
 
@@ -220,15 +218,16 @@ class BookMarkedUserScreen extends StatelessWidget {
 
                                         return GestureDetector(
                                           onTap: () {
-                                            PersistentNavBarNavigator
-                                                .pushNewScreen(context,
-                                                    screen: PhotographerScreen(
-                                                        fromChat: false,
-                                                        id: homeController
-                                                            .bookmarkedUsers[
-                                                                index]
-                                                            .bookmarkedUser!
-                                                            .id!));
+                                            Navigator.of(context).push(
+                                                MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        PhotographerScreen(
+                                                            fromChat: false,
+                                                            id: homeController
+                                                                .bookmarkedUsers[
+                                                                    index]
+                                                                .bookmarkedUser!
+                                                                .id!)));
                                           },
                                           child: PhotographerCardApp(
                                             user: searchedUserModel,

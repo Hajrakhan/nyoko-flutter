@@ -1,19 +1,56 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/icons.dart';
+import 'package:nyoko/backend/search.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
 import 'package:nyoko/homescreen/widgets/search_photographer.dart';
 import 'package:nyoko/homescreen/widgets/user-lazy-loading.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
 import 'package:nyoko/homescreen/widgets/photographer_card_app.dart';
 
-class HomeScreenApp extends StatelessWidget {
+class HomeScreenApp extends StatefulWidget {
   HomeScreenApp({super.key});
-  HomeController controller = Get.find();
+
+  @override
+  State<HomeScreenApp> createState() => _HomeScreenAppState();
+}
+
+class _HomeScreenAppState extends State<HomeScreenApp> {
+  HomeController controller = Get.put(HomeController());
+  int pageSize = 5;
+
+  PagingController<int, SearchedUserModel> pagingController1 =
+      PagingController(firstPageKey: 0);
+
+  Future<void> getPaginatedPhotographers(int pageKey) async {
+    try {
+      List<SearchedUserModel> newItems = await SearchData()
+          .searchUser('Qatar', pageKey: pageKey, pageSize: pageSize);
+      List<SearchedUserModel> filteredNewItems = newItems;
+
+      final isLastPage = filteredNewItems.length < pageSize;
+      if (isLastPage) {
+        pagingController1.appendLastPage(filteredNewItems);
+      } else {
+        final nextPageKey = pageKey + filteredNewItems.length;
+        pagingController1.appendPage(filteredNewItems, nextPageKey);
+      }
+    } catch (error) {
+      pagingController1.error = error;
+    }
+  }
+
+  @override
+  void initState() {
+    pagingController1.addPageRequestListener((pageKey) {
+      getPaginatedPhotographers(
+        pageKey,
+      );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,43 +69,45 @@ class HomeScreenApp extends StatelessWidget {
                   isWeb: false,
                 ),
               ),
-              Obx(() => Expanded(
-                    child: PagedListView<int, SearchedUserModel>(
-                        padding: const EdgeInsets.all(0),
-                        pagingController: controller.pagingController1.value,
-                        builderDelegate:
-                            PagedChildBuilderDelegate<SearchedUserModel>(
-                                noItemsFoundIndicatorBuilder: (context) {
-                          controller.pagingController1.value.refresh();
-                          return UserCardLazyLoading.app();
-                        }, firstPageProgressIndicatorBuilder: (context) {
-                          return UserCardLazyLoading.app();
-                        }, firstPageErrorIndicatorBuilder: (context) {
-                          return UserCardLazyLoading.app();
-                        }, itemBuilder: (context, searched, index) {
-                          return GestureDetector(
-                              onTap: () => controller.openPhotographerProfile(
-                                  context, searched.photographer!.id, false),
-                              child: PhotographerCardApp(
-                                onBookmark: () async {
-                                  bool? isBookmarked =
-                                      await controller.bookmarkUser(controller
-                                          .pagingController1
-                                          .value
-                                          .itemList![index]
-                                          .photographer!
-                                          .id);
-                                  if (isBookmarked == true) {
-                                    searched.isBookmarked =
-                                        !searched.isBookmarked!;
-                                    controller.pagingController1.refresh();
-                                  }
-                                },
-                                user: controller
-                                    .pagingController1.value.itemList![index],
-                              ));
-                        })),
-                  ))
+              Expanded(
+                child: PagedListView<int, SearchedUserModel>(
+                    padding: const EdgeInsets.all(0),
+                    pagingController: pagingController1,
+                    builderDelegate:
+                        PagedChildBuilderDelegate<SearchedUserModel>(
+                            noItemsFoundIndicatorBuilder: (context) {
+                      pagingController1.refresh();
+                      return UserCardLazyLoading.app();
+                    }, firstPageProgressIndicatorBuilder: (context) {
+                      return UserCardLazyLoading.app();
+                    }, firstPageErrorIndicatorBuilder: (context) {
+                      return UserCardLazyLoading.app();
+                    }, itemBuilder: (context, searched, index) {
+                      return GestureDetector(
+                          onTap: () async => {
+                                await Navigator.of(context).push(
+                                    MaterialPageRoute(
+                                        builder: (context) =>
+                                            PhotographerScreen(
+                                                fromChat: false,
+                                                id: searched
+                                                    .photographer!.id!))),
+                                pagingController1.refresh()
+                              },
+                          child: PhotographerCardApp(
+                            onBookmark: () async {
+                              bool? isBookmarked = await controller
+                                  .bookmarkUser(pagingController1
+                                      .value.itemList![index].photographer!.id);
+                              if (isBookmarked == true) {
+                                searched.isBookmarked = !searched.isBookmarked!;
+                                pagingController1.refresh();
+                              }
+                            },
+                            user: pagingController1.value.itemList![index],
+                          ));
+                    })),
+              )
             ],
           ),
         ));

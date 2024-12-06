@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
+import 'package:nyoko/Utils/bottombarnew1.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/app.dart';
@@ -18,10 +19,10 @@ import 'package:nyoko/bookings/view-bookings/screens/bookings-screen-web.dart';
 import 'package:nyoko/dashboard/screens/dashboard/dashboard.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
 import 'package:nyoko/homescreen/screens/home_screen.dart';
-import 'package:nyoko/packages/notifications/screens/messages/messages-web.dart';
-import 'package:nyoko/packages/notifications/screens/inbox/inbox-user/inbox_screen.dart';
-import 'package:nyoko/packages/notifications/screens/notifications/notifications.dart';
-import 'package:nyoko/packages/notifications/screens/inbox/inbox-photographer-app.dart';
+import 'package:nyoko/notifications/screens/messages/messages-web.dart';
+import 'package:nyoko/notifications/screens/inbox/inbox-user/inbox_screen.dart';
+import 'package:nyoko/notifications/screens/notifications/notifications.dart';
+import 'package:nyoko/notifications/screens/inbox/inbox-photographer-app.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
 import 'package:nyoko/packages/screens/packages-screen.dart';
@@ -39,7 +40,7 @@ import 'package:nyoko/auth/screens/signup_screen.dart';
 import 'package:nyoko/becomeaph/screens/becomePhotographer.dart';
 import 'package:nyoko/becomeaph/onboarding.dart';
 import 'package:nyoko/bookings/calender/calander.dart';
-import 'package:nyoko/packages/notifications/screens/messages/messaging.dart';
+import 'package:nyoko/notifications/screens/messages/messaging.dart';
 import 'package:nyoko/dashboard/screens/checklist/checklist.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/dashboard/screens/rank/leaderboard.dart';
@@ -105,15 +106,15 @@ GoRouter routes = GoRouter(
                 ),
         ),
         routes: [
-          GoRoute(
-            path: AppRoutes.bottomBarNew,
-            redirect: (context, state) => _redirect(context),
-            builder: (_, __) => BottomBarNew(
-              selectedIndex: __.pathParameters['selectedIndex'] != null
-                  ? int.parse(__.pathParameters['selectedIndex']!)
-                  : 0,
-            ),
-          ),
+          // GoRoute(
+          //   path: AppRoutes.bottomBarNew,
+          //   redirect: (context, state) => _redirect(context),
+          //   builder: (_, __) => BottomBarNew(
+          //     selectedIndex: __.pathParameters['selectedIndex'] != null
+          //         ? int.parse(__.pathParameters['selectedIndex']!)
+          //         : 0,
+          //   ),
+          // ),
           GoRoute(
             path: AppRoutes.uploadPhotosScreen,
             redirect: (context, state) => _redirect(context),
@@ -274,7 +275,7 @@ GoRouter routes = GoRouter(
                   if (constraints.maxWidth > 600) {
                     return const DashboardScreen();
                   } else {
-                    return BottomBarNew(
+                    return LayoutScaffold1(
                       selectedIndex: 0,
                     );
                   }
@@ -293,7 +294,7 @@ GoRouter routes = GoRouter(
                   if (constraints.maxWidth > 600) {
                     return PhotoshootScreenWeb();
                   } else {
-                    return BottomBarNew(
+                    return LayoutScaffold1(
                       selectedIndex: 1,
                     );
                   }
@@ -383,7 +384,7 @@ GoRouter routes = GoRouter(
           GoRoute(
               path: AppRoutes.exploreScreen,
               redirect: (context, state) => _redirect(context),
-              builder: (_, __) => BottomBarNew(selectedIndex: 2)),
+              builder: (_, __) => LayoutScaffold1(selectedIndex: 2)),
           GoRoute(
               path: AppRoutes.createPackageScreen,
               redirect: (context, state) => _redirect(context),

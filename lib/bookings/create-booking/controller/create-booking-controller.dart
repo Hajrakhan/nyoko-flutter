@@ -14,10 +14,9 @@ import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/packages/notifications/controller/chat_controller.dart';
-import 'package:nyoko/packages/notifications/screens/messages/messaging-controller.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
+import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
@@ -191,8 +190,8 @@ class CreateBookingController extends GetxController {
           PhotoshootController photoshootController = Get.find();
           photoshootController.getBookingsBe();
 
-          PersistentNavBarNavigator.pushNewScreen(context,
-              screen: SuccessMessageScreen(args: args));
+          Navigator.of(context).push(MaterialPageRoute(
+              builder: (context) => SuccessMessageScreen(args: args)));
         }
         // ignore: use_build_context_synchronously
       } else {
@@ -341,8 +340,8 @@ class CreateBookingController extends GetxController {
             };
             WebReusedWidgets().successMessageBox(context, args);
           } else {
-            PersistentNavBarNavigator.pushNewScreen(context,
-                screen: SuccessMessageScreen(args: args));
+            Navigator.of(context).push(MaterialPageRoute(
+                builder: (context) => SuccessMessageScreen(args: args)));
           }
 
           // ignore: use_build_context_synchronously

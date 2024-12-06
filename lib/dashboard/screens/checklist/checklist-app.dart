@@ -7,7 +7,6 @@ import 'package:nyoko/backend/profile_provider.dart';
 import 'package:nyoko/models/checklist.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import 'package:nyoko/settings/profile/screens/profile-screen.dart';
 
 import 'package:provider/provider.dart';
@@ -155,11 +154,10 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
                     TextButton(
                         onPressed: () async {
                           if (user.checklist!.profileCompleted != true) {
-                            await PersistentNavBarNavigator.pushNewScreen(
-                                context,
-                                screen: ProfileScreen(
-                                  currentIndex: 1,
-                                ));
+                            await Navigator.of(context).push(MaterialPageRoute(
+                                builder: (context) => ProfileScreen(
+                                      currentIndex: 1,
+                                    )));
 
                             setState(() {});
                             await Provider.of<ProfileP>(context, listen: false)
@@ -174,11 +172,10 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
                     TextButton(
                         onPressed: () async {
                           if (user.checklist!.portfolio != true) {
-                            await PersistentNavBarNavigator.pushNewScreen(
-                                context,
-                                screen: ProfileScreen(
-                                  currentIndex: 2,
-                                ));
+                            await Navigator.of(context).push(MaterialPageRoute(
+                                builder: (context) => ProfileScreen(
+                                      currentIndex: 2,
+                                    )));
                             setState(() {});
                             await Provider.of<ProfileP>(context, listen: false)
                                 .getChecklist();
@@ -193,9 +190,8 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
                             PackagesController packagesController =
                                 Get.put(PackagesController());
                             packagesController.resetControllers();
-                            await PersistentNavBarNavigator.pushNewScreen(
-                                context,
-                                screen: CreatePackage());
+                            await Navigator.of(context).push(MaterialPageRoute(
+                                builder: (context) => CreatePackage()));
 
                             setState(() {});
                             Provider.of<ProfileP>(context, listen: false)

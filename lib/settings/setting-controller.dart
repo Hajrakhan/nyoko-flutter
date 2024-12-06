@@ -13,12 +13,12 @@ import 'package:nyoko/backend/common.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/models/feedback.dart';
 import 'package:nyoko/models/invite.dart';
-import 'package:nyoko/packages/notifications/controller/chat_controller.dart';
-import 'package:nyoko/packages/notifications/controller/notification_controller.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
+import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/settings/profile/screens/profile-screen.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 class SettingController extends GetxController {
   RxInt selectedTab = 0.obs;
@@ -103,8 +103,9 @@ class SettingController extends GetxController {
                     }
                   else
                     {
-                      PersistentNavBarNavigator.pushNewScreen(context,
-                          screen: SuccessMessageScreen(args: args))
+                      Navigator.of(context).push(MaterialPageRoute(
+                          builder: (context) =>
+                              SuccessMessageScreen(args: args)))
                     }
                 }
               else
@@ -174,25 +175,29 @@ class SettingController extends GetxController {
                         }
                       else
                         {
-                          PersistentNavBarNavigator.pushNewScreen(context,
-                              screen: SuccessMessageScreen(args: args))
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (context) =>
+                                  SuccessMessageScreen(args: args)))
+                          // PersistentNavBarNavigator.pushNewScreen(context,
+                          //     screen: SuccessMessageScreen(args: args))
                         }
                     }
                   else
                     {
                       EasyLoading.dismiss(),
-                      PersistentNavBarNavigator.pushNewScreen(context,
-                          screen: SuccessMessageScreen(
-                            args: ScreenArguments(
-                                message2: null,
-                                title: 'Invitation failed',
-                                message: 'Invitation failed, please try again',
-                                button: 'Try again',
-                                onPressed: () {
-                                  Navigator.of(context).pop();
-                                  Navigator.of(context).pop();
-                                }),
-                          ))
+                      Navigator.of(context).push(MaterialPageRoute(
+                          builder: (context) => SuccessMessageScreen(
+                                args: ScreenArguments(
+                                    message2: null,
+                                    title: 'Invitation failed',
+                                    message:
+                                        'Invitation failed, please try again',
+                                    button: 'Try again',
+                                    onPressed: () {
+                                      Navigator.of(context).pop();
+                                      Navigator.of(context).pop();
+                                    }),
+                              )))
                     }
                 });
       }
@@ -213,12 +218,12 @@ class SettingController extends GetxController {
       Navigator.of(context).pop();
       EasyLoading.dismiss();
       chatControllerGetx.reinitializePagingController();
-      Timer(const Duration(milliseconds: 100), () {
-        bottombarController.selectedIndex.refresh();
-      });
 
       if (!isWeb) {
-        GoRouter.of(context).replace('/');
+        Navigator.of(context).push(MaterialPageRoute(
+            builder: (context) => ProfileScreen(
+                  currentIndex: 1,
+                )));
       } else {
         GoRouter.of(context).replace('/${AppRoutes.profileScreen}');
       }
@@ -233,17 +238,12 @@ class SettingController extends GetxController {
       BottombarController bottombarController = Get.find();
       chatControllerGetx.reinitializePagingController();
       bottombarController.onUpdated(0);
-      if (!isWeb) {
-        GoRouter.of(context).replace('/');
-      } else {
+      if (isWeb) {
         if (value == "user") {
           GoRouter.of(context).replace('/${AppRoutes.homeScreen}');
         } else {
           GoRouter.of(context).replace('/${AppRoutes.dashbaordScreen}');
         }
-
-        // PersistentNavBarNavigator.pushNewScreen(context,
-        //     withNavBar: false, screen: SplashScreen());
       }
     });
   }

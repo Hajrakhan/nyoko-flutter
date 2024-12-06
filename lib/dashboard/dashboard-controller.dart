@@ -15,6 +15,7 @@ class DashboardController extends GetxController {
   Rx<TopTenModel> topTenModel = TopTenModel().obs;
 
   getDashboardData() async {
+    print("get dashbaord data");
     isLoading.value = true;
     DashbaordData? dashbaordData1 = await Profile.getDashboardData();
     dashbaordData = dashbaordData1.obs;
@@ -37,7 +38,7 @@ class DashboardController extends GetxController {
   }
 
   void oninit() {
-    getTop10();
+    // getTop10();
 
     getDashboardData();
     super.onInit();

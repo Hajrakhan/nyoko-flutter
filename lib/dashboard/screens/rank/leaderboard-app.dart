@@ -9,6 +9,7 @@ class LeaderboardAppScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    dashboardController.getTop10();
     return Scaffold(
         appBar: AppBar(),
         body: SingleChildScrollView(

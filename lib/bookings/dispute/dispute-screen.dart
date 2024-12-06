@@ -16,7 +16,6 @@ import 'package:nyoko/bookings/dispute/dispute-controller.dart';
 import 'package:nyoko/bookings/dispute/dispute-widgets.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/screens/feedback.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 class Dispute extends StatelessWidget {
   Dispute({this.isWeb});
@@ -94,8 +93,8 @@ class Dispute extends StatelessWidget {
 
               GoRouter.of(context).replace('/${AppRoutes.feedbackScreen}');
             } else {
-              PersistentNavBarNavigator.pushNewScreen(context,
-                  screen: FeedBackScreen());
+              Navigator.of(context).push(
+                  MaterialPageRoute(builder: (context) => FeedBackScreen()));
             }
           },
           child: DisputeReusedWidgets().getText(

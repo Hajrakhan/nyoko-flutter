@@ -7,6 +7,7 @@ class DashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print("dashboard");
     return LayoutBuilder(builder: (context, constraints) {
       if (constraints.maxWidth > 600) {
         return DashboardWebScreen();

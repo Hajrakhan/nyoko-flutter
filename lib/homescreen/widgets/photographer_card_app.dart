@@ -8,7 +8,6 @@ import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
-import 'package:shimmer/shimmer.dart';
 
 class PhotographerCardApp extends StatelessWidget {
   PhotographerCardApp({super.key, this.user, this.onBookmark});

@@ -14,7 +14,6 @@ import 'package:nyoko/packages/widgets/reused-widgets.dart';
 import 'package:photo_view/photo_view.dart';
 
 import '../../Utils/consts/color_consts.dart';
-import '../../persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 class ViewPackage extends StatelessWidget {
   //get package as argument
@@ -134,9 +133,10 @@ class ViewPackage extends StatelessWidget {
                                     packagesController
                                         .initializeEditPackage(index);
 
-                                    PersistentNavBarNavigator.pushNewScreen(
-                                        context,
-                                        screen: EditPkgApp(index: index));
+                                    Navigator.of(context).push(
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                EditPkgApp(index: index)));
                                   }
                                 },
                                 itemBuilder: (BuildContext context) =>

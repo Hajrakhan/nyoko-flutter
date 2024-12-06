@@ -2,9 +2,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
+import 'package:nyoko/Utils/bottombarnew1.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
-import 'package:nyoko/dashboard/screens/screens/dashboard-web.dart';
+import 'package:nyoko/dashboard/screens/dashboard/dashboard-web.dart';
 import 'package:nyoko/homescreen/screens/home-screen-web.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
@@ -58,7 +59,8 @@ class _SplashScreenState extends State<SplashScreen> {
                     return HomeScreenWeb();
                   }
                 } else {
-                  return BottomBarNew();
+                  return LayoutScaffold1();
+                  // return HomeScreen1();
                 }
               });
             } else {

@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/settings/account_settings/account_setting_controller.dart';
 import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';
@@ -15,7 +14,7 @@ import 'package:nyoko/settings/account_settings/screens/revenue.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/widgets/settingTile.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
+
 import 'package:nyoko/splash/auth_controller.dart';
 
 class AccountScreenApp extends StatelessWidget {
@@ -59,8 +58,8 @@ class AccountScreenApp extends StatelessWidget {
                     onTap: () {
                       Get.delete<AccountController>();
 
-                      PersistentNavBarNavigator.pushNewScreen(context,
-                          screen: const RevenueScreen());
+                      Navigator.of(context).push(MaterialPageRoute(
+                          builder: (context) => const RevenueScreen()));
                     }),
               if (AuthController().isVerifiedPhotographer) divider(),
               settingTile(
@@ -68,8 +67,8 @@ class AccountScreenApp extends StatelessWidget {
                   icon: Icons.email_outlined,
                   onTap: () {
                     Get.delete<AccountController>();
-                    PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: ChangeEmailScreen());
+                    Navigator.of(context).push(MaterialPageRoute(
+                        builder: (context) => ChangeEmailScreen()));
                   }),
               divider(),
               settingTile(
@@ -78,8 +77,8 @@ class AccountScreenApp extends StatelessWidget {
                   onTap: () {
                     Get.delete<AccountController>();
 
-                    PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: ChangePassword());
+                    Navigator.of(context).push(MaterialPageRoute(
+                        builder: (context) => ChangePassword()));
                   }),
               divider(),
               settingTile(
@@ -88,8 +87,8 @@ class AccountScreenApp extends StatelessWidget {
                   onTap: () {
                     Get.delete<AccountController>();
 
-                    PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: const ChangeUsernameScreen());
+                    Navigator.of(context).push(MaterialPageRoute(
+                        builder: (context) => const ChangeUsernameScreen()));
                   }),
               divider(),
               settingTile(
@@ -99,8 +98,8 @@ class AccountScreenApp extends StatelessWidget {
                     Get.delete<AccountController>();
                     Get.delete<ProfileController>();
 
-                    PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: ChangeCurrency());
+                    Navigator.of(context).push(MaterialPageRoute(
+                        builder: (context) => ChangeCurrency()));
                   }),
               divider(),
               settingTile(
@@ -109,8 +108,8 @@ class AccountScreenApp extends StatelessWidget {
                   onTap: () {
                     Get.delete<AccountController>();
 
-                    PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: const BlockedUsersScreen());
+                    Navigator.of(context).push(MaterialPageRoute(
+                        builder: (context) => const BlockedUsersScreen()));
                   }),
               divider(),
               settingTile(
@@ -118,9 +117,8 @@ class AccountScreenApp extends StatelessWidget {
                   icon: Icons.delete,
                   onTap: () {
                     Get.delete<AccountController>();
-
-                    PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: DeleteAccount());
+                    Navigator.of(context).push(MaterialPageRoute(
+                        builder: (context) => DeleteAccount()));
                   }),
               divider()
             ],

@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
@@ -13,7 +12,6 @@ import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import '../../../../Utils/consts/alignment_consts.dart';
 
 class ViewBookingDetailScreen extends StatefulWidget {
@@ -133,8 +131,8 @@ class _ViewBookingDetailScreenState extends State<ViewBookingDetailScreen> {
                     photoshootController.setDiscardedBookings(
                         bookingDetailController
                             .selectedBooking!.value.revisedForm);
-                    PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: BookingHistory());
+                    Navigator.of(context).push(MaterialPageRoute(
+                        builder: (context) => BookingHistory()));
                   },
                   child: Container(
                       height: 20,

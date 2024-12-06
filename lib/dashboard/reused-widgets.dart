@@ -14,7 +14,6 @@ import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/dashboard/screens/checklist/checklist.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/packages-screen.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/screens/profile-screen.dart';
 import 'package:shimmer/shimmer.dart';
@@ -65,16 +64,17 @@ class DashboardReusedWidgets {
                                 100) {
                               Get.delete<ProfileController>();
 
-                              await PersistentNavBarNavigator.pushNewScreen(
-                                  context,
-                                  screen: ProfileScreen(
-                                    currentIndex: 0,
-                                  ));
+                              await Navigator.of(context)
+                                  .push(MaterialPageRoute(
+                                      builder: (context) => ProfileScreen(
+                                            currentIndex: 0,
+                                          )));
                               dashboardCOntroller.getDashboardData();
                             } else {
-                              await PersistentNavBarNavigator.pushNewScreen(
-                                  context,
-                                  screen: const ChecklistScreen());
+                              await Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                      builder: (context) =>
+                                          const ChecklistScreen()));
                               dashboardCOntroller.getDashboardData();
                             }
                           },
@@ -95,9 +95,14 @@ class DashboardReusedWidgets {
                             ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
                             : '0',
                         onTap: () async {
-                          await PersistentNavBarNavigator.pushNewScreen(context,
-                              screen: LeaderBoardScreen());
-                          dashboardCOntroller.getDashboardData();
+                          // GoRouter.of(context)
+                          //     .push('/${AppRoutes.leaderBoardScreen}');
+                          await Navigator.of(context).push(MaterialPageRoute(
+                              builder: (context) => LeaderBoardScreen()));
+
+                          // Navigator.of(context, rootNavigator: true).push(
+                          //     MaterialPageRoute(
+                          //         builder: (context) => LeaderBoardScreen()));
                         },
                       ),
                     ),
@@ -123,9 +128,8 @@ class DashboardReusedWidgets {
                             PackagesController packagesController =
                                 Get.put(PackagesController());
                             packagesController.getPackages();
-                            await PersistentNavBarNavigator.pushNewScreen(
-                                context,
-                                screen: PackagesScreen());
+                            await Navigator.of(context).push(MaterialPageRoute(
+                                builder: (context) => PackagesScreen()));
                             dashboardCOntroller.getDashboardData();
                           },
                         ))

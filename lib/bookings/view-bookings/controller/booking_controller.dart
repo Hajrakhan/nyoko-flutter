@@ -33,15 +33,8 @@ class PhotoshootController extends GetxController {
   Rx<bool> isLoading = false.obs;
   RxInt selectedIndex = 0.obs;
 
-  @override
-  void onInit() {
-    // TODO: implement onInit
-    getBookingsBe();
-
-    super.onInit();
-  }
-
   Future<void> getBookingsBe() async {
+    print('get bookings');
     isLoading.value = true;
     await Bookings().getBookings().then((value) => {
           bookings.value = value,

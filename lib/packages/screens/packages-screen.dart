@@ -14,7 +14,6 @@ import 'package:nyoko/packages/screens/view-package.dart';
 import 'package:nyoko/packages/screens/view-web.dart';
 import 'package:nyoko/packages/widgets/reused-widgets.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:shimmer/shimmer.dart';
@@ -271,9 +270,10 @@ class PackagesScreen extends StatelessWidget {
                                           Get.find();
                                       portfolioController.getPortfolioBe();
                                       packagesController.resetControllers();
-                                      PersistentNavBarNavigator.pushNewScreen(
-                                          context,
-                                          screen: CreatePackage());
+                                      Navigator.of(context).push(
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  CreatePackage()));
                                     });
                                   }
                                 }
@@ -294,9 +294,10 @@ class PackagesScreen extends StatelessWidget {
                                   category:
                                       '${packagesController.packages[index - 1].catagory?.name}',
                                   onPressed: () async {
-                                    PersistentNavBarNavigator.pushNewScreen(
-                                        context,
-                                        screen: ViewPackage(index: index - 1));
+                                    Navigator.of(context).push(
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                ViewPackage(index: index - 1)));
                                   },
                                 );
                               },

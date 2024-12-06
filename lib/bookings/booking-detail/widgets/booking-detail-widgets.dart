@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -23,9 +22,7 @@ import 'package:nyoko/bookings/create-booking/widgets/location-view-screen.dart'
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
-import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer_app.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/screens/add-review-section.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import '../../../settings/profile/widgets/inpurfeild.dart';
@@ -69,14 +66,12 @@ class BookingDetailWidgets {
                       HomeController().openPhotographerProfile(
                           context, bookingDetailController.userId!, true);
                     } else {
-                      PersistentNavBarNavigator.pushNewScreen(
-                        context,
-                        withNavBar: true,
-                        screen: PhotographerScreen(
+                      Navigator.of(context).push(MaterialPageRoute(
+                        builder: (context) => PhotographerScreen(
                           id: bookingDetailController.userId!,
                           fromChat: true,
                         ),
-                      );
+                      ));
                     }
                   },
                   child: CircleAvatar(
@@ -121,13 +116,11 @@ class BookingDetailWidgets {
                                       bookingDetailController.userId!,
                                       true);
                                 } else {
-                                  PersistentNavBarNavigator.pushNewScreen(
-                                      context,
-                                      withNavBar: true,
-                                      screen: PhotographerScreen(
-                                        id: bookingDetailController.userId!,
-                                        fromChat: true,
-                                      ));
+                                  Navigator.of(context).push(MaterialPageRoute(
+                                      builder: (context) => PhotographerScreen(
+                                            id: bookingDetailController.userId!,
+                                            fromChat: true,
+                                          )));
                                 }
                               }),
                       ],

@@ -8,7 +8,7 @@ import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/create-booking/screens/create-booking-screen.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
+
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:photo_view/photo_view.dart';
 
@@ -350,8 +350,8 @@ class PackageDetails extends StatelessWidget {
               Get.put(CreateBookingController());
           createBookingControlelr.selectedPkg!.value =
               photographerFullProfile!.bookingItems![index!];
-          PersistentNavBarNavigator.pushNewScreen(context,
-              screen: CreateBookingScreen(profile: snapshot));
+          Navigator.of(context).push(MaterialPageRoute(
+              builder: (context) => CreateBookingScreen(profile: snapshot)));
         },
         style: ButtonStyle(
           backgroundColor:
