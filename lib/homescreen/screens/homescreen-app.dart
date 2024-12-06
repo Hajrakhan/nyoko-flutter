@@ -100,11 +100,13 @@ class _HomeScreenAppState extends State<HomeScreenApp> {
                                   .bookmarkUser(pagingController1
                                       .value.itemList![index].photographer!.id);
                               if (isBookmarked == true) {
-                                searched.isBookmarked = !searched.isBookmarked!;
-                                pagingController1.refresh();
+                                setState(() {
+                                  pagingController1.value.itemList![index]
+                                      .isBookmarked = !searched.isBookmarked!;
+                                });
                               }
                             },
-                            user: pagingController1.value.itemList![index],
+                            user: pagingController1.itemList![index],
                           ));
                     })),
               )
