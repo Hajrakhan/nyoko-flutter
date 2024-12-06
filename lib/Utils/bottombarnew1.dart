@@ -28,18 +28,20 @@ class LayoutScaffold1 extends StatelessWidget {
   Widget build(BuildContext context) {
     return Obx(() => Scaffold(
           backgroundColor: ColorConsts.kBackgroundColor,
-          bottomNavigationBar: BottomNavigationBar(
-              selectedLabelStyle: labelStyle(
-                selectedColor,
-              ),
-              unselectedLabelStyle: labelStyle(unselectedColor),
-              backgroundColor: ColorConsts.kBackgroundColor,
-              currentIndex: bottombarController.selectedIndex.value,
-              type: BottomNavigationBarType.fixed, // Fixed
-              selectedItemColor: selectedColor,
-              unselectedItemColor: unselectedColor,
-              onTap: _onTabSelected,
-              items: getItem(bottombarController.notificationOnOtherSide)),
+          bottomNavigationBar: SafeArea(
+            child: BottomNavigationBar(
+                selectedLabelStyle: labelStyle(
+                  selectedColor,
+                ),
+                unselectedLabelStyle: labelStyle(unselectedColor),
+                backgroundColor: ColorConsts.kBackgroundColor,
+                currentIndex: bottombarController.selectedIndex.value,
+                type: BottomNavigationBarType.fixed, // Fixed
+                selectedItemColor: selectedColor,
+                unselectedItemColor: unselectedColor,
+                onTap: _onTabSelected,
+                items: getItem(bottombarController.notificationOnOtherSide)),
+          ),
           body: buildNavigator(),
         ));
   }
