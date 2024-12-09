@@ -17,7 +17,6 @@ class MessagingController extends GetxController {
   ChatController chatController = ChatController();
   List<ChatModel> chats = [];
   List<ChatModel> paginatedChats = [];
-  ChatControllerGetx chatControllerGetx = Get.find();
   int? unreadMessageLength;
   RxList<Message> messages1 = <Message>[].obs;
   Rx<PagingController<int, Message>> messagesPagingController =
@@ -68,6 +67,8 @@ class MessagingController extends GetxController {
   }
 
   Future<void> seen(int id) async {
+    ChatControllerGetx chatControllerGetx = Get.find();
+
     try {
       await chatController.markChatAsRead(id);
       chatControllerGetx.chats
@@ -86,7 +87,6 @@ class MessagingController extends GetxController {
       int chatId = messageSent.chatId!;
       if (chats.indexWhere((element) => element.chat!.id == chatId) == -1) {}
       addMessage(messageSent);
-      chatControllerGetx.pagingController.value.refresh();
     } catch (e) {
       rethrow;
     }
@@ -98,7 +98,6 @@ class MessagingController extends GetxController {
       int chatId = messageSent.chatId!;
       if (chats.indexWhere((element) => element.chat!.id == chatId) == -1) {}
       addMessage(messageSent);
-      chatControllerGetx.pagingController.value.refresh();
     } catch (e) {
       rethrow;
     }
@@ -148,8 +147,6 @@ class MessagingController extends GetxController {
         messageSent1.chatId = chatId;
         if (chats.indexWhere((element) => element.chat!.id == chatId) == -1) {}
         // addMessage(messageSent1);
-
-        chatControllerGetx.pagingController.value.refresh();
       } catch (e) {
         rethrow;
       }
@@ -173,10 +170,6 @@ class MessagingController extends GetxController {
       }
       messageSent1.chatId = chatId;
       if (chats.indexWhere((element) => element.chat!.id == chatId) == -1) {}
-
-      print(messageSent1.toString());
-
-      chatControllerGetx.pagingController.value.refresh();
     } catch (e) {
       rethrow;
     }

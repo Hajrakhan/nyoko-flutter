@@ -21,20 +21,11 @@ class LifecycleController extends GetxController with WidgetsBindingObserver {
   }
 
   void refreshControllers() {
-    // Reinitialize or refresh your controllers here
     final notificationController = Get.find<NotificationController>();
-    // final photoshootController = Get.find<PhotoshootController>();
     final chatControllerGetx = Get.find<ChatControllerGetx>();
-    // final dashboardController = Get.find<DashboardController>();
-    // final homeController = Get.find<HomeController>();
 
-    // photoshootController.getBookingsBe();
     notificationController.getNotifications();
-    chatControllerGetx.pagingController.value.refresh();
-    // homeController.pagingController1.value.refresh();
-    // dashboardController.getDashboardData();
-
-    // Add other refresh logic as needed
+    chatControllerGetx.getChats();
   }
 
   @override

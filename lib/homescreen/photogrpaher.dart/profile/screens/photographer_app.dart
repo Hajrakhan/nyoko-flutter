@@ -894,10 +894,7 @@ class PhotographerScreenApp extends StatelessWidget {
                             if (fromChat! == true) {
                               Navigator.of(context).pop();
                             }
-                            if (!kIsWeb) {
-                              chatControllerGetx.pagingController.value
-                                  .refresh();
-                            }
+
                             homeController.getBookMarkedPhotographers();
                             bottombarController.onUpdated(0);
 
@@ -1067,8 +1064,6 @@ class PhotographerScreenApp extends StatelessWidget {
                                   Get.find();
                               if (value == 201) {
                                 HomeController homeController = Get.find();
-                                ChatControllerGetx chatControllerGetx =
-                                    Get.find();
                                 BottombarController bottombarController =
                                     Get.find();
                                 Navigator.of(context).pop();
@@ -1077,8 +1072,7 @@ class PhotographerScreenApp extends StatelessWidget {
                                 if (fromChat! == true) {
                                   Navigator.of(context).pop();
                                 }
-                                chatControllerGetx.pagingController.value
-                                    .refresh();
+
                                 homeController.getBookMarkedPhotographers();
 
                                 bottombarController.onUpdated(0);

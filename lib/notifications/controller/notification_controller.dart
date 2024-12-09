@@ -8,13 +8,11 @@ import 'package:nyoko/backend/announcements.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-web.dart';
-import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/models/announcement.dart';
 import 'package:nyoko/models/notification.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 class NotificationController extends GetxController {

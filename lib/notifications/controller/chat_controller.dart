@@ -7,8 +7,6 @@ import 'package:nyoko/splash/auth_controller.dart';
 
 class ChatControllerGetx extends GetxController {
   static const _pageSize = 5;
-  Rx<PagingController<int, ChatModel>> pagingController =
-      Rx(PagingController(firstPageKey: 0));
 
   RxList<ChatModel> chats = <ChatModel>[].obs;
   ChatController chatController = ChatController();
@@ -19,14 +17,7 @@ class ChatControllerGetx extends GetxController {
   @override
   void onInit() {
     isLoading.value = true;
-
     getChats();
-
-    pagingController.value.addPageRequestListener((pageKey) {
-      getPaginatedChats(
-        pageKey,
-      );
-    });
 
     super.onInit();
   }
@@ -35,55 +26,18 @@ class ChatControllerGetx extends GetxController {
   void reinitializePagingController() {
     chats.value = [];
     getChats();
-    if (kIsWeb) {
-      pagingController.value.dispose();
-      pagingController.value = PagingController(firstPageKey: 0);
-      pagingController.value.addPageRequestListener((pageKey) {
-        getPaginatedChats(
-          pageKey,
-        );
-      });
-    }
-  }
-
-  Future<void> getPaginatedChats(int pageKey) async {
-    try {
-      List<ChatModel> newItems =
-          await ChatController.getChats(pageKey, _pageSize);
-
-      if (pageKey == 0) {
-        isSelected.value = 0;
-        if (newItems.isNotEmpty) {
-          chat.value = newItems[0];
-        }
-      }
-      List<ChatModel> filteredNewItems = newItems;
-      if (pagingController.value.itemList != null) {
-        filteredNewItems = newItems.where((newItem) {
-          return !pagingController.value.itemList!
-              .any((currentItem) => currentItem.chat!.id == newItem.chat!.id);
-        }).toList();
-      } else {
-        filteredNewItems = newItems;
-      }
-
-      final isLastPage = filteredNewItems.length < _pageSize;
-      if (isLastPage) {
-        pagingController.value.appendLastPage(filteredNewItems);
-      } else {
-        getChats();
-        final nextPageKey = pageKey + filteredNewItems.length;
-        pagingController.value.appendPage(filteredNewItems, nextPageKey);
-      }
-    } catch (error) {
-      pagingController.value.error = error;
-    }
   }
 
   Future<void> getChats() async {
     try {
       await ChatController.getChats(null, null).then((value) => {
-            if (chats != value) {chats.value = value, isLoading.value = false}
+            if (chats.length != value.length)
+              {
+                chats.value = value,
+                isLoading.value = false,
+                print("chat length is : ${chats.length}"),
+                chats.refresh()
+              }
           });
     } catch (e) {
       rethrow;
@@ -93,20 +47,20 @@ class ChatControllerGetx extends GetxController {
   int get newMessagesCount {
     // await getChats();
     // ignore: prefer_is_empty
+    int messagesCount;
     if (chats.length < 0) {
-      return 0;
+      messagesCount = 0;
     }
     if (AuthController().isVerifiedPhotographer) {
-      int messagesCount = chats
+      print('chat length in new message count is, ${chats.length}');
+      messagesCount = chats
           .where((e) =>
               e.message?.seen == false &&
               e.message?.userId!.id != e.chat?.photographerId!.id)
           .toList()
           .length;
-
-      return messagesCount;
     } else {
-      int messagesCount = chats
+      messagesCount = chats
           .where((e) {
             if (e.message != null) {
               return e.message!.seen == false &&
@@ -117,9 +71,8 @@ class ChatControllerGetx extends GetxController {
           })
           .toList()
           .length;
-
-      return messagesCount;
     }
+    return messagesCount;
   }
 
   Future<ChatModel> createChat(int id, int u) async {

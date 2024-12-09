@@ -14,11 +14,6 @@ class LayoutScaffold1 extends StatelessWidget {
 
   Color unselectedColor = ColorConsts.otherGrey;
   Color selectedColor = ColorConsts.kHeadingsAndLogosColor;
-  Map<int, GlobalKey<NavigatorState>> navigatorKeys = {
-    0: GlobalKey<NavigatorState>(),
-    1: GlobalKey<NavigatorState>(),
-    2: GlobalKey<NavigatorState>(),
-  };
 
   void _onTabSelected(int index) {
     bottombarController.selectedIndex.value = index;
@@ -28,27 +23,26 @@ class LayoutScaffold1 extends StatelessWidget {
   Widget build(BuildContext context) {
     return Obx(() => Scaffold(
           backgroundColor: ColorConsts.kBackgroundColor,
-          bottomNavigationBar: SafeArea(
-            child: BottomNavigationBar(
-                selectedLabelStyle: labelStyle(
-                  selectedColor,
-                ),
-                unselectedLabelStyle: labelStyle(unselectedColor),
-                backgroundColor: ColorConsts.kBackgroundColor,
-                currentIndex: bottombarController.selectedIndex.value,
-                type: BottomNavigationBarType.fixed, // Fixed
-                selectedItemColor: selectedColor,
-                unselectedItemColor: unselectedColor,
-                onTap: _onTabSelected,
-                items: getItem(bottombarController.notificationOnOtherSide)),
-          ),
+          bottomNavigationBar: BottomNavigationBar(
+              selectedLabelStyle: labelStyle(
+                selectedColor,
+              ),
+              unselectedLabelStyle: labelStyle(unselectedColor),
+              backgroundColor: ColorConsts.kBackgroundColor,
+              currentIndex: bottombarController.selectedIndex.value,
+              type: BottomNavigationBarType.fixed, // Fixed
+              selectedItemColor: selectedColor,
+              unselectedItemColor: unselectedColor,
+              onTap: _onTabSelected,
+              items: getItem(bottombarController.notificationOnOtherSide)),
           body: buildNavigator(),
         ));
   }
 
   buildNavigator() {
     return Navigator(
-      key: navigatorKeys[bottombarController.selectedIndex.value],
+      key: bottombarController
+          .navigatorKeys[bottombarController.selectedIndex.value],
       onGenerateRoute: (RouteSettings settings) {
         if (settings.name == '/${AppRoutes.photographerProfileScreen}') {
           // Handle your outside screen route here

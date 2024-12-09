@@ -14,7 +14,6 @@ import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
 import 'package:nyoko/settings/setting-controller.dart';
@@ -26,7 +25,6 @@ class CreateBookingController extends GetxController {
   RxString error = "".obs;
   PhotoshootController photoshootController = Get.find();
 
-  ChatControllerGetx chatControllerGetx = Get.find();
   Rx<DateTime> startDateTime = DateTime.now().add(const Duration(hours: 1)).obs;
   Rx<DateTime> endDateTime = DateTime.now().add(const Duration(hours: 2)).obs;
   RxBool isToday = true.obs;
@@ -185,7 +183,6 @@ class CreateBookingController extends GetxController {
 
             bottombarController.onUpdated(1);
           };
-          chatControllerGetx.pagingController.value.refresh();
 
           PhotoshootController photoshootController = Get.find();
           photoshootController.getBookingsBe();

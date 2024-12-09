@@ -98,9 +98,7 @@ final AndroidNotificationDetails androidPlatformChannelSpecifics =
 class InitializationController extends GetxController {
   final AuthController authController = Get.find();
   final NotificationController notificationController = Get.find();
-  // final PhotoshootController photoshootController = Get.find();
   final ChatControllerGetx chatControllerGetx = Get.find();
-  // final DashboardController dashboardController = Get.find();
   @override
   void onInit() {
     super.onInit();
@@ -118,9 +116,5 @@ class InitializationController extends GetxController {
   refreshApp() {
     notificationController.getNotifications();
     chatControllerGetx.getChats();
-    // if (AuthController().isVerifiedPhotographer) {
-    //   photoshootController.getBookingsBe();
-    //   dashboardController.getDashboardData();
-    // } else {}
   }
 }

@@ -31,6 +31,7 @@ class _ChatAppWidgetState extends State<ChatAppWidget> {
 
   @override
   void initState() {
+    chatControllerGetx.getChats();
     pagingController.value.addPageRequestListener((pageKey) {
       getPaginatedChats(
         pageKey,
@@ -51,7 +52,6 @@ class _ChatAppWidgetState extends State<ChatAppWidget> {
       if (isLastPage) {
         pagingController.value.appendLastPage(filteredNewItems);
       } else {
-        chatControllerGetx.getChats();
         final nextPageKey = pageKey + filteredNewItems.length;
         pagingController.value.appendPage(filteredNewItems, nextPageKey);
       }

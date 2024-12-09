@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
@@ -26,6 +27,39 @@ class ChatWidgetWeb extends StatefulWidget {
 class _ChatTabState extends State<ChatWidgetWeb> {
   final RefreshController chatRefreshController = RefreshController();
   ChatControllerGetx chatControllerGetx = Get.find();
+  PagingController<int, ChatModel> pagingController =
+      PagingController(firstPageKey: 0);
+  static const _pageSize = 5;
+
+  @override
+  void initState() {
+    pagingController.addPageRequestListener((pageKey) {
+      getPaginatedChats(
+        pageKey,
+      );
+    });
+
+    super.initState();
+  }
+
+  Future<void> getPaginatedChats(int pageKey) async {
+    try {
+      List<ChatModel> newItems =
+          await ChatController.getChats(pageKey, _pageSize);
+
+      List<ChatModel> filteredNewItems = newItems;
+
+      final isLastPage = filteredNewItems.length < _pageSize;
+      if (isLastPage) {
+        pagingController.appendLastPage(filteredNewItems);
+      } else {
+        final nextPageKey = pageKey + filteredNewItems.length;
+        pagingController.appendPage(filteredNewItems, nextPageKey);
+      }
+    } catch (error) {
+      pagingController.error = error;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,11 +68,11 @@ class _ChatTabState extends State<ChatWidgetWeb> {
     return SmartRefresher(
         controller: chatRefreshController,
         onRefresh: () async {
-          chatControllerGetx.pagingController.refresh();
+          pagingController.refresh();
           chatRefreshController.refreshCompleted();
         },
         child: Obx(() => PagedListView<int, ChatModel>(
-            pagingController: chatControllerGetx.pagingController.value,
+            pagingController: pagingController,
             padding: const EdgeInsets.only(top: 0),
             builderDelegate: PagedChildBuilderDelegate<ChatModel>(
                 noItemsFoundIndicatorBuilder: (context) {
