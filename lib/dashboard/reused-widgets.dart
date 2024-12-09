@@ -63,7 +63,6 @@ class DashboardReusedWidgets {
                                     .dashbaordData.value!.profileCompletion ==
                                 100) {
                               Get.delete<ProfileController>();
-
                               await Navigator.of(context)
                                   .push(MaterialPageRoute(
                                       builder: (context) => ProfileScreen(

@@ -217,7 +217,7 @@ class SettingController extends GetxController {
       profileController.initializeController();
       Navigator.of(context).pop();
       EasyLoading.dismiss();
-      chatControllerGetx.reinitializePagingController();
+      chatControllerGetx.getUnreadMessagesCount();
 
       if (!isWeb) {
         Navigator.of(context).push(MaterialPageRoute(
@@ -236,7 +236,8 @@ class SettingController extends GetxController {
       EasyLoading.dismiss();
       isSelected.value = 0;
       BottombarController bottombarController = Get.find();
-      chatControllerGetx.reinitializePagingController();
+      chatControllerGetx.getUnreadMessagesCount();
+
       bottombarController.onUpdated(0);
       if (isWeb) {
         if (value == "user") {

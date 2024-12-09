@@ -3,12 +3,13 @@ import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/models/chat_model.dart';
+import 'package:nyoko/models/unread_messages_model.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 class ChatControllerGetx extends GetxController {
   static const _pageSize = 5;
 
-  RxList<ChatModel> chats = <ChatModel>[].obs;
+  Rx<UnreadNotifications> unreadNotifications = UnreadNotifications().obs;
   ChatController chatController = ChatController();
   Rx<ChatModel> chat = ChatModel().obs;
   RxInt isSelected = (-1).obs;
@@ -17,27 +18,16 @@ class ChatControllerGetx extends GetxController {
   @override
   void onInit() {
     isLoading.value = true;
-    getChats();
+    getUnreadMessagesCount();
 
     super.onInit();
   }
 
-  // Function to reinitialize the PagingController
-  void reinitializePagingController() {
-    chats.value = [];
-    getChats();
-  }
-
-  Future<void> getChats() async {
+  Future<void> getUnreadMessagesCount() async {
     try {
-      await ChatController.getChats(null, null).then((value) => {
-            if (chats.length != value.length)
-              {
-                chats.value = value,
-                isLoading.value = false,
-                print("chat length is : ${chats.length}"),
-                chats.refresh()
-              }
+      await ChatController.getUnreadMessagesCount().then((value) => {
+            unreadNotifications.value = value!,
+            isLoading.value = false,
           });
     } catch (e) {
       rethrow;
@@ -45,44 +35,17 @@ class ChatControllerGetx extends GetxController {
   }
 
   int get newMessagesCount {
-    // await getChats();
-    // ignore: prefer_is_empty
-    int messagesCount;
-    if (chats.length < 0) {
-      messagesCount = 0;
-    }
     if (AuthController().isVerifiedPhotographer) {
-      print('chat length in new message count is, ${chats.length}');
-      messagesCount = chats
-          .where((e) =>
-              e.message?.seen == false &&
-              e.message?.userId!.id != e.chat?.photographerId!.id)
-          .toList()
-          .length;
+      return unreadNotifications.value.photographerUnreadChats!;
+      //   messagesCount = 0;
     } else {
-      messagesCount = chats
-          .where((e) {
-            if (e.message != null) {
-              return e.message!.seen == false &&
-                  e.message?.userId!.id != e.chat?.userId!.id;
-            } else {
-              return false;
-            }
-          })
-          .toList()
-          .length;
+      return unreadNotifications.value.userUnreadChats!;
     }
-    return messagesCount;
   }
 
   Future<ChatModel> createChat(int id, int u) async {
     try {
       ChatModel chat = await chatController.createChat(id, u);
-      //if not already in chats
-      if (chats.indexWhere((element) => element.chat!.id == chat.chat!.id) ==
-          -1) {
-        // chats.add(chat);
-      }
       return chat;
     } catch (e) {
       rethrow;

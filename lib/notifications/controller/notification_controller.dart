@@ -235,7 +235,7 @@ class NotificationController extends GetxController {
             !AuthController().isVerifiedPhotographer)) {
       //check for notification type and refresh data
       if (notification.type == 'new_chat') {
-        chatControllerGetx.getChats();
+        chatControllerGetx.getUnreadMessagesCount();
       } else if (notification.type == 'booking_request_sent') {
         photoshootController.getBookingsBe();
       } else if (notification.type == 'new_booking_request') {

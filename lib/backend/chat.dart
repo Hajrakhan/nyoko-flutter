@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:http/src/response.dart';
 import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/models/chat_model.dart';
+import 'package:nyoko/models/unread_messages_model.dart';
 import 'package:web_socket_channel/io.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
@@ -35,6 +36,26 @@ class ChatController {
         return chats;
       } else {
         return [];
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  static Future<UnreadNotifications?> getUnreadMessagesCount() async {
+    try {
+      final Response response;
+      response = await ApiWrapper.get(
+        '/notification/unread_chats_and_notifications/',
+        isauthenticated: true,
+      );
+
+      if (response.statusCode == 200) {
+        UnreadNotifications unreadNotifications = UnreadNotifications.fromJson(
+            json.decode(utf8.decode(response.bodyBytes)));
+        return unreadNotifications;
+      } else {
+        null;
       }
     } catch (e) {
       throw Exception(e);

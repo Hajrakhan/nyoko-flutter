@@ -84,14 +84,8 @@ class InboxPhotographerApp extends StatelessWidget {
         return Tab(
           child: badges.Badge(
             position: badges.BadgePosition.topEnd(top: -13, end: -16),
-            showBadge: true,
-            badgeContent: Text(
-                chatControllerGetx.chats
-                    .where((e) =>
-                        e.message?.seen == false &&
-                        e.message?.userId!.id != e.chat?.photographerId!.id)
-                    .length
-                    .toString(),
+            showBadge: chatControllerGetx.newMessagesCount > 0 ? true : false,
+            badgeContent: Text(chatControllerGetx.newMessagesCount.toString(),
                 style: const TextStyle(
                   color: ColorConsts.kCancelButtonColor,
                   fontWeight: FontWeight.w500,

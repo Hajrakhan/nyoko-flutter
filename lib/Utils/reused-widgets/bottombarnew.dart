@@ -1,13 +1,7 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/icons.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/dashboard/screens/dashboard/dashboard.dart';
-import 'package:nyoko/homescreen/controller/home_controller.dart';
-import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
 import 'package:nyoko/homescreen/screens/home_screen.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
@@ -22,12 +16,9 @@ import 'package:nyoko/splash/auth_controller.dart';
 
 class BottombarController extends GetxController {
   RxInt selectedIndex = 0.obs;
-  // PersistentTabController controller = PersistentTabController(initialIndex: 0);
   FirebaseAnalytics instance = FirebaseAnalytics.instance;
-  // PhotoshootController photoshootController = Get.find();
   NotificationController notificationController = Get.find();
   ChatControllerGetx chatController = Get.find();
-  // HomeController homeController = Get.find();
   Map<int, GlobalKey<NavigatorState>> navigatorKeys = {
     0: GlobalKey<NavigatorState>(),
     1: GlobalKey<NavigatorState>(),
@@ -130,7 +121,6 @@ class BottombarController extends GetxController {
   }
 
   onreset() {
-    // controller.index = 0;
     selectedIndex.value = 0;
   }
 }

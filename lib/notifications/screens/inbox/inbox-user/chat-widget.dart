@@ -31,7 +31,7 @@ class _ChatAppWidgetState extends State<ChatAppWidget> {
 
   @override
   void initState() {
-    chatControllerGetx.getChats();
+    chatControllerGetx.getUnreadMessagesCount();
     pagingController.value.addPageRequestListener((pageKey) {
       getPaginatedChats(
         pageKey,

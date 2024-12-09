@@ -71,11 +71,7 @@ class MessagingController extends GetxController {
 
     try {
       await chatController.markChatAsRead(id);
-      chatControllerGetx.chats
-          .firstWhere((element) => element.chat!.id == id)
-          .message!
-          .seen = true;
-      chatControllerGetx.chats.refresh();
+      await chatControllerGetx.getUnreadMessagesCount();
     } catch (e) {
       rethrow;
     }

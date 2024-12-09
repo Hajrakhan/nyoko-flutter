@@ -25,7 +25,7 @@ class LifecycleController extends GetxController with WidgetsBindingObserver {
     final chatControllerGetx = Get.find<ChatControllerGetx>();
 
     notificationController.getNotifications();
-    chatControllerGetx.getChats();
+    chatControllerGetx.getUnreadMessagesCount();
   }
 
   @override

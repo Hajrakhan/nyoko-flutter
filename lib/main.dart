@@ -115,6 +115,6 @@ class InitializationController extends GetxController {
 
   refreshApp() {
     notificationController.getNotifications();
-    chatControllerGetx.getChats();
+    chatControllerGetx.getUnreadMessagesCount();
   }
 }

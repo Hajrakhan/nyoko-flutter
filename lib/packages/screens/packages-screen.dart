@@ -204,7 +204,7 @@ class PackagesScreen extends StatelessWidget {
     return Scaffold(
       body: Padding(
         padding: const EdgeInsets.only(
-            top: 30,
+            top: AlignmentConstants.topPadding,
             left: AlignmentConstants.horizontalPadding,
             right: AlignmentConstants.horizontalPadding),
         child: Column(
