@@ -34,8 +34,6 @@ class PhotoshootScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     photoshootController.getBookingsBe();
-
-    print('photoshoorts');
     return Scaffold(
       body: Container(
         padding: const EdgeInsets.only(

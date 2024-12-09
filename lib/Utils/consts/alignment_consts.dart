@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class AlignmentConstants {
   static const formWidth = 432.0;
-  static const topPadding = 35.0;
+  static const topPadding = 55.0;
   static const bottomPadding = 35.0;
 
   static const horizontalPadding = 22.0;
