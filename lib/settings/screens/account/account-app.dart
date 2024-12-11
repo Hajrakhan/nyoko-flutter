@@ -1,20 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/settings/account_settings/account_setting_controller.dart';
-import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dart';
-import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';
-import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
-import 'package:nyoko/settings/account_settings/screens/change_username_screen.dart';
-import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
-import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
-import 'package:nyoko/settings/account_settings/screens/revenue.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/widgets/settingTile.dart';
-import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
-
 import 'package:nyoko/splash/auth_controller.dart';
 
 class AccountScreenApp extends StatelessWidget {
@@ -57,9 +51,8 @@ class AccountScreenApp extends StatelessWidget {
                     icon: Icons.attach_money_outlined,
                     onTap: () {
                       Get.delete<AccountController>();
-
-                      Navigator.of(context).push(MaterialPageRoute(
-                          builder: (context) => const RevenueScreen()));
+                      GoRouter.of(context).go(
+                          '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}/${AppRoutes.revenueScreenScreen}');
                     }),
               if (AuthController().isVerifiedPhotographer) divider(),
               settingTile(
@@ -67,8 +60,8 @@ class AccountScreenApp extends StatelessWidget {
                   icon: Icons.email_outlined,
                   onTap: () {
                     Get.delete<AccountController>();
-                    Navigator.of(context).push(MaterialPageRoute(
-                        builder: (context) => ChangeEmailScreen()));
+                    GoRouter.of(context).go(
+                        '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}/${AppRoutes.changeEmailScreen}');
                   }),
               divider(),
               settingTile(
@@ -77,8 +70,8 @@ class AccountScreenApp extends StatelessWidget {
                   onTap: () {
                     Get.delete<AccountController>();
 
-                    Navigator.of(context).push(MaterialPageRoute(
-                        builder: (context) => ChangePassword()));
+                    GoRouter.of(context).go(
+                        '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}/${AppRoutes.changepasswordScreen}');
                   }),
               divider(),
               settingTile(
@@ -87,8 +80,8 @@ class AccountScreenApp extends StatelessWidget {
                   onTap: () {
                     Get.delete<AccountController>();
 
-                    Navigator.of(context).push(MaterialPageRoute(
-                        builder: (context) => const ChangeUsernameScreen()));
+                    GoRouter.of(context).go(
+                        '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}/${AppRoutes.changeUsernameScreen}');
                   }),
               divider(),
               settingTile(
@@ -98,8 +91,8 @@ class AccountScreenApp extends StatelessWidget {
                     Get.delete<AccountController>();
                     Get.delete<ProfileController>();
 
-                    Navigator.of(context).push(MaterialPageRoute(
-                        builder: (context) => ChangeCurrency()));
+                    GoRouter.of(context).go(
+                        '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}/${AppRoutes.changeCurrencyScreen}');
                   }),
               divider(),
               settingTile(
@@ -108,8 +101,8 @@ class AccountScreenApp extends StatelessWidget {
                   onTap: () {
                     Get.delete<AccountController>();
 
-                    Navigator.of(context).push(MaterialPageRoute(
-                        builder: (context) => const BlockedUsersScreen()));
+                    GoRouter.of(context).go(
+                        '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}/${AppRoutes.blockedUsersScreen}');
                   }),
               divider(),
               settingTile(
@@ -117,8 +110,8 @@ class AccountScreenApp extends StatelessWidget {
                   icon: Icons.delete,
                   onTap: () {
                     Get.delete<AccountController>();
-                    Navigator.of(context).push(MaterialPageRoute(
-                        builder: (context) => DeleteAccount()));
+                    GoRouter.of(context).go(
+                        '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}/${AppRoutes.deleteAccountScreen}');
                   }),
               divider()
             ],

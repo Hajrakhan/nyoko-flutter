@@ -1,27 +1,16 @@
-import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
-import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/models/unread_messages_model.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 class ChatControllerGetx extends GetxController {
-  static const _pageSize = 5;
-
   Rx<UnreadNotifications> unreadNotifications = UnreadNotifications().obs;
   ChatController chatController = ChatController();
   Rx<ChatModel> chat = ChatModel().obs;
   RxInt isSelected = (-1).obs;
 
   RxBool isLoading = false.obs;
-  @override
-  void onInit() {
-    isLoading.value = true;
-    getUnreadMessagesCount();
-
-    super.onInit();
-  }
 
   Future<void> getUnreadMessagesCount() async {
     try {
@@ -36,10 +25,25 @@ class ChatControllerGetx extends GetxController {
 
   int get newMessagesCount {
     if (AuthController().isVerifiedPhotographer) {
-      return unreadNotifications.value.photographerUnreadChats!;
-      //   messagesCount = 0;
+      return unreadNotifications.value.photographerUnreadChats ?? 0;
     } else {
-      return unreadNotifications.value.userUnreadChats!;
+      return unreadNotifications.value.userUnreadChats ?? 0;
+    }
+  }
+
+  int get newNotificationCount {
+    if (AuthController().isVerifiedPhotographer) {
+      return unreadNotifications.value.photographerUnreadNotifications ?? 0;
+    } else {
+      return unreadNotifications.value.userUnreadNotifications ?? 0;
+    }
+  }
+
+  int get haveNewNotificationsOnOtherSide {
+    if (AuthController().isVerifiedPhotographer) {
+      return unreadNotifications.value.userUnreadNotifications ?? 0;
+    } else {
+      return unreadNotifications.value.photographerUnreadNotifications ?? 0;
     }
   }
 

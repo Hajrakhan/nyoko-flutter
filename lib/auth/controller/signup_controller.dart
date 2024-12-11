@@ -51,11 +51,6 @@ class SignupController extends GetxController {
         resendOTP();
         GoRouter.of(context).go('/${AppRoutes.otpScreen}',
             extra: {"email": emailController.value.text});
-        // Navigator.of(context)
-        //     .push(MaterialPageRoute(builder: (BuildContext context) {
-        //   return OtpVerificationScreen(email: emailController.value.text);
-        // }));
-        //resend otp
         resendOTP();
       } else if (value != 200) {
         // FirebaseAnalytics.instance
@@ -153,7 +148,7 @@ class SignupController extends GetxController {
       } else {
         isError.value = false;
         error.value = "";
-        GoRouter.of(context).pushReplacement('/${AppRoutes.loginScreen}');
+        GoRouter.of(context).go('/${AppRoutes.loginScreen}');
       }
     } catch (e) {
       isError.value = true;

@@ -17,23 +17,12 @@ import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/settings/profile/screens/profile-screen.dart';
-import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
-import 'package:nyoko/settings/screens/feedback.dart';
-import 'package:nyoko/settings/screens/invite.dart';
-import 'package:nyoko/settings/screens/privacypolicy.dart';
-import 'package:nyoko/packages/screens/packages-screen.dart';
-import 'package:nyoko/settings/profile/screens/profile-screen-app.dart';
 import 'package:nyoko/settings/setting-controller.dart';
-import 'package:nyoko/settings/screens/account/account-screen.dart';
-import 'package:nyoko/settings/screens/bookmarkeduser-screen.dart';
 import 'package:nyoko/settings/widgets/settingTile.dart';
 import 'package:nyoko/splash/auth_controller.dart';
-import 'package:nyoko/splash/splash_screen.dart';
 
 class SettingScreen extends StatelessWidget {
-  SettingScreen({super.key, required this.isPhotographer});
-  bool isPhotographer;
+  SettingScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +58,6 @@ class SettingScreen extends StatelessWidget {
                       icon: Icons.camera_alt_outlined,
                       onTap: () async {
                         await settingController.isProfileSubmittedForApproval();
-
                         if (settingController.isAbleToRequest.value ==
                             "not approved") {
                           Navigator.of(context).push(MaterialPageRoute(
@@ -84,9 +72,9 @@ class SettingScreen extends StatelessWidget {
                     )
                   : settingTile(
                       title: 'Switch Account',
-                      haveUpdate: notificationController
+                      haveUpdate: notificationController.chatControllerGetx
                                   .haveNewNotificationsOnOtherSide ==
-                              null
+                              0
                           ? false
                           : true,
                       iconPath: AppIcons.switchAccount,
@@ -97,9 +85,8 @@ class SettingScreen extends StatelessWidget {
                 title: 'Profile',
                 iconPath: AppIcons.profileIconsvg,
                 onTap: () {
-                  Get.delete<ProfileController>();
-                  Navigator.of(context).push(
-                      MaterialPageRoute(builder: (context) => ProfileScreen()));
+                  GoRouter.of(context).go(
+                      '/${AppRoutes.settinScreen}/${AppRoutes.profileScreen}');
                 },
               ),
               divider(),
@@ -107,8 +94,8 @@ class SettingScreen extends StatelessWidget {
                 title: 'Account',
                 iconPath: AppIcons.settingsIcon,
                 onTap: () {
-                  Navigator.of(context).push(
-                      MaterialPageRoute(builder: (context) => AccountScreen()));
+                  GoRouter.of(context).go(
+                      '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}');
                 },
               ),
               divider(),
@@ -118,18 +105,19 @@ class SettingScreen extends StatelessWidget {
                       title: 'Saved Photographers',
                       icon: Icons.favorite_border_outlined,
                       onTap: () {
-                        Navigator.of(context).push(MaterialPageRoute(
-                            builder: (context) => BookMarkedUserScreen()));
+                        GoRouter.of(context).go(
+                            '/${AppRoutes.settinScreen}/${AppRoutes.bookmarkedUserScreen}');
                       },
                     )
                   : const SizedBox(),
-              if (settingController.isLogedIn && isPhotographer)
+              if (settingController.isLogedIn &&
+                  AuthController().isVerifiedPhotographer)
                 settingTile(
                   title: 'Packages',
                   iconPath: AppIcons.packagesIcon,
                   onTap: () {
-                    Navigator.of(context).push(MaterialPageRoute(
-                        builder: (context) => PackagesScreen()));
+                    GoRouter.of(context).go(
+                        '/${AppRoutes.settinScreen}/${AppRoutes.packagesScreen}');
                   },
                 ),
               const Divider(
@@ -142,8 +130,8 @@ class SettingScreen extends StatelessWidget {
                 onTap: () {
                   settingController.clearFeilds();
 
-                  Navigator.of(context).push(MaterialPageRoute(
-                      builder: (context) => FeedBackScreen()));
+                  GoRouter.of(context).go(
+                      '/${AppRoutes.settinScreen}/${AppRoutes.feedbackScreen}');
                 },
               ),
               divider(),
@@ -153,8 +141,8 @@ class SettingScreen extends StatelessWidget {
                 onTap: () {
                   settingController.clearFeilds();
 
-                  Navigator.of(context).push(
-                      MaterialPageRoute(builder: (context) => InviteScreen()));
+                  GoRouter.of(context).go(
+                      '/${AppRoutes.settinScreen}/${AppRoutes.sendinviteScreen}');
                 },
               ),
               divider(),
@@ -162,8 +150,8 @@ class SettingScreen extends StatelessWidget {
                 title: 'Privacy Policy',
                 iconPath: AppIcons.privacyPolicyIcon,
                 onTap: () {
-                  Navigator.of(context).push(
-                      MaterialPageRoute(builder: (context) => PrivacyPolicy()));
+                  GoRouter.of(context).go(
+                      '/${AppRoutes.settinScreen}/${AppRoutes.privacyPolicyScreen}');
                 },
               ),
               divider(),
@@ -171,8 +159,8 @@ class SettingScreen extends StatelessWidget {
                 title: 'Terms and Conditions',
                 iconPath: AppIcons.termsandconditionsIcon,
                 onTap: () {
-                  Navigator.of(context).push(MaterialPageRoute(
-                      builder: (context) => TermsAndConditions()));
+                  GoRouter.of(context).go(
+                      '/${AppRoutes.settinScreen}/${AppRoutes.termsAndConditions}');
                 },
               ),
               divider(),
@@ -196,7 +184,7 @@ class SettingScreen extends StatelessWidget {
                                 Get.delete<HomeController>(),
                                 Get.delete<MessagingController>(),
                                 GoRouter.of(context)
-                                    .go('${AppRoutes.initialRoute}?logout')
+                                    .go('/${AppRoutes.loginScreen}?logout')
                               },
                             );
                       },

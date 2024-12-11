@@ -7,7 +7,7 @@ class AppRoutes {
   static const dashbaordScreen = 'dashboard';
   static const photoshootsScreen = 'photoshoots';
   static const photographerProfileScreen = 'photographer-profile/:id';
-
+  static const settinScreen = 'settings';
   static String initialRoute = '/';
   static String loginScreen = 'login';
   static String sendinviteScreen = 'send-invite';

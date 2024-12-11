@@ -63,11 +63,9 @@ class DashboardReusedWidgets {
                                     .dashbaordData.value!.profileCompletion ==
                                 100) {
                               Get.delete<ProfileController>();
-                              await Navigator.of(context)
-                                  .push(MaterialPageRoute(
-                                      builder: (context) => ProfileScreen(
-                                            currentIndex: 0,
-                                          )));
+                              GoRouter.of(context).go(
+                                  '/${AppRoutes.dashbaordScreen}/${AppRoutes.profileScreen}');
+
                               dashboardCOntroller.getDashboardData();
                             } else {
                               await Navigator.of(context).push(
@@ -96,8 +94,8 @@ class DashboardReusedWidgets {
                         onTap: () async {
                           // GoRouter.of(context)
                           //     .push('/${AppRoutes.leaderBoardScreen}');
-                          await Navigator.of(context).push(MaterialPageRoute(
-                              builder: (context) => LeaderBoardScreen()));
+                          GoRouter.of(context).go(
+                              '/${AppRoutes.dashbaordScreen}/${AppRoutes.leaderBoardScreen}');
 
                           // Navigator.of(context, rootNavigator: true).push(
                           //     MaterialPageRoute(
@@ -127,8 +125,8 @@ class DashboardReusedWidgets {
                             PackagesController packagesController =
                                 Get.put(PackagesController());
                             packagesController.getPackages();
-                            await Navigator.of(context).push(MaterialPageRoute(
-                                builder: (context) => PackagesScreen()));
+                            GoRouter.of(context).go(
+                                '/${AppRoutes.dashbaordScreen}/${AppRoutes.packagesScreen}');
                             dashboardCOntroller.getDashboardData();
                           },
                         ))

@@ -20,13 +20,6 @@ class NotificationController extends GetxController {
   RxList<AnnouncementModel> announcements = <AnnouncementModel>[].obs;
   RxBool announcementsLoading = false.obs;
   ChatControllerGetx chatControllerGetx = Get.find();
-  oninit() {}
-  @override
-  void onInit() {
-    fetchAllNotifications();
-
-    super.onInit();
-  }
 
   fetchAllNotifications() async {
     getNotifications();
@@ -207,22 +200,6 @@ class NotificationController extends GetxController {
     announcements.value =
         await AnnouncementsData.getAnnouncements(offset: offset, limit: limit);
     announcementsLoading.value = false;
-  }
-
-  NotificationModel? get haveNewNotificationsOnOtherSide {
-    if (AuthController().isVerifiedPhotographer) {
-      return notificationsList.firstWhereOrNull((notification) =>
-          notification.forRole == 'user' && notification.read == false);
-    } else {
-      return notificationsList.firstWhereOrNull((notification) =>
-          notification.forRole == 'photographer' && notification.read == false);
-    }
-  }
-
-  int get newNotificationCount {
-    int notificationcount =
-        notifications.where((element) => element.read == false).toList().length;
-    return notificationcount;
   }
 
   notificationRecieved(NotificationModel notification) {

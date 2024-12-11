@@ -1,6 +1,7 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/dashboard/screens/dashboard/dashboard.dart';
 import 'package:nyoko/homescreen/screens/home_screen.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
@@ -27,32 +28,33 @@ class BottombarController extends GetxController {
     4: GlobalKey<NavigatorState>(),
   };
 
-  get pages => AuthController().isVerifiedPhotographer
-      ? [
-          DashboardScreen(),
-          PhotoshootScreen(),
-          CalenderScreen(),
-          InboxPhotographerApp(),
-          SettingScreen(
-            isPhotographer: AuthController().isVerifiedPhotographer,
-          ),
-        ]
-      : [
-          HomeScreen(),
-          PhotoshootScreen(),
-          InboxScreen(),
-          NotificationsScreen(),
-          SettingScreen(
-            isPhotographer: AuthController().isVerifiedPhotographer,
-          ),
-        ];
+  // get pages => AuthController().isVerifiedPhotographer
+  //     ? [
+  //         DashboardScreen(),
+  //         PhotoshootScreen(),
+  //         CalenderScreen(),
+  //         InboxPhotographerApp(),
+  //         SettingScreen(
+  //           isPhotographer: AuthController().isVerifiedPhotographer,
+  //         ),
+  //       ]
+  //     : [
+  //         HomeScreen(),
+  //         PhotoshootScreen(),
+  //         InboxScreen(),
+  //         NotificationsScreen(),
+  //         SettingScreen(
+  //           isPhotographer: AuthController().isVerifiedPhotographer,
+  //         ),
+  //       ];
 
-  final screens = [];
+  // final screens = [];
 
-  get notificationOnOtherSide =>
-      notificationController.haveNewNotificationsOnOtherSide == null
-          ? false
-          : true;
+  // get notificationOnOtherSide =>
+  //     chatController.haveNewNotificationsOnOtherSide == null
+  //         ? false
+  //         : true;
+
   onUpdated(int index) {
     selectedIndex.value = index;
   }

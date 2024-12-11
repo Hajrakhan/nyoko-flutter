@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
 import 'package:nyoko/homescreen/widgets/search_photographer.dart';
@@ -85,13 +87,16 @@ class _HomeScreenAppState extends State<HomeScreenApp> {
                     }, itemBuilder: (context, searched, index) {
                       return GestureDetector(
                           onTap: () async => {
-                                await Navigator.of(context).push(
-                                    MaterialPageRoute(
-                                        builder: (context) =>
-                                            PhotographerScreen(
-                                                fromChat: false,
-                                                id: searched
-                                                    .photographer!.id!))),
+                                GoRouter.of(context).go(
+                                    '/${AppRoutes.homeScreen}/photographer-Profile/${searched.photographer!.id}',
+                                    extra: {"fromChat": false}),
+                                // await Navigator.of(context).push(
+                                //     MaterialPageRoute(
+                                //         builder: (context) =>
+                                //             PhotographerScreen(
+                                //                 fromChat: false,
+                                //                 id: searched
+                                //                     .photographer!.id!))),
                                 pagingController1.refresh()
                               },
                           child: PhotographerCardApp(

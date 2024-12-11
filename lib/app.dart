@@ -376,10 +376,10 @@ class _MyAppState extends State<MyApp> {
               .copyWith(secondary: Colors.white),
         ),
         // routerConfig: routes,
-        routeInformationParser: routes.routeInformationParser,
+        routeInformationParser: appRoutes.routeInformationParser,
 
-        routerDelegate: routes.routerDelegate,
-        routeInformationProvider: routes.routeInformationProvider,
+        routerDelegate: appRoutes.routerDelegate,
+        routeInformationProvider: appRoutes.routeInformationProvider,
         builder: EasyLoading.init(
           builder: (context, child) => child!,
         ),

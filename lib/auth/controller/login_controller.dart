@@ -66,11 +66,8 @@ class LoginController extends GetxController {
       EasyLoading.dismiss();
 
       if (status == 200) {
-        // Get.lazyPut<PhotoshootController>(() => PhotoshootController());
         Get.lazyPut<ChatControllerGetx>(() => ChatControllerGetx());
-
         Get.lazyPut<NotificationController>(() => NotificationController());
-        // Get.lazyPut<DashboardController>(() => DashboardController());
         Get.lazyPut<HomeController>(() => HomeController());
         Get.lazyPut<BottombarController>(() => BottombarController());
         Get.lazyPut<SettingController>(() => SettingController());
@@ -82,16 +79,14 @@ class LoginController extends GetxController {
         initializationController.refreshApp();
         bottombarController.onreset();
         EasyLoading.dismiss();
-        // analytics.logLogin(loginMethod: "email");
-        if (!kIsWeb)
+        if (!kIsWeb) {
           FlutterUxcam.setUserIdentity(
             loginModel.email,
           );
-        if (isWeb) {
-          GoRouter.of(context).go('/?home');
-        } else {
-          GoRouter.of(context).pushReplacement(AppRoutes.initialRoute);
         }
+
+        GoRouter.of(context).go('/home');
+        GoRouter.of(context).go('/home');
 
         return 200;
       }

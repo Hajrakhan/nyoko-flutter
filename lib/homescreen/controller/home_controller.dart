@@ -44,10 +44,12 @@ class HomeController extends GetxController {
   openPhotographerProfile(context, id, bool? isWeb) {
     if (isWeb == true) {
       GoRouter.of(context)
-          .go('/photographer-Profile/$id', extra: {"fromChat": false});
+          .go('photographer-Profile/$id', extra: {"fromChat": false});
     } else {
-      Navigator.of(context).push(MaterialPageRoute(
-          builder: (context) => PhotographerScreen(fromChat: false, id: id)));
+      GoRouter.of(context)
+          .go('/home/photographer-Profile/$id', extra: {"fromChat": false});
+      // Navigator.of(context).push(MaterialPageRoute(
+      // builder: (context) => PhotographerScreen(fromChat: false, id: id)));
     }
   }
 

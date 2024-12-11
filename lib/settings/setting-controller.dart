@@ -245,6 +245,12 @@ class SettingController extends GetxController {
         } else {
           GoRouter.of(context).replace('/${AppRoutes.dashbaordScreen}');
         }
+      } else {
+        if (value == "user") {
+          GoRouter.of(context).go('/${AppRoutes.homeScreen}');
+        } else {
+          GoRouter.of(context).go('/${AppRoutes.dashbaordScreen}');
+        }
       }
     });
   }

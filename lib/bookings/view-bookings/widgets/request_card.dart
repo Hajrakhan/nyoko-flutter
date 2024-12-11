@@ -1,6 +1,8 @@
 import 'package:badges/badges.dart' as badges;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
@@ -96,15 +98,19 @@ class RequestCard {
                             AlignmentConstants.borderRadius)),
                   ),
                   onPressed: () {
-                    print('idjsndjsjda');
                     Get.delete<BookingDetailController>();
                     Get.delete<PhotovaultController>();
                     BookingDetailController bookingDetailController =
                         Get.put(BookingDetailController());
                     bookingDetailController.setSelectedBooking(booking!);
-                    Navigator.of(context).push(MaterialPageRoute(
-                        builder: (context) => ViewBookingDetailScreen(
-                            bookingId: booking.id!, onPressed: null)));
+
+                    GoRouter.of(context).go(
+                        '${GoRouter.of(context).routerDelegate.currentConfiguration.fullPath}/photoshoot-details/${booking.id}',
+                        extra: 'app');
+
+                    // Navigator.of(context).push(MaterialPageRoute(
+                    //     builder: (context) => ViewBookingDetailScreen(
+                    //         bookingId: booking.id!, onPressed: null)));
                   },
                   child: Padding(
                       padding: const EdgeInsets.symmetric(

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+import 'package:nyoko/backend/chat.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -8,54 +11,60 @@ import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/dashboard/screens/dashboard/dashboard.dart';
 
 class LayoutScaffold1 extends StatelessWidget {
-  LayoutScaffold1({super.key, this.selectedIndex = 0});
+  LayoutScaffold1(
+      {super.key,
+      this.selectedIndex = 0,
+      required this.location,
+      required this.child});
+  String location;
+  final Widget child;
+
   int? selectedIndex;
+
   BottombarController bottombarController = Get.find();
 
   Color unselectedColor = ColorConsts.otherGrey;
   Color selectedColor = ColorConsts.kHeadingsAndLogosColor;
+  ChatControllerGetx chatController = Get.find();
+  bool? isPhotographer;
 
-  void _onTabSelected(int index) {
+  void _goOtherTab(BuildContext context, int index) {
+    if (index == bottombarController.selectedIndex.value) return;
+    GoRouter router = GoRouter.of(context);
+    String location = getItem()[index].initialLocation;
+
     bottombarController.selectedIndex.value = index;
+    // if (index == 3) {
+    //   context.push('/login');
+    // } else {
+    router.go(location);
+    // }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() => Scaffold(
-          backgroundColor: ColorConsts.kBackgroundColor,
-          bottomNavigationBar: BottomNavigationBar(
-              selectedLabelStyle: labelStyle(
-                selectedColor,
-              ),
-              unselectedLabelStyle: labelStyle(unselectedColor),
-              backgroundColor: ColorConsts.kBackgroundColor,
-              currentIndex: bottombarController.selectedIndex.value,
-              type: BottomNavigationBarType.fixed, // Fixed
-              selectedItemColor: selectedColor,
-              unselectedItemColor: unselectedColor,
-              onTap: _onTabSelected,
-              items: getItem(bottombarController.notificationOnOtherSide)),
-          body: buildNavigator(),
-        ));
-  }
-
-  buildNavigator() {
-    return Navigator(
-      key: bottombarController
-          .navigatorKeys[bottombarController.selectedIndex.value],
-      onGenerateRoute: (RouteSettings settings) {
-        if (settings.name == '/${AppRoutes.photographerProfileScreen}') {
-          // Handle your outside screen route here
-          return MaterialPageRoute(
-            builder: (_) =>
-                DashboardScreen(), // Replace with your actual outside screen widget
-          );
-        }
-        return MaterialPageRoute(
-            builder: (_) => bottombarController.pages
-                .elementAt(bottombarController.selectedIndex.value));
-      },
-    );
+    chatController.getUnreadMessagesCount();
+    return Obx(() {
+      isPhotographer = AuthController().isVerifiedPhotographer;
+      return Scaffold(
+        backgroundColor: ColorConsts.kBackgroundColor,
+        bottomNavigationBar: BottomNavigationBar(
+            selectedLabelStyle: labelStyle(
+              selectedColor,
+            ),
+            unselectedLabelStyle: labelStyle(unselectedColor),
+            backgroundColor: ColorConsts.kBackgroundColor,
+            currentIndex: bottombarController.selectedIndex.value,
+            type: BottomNavigationBarType.fixed, // Fixed
+            selectedItemColor: selectedColor,
+            unselectedItemColor: unselectedColor,
+            onTap: (int index) {
+              _goOtherTab(context, index);
+            },
+            items: getItem()),
+        body: child,
+      );
+    });
   }
 
   TextStyle labelStyle(Color? color) {
@@ -66,10 +75,11 @@ class LayoutScaffold1 extends StatelessWidget {
     );
   }
 
-  BottomNavigationBarItem customNavBarItem(
+  MyCustomBottomNavBarItem customNavBarItem(
       String assetName, String title, indexNo,
-      {bool anyNew = false}) {
-    return BottomNavigationBarItem(
+      {bool anyNew = false, required String initialLocation}) {
+    return MyCustomBottomNavBarItem(
+        initialLocation: initialLocation,
         icon: Stack(
           children: [
             Padding(
@@ -103,59 +113,78 @@ class LayoutScaffold1 extends StatelessWidget {
         label: title);
   }
 
-  List<BottomNavigationBarItem> getItem(bool notificationOnOtherSide) {
-    if (AuthController().isVerifiedPhotographer) {
-      return [
-        customNavBarItem(
-          AppIcons.dashboardIcon,
-          "Home",
-          0,
-        ),
-        customNavBarItem(
-          AppIcons.photoshootIcon,
-          "Bookings",
-          1,
-        ),
-        customNavBarItem(
-          AppIcons.calenderIconpng,
-          "Calender",
-          2,
-        ),
-        customNavBarItem(AppIcons.chatIcon2, "Inbox", 3,
-            anyNew: bottombarController
-                            .notificationController.newNotificationCount >
-                        0 ||
-                    bottombarController.chatController.newMessagesCount > 0
-                ? true
-                : false),
-        customNavBarItem(AppIcons.profileIconpng, "Profile", 4,
-            anyNew: notificationOnOtherSide == true ? true : false),
-      ];
-    } else {
-      return [
-        customNavBarItem(
-          AppIcons.homeIcon,
-          "Home",
-          0,
-        ),
-        customNavBarItem(
-          AppIcons.photoshootIcon,
-          "Bookings",
-          1,
-        ),
-        customNavBarItem(AppIcons.chatIcon2, "Inbox", 2,
-            anyNew: bottombarController.chatController.newMessagesCount > 0
-                ? true
-                : false),
-        customNavBarItem(AppIcons.notificationsIcon, "Notifications", 3,
-            anyNew: bottombarController
-                        .notificationController.newNotificationCount >
-                    0
-                ? true
-                : false),
-        customNavBarItem(AppIcons.profileIconpng, "Profile", 4,
-            anyNew: notificationOnOtherSide == true ? true : false),
-      ];
-    }
+  List<MyCustomBottomNavBarItem> getItem() {
+    return [
+      isPhotographer!
+          ? customNavBarItem(
+              initialLocation: '/${AppRoutes.dashbaordScreen}',
+              AppIcons.dashboardIcon,
+              "Home",
+              0,
+            )
+          : customNavBarItem(
+              initialLocation: '/${AppRoutes.homeScreen}',
+              AppIcons.homeIcon,
+              "Home",
+              0,
+            ),
+      customNavBarItem(
+        initialLocation: '/${AppRoutes.photoshootsScreen}',
+        AppIcons.photoshootIcon,
+        "Bookings",
+        1,
+      ),
+      isPhotographer == true
+          ? customNavBarItem(
+              initialLocation: '/${AppRoutes.calenderScreen}',
+              AppIcons.calenderIconpng,
+              "Calender",
+              2,
+            )
+          : customNavBarItem(
+              initialLocation: '/${AppRoutes.inboxScreen}',
+              AppIcons.chatIcon2,
+              "Inbox",
+              2,
+              anyNew: bottombarController.chatController.newMessagesCount > 0
+                  ? true
+                  : false),
+      isPhotographer == true
+          ? customNavBarItem(
+              initialLocation: '/${AppRoutes.inboxPhotographerApp}',
+              AppIcons.chatIcon2,
+              "Inbox",
+              3,
+              anyNew: chatController.newNotificationCount > 0 ||
+                      chatController.newMessagesCount > 0
+                  ? true
+                  : false)
+          : customNavBarItem(
+              initialLocation: '/${AppRoutes.notificationScreen}',
+              AppIcons.notificationsIcon,
+              "Notifications",
+              3,
+              anyNew:
+                  bottombarController.chatController.newNotificationCount > 0
+                      ? true
+                      : false),
+      customNavBarItem(
+          initialLocation: '/${AppRoutes.settinScreen}',
+          AppIcons.profileIconpng,
+          "Profile",
+          4,
+          anyNew: chatController.haveNewNotificationsOnOtherSide > 0),
+    ];
   }
+}
+
+class MyCustomBottomNavBarItem extends BottomNavigationBarItem {
+  final String initialLocation;
+
+  const MyCustomBottomNavBarItem(
+      {required this.initialLocation,
+      required Widget icon,
+      String? label,
+      Widget? activeIcon})
+      : super(icon: icon, label: label, activeIcon: activeIcon ?? icon);
 }

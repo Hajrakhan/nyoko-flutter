@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
+import 'package:nyoko/Utils/app_routes_list.dart';
 import 'package:nyoko/Utils/bottombarnew1.dart';
+import 'package:nyoko/Utils/bottombarnew2.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/app.dart';
@@ -16,8 +18,10 @@ import 'package:nyoko/bookings/photovault/screens/viewPhotos.dart';
 import 'package:nyoko/bookings/photovault/viewPicture.dart';
 import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings-screen-web.dart';
+import 'package:nyoko/bookings/view-bookings/screens/bookings_screen.dart';
 import 'package:nyoko/dashboard/screens/dashboard/dashboard.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer_app.dart';
 import 'package:nyoko/homescreen/screens/home_screen.dart';
 import 'package:nyoko/notifications/screens/messages/messages-web.dart';
 import 'package:nyoko/notifications/screens/inbox/inbox-user/inbox_screen.dart';
@@ -44,12 +48,14 @@ import 'package:nyoko/notifications/screens/messages/messaging.dart';
 import 'package:nyoko/dashboard/screens/checklist/checklist.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/dashboard/screens/rank/leaderboard.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/screens/profile-screen.dart';
 import 'package:nyoko/settings/screens/account/account-screen.dart';
 import 'package:nyoko/settings/screens/bookmarkeduser-screen.dart';
 import 'package:nyoko/settings/screens/feedback.dart';
 import 'package:nyoko/settings/screens/invite.dart';
 import 'package:nyoko/settings/screens/privacypolicy.dart';
+import 'package:nyoko/settings/screens/settings-screen.dart';
 import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
@@ -72,7 +78,174 @@ void retryInternetConnection(BuildContext context) async {
   }
 }
 
-GoRouter routes = GoRouter(
+final _rootNavigatorKey = GlobalKey<NavigatorState>();
+final _shellNavigatorKey = GlobalKey<NavigatorState>();
+GoRouter appRoutes = GoRouter(
+  initialLocation: AppRoutes.initialRoute,
+  navigatorKey: _rootNavigatorKey,
+  debugLogDiagnostics: true,
+  routerNeglect: true,
+  onException:
+      (BuildContext context, GoRouterState state, dynamic exception) {},
+  routes: [
+    GoRoute(
+      path: AppRoutes.initialRoute,
+      pageBuilder: (context, GoRouterState state) => MaterialPage<void>(
+        key: state.pageKey,
+        child: FutureBuilder(
+          future: internetConnection(),
+          builder: (context, snapshot) {
+            if (snapshot.hasData && snapshot.data == true) {
+              return const SplashScreen();
+            } else {
+              if (snapshot.hasError) {
+                return const SplashScreen();
+              }
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const SplashScreen();
+              }
+              return NoInternetPage(
+                onRetry: () => retryInternetConnection(context),
+              );
+            }
+          },
+        ),
+      ),
+      routes: [
+        GoRoute(
+            parentNavigatorKey: _rootNavigatorKey,
+            path: AppRoutes.loginScreen,
+            builder: (_, __) => LoginScreen()),
+        GoRoute(
+          path: AppRoutes.otpScreen,
+          redirect: (context, state) {
+            if (state.extra == null) {
+              return '/${AppRoutes.signupScreen}';
+            }
+            return null;
+          },
+          builder: (_, state) {
+            final Map map = state.extra as Map;
+            final String email = map["email"];
+            return OtpVerificationScreen(email: email);
+          },
+        ),
+        GoRoute(
+            path: AppRoutes.signupScreen, builder: (_, __) => SignupScreen()),
+        GoRoute(
+            path: AppRoutes.forgotPassword,
+            builder: (_, __) => ForgotPasswordScreen()),
+        GoRoute(
+            path: AppRoutes.termsAndConditions,
+            builder: (_, __) => TermsAndConditions()),
+        GoRoute(
+            path: AppRoutes.privacyPolicyScreen,
+            builder: (_, __) => PrivacyPolicy()),
+        ShellRoute(
+          navigatorKey: _shellNavigatorKey,
+          pageBuilder: (context, state, child) {
+            return NoTransitionPage(
+                child: LayoutScaffold1(
+              location: '/',
+              child: child,
+            ));
+          },
+          routes: [
+            GoRoute(
+              path: AppRoutes.homeScreen,
+              parentNavigatorKey: _shellNavigatorKey,
+              pageBuilder: (BuildContext context, state) {
+                return NoTransitionPage(child: HomeScreen(key: UniqueKey()));
+              },
+              routes: <RouteBase>[
+                AppRouteList().photographerProfileScreen(_shellNavigatorKey)
+              ],
+            ),
+            GoRoute(
+                path: AppRoutes.photoshootsScreen,
+                parentNavigatorKey: _shellNavigatorKey,
+                pageBuilder: (context, state) {
+                  return NoTransitionPage(child: PhotoshootScreen());
+                },
+                routes: [
+                  AppRouteList().photoshootDetailScreen(_shellNavigatorKey)
+                ]),
+            GoRoute(
+                path: AppRoutes.calenderScreen,
+                parentNavigatorKey: _shellNavigatorKey,
+                pageBuilder: (context, state) {
+                  return NoTransitionPage(child: CalenderScreen());
+                },
+                routes: [
+                  AppRouteList().photoshootDetailScreen(_shellNavigatorKey)
+                ]),
+            GoRoute(
+                parentNavigatorKey: _shellNavigatorKey,
+                path: AppRoutes.inboxPhotographerApp,
+                pageBuilder: (context, state) {
+                  return NoTransitionPage(child: InboxPhotographerApp());
+                }),
+            GoRoute(
+                parentNavigatorKey: _shellNavigatorKey,
+                path: AppRoutes.settinScreen,
+                pageBuilder: (context, state) {
+                  return NoTransitionPage(child: SettingScreen());
+                },
+                routes: [
+                  AppRouteList().profileScreen(),
+                  GoRoute(
+                      path: AppRoutes.accountScreen,
+                      redirect: (context, state) => redirect(context),
+                      builder: (_, __) => const AccountScreen(),
+                      routes: [
+                        AppRouteList().changeCurrency(),
+                        AppRouteList().deleteAccount(),
+                        AppRouteList().blockedUsers(),
+                        AppRouteList().changeUsername(),
+                        AppRouteList().changeEmail(),
+                        AppRouteList().changePassword(),
+                        AppRouteList().revenueScreen(),
+                        AppRouteList().changeUsername(),
+                      ]),
+                  AppRouteList().bookmarkedUsers(),
+                  AppRouteList().packagesScreen(),
+                  AppRouteList().termsAndConditions(),
+                  AppRouteList().sendinviteScreen(),
+                  AppRouteList().privacyPolicyScreen(),
+                  AppRouteList().termsAndConditions(),
+                  AppRouteList().changeUsername(),
+                ]),
+            GoRoute(
+                parentNavigatorKey: _shellNavigatorKey,
+                path: AppRoutes.inboxScreen,
+                pageBuilder: (context, state) {
+                  return NoTransitionPage(child: InboxScreen());
+                }),
+            GoRoute(
+                parentNavigatorKey: _shellNavigatorKey,
+                path: AppRoutes.notificationScreen,
+                pageBuilder: (context, state) {
+                  return NoTransitionPage(child: NotificationsScreen());
+                }),
+            GoRoute(
+                path: AppRoutes.dashbaordScreen,
+                redirect: (context, state) => redirect(context),
+                pageBuilder: (_, __) =>
+                    NoTransitionPage(child: DashboardScreen()),
+                routes: [
+                  AppRouteList().profileScreen(),
+                  AppRouteList().packagesScreen(),
+                  AppRouteList().leaderBoardScreen(),
+                  AppRouteList().photoshootDetailScreen(_shellNavigatorKey)
+                ]),
+          ],
+        ),
+      ],
+    ),
+  ],
+);
+
+GoRouter webRoutes = GoRouter(
     initialLocation: AppRoutes.initialRoute,
     navigatorKey: navigatorKey,
     debugLogDiagnostics: true,
@@ -106,18 +279,9 @@ GoRouter routes = GoRouter(
                 ),
         ),
         routes: [
-          // GoRoute(
-          //   path: AppRoutes.bottomBarNew,
-          //   redirect: (context, state) => _redirect(context),
-          //   builder: (_, __) => BottomBarNew(
-          //     selectedIndex: __.pathParameters['selectedIndex'] != null
-          //         ? int.parse(__.pathParameters['selectedIndex']!)
-          //         : 0,
-          //   ),
-          // ),
           GoRoute(
             path: AppRoutes.uploadPhotosScreen,
-            redirect: (context, state) => _redirect(context),
+            redirect: (context, state) => redirect(context),
             builder: (_, __) {
               Map map = __.pathParameters as Map;
               Get.lazyPut(() => PhotovaultController());
@@ -137,18 +301,18 @@ GoRouter routes = GoRouter(
 
           GoRoute(
               path: AppRoutes.homeScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => HomeScreen()),
           GoRoute(
               path: AppRoutes.bookingsHistory,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => BookingHistory()),
           GoRoute(
               path: AppRoutes.loginScreen, builder: (_, __) => LoginScreen()),
 
           GoRoute(
               path: 'viewPhotosScreen/:bookingId',
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) {
                 Get.lazyPut(() => PhotovaultController());
                 Map map = __.pathParameters as Map;
@@ -171,25 +335,10 @@ GoRouter routes = GoRouter(
               return OtpVerificationScreen(email: email);
             },
           ),
-          // GoRoute(
-          //     path: AppRoutes.messageDetailScreenWeb,
-          //     redirect: (context, state) => _redirect(context),
-          //     builder: (_, __) {
-          //       int? id;
-          //       int? chatId;
-
-          //       id = int.parse(__.pathParameters['id']!);
-          //       chatId = int.parse(__.pathParameters['chatId']!);
-
-          //       return MessagingScreenWeb(
-          //         id: id,
-          //         chatId: chatId,
-          //       );
-          //     }),
 
           GoRoute(
               path: '${AppRoutes.messageDetailScreen}/:id/:chatId',
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) {
                 int? id;
                 int? chatId;
@@ -213,7 +362,7 @@ GoRouter routes = GoRouter(
 
           GoRoute(
               path: AppRoutes.profileScreenWebId,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) {
                 Map map = __.pathParameters as Map;
 
@@ -229,11 +378,11 @@ GoRouter routes = GoRouter(
 
           GoRoute(
               path: AppRoutes.dashbaordScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => DashboardScreen()),
           GoRoute(
               path: AppRoutes.notificationScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => NotificationsScreen()),
 
           GoRoute(
@@ -243,115 +392,113 @@ GoRouter routes = GoRouter(
               builder: (_, __) {
                 return ForgotPasswordScreen();
               }),
-          // ignore: equal_keys_in_map
-
           GoRoute(
               path: AppRoutes.profileScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => ProfileScreen()),
           GoRoute(
               path: AppRoutes.accountScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => const AccountScreen()),
 
           GoRoute(
               path: AppRoutes.feedbackScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) {
                 Get.put(SettingController());
                 return FeedBackScreen();
               }),
           GoRoute(
               path: AppRoutes.sendinviteScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => InviteScreen()),
 
           //selectedIndex for dashboard is 0
-          GoRoute(
-              path: AppRoutes.dashbaordScreen,
-              redirect: (context, state) => _redirect(context),
-              builder: (_, __) {
-                return LayoutBuilder(builder: (context, constraints) {
-                  if (constraints.maxWidth > 600) {
-                    return const DashboardScreen();
-                  } else {
-                    return LayoutScaffold1(
-                      selectedIndex: 0,
-                    );
-                  }
-                });
-              }),
+          // GoRoute(
+          //     path: AppRoutes.dashbaordScreen,
+          //     redirect: (context, state) => redirect(context),
+          //     builder: (_, __) {
+          //       return LayoutBuilder(builder: (context, constraints) {
+          //         if (constraints.maxWidth > 600) {
+          //           return const DashboardScreen();
+          //         } else {
+          //           return LayoutScaffold1(
+          //             selectedIndex: 0,
+          //           );
+          //         }
+          //       });
+          //     }),
           GoRoute(
               path: AppRoutes.packagesScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => PackagesScreen()),
           //index is 2 for photoshoots
-          GoRoute(
-              path: AppRoutes.photoshootsScreen,
-              redirect: (context, state) => _redirect(context),
-              builder: (_, __) {
-                return LayoutBuilder(builder: (context, constraints) {
-                  if (constraints.maxWidth > 600) {
-                    return PhotoshootScreenWeb();
-                  } else {
-                    return LayoutScaffold1(
-                      selectedIndex: 1,
-                    );
-                  }
-                });
-              }),
+          // GoRoute(
+          //     path: AppRoutes.photoshootsScreen,
+          //     redirect: (context, state) => redirect(context),
+          //     builder: (_, __) {
+          //       return LayoutBuilder(builder: (context, constraints) {
+          //         if (constraints.maxWidth > 600) {
+          //           return PhotoshootScreenWeb();
+          //         } else {
+          //           return LayoutScaffold1(
+          //             selectedIndex: 1,
+          //           );
+          //         }
+          //       });
+          //     }),
 
           GoRoute(
               path: AppRoutes.inboxPhotographerApp,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => InboxPhotographerApp()),
           GoRoute(
               path: AppRoutes.inboxScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) {
                 return InboxScreen();
               }),
           GoRoute(
               path: AppRoutes.changeCurrencyScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => ChangeCurrency()),
           GoRoute(
               path: AppRoutes.blockedUsersScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => const BlockedUsersScreen()),
           GoRoute(
               path: AppRoutes.changeUsernameScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => const ChangeUsernameScreen()),
           GoRoute(
               path: AppRoutes.changepasswordScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => ChangePassword()),
           GoRoute(
               path: AppRoutes.changeEmailScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => ChangeEmailScreen()),
           GoRoute(
               path: AppRoutes.addPaymentScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => const PaymentsScreen()),
           GoRoute(
               path: AppRoutes.revenueScreenScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => const RevenueScreen()),
           GoRoute(
               path: AppRoutes.deleteAccountScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => DeleteAccount()),
           GoRoute(
               path: AppRoutes.viewPackageScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => ViewPackage(
                     index: 0,
                   )),
           GoRoute(
               path: AppRoutes.photographerProfileScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (context, __) {
                 int id = int.parse(__.pathParameters['id']!);
                 if (__.extra != null) {
@@ -369,11 +516,11 @@ GoRouter routes = GoRouter(
               }),
           GoRoute(
               path: AppRoutes.editPackageScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (context, __) => EditPkgApp(index: 0)),
           GoRoute(
               path: AppRoutes.viewPictureScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (context, __) {
                 Map map = __.extra as Map;
                 return ViewPictureScreen(
@@ -381,17 +528,17 @@ GoRouter routes = GoRouter(
                   fromFile: map["fromFile"],
                 );
               }),
-          GoRoute(
-              path: AppRoutes.exploreScreen,
-              redirect: (context, state) => _redirect(context),
-              builder: (_, __) => LayoutScaffold1(selectedIndex: 2)),
+          // GoRoute(
+          //     path: AppRoutes.exploreScreen,
+          //     redirect: (context, state) => redirect(context),
+          //     builder: (_, __) => LayoutScaffold1(selectedIndex: 2)),
           GoRoute(
               path: AppRoutes.createPackageScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => CreatePackage()),
           GoRoute(
               path: AppRoutes.bookmarkedUserScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => BookMarkedUserScreen()),
           GoRoute(
               path: AppRoutes.termsAndConditions,
@@ -403,14 +550,14 @@ GoRouter routes = GoRouter(
 
           GoRoute(
               path: AppRoutes.viewPictureScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (context, __) => ViewPictureScreen(
                     url: ModalRoute.of(context)!.settings.arguments as String,
                   )),
 
           GoRoute(
               path: AppRoutes.photoshootDetailScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (context, __) {
                 try {
                   int bookingId = int.parse(__.pathParameters['id']!);
@@ -452,12 +599,12 @@ GoRouter routes = GoRouter(
 
           GoRoute(
               path: AppRoutes.viewPhotosScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => ViewPhotosScreen()),
 
           GoRoute(
               path: AppRoutes.leaderBoardScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => LeaderBoardScreen()),
           GoRoute(
               path: AppRoutes.resetPasswordScreen,
@@ -466,21 +613,21 @@ GoRouter routes = GoRouter(
                   )),
           GoRoute(
               path: AppRoutes.calenderScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => const CalenderScreen()),
           GoRoute(
               path: AppRoutes.checklistScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => const ChecklistScreen()),
 
           GoRoute(
               path: AppRoutes.onBoardAsPhotographerScreen,
-              redirect: (context, state) => _redirect(context),
+              redirect: (context, state) => redirect(context),
               builder: (_, __) => const OnboardasPhotographer()),
         ],
       ),
     ]);
-String? _redirect(BuildContext context) {
+String? redirect(BuildContext context) {
   bool? isLoggedIn = Get.find<AuthController>().isLoggedIn;
 
   return isLoggedIn == true ? null : AppRoutes.initialRoute;
