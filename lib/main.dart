@@ -40,7 +40,7 @@ Future<void> main() async {
   final LocalStorage storage = LocalStorage('nyoko');
   runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized();
-    // await storage.ready;
+    await storage.ready;
     AuthController authController = Get.put(AuthController());
     print('inside main');
     try {
