@@ -288,17 +288,22 @@ class PhotographerScreenApp extends StatelessWidget {
                 const SizedBox(height: 20),
                 InkWell(
                   onTap: () {
-                    // EasyLoading.showToast('Creating Chat...')
                     ChatControllerGetx chatControllerGetx = Get.find();
+
+                    final currentPath = GoRouter.of(context)
+                        .routerDelegate
+                        .currentConfiguration
+                        .fullPath
+                        .replaceFirst(':id', snapshot.id.toString());
                     chatControllerGetx.createChat(id, 0).then((value) => {
                           EasyLoading.dismiss(),
-                          Navigator.of(context).push(MaterialPageRoute(
-                              builder: (context) => MessagingScreen(
-                                  id: snapshot.id,
-                                  chatId: value.chat!.id,
-                                  name:
-                                      ' ${snapshot.firstName} ${snapshot.lastName}',
-                                  avatar: snapshot.profilePhoto)))
+                          GoRouter.of(context).go(
+                              '$currentPath/${AppRoutes.messageDetailScreen}/${snapshot.id}/${value.chat!.id}',
+                              extra: {
+                                "name":
+                                    ' ${snapshot.firstName} ${snapshot.lastName}',
+                                "avatar": snapshot.profilePhoto
+                              })
                         });
                   },
                   child: RichText(

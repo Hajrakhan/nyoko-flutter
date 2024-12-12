@@ -1,4 +1,3 @@
-import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -10,13 +9,11 @@ import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/transactions.dart';
 import 'package:nyoko/common.dart';
-import 'package:nyoko/dashboard/dashboard-controller.dart';
 
 import 'package:nyoko/models/currency.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/models/transection.dart';
-import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:nyoko/splash/auth_controller.dart';
@@ -202,19 +199,14 @@ class ProfileController extends GetxController {
       EasyLoading.show(status: 'Loading...');
 
       Profile.updateCurrency(currency.value).then((value) async {
-        PackagesController().getPackages();
-        DashboardController dashboardController = Get.find();
-        await dashboardController.getDashboardData();
-
         if (value == 200) {
           selectedCurrency.value = currency.value;
-          selectedCurrency.refresh();
+
           LocalStorage storage = LocalStorage('nyoko');
           storage.setItem('currency', currency.value);
           isError.value = false;
           error.value = 'Currency updated successfully';
-
-          Future.delayed(const Duration(seconds: 3), () {
+          Future.delayed(const Duration(seconds: 4), () {
             error.value = "";
             isError.value = false;
           });

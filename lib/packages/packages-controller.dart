@@ -25,9 +25,6 @@ class PackagesController extends GetxController {
   Rx<String> error = ''.obs;
   Rx<bool> isError = false.obs;
 
-  //edit package
-  DashboardController dashboardController = Get.find();
-
   Rx<TextEditingController> titleController = TextEditingController().obs;
   Rx<TextEditingController> priceController = TextEditingController().obs;
   Rx<TextEditingController> durationController = TextEditingController().obs;
@@ -87,7 +84,6 @@ class PackagesController extends GetxController {
                   packages.removeAt(index),
                   packages.refresh(),
                   profileController.getFullProfile(),
-                  dashboardController.getDashboardData(),
                   Navigator.pop(context),
                   // Navigator.pop(context)
                 }
@@ -237,7 +233,6 @@ class PackagesController extends GetxController {
         if (pop == true) {
           profileController.getFullProfile();
 
-          dashboardController.getDashboardData();
           EasyLoading.dismiss();
           Navigator.of(context).pop();
           Navigator.of(context).pop();
@@ -407,7 +402,6 @@ class PackagesController extends GetxController {
           });
           if (pop == true) {
             profileController.getFullProfile();
-            dashboardController.getDashboardData();
             EasyLoading.dismiss();
             Navigator.of(context).pop();
           }

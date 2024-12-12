@@ -67,11 +67,6 @@ class BookingDetailWidgets {
                       HomeController().openPhotographerProfile(
                           context, bookingDetailController.userId!, true);
                     } else {
-                      print(GoRouter.of(context)
-                          .routerDelegate
-                          .currentConfiguration
-                          .fullPath);
-                      // Get the current route and replace :id with the actual value
                       final currentPath = GoRouter.of(context)
                           .routerDelegate
                           .currentConfiguration

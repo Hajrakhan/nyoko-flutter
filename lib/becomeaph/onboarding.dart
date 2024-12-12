@@ -352,6 +352,7 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
           Get.delete<BecomePhotographerController>();
           ProfileController profileController = Get.put(ProfileController());
           PackagesController packagesController = Get.put(PackagesController());
+
           await profileController.getProfilePortfolio();
           packagesController.getPackages();
           packagesController.resetControllers();
@@ -362,8 +363,9 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
             GoRouter.of(context)
                 .go('/${AppRoutes.becomePhotographerScreen}', extra: "inapp");
           } else {
-            Navigator.of(context).push(MaterialPageRoute(
-                builder: (context) => const BecomePhotographerScreen()));
+            GoRouter.of(context).push(
+                '/${AppRoutes.settinScreen}/${AppRoutes.becomePhotographerScreen}',
+                extra: "inapp");
           }
         },
       ),

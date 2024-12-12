@@ -82,8 +82,8 @@ class LayoutScaffold1 extends StatelessWidget {
         initialLocation: initialLocation,
         icon: Stack(
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 5),
+            Container(
+              padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 6),
               child: Image.asset(
                 assetName,
                 fit: BoxFit.contain,
@@ -185,6 +185,11 @@ class MyCustomBottomNavBarItem extends BottomNavigationBarItem {
       {required this.initialLocation,
       required Widget icon,
       String? label,
+      tooltip,
       Widget? activeIcon})
-      : super(icon: icon, label: label, activeIcon: activeIcon ?? icon);
+      : super(
+            icon: icon,
+            label: label,
+            activeIcon: activeIcon ?? icon,
+            tooltip: tooltip);
 }

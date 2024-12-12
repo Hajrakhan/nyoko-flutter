@@ -16,9 +16,11 @@ import '../../../../Utils/consts/alignment_consts.dart';
 
 class ViewBookingDetailScreen extends StatefulWidget {
   final int bookingId;
-  Function()? onPressed;
 
-  ViewBookingDetailScreen({super.key, required this.bookingId, this.onPressed});
+  ViewBookingDetailScreen({
+    super.key,
+    required this.bookingId,
+  });
 
   @override
   State<ViewBookingDetailScreen> createState() =>
@@ -148,11 +150,9 @@ class _ViewBookingDetailScreenState extends State<ViewBookingDetailScreen> {
         padding: const EdgeInsets.only(left: 10),
         child: IconButton(
           icon: const Icon(Icons.arrow_back_ios),
-          onPressed: widget.onPressed != null
-              ? () => widget.onPressed!()
-              : () {
-                  Navigator.of(context).pop();
-                },
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
         ),
       ),
     );

@@ -12,7 +12,6 @@ import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/notifications/screens/inbox/inbox-user/chat-widget.dart';
 import 'package:nyoko/notifications/tabs/annoucements_tab.dart';
 import 'package:nyoko/notifications/tabs/notification_tab.dart';
-import 'package:nyoko/notifications/tabs/chat-widget-web.dart';
 import 'package:shimmer/shimmer.dart';
 
 class InboxPhotographerApp extends StatelessWidget {

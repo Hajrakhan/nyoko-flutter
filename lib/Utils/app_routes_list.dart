@@ -15,7 +15,6 @@ import 'package:nyoko/settings/profile/screens/profile-screen.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:nyoko/Utils/app_routes_list.dart';
 import 'package:nyoko/Utils/bottombarnew1.dart';
-import 'package:nyoko/Utils/bottombarnew2.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/app.dart';
@@ -96,9 +95,37 @@ class AppRouteList {
             id: id,
           );
         }
-      });
+      },
+      routes: [AppRouteList().messageDetailScreen(_shellNavigatorKey)]);
+  messageDetailScreen(_shellNavigatorKey) => GoRoute(
+        parentNavigatorKey: _shellNavigatorKey,
+        path: '${AppRoutes.messageDetailScreen}/:id/:chatId',
+        redirect: (context, state) => redirect(context),
+        builder: (_, __) {
+          int? id;
+          int? chatId;
+          String? name;
+          String? avatar;
+
+          id = int.parse(__.pathParameters['id']!);
+          chatId = int.parse(__.pathParameters['chatId']!);
+          if (__.extra != null) {
+            Map map = __.extra as Map;
+            name = map["name"];
+            avatar = map["avatar"];
+          }
+          return MessagingScreen(
+            id: id,
+            chatId: chatId,
+            name: name,
+            avatar: avatar,
+          );
+        },
+      );
+
   photoshootDetailScreen(_shellNavigatorKey) => GoRoute(
-      path: AppRoutes.photoshootDetailScreen,
+      parentNavigatorKey: _shellNavigatorKey,
+      path: AppRoutes.photoshootDetailScreen + '/:id',
       redirect: (context, state) => redirect(context),
       builder: (context, __) {
         int bookingId = int.parse(__.pathParameters['id']!);
@@ -116,13 +143,6 @@ class AppRouteList {
             bookingDetailController.getBookingByIdBe(bookingId);
             return ViewBookingDetailScreen(
               bookingId: bookingId,
-              onPressed: __.extra == null
-                  ? () {
-                      GoRouter.of(context).pop();
-                    }
-                  : () {
-                      GoRouter.of(context).pop();
-                    },
             );
           }
         } catch (e) {
@@ -130,7 +150,8 @@ class AppRouteList {
         }
       },
       routes: [AppRouteList().photographerProfileScreen(_shellNavigatorKey)]);
-  profileScreen() => GoRoute(
+  profileScreen(_shellNavigatorKey) => GoRoute(
+      parentNavigatorKey: _shellNavigatorKey,
       path: AppRoutes.profileScreen,
       redirect: (context, state) => redirect(context),
       builder: (_, __) {
@@ -138,60 +159,90 @@ class AppRouteList {
 
         return ProfileScreen();
       });
-  changeCurrency() => GoRoute(
+  becomPhotographer(_shellNavigatorKey) => GoRoute(
+      path: AppRoutes.becomePhotographerScreen,
+      parentNavigatorKey: _shellNavigatorKey,
+      redirect: (context, state) {
+        bool? isLoggedIn = Get.find<AuthController>().isLoggedIn;
+
+        if (isLoggedIn == false) {
+          return AppRoutes.initialRoute;
+        } else {
+          if (state.extra == null) {
+            return '/${AppRoutes.onBoardAsPhotographerScreen}';
+          }
+          return null;
+        }
+      },
+      builder: (_, __) => BecomePhotographerScreen());
+  changeCurrency(_shellNavigatorKey) => GoRoute(
+      parentNavigatorKey: _shellNavigatorKey,
       path: AppRoutes.changeCurrencyScreen,
       redirect: (context, state) => redirect(context),
       builder: (_, __) => ChangeCurrency());
 
-  deleteAccount() => GoRoute(
+  deleteAccount(_shellNavigatorKey) => GoRoute(
+      parentNavigatorKey: _shellNavigatorKey,
       path: AppRoutes.deleteAccountScreen,
       redirect: (context, state) => redirect(context),
       builder: (_, __) => DeleteAccount());
-  blockedUsers() => GoRoute(
+  blockedUsers(_shellNavigatorKey) => GoRoute(
+      parentNavigatorKey: _shellNavigatorKey,
       path: AppRoutes.blockedUsersScreen,
       redirect: (context, state) => redirect(context),
       builder: (_, __) => const BlockedUsersScreen());
-  changeUsername() => GoRoute(
+  changeUsername(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.changeUsernameScreen,
+      parentNavigatorKey: _shellNavigatorKey,
       redirect: (context, state) => redirect(context),
       builder: (_, __) => const ChangeUsernameScreen());
-  changePassword() => GoRoute(
+  changePassword(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.changepasswordScreen,
+      parentNavigatorKey: _shellNavigatorKey,
       redirect: (context, state) => redirect(context),
       builder: (_, __) => ChangePassword());
-  changeEmail() => GoRoute(
+  changeEmail(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.changeEmailScreen,
+      parentNavigatorKey: _shellNavigatorKey,
       redirect: (context, state) => redirect(context),
       builder: (_, __) => ChangeEmailScreen());
 
-  revenueScreen() => GoRoute(
+  revenueScreen(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.revenueScreenScreen,
+      parentNavigatorKey: _shellNavigatorKey,
       redirect: (context, state) => redirect(context),
       builder: (_, __) => RevenueScreen());
-  bookmarkedUsers() => GoRoute(
+  bookmarkedUsers(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.bookmarkedUserScreen,
+      parentNavigatorKey: _shellNavigatorKey,
       redirect: (context, state) => redirect(context),
       builder: (_, __) => BookMarkedUserScreen());
-  packagesScreen() => GoRoute(
+  packagesScreen(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.packagesScreen,
+      parentNavigatorKey: _shellNavigatorKey,
       redirect: (context, state) => redirect(context),
       builder: (_, __) => PackagesScreen());
-  feedbackScreen() => GoRoute(
+  feedbackScreen(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.feedbackScreen,
+      parentNavigatorKey: _shellNavigatorKey,
       redirect: (context, state) => redirect(context),
       builder: (_, __) => FeedBackScreen());
-  termsAndConditions() => GoRoute(
+  termsAndConditions(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.termsAndConditions,
+      parentNavigatorKey: _shellNavigatorKey,
       builder: (_, __) => TermsAndConditions());
-  sendinviteScreen() => GoRoute(
+  sendinviteScreen(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.sendinviteScreen,
+      parentNavigatorKey: _shellNavigatorKey,
       redirect: (context, state) => redirect(context),
       builder: (_, __) => InviteScreen());
-  leaderBoardScreen() => GoRoute(
+  leaderBoardScreen(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.leaderBoardScreen,
+      parentNavigatorKey: _shellNavigatorKey,
       builder: (_, __) => LeaderBoardScreen());
-  privacyPolicyScreen() => GoRoute(
+  privacyPolicyScreen(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.privacyPolicyScreen,
+      parentNavigatorKey: _shellNavigatorKey,
       redirect: (context, state) {
         bool? isLoggedIn = Get.find<AuthController>().isLoggedIn;
 

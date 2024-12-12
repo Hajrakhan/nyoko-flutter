@@ -30,7 +30,7 @@ class AppRoutes {
   static const homeScreen = 'home';
   static const searchScreen = 'searched/:searched';
   static const String calenderScreen = 'calender';
-  static const photoshootDetailScreen = 'photoshoot-details/:id';
+  static const photoshootDetailScreen = 'photoshoot-details';
   static const viewPhotosScreenWeb = 'viewPhotosScreen';
   static const viewPhotosScreen = 'view-photos-screen';
 

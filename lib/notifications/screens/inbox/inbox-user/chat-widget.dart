@@ -1,7 +1,9 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:nyoko/Utils/app_routes_list.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/chat_model.dart';
@@ -97,18 +99,15 @@ class _ChatAppWidgetState extends State<ChatAppWidget> {
                       : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
                   time: timeAgo(chats.message?.created),
                   context: context,
-                  subtitle:
-                      // chats.message!.type,
-                      chats.message!.type == 'text'
-                          ? chats.message?.message
-                          : messageTypeBookings.contains(chats.message!.type)
-                              ? chats.message!.bookingModel!.about!
-                              : messageImageTypes.contains(chats.message!.type)
-                                  ? "Photo"
-                                  : messageDocTypes
-                                          .contains(chats.message!.type)
-                                      ? "File"
-                                      : "Location",
+                  subtitle: chats.message!.type == 'text'
+                      ? chats.message?.message
+                      : messageTypeBookings.contains(chats.message!.type)
+                          ? chats.message!.bookingModel!.about!
+                          : messageImageTypes.contains(chats.message!.type)
+                              ? "Photo"
+                              : messageDocTypes.contains(chats.message!.type)
+                                  ? "File"
+                                  : "Location",
                   isSeen: isPhotographer
                       ? (chats.message?.seen == false &&
                               chats.message?.userId!.id !=
@@ -130,19 +129,34 @@ class _ChatAppWidgetState extends State<ChatAppWidget> {
                     setState(() {
                       chats.message!.seen = true;
                     });
-                    Navigator.of(context).push(MaterialPageRoute(
-                        builder: (context) => MessagingScreen(
-                              id: isPhotographer
-                                  ? chats.chat!.userId!.id!
-                                  : chats.chat!.photographerId!.id!,
-                              chatId: chats.chat!.id,
-                              name: isPhotographer
-                                  ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
-                                  : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
-                              avatar: isPhotographer
-                                  ? chats.chat?.userId?.profilePhoto
-                                  : chats.chat?.photographerId?.profilePhoto,
-                            )));
+                    int userId = isPhotographer
+                        ? chats.chat!.userId!.id!
+                        : chats.chat!.photographerId!.id!;
+
+                    GoRouter.of(context).go(
+                        '${GoRouter.of(context).routerDelegate.currentConfiguration.fullPath}/${AppRoutes.messageDetailScreen}/$userId/${chats.chat!.id}',
+                        extra: {
+                          "name": isPhotographer
+                              ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
+                              : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
+                          "avatar": isPhotographer
+                              ? chats.chat?.userId?.profilePhoto
+                              : chats.chat?.photographerId?.profilePhoto,
+                        });
+
+                    // Navigator.of(context).push(MaterialPageRoute(
+                    //     builder: (context) => MessagingScreen(
+                    //           id: isPhotographer
+                    //               ? chats.chat!.userId!.id!
+                    //               : chats.chat!.photographerId!.id!,
+                    //           chatId: chats.chat!.id,
+                    //           name: isPhotographer
+                    //               ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
+                    //               : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
+                    //           avatar: isPhotographer
+                    //               ? chats.chat?.userId?.profilePhoto
+                    //               : chats.chat?.photographerId?.profilePhoto,
+                    //         )));
                   });
             }))));
   }

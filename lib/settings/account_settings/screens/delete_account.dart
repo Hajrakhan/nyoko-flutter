@@ -425,8 +425,6 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                                       Profile.switchToUser(),
                                     },
                                   Get.delete<LoginController>(),
-                                  Navigator.of(context)
-                                      .popUntil((route) => route.isFirst),
                                   if (isWeb)
                                     {
                                       Notifications.disconnect(),
@@ -445,7 +443,7 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                                   else
                                     {
                                       GoRouter.of(context)
-                                          .go('${AppRoutes.initialRoute}')
+                                          .go('/${AppRoutes.loginScreen}')
                                     }
                                 });
                           } else if (value == 403) {
