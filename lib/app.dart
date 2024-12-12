@@ -110,7 +110,7 @@ class _MyAppState extends State<MyApp> {
           launchUrl(Uri.parse(url0));
         } else if (isAppLink(notificationResponse.payload!)) {
           String url = notificationResponse.payload!
-              .replaceFirst('https://api.nyoko.com', "");
+              .replaceFirst('https://nyoko.com', "");
 
           GoRouter.of(navigatorKey.currentContext!).push(url);
         }
@@ -175,7 +175,7 @@ class _MyAppState extends State<MyApp> {
       if (message.data['uri'] != null) {
         if (isAppLink(message.data['uri'])) {
           String url =
-              message.data['uri'].replaceFirst('https://api.nyoko.com', "");
+              message.data['uri'].replaceFirst('https://nyoko.com', "");
           GoRouter.of(navigatorKey.currentContext!).push(url);
         } else {
           openFileManager(

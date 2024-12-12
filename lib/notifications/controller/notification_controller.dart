@@ -179,7 +179,7 @@ class NotificationController extends GetxController {
     }
     print(notification.url);
 
-    String url = notification.url!.replaceFirst('https://api.nyoko.com', "");
+    String url = notification.url!.replaceFirst('https://nyoko.com', "");
 
     if (url.isNotEmpty) {
       RegExp regex = RegExp(r'^\/photoshoot-details\/\d+$');
