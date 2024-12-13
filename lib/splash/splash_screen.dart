@@ -2,8 +2,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
-import 'package:nyoko/Utils/bottombarnew1.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';

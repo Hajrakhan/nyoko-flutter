@@ -64,14 +64,13 @@ class _ChatTabState extends State<ChatWidgetWeb> {
   @override
   Widget build(BuildContext context) {
     bool? isPhotographer = AuthController().isVerifiedPhotographer;
-
     return SmartRefresher(
         controller: chatRefreshController,
         onRefresh: () async {
           pagingController.refresh();
           chatRefreshController.refreshCompleted();
         },
-        child: Obx(() => PagedListView<int, ChatModel>(
+        child: PagedListView<int, ChatModel>(
             pagingController: pagingController,
             padding: const EdgeInsets.only(top: 0),
             builderDelegate: PagedChildBuilderDelegate<ChatModel>(
@@ -121,7 +120,8 @@ class _ChatTabState extends State<ChatWidgetWeb> {
                         ? false
                         : true,
                 onTap: () {
-                  MessagingController messagingController = Get.find();
+                  MessagingController messagingController =
+                      Get.put(MessagingController());
 
                   if (messagingController.currentChatId.value !=
                       chats.chat!.id) {
@@ -132,7 +132,7 @@ class _ChatTabState extends State<ChatWidgetWeb> {
                   }
                 },
               );
-            }))));
+            })));
   }
 }
 

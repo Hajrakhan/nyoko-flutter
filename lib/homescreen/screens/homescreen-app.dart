@@ -5,6 +5,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
 import 'package:nyoko/homescreen/widgets/search_photographer.dart';
@@ -88,15 +89,8 @@ class _HomeScreenAppState extends State<HomeScreenApp> {
                       return GestureDetector(
                           onTap: () async => {
                                 GoRouter.of(context).go(
-                                    '/${AppRoutes.homeScreen}/photographer-Profile/${searched.photographer!.id}',
+                                    '/${AppRoutes.homeScreen}/photographer-Profile/${encodeBookingId(searched.photographer!.id.toString())}',
                                     extra: {"fromChat": false}),
-                                // await Navigator.of(context).push(
-                                //     MaterialPageRoute(
-                                //         builder: (context) =>
-                                //             PhotographerScreen(
-                                //                 fromChat: false,
-                                //                 id: searched
-                                //                     .photographer!.id!))),
                                 pagingController1.refresh()
                               },
                           child: PhotographerCardApp(

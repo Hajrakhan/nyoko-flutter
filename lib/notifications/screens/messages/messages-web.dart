@@ -112,7 +112,6 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
   int currentIndex = 0;
   final GlobalKey<SfPdfViewerState> _pdfViewerKey = GlobalKey();
 
-  ChatControllerGetx chatControllerGetx = ChatControllerGetx();
   final yourScrollController = ScrollController();
 
   @override

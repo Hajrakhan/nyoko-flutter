@@ -9,35 +9,40 @@ import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.d
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
+import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
+import 'package:nyoko/models/prediction.dart';
+import 'package:provider/provider.dart';
 import '../../../../Utils/consts/alignment_consts.dart';
 
-class ViewBookingDetailScreen extends StatefulWidget {
+class ViewBookingDetailScreen extends GetView {
   final int bookingId;
+  final BookingModel? bookingModel;
 
-  ViewBookingDetailScreen({
-    super.key,
-    required this.bookingId,
-  });
+  ViewBookingDetailScreen(
+      {super.key, required this.bookingId, this.bookingModel});
 
   @override
-  State<ViewBookingDetailScreen> createState() =>
-      _ViewBookingDetailScreenState();
-}
-
-class _ViewBookingDetailScreenState extends State<ViewBookingDetailScreen> {
-  PhotovaultController photovaultController = Get.find();
-
-  BookingDetailController bookingDetailController = Get.find();
-
-  ReviewsController reviewsController = Get.put(ReviewsController());
-
-  PhotoshootController photoshootController = Get.find();
+  void dispose() {
+    Get.delete<BookingDetailController>();
+    Get.delete<PhotovaultController>();
+  }
 
   @override
   Widget build(BuildContext context) {
+    PhotovaultController photovaultController = Get.put(PhotovaultController());
+
+    BookingDetailController bookingDetailController =
+        Get.put(BookingDetailController());
+
+    ReviewsController reviewsController = Get.put(ReviewsController());
+
+    PhotoshootController photoshootController = Get.find();
+    if (bookingModel != null) {
+      bookingDetailController.setSelectedBooking(bookingModel!);
+    }
     return Scaffold(
         resizeToAvoidBottomInset: kIsWeb ? false : true,
         appBar: getAppBar(context),
@@ -115,6 +120,8 @@ class _ViewBookingDetailScreenState extends State<ViewBookingDetailScreen> {
   }
 
   AppBar getAppBar(BuildContext context) {
+    BookingDetailController bookingDetailController = Get.find();
+    PhotoshootController photoshootController = Get.find();
     return AppBar(
       title: const Text(''),
       backgroundColor: Colors.transparent,

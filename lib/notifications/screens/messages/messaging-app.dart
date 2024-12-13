@@ -7,18 +7,22 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/env_file.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/autocompletetextfieldplaces.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
+import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/models/prediction.dart';
@@ -145,11 +149,27 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
               excludeHeaderSemantics: true,
               title: GestureDetector(
                 onTap: () {
-                  Navigator.of(context).push(MaterialPageRoute(
-                      builder: (context) => PhotographerScreen(
-                            id: widget.id!,
-                            fromChat: false,
-                          )));
+                  final currentPath = GoRouter.of(context)
+                      .routerDelegate
+                      .currentConfiguration
+                      .fullPath;
+                  final updatedPath = currentPath.replaceFirst(
+                      ':id', encodeBookingId(widget.id.toString()));
+                  final updatedPath1 = updatedPath.replaceFirst(
+                      ':chatId', encodeBookingId(widget.chatId.toString()));
+                  GoRouter.of(context).go(
+                      '$updatedPath1/${AppRoutes.photographerProfileScreen}/${encodeBookingId(widget.id.toString())}',
+                      extra: {
+                        "fromChat": true,
+                        "name": widget.name,
+                        "avatar": widget.avatar
+                      });
+
+                  // Navigator.of(context).push(MaterialPageRoute(
+                  //     builder: (context) => PhotographerScreen(
+                  //           id: widget.id!,
+                  //           fromChat: false,
+                  //         )));
                 },
                 child: Row(
                   children: [

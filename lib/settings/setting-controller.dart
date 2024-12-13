@@ -14,7 +14,6 @@ import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/models/feedback.dart';
 import 'package:nyoko/models/invite.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/screens/profile-screen.dart';
 import 'package:nyoko/splash/auth_controller.dart';
@@ -31,7 +30,6 @@ class SettingController extends GetxController {
   String termsAndConditionsUrl = 'https://nyoko.com/terms-and-conditions';
   String privacyPolicyUrl = 'https://nyoko.com/privacy-policy';
   ChatControllerGetx chatControllerGetx = Get.find();
-  NotificationController notificationController = Get.find();
 
   //contact us
   final TextEditingController emailController = TextEditingController();

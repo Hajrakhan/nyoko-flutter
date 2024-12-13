@@ -19,11 +19,13 @@ class PhotoshootScreenWeb extends StatelessWidget {
   RefreshController chatRefreshController =
       RefreshController(initialRefresh: false);
   PhotoshootScreenWeb({super.key});
-  PhotoshootController controller = Get.find();
+  PhotoshootController photoshootController = Get.put(PhotoshootController());
   final yourScrollController = ScrollController();
 
   @override
   Widget build(BuildContext context) {
+    photoshootController.getBookingsBe();
+
     chatRefreshController = RefreshController(initialRefresh: false);
     double width1 = MediaQuery.of(context).size.width * 0.12;
 
@@ -78,10 +80,10 @@ class PhotoshootScreenWeb extends StatelessWidget {
                         width:
                             AlignmentConstants.getHorizontalPaddingWeb(context),
                       ),
-                      controller.isLoading.value == true
+                      photoshootController.isLoading.value == true
                           ? loading(context)
-                          : controller.selectedIndex.value == 0
-                              ? controller.pendingBookings.isEmpty
+                          : photoshootController.selectedIndex.value == 0
+                              ? photoshootController.pendingBookings.isEmpty
                                   ? NoPhotoshoot(
                                       index: 1,
                                       isWeb: true,
@@ -93,14 +95,15 @@ class PhotoshootScreenWeb extends StatelessWidget {
                                         itemGrid(
                                             context,
                                             AppString.photoshootHeading1,
-                                            controller.pendingBookings),
+                                            photoshootController
+                                                .pendingBookings),
                                         const SizedBox(
                                           height: 20,
                                         )
                                       ],
                                     )
-                              : controller.selectedIndex.value == 1
-                                  ? controller.pastBookings.isEmpty
+                              : photoshootController.selectedIndex.value == 1
+                                  ? photoshootController.pastBookings.isEmpty
                                       ? NoPhotoshoot(
                                           index: 2,
                                           isWeb: true,
@@ -108,8 +111,9 @@ class PhotoshootScreenWeb extends StatelessWidget {
                                       : itemGrid(
                                           context,
                                           AppString.photoshootHeading2,
-                                          controller.pastBookings)
-                                  : controller.cancelledBookings.isEmpty
+                                          photoshootController.pastBookings)
+                                  : photoshootController
+                                          .cancelledBookings.isEmpty
                                       ? NoPhotoshoot(
                                           index: 3,
                                           isWeb: true,
@@ -117,7 +121,8 @@ class PhotoshootScreenWeb extends StatelessWidget {
                                       : itemGrid(
                                           context,
                                           AppString.photoshootHeading3,
-                                          controller.cancelledBookings)
+                                          photoshootController
+                                              .cancelledBookings)
                     ],
                   );
                 }),
@@ -195,11 +200,11 @@ class PhotoshootScreenWeb extends StatelessWidget {
                       return RequestCardWeb(
                         booking: bookings[index],
                         key: ValueKey(bookings[index].id),
-                        name: controller.isPhotographer
+                        name: photoshootController.isPhotographer
                             ? '${bookings[index].user?.firstName}  ${bookings[index].user?.lastName}'
                             : '${bookings[index].photographer?.firstName}  ${bookings[index].photographer?.lastName}',
                         location: '${bookings[index].bookingLocation}',
-                        avatar: controller.isPhotographer
+                        avatar: photoshootController.isPhotographer
                             ? '${bookings[index].user?.profilePhoto}'
                             : '${bookings[index].photographer?.profilePhoto}',
                         time: CommonFunctions.formatTime(
@@ -208,7 +213,7 @@ class PhotoshootScreenWeb extends StatelessWidget {
                         date: DateFormat('dd-MM-yyyy')
                             .format(bookings[index].startDate!),
                         message: bookings[index].about!,
-                        isPhotographer: controller.isPhotographer,
+                        isPhotographer: photoshootController.isPhotographer,
                         price: '${bookings[index].price}',
                         totalPrices: '${bookings[index].priceindigit}',
                         status: bookings[index].bookingStatus?.name,
@@ -228,13 +233,13 @@ class PhotoshootScreenWeb extends StatelessWidget {
   Widget inActiveTab(String? text, int index) {
     return InkWell(
       onTap: () {
-        controller.selectedIndex.value = index;
+        photoshootController.selectedIndex.value = index;
       },
       child: Container(
           padding: const EdgeInsets.only(
             bottom: 3,
           ),
-          decoration: controller.selectedIndex.value == index
+          decoration: photoshootController.selectedIndex.value == index
               ? const BoxDecoration(
                   border: Border(
                       bottom: BorderSide(
@@ -245,7 +250,7 @@ class PhotoshootScreenWeb extends StatelessWidget {
           margin: const EdgeInsets.symmetric(vertical: 10),
           child: Text(text!,
               style: WebStyles.h6Bold(
-                  color: controller.selectedIndex.value == index
+                  color: photoshootController.selectedIndex.value == index
                       ? ColorConsts.kHeadingsAndLogosColor
                       : ColorConsts.kBodyTextColor))),
     );

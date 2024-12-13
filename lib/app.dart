@@ -20,10 +20,8 @@ import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/app_routes.dart';
 import 'package:nyoko/backend/profile_provider.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/main.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/splash/lifecycle-controller.dart';
@@ -48,11 +46,6 @@ class InitialBindings extends Bindings {
   void dependencies() {
     Get.lazyPut<AuthController>(() => AuthController());
     Get.lazyPut<SettingController>(() => SettingController());
-
-    Get.lazyPut<PhotoshootController>(() => PhotoshootController());
-    // Get.lazyPut<HomeController>(() => HomeController());
-    Get.lazyPut<NotificationController>(() => NotificationController());
-    // Get.lazyPut<DashboardController>(() => DashboardController());
     Get.lazyPut<BottombarController>(() => BottombarController());
     Get.lazyPut<ChatControllerGetx>(() => ChatControllerGetx());
 
@@ -121,9 +114,9 @@ class _MyAppState extends State<MyApp> {
           sound: true,
         )
         .then((NotificationSettings settings) {});
-    FirebaseMessaging.instance.getToken().then((String? token) {
-      assert(token != null);
-    });
+    // FirebaseMessaging.instance.getToken().then((String? token) {
+    //   assert(token != null);
+    // });
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       _messageStreamController.sink.add(message);

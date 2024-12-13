@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/app_routes_list.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/chat_model.dart';
@@ -134,7 +135,7 @@ class _ChatAppWidgetState extends State<ChatAppWidget> {
                         : chats.chat!.photographerId!.id!;
 
                     GoRouter.of(context).go(
-                        '${GoRouter.of(context).routerDelegate.currentConfiguration.fullPath}/${AppRoutes.messageDetailScreen}/$userId/${chats.chat!.id}',
+                        '${GoRouter.of(context).routerDelegate.currentConfiguration.fullPath}/${AppRoutes.messageDetailScreen}/${encodeBookingId(userId.toString())}/${encodeBookingId(chats.chat!.id.toString())}',
                         extra: {
                           "name": isPhotographer
                               ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'

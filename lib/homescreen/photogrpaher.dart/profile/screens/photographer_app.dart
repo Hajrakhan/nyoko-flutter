@@ -289,22 +289,26 @@ class PhotographerScreenApp extends StatelessWidget {
                 InkWell(
                   onTap: () {
                     ChatControllerGetx chatControllerGetx = Get.find();
+                    if (fromChat == true) {
+                      Navigator.of(context).pop();
+                    } else {
+                      final currentPath = GoRouter.of(context)
+                          .routerDelegate
+                          .currentConfiguration
+                          .fullPath
+                          .replaceFirst(':id', snapshot.id.toString());
 
-                    final currentPath = GoRouter.of(context)
-                        .routerDelegate
-                        .currentConfiguration
-                        .fullPath
-                        .replaceFirst(':id', snapshot.id.toString());
-                    chatControllerGetx.createChat(id, 0).then((value) => {
-                          EasyLoading.dismiss(),
-                          GoRouter.of(context).go(
-                              '$currentPath/${AppRoutes.messageDetailScreen}/${snapshot.id}/${value.chat!.id}',
-                              extra: {
-                                "name":
-                                    ' ${snapshot.firstName} ${snapshot.lastName}',
-                                "avatar": snapshot.profilePhoto
-                              })
-                        });
+                      chatControllerGetx.createChat(id, 0).then((value) => {
+                            EasyLoading.dismiss(),
+                            GoRouter.of(context).go(
+                                '$currentPath/${AppRoutes.messageDetailScreen}/${snapshot.id}/${value.chat!.id}',
+                                extra: {
+                                  "name":
+                                      ' ${snapshot.firstName} ${snapshot.lastName}',
+                                  "avatar": snapshot.profilePhoto
+                                })
+                          });
+                    }
                   },
                   child: RichText(
                     text: const TextSpan(

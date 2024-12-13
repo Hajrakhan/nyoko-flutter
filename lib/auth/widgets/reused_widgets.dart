@@ -22,8 +22,8 @@ class ReusedWidgets {
     required String title,
   }) {
     return Container(
-      margin: const EdgeInsets.only(
-        bottom: AlignmentConstants.spaceBetweenCards,
+      margin: const EdgeInsets.symmetric(
+        vertical: AlignmentConstants.spaceBetweenCards,
       ),
       child: Text(title,
           style: const TextStyle(

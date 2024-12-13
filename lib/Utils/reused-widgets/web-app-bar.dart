@@ -75,8 +75,6 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
             actions: isLoggedIn == true
                 ? [
                     actionButton('Bookings', () {
-                      PhotoshootController photoshootController = Get.find();
-                      photoshootController.getBookingsBe();
                       GoRouter.of(context)
                           .go('/${AppRoutes.photoshootsScreen}');
                     }, 1),
@@ -85,9 +83,6 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                           .go('/${AppRoutes.notificationScreen}');
                     }, 2),
                     actionButton('Inbox', () {
-                      Get.delete<MessagingController>();
-                      Get.delete<ChatControllerGetx>();
-
                       GoRouter.of(context).go('/${AppRoutes.inboxScreen}');
                     }, 3),
                     Theme(

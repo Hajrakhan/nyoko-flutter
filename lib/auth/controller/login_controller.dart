@@ -5,7 +5,6 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
@@ -13,12 +12,8 @@ import 'package:nyoko/auth/controller/reset_password_controller.dart';
 import 'package:nyoko/auth/controller/signup_controller.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/auth/models/login.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/main.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/controller/notification_controller.dart';
-import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 
 import '../../Utils/text_consts/loading_message.dart';
@@ -67,17 +62,11 @@ class LoginController extends GetxController {
 
       if (status == 200) {
         Get.lazyPut<ChatControllerGetx>(() => ChatControllerGetx());
-        Get.lazyPut<NotificationController>(() => NotificationController());
-        Get.lazyPut<HomeController>(() => HomeController());
         Get.lazyPut<BottombarController>(() => BottombarController());
         Get.lazyPut<SettingController>(() => SettingController());
-
-        BottombarController bottombarController =
-            Get.find<BottombarController>();
         InitializationController initializationController =
             Get.find<InitializationController>();
         initializationController.refreshApp();
-        bottombarController.onreset();
         EasyLoading.dismiss();
         if (!kIsWeb) {
           FlutterUxcam.setUserIdentity(

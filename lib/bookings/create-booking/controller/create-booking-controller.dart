@@ -180,8 +180,7 @@ class CreateBookingController extends GetxController {
 
             Navigator.pop(context);
             BottombarController bottombarController = Get.find();
-
-            bottombarController.onUpdated(1);
+            bottombarController.selectedIndex.value = 1;
           };
 
           PhotoshootController photoshootController = Get.find();

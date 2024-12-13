@@ -1,12 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/notifications/screens/inbox/inbox-user/inbox-screen-app.dart';
 import 'package:nyoko/notifications/screens/inbox/inbox-user/inbox-screen-web.dart';
 
 class InboxScreen extends StatelessWidget {
-  NotificationController notificationController = Get.find();
-
   InboxScreen({super.key});
 
   @override

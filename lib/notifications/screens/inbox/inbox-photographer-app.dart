@@ -9,7 +9,7 @@ import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
-import 'package:nyoko/notifications/screens/inbox/inbox-user/chat-widget.dart';
+import 'package:nyoko/notifications/tabs/chat-widget.dart';
 import 'package:nyoko/notifications/tabs/annoucements_tab.dart';
 import 'package:nyoko/notifications/tabs/notification_tab.dart';
 import 'package:shimmer/shimmer.dart';

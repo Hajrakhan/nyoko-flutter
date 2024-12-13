@@ -8,6 +8,7 @@ import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
+import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/becomeaph/onboarding.dart';
 import 'package:nyoko/becomeaph/widgets/message.dart';
@@ -39,19 +40,7 @@ class SettingScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                margin: const EdgeInsets.symmetric(
-                  vertical: AlignmentConstants.spaceBetweenCards,
-                ),
-                child: const Text("Profile",
-                    style: TextStyle(
-                      fontFamily: kFontFamily,
-                      fontSize: 24,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 2,
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                    )),
-              ),
+              ReusedWidgets.topBar(title: "Profile"),
               ProfileController().ableToRequest == true
                   ? settingTile(
                       title: 'Become a Photographer',

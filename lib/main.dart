@@ -40,9 +40,8 @@ Future<void> main() async {
   final LocalStorage storage = LocalStorage('nyoko');
   runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized();
-    await storage.ready;
+    // await storage.ready;
     AuthController authController = Get.put(AuthController());
-    print('inside main');
     try {
       await authController.tryAutoLogin();
     } catch (e) {
@@ -97,7 +96,6 @@ final AndroidNotificationDetails androidPlatformChannelSpecifics =
 
 class InitializationController extends GetxController {
   final AuthController authController = Get.find();
-  final NotificationController notificationController = Get.find();
   final ChatControllerGetx chatControllerGetx = Get.find();
   @override
   void onInit() {

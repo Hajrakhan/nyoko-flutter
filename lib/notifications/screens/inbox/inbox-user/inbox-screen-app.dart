@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
-import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
-import 'package:nyoko/notifications/screens/inbox/inbox-user/chat-widget.dart';
+import 'package:nyoko/notifications/tabs/chat-widget.dart';
 
 class InboxScreenApp extends StatefulWidget {
   InboxScreenApp({super.key});
@@ -18,8 +17,6 @@ class _InboxScreenAppState extends State<InboxScreenApp> {
 
   @override
   Widget build(BuildContext context) {
-    ChatControllerGetx chatControllerGetx = Get.find();
-
     return Scaffold(
       body: Container(
         padding: const EdgeInsets.only(

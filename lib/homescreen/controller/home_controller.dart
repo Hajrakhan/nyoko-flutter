@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/user.dart';
@@ -43,11 +45,13 @@ class HomeController extends GetxController {
 
   openPhotographerProfile(context, id, bool? isWeb) {
     if (isWeb == true) {
-      GoRouter.of(context)
-          .go('photographer-Profile/$id', extra: {"fromChat": false});
+      GoRouter.of(context).go(
+          '${AppRoutes.photographerProfileScreen}/${decodeImageFromList(id)}',
+          extra: {"fromChat": false});
     } else {
-      GoRouter.of(context)
-          .go('/home/photographer-Profile/$id', extra: {"fromChat": false});
+      GoRouter.of(context).go(
+          '/home/AppRoutes.photographerProfileScreen/${decodeBookingId(id)}',
+          extra: {"fromChat": false});
       // Navigator.of(context).push(MaterialPageRoute(
       // builder: (context) => PhotographerScreen(fromChat: false, id: id)));
     }

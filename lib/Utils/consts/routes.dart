@@ -6,7 +6,7 @@ class AppRoutes {
   static const feedbackScreen = 'feedback';
   static const dashbaordScreen = 'dashboard';
   static const photoshootsScreen = 'photoshoots';
-  static const photographerProfileScreen = 'photographer-profile/:id';
+  static const photographerProfileScreen = 'photographer-profile';
   static const settinScreen = 'settings';
   static String initialRoute = '/';
   static String loginScreen = 'login';
@@ -19,6 +19,7 @@ class AppRoutes {
   static const bookingsHistory = 'bookings-history';
 
   static const messageDetailScreen = 'chat';
+  static const sendamessage = 'send-a-message';
 
   static const bottomBarNew = 'bottombarnew/:selectedIndex';
 

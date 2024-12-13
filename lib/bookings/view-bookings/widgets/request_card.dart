@@ -98,15 +98,15 @@ class RequestCard {
                             AlignmentConstants.borderRadius)),
                   ),
                   onPressed: () {
-                    Get.delete<BookingDetailController>();
-                    Get.delete<PhotovaultController>();
-                    BookingDetailController bookingDetailController =
-                        Get.put(BookingDetailController());
-                    bookingDetailController.setSelectedBooking(booking!);
+                    // Get.delete<BookingDetailController>();
+                    // Get.delete<PhotovaultController>();
+                    // BookingDetailController bookingDetailController =
+                    //     Get.put(BookingDetailController());
+                    // bookingDetailController.setSelectedBooking(booking!);
 
                     GoRouter.of(context).go(
-                        '${GoRouter.of(context).routerDelegate.currentConfiguration.fullPath}/photoshoot-details/${booking.id}',
-                        extra: 'app');
+                        '${GoRouter.of(context).routerDelegate.currentConfiguration.fullPath}/photoshoot-details/${booking!.id}',
+                        extra: {"booking": booking});
 
                     // Navigator.of(context).push(MaterialPageRoute(
                     //     builder: (context) => ViewBookingDetailScreen(
