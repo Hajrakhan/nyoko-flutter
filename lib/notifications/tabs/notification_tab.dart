@@ -23,8 +23,7 @@ class NotificationTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final NotificationController notificationController =
-        Get.put(NotificationController());
+    final NotificationController notificationController = Get.find();
 
     return Container(
         alignment: Alignment.topCenter,
