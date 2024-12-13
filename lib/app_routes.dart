@@ -637,8 +637,8 @@ GoRouter webRoutes = GoRouter(
       ),
     ]);
 String? redirect(BuildContext context) {
-  bool? isLoggedIn = Get.find<AuthController>().isLoggedIn;
+  // bool? isLoggedIn = Get.find<AuthController>().isLoggedIn;
 
-  return isLoggedIn == true ? null : AppRoutes.initialRoute;
-  // return null;
+  // return isLoggedIn == true ? null : AppRoutes.initialRoute;
+  return null;
 }
