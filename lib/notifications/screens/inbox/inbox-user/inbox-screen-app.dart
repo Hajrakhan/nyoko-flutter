@@ -13,8 +13,6 @@ class InboxScreenApp extends StatefulWidget {
 }
 
 class _InboxScreenAppState extends State<InboxScreenApp> {
-  NotificationController notificationController = Get.find();
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
