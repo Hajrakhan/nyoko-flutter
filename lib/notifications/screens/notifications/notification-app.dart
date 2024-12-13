@@ -11,7 +11,8 @@ import 'package:nyoko/notifications/tabs/notification_tab.dart';
 
 class NotificationAppScreen extends StatelessWidget {
   NotificationAppScreen({super.key});
-  NotificationController notificationController = Get.find();
+  NotificationController notificationController =
+      Get.put(NotificationController());
 
   @override
   Widget build(BuildContext context) {

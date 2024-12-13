@@ -5,11 +5,15 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/backend/chat.dart';
+import 'package:nyoko/common.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/screens/messages/messages-web.dart';
+import 'package:nyoko/notifications/screens/messages/messaging-app.dart';
 import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
-import 'package:nyoko/notifications/tabs/chat-widget-web.dart';
+import 'package:nyoko/notifications/tabs/lazy_loading_chat.dart';
+import 'package:nyoko/notifications/widgets/chattile.dart';
+import 'package:nyoko/notifications/widgets/nothing-found.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 class InboxScreenWeb extends StatefulWidget {
@@ -20,8 +24,8 @@ class InboxScreenWeb extends StatefulWidget {
 class _InboxScreenWebState extends State<InboxScreenWeb> {
   static const _pageSize = 5;
 
-  Rx<PagingController<int, ChatModel>> pagingController =
-      Rx(PagingController(firstPageKey: 0));
+  PagingController<int, ChatModel> pagingController =
+      PagingController(firstPageKey: 0);
 
   final ChatControllerGetx chatControllerGetx = Get.put(ChatControllerGetx());
 
@@ -48,19 +52,19 @@ class _InboxScreenWebState extends State<InboxScreenWeb> {
 
       final isLastPage = filteredNewItems.length < _pageSize;
       if (isLastPage) {
-        pagingController.value.appendLastPage(filteredNewItems);
+        pagingController.appendLastPage(filteredNewItems);
       } else {
         final nextPageKey = pageKey + filteredNewItems.length;
-        pagingController.value.appendPage(filteredNewItems, nextPageKey);
+        pagingController.appendPage(filteredNewItems, nextPageKey);
       }
     } catch (error) {
-      pagingController.value.error = error;
+      pagingController.error = error;
     }
   }
 
   @override
   void initState() {
-    pagingController.value.addPageRequestListener((pageKey) {
+    pagingController.addPageRequestListener((pageKey) {
       getPaginatedChats(
         pageKey,
       );
@@ -83,7 +87,7 @@ class _InboxScreenWebState extends State<InboxScreenWeb> {
         AlignmentConstants.getHorizontalPaddingWeb(context);
     double width1 = screenWidth * 0.3;
     double width2 = screenWidth * 0.53;
-
+    bool? isPhotographer = AuthController().isVerifiedPhotographer;
     return Scaffold(
       appBar: MyAppBar(),
       body: Padding(
@@ -93,10 +97,78 @@ class _InboxScreenWebState extends State<InboxScreenWeb> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: width1,
-                height: screenHeight * 0.9,
-                child: ChatWidgetWeb(),
-              ),
+                  width: width1,
+                  height: screenHeight * 0.9,
+                  child: PagedListView<int, ChatModel>(
+                      pagingController: pagingController,
+                      padding: const EdgeInsets.only(top: 0),
+                      builderDelegate: PagedChildBuilderDelegate<ChatModel>(
+                          noItemsFoundIndicatorBuilder: (context) {
+                        return Container(
+                          alignment: Alignment.topCenter,
+                          padding: const EdgeInsets.only(top: 20, bottom: 140),
+                          child: nothingFound(
+                              'You don\'t have any new messages yet, but when you do, you\'ll see them here',
+                              true,
+                              context),
+                        );
+                      }, firstPageProgressIndicatorBuilder: (context) {
+                        return chatLazyLoading();
+                      }, firstPageErrorIndicatorBuilder: (context) {
+                        return chatLazyLoading();
+                      }, itemBuilder: (context, chats, index) {
+                        return ChatTile().web(
+                          index: index,
+                          isSelected:
+                              chatControllerGetx.isSelected.value == index
+                                  ? true
+                                  : false,
+                          image: isPhotographer
+                              ? chats.chat?.userId?.profilePhoto
+                              : chats.chat?.photographerId?.profilePhoto,
+                          title: isPhotographer
+                              ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
+                              : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
+                          time: timeAgo(chats.message?.created),
+                          context: context,
+                          subtitle: chats.message!.type == 'text'
+                              ? chats.message?.message
+                              : messageTypeBookings
+                                      .contains(chats.message!.type)
+                                  ? chats.message!.bookingModel!.about ?? ""
+                                  : messageImageTypes
+                                          .contains(chats.message!.type)
+                                      ? "Photo"
+                                      : messageDocTypes
+                                              .contains(chats.message!.type)
+                                          ? "File"
+                                          : "Location",
+                          isSeen: isPhotographer
+                              ? (chats.message?.seen == false &&
+                                      chats.message?.userId!.id !=
+                                          chats.chat?.photographerId!.id)
+                                  ? false
+                                  : true
+                              : (chats.message?.seen == false &&
+                                      chats.message?.userId!.id !=
+                                          chats.chat?.userId!.id)
+                                  ? false
+                                  : true,
+                          onTap: () {
+                            MessagingController messagingController =
+                                Get.put(MessagingController());
+
+                            if (messagingController.currentChatId.value !=
+                                chats.chat!.id) {
+                              chats.message!.seen = true;
+                              messagingController.currentChatId.value =
+                                  chats.chat!.id;
+                              chatControllerGetx.isSelected.value = index;
+                              messagingController.disconnectFromChat();
+                            }
+                          },
+                        );
+                      }))),
               Container(
                 width: 0.7,
                 height: MediaQuery.of(context).size.height * 0.9,

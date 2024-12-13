@@ -18,12 +18,14 @@ class NotificationTab extends StatelessWidget {
   bool? isWeb;
   final RefreshController notificationRefreshController =
       RefreshController(initialRefresh: false);
-  final NotificationController notificationController = Get.find();
   final SettingController settingController = Get.find();
   final yourScrollController = ScrollController();
 
   @override
   Widget build(BuildContext context) {
+    final NotificationController notificationController =
+        Get.put(NotificationController());
+
     return Container(
         alignment: Alignment.topCenter,
         child: SmartRefresher(
@@ -37,6 +39,8 @@ class NotificationTab extends StatelessWidget {
   }
 
   Widget web(context) {
+    final NotificationController notificationController = Get.find();
+
     return Obx(() => notificationController.notifications.isNotEmpty
         ? Column(
             children: [
@@ -121,6 +125,8 @@ class NotificationTab extends StatelessWidget {
 
   Widget _buildSection(
       String title, List<NotificationModel> notifications, context) {
+    final NotificationController notificationController = Get.find();
+
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -146,6 +152,8 @@ class NotificationTab extends StatelessWidget {
   }
 
   Widget app(context) {
+    final NotificationController notificationController = Get.find();
+
     return Column(
       children: [
         Row(

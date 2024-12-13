@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/controller/notification_controller.dart';
 
 class LifecycleController extends GetxController with WidgetsBindingObserver {
   @override
@@ -21,10 +20,7 @@ class LifecycleController extends GetxController with WidgetsBindingObserver {
   }
 
   void refreshControllers() {
-    final notificationController = Get.find<NotificationController>();
     final chatControllerGetx = Get.find<ChatControllerGetx>();
-
-    notificationController.getNotifications();
     chatControllerGetx.getUnreadMessagesCount();
   }
 
