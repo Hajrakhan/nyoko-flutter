@@ -6,7 +6,9 @@ import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
@@ -21,8 +23,6 @@ import 'package:nyoko/bookings/booking-detail/widgets/action_widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/create-booking/widgets/location-view-screen.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/homescreen/controller/home_controller.dart';
-import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/screens/add-review-section.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
 import 'package:nyoko/splash/auth_controller.dart';
@@ -64,8 +64,9 @@ class BookingDetailWidgets {
               : InkWell(
                   onTap: () {
                     if (isWeb!) {
-                      HomeController().openPhotographerProfile(
-                          context, bookingDetailController.userId!, true);
+                      GoRouter.of(context).go(
+                          '/${AppRoutes.homeScreen}/photographer-Profile/${encodeBookingId(bookingDetailController.userId.toString())}',
+                          extra: {"fromChat": true});
                     } else {
                       final currentPath = GoRouter.of(context)
                           .routerDelegate
@@ -117,18 +118,9 @@ class BookingDetailWidgets {
                             style: AppStyles.bodyLargeBold(),
                             recognizer: TapGestureRecognizer()
                               ..onTap = () {
-                                if (isWeb!) {
-                                  HomeController().openPhotographerProfile(
-                                      context,
-                                      bookingDetailController.userId!,
-                                      true);
-                                } else {
-                                  Navigator.of(context).push(MaterialPageRoute(
-                                      builder: (context) => PhotographerScreen(
-                                            id: bookingDetailController.userId!,
-                                            fromChat: true,
-                                          )));
-                                }
+                                GoRouter.of(context).go(
+                                    '/${AppRoutes.homeScreen}/photographer-Profile/${encodeBookingId(bookingDetailController.userId.toString())}',
+                                    extra: {"fromChat": false});
                               }),
                       ],
                       style: AppStyles.bodyLargeBold()),

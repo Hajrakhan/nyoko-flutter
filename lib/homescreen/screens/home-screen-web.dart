@@ -1,9 +1,12 @@
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/homescreen/widgets/photographer_card_web.dart';
@@ -171,8 +174,11 @@ class _HomeScreenWebState extends State<HomeScreenWeb> {
                 return UserCardLazyLoading.web(context);
               }, itemBuilder: (context, searched, index) {
                 return GestureDetector(
-                    onTap: () => controller.openPhotographerProfile(
-                        context, searched.photographer!.id, true),
+                    onTap: () {
+                      GoRouter.of(context).go(
+                          '/${AppRoutes.homeScreen}/photographer-Profile/${encodeBookingId(searched.photographer!.id.toString())}',
+                          extra: {"fromChat": false});
+                    },
                     child: PhotographerCardWeb(
                       onBookmark: () async {
                         bool? isBookmarked = await controller.bookmarkUser(

@@ -89,11 +89,9 @@ class _HomeScreenAppState extends State<HomeScreenApp> {
                       return GestureDetector(
                           onTap: () async => {
                                 GoRouter.of(context).go(
-                                    '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}')
-                                // GoRouter.of(context).go(
-                                //     '/${AppRoutes.homeScreen}/photographer-Profile/${encodeBookingId(searched.photographer!.id.toString())}',
-                                //     extra: {"fromChat": false}),
-                                // pagingController1.refresh()
+                                    '/${AppRoutes.homeScreen}/photographer-Profile/${encodeBookingId(searched.photographer!.id.toString())}',
+                                    extra: {"fromChat": false}),
+                                pagingController1.refresh()
                               },
                           child: PhotographerCardApp(
                             onBookmark: () async {

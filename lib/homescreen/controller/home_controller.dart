@@ -43,20 +43,6 @@ class HomeController extends GetxController {
     catagories.refresh();
   }
 
-  openPhotographerProfile(context, id, bool? isWeb) {
-    if (isWeb == true) {
-      GoRouter.of(context).go(
-          '${AppRoutes.photographerProfileScreen}/${decodeImageFromList(id)}',
-          extra: {"fromChat": false});
-    } else {
-      GoRouter.of(context).go(
-          '/home/AppRoutes.photographerProfileScreen/${decodeBookingId(id)}',
-          extra: {"fromChat": false});
-      // Navigator.of(context).push(MaterialPageRoute(
-      // builder: (context) => PhotographerScreen(fromChat: false, id: id)));
-    }
-  }
-
   getBookMarkedPhotographers() async {
     isLoading.value = true;
     bookmarkedUsers.value = await UserData().getBookmarkUser();

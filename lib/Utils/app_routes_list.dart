@@ -191,7 +191,8 @@ class AppRouteList {
       path: AppRoutes.bookmarkedUserScreen,
       parentNavigatorKey: _shellNavigatorKey,
       redirect: (context, state) => redirect(context),
-      builder: (_, __) => BookMarkedUserScreen());
+      builder: (_, __) => BookMarkedUserScreen(),
+      routes: [AppRouteList().photographerProfileScreen(_shellNavigatorKey)]);
   packagesScreen(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.packagesScreen,
       parentNavigatorKey: _shellNavigatorKey,

@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/app_routes_list.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
@@ -101,16 +105,24 @@ class BookMarkedUserScreen extends StatelessWidget {
                                     ),
                                   );
 
-                                  ;
                                   return GestureDetector(
-                                      onTap: () => homeController
-                                          .openPhotographerProfile(
-                                              context,
-                                              homeController
-                                                  .bookmarkedUsers[index]
-                                                  .bookmarkedUser!
-                                                  .id,
-                                              true),
+                                      onTap: () {
+                                        String userId = encodeBookingId(
+                                            homeController
+                                                .bookmarkedUsers[index]
+                                                .bookmarkedUser!
+                                                .id
+                                                .toString());
+                                        final currentPath = GoRouter.of(context)
+                                            .routerDelegate
+                                            .currentConfiguration
+                                            .fullPath
+                                            .replaceFirst(':id', userId);
+                                        GoRouter.of(context).go(
+                                          '$currentPath/${AppRoutes.photographerProfileScreen}/$userId',
+                                          extra: {"fromChat": false},
+                                        );
+                                      },
                                       child: PhotographerCardWeb(
                                           onBookmark: () {
                                             homeController.bookmarkUser(
