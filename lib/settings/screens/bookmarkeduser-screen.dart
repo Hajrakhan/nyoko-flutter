@@ -230,16 +230,23 @@ class BookMarkedUserScreen extends StatelessWidget {
 
                                         return GestureDetector(
                                           onTap: () {
-                                            Navigator.of(context).push(
-                                                MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        PhotographerScreen(
-                                                            fromChat: false,
-                                                            id: homeController
-                                                                .bookmarkedUsers[
-                                                                    index]
-                                                                .bookmarkedUser!
-                                                                .id!)));
+                                            String userId = encodeBookingId(
+                                                homeController
+                                                    .bookmarkedUsers[index]
+                                                    .bookmarkedUser!
+                                                    .id
+                                                    .toString());
+                                            final currentPath =
+                                                GoRouter.of(context)
+                                                    .routerDelegate
+                                                    .currentConfiguration
+                                                    .fullPath
+                                                    .replaceFirst(
+                                                        ':id', userId);
+                                            GoRouter.of(context).go(
+                                              '$currentPath/${AppRoutes.photographerProfileScreen}/$userId',
+                                              extra: {"fromChat": false},
+                                            );
                                           },
                                           child: PhotographerCardApp(
                                             user: searchedUserModel,
