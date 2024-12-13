@@ -18,7 +18,6 @@ class CreateBookingScreen extends StatelessWidget {
     required this.profile,
   });
   final PhotographerFullProfile profile;
-  PhotoshootController photoshootController = Get.find();
   CreateBookingController createBookingController =
       Get.put(CreateBookingController());
 

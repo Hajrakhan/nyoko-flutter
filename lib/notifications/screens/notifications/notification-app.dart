@@ -16,7 +16,7 @@ class NotificationAppScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    notificationController.getNotifications();
+    notificationController.fetchAllNotifications();
     double width = MediaQuery.of(context).size.width;
     return Scaffold(
       body: Container(

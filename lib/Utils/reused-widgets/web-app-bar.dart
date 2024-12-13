@@ -9,13 +9,11 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
-import 'package:nyoko/app_routes.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/becomeaph/widgets/message.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
@@ -118,8 +116,8 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                   onPressed: () {
                                     Get.delete<ProfileController>();
 
-                                    GoRouter.of(context)
-                                        .go('/${AppRoutes.profileScreen}');
+                                    GoRouter.of(context).go(
+                                        '/${AppRoutes.settinScreen}/${AppRoutes.profileScreen}');
                                   }),
                               const PopupMenuDivider(),
                               popupMenuItem(
@@ -127,9 +125,8 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                   iconPath: AppIcons.settingsIcon,
                                   onPressed: () {
                                     Get.delete<AccountController>();
-
-                                    GoRouter.of(context)
-                                        .go('/${AppRoutes.accountScreen}');
+                                    GoRouter.of(context).go(
+                                        '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}');
                                   }),
                               const PopupMenuDivider(),
                               AuthController().isVerifiedPhotographer
@@ -138,15 +135,15 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                       iconPath: AppIcons.packagesIcon,
                                       onPressed: () {
                                         Get.put(PackagesController());
-                                        GoRouter.of(context)
-                                            .go('/${AppRoutes.packagesScreen}');
+                                        GoRouter.of(context).go(
+                                            '/${AppRoutes.settinScreen}/${AppRoutes.packagesScreen}');
                                       })
                                   : popupMenuItem(
                                       text: 'Saved Photographers',
                                       icon: Icons.favorite,
                                       onPressed: () {
                                         GoRouter.of(context).go(
-                                            '/${AppRoutes.bookmarkedUserScreen}');
+                                            '/${AppRoutes.settinScreen}/${AppRoutes.bookmarkedUserScreen}');
                                       }),
                               const PopupMenuDivider(),
                               if (AuthController().isVerifiedPhotographer)
@@ -164,8 +161,8 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                   iconPath: AppIcons.feedbackIcon,
                                   onPressed: () {
                                     settingController.clearFeilds();
-                                    GoRouter.of(context)
-                                        .go('/${AppRoutes.feedbackScreen}');
+                                    GoRouter.of(context).go(
+                                        '/${AppRoutes.settinScreen}/${AppRoutes.feedbackScreen}');
                                   }),
                               const PopupMenuDivider(),
                               popupMenuItem(
@@ -173,8 +170,8 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                   iconPath: AppIcons.inviteIcon,
                                   onPressed: () {
                                     settingController.clearFeilds();
-                                    GoRouter.of(context)
-                                        .go('/${AppRoutes.sendinviteScreen}');
+                                    GoRouter.of(context).go(
+                                        '/${AppRoutes.settinScreen}/${AppRoutes.sendinviteScreen}');
                                   }),
                               const PopupMenuDivider(),
                               popupMenuItem(
@@ -182,15 +179,15 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                   iconPath: AppIcons.privacyPolicyIcon,
                                   onPressed: () {
                                     GoRouter.of(context).go(
-                                        '/${AppRoutes.privacyPolicyScreen}');
+                                        '/${AppRoutes.settinScreen}/${AppRoutes.privacyPolicyScreen}');
                                   }),
                               const PopupMenuDivider(),
                               popupMenuItem(
                                   text: 'Terms and conditions',
                                   iconPath: AppIcons.termsandconditionsIcon,
                                   onPressed: () {
-                                    GoRouter.of(context)
-                                        .go('/${AppRoutes.termsAndConditions}');
+                                    GoRouter.of(context).go(
+                                        '/${AppRoutes.settinScreen}/${AppRoutes.termsAndConditions}');
                                   }),
                               const PopupMenuDivider(),
                               popupMenuItem(

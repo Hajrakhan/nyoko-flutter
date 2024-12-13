@@ -197,7 +197,7 @@ GoRouter appRoutes = GoRouter(
                   GoRoute(
                       parentNavigatorKey: _shellNavigatorKey,
                       path: AppRoutes.accountScreen,
-                      redirect: (context, state) => redirect(context),
+                      // redirect: (context, state) => redirect(context),
                       builder: (_, __) => const AccountScreen(),
                       routes: [
                         AppRouteList().changeCurrency(_shellNavigatorKey),
@@ -640,4 +640,5 @@ String? redirect(BuildContext context) {
   bool? isLoggedIn = Get.find<AuthController>().isLoggedIn;
 
   return isLoggedIn == true ? null : AppRoutes.initialRoute;
+  // return null;
 }

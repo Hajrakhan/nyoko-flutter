@@ -114,9 +114,9 @@ class _MyAppState extends State<MyApp> {
           sound: true,
         )
         .then((NotificationSettings settings) {});
-    // FirebaseMessaging.instance.getToken().then((String? token) {
-    //   assert(token != null);
-    // });
+    FirebaseMessaging.instance.getToken().then((String? token) {
+      assert(token != null);
+    });
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       _messageStreamController.sink.add(message);
