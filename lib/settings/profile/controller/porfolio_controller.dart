@@ -14,6 +14,7 @@ class PortfolioController extends GetxController {
   RxInt currentPage = 0.obs;
   RxString error = "".obs;
   RxBool isError = false.obs;
+  int imagesLimit = 30;
 
   getPortfolioBe() async {
     portfolio.value = await Portfolio.getPortfolio();
@@ -36,7 +37,7 @@ class PortfolioController extends GetxController {
       ).then((value) {
         if (value != null) {
           if (value.isNotEmpty) {
-            int allowedNo = 10 - portfolio.length;
+            int allowedNo = imagesLimit - portfolio.length;
             if (value.length > allowedNo) {
               value = value.take(allowedNo).toList();
             }

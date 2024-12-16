@@ -14,8 +14,11 @@ attachPortfolio(
   bool isWeb,
 ) {
   PackagesController packagesController = Get.find();
-  packagesController.localportfolioIds.value =
-      List.from(packagesController.portfolioIds);
+  if (packagesController.portfolioIds.isNotEmpty) {
+    packagesController.localportfolioIds.value = [
+      ...packagesController.portfolioIds
+    ];
+  }
   final yourScrollController = ScrollController();
 
   showDialog(
@@ -138,7 +141,16 @@ attachPortfolioWidget(context, isWeb) {
           top: isWeb ? 45 : 75,
           child: InkWell(
             onTap: () {
-              packagesController.attachImagesFromGallery(context);
+              if (packagesController.localportfolioIds.length <= 30) {
+                packagesController.attachImagesFromGallery(context);
+              } else {
+                // Show a message or alert if 30 images are already selected
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text("You can select up to 30 images only."),
+                  ),
+                );
+              }
             },
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -183,6 +195,7 @@ attachPortfolioWidget(context, isWeb) {
                   InkWell(
                       onTap: () {
                         packagesController.localportfolioIds.clear();
+
                         Navigator.of(context).pop();
                       },
                       child: Text(
@@ -201,9 +214,8 @@ attachPortfolioWidget(context, isWeb) {
                   InkWell(
                     onTap: () {
                       packagesController.portfolioIds.value =
-                          List.from(packagesController.localportfolioIds.value);
+                          List.from(packagesController.localportfolioIds);
 
-                      print(packagesController.portfolioIds.value);
                       Navigator.of(context).pop();
                     },
                     child: Text("Attach",
