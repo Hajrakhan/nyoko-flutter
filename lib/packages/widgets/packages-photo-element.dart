@@ -39,7 +39,8 @@ class _PortfolioElementState extends State<PackagesPortfolioElement> {
             packagesController.imagesFromGallery.removeAt(widget.index);
             packagesController.localportfolioIds.remove(widget.id);
           } else {
-            if (packagesController.portfolioIds.contains(widget.id)) {
+            print(packagesController.portfolioIds);
+            if (packagesController.localportfolioIds.contains(widget.id)) {
               packagesController.localportfolioIds.remove(widget.id);
             } else {
               packagesController.localportfolioIds.add(widget.id);

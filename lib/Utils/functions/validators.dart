@@ -87,9 +87,12 @@ class Validators {
     return null;
   }
 
-  static String? priceValidation(value) {
-    if (value.isEmpty) {
+  static String? priceValidation(String? value) {
+    if (value == null || value.isEmpty) {
       return 'Please add a price';
+    }
+    if (double.tryParse(value) == null || double.tryParse(value)! <= 0) {
+      return 'Please enter a valid price';
     }
     return null;
   }

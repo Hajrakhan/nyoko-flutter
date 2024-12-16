@@ -141,9 +141,9 @@ attachPortfolioWidget(context, isWeb) {
               packagesController.attachImagesFromGallery(context);
             },
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 15),
+              padding: const EdgeInsets.symmetric(horizontal: 15),
               width: isWeb
-                  ? MediaQuery.of(context).size.width * 0.35
+                  ? MediaQuery.of(context).size.width * 0.375
                   : MediaQuery.of(context).size.width * 0.92,
               height: 50,
               alignment: Alignment.center,
@@ -202,6 +202,8 @@ attachPortfolioWidget(context, isWeb) {
                     onTap: () {
                       packagesController.portfolioIds.value =
                           List.from(packagesController.localportfolioIds.value);
+
+                      print(packagesController.portfolioIds.value);
                       Navigator.of(context).pop();
                     },
                     child: Text("Attach",
