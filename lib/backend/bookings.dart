@@ -358,29 +358,43 @@ class Bookings {
     }
   }
 
-  //create a booking item
   Future<int> createnewBookingItem(
     CreateBookingItem bookingItem,
     Uint8List? bytes,
   ) async {
     try {
+      final response;
       if (kIsWeb) {
-        final response = await ApiWrapper.createPackageWithWeb(
-            '/booking/bookingItem/', bytes!,
-            body: bookingItem.toMap(), isauthenticated: true);
+        response = await ApiWrapper.createPackageWithWeb(
+          '/booking/bookingItem/',
+          bytes!,
+          body: bookingItem.toMap(),
+          isauthenticated: true,
+        );
+      } else {
+        response = await ApiWrapper.createPackageWithMultipart(
+          '/booking/bookingItem/',
+          body: bookingItem.toMap(),
+          isauthenticated: true,
+        );
+      }
+
+      if (response.statusCode == 201) {
         return response.statusCode;
       } else {
-        final response = await ApiWrapper.createPackageWithMultipart(
-            '/booking/bookingItem/',
-            body: bookingItem.toMap(),
-            isauthenticated: true);
-        response.stream.transform(utf8.decoder).listen((value) {});
-        debugPrint(response.reasonPhrase);
-
-        return response.statusCode;
+        String responseBody = await response.stream.bytesToString();
+        Map<String, dynamic> map = json.decode(responseBody);
+        if (map.containsKey('message')) {
+          throw Exception(map['message']); // Server-specific error message
+        } else {
+          throw Exception(
+              "An error occurred while creating the package. Please check your details and try again.");
+        }
       }
     } catch (e) {
-      throw Exception(e);
+      debugPrint("Error in createnewBookingItem: $e");
+
+      rethrow;
     }
   }
 

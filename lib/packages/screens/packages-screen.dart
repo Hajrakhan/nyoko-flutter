@@ -24,6 +24,7 @@ import 'create-package.dart';
 class PackagesScreen extends StatelessWidget {
   final RefreshController _refreshController =
       RefreshController(initialRefresh: false);
+  int packagesLimit = 10;
   PackagesController packagesController = Get.put(PackagesController());
 
   @override
@@ -119,13 +120,15 @@ class PackagesScreen extends StatelessWidget {
                                 crossAxisSpacing: 40.0,
                                 childAspectRatio: (itemWidth / itemHeight),
                               ),
-                              itemCount: packagesController.packages.length >= 4
+                              itemCount: packagesController.packages.length >=
+                                      packagesLimit
                                   ? packagesController.packages.length
                                   : packagesController.packages.length + 1,
                               padding: EdgeInsets.zero,
                               itemBuilder: (context, index) {
                                 if (index == 0) {
-                                  if (packagesController.packages.length < 4) {
+                                  if (packagesController.packages.length <
+                                      packagesLimit) {
                                     return GestureDetector(
                                       onTap: () {
                                         PortfolioController
@@ -169,25 +172,26 @@ class PackagesScreen extends StatelessWidget {
                                   id: packagesController
                                       .packages[
                                           packagesController.packages.length >=
-                                                  4
+                                                  packagesLimit
                                               ? index
                                               : index - 1]
                                       .bookingItem!
                                       .id!,
                                   title:
-                                      '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].bookingItem!.name}',
+                                      '${packagesController.packages[packagesController.packages.length >= packagesLimit ? index : index - 1].bookingItem!.name}',
                                   price:
-                                      ' ${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].bookingItem!.price}',
+                                      ' ${packagesController.packages[packagesController.packages.length >= packagesLimit ? index : index - 1].bookingItem!.price}',
                                   image:
-                                      '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].bookingItem!.coverImage}',
+                                      '${packagesController.packages[packagesController.packages.length >= packagesLimit ? index : index - 1].bookingItem!.coverImage}',
                                   location:
-                                      '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].location?.first.address}',
+                                      '${packagesController.packages[packagesController.packages.length >= packagesLimit ? index : index - 1].location?.first.address}',
                                   category:
-                                      '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].catagory?.name}',
+                                      '${packagesController.packages[packagesController.packages.length >= packagesLimit ? index : index - 1].catagory?.name}',
                                   onPressed: () async {
                                     ViewPackageWeb(
                                         context,
-                                        packagesController.packages.length >= 4
+                                        packagesController.packages.length >=
+                                                packagesLimit
                                             ? index
                                             : index - 1);
                                   },
@@ -260,11 +264,12 @@ class PackagesScreen extends StatelessWidget {
                               padding: EdgeInsets.zero,
                               itemBuilder: (context, index) {
                                 if (index == 0) {
-                                  if (packagesController.packages.length >= 4) {
+                                  if (packagesController.packages.length >=
+                                      packagesLimit) {
                                     return Container();
                                   } else if (packagesController
                                           .packages.length <
-                                      4) {
+                                      packagesLimit) {
                                     return PackagesWidgets()
                                         .createpkgButton(context, () {
                                       PortfolioController portfolioController =

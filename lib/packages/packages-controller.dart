@@ -5,6 +5,7 @@ import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
+import 'package:nyoko/Utils/functions/parse_error.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/locations.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
@@ -54,8 +55,6 @@ class PackagesController extends GetxController {
   Rx<int> locationIds = (-1).obs;
   RxList portfolioIds = [].obs;
   RxList localportfolioIds = [].obs;
-
-  // RxList imageIds = [].obs;
   RxList<PortfolioModel> imagesFromGallery = <PortfolioModel>[].obs;
 
   Rx<FindAutocompletePredictionsResponse> predictions =
@@ -358,19 +357,19 @@ class PackagesController extends GetxController {
   }
 
   createPackage(context, {bool? pop = true}) async {
-    if (selectedImagePath.value == "") {
-      error.value = "Please select a cover image";
-      isError.value = true;
-    } else if (portfolioIds.isEmpty) {
-      error.value = "Please attach portfolio images";
-      isError.value = true;
-    } else if (selectedCategory == null) {
-      error.value = "Please select a category";
-      isError.value = true;
-    } else if (formKey.currentState!.validate()) {
-      if (locationIds.value == -1) {
-        error.value = "Please add a location";
-        isError.value = true;
+    try {
+      // Input validation
+      if (selectedImagePath.value == "") {
+        throw Exception("Please select a cover image.");
+      } else if (portfolioIds.isEmpty) {
+        throw Exception("Please attach portfolio images.");
+      } else if (selectedCategory == null) {
+        throw Exception("Please select a category.");
+      } else if (locationIds.value == -1) {
+        throw Exception("Please add a location.");
+      } else if (!formKey.currentState!.validate()) {
+        throw Exception(
+            "Please ensure you fill in all mandatory details correctly and try again.");
       } else {
         isError.value = false;
         error.value = "";
@@ -411,35 +410,20 @@ class PackagesController extends GetxController {
             EasyLoading.dismiss();
             Navigator.of(context).pop();
           }
+          EasyLoading.dismiss();
+
           return true;
         }
-        EasyLoading.dismiss();
-        if (status == 400) {
-          error.value = 'Try again later';
-          isError.value = true;
-          return false;
-        }
-        if (status == 403) {
-          error.value = 'Unauthorized';
-          isError.value = true;
-          return false;
-        }
-        if (status == 500) {
-          error.value = 'Server error';
-          isError.value = true;
-          return false;
-        }
-        //too many requests
-        if (status == 429) {
-          EasyLoading.showError(
-              'You Exceeded the limit of 4 packages on your account');
-          return false;
-        }
       }
-    } else {
-      error.value =
-          "Please ensure you fill in all mandatory details correctly and try again";
+    } catch (e) {
+      // Handle errors gracefully
+      EasyLoading.dismiss();
+      String errorMessage = parseError(e);
+      error.value = errorMessage;
       isError.value = true;
+      debugPrint("Error in createPackage: $errorMessage");
+    } finally {
+      EasyLoading.dismiss();
     }
   }
 

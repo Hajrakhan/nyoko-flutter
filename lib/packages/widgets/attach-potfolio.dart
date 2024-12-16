@@ -19,6 +19,7 @@ attachPortfolio(
   final yourScrollController = ScrollController();
 
   showDialog(
+    barrierDismissible: false,
     context: context,
     builder: (BuildContext context) {
       return Dialog(
