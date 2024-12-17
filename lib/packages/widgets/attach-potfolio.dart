@@ -124,43 +124,44 @@ attachPortfolioWidget(context, isWeb) {
                         )),
                   ),
                 ])),
-        InkWell(
-          onTap: () {
-            if (packagesController.localportfolioIds.length <= 30) {
-              packagesController.attachImagesFromGallery(context);
-            } else {
-              showSnackBar(
-                  "You can select up to 30 images only.", false, context);
-            }
-          },
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 15),
-            height: 50,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: ColorConsts.kCardsColor,
-              borderRadius:
-                  BorderRadius.circular(AlignmentConstants.borderRadius),
-            ),
-            child: const Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  "Upload From Gallery",
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
-                    color: ColorConsts.kHeadingsAndLogosColor,
+        if (packagesController.localportfolioIds.length < 30)
+          InkWell(
+            onTap: () {
+              if (packagesController.localportfolioIds.length <= 30) {
+                packagesController.attachImagesFromGallery(context);
+              } else {
+                showSnackBar(
+                    "You can select up to 30 images only.", false, context);
+              }
+            },
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 15),
+              height: 50,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: ColorConsts.kCardsColor,
+                borderRadius:
+                    BorderRadius.circular(AlignmentConstants.borderRadius),
+              ),
+              child: const Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    "Upload From Gallery",
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                      color: ColorConsts.kHeadingsAndLogosColor,
+                    ),
                   ),
-                ),
-                Icon(
-                  Icons.open_in_new,
-                  color: ColorConsts.kHeadingsAndLogosColor,
-                )
-              ],
+                  Icon(
+                    Icons.open_in_new,
+                    color: ColorConsts.kHeadingsAndLogosColor,
+                  )
+                ],
+              ),
             ),
           ),
-        ),
         GridView.builder(
           shrinkWrap: true,
           scrollDirection: Axis.vertical,

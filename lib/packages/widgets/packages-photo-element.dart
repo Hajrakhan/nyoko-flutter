@@ -43,11 +43,11 @@ class _PortfolioElementState extends State<PackagesPortfolioElement> {
             if (packagesController.localportfolioIds.contains(widget.id)) {
               packagesController.localportfolioIds.remove(widget.id);
             } else {
-              if (packagesController.localportfolioIds.length > 30) {
+              if (packagesController.localportfolioIds.length < 30) {
+                packagesController.localportfolioIds.add(widget.id);
+              } else {
                 showSnackBar(
                     "You can select up to 30 images only.", false, context);
-              } else {
-                packagesController.localportfolioIds.add(widget.id);
               }
             }
           }
