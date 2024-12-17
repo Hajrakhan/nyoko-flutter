@@ -429,16 +429,16 @@ class PackagesController extends GetxController {
               value = value.take(allowedNo).toList();
               showSnackBar(
                   "You can select up to 30 images only.", false, context);
-              if (value.isNotEmpty) {
-                EasyLoading.show(status: 'Uploading...');
-                for (var i = 0; i < value.length; i++) {
-                  Bookings().addPackageImages(value[i]).then((value) => {
-                        EasyLoading.dismiss(),
-                        EasyLoading.showSuccess("Uploaded"),
-                        imagesFromGallery.add(value),
-                        localportfolioIds.add(value.id)
-                      });
-                }
+            }
+            if (value.isNotEmpty) {
+              EasyLoading.show(status: 'Uploading...');
+              for (var i = 0; i < value.length; i++) {
+                Bookings().addPackageImages(value[i]).then((value) => {
+                      EasyLoading.dismiss(),
+                      EasyLoading.showSuccess("Uploaded"),
+                      imagesFromGallery.add(value),
+                      localportfolioIds.add(value.id)
+                    });
               }
             }
           }

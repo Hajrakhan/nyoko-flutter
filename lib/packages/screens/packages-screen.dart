@@ -168,6 +168,7 @@ class PackagesScreen extends StatelessWidget {
                                   } else {}
                                 }
                                 return packageCard(
+                                  context: context,
                                   isWeb: true,
                                   id: packagesController
                                       .packages[
@@ -283,6 +284,7 @@ class PackagesScreen extends StatelessWidget {
                                   }
                                 }
                                 return packageCard(
+                                  context: context,
                                   isWeb: false,
                                   id: packagesController
                                       .packages[index - 1].bookingItem!.id!,
@@ -388,6 +390,7 @@ class PackagesScreen extends StatelessWidget {
       required String image,
       required String location,
       required Function() onPressed,
+      context,
       required int id}) {
     return GestureDetector(
         onTap: onPressed,
@@ -440,10 +443,8 @@ class PackagesScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    flex: 3,
-                    child: Padding(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: isWeb ? 10 : 20),
+                    child: Container(
+                      padding: const EdgeInsets.only(left: 10),
                       child: Text(title.capitalize!,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -451,36 +452,37 @@ class PackagesScreen extends StatelessWidget {
                               isWeb ? WebStyles.h6Bold() : WebStyles.h7bold()),
                     ),
                   ),
+                  const SizedBox(
+                    width: 12,
+                  ),
                   Expanded(
-                    flex: 2,
                     child: Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: isWeb ? 10 : 19),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          const Icon(
-                            Icons.location_on_outlined,
-                            size: 17,
-                            color: ColorConsts.kCancelButtonColor,
-                          ),
-                          const SizedBox(width: 3),
-                          Text(
-                            isWeb
-                                ? location.length > 12
-                                    ? '${location.substring(0, 12)}...'
-                                    : location
-                                : location.length > 10
-                                    ? '${location.substring(0, 10)}...'
-                                    : location,
-                            style: isWeb
-                                ? AppStyles.smallBody(
-                                    ColorConsts.kBodyTextColor)
-                                : AppStyles.smallBodySemiBold(
-                                    ColorConsts.kBodyTextColor),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ],
+                      padding: const EdgeInsets.only(right: 10),
+                      child: Container(
+                        alignment: Alignment.centerRight,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            const Icon(
+                              Icons.location_on_outlined,
+                              size: 17,
+                              color: ColorConsts.kCancelButtonColor,
+                            ),
+                            const SizedBox(width: 3),
+                            Flexible(
+                              child: Text(
+                                location,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: isWeb
+                                    ? AppStyles.smallBody(
+                                        ColorConsts.kBodyTextColor)
+                                    : AppStyles.smallBodySemiBold(
+                                        ColorConsts.kBodyTextColor),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   )
@@ -488,9 +490,7 @@ class PackagesScreen extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               Padding(
-                padding: isWeb
-                    ? const EdgeInsets.symmetric(horizontal: 10)
-                    : const EdgeInsets.symmetric(horizontal: 20),
+                padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   mainAxisSize: MainAxisSize.max,
