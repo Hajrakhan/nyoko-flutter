@@ -4,6 +4,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/notifications/widgets/nothing-found.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/widgets/packages-photo-element.dart';
@@ -28,23 +29,23 @@ attachPortfolio(
           ? AlertDialog(
               backgroundColor: ColorConsts.popupColor,
               content: StatefulBuilder(builder: (context, setState) {
-                return SizedBox(
-                  width: MediaQuery.of(context).size.width * 0.45,
-                  height: MediaQuery.of(context).size.height * 0.9,
-                  child: RawScrollbar(
-                      thumbColor: ColorConsts.kCardsColor,
-                      radius: const Radius.circular(20),
-                      thumbVisibility: true,
-                      controller: yourScrollController,
-                      thickness: 10,
-                      trackVisibility: true,
-                      child: SingleChildScrollView(
-                        controller: yourScrollController,
-                        child: Padding(
-                            padding: EdgeInsets.only(left: 0, right: 0),
-                            child: attachPortfolioWidget(context, isWeb)),
-                      )),
-                );
+                return Obx(() => SizedBox(
+                      width: MediaQuery.of(context).size.width * 0.45,
+                      height: MediaQuery.of(context).size.height * 0.9,
+                      child: RawScrollbar(
+                          thumbColor: ColorConsts.kCardsColor,
+                          radius: const Radius.circular(20),
+                          thumbVisibility: true,
+                          controller: yourScrollController,
+                          thickness: 10,
+                          trackVisibility: true,
+                          child: SingleChildScrollView(
+                            controller: yourScrollController,
+                            child: Padding(
+                                padding: EdgeInsets.only(left: 0, right: 0),
+                                child: attachPortfolioWidget(context, isWeb)),
+                          )),
+                    ));
               }))
           // CustomDialog(
           //     widget: attachPortfolioWidget(context, isWeb),
@@ -128,11 +129,8 @@ attachPortfolioWidget(context, isWeb) {
             if (packagesController.localportfolioIds.length <= 30) {
               packagesController.attachImagesFromGallery(context);
             } else {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text("You can select up to 30 images only."),
-                ),
-              );
+              showSnackBar(
+                  "You can select up to 30 images only.", false, context);
             }
           },
           child: Container(
