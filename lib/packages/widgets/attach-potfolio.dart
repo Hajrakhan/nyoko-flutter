@@ -19,44 +19,64 @@ attachPortfolio(
       ...packagesController.portfolioIds
     ];
   }
+  final yourScrollController = ScrollController();
+
   showDialog(
     context: context,
     builder: (BuildContext context) {
-      // return isWeb
-      //     ? CustomDialog(
-      //         widget: attachPortfolioWidget(context, isWeb),
-      //         width: isWeb
-      //             ? MediaQuery.of(context).size.width * 0.4
-      //             : double.infinity,
-      //         showCrossButton: false,
-      //         padding: 0,
-      //       )
-      //     :
-      return Dialog(
-        backgroundColor:
-            isWeb ? ColorConsts.popupColor : ColorConsts.kBackgroundColor,
-        insetPadding: EdgeInsets.zero,
-        child: StatefulBuilder(
-          builder: (context, setState) {
-            return Obx(() => Container(
-                width: isWeb
-                    ? MediaQuery.of(context).size.width * 0.45
-                    : MediaQuery.of(context).size.width,
-                height: isWeb
-                    ? MediaQuery.of(context).size.height * 0.9
-                    : MediaQuery.of(context).size.height,
-                child: SingleChildScrollView(
-                    child: attachPortfolioWidget(context, isWeb))));
-          },
-        ),
-      );
+      return isWeb
+          ? AlertDialog(
+              backgroundColor: ColorConsts.popupColor,
+              content: StatefulBuilder(builder: (context, setState) {
+                return SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.45,
+                  height: MediaQuery.of(context).size.height * 0.9,
+                  child: RawScrollbar(
+                      thumbColor: ColorConsts.kCardsColor,
+                      radius: const Radius.circular(20),
+                      thumbVisibility: true,
+                      controller: yourScrollController,
+                      thickness: 10,
+                      trackVisibility: true,
+                      child: SingleChildScrollView(
+                        controller: yourScrollController,
+                        child: Padding(
+                            padding: EdgeInsets.only(left: 0, right: 0),
+                            child: attachPortfolioWidget(context, isWeb)),
+                      )),
+                );
+              }))
+          // CustomDialog(
+          //     widget: attachPortfolioWidget(context, isWeb),
+          //     width: isWeb
+          //         ? MediaQuery.of(context).size.width * 0.4
+          //         : double.infinity,
+          //     showCrossButton: false,
+          //     padding: 0,
+          //   )
+          : Dialog(
+              backgroundColor:
+                  isWeb ? ColorConsts.popupColor : ColorConsts.kBackgroundColor,
+              insetPadding: EdgeInsets.zero,
+              child: StatefulBuilder(
+                builder: (context, setState) {
+                  return Obx(() => Container(
+                      width: isWeb
+                          ? MediaQuery.of(context).size.width * 0.45
+                          : MediaQuery.of(context).size.width,
+                      height: isWeb
+                          ? MediaQuery.of(context).size.height * 0.9
+                          : MediaQuery.of(context).size.height,
+                      child: SingleChildScrollView(
+                          child: attachPortfolioWidget(context, isWeb))));
+                },
+              ),
+            );
     },
   );
 }
 
 attachPortfolioWidget(context, isWeb) {
-  final yourScrollController = ScrollController();
-
   PackagesController packagesController = Get.find();
 
   PortfolioController portfolioController = Get.find();
@@ -145,7 +165,6 @@ attachPortfolioWidget(context, isWeb) {
         ),
         GridView.builder(
           shrinkWrap: true,
-          controller: yourScrollController,
           scrollDirection: Axis.vertical,
           itemCount: packagesController.imagesFromGallery.length,
           padding: const EdgeInsets.only(top: 10),
@@ -177,7 +196,6 @@ attachPortfolioWidget(context, isWeb) {
             : GridView.builder(
                 shrinkWrap: true,
                 scrollDirection: Axis.vertical,
-                controller: yourScrollController,
                 itemCount: portfolioController.portfolio.length,
                 padding: const EdgeInsets.only(top: 10),
                 gridDelegate: //auto increase the main axis count

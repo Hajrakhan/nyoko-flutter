@@ -427,8 +427,6 @@ class PackagesController extends GetxController {
             int allowedNo = 30 - localportfolioIds.length;
             if (value.length > allowedNo) {
               value = value.take(allowedNo).toList();
-              showSnackBar(
-                  "You can select up to 30 images only.", false, context);
             }
             if (value.isNotEmpty) {
               EasyLoading.show(status: 'Uploading...');
