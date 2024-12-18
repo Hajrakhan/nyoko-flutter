@@ -24,6 +24,7 @@ attachPortfolio(
 
   showDialog(
     context: context,
+    barrierDismissible: false,
     builder: (BuildContext context) {
       return Dialog(
           backgroundColor: ColorConsts.popupColor,
