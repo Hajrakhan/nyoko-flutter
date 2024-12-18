@@ -25,13 +25,17 @@ attachPortfolio(
   showDialog(
     context: context,
     builder: (BuildContext context) {
-      return AlertDialog(
+      return Dialog(
           backgroundColor: ColorConsts.popupColor,
           insetPadding: isWeb ? EdgeInsets.zero : EdgeInsets.only(bottom: 60),
-          content: StatefulBuilder(builder: (context, setState) {
+          child: StatefulBuilder(builder: (context, setState) {
             return Obx(() => SizedBox(
-                width: MediaQuery.of(context).size.width * 0.45,
-                height: MediaQuery.of(context).size.height * 0.9,
+                width: isWeb
+                    ? MediaQuery.of(context).size.width * 0.45
+                    : MediaQuery.of(context).size.width,
+                height: isWeb
+                    ? MediaQuery.of(context).size.height * 0.9
+                    : MediaQuery.of(context).size.height,
                 child: isWeb
                     ? RawScrollbar(
                         thumbColor: ColorConsts.kCardsColor,
@@ -80,10 +84,10 @@ attachPortfolio(
 
 attachPortfolioWidget(context, isWeb) {
   PackagesController packagesController = Get.find();
-
   PortfolioController portfolioController = Get.find();
   return Container(
-    padding: EdgeInsets.symmetric(horizontal: 15),
+    color: Colors.red,
+    padding: const EdgeInsets.symmetric(horizontal: 15),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -164,6 +168,7 @@ attachPortfolioWidget(context, isWeb) {
         GridView.builder(
           shrinkWrap: true,
           scrollDirection: Axis.vertical,
+          physics: ScrollPhysics(),
           itemCount: packagesController.imagesFromGallery.length,
           padding: const EdgeInsets.only(top: 10),
           gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
@@ -194,6 +199,7 @@ attachPortfolioWidget(context, isWeb) {
             : GridView.builder(
                 shrinkWrap: true,
                 scrollDirection: Axis.vertical,
+                physics: ScrollPhysics(),
                 itemCount: portfolioController.portfolio.length,
                 padding: const EdgeInsets.only(top: 10),
                 gridDelegate: //auto increase the main axis count
