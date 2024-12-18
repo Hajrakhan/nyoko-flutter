@@ -47,14 +47,6 @@ attachPortfolio(
                           )),
                     ));
               }))
-          // CustomDialog(
-          //     widget: attachPortfolioWidget(context, isWeb),
-          //     width: isWeb
-          //         ? MediaQuery.of(context).size.width * 0.4
-          //         : double.infinity,
-          //     showCrossButton: false,
-          //     padding: 0,
-          //   )
           : Dialog(
               backgroundColor:
                   isWeb ? ColorConsts.popupColor : ColorConsts.kBackgroundColor,
@@ -62,14 +54,14 @@ attachPortfolio(
               child: StatefulBuilder(
                 builder: (context, setState) {
                   return Obx(() => Container(
-                      width: isWeb
-                          ? MediaQuery.of(context).size.width * 0.45
-                          : MediaQuery.of(context).size.width,
-                      height: isWeb
-                          ? MediaQuery.of(context).size.height * 0.9
-                          : MediaQuery.of(context).size.height,
+                      width: MediaQuery.of(context).size.width,
+                      height: MediaQuery.of(context).size.height,
                       child: SingleChildScrollView(
-                          child: attachPortfolioWidget(context, isWeb))));
+                        controller: yourScrollController,
+                        child: Padding(
+                            padding: EdgeInsets.only(left: 0, right: 0),
+                            child: attachPortfolioWidget(context, isWeb)),
+                      )));
                 },
               ),
             );
@@ -81,14 +73,13 @@ attachPortfolioWidget(context, isWeb) {
   PackagesController packagesController = Get.find();
 
   PortfolioController portfolioController = Get.find();
-
   return Container(
     padding: EdgeInsets.symmetric(horizontal: 15),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-            padding: EdgeInsets.symmetric(
+            padding: const EdgeInsets.symmetric(
               vertical: 15,
             ),
             child: Row(
