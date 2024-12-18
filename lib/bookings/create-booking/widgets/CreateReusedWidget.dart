@@ -333,7 +333,6 @@ class CreateReusedWidget {
                       }
                     }
 
-                    // For in between hours and only chose the current day selected
                     busyHoursList = busyHoursList
                         .where((element) =>
                             element.day ==

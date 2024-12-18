@@ -38,7 +38,10 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
     final now = DateTime.now();
     var start = widget.selectedDate;
     //if the selected date is today, start from the next hour
-    if (start.day == now.day) {
+
+    if (now.year == start.year &&
+        now.month == start.month &&
+        now.day == start.day) {
       start = start.add(const Duration(hours: 1));
     } else {
       //if the selected date is not today, start from 12am to 11pm

@@ -53,31 +53,6 @@ attachPortfolio(
                     : SingleChildScrollView(
                         child: attachPortfolioWidget(context, isWeb))));
           }));
-      // : Dialog(
-      //     backgroundColor: ColorConsts.kBackgroundColor,
-      //     insetPadding:
-      //     child: StatefulBuilder(
-      //       builder: (context, setState) {
-      //         return Obx(() => Container(
-      //               width: MediaQuery.of(context).size.width,
-      //               height: MediaQuery.of(context).size.height,
-      //               child: RawScrollbar(
-      //                   thumbColor: ColorConsts.kBackgroundColor,
-      //                   radius: const Radius.circular(20),
-      //                   thumbVisibility: true,
-      //                   controller: yourScrollController,
-      //                   thickness: 10,
-      //                   trackVisibility: true,
-      //                   child: SingleChildScrollView(
-      //                     controller: yourScrollController,
-      //                     child: Padding(
-      //                         padding: EdgeInsets.only(left: 0, right: 0),
-      //                         child: attachPortfolioWidget(context, isWeb)),
-      //                   )),
-      //             ));
-      //       },
-      //     ),
-      // );
     },
   );
 }
@@ -86,7 +61,6 @@ attachPortfolioWidget(context, isWeb) {
   PackagesController packagesController = Get.find();
   PortfolioController portfolioController = Get.find();
   return Container(
-    color: Colors.red,
     padding: const EdgeInsets.symmetric(horizontal: 15),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
