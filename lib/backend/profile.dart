@@ -55,10 +55,19 @@ class Profile {
   //update the profile
   static Future<int> updateProfile(ProfileModel profile) async {
     try {
-      print(profile.toMap());
       final response = await ApiWrapper.put('/user/profile/',
           isauthenticated: true, body: profile.toMap());
-      return response.statusCode;
+      if (response.statusCode == 200) {
+        return response.statusCode;
+      } else {
+        Map<String, dynamic> map = json.decode(response.body);
+        if (map.containsKey('message')) {
+          throw Exception(map['message']); // Server-specific error message
+        } else {
+          throw Exception(
+              "An error occurred while updating your profile. Please check your details and try again.");
+        }
+      }
     } catch (e) {
       throw Exception(e);
     }

@@ -6,6 +6,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
+import 'package:nyoko/Utils/functions/parse_error.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/transactions.dart';
@@ -131,50 +132,51 @@ class ProfileController extends GetxController {
   }
 
   editProfile(context, {bool goBackToFirstTab = true}) async {
-    if (profile.value.profileImage == "") {
-      error.value = 'Please upload profile photo';
-      isError.value = true;
-    } else if (profile.value.coverImage == "") {
-      error.value = 'Please upload cover photo';
-      isError.value = true;
-    } else if (!isAdult(selectedDate)) {
-      error.value = 'Age must be greater then 18';
-      isError.value = true;
-    } else {
-      FocusScope.of(context).unfocus();
-
-      if (formKey.currentState!.validate()) {
-        ProfileModel profileModel = ProfileModel(
-            firstName: firstName.text,
-            lastName: lastName.text,
-            gender: gender.value,
-            homeLocation: homeAdress.text,
-            dateBirth: selectedDate,
-            phone: phoneController.text,
-            languages: languageController.text,
-            about: bioController.text,
-            camera: cameraController.text,
-            equipment: otherEquipmentController.text);
-        EasyLoading.show(status: 'Updating');
-        int status = await Profile.updateProfile(profileModel);
-        EasyLoading.dismiss();
-        if (status == 200) {
-          error.value = "Your profile has been updated successfully";
-          isError.value = false;
-          getProfile();
-          return true;
-
-          //alert
-        } else if (status == 500) {
-          isError.value = true;
-          error.value = "Try again Later";
-          return false;
-        }
+    try {
+      if (profile.value.profileImage == "") {
+        throw Exception('Please upload profile photo');
+      } else if (profile.value.coverImage == "") {
+        throw Exception('Please upload cover photo');
+      } else if (!isAdult(selectedDate)) {
+        throw Exception('Age must be greater then 18');
       } else {
-        error.value =
-            "Please ensure you fill in all mandatory details correctly and try again";
-        isError.value = true;
+        FocusScope.of(context).unfocus();
+
+        if (formKey.currentState!.validate()) {
+          ProfileModel profileModel = ProfileModel(
+              firstName: firstName.text,
+              lastName: lastName.text,
+              gender: gender.value,
+              homeLocation: homeAdress.text,
+              dateBirth: selectedDate,
+              phone: phoneController.text,
+              languages: languageController.text,
+              about: bioController.text,
+              camera: cameraController.text,
+              equipment: otherEquipmentController.text);
+          EasyLoading.show(status: 'Updating');
+          int status = await Profile.updateProfile(profileModel);
+          EasyLoading.dismiss();
+          if (status == 200) {
+            error.value = "Your profile has been updated successfully";
+            isError.value = false;
+            getProfile();
+            return true;
+          } else {
+            error.value =
+                "Please ensure you fill in all mandatory details correctly and try again";
+            isError.value = true;
+          }
+        }
       }
+    } catch (e) {
+      EasyLoading.dismiss();
+      String errorMessage = parseError(e);
+      error.value = errorMessage;
+      isError.value = true;
+      debugPrint("Error in createPackage: $errorMessage");
+    } finally {
+      EasyLoading.dismiss();
     }
   }
 
