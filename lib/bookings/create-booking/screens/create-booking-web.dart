@@ -63,7 +63,7 @@ class CreateBookingWidgets {
                               double.parse(
                                   lng.length > 9 ? lng.substring(0, 9) : lng));
                         })),
-                CreateReusedWidget.bookingDescriptionWidget(context),
+                CreateReusedWidget.bookingDescriptionWidget(context, true),
                 CreateReusedWidget.paymentMethod(),
                 Container(
                     width: MediaQuery.of(context).size.width * 0.32,

@@ -58,7 +58,7 @@ class CreateBookingScreen extends StatelessWidget {
                         context,
                       ),
                     ),
-                    CreateReusedWidget.bookingDescriptionWidget(context),
+                    CreateReusedWidget.bookingDescriptionWidget(context, true),
                     CreateReusedWidget.paymentMethod(),
                     Container(
                         width: MediaQuery.of(context).size.width,

@@ -48,20 +48,27 @@ attachPortfolio(
                     ));
               }))
           : Dialog(
-              backgroundColor:
-                  isWeb ? ColorConsts.popupColor : ColorConsts.kBackgroundColor,
+              backgroundColor: ColorConsts.kBackgroundColor,
               insetPadding: EdgeInsets.only(bottom: 60),
               child: StatefulBuilder(
                 builder: (context, setState) {
                   return Obx(() => Container(
-                      width: MediaQuery.of(context).size.width,
-                      height: MediaQuery.of(context).size.height,
-                      child: SingleChildScrollView(
-                        controller: yourScrollController,
-                        child: Padding(
-                            padding: EdgeInsets.only(left: 0, right: 0),
-                            child: attachPortfolioWidget(context, isWeb)),
-                      )));
+                        width: MediaQuery.of(context).size.width,
+                        height: MediaQuery.of(context).size.height,
+                        child: RawScrollbar(
+                            thumbColor: ColorConsts.kBackgroundColor,
+                            radius: const Radius.circular(20),
+                            thumbVisibility: true,
+                            controller: yourScrollController,
+                            thickness: 10,
+                            trackVisibility: true,
+                            child: SingleChildScrollView(
+                              controller: yourScrollController,
+                              child: Padding(
+                                  padding: EdgeInsets.only(left: 0, right: 0),
+                                  child: attachPortfolioWidget(context, isWeb)),
+                            )),
+                      ));
                 },
               ),
             );
