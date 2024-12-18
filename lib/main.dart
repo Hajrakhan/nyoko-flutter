@@ -21,6 +21,7 @@ import 'package:nyoko/splash/auth_controller.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 // ignore: depend_on_referenced_packages
 import 'package:firebase_core/firebase_core.dart';
+import 'package:zipy_flutter/zipy_flutter.dart';
 import 'firebase_options.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -40,9 +41,10 @@ Future<void> main() async {
   final LocalStorage storage = LocalStorage('nyoko');
   runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized();
+    // Zipy.init(key: 'ba06908f');
     await storage.ready;
     AuthController authController = Get.put(AuthController());
-    print('inside main');
+
     try {
       await authController.tryAutoLogin();
     } catch (e) {

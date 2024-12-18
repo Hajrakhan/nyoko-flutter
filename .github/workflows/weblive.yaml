@@ -97,7 +97,7 @@ jobs:
                 location ~ /.well-known/assetlinks.json {
                     root /var/www/nyoko;
                     default_type application/json;
-                    try_files \$uri \$uri/ assetlinks.json;
+                    try_files \$uri \$uri/ /assetlinks.json;
                 }
             }
             EOF
