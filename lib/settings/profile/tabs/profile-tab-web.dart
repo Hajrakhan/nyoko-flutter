@@ -145,56 +145,56 @@ class ProfileShowWeb extends StatelessWidget {
   Widget userProfile(context) {
     double width2 = MediaQuery.of(context).size.width * 0.38;
     ProfileController profileController = Get.find();
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.start,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const SizedBox(
-          height: 10,
-        ),
-        profileController.error.value != ""
-            ? Container(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: InfoWidget(
-                  content: profileController.error.value,
-                  type: profileController.isError.value == true
-                      ? AppString.error
-                      : AppString.success,
-                ),
-              )
-            : const SizedBox.shrink(),
-        Center(
-          child: profileController.profile!.value.coverImage == ""
-              ? defaultCoverImage(height: 350)
-              : Container(
-                  width: double.infinity,
-                  height: 300,
-                  padding: const EdgeInsets.only(bottom: 20),
-                  decoration: BoxDecoration(
-                    borderRadius:
-                        BorderRadius.circular(AlignmentConstants.borderRadius),
-                  ),
-                  child: ClipRRect(
-                    borderRadius:
-                        BorderRadius.circular(AlignmentConstants.borderRadius),
-                    child: FadeInImage.memoryNetwork(
-                      placeholder: kTransparentImage,
-                      image: profileController.profile.value.coverImage!,
-                      width: double.infinity,
-                      fit: BoxFit.cover,
+    return Obx(() => Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(
+              height: 10,
+            ),
+            profileController.error.value != ""
+                ? Container(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: InfoWidget(
+                      content: profileController.error.value,
+                      type: profileController.isError.value == true
+                          ? AppString.error
+                          : AppString.success,
                     ),
-                  ),
-                ),
-        ),
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          profileWidget(
-              context: context,
-              rating:
-                  "${profileController.photographerProfile.value.totalRatingAsUser!.toStringAsFixed(1)} (${profileController.photographerProfile.value.totalReviewsAsUser})"),
-          SizedBox(width: width2, child: reviews(context)),
-        ]),
-      ],
-    );
+                  )
+                : const SizedBox.shrink(),
+            Center(
+              child: profileController.profile!.value.coverImage == ""
+                  ? defaultCoverImage(height: 350)
+                  : Container(
+                      width: double.infinity,
+                      height: 300,
+                      padding: const EdgeInsets.only(bottom: 20),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(
+                            AlignmentConstants.borderRadius),
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(
+                            AlignmentConstants.borderRadius),
+                        child: FadeInImage.memoryNetwork(
+                          placeholder: kTransparentImage,
+                          image: profileController.profile.value.coverImage!,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+            ),
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              profileWidget(
+                  context: context,
+                  rating:
+                      "${profileController.photographerProfile.value.totalRatingAsUser!.toStringAsFixed(1)} (${profileController.photographerProfile.value.totalReviewsAsUser})"),
+              SizedBox(width: width2, child: reviews(context)),
+            ]),
+          ],
+        ));
   }
 
   Widget profileWidget({int? totalReviews, String? rating, context}) {

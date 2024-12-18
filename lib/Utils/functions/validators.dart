@@ -126,7 +126,9 @@ class Validators {
   }
 
   static String? phoneValidation(value) {
-    if (double.tryParse(value) == null || double.tryParse(value)! <= 0) {
+    if (double.tryParse(value) == null) {
+      return null;
+    } else if (double.tryParse(value)! <= 0) {
       return 'Please enter a valid phone number';
     }
     return null;

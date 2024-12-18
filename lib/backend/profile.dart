@@ -63,6 +63,8 @@ class Profile {
         Map<String, dynamic> map = json.decode(response.body);
         if (map.containsKey('message')) {
           throw Exception(map['message']); // Server-specific error message
+        } else if (map.containsKey('error')) {
+          throw Exception(map['error']); // Server-specific error message
         } else {
           throw Exception(
               "An error occurred while updating your profile. Please check your details and try again.");

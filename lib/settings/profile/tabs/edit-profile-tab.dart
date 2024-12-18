@@ -281,6 +281,9 @@ class EditProfile extends StatelessWidget {
                               obscureText: false,
                               validator: Validators.phoneValidation,
                               required: false),
+                          const SizedBox(
+                            height: 20,
+                          ),
 
                           inputField(
                               context: context,
