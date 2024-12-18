@@ -230,6 +230,7 @@ class EditProfile extends StatelessWidget {
                           GestureDetector(
                             onTap: () async {
                               final DateTime? picked = await showDatePicker(
+                                errorInvalidText: "Age must be greater then 18",
                                 builder: (context, child) {
                                   return Theme(
                                       data: Theme.of(context).copyWith(
@@ -246,9 +247,7 @@ class EditProfile extends StatelessWidget {
                                 initialDate:
                                     profileController.initialValue.value,
                                 firstDate: DateTime(1920, 1),
-                                lastDate:
-                                    // DateTime((DateTime.now().year - 18))
-                                    profileController.initialValue.value,
+                                lastDate: profileController.initialValue.value,
                               );
                               if (picked != null) {
                                 profileController.dobController.value.text =
