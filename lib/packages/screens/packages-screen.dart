@@ -29,6 +29,7 @@ class PackagesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    packagesController.getPackages();
     return LayoutBuilder(builder: (context, constraints) {
       if (constraints.maxWidth > 600) {
         return web(context);
@@ -187,7 +188,7 @@ class PackagesScreen extends StatelessWidget {
                                   location:
                                       '${packagesController.packages[packagesController.packages.length >= packagesLimit ? index : index - 1].location?.first.address}',
                                   category:
-                                      '${packagesController.packages[packagesController.packages.length >= packagesLimit ? index : index - 1].catagory?.name}',
+                                      '${packagesController.packages[packagesController.packages.length >= packagesLimit ? index : index - 1].bookingItem!.catagory?.name}',
                                   onPressed: () async {
                                     ViewPackageWeb(
                                         context,
@@ -299,7 +300,7 @@ class PackagesScreen extends StatelessWidget {
                                       ? ""
                                       : '${packagesController.packages[index - 1].location?.first.address}',
                                   category:
-                                      '${packagesController.packages[index - 1].catagory?.name}',
+                                      '${packagesController.packages[index - 1].bookingItem!.catagory?.name}',
                                   onPressed: () async {
                                     PersistentNavBarNavigator.pushNewScreen(
                                         context,

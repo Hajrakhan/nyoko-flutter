@@ -204,15 +204,14 @@ class Bookings {
         //loop through the data
         for (var i = 0; i < data.length; i++) {
           //add catagory to the package
-          data[i]['catagory'] =
-              await getByCatagoryId(data[i]['booking_item']['catagory_id']);
+          // data[i]['catagory'] =
+          //     await getByCatagoryId(data[i]['booking_item']['catagory_id']);
           //convert the data to a package and add it to the list
           packages.add(PackageModel.fromMap(data[i]));
         }
-        //return the packages
+
         return packages;
       } else {
-        //return an empty list
         return [];
       }
     } catch (e) {

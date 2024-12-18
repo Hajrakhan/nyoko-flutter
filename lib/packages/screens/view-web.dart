@@ -191,8 +191,11 @@ ViewPackageWeb(context, index) {
                       "s",
                   style: WebStyles.h6(color: ColorConsts.kBodyTextColor)),
               const SizedBox(height: 30),
-              showRow("Category",
-                  packagesController.packages[index].catagory!.name, context),
+              showRow(
+                  "Category",
+                  packagesController
+                      .packages[index].bookingItem!.catagory!.name,
+                  context),
               showRow(
                   'Price',
                   packagesController.packages[index].bookingItem?.price ?? "",

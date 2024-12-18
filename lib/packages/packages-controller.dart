@@ -149,7 +149,8 @@ class PackagesController extends GetxController {
 
     await getAllCatagories();
     selectedCategory = catagories
-        .where((element) => element.id == packages[index].catagory!.id)
+        .where((element) =>
+            element.id == packages[index].bookingItem!.catagory!.id)
         .first
         .obs;
     location.value = Location(
