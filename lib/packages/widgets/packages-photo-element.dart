@@ -47,7 +47,7 @@ class _PortfolioElementState extends State<PackagesPortfolioElement> {
                 packagesController.localportfolioIds.add(widget.id);
               } else {
                 showSnackBar(
-                    "You can select up to 30 images only.", false, context);
+                    "You can only select up to 30 images.", false, context);
               }
             }
           }

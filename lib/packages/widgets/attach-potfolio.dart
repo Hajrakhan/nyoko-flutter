@@ -50,7 +50,7 @@ attachPortfolio(
           : Dialog(
               backgroundColor:
                   isWeb ? ColorConsts.popupColor : ColorConsts.kBackgroundColor,
-              insetPadding: EdgeInsets.zero,
+              insetPadding: EdgeInsets.only(bottom: 60),
               child: StatefulBuilder(
                 builder: (context, setState) {
                   return Obx(() => Container(
@@ -121,7 +121,7 @@ attachPortfolioWidget(context, isWeb) {
               packagesController.attachImagesFromGallery(context);
             } else {
               showSnackBar(
-                  "You can select up to 30 images only.", false, context);
+                  "You can only select up to 30 images.", false, context);
             }
           },
           child: Container(
