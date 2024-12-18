@@ -25,53 +25,55 @@ attachPortfolio(
   showDialog(
     context: context,
     builder: (BuildContext context) {
-      return isWeb
-          ? AlertDialog(
-              backgroundColor: ColorConsts.popupColor,
-              content: StatefulBuilder(builder: (context, setState) {
-                return Obx(() => SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.45,
-                      height: MediaQuery.of(context).size.height * 0.9,
-                      child: RawScrollbar(
-                          thumbColor: ColorConsts.kCardsColor,
-                          radius: const Radius.circular(20),
-                          thumbVisibility: true,
+      return AlertDialog(
+          backgroundColor: ColorConsts.popupColor,
+          insetPadding: isWeb ? EdgeInsets.zero : EdgeInsets.only(bottom: 60),
+          content: StatefulBuilder(builder: (context, setState) {
+            return Obx(() => SizedBox(
+                width: MediaQuery.of(context).size.width * 0.45,
+                height: MediaQuery.of(context).size.height * 0.9,
+                child: isWeb
+                    ? RawScrollbar(
+                        thumbColor: ColorConsts.kCardsColor,
+                        radius: const Radius.circular(20),
+                        thumbVisibility: true,
+                        controller: yourScrollController,
+                        thickness: 10,
+                        trackVisibility: true,
+                        child: SingleChildScrollView(
                           controller: yourScrollController,
-                          thickness: 10,
-                          trackVisibility: true,
-                          child: SingleChildScrollView(
-                            controller: yourScrollController,
-                            child: Padding(
-                                padding: EdgeInsets.only(left: 0, right: 0),
-                                child: attachPortfolioWidget(context, isWeb)),
-                          )),
-                    ));
-              }))
-          : Dialog(
-              backgroundColor: ColorConsts.kBackgroundColor,
-              insetPadding: EdgeInsets.only(bottom: 60),
-              child: StatefulBuilder(
-                builder: (context, setState) {
-                  return Obx(() => Container(
-                        width: MediaQuery.of(context).size.width,
-                        height: MediaQuery.of(context).size.height,
-                        child: RawScrollbar(
-                            thumbColor: ColorConsts.kBackgroundColor,
-                            radius: const Radius.circular(20),
-                            thumbVisibility: true,
-                            controller: yourScrollController,
-                            thickness: 10,
-                            trackVisibility: true,
-                            child: SingleChildScrollView(
-                              controller: yourScrollController,
-                              child: Padding(
-                                  padding: EdgeInsets.only(left: 0, right: 0),
-                                  child: attachPortfolioWidget(context, isWeb)),
-                            )),
-                      ));
-                },
-              ),
-            );
+                          child: Padding(
+                              padding: EdgeInsets.only(left: 0, right: 0),
+                              child: attachPortfolioWidget(context, isWeb)),
+                        ))
+                    : SingleChildScrollView(
+                        child: attachPortfolioWidget(context, isWeb))));
+          }));
+      // : Dialog(
+      //     backgroundColor: ColorConsts.kBackgroundColor,
+      //     insetPadding:
+      //     child: StatefulBuilder(
+      //       builder: (context, setState) {
+      //         return Obx(() => Container(
+      //               width: MediaQuery.of(context).size.width,
+      //               height: MediaQuery.of(context).size.height,
+      //               child: RawScrollbar(
+      //                   thumbColor: ColorConsts.kBackgroundColor,
+      //                   radius: const Radius.circular(20),
+      //                   thumbVisibility: true,
+      //                   controller: yourScrollController,
+      //                   thickness: 10,
+      //                   trackVisibility: true,
+      //                   child: SingleChildScrollView(
+      //                     controller: yourScrollController,
+      //                     child: Padding(
+      //                         padding: EdgeInsets.only(left: 0, right: 0),
+      //                         child: attachPortfolioWidget(context, isWeb)),
+      //                   )),
+      //             ));
+      //       },
+      //     ),
+      // );
     },
   );
 }
