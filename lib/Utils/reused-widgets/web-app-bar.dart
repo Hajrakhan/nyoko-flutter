@@ -193,27 +193,8 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                               popupMenuItem(
                                   text: 'Logout',
                                   iconPath: AppIcons.logoutIcon,
-                                  onPressed: () {
-                                    AuthController().logout().then(
-                                          (value) => {
-                                            Notifications.disconnect(),
-                                            Get.delete<LoginController>(),
-                                            Get.delete<PhotoshootController>(),
-                                            Get.delete<
-                                                NotificationController>(),
-                                            Get.delete<BottombarController>(),
-                                            Get.delete<ProfileController>(),
-                                            Get.delete<
-                                                NotificationController>(),
-                                            Get.delete<ChatControllerGetx>(),
-                                            Get.delete<MessagingController>(),
-                                            settingController.isSelected.value =
-                                                0,
-                                            // clearAndNavigate(
-                                            //     AppRoutes.initialRoute),
-                                            GoRouter.of(context).go('/?login')
-                                          },
-                                        );
+                                  onPressed: () async {
+                                    await AuthController().logout(context);
                                   }),
                             ];
                           },

@@ -165,7 +165,7 @@ class CreateBookingController extends GetxController {
               SettingController settingController = Get.find();
               settingController.isSelected.value = 1;
               photoshootController.selectedIndex.value = 0;
-              GoRouter.of(context).go('/${AppRoutes.bookingsWeb}');
+              GoRouter.of(context).go('/${AppRoutes.photoshootsScreen}');
             };
             WebReusedWidgets().successMessageBox(context, args);
           } else {
@@ -177,18 +177,27 @@ class CreateBookingController extends GetxController {
               BottombarController bottombarController = Get.find();
               bottombarController.selectedIndex.value = 1;
             };
-              PhotoshootController photoshootController = Get.find();
+            PhotoshootController photoshootController = Get.find();
             photoshootController.getBookingsBe();
 
-          Navigator.of(context).push(MaterialPageRoute(
-              builder: (context) => SuccessMessageScreen(args: args)));
+            Navigator.of(context).push(MaterialPageRoute(
+                builder: (context) => SuccessMessageScreen(args: args)));
+          }
+          // ignore: use_build_context_synchronously
+        } else {
+          isError.value = true;
+          error.value = status;
+          // EasyLoading.showError('Booking request failed');
         }
-        // ignore: use_build_context_synchronously
-      } else {
-        isError.value = true;
-        error.value = status;
-        // EasyLoading.showError('Booking request failed');
       }
+    } catch (e) {
+      EasyLoading.dismiss();
+      String errorMessage = parseError(e);
+      error.value = errorMessage;
+      isError.value = true;
+      debugPrint("Error in createPackage: $errorMessage");
+    } finally {
+      EasyLoading.dismiss();
     }
   }
 

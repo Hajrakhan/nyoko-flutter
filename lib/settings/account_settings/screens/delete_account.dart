@@ -418,33 +418,12 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                           if (value == 200) {
                             Navigator.of(context).pop();
                             Navigator.of(context).pop();
-                            AuthController().logout().then((value) => {
+                            AuthController().logout(context).then((value) => {
                                   if (AuthController().isVerifiedPhotographer ==
                                       true)
                                     {
                                       Profile.switchToUser(),
                                     },
-                                  Get.delete<LoginController>(),
-                                  if (isWeb)
-                                    {
-                                      Notifications.disconnect(),
-                                      Get.delete<LoginController>(),
-                                      Get.delete<PhotoshootController>(),
-                                      Get.delete<NotificationController>(),
-                                      Get.delete<BottombarController>(),
-                                      Get.delete<ProfileController>(),
-                                      Get.delete<ChatControllerGetx>(),
-                                      Get.delete<HomeController>(),
-                                      Get.delete<SettingController>(),
-                                      Get.delete<MessagingController>(),
-                                      GoRouter.of(context).pushReplacement(
-                                          '/${AppRoutes.loginScreen}')
-                                    }
-                                  else
-                                    {
-                                      GoRouter.of(context)
-                                          .go('/${AppRoutes.loginScreen}')
-                                    }
                                 });
                           } else if (value == 403) {
                             if (isWeb) {
