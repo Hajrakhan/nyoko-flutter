@@ -16,7 +16,7 @@ import 'package:nyoko/settings/profile/widgets/portfolio_upload_btton.dart';
 class PortfolioUpload {
   view(context, Function onPressed, bool isWeb) {
     BecomePhotographerController controller = Get.find();
-
+    int imagesLimit = 30;
     return SingleChildScrollView(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -29,7 +29,7 @@ class PortfolioUpload {
             const SizedBox(height: 10),
             Center(
               child: Text(
-                  'Upload up to 10 of your best images that will be shown in your portfolio.',
+                  'Upload up to 30 of your best images that will be shown in your portfolio.',
                   textAlign: isWeb ? TextAlign.center : TextAlign.center,
                   style: AppStyles.smallBody(ColorConsts.kBodyTextColor)),
             ),
@@ -89,7 +89,7 @@ class PortfolioUpload {
                               //if the porttfolio is more then 10 do not show the add button
                               if (controller.profileController
                                       .portfolioController.portfolio.length >=
-                                  10) {
+                                  imagesLimit) {
                                 return Container(
                                   height: 200,
                                   width: double.infinity,
@@ -105,7 +105,7 @@ class PortfolioUpload {
                                   ),
                                   child: const Center(
                                     child: Text(
-                                      'You can upload only 10 photos on your portfolio.',
+                                      'You can upload only 30 photos on your portfolio.',
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
                                         color: ColorConsts.kBodyTextColor,

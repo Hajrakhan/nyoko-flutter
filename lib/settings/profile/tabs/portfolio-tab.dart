@@ -57,7 +57,7 @@ class PotfolioWidget extends StatelessWidget {
             itemBuilder: (context, index) {
               if (index == 0) {
                 //if the porttfolio is more then 10 do not show the add button
-                if (portfolioController.portfolio.length >= 10) {
+                if (portfolioController.portfolio.length >= 30) {
                   return Container(
                     height: 200,
                     width: double.infinity,
@@ -73,7 +73,7 @@ class PotfolioWidget extends StatelessWidget {
                     ),
                     child: const Center(
                       child: Text(
-                        'You can upload only 10 photos on your portfolio.',
+                        'You can upload only 30 photos on your portfolio.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: ColorConsts.kBodyTextColor,

@@ -6,7 +6,9 @@ import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/parse_error.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/backend/bookings.dart';
@@ -117,74 +119,66 @@ class CreateBookingController extends GetxController {
 
   createPhotoshoot(context, isWeb) async {
     //check if the package is selected
-    if (selectedPkg!.value.id == null) {
-      isError.value = true;
-      error.value = 'Please select a package';
-      return;
-    } else if (location.value == "") {
-      isError.value = true;
-      error.value = 'Please select a location';
-      return;
-      // ignore: unnecessary_null_comparison
-    } else if (descriptionController.value.text == "") {
-      isError.value = true;
-      error.value = "Please add a description";
-    } else {
-      isError.value = false;
-      error.value = "";
-      //   //make the booking request
-      EasyLoading.show(status: 'Please wait...');
-      String status = await Bookings().bookPackage(BookingModel(
-        startDate: DateTime(startDateTime.value.year, startDateTime.value.month,
-            startDateTime.value.day, startDateTime.value.hour),
-        endDate: DateTime(endDateTime.value.year, endDateTime.value.month,
-            endDateTime.value.day, endDateTime.value.hour),
-        bookingLocation: location.value,
-        bookingItemId: BookingItemBookingModel(
-          id: selectedPkg!.value.id,
-        ),
-        about: descriptionController.value.text,
-        lat: myLocation.value.latitude.toStringAsFixed(6),
-        lng: myLocation.value.longitude.toStringAsFixed(6),
-      ));
-      EasyLoading.dismiss();
+    try {
+      if (selectedPkg!.value.id == null) {
+        throw Exception('Please select a package');
+      } else if (location.value == "") {
+        throw Exception('Please select a location');
+      } else if (descriptionController.value.text == "") {
+        throw Exception("Please add a description");
+      } else {
+        isError.value = false;
+        error.value = "";
+        EasyLoading.show(status: 'Please wait...');
+        String status = await Bookings().bookPackage(BookingModel(
+          startDate: DateTime(
+              startDateTime.value.year,
+              startDateTime.value.month,
+              startDateTime.value.day,
+              startDateTime.value.hour),
+          endDate: DateTime(endDateTime.value.year, endDateTime.value.month,
+              endDateTime.value.day, endDateTime.value.hour),
+          bookingLocation: location.value,
+          bookingItemId: BookingItemBookingModel(
+            id: selectedPkg!.value.id,
+          ),
+          about: descriptionController.value.text,
+          lat: myLocation.value.latitude.toStringAsFixed(6),
+          lng: myLocation.value.longitude.toStringAsFixed(6),
+        ));
 
-      if (status == "success") {
-        ScreenArguments args = ScreenArguments(
-          onBack: () {
-            Navigator.pop(context);
-            Navigator.pop(context);
+        if (status == "success") {
+          ScreenArguments args = ScreenArguments(
+            onBack: () {
+              Navigator.pop(context);
+              Navigator.pop(context);
+              Navigator.pop(context);
+            },
+            title: MessageText.requestSent,
+            message: MessageText.requestSentMessage1,
+            message2: MessageText.requestSentMessage2,
+            button: MessageText.requestSentButton,
+          );
+          if (isWeb) {
+            photoshootController.getBookingsBe();
+            args.onPressed = () {
+              SettingController settingController = Get.find();
+              settingController.isSelected.value = 1;
+              photoshootController.selectedIndex.value = 0;
+              GoRouter.of(context).go('/${AppRoutes.bookingsWeb}');
+            };
+            WebReusedWidgets().successMessageBox(context, args);
+          } else {
+            args.onPressed = () {
+              Navigator.pop(context);
+              Navigator.pop(context);
 
-            Navigator.pop(context);
-          },
-          title: 'Booking Request Sent',
-          message:
-              'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.',
-          message2:
-              'Your request will be automatically rejected if no response is received from the photographer within 24 hours.',
-          button: 'Go To Photoshoots',
-        );
-        if (isWeb) {
-          photoshootController.getBookingsBe();
-          args.onPressed = () {
-            SettingController settingController = Get.find();
-            settingController.isSelected.value = 1;
-            photoshootController.selectedIndex.value = 0;
-            GoRouter.of(context).go('/${AppRoutes.photoshootsScreen}');
-          };
-          WebReusedWidgets().successMessageBox(context, args);
-        } else {
-          args.onPressed = () {
-            Navigator.pop(context);
-            Navigator.pop(context);
-
-            Navigator.pop(context);
-            BottombarController bottombarController = Get.find();
-            bottombarController.selectedIndex.value = 1;
-          };
-
-          PhotoshootController photoshootController = Get.find();
-          photoshootController.getBookingsBe();
+              Navigator.pop(context);
+              BottombarController bottombarController = Get.find();
+              bottombarController.selectedIndex.value = 1;
+            };
+              PhotoshootController photoshootController = Get.find();
+            photoshootController.getBookingsBe();
 
           Navigator.of(context).push(MaterialPageRoute(
               builder: (context) => SuccessMessageScreen(args: args)));

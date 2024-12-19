@@ -67,7 +67,7 @@ class BookingDetailCommonWidgets {
                         ? MediaQuery.of(context).size.width * 0.36
                         : MediaQuery.of(context).size.width * 0.7,
                     child: Text(bodyText,
-                        maxLines: 4,
+                        maxLines: 30,
                         style: const TextStyle(
                           fontFamily: kFontFamily,
                           fontSize: 16,

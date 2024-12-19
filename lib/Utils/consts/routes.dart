@@ -65,7 +65,7 @@ class AppRoutes {
   static const revenueScreenScreen = 'revenue';
   static const addPaymentScreen = 'add_payment';
 
-  static String termsAndConditions = 'Terms-and-conditions';
+  static String termsAndConditions = 'terms-and-conditions';
 
   static String privacyPolicyScreen = 'privacy-policy';
 

@@ -87,9 +87,12 @@ class Validators {
     return null;
   }
 
-  static String? priceValidation(value) {
-    if (value.isEmpty) {
+  static String? priceValidation(String? value) {
+    if (value == null || value.isEmpty) {
       return 'Please add a price';
+    }
+    if (double.tryParse(value) == null || double.tryParse(value)! <= 0) {
+      return 'Please enter a valid price';
     }
     return null;
   }
@@ -122,7 +125,14 @@ class Validators {
     return null;
   }
 
-  static String? phoneValidation(value) => null;
+  static String? phoneValidation(value) {
+    if (double.tryParse(value) == null) {
+      return null;
+    } else if (double.tryParse(value)! <= 0) {
+      return 'Please enter a valid phone number';
+    }
+    return null;
+  }
 
   static String? languageValidation(value) => null;
 

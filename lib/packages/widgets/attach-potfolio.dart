@@ -1,9 +1,10 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/notifications/widgets/nothing-found.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/widgets/packages-photo-element.dart';
@@ -14,26 +15,28 @@ attachPortfolio(
   bool isWeb,
 ) {
   PackagesController packagesController = Get.find();
-  packagesController.localportfolioIds.value =
-      List.from(packagesController.portfolioIds);
+  if (packagesController.portfolioIds.isNotEmpty) {
+    packagesController.localportfolioIds.value = [
+      ...packagesController.portfolioIds
+    ];
+  }
   final yourScrollController = ScrollController();
 
   showDialog(
     context: context,
+    barrierDismissible: false,
     builder: (BuildContext context) {
       return Dialog(
-        backgroundColor:
-            isWeb ? ColorConsts.popupColor : ColorConsts.kBackgroundColor,
-        insetPadding: const EdgeInsets.only(bottom: 15, left: 10, right: 10),
-        child: StatefulBuilder(
-          builder: (context, setState) {
-            return Obx(() => Container(
+          backgroundColor: ColorConsts.popupColor,
+          insetPadding: isWeb ? EdgeInsets.zero : EdgeInsets.only(bottom: 60),
+          child: StatefulBuilder(builder: (context, setState) {
+            return Obx(() => SizedBox(
                 width: isWeb
-                    ? MediaQuery.of(context).size.width * 0.4
-                    : double.infinity,
-                height: MediaQuery.of(context).size.height * 0.85,
-                margin: EdgeInsets.symmetric(
-                    horizontal: isWeb ? 10 : 10, vertical: isWeb ? 20 : 0),
+                    ? MediaQuery.of(context).size.width * 0.45
+                    : MediaQuery.of(context).size.width,
+                height: isWeb
+                    ? MediaQuery.of(context).size.height * 0.9
+                    : MediaQuery.of(context).size.height,
                 child: isWeb
                     ? RawScrollbar(
                         thumbColor: ColorConsts.kCardsColor,
@@ -44,138 +47,29 @@ attachPortfolio(
                         trackVisibility: true,
                         child: SingleChildScrollView(
                           controller: yourScrollController,
-                          child: Container(
-                              margin: EdgeInsets.symmetric(
-                                horizontal: isWeb ? 20 : 10,
-                              ),
+                          child: Padding(
+                              padding: EdgeInsets.only(left: 0, right: 0),
                               child: attachPortfolioWidget(context, isWeb)),
-                        ),
-                      )
+                        ))
                     : SingleChildScrollView(
                         child: attachPortfolioWidget(context, isWeb))));
-          },
-        ),
-      );
+          }));
     },
   );
 }
 
 attachPortfolioWidget(context, isWeb) {
   PackagesController packagesController = Get.find();
-
   PortfolioController portfolioController = Get.find();
-
-  return Stack(
-    alignment: Alignment.topCenter,
-    children: [
-      Padding(
-        padding: EdgeInsets.only(top: isWeb ? 100 : 120),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            GridView.builder(
-              shrinkWrap: true,
-              scrollDirection: Axis.vertical,
-              itemCount: packagesController.imagesFromGallery.length,
-              padding: const EdgeInsets.only(top: 10),
-              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                maxCrossAxisExtent: 170,
-                childAspectRatio: 1 / 0.8,
-                crossAxisSpacing: 20,
-                mainAxisSpacing: 20,
-              ),
-              itemBuilder: (context, index) {
-                return PackagesPortfolioElement(
-                  index: index,
-                  url: packagesController.imagesFromGallery[index].file,
-                  uploadFromGallery: true,
-                  thumbnail: '',
-                  id: packagesController.imagesFromGallery[index].id,
-                );
-              },
+  return Container(
+    padding: const EdgeInsets.symmetric(horizontal: 15),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+            padding: const EdgeInsets.symmetric(
+              vertical: 15,
             ),
-            SizedBox(
-              height: packagesController.imagesFromGallery.isEmpty ? 0 : 20,
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: 15),
-              child: Text(
-                "Portfolio Images",
-                style: AppStyles.bodySemiBold(),
-              ),
-            ),
-            portfolioController.portfolio.isEmpty
-                ? nothingFound("No Images Attached", true, context)
-                : GridView.builder(
-                    shrinkWrap: true,
-                    scrollDirection: Axis.vertical,
-                    itemCount: portfolioController.portfolio.length,
-                    padding: const EdgeInsets.only(top: 10),
-                    gridDelegate: //auto increase the main axis count
-                        const SliverGridDelegateWithMaxCrossAxisExtent(
-                      maxCrossAxisExtent: 170,
-                      childAspectRatio: 1 / 0.8,
-                      crossAxisSpacing: 20,
-                      mainAxisSpacing: 20,
-                    ),
-                    itemBuilder: (context, index) {
-                      return PackagesPortfolioElement(
-                        index: index,
-                        url: portfolioController.portfolio[index].file,
-                        uploadFromGallery: false,
-                        thumbnail:
-                            portfolioController.portfolio[index].thumbnail ??
-                                '',
-                        id: portfolioController.portfolio[index].id,
-                      );
-                    },
-                  ),
-          ],
-        ),
-      ),
-      Positioned(
-          top: isWeb ? 45 : 75,
-          child: InkWell(
-            onTap: () {
-              packagesController.attachImagesFromGallery(context);
-            },
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 15),
-              width: isWeb
-                  ? MediaQuery.of(context).size.width * 0.35
-                  : MediaQuery.of(context).size.width * 0.92,
-              height: 50,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: ColorConsts.kCardsColor,
-                borderRadius:
-                    BorderRadius.circular(AlignmentConstants.borderRadius),
-              ),
-              child: const Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    "Upload From Gallery",
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w400,
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                    ),
-                  ),
-                  Icon(
-                    Icons.open_in_new,
-                    color: ColorConsts.kHeadingsAndLogosColor,
-                  )
-                ],
-              ),
-            ),
-          )),
-      Positioned(
-          top: 0,
-          left: 5,
-          right: 5,
-          child: SizedBox(
-            width: MediaQuery.of(context).size.width,
             child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -200,7 +94,7 @@ attachPortfolioWidget(context, isWeb) {
                   InkWell(
                     onTap: () {
                       packagesController.portfolioIds.value =
-                          List.from(packagesController.localportfolioIds.value);
+                          List.from(packagesController.localportfolioIds);
                       Navigator.of(context).pop();
                     },
                     child: Text("Attach",
@@ -208,8 +102,100 @@ attachPortfolioWidget(context, isWeb) {
                           color: ColorConsts.kAcceptButtonColor,
                         )),
                   ),
-                ]),
-          )),
-    ],
+                ])),
+        InkWell(
+          onTap: () {
+            if (packagesController.localportfolioIds.length < 30) {
+              packagesController.attachImagesFromGallery(context);
+            } else {
+              showSnackBar(
+                  "You can only select up to 30 images.", false, context);
+            }
+          },
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 15),
+            height: 50,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: ColorConsts.kCardsColor,
+              borderRadius:
+                  BorderRadius.circular(AlignmentConstants.borderRadius),
+            ),
+            child: const Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  "Upload From Gallery",
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    color: ColorConsts.kHeadingsAndLogosColor,
+                  ),
+                ),
+                Icon(
+                  Icons.open_in_new,
+                  color: ColorConsts.kHeadingsAndLogosColor,
+                )
+              ],
+            ),
+          ),
+        ),
+        GridView.builder(
+          shrinkWrap: true,
+          scrollDirection: Axis.vertical,
+          physics: ScrollPhysics(),
+          itemCount: packagesController.imagesFromGallery.length,
+          padding: const EdgeInsets.only(top: 10),
+          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+            maxCrossAxisExtent: 170,
+            childAspectRatio: 1 / 0.8,
+            crossAxisSpacing: 20,
+            mainAxisSpacing: 20,
+          ),
+          itemBuilder: (context, index) {
+            return PackagesPortfolioElement(
+              index: index,
+              url: packagesController.imagesFromGallery[index].file,
+              uploadFromGallery: true,
+              thumbnail: '',
+              id: packagesController.imagesFromGallery[index].id,
+            );
+          },
+        ),
+        SizedBox(
+          height: packagesController.imagesFromGallery.isEmpty ? 0 : 20,
+        ),
+        Text(
+          "Portfolio Images",
+          style: AppStyles.bodySemiBold(),
+        ),
+        portfolioController.portfolio.isEmpty
+            ? nothingFound("No Images Attached", true, context)
+            : GridView.builder(
+                shrinkWrap: true,
+                scrollDirection: Axis.vertical,
+                physics: ScrollPhysics(),
+                itemCount: portfolioController.portfolio.length,
+                padding: const EdgeInsets.only(top: 10),
+                gridDelegate: //auto increase the main axis count
+                    const SliverGridDelegateWithMaxCrossAxisExtent(
+                  maxCrossAxisExtent: 170,
+                  childAspectRatio: 1 / 0.8,
+                  crossAxisSpacing: 20,
+                  mainAxisSpacing: 20,
+                ),
+                itemBuilder: (context, index) {
+                  return PackagesPortfolioElement(
+                    index: index,
+                    url: portfolioController.portfolio[index].file,
+                    uploadFromGallery: false,
+                    thumbnail:
+                        portfolioController.portfolio[index].thumbnail ?? '',
+                    id: portfolioController.portfolio[index].id,
+                  );
+                },
+              ),
+      ],
+    ),
   );
 }

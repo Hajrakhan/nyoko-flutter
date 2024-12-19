@@ -686,9 +686,9 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
             width: double.infinity,
             child: TextFormField(
                 controller: createBookingController.descriptionController.value,
-                maxLines: 10,
-                minLines: 6,
-                maxLength: 400,
+                maxLines: 12,
+                minLines: 8,
+                maxLength: 500,
                 keyboardType: TextInputType.text,
                 autofocus: false,
                 onFieldSubmitted: (value) {

@@ -23,10 +23,12 @@ import 'create-package.dart';
 class PackagesScreen extends StatelessWidget {
   final RefreshController _refreshController =
       RefreshController(initialRefresh: false);
+  int packagesLimit = 10;
   PackagesController packagesController = Get.put(PackagesController());
 
   @override
   Widget build(BuildContext context) {
+    packagesController.getPackages();
     return LayoutBuilder(builder: (context, constraints) {
       if (constraints.maxWidth > 600) {
         return web(context);
@@ -118,13 +120,15 @@ class PackagesScreen extends StatelessWidget {
                                 crossAxisSpacing: 40.0,
                                 childAspectRatio: (itemWidth / itemHeight),
                               ),
-                              itemCount: packagesController.packages.length >= 4
+                              itemCount: packagesController.packages.length >=
+                                      packagesLimit
                                   ? packagesController.packages.length
                                   : packagesController.packages.length + 1,
                               padding: EdgeInsets.zero,
                               itemBuilder: (context, index) {
                                 if (index == 0) {
-                                  if (packagesController.packages.length < 4) {
+                                  if (packagesController.packages.length <
+                                      packagesLimit) {
                                     return GestureDetector(
                                       onTap: () {
                                         PortfolioController
@@ -164,29 +168,31 @@ class PackagesScreen extends StatelessWidget {
                                   } else {}
                                 }
                                 return packageCard(
+                                  context: context,
                                   isWeb: true,
                                   id: packagesController
                                       .packages[
                                           packagesController.packages.length >=
-                                                  4
+                                                  packagesLimit
                                               ? index
                                               : index - 1]
                                       .bookingItem!
                                       .id!,
                                   title:
-                                      '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].bookingItem!.name}',
+                                      '${packagesController.packages[packagesController.packages.length >= packagesLimit ? index : index - 1].bookingItem!.name}',
                                   price:
-                                      ' ${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].bookingItem!.price}',
+                                      ' ${packagesController.packages[packagesController.packages.length >= packagesLimit ? index : index - 1].bookingItem!.price}',
                                   image:
-                                      '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].bookingItem!.coverImage}',
+                                      '${packagesController.packages[packagesController.packages.length >= packagesLimit ? index : index - 1].bookingItem!.coverImage}',
                                   location:
-                                      '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].location?.first.address}',
+                                      '${packagesController.packages[packagesController.packages.length >= packagesLimit ? index : index - 1].location?.first.address}',
                                   category:
-                                      '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].catagory?.name}',
+                                      '${packagesController.packages[packagesController.packages.length >= packagesLimit ? index : index - 1].bookingItem!.catagory?.name}',
                                   onPressed: () async {
                                     ViewPackageWeb(
                                         context,
-                                        packagesController.packages.length >= 4
+                                        packagesController.packages.length >=
+                                                packagesLimit
                                             ? index
                                             : index - 1);
                                   },
@@ -259,11 +265,12 @@ class PackagesScreen extends StatelessWidget {
                               padding: EdgeInsets.zero,
                               itemBuilder: (context, index) {
                                 if (index == 0) {
-                                  if (packagesController.packages.length >= 4) {
+                                  if (packagesController.packages.length >=
+                                      packagesLimit) {
                                     return Container();
                                   } else if (packagesController
                                           .packages.length <
-                                      4) {
+                                      packagesLimit) {
                                     return PackagesWidgets()
                                         .createpkgButton(context, () {
                                       PortfolioController portfolioController =
@@ -278,6 +285,7 @@ class PackagesScreen extends StatelessWidget {
                                   }
                                 }
                                 return packageCard(
+                                  context: context,
                                   isWeb: false,
                                   id: packagesController
                                       .packages[index - 1].bookingItem!.id!,
@@ -292,7 +300,7 @@ class PackagesScreen extends StatelessWidget {
                                       ? ""
                                       : '${packagesController.packages[index - 1].location?.first.address}',
                                   category:
-                                      '${packagesController.packages[index - 1].catagory?.name}',
+                                      '${packagesController.packages[index - 1].bookingItem!.catagory?.name}',
                                   onPressed: () async {
                                     Navigator.of(context).push(
                                         MaterialPageRoute(
@@ -384,6 +392,7 @@ class PackagesScreen extends StatelessWidget {
       required String image,
       required String location,
       required Function() onPressed,
+      context,
       required int id}) {
     return GestureDetector(
         onTap: onPressed,
@@ -436,10 +445,8 @@ class PackagesScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    flex: 3,
-                    child: Padding(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: isWeb ? 10 : 20),
+                    child: Container(
+                      padding: const EdgeInsets.only(left: 10),
                       child: Text(title.capitalize!,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -447,36 +454,37 @@ class PackagesScreen extends StatelessWidget {
                               isWeb ? WebStyles.h6Bold() : WebStyles.h7bold()),
                     ),
                   ),
+                  const SizedBox(
+                    width: 12,
+                  ),
                   Expanded(
-                    flex: 2,
                     child: Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: isWeb ? 10 : 19),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          const Icon(
-                            Icons.location_on_outlined,
-                            size: 17,
-                            color: ColorConsts.kCancelButtonColor,
-                          ),
-                          const SizedBox(width: 3),
-                          Text(
-                            isWeb
-                                ? location.length > 12
-                                    ? '${location.substring(0, 12)}...'
-                                    : location
-                                : location.length > 10
-                                    ? '${location.substring(0, 10)}...'
-                                    : location,
-                            style: isWeb
-                                ? AppStyles.smallBody(
-                                    ColorConsts.kBodyTextColor)
-                                : AppStyles.smallBodySemiBold(
-                                    ColorConsts.kBodyTextColor),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ],
+                      padding: const EdgeInsets.only(right: 10),
+                      child: Container(
+                        alignment: Alignment.centerRight,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            const Icon(
+                              Icons.location_on_outlined,
+                              size: 17,
+                              color: ColorConsts.kCancelButtonColor,
+                            ),
+                            const SizedBox(width: 3),
+                            Flexible(
+                              child: Text(
+                                location,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: isWeb
+                                    ? AppStyles.smallBody(
+                                        ColorConsts.kBodyTextColor)
+                                    : AppStyles.smallBodySemiBold(
+                                        ColorConsts.kBodyTextColor),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   )
@@ -484,9 +492,7 @@ class PackagesScreen extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               Padding(
-                padding: isWeb
-                    ? const EdgeInsets.symmetric(horizontal: 10)
-                    : const EdgeInsets.symmetric(horizontal: 20),
+                padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   mainAxisSize: MainAxisSize.max,

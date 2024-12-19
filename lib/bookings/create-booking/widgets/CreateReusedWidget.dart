@@ -216,7 +216,7 @@ class CreateReusedWidget {
     );
   }
 
-  static Widget bookingDescriptionWidget(context) {
+  static Widget bookingDescriptionWidget(context, isWeb) {
     CreateBookingController createBookingController = Get.find();
 
     return Container(
@@ -232,9 +232,9 @@ class CreateReusedWidget {
       width: double.infinity,
       child: TextFormField(
           controller: createBookingController.descriptionController.value,
-          maxLines: 10,
-          minLines: 6,
-          maxLength: 400,
+          maxLines: 14,
+          minLines: isWeb ? 5 : 9,
+          maxLength: 500,
           keyboardType: TextInputType.text,
           autofocus: false,
           onFieldSubmitted: (value) {
@@ -333,7 +333,6 @@ class CreateReusedWidget {
                       }
                     }
 
-                    // For in between hours and only chose the current day selected
                     busyHoursList = busyHoursList
                         .where((element) =>
                             element.day ==

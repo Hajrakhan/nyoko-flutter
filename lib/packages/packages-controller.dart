@@ -5,6 +5,7 @@ import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
+import 'package:nyoko/Utils/functions/parse_error.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/locations.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
@@ -51,8 +52,6 @@ class PackagesController extends GetxController {
   Rx<int> locationIds = (-1).obs;
   RxList portfolioIds = [].obs;
   RxList localportfolioIds = [].obs;
-
-  // RxList imageIds = [].obs;
   RxList<PortfolioModel> imagesFromGallery = <PortfolioModel>[].obs;
 
   Rx<FindAutocompletePredictionsResponse> predictions =
@@ -61,11 +60,9 @@ class PackagesController extends GetxController {
   PortfolioController portfolioController = Get.find();
   @override
   void onInit() {
-    // TODO: implement onInit
     getPackages();
     profileController.getMyCurrency();
     getAllCatagories();
-
     super.onInit();
   }
 
@@ -88,10 +85,6 @@ class PackagesController extends GetxController {
                   // Navigator.pop(context)
                 }
             });
-  }
-
-  getLocations(index) {
-    return location;
   }
 
   resetControllers() {
@@ -148,11 +141,12 @@ class PackagesController extends GetxController {
     descriptionController.value.text =
         '${packages[index].bookingItem?.description}'.capitalize ?? '';
     selectedImagePath.value = packages[index].bookingItem?.coverImage ?? "";
-    localportfolioIds = portfolioIds;
+    localportfolioIds.value = [...portfolioIds];
 
     await getAllCatagories();
     selectedCategory = catagories
-        .where((element) => element.id == packages[index].catagory!.id)
+        .where((element) =>
+            element.id == packages[index].bookingItem!.catagory!.id)
         .first
         .obs;
     location.value = Location(
@@ -180,90 +174,80 @@ class PackagesController extends GetxController {
   }
 
   updatePackage(context, index, {bool pop = true}) async {
-    if (selectedImagePath.value == "") {
-      error.value = "Please select a cover image";
-      isError.value = true;
-    } else if (portfolioIds.isEmpty) {
-      error.value = "Please attach portfolio images";
-      isError.value = true;
-    } else if (formKey.currentState!.validate()) {
-      error.value = "";
-      isError.value = false;
-      EasyLoading.show(
-        status: 'Updating package...',
-      );
-      durationController.value.text.isEmpty
-          ? durationController.value.text = '60'
-          : durationController.value.text;
-      bookingItemToBeUpdated = UpdateBookingItem(
-        portfolioImages: portfolioIds,
-        id: packages[index].bookingItem!.id ?? 0,
-        name: titleController.value.text,
-        description: descriptionController.value.text,
-        time: int.parse(durationController.value.text),
-        catagoryId: selectedCategory!.value.id,
-        price: priceController.value.text,
-        coverImage: selectedImagePath.value,
-        photos: photoController.value.text,
-      );
-      Map bookingItem;
-      bookingItem = bookingItemToBeUpdated.toMap();
-
-      if (bookingItemToBeUpdated.coverImage!.startsWith('http')) {
-        bookingItem.removeWhere((key, value) => key == 'cover_image');
-      }
-
-      int status;
-      if (kIsWeb && file != null) {
-        Uint8List bytes = await file!.readAsBytes();
-        status = await Bookings().updateBookingItem(bookingItem, bytes);
+    try {
+      if (selectedImagePath.value == "") {
+        throw Exception("Please select a cover image.");
+      } else if (portfolioIds.isEmpty) {
+        throw Exception("Please attach portfolio images.");
+      } else if (selectedCategory == null) {
+        throw Exception("Please select a category.");
+      } else if (locationIds.value == -1) {
+        throw Exception("Please add a location.");
+      } else if (!formKey.currentState!.validate()) {
+        throw Exception(
+            "Please ensure you fill in all mandatory details correctly and try again.");
       } else {
-        status = await Bookings().updateBookingItem(bookingItem, null);
-      }
-
-      if (status == 200) {
-        await getPackages();
-        isLoading.value = false;
+        error.value = "";
         isError.value = false;
-        error.value = 'Package updated successfully';
-        Future.delayed(const Duration(seconds: 3), () {
-          error.value = "";
-          isError.value = false;
-        });
-        if (pop == true) {
-          profileController.getFullProfile();
+        EasyLoading.show(
+          status: 'Updating package',
+        );
+        durationController.value.text.isEmpty
+            ? durationController.value.text = '60'
+            : durationController.value.text;
+        bookingItemToBeUpdated = UpdateBookingItem(
+          portfolioImages: portfolioIds,
+          id: packages[index].bookingItem!.id ?? 0,
+          name: titleController.value.text,
+          description: descriptionController.value.text,
+          time: int.parse(durationController.value.text),
+          catagoryId: selectedCategory!.value.id,
+          price: priceController.value.text,
+          coverImage: selectedImagePath.value,
+          photos: photoController.value.text,
+        );
+        Map bookingItem;
+        bookingItem = bookingItemToBeUpdated.toMap();
 
-          EasyLoading.dismiss();
-          Navigator.of(context).pop();
-          Navigator.of(context).pop();
+        if (bookingItemToBeUpdated.coverImage!.startsWith('http')) {
+          bookingItem.removeWhere((key, value) => key == 'cover_image');
         }
-        return true;
+
+        int status;
+        if (kIsWeb && file != null) {
+          Uint8List bytes = await file!.readAsBytes();
+          status = await Bookings().updateBookingItem(bookingItem, bytes);
+        } else {
+          status = await Bookings().updateBookingItem(bookingItem, null);
+        }
+
+        if (status == 200) {
+          await getPackages();
+          isLoading.value = false;
+          isError.value = false;
+          error.value = 'Package updated successfully';
+          Future.delayed(const Duration(seconds: 3), () {
+            error.value = "";
+            isError.value = false;
+          });
+          if (pop == true) {
+            profileController.getFullProfile();
+            EasyLoading.dismiss();
+            Navigator.of(context).pop();
+            Navigator.of(context).pop();
+          }
+          return true;
+        }
       }
+    } catch (e) {
+      // Handle errors gracefully
       EasyLoading.dismiss();
-
-      if (status == 400) {
-        EasyLoading.dismiss();
-        isLoading.value = false;
-        return false;
-      }
-      if (status == 403) {
-        isLoading.value = false;
-        isError.value = true;
-        error.value = 'You are not authorized to edit this package';
-        return false;
-      }
-
-      //too many requests
-      if (status == 429) {
-        isLoading.value = false;
-        isError.value = true;
-        error.value = 'You Exceeded the limit of 4 packages on your account';
-        return false;
-      }
-    } else {
-      error.value =
-          "Please ensure you fill in all mandatory details correctly and try again";
+      String errorMessage = parseError(e);
+      error.value = errorMessage;
       isError.value = true;
+      debugPrint("Error in editing: $errorMessage");
+    } finally {
+      EasyLoading.dismiss();
     }
   }
 
@@ -353,19 +337,19 @@ class PackagesController extends GetxController {
   }
 
   createPackage(context, {bool? pop = true}) async {
-    if (selectedImagePath.value == "") {
-      error.value = "Please select a cover image";
-      isError.value = true;
-    } else if (portfolioIds.isEmpty) {
-      error.value = "Please attach portfolio images";
-      isError.value = true;
-    } else if (selectedCategory == null) {
-      error.value = "Please select a category";
-      isError.value = true;
-    } else if (formKey.currentState!.validate()) {
-      if (locationIds.value == -1) {
-        error.value = "Please add a location";
-        isError.value = true;
+    try {
+      // Input validation
+      if (selectedImagePath.value == "") {
+        throw Exception("Please select a cover image.");
+      } else if (portfolioIds.isEmpty) {
+        throw Exception("Please attach portfolio images.");
+      } else if (selectedCategory == null) {
+        throw Exception("Please select a category.");
+      } else if (locationIds.value == -1) {
+        throw Exception("Please add a location.");
+      } else if (!formKey.currentState!.validate()) {
+        throw Exception(
+            "Please ensure you fill in all mandatory details correctly and try again.");
       } else {
         isError.value = false;
         error.value = "";
@@ -405,35 +389,20 @@ class PackagesController extends GetxController {
             EasyLoading.dismiss();
             Navigator.of(context).pop();
           }
+          EasyLoading.dismiss();
+
           return true;
         }
-        EasyLoading.dismiss();
-        if (status == 400) {
-          error.value = 'Try again later';
-          isError.value = true;
-          return false;
-        }
-        if (status == 403) {
-          error.value = 'Unauthorized';
-          isError.value = true;
-          return false;
-        }
-        if (status == 500) {
-          error.value = 'Server error';
-          isError.value = true;
-          return false;
-        }
-        //too many requests
-        if (status == 429) {
-          EasyLoading.showError(
-              'You Exceeded the limit of 4 packages on your account');
-          return false;
-        }
       }
-    } else {
-      error.value =
-          "Please ensure you fill in all mandatory details correctly and try again";
+    } catch (e) {
+      // Handle errors gracefully
+      EasyLoading.dismiss();
+      String errorMessage = parseError(e);
+      error.value = errorMessage;
       isError.value = true;
+      debugPrint("Error in createPackage: $errorMessage");
+    } finally {
+      EasyLoading.dismiss();
     }
   }
 
@@ -450,7 +419,7 @@ class PackagesController extends GetxController {
       ).then((value) {
         if (value != null) {
           if (value.isNotEmpty) {
-            int allowedNo = 20 - portfolioIds.length;
+            int allowedNo = 30 - localportfolioIds.length;
             if (value.length > allowedNo) {
               value = value.take(allowedNo).toList();
             }
@@ -464,9 +433,6 @@ class PackagesController extends GetxController {
                       localportfolioIds.add(value.id)
                     });
               }
-            } else {
-              showSnackBar(
-                  "You can't attach more than 20 Images", false, context);
             }
           }
         }

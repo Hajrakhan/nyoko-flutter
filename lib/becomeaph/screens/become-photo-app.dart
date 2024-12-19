@@ -820,7 +820,7 @@ class _BecomePhotographerScreenState
                                   ),
                                   child: const Center(
                                     child: Text(
-                                      'You can upload only 10 photos on your portfolio.',
+                                      'You can upload only 30 photos on your portfolio.',
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
                                         color: ColorConsts.kBodyTextColor,

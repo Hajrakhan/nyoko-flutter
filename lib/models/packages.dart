@@ -10,22 +10,20 @@ class PackageModel {
   PackageModel({
     this.bookingItem,
     this.location,
-    this.catagory,
   });
 
   BookingItem? bookingItem;
   List<Location>? location;
-  BookingCatagory? catagory;
   factory PackageModel.fromJson(String str) =>
       PackageModel.fromMap(json.decode(str));
 
   String toJson() => json.encode(toMap());
 
   factory PackageModel.fromMap(Map<String, dynamic> json) => PackageModel(
-      bookingItem: BookingItem.fromMap(json["booking_item"]),
-      location:
-          List<Location>.from(json["location"].map((x) => Location.fromMap(x))),
-      catagory: json["catagory"]);
+        bookingItem: BookingItem.fromMap(json["booking_item"]),
+        location: List<Location>.from(
+            json["location"].map((x) => Location.fromMap(x))),
+      );
 
   Map<String, dynamic> toMap() => {
         "booking_item": bookingItem?.toMap(),
@@ -45,6 +43,7 @@ class BookingItem {
       this.photos,
       this.description,
       this.coverImage,
+      this.catagory,
       this.portfolioImages});
 
   int? id;
@@ -57,6 +56,8 @@ class BookingItem {
   String? photos;
   String? description;
   String? coverImage;
+  BookingCatagory? catagory;
+
   List<PortfolioModel>? portfolioImages;
 
   factory BookingItem.fromJson(String str) =>
@@ -69,6 +70,7 @@ class BookingItem {
       name: json["name"],
       catagoryId: json["catagory_id"],
       photographerId: json["photographer_id"],
+      catagory: BookingCatagory.fromMap(json['catagory']),
       price: json["price"],
       time: json["time"],
       priceindigit: json["priceindigit"].toString(),
