@@ -389,7 +389,7 @@ class SignupScreen extends StatelessWidget {
                                   style: AppStyles.linkStyle(),
                                   recognizer: TapGestureRecognizer()
                                     ..onTap = () {
-                                      GoRouter.of(context).go(
+                                      GoRouter.of(context).push(
                                           '/${AppRoutes.termsAndConditions}');
                                     }),
                               const TextSpan(
@@ -399,7 +399,7 @@ class SignupScreen extends StatelessWidget {
                                   style: AppStyles.linkStyle(),
                                   recognizer: TapGestureRecognizer()
                                     ..onTap = () {
-                                      GoRouter.of(context).go(
+                                      GoRouter.of(context).push(
                                           '/${AppRoutes.privacyPolicyScreen}');
                                     }),
                               const TextSpan(
