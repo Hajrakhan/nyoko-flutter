@@ -174,7 +174,6 @@ class ProfileController extends GetxController {
       String errorMessage = parseError(e);
       error.value = errorMessage;
       isError.value = true;
-      debugPrint("Error in createPackage: $errorMessage");
     } finally {
       EasyLoading.dismiss();
     }
