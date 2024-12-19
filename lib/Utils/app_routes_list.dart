@@ -219,10 +219,10 @@ class AppRouteList {
   privacyPolicyScreen(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.privacyPolicyScreen,
       parentNavigatorKey: _shellNavigatorKey,
-      redirect: (context, state) {
-        bool? isLoggedIn = Get.find<AuthController>().isLoggedIn;
+      // redirect: (context, state) {
+      //   bool? isLoggedIn = Get.find<AuthController>().isLoggedIn;
 
-        return isLoggedIn == true ? null : AppRoutes.privacyPolicyScreen;
-      },
+      //   return isLoggedIn == true ? null : AppRoutes.privacyPolicyScreen;
+      // },
       builder: (_, __) => PrivacyPolicy());
 }
