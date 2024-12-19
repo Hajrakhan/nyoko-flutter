@@ -16,12 +16,9 @@ import 'package:nyoko/splash/auth_controller.dart';
 class DashboardScreenApp extends StatelessWidget {
   DashboardScreenApp({super.key});
 
-  DashboardController dashboardCOntroller = Get.put(DashboardController());
-  PhotoshootController photoshootController = Get.put(PhotoshootController());
   @override
   Widget build(BuildContext context) {
-    dashboardCOntroller.getDashboardData();
-    photoshootController.getBookingsBe();
+    PhotoshootController photoshootController = Get.find();
     return Scaffold(
         body: SingleChildScrollView(
             child: Obx(() => Container(

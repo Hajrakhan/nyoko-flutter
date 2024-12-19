@@ -21,20 +21,11 @@ class DashboardWebScreen extends StatefulWidget {
 }
 
 class _DashboardWebScreenState extends State<DashboardWebScreen> {
-  DashboardController dashboardCOntroller = Get.put(DashboardController());
+  DashboardController dashboardCOntroller = Get.find();
 
   final yourScrollController = ScrollController();
 
   PhotoshootController photoshootController = Get.find();
-
-  @override
-  void didChangeDependencies() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      dashboardCOntroller.getDashboardData();
-    });
-
-    super.didChangeDependencies();
-  }
 
   @override
   Widget build(BuildContext context) {

@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/dashboard/screens/dashboard/dashboard-web.dart';
 import 'package:nyoko/dashboard/screens/dashboard/dashbaord-app.dart';
 
@@ -7,6 +10,11 @@ class DashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    DashboardController dashboardCOntroller = Get.put(DashboardController());
+    PhotoshootController photoshootController = Get.put(PhotoshootController());
+    dashboardCOntroller.getDashboardData();
+    photoshootController.getBookingsBe();
+
     print("dashboard");
     return LayoutBuilder(builder: (context, constraints) {
       if (constraints.maxWidth > 600) {

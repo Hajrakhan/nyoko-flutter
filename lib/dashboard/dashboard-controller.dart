@@ -36,11 +36,4 @@ class DashboardController extends GetxController {
     checklist = ChecklistModel.fromMap(response);
     isLoading.value = false;
   }
-
-  void oninit() {
-    // getTop10();
-
-    getDashboardData();
-    super.onInit();
-  }
 }
