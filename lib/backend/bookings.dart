@@ -81,10 +81,14 @@ class Bookings {
 
       final response = await ApiWrapper.put('/booking/',
           body: booking, isauthenticated: true);
-      return response.statusCode;
+      if (response.statusCode == 200) {
+        return response.statusCode;
+      } else {
+        throw Exception(response.body);
+      }
     } catch (e) {
       debugPrint(e.toString());
-      throw Exception(e);
+      rethrow;
     }
   }
 

@@ -64,14 +64,15 @@ class BookingDetailWidgets {
               : InkWell(
                   onTap: () {
                     // if (isWeb!) {
+                    String bookingId = encodeBookingId(
+                        bookingDetailController.bookingId.toString());
                     final currentPath = GoRouter.of(context)
                         .routerDelegate
                         .currentConfiguration
                         .fullPath
-                        .replaceFirst(':id',
-                            bookingDetailController.bookingId.toString());
+                        .replaceFirst(':id', bookingId);
                     GoRouter.of(context).go(
-                        '${currentPath}/${AppRoutes.photographerProfileScreen}/${encodeBookingId(bookingDetailController.userId.toString())}',
+                        '${currentPath}/${AppRoutes.photographerProfileScreen}/${encodeBookingId(bookingDetailController.userId!.toString())}',
                         extra: {"fromChat": true});
 //                     } else {
 //                       final currentPath = GoRouter.of(context)

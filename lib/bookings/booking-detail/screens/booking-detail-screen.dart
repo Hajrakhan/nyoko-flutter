@@ -13,11 +13,7 @@ import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
-import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
-import 'package:nyoko/models/prediction.dart';
-import 'package:provider/provider.dart';
 import '../../../../Utils/consts/alignment_consts.dart';
 
 class ViewBookingDetailScreen extends StatelessWidget {
@@ -29,8 +25,6 @@ class ViewBookingDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    PhotovaultController photovaultController = Get.put(PhotovaultController());
-
     BookingDetailController bookingDetailController =
         Get.put(BookingDetailController());
 

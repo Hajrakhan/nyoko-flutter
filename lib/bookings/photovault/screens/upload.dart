@@ -143,11 +143,8 @@ class UploadManagerScreen extends StatelessWidget {
                     children: [
                       getError(),
                       Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 30),
+                        padding: const EdgeInsets.only(top: 10, bottom: 20),
                         child: totalImages(),
-                      ),
-                      const SizedBox(
-                        height: 30,
                       ),
                       imagesGridView(false),
                     ],

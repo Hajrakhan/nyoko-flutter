@@ -23,8 +23,6 @@ class PhotovaultController extends GetxController {
   DeliverableModel? folderName;
   Rx<String> link = "".obs;
   RxBool isLoading = false.obs;
-  String downloadImage =
-      "https://ucee38c67402d5c0a083fdeba4a7.dl.dropboxusercontent.com/cd/0/inline/CUvOhRo1IvD6-JXXsjsR0nMYEDdo7KSLAnqtnNPZAgOsJLaCTZsyXHaSRfz69T9BGLLovKRwThgDoNGam6xyK_KPKKWnmtuVLTzWB2SZ9jUB5kLmbkG7v2mfnSQj0J0CUmPHwN5vB1iGanePcXDfAH_F/file#";
   FileManagerController filerManagerController =
       Get.put(FileManagerController());
 

@@ -19,8 +19,8 @@ class addReviewScreen extends StatelessWidget {
   addReviewScreen({super.key});
   BookingDetailController bookingDetailController = Get.find();
   PhotoshootController photoshootController = Get.find();
-
   ReviewsController reviewsController = Get.put(ReviewsController());
+
   @override
   Widget build(BuildContext context) {
     return AuthController().isVerifiedPhotographer
@@ -33,6 +33,7 @@ class addReviewScreen extends StatelessWidget {
   }
 
   Widget reviewSectionUser(String currentStatus, bookingId, photographerId) {
+    ReviewsController reviewsController = Get.find();
     return FutureBuilder(
       future: reviewsController.fetchReviewsByBookingId(bookingId),
       builder: (context, snapshot) {
@@ -68,7 +69,6 @@ class addReviewScreen extends StatelessWidget {
               ],
             );
           } else {
-            //if review is empty then show add review
             return addRatingForm(
                 isForPhotographer: false,
                 bookingId: bookingId,
@@ -82,6 +82,8 @@ class addReviewScreen extends StatelessWidget {
   }
 
   Widget reviewSectionPhotographer(String currentStatus, bookingId) {
+    ReviewsController reviewsController = Get.find();
+
     if (bookingDetailController.selectedBooking!.value.bookingStatus!.name ==
             'Completed' &&
         bookingDetailController.selectedBooking!.value.dispute == false) {

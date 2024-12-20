@@ -7,6 +7,7 @@ import 'package:nyoko/backend/raiting.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/common.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
@@ -35,8 +36,9 @@ class BookingDetailController extends GetxController {
 
   setSelectedBooking(BookingModel booking) {
     selectedBooking = booking.obs;
-    if (userActionStatuses.contains(bookingStatus) ||
-        photographerActionStatuses.contains(bookingStatus)) {
+    List statuses = ['Delivered', 'Completed', 'Confirmed'];
+    if (statuses.contains(bookingStatus)) {
+      try {} catch (e) {}
       photovaultController.getDeliverables(booking.id);
     }
   }
@@ -134,21 +136,7 @@ class BookingDetailController extends GetxController {
         photovaultController.getDeliverables(selectedBooking!.value.id);
       }
       selectedBooking!.value.bookingStatus!.name = status;
-      // PhotoshootController photoshootController = Get.find();
-
-      //     photoshootController.bookings
-      //         .firstWhere((element) => element.id == selectedBooking!.value.id!)
-      //         .bookingStatus!
-      //         .name = status;
-      //     selectedBooking!.refresh();
-
-      //     photoshootController.getPendingBookingsAndSet();
-      //     photoshootController.getPastBookingsAndSet();
-      //     photoshootController.getCancelledBookingsAndSet();
-
-      //     photoshootController.pastBookings.refresh;
-      //     photoshootController.cancelledBookings.refresh;
-      //     photoshootController.pendingBookings.refresh;
+      selectedBooking!.refresh();
     }
     return response;
   }

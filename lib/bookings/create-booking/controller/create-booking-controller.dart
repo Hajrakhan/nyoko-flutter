@@ -198,32 +198,44 @@ class CreateBookingController extends GetxController {
 
   cancelARevision(messageId, context, index) async {
     MessagingController chatController = Get.find();
+    try {
+      int status = await Bookings().updateRevisionStatus(messageId, "rejected");
+      if (status == 200) {
+        chatController.messagesPagingController.value.itemList![index].type =
+            "revision_rejected";
+        chatController.messagesPagingController.refresh();
 
-    int status = await Bookings().updateRevisionStatus(messageId, "rejected");
-    if (status == 200) {
-      chatController.messagesPagingController.value.itemList![index].type =
-          "revision_rejected";
-      chatController.messagesPagingController.refresh();
-
-      showSnackBar("Revision request cancelled", true, context);
-    } else {
-      showSnackBar("This booking has already been revised", false, context);
+        showSnackBar("Revision request cancelled", true, context);
+      }
+    } catch (e) {
+      EasyLoading.dismiss();
+      String errorMessage = parseError(e);
+      showSnackBar(errorMessage, false, context);
+    } finally {
+      EasyLoading.dismiss();
     }
   }
 
   acceptARevison(messageId, model, context, index) async {
-    MessagingController chatController = Get.find();
-    chatController.messagesPagingController.value.itemList![index].type =
-        "revision_accepted";
+    try {
+      MessagingController chatController = Get.find();
+      chatController.messagesPagingController.value.itemList![index].type =
+          "revision_accepted";
 
-    int status = await Bookings().revisePackage(model.toMap());
-    EasyLoading.dismiss();
+      int status = await Bookings().revisePackage(model.toMap());
+      EasyLoading.dismiss();
 
-    if (status == 200) {
-      int status = await Bookings().updateRevisionStatus(messageId, "accepted");
-      showSnackBar("Booking revision accepted", true, context);
-    } else {
-      showSnackBar("This booking has already been revised", false, context);
+      if (status == 200) {
+        int status =
+            await Bookings().updateRevisionStatus(messageId, "accepted");
+        showSnackBar("Booking revision accepted", true, context);
+      }
+    } catch (e) {
+      EasyLoading.dismiss();
+      String errorMessage = parseError(e);
+      showSnackBar(errorMessage, false, context);
+    } finally {
+      EasyLoading.dismiss();
     }
   }
 

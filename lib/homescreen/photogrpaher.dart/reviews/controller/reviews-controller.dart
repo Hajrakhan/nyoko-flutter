@@ -18,16 +18,6 @@ class ReviewsController extends GetxController {
     return _reviewsByUserId.value;
   }
 
-  //refresh reviews
-
-  void addReview(Review review) {
-    reviews.add(review);
-  }
-
-  void removeReview(int id) {
-    reviews.removeWhere((element) => element.id == id);
-  }
-
   Future fetchReviewsCountandAvrage() async {
     LocalStorage storage = LocalStorage('nyoko');
     int id = storage.getItem('id');
@@ -49,12 +39,6 @@ class ReviewsController extends GetxController {
             });
 
     return _reviewsByUserId.value;
-  }
-
-  // send review
-  Future<int> sendReview(CreateReview review) async {
-    int status = 0;
-    return status;
   }
 
   //booking reviews
