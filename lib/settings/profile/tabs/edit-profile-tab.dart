@@ -29,358 +29,353 @@ class EditProfile extends StatelessWidget {
     ProfileController profileController = Get.find();
 
     return GestureDetector(
-        onTap: (() => FocusScope.of(context).unfocus()),
+        // onTap: (() => FocusScope.of(context).unfocus()),
         child: SingleChildScrollView(
-          reverse: true,
-          controller: _scrollController,
-          physics: const AlwaysScrollableScrollPhysics(),
-          child: Obx(() => Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
+      reverse: true,
+      controller: _scrollController,
+      physics: const AlwaysScrollableScrollPhysics(),
+      child: Obx(() => Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(
+                height: 30,
+              ),
+              profileController.error.value != ""
+                  ? Container(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: InfoWidget(
+                        content: profileController.error.value,
+                        type: profileController.isError.value == true
+                            ? AppString.error
+                            : AppString.success,
+                      ),
+                    )
+                  : const SizedBox.shrink(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const SizedBox(
-                    height: 30,
-                  ),
-                  profileController.error.value != ""
-                      ? Container(
-                          padding: const EdgeInsets.only(bottom: 10),
-                          child: InfoWidget(
-                            content: profileController.error.value,
-                            type: profileController.isError.value == true
-                                ? AppString.error
-                                : AppString.success,
-                          ),
-                        )
-                      : const SizedBox.shrink(),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      textfieldHeading('Profile Photo', true),
-                      TextButton(
-                        onPressed: () => profileController.uploadProfileImage(
-                          context,
-                        ),
-                        child: const Text(
-                          'Edit Photo',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 14,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  profileController.profile.value.profileImage == null ||
-                          profileController.profile.value.profileImage == ''
-                      ? defaultUserIcon(size: 50)
-                      : ProfileWidgets().profilePic(
-                          url: profileController.profile.value.profileImage ??
-                              '',
-                        ),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      textfieldHeading('Cover Photo', true),
-                      TextButton(
-                        onPressed: () => profileController.uploadCoverPhoto(
-                          context,
-                        ),
-                        child: const Text(
-                          'Edit Photo',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 14,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  ProfileWidgets().coverPic(
-                      url: profileController.profile.value.coverImage ?? ''),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
+                  textfieldHeading('Profile Photo', true),
+                  TextButton(
+                    onPressed: () => profileController.uploadProfileImage(
+                      context,
                     ),
-                    child: Form(
-                      key: profileController.formKey,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          inputField(
-                              context: context,
-                              title: "First Name",
-                              showCounter: true,
-                              controller: profileController.firstName,
-                              inputType: TextInputType.name,
-                              maxLength: 30,
-                              obscureText: false,
-                              validator: Validators.validateFirstName,
-                              required: true),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          inputField(
-                              context: context,
-                              title: "Last Name",
-                              controller: profileController.lastName,
-                              showCounter: true,
-                              maxLength: 30,
-                              inputType: TextInputType.name,
-                              obscureText: false,
-                              validator: Validators.validateLastName,
-                              required: true),
-
-                          const SizedBox(height: 12),
-                          DropdownButtonFormField(
-                            isExpanded: true,
-                            dropdownColor: ColorConsts.kCardsColor,
-                            value: profileController.gender.value == ""
-                                ? null
-                                : profileController.gender.value,
-                            menuMaxHeight: 300,
-                            alignment: Alignment.centerLeft,
-                            decoration: InputDecoration(
-                              label: const Text(
-                                "Gender",
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w400,
-                                  color: ColorConsts.kBodyTextColor,
-                                ),
-                              ),
-                              focusedBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(
-                                    AlignmentConstants.borderRadius),
-                                borderSide: const BorderSide(
-                                  color: ColorConsts.kInputFieldColor,
-                                ),
-                              ),
-                              enabledBorder: OutlineInputBorder(
-                                borderSide: const BorderSide(
-                                    color: ColorConsts.kCardsColor, width: 2),
-                                borderRadius: BorderRadius.circular(
-                                    AlignmentConstants.borderRadius),
-                              ),
-                              contentPadding: const EdgeInsets.symmetric(
-                                  vertical: 10, horizontal: 20),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(
-                                    AlignmentConstants.borderRadius),
-                              ),
-                              filled: true,
-                              fillColor: ColorConsts.kCardsColor,
-                            ),
-                            borderRadius: BorderRadius.circular(6),
-                            iconSize: 30,
-                            iconEnabledColor: ColorConsts.kBodyTextColor,
-                            hint: const Text(
-                              'Gender',
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w400,
-                                color: ColorConsts.kBodyTextColor,
-                              ),
-                            ),
-                            items: profileController.genderOptions
-                                .map((e) => DropdownMenuItem(
-                                      value: e,
-                                      child: Text(
-                                        e,
-                                        style: const TextStyle(
-                                          fontSize: 15,
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                    ))
-                                .toList(),
-                            onChanged: (value) {
-                              profileController.gender.value = (value!);
-                            },
-                          ),
-
-                          const SizedBox(
-                            height: 20,
-                          ),
-                          //home town
-                          inputField(
-                              context: context,
-                              showCounter: true,
-                              title: 'Home Address',
-                              controller: profileController.homeAdress,
-                              maxLength: 100,
-                              inputType: TextInputType.text,
-                              obscureText: false,
-                              validator: Validators.addressValidation,
-                              required: true),
-                          const SizedBox(
-                            height: 15,
-                          ),
-
-                          //dob
-                          GestureDetector(
-                            onTap: () async {
-                              final DateTime? picked = await showDatePicker(
-                                errorInvalidText: "Age must be greater then 18",
-                                builder: (context, child) {
-                                  return Theme(
-                                      data: Theme.of(context).copyWith(
-                                          colorScheme: Theme.of(context)
-                                              .colorScheme
-                                              .copyWith(
-                                                  onSurface: ColorConsts
-                                                      .kHeadingsAndLogosColor)), //change to your desired color
-                                      child: child!);
-                                },
-                                initialEntryMode: DatePickerEntryMode.input,
-                                context: context,
-                                locale: const Locale('en', 'IN'),
-                                initialDate:
-                                    profileController.initialValue.value,
-                                firstDate: DateTime(1920, 1),
-                                lastDate: profileController.initialValue.value,
-                              );
-                              if (picked != null) {
-                                profileController.dobController.value.text =
-                                    '${picked.day} ${monthName(picked.month)} ${picked.year}';
-
-                                profileController.selectedDate = picked;
-                              }
-                            },
-                            child: inputField(
-                                context: context,
-                                title: "Date of Birth",
-                                controller:
-                                    profileController.dobController.value,
-                                inputType: TextInputType.datetime,
-                                obscureText: false,
-                                validator: Validators.dobValidation,
-                                enabled: false,
-                                required: false),
-                          ),
-
-                          const SizedBox(
-                            height: 20,
-                          ),
-                          //phone
-                          inputField(
-                              context: context,
-                              title: "Phone Number",
-                              maxLength: 15,
-                              controller: profileController.phoneController,
-                              inputType: TextInputType.phone,
-                              obscureText: false,
-                              validator: Validators.phoneValidation,
-                              required: false),
-                          const SizedBox(
-                            height: 20,
-                          ),
-
-                          inputField(
-                              context: context,
-                              title: "Preferred Languages",
-                              controller: profileController.languageController,
-                              inputType: TextInputType.text,
-                              obscureText: false,
-                              validator: Validators.languageValidation,
-                              required: false),
-                          const SizedBox(
-                            height: 20,
-                          ),
-                          inputField(
-                              title: "About You",
-                              showCounter: true,
-                              controller: profileController.bioController,
-                              context: context,
-                              maxLines: 3,
-                              minLines: 3,
-                              maxLength: 500,
-                              inputType: TextInputType.text,
-                              obscureText: false,
-                              required: true,
-                              validator: Validators.bioValidation),
-
-                          if (AuthController().isVerifiedPhotographer)
-                            Column(
-                              children: [
-                                const SizedBox(
-                                  height: 20,
-                                ),
-                                inputField(
-                                    context: context,
-                                    title: "Camera",
-                                    controller:
-                                        profileController.cameraController,
-                                    inputType: TextInputType.text,
-                                    maxLength: 30,
-                                    obscureText: false,
-                                    validator: Validators.cameraValidation,
-                                    required: false),
-                                inputField(
-                                    context: context,
-                                    title: "Other Equipment",
-                                    controller: profileController
-                                        .otherEquipmentController,
-                                    inputType: TextInputType.text,
-                                    maxLength: 30,
-                                    obscureText: false,
-                                    validator: Validators.cameraValidation,
-                                    required: false),
-                              ],
-                            ),
-                          const SizedBox(
-                            height: 20,
-                          ),
-                          SizedBox(
-                            width: double.infinity,
-                            height: 46,
-                            child: ElevatedButton(
-                              onPressed: () async {
-                                _scrollToTop();
-                                bool temp = await profileController
-                                    .editProfile(context);
-                                if (temp == true) {
-                                  onPressed!();
-                                }
-                              },
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor:
-                                    ColorConsts.kPrimaryButtonColor,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(
-                                      AlignmentConstants.borderRadius),
-                                ),
-                              ),
-                              child: const Text(
-                                'Submit',
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  color: ColorConsts.blackColor,
-                                  fontWeight: FontWeight.w800,
-                                  fontFamily: kFontFamily,
-                                ),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(
-                            height: 50,
-                          )
-                        ],
+                    child: const Text(
+                      'Edit Photo',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 14,
                       ),
                     ),
                   ),
                 ],
-              )),
-        ));
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              profileController.profile.value.profileImage == null ||
+                      profileController.profile.value.profileImage == ''
+                  ? defaultUserIcon(size: 50)
+                  : ProfileWidgets().profilePic(
+                      url: profileController.profile.value.profileImage ?? '',
+                    ),
+              const SizedBox(
+                height: 20,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  textfieldHeading('Cover Photo', true),
+                  TextButton(
+                    onPressed: () => profileController.uploadCoverPhoto(
+                      context,
+                    ),
+                    child: const Text(
+                      'Edit Photo',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 14,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              ProfileWidgets().coverPic(
+                  url: profileController.profile.value.coverImage ?? ''),
+              const SizedBox(
+                height: 20,
+              ),
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Form(
+                  key: profileController.formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      inputField(
+                          context: context,
+                          title: "First Name",
+                          showCounter: true,
+                          controller: profileController.firstName,
+                          inputType: TextInputType.name,
+                          maxLength: 30,
+                          obscureText: false,
+                          validator: Validators.validateFirstName,
+                          required: true),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      inputField(
+                          context: context,
+                          title: "Last Name",
+                          controller: profileController.lastName,
+                          showCounter: true,
+                          maxLength: 30,
+                          inputType: TextInputType.name,
+                          obscureText: false,
+                          validator: Validators.validateLastName,
+                          required: true),
+
+                      const SizedBox(height: 12),
+                      DropdownButtonFormField(
+                        isExpanded: true,
+                        dropdownColor: ColorConsts.kCardsColor,
+                        value: profileController.gender.value == ""
+                            ? null
+                            : profileController.gender.value,
+                        menuMaxHeight: 300,
+                        alignment: Alignment.centerLeft,
+                        decoration: InputDecoration(
+                          label: const Text(
+                            "Gender",
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
+                              color: ColorConsts.kBodyTextColor,
+                            ),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(
+                                AlignmentConstants.borderRadius),
+                            borderSide: const BorderSide(
+                              color: ColorConsts.kInputFieldColor,
+                            ),
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderSide: const BorderSide(
+                                color: ColorConsts.kCardsColor, width: 2),
+                            borderRadius: BorderRadius.circular(
+                                AlignmentConstants.borderRadius),
+                          ),
+                          contentPadding: const EdgeInsets.symmetric(
+                              vertical: 10, horizontal: 20),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(
+                                AlignmentConstants.borderRadius),
+                          ),
+                          filled: true,
+                          fillColor: ColorConsts.kCardsColor,
+                        ),
+                        borderRadius: BorderRadius.circular(6),
+                        iconSize: 30,
+                        iconEnabledColor: ColorConsts.kBodyTextColor,
+                        hint: const Text(
+                          'Gender',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
+                            color: ColorConsts.kBodyTextColor,
+                          ),
+                        ),
+                        items: profileController.genderOptions
+                            .map((e) => DropdownMenuItem(
+                                  value: e,
+                                  child: Text(
+                                    e,
+                                    style: const TextStyle(
+                                      fontSize: 15,
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ))
+                            .toList(),
+                        onChanged: (value) {
+                          profileController.gender.value = (value!);
+                        },
+                      ),
+
+                      const SizedBox(
+                        height: 20,
+                      ),
+                      //home town
+                      inputField(
+                          context: context,
+                          showCounter: true,
+                          title: 'Home Address',
+                          controller: profileController.homeAdress,
+                          maxLength: 100,
+                          inputType: TextInputType.text,
+                          obscureText: false,
+                          validator: Validators.addressValidation,
+                          required: true),
+                      const SizedBox(
+                        height: 15,
+                      ),
+
+                      //dob
+                      GestureDetector(
+                        onTap: () async {
+                          final DateTime? picked = await showDatePicker(
+                            errorInvalidText: "Age must be greater then 18",
+                            builder: (context, child) {
+                              return Theme(
+                                  data: Theme.of(context).copyWith(
+                                      colorScheme: Theme.of(context)
+                                          .colorScheme
+                                          .copyWith(
+                                              onSurface: ColorConsts
+                                                  .kHeadingsAndLogosColor)), //change to your desired color
+                                  child: child!);
+                            },
+                            initialEntryMode: DatePickerEntryMode.input,
+                            context: context,
+                            locale: const Locale('en', 'IN'),
+                            initialDate: profileController.initialValue.value,
+                            firstDate: DateTime(1920, 1),
+                            lastDate: profileController.initialValue.value,
+                          );
+                          if (picked != null) {
+                            profileController.dobController.value.text =
+                                '${picked.day} ${monthName(picked.month)} ${picked.year}';
+
+                            profileController.selectedDate = picked;
+                          }
+                        },
+                        child: inputField(
+                            context: context,
+                            title: "Date of Birth",
+                            controller: profileController.dobController.value,
+                            inputType: TextInputType.datetime,
+                            obscureText: false,
+                            validator: Validators.dobValidation,
+                            enabled: false,
+                            required: false),
+                      ),
+
+                      const SizedBox(
+                        height: 20,
+                      ),
+                      //phone
+                      inputField(
+                          context: context,
+                          title: "Phone Number",
+                          maxLength: 15,
+                          controller: profileController.phoneController,
+                          inputType: TextInputType.phone,
+                          obscureText: false,
+                          validator: Validators.phoneValidation,
+                          required: false),
+                      const SizedBox(
+                        height: 20,
+                      ),
+
+                      inputField(
+                          context: context,
+                          title: "Preferred Languages",
+                          controller: profileController.languageController,
+                          inputType: TextInputType.text,
+                          obscureText: false,
+                          validator: Validators.languageValidation,
+                          required: false),
+                      const SizedBox(
+                        height: 20,
+                      ),
+                      inputField(
+                          title: "About You",
+                          showCounter: true,
+                          controller: profileController.bioController,
+                          context: context,
+                          maxLines: 3,
+                          minLines: 3,
+                          maxLength: 500,
+                          inputType: TextInputType.text,
+                          obscureText: false,
+                          required: true,
+                          validator: Validators.bioValidation),
+
+                      if (AuthController().isVerifiedPhotographer)
+                        Column(
+                          children: [
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            inputField(
+                                context: context,
+                                title: "Camera",
+                                controller: profileController.cameraController,
+                                inputType: TextInputType.text,
+                                maxLength: 30,
+                                obscureText: false,
+                                validator: Validators.cameraValidation,
+                                required: false),
+                            inputField(
+                                context: context,
+                                title: "Other Equipment",
+                                controller:
+                                    profileController.otherEquipmentController,
+                                inputType: TextInputType.text,
+                                maxLength: 30,
+                                obscureText: false,
+                                validator: Validators.cameraValidation,
+                                required: false),
+                          ],
+                        ),
+                      const SizedBox(
+                        height: 20,
+                      ),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 46,
+                        child: ElevatedButton(
+                          onPressed: () async {
+                            _scrollToTop();
+                            bool temp =
+                                await profileController.editProfile(context);
+                            if (temp == true) {
+                              onPressed!();
+                            }
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: ColorConsts.kPrimaryButtonColor,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(
+                                  AlignmentConstants.borderRadius),
+                            ),
+                          ),
+                          child: const Text(
+                            'Submit',
+                            style: TextStyle(
+                              fontSize: 15,
+                              color: ColorConsts.blackColor,
+                              fontWeight: FontWeight.w800,
+                              fontFamily: kFontFamily,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(
+                        height: 50,
+                      )
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          )),
+    ));
   }
 
   void _scrollToTop() {

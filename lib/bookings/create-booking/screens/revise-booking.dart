@@ -172,7 +172,6 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
               )
             ]),
 
-          Text(createBookingController.error.value),
           createBookingController.error.value != ""
               ? Container(
                   padding:
@@ -221,6 +220,13 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
                             Obx(
                               () => GestureDetector(
                                 onTap: () => {
+                                  if (createBookingController
+                                      .startDateTime.value
+                                      .isBefore(DateTime.now()))
+                                    {
+                                      createBookingController
+                                          .startDateTime.value = DateTime.now()
+                                    },
                                   showDatePicker(
                                       context: context,
                                       initialDate: createBookingController

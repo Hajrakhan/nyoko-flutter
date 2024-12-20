@@ -1,8 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:nyoko/Utils/app_routes_list.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
@@ -19,6 +20,7 @@ import 'package:nyoko/bookings/view-bookings/screens/bookings_screen-app.dart';
 import 'package:nyoko/dashboard/screens/dashboard/dashboard.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
 import 'package:nyoko/homescreen/screens/home_screen.dart';
+import 'package:nyoko/homescreen/screens/homescreen-app.dart';
 import 'package:nyoko/notifications/screens/inbox/inbox-user/inbox_screen.dart';
 import 'package:nyoko/notifications/screens/notifications/notifications.dart';
 import 'package:nyoko/notifications/screens/inbox/inbox-photographer-app.dart';
@@ -58,14 +60,19 @@ import 'package:nyoko/splash/splash_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_username_screen.dart';
 import 'package:nyoko/auth/screens/forget_password_screen.dart';
+import 'package:internet_connection_checker/internet_connection_checker.dart';
 
-Future<bool> internetConnection() async {
-  bool result = await InternetConnectionChecker().hasConnection;
-  return result;
+Future<bool?> internetConnection() async {
+  try {
+    bool result = await InternetConnectionChecker.instance.hasConnection;
+    return result;
+  } catch (e) {
+    print('${e.toString()}');
+  }
 }
 
 void retryInternetConnection(BuildContext context) async {
-  bool result = await InternetConnectionChecker().hasConnection;
+  bool result = await InternetConnectionChecker.instance.hasConnection;
   if (result == true) {
     Navigator.push(
         context, MaterialPageRoute(builder: (context) => const SplashScreen()));
@@ -84,27 +91,8 @@ GoRouter appRoutes = GoRouter(
   routes: [
     GoRoute(
       path: AppRoutes.initialRoute,
-      pageBuilder: (context, GoRouterState state) => MaterialPage<void>(
-        key: state.pageKey,
-        child: FutureBuilder(
-          future: internetConnection(),
-          builder: (context, snapshot) {
-            if (snapshot.hasData && snapshot.data == true) {
-              return const SplashScreen();
-            } else {
-              if (snapshot.hasError) {
-                return const SplashScreen();
-              }
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return const SplashScreen();
-              }
-              return NoInternetPage(
-                onRetry: () => retryInternetConnection(context),
-              );
-            }
-          },
-        ),
-      ),
+      pageBuilder: (context, GoRouterState state) =>
+          MaterialPage<void>(key: state.pageKey, child: SplashScreen()),
       routes: [
         GoRoute(
             parentNavigatorKey: _rootNavigatorKey,
@@ -156,14 +144,15 @@ GoRouter appRoutes = GoRouter(
               ],
             ),
             GoRoute(
-                path: AppRoutes.photoshootsScreen,
-                parentNavigatorKey: _shellNavigatorKey,
-                pageBuilder: (context, state) {
-                  return NoTransitionPage(child: PhotoshootScreen());
-                },
-                routes: [
-                  AppRouteList().photoshootDetailScreen(_shellNavigatorKey)
-                ]),
+              path: AppRoutes.photoshootsScreen,
+              parentNavigatorKey: _shellNavigatorKey,
+              pageBuilder: (context, state) {
+                return NoTransitionPage(child: PhotoshootScreen());
+              },
+              routes: [
+                AppRouteList().photoshootDetailScreen(_shellNavigatorKey)
+              ],
+            ),
             GoRoute(
                 path: AppRoutes.calenderScreen,
                 parentNavigatorKey: _shellNavigatorKey,
@@ -211,6 +200,8 @@ GoRouter appRoutes = GoRouter(
                       ]),
                   AppRouteList().bookmarkedUsers(_shellNavigatorKey),
                   AppRouteList().becomPhotographer(_shellNavigatorKey),
+                  AppRouteList()
+                      .onBoardAsPhotographerScreen(_shellNavigatorKey),
                   AppRouteList().packagesScreen(_shellNavigatorKey),
                   AppRouteList().termsAndConditions(_shellNavigatorKey),
                   AppRouteList().sendinviteScreen(_shellNavigatorKey),
@@ -317,7 +308,7 @@ GoRouter webRoutes = GoRouter(
           GoRoute(
               path: AppRoutes.homeScreen,
               redirect: (context, state) => redirect(context),
-              builder: (_, __) => HomeScreen()),
+              builder: (_, __) => HomeScreenApp()),
           GoRoute(
               path: AppRoutes.bookingsHistory,
               redirect: (context, state) => redirect(context),

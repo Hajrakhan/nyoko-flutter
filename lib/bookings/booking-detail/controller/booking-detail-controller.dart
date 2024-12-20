@@ -17,7 +17,6 @@ class BookingDetailController extends GetxController {
   final TextEditingController reviewController = TextEditingController();
   RxBool isError = false.obs;
   RxString error = "".obs;
-  PhotoshootController photoshootController = Get.find();
   Rx<BookingModel>? selectedBooking;
   Rx<bool> isLoading = false.obs;
   PhotovaultController photovaultController = Get.put(PhotovaultController());
@@ -38,7 +37,7 @@ class BookingDetailController extends GetxController {
     selectedBooking = booking.obs;
     if (userActionStatuses.contains(bookingStatus) ||
         photographerActionStatuses.contains(bookingStatus)) {
-      photovaultController.getDeliverables(selectedBooking!.value.id);
+      photovaultController.getDeliverables(booking.id);
     }
   }
 
@@ -135,20 +134,21 @@ class BookingDetailController extends GetxController {
         photovaultController.getDeliverables(selectedBooking!.value.id);
       }
       selectedBooking!.value.bookingStatus!.name = status;
+      // PhotoshootController photoshootController = Get.find();
 
-      photoshootController.bookings
-          .firstWhere((element) => element.id == selectedBooking!.value.id!)
-          .bookingStatus!
-          .name = status;
-      selectedBooking!.refresh();
+      //     photoshootController.bookings
+      //         .firstWhere((element) => element.id == selectedBooking!.value.id!)
+      //         .bookingStatus!
+      //         .name = status;
+      //     selectedBooking!.refresh();
 
-      photoshootController.getPendingBookingsAndSet();
-      photoshootController.getPastBookingsAndSet();
-      photoshootController.getCancelledBookingsAndSet();
+      //     photoshootController.getPendingBookingsAndSet();
+      //     photoshootController.getPastBookingsAndSet();
+      //     photoshootController.getCancelledBookingsAndSet();
 
-      photoshootController.pastBookings.refresh;
-      photoshootController.cancelledBookings.refresh;
-      photoshootController.pendingBookings.refresh;
+      //     photoshootController.pastBookings.refresh;
+      //     photoshootController.cancelledBookings.refresh;
+      //     photoshootController.pendingBookings.refresh;
     }
     return response;
   }

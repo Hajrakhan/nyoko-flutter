@@ -63,24 +63,30 @@ class BookingDetailWidgets {
               ? defaultUserIcon()
               : InkWell(
                   onTap: () {
-                    if (isWeb!) {
-                      GoRouter.of(context).go(
-                          '/${AppRoutes.homeScreen}/photographer-Profile/${encodeBookingId(bookingDetailController.userId.toString())}',
-                          extra: {"fromChat": true});
-                    } else {
-                      final currentPath = GoRouter.of(context)
-                          .routerDelegate
-                          .currentConfiguration
-                          .fullPath;
-                      final updatedPath = currentPath.replaceFirst(
-                          ':id', bookingDetailController.bookingId.toString());
+                    // if (isWeb!) {
+                    final currentPath = GoRouter.of(context)
+                        .routerDelegate
+                        .currentConfiguration
+                        .fullPath
+                        .replaceFirst(':id',
+                            bookingDetailController.bookingId.toString());
+                    GoRouter.of(context).go(
+                        '${currentPath}/${AppRoutes.photographerProfileScreen}/${encodeBookingId(bookingDetailController.userId.toString())}',
+                        extra: {"fromChat": true});
+//                     } else {
+//                       final currentPath = GoRouter.of(context)
+//                           .routerDelegate
+//                           .currentConfiguration
+//                           .fullPath;
+//                       final updatedPath = currentPath.replaceFirst(
+//                           ':id', bookingDetailController.bookingId.toString());
 
-// Append the new segment and navigate
-                      GoRouter.of(context).go(
-                        '$updatedPath/photographer-Profile/${bookingDetailController.userId!}',
-                        extra: {"fromChat": false},
-                      );
-                    }
+// // Append the new segment and navigate
+//                       GoRouter.of(context).go(
+//                         '$updatedPath/photographer-Profile/${bookingDetailController.userId!}',
+//                         extra: {"fromChat": false},
+//                       );
+//                     }
                   },
                   child: CircleAvatar(
                     radius: 50,

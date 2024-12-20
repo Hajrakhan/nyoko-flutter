@@ -11,7 +11,7 @@ import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/screens/messages/messaging-app.dart';
 import 'package:nyoko/notifications/screens/messages/messaging.dart';
-import 'package:nyoko/notifications/tabs/lazy_loading_chat.dart';
+import 'package:nyoko/notifications/widgets/lazy_loading_chat.dart';
 import 'package:nyoko/notifications/widgets/chattile.dart';
 import 'package:nyoko/notifications/widgets/nothing-found.dart';
 import 'package:nyoko/splash/auth_controller.dart';

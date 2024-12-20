@@ -34,7 +34,7 @@ class AnnouncementsTab extends StatelessWidget {
           context);
     }
     // return Container();
-    if (notificationController.announcementsLoading.value == true) {
+    if (notificationController.isLoading.value == true) {
       return Container(
           alignment: Alignment.topCenter,
           child: const Center(

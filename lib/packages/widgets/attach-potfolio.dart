@@ -76,6 +76,7 @@ attachPortfolioWidget(context, isWeb) {
                   InkWell(
                       onTap: () {
                         packagesController.localportfolioIds.clear();
+                        packagesController.imagesFromGallery.clear();
                         Navigator.of(context).pop();
                       },
                       child: Text(

@@ -18,7 +18,7 @@ import 'package:nyoko/splash/auth_controller.dart';
 class NotificationController extends GetxController {
   RxList<NotificationModel> notificationsList = <NotificationModel>[].obs;
   RxList<AnnouncementModel> announcements = <AnnouncementModel>[].obs;
-  RxBool announcementsLoading = false.obs;
+  RxBool isLoading = false.obs;
   ChatControllerGetx chatControllerGetx = Get.find();
 
   fetchAllNotifications() async {
@@ -28,8 +28,10 @@ class NotificationController extends GetxController {
 
   //NOTIFICATIONS
   Future<void> getNotifications() async {
+    isLoading.value = true;
     notificationsList.value = await Notifications().getNotifications();
     notificationsList.refresh();
+    isLoading.value = false;
   }
 
   List<NotificationModel> get notifications {
@@ -192,17 +194,16 @@ class NotificationController extends GetxController {
         final currentPath =
             GoRouter.of(context).routerDelegate.currentConfiguration.fullPath;
         GoRouter.of(context).go(currentPath + url, extra: {"app": true});
-        await getNotifications();
       }
     }
   }
 
   Future<void> fetchAnnouncements(
       {required int offset, required int limit}) async {
-    announcementsLoading.value = true;
+    isLoading.value = true;
     announcements.value =
         await AnnouncementsData.getAnnouncements(offset: offset, limit: limit);
-    announcementsLoading.value = false;
+    isLoading.value = false;
   }
 
   notificationRecieved(NotificationModel notification) {

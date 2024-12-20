@@ -61,5 +61,3 @@ class MessageTileShimmer extends StatelessWidget {
     );
   }
 }
-
-// ... existing code ...

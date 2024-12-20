@@ -11,6 +11,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
@@ -949,12 +950,23 @@ class PhotographerScreenWeb extends StatelessWidget {
                 const SizedBox(height: 20),
                 InkWell(
                   onTap: () {
+                    final currentPath = GoRouter.of(context)
+                        .routerDelegate
+                        .currentConfiguration
+                        .fullPath
+                        .replaceFirst(
+                            ':photographerId', snapshot.id.toString());
                     // EasyLoading.showToast('Creating Chat...')
                     ChatControllerGetx chatControllerGetx = Get.find();
                     chatControllerGetx.createChat(id, 0).then((value) => {
                           EasyLoading.dismiss(),
                           GoRouter.of(context).go(
-                              '/${AppRoutes.messageDetailScreen}/$id/${value.chat!.id}')
+                              '$currentPath/${AppRoutes.sendamessage}/${encodeBookingId(snapshot.id.toString())}/${encodeBookingId(value.chat!.id.toString())}',
+                              extra: {
+                                "name":
+                                    ' ${snapshot.firstName} ${snapshot.lastName}',
+                                "avatar": snapshot.profilePhoto
+                              })
                         });
                   },
                   child: RichText(

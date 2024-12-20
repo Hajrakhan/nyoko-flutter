@@ -45,13 +45,14 @@ class AuthController extends GetxController {
     Get.delete<LoginController>();
     Get.delete<PhotoshootController>();
     Get.delete<NotificationController>();
-    Get.delete<BottombarController>();
     Get.delete<ProfileController>();
     Get.delete<NotificationController>();
+    Get.delete<BottombarController>();
+
     Get.delete<ChatControllerGetx>();
     Get.delete<HomeController>();
     Get.delete<MessagingController>();
-    GoRouter.of(context).push('/${AppRoutes.loginScreen}?logout');
+    GoRouter.of(context).go('/${AppRoutes.loginScreen}?logout');
   }
 
   int get getUserId {

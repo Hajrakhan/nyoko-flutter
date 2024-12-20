@@ -742,7 +742,7 @@ class _BecomePhotographerScreenState
             const SizedBox(height: 10),
             const Center(
               child: Text(
-                'Upload up to 10 of your best images that will be shown in your portfolio.',
+                'Upload up to 30 of your best images that will be shown in your portfolio.',
                 style: TextStyle(
                   color: ColorConsts.kBodyTextColor,
                   fontSize: 14,

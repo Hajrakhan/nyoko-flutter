@@ -14,7 +14,7 @@ import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart'
 // ignore: must_be_immutable
 class PhotoshootScreenApp extends StatelessWidget {
   PhotoshootScreenApp({super.key});
-  PhotoshootController photoshootController = Get.put(PhotoshootController());
+  PhotoshootController photoshootController = Get.find();
   final tabList = [
     SizedBox(
       width: Get.width * 0.29,
@@ -33,7 +33,6 @@ class PhotoshootScreenApp extends StatelessWidget {
   ];
   @override
   Widget build(BuildContext context) {
-    photoshootController.getBookingsBe();
     return Scaffold(
       body: Container(
         padding: const EdgeInsets.only(

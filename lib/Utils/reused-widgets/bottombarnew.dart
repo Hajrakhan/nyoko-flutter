@@ -26,11 +26,10 @@ class LayoutScaffold1 extends StatelessWidget {
 
   int? selectedIndex;
 
-  BottombarController bottombarController = Get.find();
+  BottombarController bottombarController = Get.put(BottombarController());
 
   Color unselectedColor = ColorConsts.otherGrey;
   Color selectedColor = ColorConsts.kHeadingsAndLogosColor;
-  ChatControllerGetx chatController = Get.find();
   bool? isPhotographer;
 
   void _goOtherTab(BuildContext context, int index) {
@@ -48,6 +47,8 @@ class LayoutScaffold1 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    ChatControllerGetx chatController = Get.find();
+
     double size = MediaQuery.of(context).size.width;
     chatController.getUnreadMessagesCount();
     return Scaffold(
@@ -122,6 +123,8 @@ class LayoutScaffold1 extends StatelessWidget {
   }
 
   List<MyCustomBottomNavBarItem> getItem() {
+    ChatControllerGetx chatController = Get.find();
+
     return [
       isPhotographer!
           ? customNavBarItem(

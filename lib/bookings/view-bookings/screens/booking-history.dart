@@ -185,6 +185,7 @@ class BookingHistory extends StatelessWidget {
                           itemCount: controller.discardedBookings.length,
                           itemBuilder: (context, index) {
                             return RequestCard().view(
+                              isHistory: true,
                               context: context,
                               booking: controller.discardedBookings[index],
                               name: controller.isPhotographer

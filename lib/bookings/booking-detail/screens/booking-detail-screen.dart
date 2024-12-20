@@ -2,8 +2,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
@@ -17,18 +20,12 @@ import 'package:nyoko/models/prediction.dart';
 import 'package:provider/provider.dart';
 import '../../../../Utils/consts/alignment_consts.dart';
 
-class ViewBookingDetailScreen extends GetView {
+class ViewBookingDetailScreen extends StatelessWidget {
   final int bookingId;
   final BookingModel? bookingModel;
 
   ViewBookingDetailScreen(
       {super.key, required this.bookingId, this.bookingModel});
-
-  @override
-  void dispose() {
-    Get.delete<BookingDetailController>();
-    Get.delete<PhotovaultController>();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -37,11 +34,10 @@ class ViewBookingDetailScreen extends GetView {
     BookingDetailController bookingDetailController =
         Get.put(BookingDetailController());
 
-    ReviewsController reviewsController = Get.put(ReviewsController());
-
-    PhotoshootController photoshootController = Get.find();
     if (bookingModel != null) {
       bookingDetailController.setSelectedBooking(bookingModel!);
+    } else {
+      bookingDetailController.getBookingByIdBe(bookingId);
     }
     return Scaffold(
         resizeToAvoidBottomInset: kIsWeb ? false : true,
@@ -56,30 +52,7 @@ class ViewBookingDetailScreen extends GetView {
             child: Obx(() => bookingDetailController.isLoading.value == true
                 ? const SizedBox()
                 : bookingDetailController.selectedBooking == null
-                    ? SizedBox(
-                        height: MediaQuery.of(context).size.height * 0.7,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            const SizedBox(
-                              height: 20,
-                            ),
-                            Text("Booking Not Found",
-                                style: AppStyles.bodySemiBold(
-                                  color: ColorConsts.kHeadingsAndLogosColor,
-                                )),
-                            const SizedBox(
-                              height: 10,
-                            ),
-                            Text(
-                                "This user’s account may have been deleted or disabled. Please contact support for further queries.",
-                                textAlign: TextAlign.center,
-                                style: AppStyles.smallBody(
-                                    ColorConsts.kBodyTextColor)),
-                          ],
-                        ),
-                      )
+                    ? notFound(context)
                     : Column(
                         children: [
                           Column(
@@ -119,9 +92,34 @@ class ViewBookingDetailScreen extends GetView {
         ));
   }
 
+  Widget notFound(context) {
+    return SizedBox(
+      height: MediaQuery.of(context).size.height * 0.7,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          const SizedBox(
+            height: 20,
+          ),
+          Text("Booking Not Found",
+              style: AppStyles.bodySemiBold(
+                color: ColorConsts.kHeadingsAndLogosColor,
+              )),
+          const SizedBox(
+            height: 10,
+          ),
+          Text(
+              "This user’s account may have been deleted or disabled. Please contact support for further queries.",
+              textAlign: TextAlign.center,
+              style: AppStyles.smallBody(ColorConsts.kBodyTextColor)),
+        ],
+      ),
+    );
+  }
+
   AppBar getAppBar(BuildContext context) {
     BookingDetailController bookingDetailController = Get.find();
-    PhotoshootController photoshootController = Get.find();
     return AppBar(
       title: const Text(''),
       backgroundColor: Colors.transparent,
@@ -136,12 +134,21 @@ class ViewBookingDetailScreen extends GetView {
               padding: const EdgeInsets.only(right: 20, top: 10, bottom: 10),
               child: InkWell(
                   onTap: () {
+                    PhotoshootController photoshootController =
+                        Get.put(PhotoshootController());
+
                     photoshootController.discardedBookings.value = [];
                     photoshootController.setDiscardedBookings(
                         bookingDetailController
                             .selectedBooking!.value.revisedForm);
-                    Navigator.of(context).push(MaterialPageRoute(
-                        builder: (context) => BookingHistory()));
+                    final currentPath = GoRouter.of(context)
+                        .routerDelegate
+                        .currentConfiguration
+                        .fullPath
+                        .replaceFirst(
+                            ':id', encodeBookingId(bookingId.toString()));
+                    GoRouter.of(context)
+                        .go('$currentPath/${AppRoutes.bookingsHistory}');
                   },
                   child: Container(
                       height: 20,

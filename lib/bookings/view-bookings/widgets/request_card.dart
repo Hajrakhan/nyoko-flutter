@@ -2,23 +2,23 @@ import 'package:badges/badges.dart' as badges;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/app_routes_list.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
-import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
-import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
-import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 
 class RequestCard {
   Widget view(
       {required String name,
       required String location,
+      bool isHistory = false,
       required String time,
       required String date,
       required String message,
@@ -66,7 +66,7 @@ class RequestCard {
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      nameWidget(name),
+                      nameWidget(name, context),
                       const SizedBox(
                         height: 5,
                       ),
@@ -103,14 +103,22 @@ class RequestCard {
                     // BookingDetailController bookingDetailController =
                     //     Get.put(BookingDetailController());
                     // bookingDetailController.setSelectedBooking(booking!);
-
-                    GoRouter.of(context).go(
-                        '${GoRouter.of(context).routerDelegate.currentConfiguration.fullPath}/photoshoot-details/${booking!.id}',
-                        extra: {"booking": booking});
-
-                    // Navigator.of(context).push(MaterialPageRoute(
-                    //     builder: (context) => ViewBookingDetailScreen(
-                    //         bookingId: booking.id!, onPressed: null)));
+                    String encryptedBookingId =
+                        encodeBookingId(booking!.id.toString());
+                    final currentPath = GoRouter.of(context)
+                        .routerDelegate
+                        .currentConfiguration
+                        .fullPath
+                        .replaceFirst(':id', encryptedBookingId);
+                    if (isHistory) {
+                      GoRouter.of(context).go(
+                          '$currentPath/${AppRoutes.photoshootDetailHistoryScreen}/$encryptedBookingId',
+                          extra: {"booking": booking});
+                    } else {
+                      GoRouter.of(context).go(
+                          '$currentPath/${AppRoutes.photoshootDetailScreen}/$encryptedBookingId',
+                          extra: {"booking": booking});
+                    }
                   },
                   child: Padding(
                       padding: const EdgeInsets.symmetric(
@@ -274,9 +282,9 @@ class RequestCard {
     );
   }
 
-  Widget nameWidget(String text) {
+  Widget nameWidget(String text, context) {
     return Container(
-      width: 200,
+      width: MediaQuery.of(context).size.width * 0.38,
       padding: const EdgeInsets.only(
         left: 4,
       ),

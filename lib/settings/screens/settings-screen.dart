@@ -53,9 +53,8 @@ class SettingScreen extends StatelessWidget {
                               builder: (context) =>
                                   const ProfileInReviewApp()));
                         } else {
-                          Navigator.of(context).push(MaterialPageRoute(
-                              builder: (context) =>
-                                  const OnboardasPhotographer()));
+                          GoRouter.of(context).go(
+                              '/${AppRoutes.settinScreen}/${AppRoutes.onBoardAsPhotographerScreen}');
                         }
                       },
                     )

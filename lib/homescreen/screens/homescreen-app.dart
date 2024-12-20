@@ -22,7 +22,7 @@ class HomeScreenApp extends StatefulWidget {
 }
 
 class _HomeScreenAppState extends State<HomeScreenApp> {
-  HomeController controller = Get.put(HomeController());
+  final HomeController controller = Get.put(HomeController());
   int pageSize = 5;
 
   PagingController<int, SearchedUserModel> pagingController1 =
@@ -48,10 +48,13 @@ class _HomeScreenAppState extends State<HomeScreenApp> {
 
   @override
   void initState() {
+    super.initState();
     pagingController1.addPageRequestListener((pageKey) {
-      getPaginatedPhotographers(
-        pageKey,
-      );
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (ModalRoute.of(context)?.isCurrent ?? false) {
+          getPaginatedPhotographers(pageKey);
+        }
+      });
     });
   }
 
@@ -91,7 +94,6 @@ class _HomeScreenAppState extends State<HomeScreenApp> {
                                 GoRouter.of(context).go(
                                     '/${AppRoutes.homeScreen}/photographer-Profile/${encodeBookingId(searched.photographer!.id.toString())}',
                                     extra: {"fromChat": false}),
-                                pagingController1.refresh()
                               },
                           child: PhotographerCardApp(
                             onBookmark: () async {

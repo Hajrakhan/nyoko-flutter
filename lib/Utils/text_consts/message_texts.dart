@@ -29,5 +29,6 @@ class MessageText {
       'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.';
   static String requestSentMessage2 =
       'Your request will be automatically rejected if no response is received from the photographer within 24 hours.';
-  static String requestSentButton = 'Go To Photoshoots';
+
+  static String requestSentButton = 'Go to Photoshoots';
 }

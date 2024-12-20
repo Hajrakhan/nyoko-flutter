@@ -70,7 +70,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   rxdart: ^0.27.7
-  internet_connection_checker: 1.0.0+1
+  internet_connection_checker: ^3.0.1
   dio: any
   timezone: any
   flutter_uxcam: ^2.5.5

@@ -25,7 +25,6 @@ class CreateBookingController extends GetxController {
   //create booking
   RxBool isError = false.obs;
   RxString error = "".obs;
-  PhotoshootController photoshootController = Get.find();
 
   Rx<DateTime> startDateTime = DateTime.now().add(const Duration(hours: 1)).obs;
   Rx<DateTime> endDateTime = DateTime.now().add(const Duration(hours: 2)).obs;
@@ -122,9 +121,9 @@ class CreateBookingController extends GetxController {
     try {
       if (selectedPkg!.value.id == null) {
         throw Exception('Please select a package');
-      } else if (location.value == "") {
+      } else if (location.value.trim().isEmpty) {
         throw Exception('Please select a location');
-      } else if (descriptionController.value.text == "") {
+      } else if (descriptionController.value.text.trim().isEmpty) {
         throw Exception("Please add a description");
       } else {
         isError.value = false;
@@ -160,6 +159,8 @@ class CreateBookingController extends GetxController {
             button: MessageText.requestSentButton,
           );
           if (isWeb) {
+            PhotoshootController photoshootController = Get.find();
+
             photoshootController.getBookingsBe();
             args.onPressed = () {
               SettingController settingController = Get.find();
@@ -170,15 +171,9 @@ class CreateBookingController extends GetxController {
             WebReusedWidgets().successMessageBox(context, args);
           } else {
             args.onPressed = () {
-              Navigator.pop(context);
-              Navigator.pop(context);
-
-              Navigator.pop(context);
-              BottombarController bottombarController = Get.find();
-              bottombarController.selectedIndex.value = 1;
+              Get.find<BottombarController>().selectedIndex.value = 1;
+              GoRouter.of(context).go('/${AppRoutes.photoshootsScreen}');
             };
-            PhotoshootController photoshootController = Get.find();
-            photoshootController.getBookingsBe();
 
             Navigator.of(context).push(MaterialPageRoute(
                 builder: (context) => SuccessMessageScreen(args: args)));
@@ -311,9 +306,8 @@ class CreateBookingController extends GetxController {
               title: 'Booking Request Revised',
               message:
                   'Your booking request has been revised successfully. We will notify you once the photgrapher responds to your request.',
-              message2:
-                  'Your Request will be automatically rejected if no response from the photographer within 24 hours.',
-              button: 'Go To Photoshoots',
+              message2: MessageText.requestSentMessage2,
+              button: MessageText.requestSentButton,
               onPressed: () {
                 BottombarController bottombarController = Get.find();
                 Navigator.pop(context);
