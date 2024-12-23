@@ -28,6 +28,14 @@ class SignupController extends GetxController {
   final Rx<FocusNode> otpFocusNode = FocusNode().obs;
   final formKey2 = GlobalKey<FormState>();
 
+  clearController() {
+    otpController.value.clear();
+    nameController.value.clear();
+    usernameController.value.clear();
+    emailController.value.clear();
+    passwordController.value.clear();
+  }
+
   showPassword() => showPass.value = !showPass.value;
   @override
   void dispose() {

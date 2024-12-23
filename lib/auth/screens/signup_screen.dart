@@ -205,7 +205,8 @@ class SignupScreen extends StatelessWidget {
                                           style: AppStyles.linkStyle(),
                                           recognizer: TapGestureRecognizer()
                                             ..onTap = () {
-                                              GoRouter.of(context).go(
+                                              controller.clearController();
+                                              GoRouter.of(context).push(
                                                   '/${AppRoutes.termsAndConditions}');
                                             }),
                                       const TextSpan(
@@ -215,7 +216,9 @@ class SignupScreen extends StatelessWidget {
                                           style: AppStyles.linkStyle(),
                                           recognizer: TapGestureRecognizer()
                                             ..onTap = () {
-                                              GoRouter.of(context).go(
+                                              controller.clearController();
+
+                                              GoRouter.of(context).push(
                                                   '/${AppRoutes.privacyPolicyScreen}');
                                             }),
                                       const TextSpan(
@@ -389,6 +392,8 @@ class SignupScreen extends StatelessWidget {
                                   style: AppStyles.linkStyle(),
                                   recognizer: TapGestureRecognizer()
                                     ..onTap = () {
+                                      controller.clearController();
+
                                       GoRouter.of(context).push(
                                           '/${AppRoutes.termsAndConditions}');
                                     }),
@@ -399,6 +404,8 @@ class SignupScreen extends StatelessWidget {
                                   style: AppStyles.linkStyle(),
                                   recognizer: TapGestureRecognizer()
                                     ..onTap = () {
+                                      controller.clearController();
+
                                       GoRouter.of(context).push(
                                           '/${AppRoutes.privacyPolicyScreen}');
                                     }),
