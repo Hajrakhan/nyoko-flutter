@@ -31,8 +31,8 @@ class _SplashScreenState extends State<SplashScreen> {
 
   Future<void> _checkLoginStatus() async {
     bool result = await InternetConnectionChecker.instance.hasConnection;
+    print(result);
     if (!result) {
-      // Show no connection page
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(

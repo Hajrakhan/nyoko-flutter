@@ -15,6 +15,7 @@ import 'package:nyoko/auth/models/login.dart';
 import 'package:nyoko/main.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/settings/setting-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 import '../../Utils/text_consts/loading_message.dart';
 
@@ -58,7 +59,6 @@ class LoginController extends GetxController {
       );
       int status = await Auth.login(loginModel.email, loginModel.password);
       await Auth.me();
-      EasyLoading.dismiss();
 
       if (status == 200) {
         Get.lazyPut<ChatControllerGetx>(() => ChatControllerGetx());
@@ -73,8 +73,14 @@ class LoginController extends GetxController {
             loginModel.email,
           );
         }
+        if (AuthController().isVerifiedPhotographer) {
+          EasyLoading.dismiss();
+          GoRouter.of(context).go('/dashboard');
+        } else {
+          GoRouter.of(context).go('/home');
 
-        GoRouter.of(context).go('/');
+          EasyLoading.dismiss();
+        }
 
         return 200;
       }

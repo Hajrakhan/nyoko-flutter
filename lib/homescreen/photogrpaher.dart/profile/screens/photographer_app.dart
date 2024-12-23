@@ -343,8 +343,6 @@ class PhotographerScreenApp extends StatelessWidget {
               child: TextButton(
                 onPressed: () {
                   SettingController().switchToEditProfile(context, false);
-                  // PersistentNavBarNavigator.pushNewScreen(context,
-                  //     screen: ProfileScreen());
                 },
                 style: ButtonStyle(
                   backgroundColor: WidgetStateProperty.all(
