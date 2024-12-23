@@ -7,9 +7,7 @@ import 'package:nyoko/backend/raiting.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/common.dart';
-import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 class BookingDetailController extends GetxController {
@@ -26,15 +24,17 @@ class BookingDetailController extends GetxController {
     'Pending',
     'Confirmed',
     'Delivered',
-    // 'Completed'
   ];
 
   reset() {
+    reviewController.text = "";
     isError.value = false;
     error.value = "";
+    ratingSelected.value = 0;
   }
 
   setSelectedBooking(BookingModel booking) {
+    reset();
     selectedBooking = booking.obs;
     List statuses = ['Delivered', 'Completed', 'Confirmed'];
     if (statuses.contains(bookingStatus)) {

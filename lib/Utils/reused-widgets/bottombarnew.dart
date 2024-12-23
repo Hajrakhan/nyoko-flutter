@@ -23,14 +23,13 @@ class LayoutScaffold1 extends StatelessWidget {
       required this.child});
   String location;
   final Widget child;
-
+  bool? isPhotographer;
   int? selectedIndex;
 
   BottombarController bottombarController = Get.put(BottombarController());
 
   Color unselectedColor = ColorConsts.otherGrey;
   Color selectedColor = ColorConsts.kHeadingsAndLogosColor;
-  bool? isPhotographer;
 
   void _goOtherTab(BuildContext context, int index) {
     if (index == bottombarController.selectedIndex.value) return;
@@ -124,9 +123,8 @@ class LayoutScaffold1 extends StatelessWidget {
 
   List<MyCustomBottomNavBarItem> getItem() {
     ChatControllerGetx chatController = Get.find();
-
     return [
-      isPhotographer!
+      isPhotographer == true
           ? customNavBarItem(
               initialLocation: '/${AppRoutes.dashbaordScreen}',
               AppIcons.dashboardIcon,

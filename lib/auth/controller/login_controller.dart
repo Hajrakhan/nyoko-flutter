@@ -74,8 +74,7 @@ class LoginController extends GetxController {
           );
         }
 
-        GoRouter.of(context).go('/home');
-        GoRouter.of(context).go('/home');
+        GoRouter.of(context).go('/');
 
         return 200;
       }

@@ -42,7 +42,8 @@ class _SplashScreenState extends State<SplashScreen> {
     } else {
       bool? isLoggedIn = await controller.tryAutoLogin();
       if (isLoggedIn == true) {
-        if (controller.isVerifiedPhotographer) {
+        print(AuthController().isVerifiedPhotographer);
+        if (AuthController().isVerifiedPhotographer) {
           GoRouter.of(context).go('/${AppRoutes.dashbaordScreen}');
         } else {
           GoRouter.of(context).go('/${AppRoutes.homeScreen}');

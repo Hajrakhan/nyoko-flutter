@@ -3,6 +3,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:localstorage/localstorage.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/text_consts/notification_types.dart';
 import 'package:nyoko/backend/announcements.dart';
 import 'package:nyoko/backend/notifications.dart';
@@ -191,9 +192,19 @@ class NotificationController extends GetxController {
           BookingDetailWeb.show(context: context);
         }
       } else {
-        final currentPath =
-            GoRouter.of(context).routerDelegate.currentConfiguration.fullPath;
-        GoRouter.of(context).go(currentPath + url, extra: {"app": true});
+        if (regex.hasMatch(url)) {
+          final bookingId = url.split('/').last;
+          final link = '/photoshoot-details/';
+          final currentPath =
+              GoRouter.of(context).routerDelegate.currentConfiguration.fullPath;
+          GoRouter.of(context).go(
+              currentPath + link + '${encodeBookingId(bookingId)}',
+              extra: {"app": true});
+        } else {
+          final currentPath =
+              GoRouter.of(context).routerDelegate.currentConfiguration.fullPath;
+          GoRouter.of(context).go(currentPath + url, extra: {"app": true});
+        }
       }
     }
   }

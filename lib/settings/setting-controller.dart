@@ -206,7 +206,6 @@ class SettingController extends GetxController {
   }
 
   Future<void> switchToEditProfile(context, isWeb) async {
-    BottombarController bottombarController = Get.find();
     EasyLoading.show(status: 'Switching');
 
     Profile.switchProfile().then((value) async {
@@ -216,14 +215,15 @@ class SettingController extends GetxController {
       Navigator.of(context).pop();
       EasyLoading.dismiss();
       chatControllerGetx.getUnreadMessagesCount();
+      BottombarController bottombarController = Get.find();
+
+      bottombarController.onUpdated(4);
 
       if (!isWeb) {
-        Navigator.of(context).push(MaterialPageRoute(
-            builder: (context) => ProfileScreen(
-                  currentIndex: 1,
-                )));
+        GoRouter.of(context)
+            .go('/${AppRoutes.settinScreen}/${AppRoutes.profileScreen}');
       } else {
-        GoRouter.of(context).replace('/${AppRoutes.profileScreen}');
+        GoRouter.of(context).go('/${AppRoutes.profileScreen}');
       }
     });
   }

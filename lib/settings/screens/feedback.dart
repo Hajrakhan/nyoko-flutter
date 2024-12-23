@@ -20,7 +20,7 @@ import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
 class FeedBackScreen extends StatelessWidget {
   ProfileController profileController = Get.put(ProfileController());
-  SettingController settingController = Get.find();
+  SettingController settingController = Get.put(SettingController());
   FeedBackScreen({super.key});
   Widget build(BuildContext context) {
     profileController.getProfile();

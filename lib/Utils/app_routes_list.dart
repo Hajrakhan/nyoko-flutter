@@ -125,7 +125,8 @@ class AppRouteList {
           },
           routes: [
             AppRouteList().photographerProfileScreen(_shellNavigatorKey),
-            AppRouteList().bookingsHistory(_shellNavigatorKey)
+            AppRouteList().bookingsHistory(_shellNavigatorKey),
+            AppRouteList().feedbackScreen(_shellNavigatorKey)
           ]);
   photoshootHistoryDetailScreen(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,

@@ -8,6 +8,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
@@ -16,6 +17,7 @@ import 'package:nyoko/bookings/dispute/dispute-controller.dart';
 import 'package:nyoko/bookings/dispute/dispute-widgets.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/screens/feedback.dart';
+import 'package:nyoko/settings/setting-controller.dart';
 
 class Dispute extends StatelessWidget {
   Dispute({this.isWeb});
@@ -88,14 +90,20 @@ class Dispute extends StatelessWidget {
           .contains(controller.selectedBooking!.value.bookingStatus!.name))
         InkWell(
           onTap: () {
+            Get.delete<SettingController>();
+
+            final currentPath = GoRouter.of(context)
+                .routerDelegate
+                .currentConfiguration
+                .fullPath
+                .replaceFirst(
+                    ':id',
+                    encodeBookingId(
+                        controller.selectedBooking!.value.id.toString()));
             if (isWeb! == true) {
               Navigator.of(context).pop();
-
-              GoRouter.of(context).replace('/${AppRoutes.feedbackScreen}');
-            } else {
-              Navigator.of(context).push(
-                  MaterialPageRoute(builder: (context) => FeedBackScreen()));
             }
+            GoRouter.of(context).go('$currentPath/${AppRoutes.feedbackScreen}');
           },
           child: DisputeReusedWidgets().getText(
               icon: SvgPicture.asset(
