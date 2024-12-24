@@ -32,6 +32,7 @@ Widget inputField(
     controller: controller,
     maxLines: maxLines,
     minLines: minLines ?? 1,
+    toolbarOptions: null,
     maxLength: maxLength,
     onChanged: onChanged,
     obscureText: obscureText,
