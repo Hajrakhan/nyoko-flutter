@@ -7,6 +7,7 @@ import 'package:nyoko/becomeaph/onboarding.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
+import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
 import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';
@@ -229,7 +230,12 @@ class AppRouteList {
       path: AppRoutes.packagesScreen,
       parentNavigatorKey: _shellNavigatorKey,
       redirect: (context, state) => redirect(context),
-      builder: (_, __) => PackagesScreen());
+      builder: (_, __) => PackagesScreen(),
+      routes: [AppRouteList().createPackageScreen(_shellNavigatorKey)]);
+  createPackageScreen(_shellNavigatorKey) => GoRoute(
+      path: AppRoutes.createPackageScreen,
+      redirect: (context, state) => redirect(context),
+      builder: (_, __) => CreatePackage());
   feedbackScreen(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.feedbackScreen,
       parentNavigatorKey: _shellNavigatorKey,

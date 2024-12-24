@@ -6,6 +6,8 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/tab_bar_properties.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
+import 'package:nyoko/auth/widgets/reused_widgets.dart';
+import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:nyoko/settings/profile/tabs/portfolio-tab.dart';
@@ -27,7 +29,9 @@ class ProfileScreenApp extends StatelessWidget {
     return Scaffold(
         resizeToAvoidBottomInset: true,
         appBar: AppBar(
-          title: const Text('Profile'),
+          title: ReusedWidgets.headingWidget(
+            'Profile',
+          ),
           centerTitle: false,
           backgroundColor: Colors.transparent,
           elevation: 0,

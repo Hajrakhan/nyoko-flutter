@@ -2,9 +2,12 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/app_routes_list.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
@@ -277,10 +280,12 @@ class PackagesScreen extends StatelessWidget {
                                           Get.find();
                                       portfolioController.getPortfolioBe();
                                       packagesController.resetControllers();
-                                      Navigator.of(context).push(
-                                          MaterialPageRoute(
-                                              builder: (context) =>
-                                                  CreatePackage()));
+                                      final currentPath = GoRouter.of(context)
+                                          .routerDelegate
+                                          .currentConfiguration
+                                          .fullPath;
+                                      GoRouter.of(context).go(
+                                          '$currentPath/${AppRoutes.createPackageScreen}');
                                     });
                                   }
                                 }

@@ -236,7 +236,8 @@ class DashboardReusedWidgets {
                     PackagesController packagesController =
                         Get.put(PackagesController());
                     packagesController.getPackages();
-                    GoRouter.of(context).go('/${AppRoutes.packagesScreen}');
+                    GoRouter.of(context).go(
+                        '/${AppRoutes.settinScreen}/${AppRoutes.packagesScreen}');
                   },
                 ),
               ),

@@ -12,9 +12,11 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/env_file.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
+import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
@@ -1175,8 +1177,8 @@ class _BecomePhotographerScreenState
                 context: context,
                 title: 'Done',
                 onPressed: () async {
-                  //pop two screens
-                  GoRouter.of(context).push('/bottombarnew/${0}');
+                  Get.find<BottombarController>().onUpdated(0);
+                  GoRouter.of(context).replace('/${AppRoutes.homeScreen}');
                 },
               ),
               const SizedBox(

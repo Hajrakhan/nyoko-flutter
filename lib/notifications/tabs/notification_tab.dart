@@ -169,7 +169,7 @@ class NotificationTab extends StatelessWidget {
                     flex: 1,
                     child: ListView.builder(
                       padding: EdgeInsets.zero,
-                      itemCount: 2,
+                      itemCount: notificationController.notifications.length,
                       itemBuilder: (context, index) {
                         return notificationTile(
                             notificationController.notifications[index],

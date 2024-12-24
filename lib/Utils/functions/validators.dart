@@ -111,8 +111,8 @@ class Validators {
     return null;
   }
 
-  static String? addressValidation(value) {
-    if (value.isEmpty) {
+  static String? addressValidation(String value) {
+    if (value.trim().isEmpty) {
       return 'Please add your home address';
     }
     return null;
@@ -137,7 +137,7 @@ class Validators {
   static String? languageValidation(value) => null;
 
   static String? bioValidation(value) {
-    if (value.isEmpty) {
+    if (value.trim().isEmpty) {
       return 'Please add your bio';
     }
     return null;

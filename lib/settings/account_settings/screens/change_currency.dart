@@ -48,7 +48,6 @@ Widget changeCurrencyWidget(context, isWeb) {
               ? WebReusedWidgets.headingWidget('Change Currency')
               : ReusedWidgets.headingWidget('Change Currency'),
           const SizedBox(height: 20),
-          Text(profileController.error.value),
           profileController.error.value != ""
               ? Container(
                   padding: const EdgeInsets.only(bottom: 10),
