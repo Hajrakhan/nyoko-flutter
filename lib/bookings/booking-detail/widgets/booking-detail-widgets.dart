@@ -95,8 +95,8 @@ class BookingDetailWidgets {
                     child: ClipOval(
                       child: imageLoader(
                         bookingDetailController.profilePicture!,
-                        width: 90,
-                        height: 90,
+                        width: 80,
+                        height: 80,
                       ),
                     ),
                   ),
@@ -109,7 +109,7 @@ class BookingDetailWidgets {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 RichText(
-                  maxLines: 3,
+                  maxLines: 6,
                   textHeightBehavior: const TextHeightBehavior(
                     applyHeightToFirstAscent: false,
                     applyHeightToLastDescent: false,
@@ -119,7 +119,7 @@ class BookingDetailWidgets {
                       children: [
                         TextSpan(
                             text: ' photoshoot with ',
-                            style: AppStyles.bodyLarge(lineHeight: 1.2)),
+                            style: AppStyles.bodyLarge(lineHeight: 1)),
                         TextSpan(
                             text: bookingDetailController.name,
                             style: AppStyles.bodyLargeBold(),
