@@ -40,6 +40,8 @@ Widget inputField(
     validator: (value) => validator(value!),
     autofocus: false,
     enableSuggestions: false,
+    autocorrect: false,
+    autofillHints: null,
     cursorColor: ColorConsts.kHeadingsAndLogosColor,
     textInputAction: TextInputAction.next,
     style: TextStyle(

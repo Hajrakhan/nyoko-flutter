@@ -189,30 +189,32 @@ class ViewPhotosScreen extends StatelessWidget {
                 ),
               ),
               Positioned(
-                right: 7,
-                top: 7,
+                right: 0,
+                top: 0,
                 child: GestureDetector(
-                  onTap: () {
-                    kIsWeb
-                        ? functions.WebFunctions().downloadOneImageWeb(
-                            photovaultController.files[index],
-                          )
-                        : photovaultController.downloadOneImage(
-                            photovaultController.files[index],
-                          );
-                  },
-                  child: CircleAvatar(
-                    radius: 15,
-                    backgroundColor: Colors.white.withOpacity(0.5),
-                    child: const Center(
-                      child: Icon(
-                        Icons.download,
-                        size: 18,
-                        color: Color.fromARGB(255, 64, 82, 64),
+                    onTap: () {
+                      kIsWeb
+                          ? functions.WebFunctions().downloadOneImageWeb(
+                              photovaultController.files[index],
+                            )
+                          : photovaultController.downloadOneImage(
+                              photovaultController.files[index],
+                            );
+                    },
+                    child: Padding(
+                      padding: EdgeInsets.all(7),
+                      child: CircleAvatar(
+                        radius: 15,
+                        backgroundColor: Colors.white.withOpacity(0.5),
+                        child: const Center(
+                          child: Icon(
+                            Icons.download,
+                            size: 18,
+                            color: Color.fromARGB(255, 64, 82, 64),
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                ),
+                    )),
               )
             ],
           ),

@@ -394,16 +394,25 @@ class CreatePkgForm extends StatelessWidget {
                   backgroundColor: ColorConsts.kBackgroundColor,
                   shape: RoundedRectangleBorder(
                     side: const BorderSide(
-                        color: ColorConsts.kHeadingsAndLogosColor),
+                      color: ColorConsts.kHeadingsAndLogosColor,
+                    ),
                     borderRadius:
                         BorderRadius.circular(AlignmentConstants.borderRadius),
                   ),
-                  label: Text(
-                    '${packagesController.location.value.address}',
-                    style: const TextStyle(
+                  label: ConstrainedBox(
+                    constraints: BoxConstraints(
+                        maxWidth: MediaQuery.of(context).size.width *
+                            0.8), // Adjust width as needed
+                    child: Text(
+                      '${packagesController.location.value.address}',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
                         color: ColorConsts.kHeadingsAndLogosColor,
                         fontSize: 14,
-                        fontWeight: FontWeight.w600),
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                   ),
                   deleteIcon: const Icon(
                     Icons.cancel_outlined,
@@ -415,6 +424,33 @@ class CreatePkgForm extends StatelessWidget {
                         .deleteLocation(packagesController.location.value);
                   },
                 ),
+
+              // Chip(
+              //   backgroundColor: ColorConsts.kBackgroundColor,
+              //   shape: RoundedRectangleBorder(
+              //     side: const BorderSide(
+              //         color: ColorConsts.kHeadingsAndLogosColor),
+              //     borderRadius:
+              //         BorderRadius.circular(AlignmentConstants.borderRadius),
+              //   ),
+              //   label: Text(
+              //     '${packagesController.location.value.address}',
+              //     maxLines: 2,
+              //     style: const TextStyle(
+              //         color: ColorConsts.kHeadingsAndLogosColor,
+              //         fontSize: 14,
+              //         fontWeight: FontWeight.w600),
+              //   ),
+              //   deleteIcon: const Icon(
+              //     Icons.cancel_outlined,
+              //     size: 16,
+              //     color: ColorConsts.kHeadingsAndLogosColor,
+              //   ),
+              //   onDeleted: () {
+              //     packagesController
+              //         .deleteLocation(packagesController.location.value);
+              //   },
+              // ),
 
               const SizedBox(height: 30),
               //button to  submit the form
