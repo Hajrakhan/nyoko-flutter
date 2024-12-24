@@ -35,26 +35,23 @@ class FeedBackScreen extends StatelessWidget {
   }
 
   Widget app(context) {
-    return GestureDetector(
-      onTap: (() => FocusScope.of(context).unfocus()),
-      child: Scaffold(
-        resizeToAvoidBottomInset: true,
-        appBar: AppBar(leading: backButton(context)),
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.only(
-                top: 30,
-                left: AlignmentConstants.horizontalPadding,
-                right: AlignmentConstants.horizontalPadding),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ReusedWidgets.headingWidget('Share Feedback'),
-                const SizedBox(height: 20),
-                getForm(context, false),
-              ],
-            ),
+    return Scaffold(
+      resizeToAvoidBottomInset: false,
+      appBar: AppBar(leading: backButton(context)),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.only(
+              top: 30,
+              left: AlignmentConstants.horizontalPadding,
+              right: AlignmentConstants.horizontalPadding),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ReusedWidgets.headingWidget('Share Feedback'),
+              const SizedBox(height: 20),
+              getForm(context, false),
+            ],
           ),
         ),
       ),

@@ -26,7 +26,7 @@ Widget inputField(
     bool required = false}) {
   return TextFormField(
     onTapOutside: (value) {
-      if (!isWeb) FocusScope.of(context!).nextFocus();
+      if (!isWeb) FocusScope.of(context!).unfocus();
     },
     controller: controller,
     maxLines: maxLines,
