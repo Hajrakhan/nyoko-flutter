@@ -3,7 +3,7 @@ name: Web Stage
 on:
   push:
     branches:
-      - stage
+      - ios-dev-hajra
 
 jobs:
   build-and-deploy:
