@@ -52,6 +52,7 @@ class LayoutScaffold1 extends StatelessWidget {
     return Scaffold(
       extendBodyBehindAppBar: false,
       extendBody: true,
+      resizeToAvoidBottomInset: false,
       backgroundColor: ColorConsts.kBackgroundColor,
       bottomNavigationBar: size < 600
           ? MediaQuery.of(context).viewInsets.bottom > 0
