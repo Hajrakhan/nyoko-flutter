@@ -122,6 +122,16 @@ class SettingScreen extends StatelessWidget {
                       '/${AppRoutes.settinScreen}/${AppRoutes.feedbackScreen}');
                 },
               ),
+              settingTile(
+                title: 'Feedback1',
+                iconPath: AppIcons.feedbackIcon,
+                onTap: () {
+                  settingController.clearFeilds();
+
+                  GoRouter.of(context).go(
+                      '/${AppRoutes.settinScreen}/${AppRoutes.feedbackScreen1}');
+                },
+              ),
               divider(),
               settingTile(
                 title: 'Invite Others',

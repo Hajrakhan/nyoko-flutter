@@ -241,6 +241,11 @@ class AppRouteList {
       parentNavigatorKey: _shellNavigatorKey,
       redirect: (context, state) => redirect(context),
       builder: (_, __) => FeedBackScreen());
+  feedbackScreen1(_shellNavigatorKey) => GoRoute(
+      path: AppRoutes.feedbackScreen1,
+      parentNavigatorKey: _shellNavigatorKey,
+      redirect: (context, state) => redirect(context),
+      builder: (_, __) => FeedBackScreen());
   termsAndConditions(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.termsAndConditions,
       parentNavigatorKey: _shellNavigatorKey,
