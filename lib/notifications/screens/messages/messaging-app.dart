@@ -447,14 +447,18 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
       });
 
       if (result != null) {
-        if (_sizeKbs > maxSizeKbs) {
-          showSnackBar(
-              "Unable to send file as the file size is greater than 16mb.",
-              false,
-              context);
+        if (result.files.first.name.endsWith('.pdf')) {
+          if (_sizeKbs > maxSizeKbs) {
+            showSnackBar(
+                "Unable to send file as the file size is greater than 16mb.",
+                false,
+                context);
+          } else {
+            filePicked = result;
+            _showPDFPreview(context, result);
+          }
         } else {
-          filePicked = result;
-          _showPDFPreview(context, result);
+          showSnackBar("Please select a valid PDF file.", false, context);
         }
       }
     }

@@ -102,8 +102,8 @@ class ImageTile extends StatelessWidget {
             ),
           ),
           Positioned(
-            right: 7,
-            top: 7,
+            right: 0,
+            top: 0,
             child: GestureDetector(
               onTap: () async {
                 if (kIsWeb) {
@@ -114,14 +114,17 @@ class ImageTile extends StatelessWidget {
                   await PhotovaultController().downloadOneImage(imageUrl);
                 }
               },
-              child: CircleAvatar(
-                radius: 15,
-                backgroundColor: Colors.white.withOpacity(0.5),
-                child: const Center(
-                  child: Icon(
-                    Icons.download,
-                    size: 18,
-                    color: Color.fromARGB(255, 64, 82, 64),
+              child: Padding(
+                padding: EdgeInsets.all(7),
+                child: CircleAvatar(
+                  radius: 15,
+                  backgroundColor: Colors.white.withOpacity(0.5),
+                  child: const Center(
+                    child: Icon(
+                      Icons.download,
+                      size: 18,
+                      color: Color.fromARGB(255, 64, 82, 64),
+                    ),
                   ),
                 ),
               ),
