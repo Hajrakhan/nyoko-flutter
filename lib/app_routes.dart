@@ -209,7 +209,6 @@ GoRouter appRoutes = GoRouter(
                   AppRouteList().termsAndConditions(_shellNavigatorKey),
                   AppRouteList().changeUsername(_shellNavigatorKey),
                   AppRouteList().feedbackScreen(_shellNavigatorKey),
-                  AppRouteList().feedbackScreen1(_shellNavigatorKey),
                 ]),
             GoRoute(
                 parentNavigatorKey: _shellNavigatorKey,

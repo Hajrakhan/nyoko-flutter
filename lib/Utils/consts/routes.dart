@@ -4,7 +4,6 @@ class AppRoutes {
   static String forgotPassword = 'forgot-password';
   static const profileScreen = 'profile';
   static const feedbackScreen = 'feedback';
-  static const feedbackScreen1 = 'feedback1';
 
   static const dashbaordScreen = 'dashboard';
   static const photoshootsScreen = 'photoshoots';

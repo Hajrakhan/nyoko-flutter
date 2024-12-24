@@ -34,6 +34,7 @@ Widget inputField(
     maxLength: maxLength,
     onChanged: onChanged,
     obscureText: obscureText,
+    initialValue: initialValue,
     enabled: enabled,
     keyboardType: inputType,
     validator: (value) => validator(value!),
