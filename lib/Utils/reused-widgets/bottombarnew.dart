@@ -51,6 +51,7 @@ class LayoutScaffold1 extends StatelessWidget {
     double size = MediaQuery.of(context).size.width;
     chatController.getUnreadMessagesCount();
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: ColorConsts.kBackgroundColor,
       bottomNavigationBar: size < 600
           ? Obx(() {
