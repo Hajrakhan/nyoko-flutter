@@ -47,31 +47,33 @@ class LayoutScaffold1 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     ChatControllerGetx chatController = Get.find();
-
     double size = MediaQuery.of(context).size.width;
     chatController.getUnreadMessagesCount();
     return Scaffold(
-      extendBodyBehindAppBar: true,
+      extendBodyBehindAppBar: false,
       extendBody: true,
       backgroundColor: ColorConsts.kBackgroundColor,
       bottomNavigationBar: size < 600
-          ? Obx(() {
-              isPhotographer = AuthController().isVerifiedPhotographer;
-              return BottomNavigationBar(
-                  selectedLabelStyle: labelStyle(
-                    selectedColor,
-                  ),
-                  unselectedLabelStyle: labelStyle(unselectedColor),
-                  backgroundColor: ColorConsts.kBackgroundColor,
-                  currentIndex: bottombarController.selectedIndex.value,
-                  type: BottomNavigationBarType.fixed,
-                  selectedItemColor: selectedColor,
-                  unselectedItemColor: unselectedColor,
-                  onTap: (int index) {
-                    _goOtherTab(context, index);
-                  },
-                  items: getItem());
-            })
+          ? MediaQuery.of(context).viewInsets.bottom > 0
+              ? null
+              : Obx(() {
+                  isPhotographer = AuthController().isVerifiedPhotographer;
+
+                  return BottomNavigationBar(
+                      selectedLabelStyle: labelStyle(
+                        selectedColor,
+                      ),
+                      unselectedLabelStyle: labelStyle(unselectedColor),
+                      backgroundColor: ColorConsts.kBackgroundColor,
+                      currentIndex: bottombarController.selectedIndex.value,
+                      type: BottomNavigationBarType.fixed,
+                      selectedItemColor: selectedColor,
+                      unselectedItemColor: unselectedColor,
+                      onTap: (int index) {
+                        _goOtherTab(context, index);
+                      },
+                      items: getItem());
+                })
           : null,
       body: child,
     );
