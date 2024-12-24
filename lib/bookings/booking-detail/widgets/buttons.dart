@@ -22,6 +22,7 @@ import 'package:nyoko/bookings/photovault/file-manager-controller.dart';
 import 'package:nyoko/bookings/photovault/screens/external-linkk-screen.dart';
 import 'package:nyoko/bookings/photovault/screens/upload.dart';
 import 'package:nyoko/bookings/photovault/screens/viewPhotos.dart';
+import 'package:path/path.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:nyoko/Utils/web-functions.dart'
     if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
@@ -193,7 +194,8 @@ class ActionButtons {
     return buttonCustom(
         title: 'Complete Photoshoot',
         onPressed: () {
-          bookingDetailController.updateBookingStatus(status: 'Completed');
+          bookingDetailController.updateBookingStatus(
+              status: 'Completed', context: context);
         },
         context: context);
   }
@@ -221,7 +223,8 @@ class ActionButtons {
               EasyLoading.show(status: 'Please wait...');
               photovaultController.getDownloadLink(bookingId).then((value) => {
                     bookingDetailController
-                        .updateBookingStatus(status: 'Delivered')
+                        .updateBookingStatus(
+                            status: 'Delivered', context: context)
                         .then((value) => {
                               EasyLoading.dismiss(),
                               if (value == 400)
@@ -256,7 +259,8 @@ class ActionButtons {
               EasyLoading.show(status: 'Please wait...');
               photovaultController.getDownloadLink(bookingId).then((value) => {
                     bookingDetailController
-                        .updateBookingStatus(status: 'Delivered')
+                        .updateBookingStatus(
+                            status: 'Delivered', context: context)
                         .then((value) => {
                               EasyLoading.dismiss(),
                               if (value == 400)
@@ -294,7 +298,7 @@ class ActionButtons {
           onPressed: () async {
             EasyLoading.show(status: 'Confirming your booking...');
             int status = await bookingDetailController.updateBookingStatus(
-                status: 'Confirmed');
+                status: 'Confirmed', context: context);
             if (status == 200) {
               photovaultController.getDeliverables(bookingid);
             } else if (status == 406) {
@@ -323,7 +327,7 @@ class ActionButtons {
             EasyLoading.show(status: 'Cancelling your booking...');
 
             bookingDetailController
-                .updateBookingStatus(status: 'Cancelled')
+                .updateBookingStatus(status: 'Cancelled', context: context)
                 .then((status) {
               if (status == 200) {
                 EasyLoading.dismiss();
@@ -357,7 +361,8 @@ class ActionButtons {
             ),
             color: ColorConsts.kCancelButtonColor,
             onPressed: () {
-              bookingDetailController.updateBookingStatus(status: 'Withdrawn');
+              bookingDetailController.updateBookingStatus(
+                  status: 'Withdrawn', context: context);
             }));
   }
 

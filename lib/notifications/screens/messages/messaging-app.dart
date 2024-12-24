@@ -992,8 +992,8 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
                                       ),
                                     )
                                   : PhotoView(
-                                      imageProvider:
-                                          FileImage(File(image[index].path)),
+                                      imageProvider: FileImage(
+                                          File(image[currentIndex].path)),
                                       minScale:
                                           PhotoViewComputedScale.contained *
                                               0.9,

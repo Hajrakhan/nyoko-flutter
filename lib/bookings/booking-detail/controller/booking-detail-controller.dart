@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
+import 'package:nyoko/Utils/functions/parse_error.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/raiting.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
@@ -123,22 +125,28 @@ class BookingDetailController extends GetxController {
     isLoading.value = false;
   }
 
-  updateBookingStatus({required String status}) async {
-    isError.value = false;
-    error.value = "";
-    int response =
-        await Bookings().updateStatus(selectedBooking!.value.id!, status);
+  updateBookingStatus({required String status, required context}) async {
+    try {
+      isError.value = false;
+      error.value = "";
+      int response =
+          await Bookings().updateStatus(selectedBooking!.value.id!, status);
 
-    EasyLoading.dismiss();
+      EasyLoading.dismiss();
 
-    if (response == 200) {
-      if (status == 'Confirmed') {
-        photovaultController.getDeliverables(selectedBooking!.value.id);
+      if (response == 200) {
+        if (status == 'Confirmed') {
+          photovaultController.getDeliverables(selectedBooking!.value.id);
+        }
+        selectedBooking!.value.bookingStatus!.name = status;
+        selectedBooking!.refresh();
       }
-      selectedBooking!.value.bookingStatus!.name = status;
-      selectedBooking!.refresh();
+      return response;
+    } catch (e) {
+      EasyLoading.dismiss();
+      String errorMessage = parseError(e);
+      showSnackBar(errorMessage, false, context);
     }
-    return response;
   }
 
   String? get profilePicture => AuthController().isVerifiedPhotographer == false

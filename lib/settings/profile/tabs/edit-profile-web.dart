@@ -199,6 +199,8 @@ class EditProfileWeb extends StatelessWidget {
                                                 initialEntryMode:
                                                     DatePickerEntryMode.input,
                                                 context: context,
+                                                errorInvalidText:
+                                                    "Age must be greater then 18",
                                                 locale:
                                                     const Locale('en', 'IN'),
                                                 initialDate: profileController

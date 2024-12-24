@@ -407,7 +407,18 @@ class Bookings {
       final response = await ApiWrapper.put('/booking/update/status/',
           body: {'id': id, 'status': status}, isauthenticated: true);
       debugPrint(utf8.decode(response.bodyBytes));
-      return response.statusCode;
+      if (response.statusCode == 200) {
+        return response.statusCode;
+      } else {
+        String responseBody = response.body;
+        Map<String, dynamic> map = json.decode(responseBody);
+        if (map.containsKey('message')) {
+          throw Exception(map['message']); // Server-specific error message
+        } else {
+          throw Exception(
+              "An error occurred while update the booking. Please try again later.");
+        }
+      }
     } catch (e) {
       throw Exception(e);
     }
