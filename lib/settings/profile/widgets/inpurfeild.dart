@@ -24,11 +24,10 @@ Widget inputField(
     Function(String)? onChanged,
     Widget? trailingIcon,
     bool required = false}) {
-  return TextFormField(
+  return TextField(
     onTapOutside: (value) {
       if (!isWeb) FocusScope.of(context!).nextFocus();
     },
-    initialValue: initialValue,
     controller: controller,
     maxLines: maxLines,
     minLines: minLines ?? 1,
@@ -38,7 +37,7 @@ Widget inputField(
     obscureText: obscureText,
     enabled: enabled,
     keyboardType: inputType,
-    validator: (value) => validator(value!),
+    // validator: (value) => validator(value!),
     autofocus: false,
     enableSuggestions: false,
     autocorrect: false,
