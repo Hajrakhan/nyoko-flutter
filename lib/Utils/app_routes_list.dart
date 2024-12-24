@@ -26,6 +26,7 @@ import 'package:nyoko/notifications/screens/messages/messaging.dart';
 import 'package:nyoko/dashboard/screens/rank/leaderboard.dart';
 import 'package:nyoko/settings/screens/bookmarkeduser-screen.dart';
 import 'package:nyoko/settings/screens/feedback.dart';
+import 'package:nyoko/settings/screens/feedback1.dart';
 import 'package:nyoko/settings/screens/invite.dart';
 import 'package:nyoko/settings/screens/privacypolicy.dart';
 import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
@@ -245,7 +246,7 @@ class AppRouteList {
       path: AppRoutes.feedbackScreen1,
       parentNavigatorKey: _shellNavigatorKey,
       redirect: (context, state) => redirect(context),
-      builder: (_, __) => FeedBackScreen());
+      builder: (_, __) => Feedback1());
   termsAndConditions(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.termsAndConditions,
       parentNavigatorKey: _shellNavigatorKey,
