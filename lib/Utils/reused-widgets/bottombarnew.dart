@@ -53,7 +53,6 @@ class LayoutScaffold1 extends StatelessWidget {
     return Scaffold(
       extendBodyBehindAppBar: true,
       extendBody: true,
-      resizeToAvoidBottomInset: false,
       backgroundColor: ColorConsts.kBackgroundColor,
       bottomNavigationBar: size < 600
           ? Obx(() {
