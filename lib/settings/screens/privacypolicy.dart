@@ -7,6 +7,8 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:nyoko/auth/widgets/reused_widgets.dart';
+import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/web-functions.dart'
     if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
@@ -107,6 +109,9 @@ class _PrivacyPolicyScreenWidgetState extends State<PrivacyPolicyScreenWidget> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      isWeb
+                          ? WebReusedWidgets.headingWidget("Privacy Policy")
+                          : ReusedWidgets.headingWidget("Privacy Policy"),
                       const SizedBox(
                         height: 20,
                       ),
@@ -118,15 +123,6 @@ class _PrivacyPolicyScreenWidgetState extends State<PrivacyPolicyScreenWidget> {
                             color: Colors.white,
                           ),
                           children: [
-                            TextSpan(
-                              text: "PRIVACY POLICY\n\n",
-                              style: TextStyle(
-                                fontFamily: 'Lato',
-                                fontSize: 30,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.white,
-                              ),
-                            ),
                             TextSpan(
                               text: "Last updated ",
                               style: TextStyle(

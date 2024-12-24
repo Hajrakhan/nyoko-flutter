@@ -6,6 +6,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/settings/account_settings/account_setting_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/widgets/settingTile.dart';
@@ -33,14 +34,7 @@ class AccountScreenApp extends StatelessWidget {
                 margin: const EdgeInsets.symmetric(
                   vertical: AlignmentConstants.spaceBetweenCards,
                 ),
-                child: const Text("Account",
-                    style: TextStyle(
-                      fontFamily: kFontFamily,
-                      fontSize: 24,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 2,
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                    )),
+                child: ReusedWidgets.headingWidget("Account"),
               ),
               const SizedBox(
                 height: 20,

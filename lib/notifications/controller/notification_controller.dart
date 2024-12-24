@@ -145,6 +145,7 @@ class NotificationController extends GetxController {
       notificationsList[i].read = true;
     }
     notificationsList.refresh();
+    chatControllerGetx.getUnreadMessagesCount();
 
     await Notifications().markAllAsRead();
   }

@@ -892,36 +892,32 @@ class PhotographerScreenApp extends StatelessWidget {
                       onPressed: () async {
                         EasyLoading.show(status: 'Blocking');
 
-                        await UserData().blockUser(snapshot.id!).then((value) {
-                          EasyLoading.dismiss();
-                          if (value == 201) {
-                            HomeController homeController = Get.find();
-                            ChatControllerGetx chatControllerGetx = Get.find();
-                            BottombarController bottombarController =
-                                Get.find();
-                            Navigator.of(context).pop();
-                            Navigator.of(context).pop();
-                            Navigator.of(context).pop();
-                            if (fromChat! == true) {
-                              Navigator.of(context).pop();
-                            }
+                        int status = await UserData().blockUser(snapshot.id!);
+                        EasyLoading.dismiss();
+                        if (status == 201) {
+                          Navigator.of(context).pop();
+                          Navigator.of(context).pop();
+                          Get.find<BottombarController>().selectedIndex.value =
+                              0;
+                          GoRouter.of(context)
+                              .replace('/${AppRoutes.homeScreen}');
 
-                            homeController.getBookMarkedPhotographers();
-                            bottombarController.onUpdated(0);
+                          // GoRouter.of(context).go('/${AppRoutes.homeScreen}');
+                          // GoRouter.of(context)
+                          //     .go('/${AppRoutes.photoshootsScreen}');
 
-                            // PersistentNavBarNavigator.pushNewScreen(context,
-                            //     screen: HomeScreen());
-                            showSnackBar(
-                                "The user has been blocked", true, context);
-                          } else {
-                            Navigator.of(context).pop();
-                            Navigator.of(context).pop();
-                            showSnackBar(
-                                "You can't block a user with active bookings. Please resolve your bookings before blocking them",
-                                false,
-                                context);
-                          }
-                        });
+                          // PersistentNavBarNavigator.pushNewScreen(context,
+                          //     screen: HomeScreen());
+                          showSnackBar(
+                              "The user has been blocked", true, context);
+                        } else {
+                          Navigator.of(context).pop();
+                          Navigator.of(context).pop();
+                          showSnackBar(
+                              "You can't block a user with active bookings. Please resolve your bookings before blocking them",
+                              false,
+                              context);
+                        }
                       },
                       style: ButtonStyle(
                         backgroundColor: WidgetStateProperty.all(

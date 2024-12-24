@@ -6,6 +6,7 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -510,108 +511,281 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
                   ),
                 ),
                 Positioned(
-                  top: 60,
+                  top: 50,
                   child: Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 5),
-                    height: MediaQuery.of(context).size.height * 0.67,
+                    height: 70,
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 5, horizontal: 20),
                     width: MediaQuery.of(context).size.width,
-                    color: ColorConsts.kCardsColor,
-                    child: Stack(
-                      children: <Widget>[
-                        GoogleMap(
-                          mapType: MapType.normal,
-                          liteModeEnabled: false,
-                          initialCameraPosition: CameraPosition(
-                            target: myLocation!,
-                            zoom: 15,
-                          ),
-                          mapToolbarEnabled: false,
-                          myLocationEnabled: false,
-                          myLocationButtonEnabled: false,
-                          buildingsEnabled: false,
-                          scrollGesturesEnabled: true,
-                          zoomControlsEnabled: false,
-                          zoomGesturesEnabled: true,
-                          cameraTargetBounds: CameraTargetBounds.unbounded,
-                          onCameraMove: (position) async {
-                            FocusManager.instance.primaryFocus?.unfocus();
-                            // Make center of the map as the picked location
-                            setState(() {
-                              myLocation = _searchController.text.isNotEmpty
-                                  ? LatLng(
-                                      position.target.latitude,
-                                      position.target.longitude,
-                                    )
-                                  : myLocation;
-                            });
-                          },
-                          onCameraIdle: () async {
-                            FocusManager.instance.primaryFocus?.unfocus();
-                            //user dragged map
-                            if (isMapDragged) {
-                              final GoogleMapController controller =
-                                  await _controller.future;
-
-                              myLocation = await controller.getLatLng(
-                                ScreenCoordinate(
-                                  x: (MediaQuery.of(context).size.width * 0.5)
-                                      .floor(),
-                                  y: ((MediaQuery.of(context).size.height) *
-                                          0.70 /
-                                          2)
-                                      .floor(),
+                    child: autoCompleteTextField(_locationFocusNode),
+                  ),
+                ),
+                Positioned(
+                  top: 130,
+                  child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      height: MediaQuery.of(context).size.height * 0.58,
+                      width: MediaQuery.of(context).size.width,
+                      color: ColorConsts.kCardsColor,
+                      child: Stack(children: [
+                        Container(
+                          height: MediaQuery.of(context).size.height * 0.53,
+                          width: MediaQuery.of(context).size.width,
+                          color: ColorConsts.kBackgroundColor,
+                          child: Stack(
+                            children: <Widget>[
+                              GoogleMap(
+                                mapType: MapType.normal,
+                                liteModeEnabled: false,
+                                initialCameraPosition: CameraPosition(
+                                  target: myLocation!,
+                                  zoom: 15,
                                 ),
-                              );
-                            } else {
-                              isMapDragged = true;
-                            }
-                          },
-                          onMapCreated: (GoogleMapController controller) {
-                            setState(() {
-                              mapController = controller;
-                              controller.moveCamera(
-                                CameraUpdate.newCameraPosition(
-                                  CameraPosition(
-                                    target: myLocation!,
-                                    zoom: 15,
+                                mapToolbarEnabled: false,
+                                myLocationEnabled: false,
+                                myLocationButtonEnabled: false,
+                                buildingsEnabled: false,
+                                scrollGesturesEnabled: kIsWeb ? false : true,
+                                zoomControlsEnabled: false,
+                                zoomGesturesEnabled: true,
+                                cameraTargetBounds:
+                                    CameraTargetBounds.unbounded,
+                                onCameraMove: (position) async {
+                                  FocusManager.instance.primaryFocus?.unfocus();
+                                  // Make center of the map as the picked location
+                                  setState(() {
+                                    myLocation =
+                                        _searchController.text.isNotEmpty
+                                            ? LatLng(
+                                                position.target.latitude,
+                                                position.target.longitude,
+                                              )
+                                            : myLocation;
+                                  });
+                                },
+                                // onCameraMoveStarted: () {
+                                //   isMapDragged = true;
+                                // },
+                                onCameraIdle: () async {
+                                  FocusManager.instance.primaryFocus?.unfocus();
+                                  //user dragged map
+                                  if (isMapDragged!) {
+                                    final GoogleMapController controller =
+                                        await _controller.future;
+
+                                    final LatLng latLng =
+                                        await controller.getLatLng(
+                                      ScreenCoordinate(
+                                        x: (Get.size.width * 0.5).floor(),
+                                        y: ((Get.size.height) * 0.70 / 2)
+                                            .floor(),
+                                      ),
+                                    );
+                                    if (!kIsWeb) {
+                                      final List<Placemark> placemarks =
+                                          await placemarkFromCoordinates(
+                                              latLng.latitude,
+                                              latLng.longitude);
+
+                                      String address = '';
+                                      if (placemarks.first.street != null &&
+                                          placemarks.first.street!.isNotEmpty) {
+                                        address +=
+                                            '${placemarks.first.street!}, ';
+                                      }
+
+                                      if (placemarks.first.subLocality !=
+                                              null &&
+                                          placemarks
+                                              .first.subLocality!.isNotEmpty) {
+                                        address +=
+                                            '${placemarks.first.subLocality!}, ';
+                                      }
+
+                                      if (placemarks.first.locality != null &&
+                                          placemarks
+                                              .first.locality!.isNotEmpty) {
+                                        address +=
+                                            '${placemarks.first.locality!}, ';
+                                      }
+
+                                      if (placemarks.first.administrativeArea !=
+                                              null &&
+                                          placemarks.first.administrativeArea!
+                                              .isNotEmpty) {
+                                        address +=
+                                            '${placemarks.first.administrativeArea!}, ';
+                                      }
+
+                                      if (placemarks.first.country != null) {
+                                        address += placemarks.first.country!;
+                                      }
+                                      // if between , two names are same, remove one
+                                      List<String> addressList =
+                                          address.split(', ');
+                                      addressList =
+                                          addressList.toSet().toList();
+                                      setState(() {
+                                        // ignore: unnecessary_null_comparison
+                                        _searchController.text = placemarks
+                                                    .first !=
+                                                ""
+                                            ? '${placemarks.first.street},${placemarks.first.locality},${placemarks.first.name}'
+                                            : '';
+                                      });
+                                    }
+                                    //location changed programatically
+                                    else {
+                                      isMapDragged = true;
+                                    }
+                                  }
+                                },
+                                onMapCreated: (GoogleMapController controller) {
+                                  setState(() {
+                                    mapController = controller;
+                                    controller.moveCamera(
+                                      CameraUpdate.newCameraPosition(
+                                        CameraPosition(
+                                          target: myLocation!,
+                                          zoom: 15,
+                                        ),
+                                      ),
+                                    );
+                                  });
+                                  _controller.complete(controller);
+                                },
+                              ),
+
+                              //pick icon in center
+                              Positioned(
+                                top: MediaQuery.of(context).size.width * 0.5 -
+                                    25,
+                                left: MediaQuery.of(context).size.width * 0.5 -
+                                    25,
+                                child: Container(
+                                  height: 50,
+                                  width: 50,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(50),
+                                    //little shadow
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withOpacity(0.3),
+                                        spreadRadius: 0.5,
+                                        blurRadius: 10,
+                                        offset: const Offset(0,
+                                            25), // changes position of shadow
+                                      ),
+                                    ],
+                                  ),
+                                  child: const Icon(
+                                    Icons.location_on,
+                                    size: 50,
+                                    color: ColorConsts.kCancelButtonColor,
                                   ),
                                 ),
-                              );
-                            });
-                            _controller.complete(controller);
-                          },
-                        ),
-
-                        //pick icon in center
-                        Positioned(
-                          top: MediaQuery.of(context).size.width * 0.5 - 25,
-                          left: MediaQuery.of(context).size.width * 0.5 - 25,
-                          child: Container(
-                            height: 50,
-                            width: 50,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(50),
-                              //little shadow
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.3),
-                                  spreadRadius: 0.5,
-                                  blurRadius: 10,
-                                  offset: const Offset(
-                                      0, 25), // changes position of shadow
-                                ),
-                              ],
-                            ),
-                            child: const Icon(
-                              Icons.location_on,
-                              size: 50,
-                              color: ColorConsts.kCancelButtonColor,
-                            ),
+                              ),
+                            ],
                           ),
                         ),
-                      ],
-                    ),
-                  ),
+                      ])
+
+                      // Stack(
+                      //   children: <Widget>[
+                      //     GoogleMap(
+                      //       mapType: MapType.normal,
+                      //       liteModeEnabled: false,
+                      //       initialCameraPosition: CameraPosition(
+                      //         target: myLocation!,
+                      //         zoom: 15,
+                      //       ),
+                      //       mapToolbarEnabled: false,
+                      //       myLocationEnabled: false,
+                      //       myLocationButtonEnabled: false,
+                      //       buildingsEnabled: false,
+                      //       scrollGesturesEnabled: true,
+                      //       zoomControlsEnabled: false,
+                      //       zoomGesturesEnabled: true,
+                      //       cameraTargetBounds: CameraTargetBounds.unbounded,
+                      //       onCameraMove: (position) async {
+                      //         FocusManager.instance.primaryFocus?.unfocus();
+                      //         // Make center of the map as the picked location
+                      //         setState(() {
+                      //           myLocation = _searchController.text.isNotEmpty
+                      //               ? LatLng(
+                      //                   position.target.latitude,
+                      //                   position.target.longitude,
+                      //                 )
+                      //               : myLocation;
+                      //         });
+                      //       },
+                      //       onCameraIdle: () async {
+                      //         FocusManager.instance.primaryFocus?.unfocus();
+                      //         //user dragged map
+                      //         if (isMapDragged) {
+                      //           final GoogleMapController controller =
+                      //               await _controller.future;
+
+                      //           myLocation = await controller.getLatLng(
+                      //             ScreenCoordinate(
+                      //               x: (MediaQuery.of(context).size.width * 0.5)
+                      //                   .floor(),
+                      //               y: ((MediaQuery.of(context).size.height) *
+                      //                       0.70 /
+                      //                       2)
+                      //                   .floor(),
+                      //             ),
+                      //           );
+                      //         } else {
+                      //           isMapDragged = true;
+                      //         }
+                      //       },
+                      //       onMapCreated: (GoogleMapController controller) {
+                      //         setState(() {
+                      //           mapController = controller;
+                      //           controller.moveCamera(
+                      //             CameraUpdate.newCameraPosition(
+                      //               CameraPosition(
+                      //                 target: myLocation!,
+                      //                 zoom: 15,
+                      //               ),
+                      //             ),
+                      //           );
+                      //         });
+                      //         _controller.complete(controller);
+                      //       },
+                      //     ),
+
+                      //     Positioned(
+                      //       top: MediaQuery.of(context).size.width * 0.5 - 25,
+                      //       left: MediaQuery.of(context).size.width * 0.5 - 25,
+                      //       child: Container(
+                      //         height: 50,
+                      //         width: 50,
+                      //         decoration: BoxDecoration(
+                      //           borderRadius: BorderRadius.circular(50),
+                      //           //little shadow
+                      //           boxShadow: [
+                      //             BoxShadow(
+                      //               color: Colors.black.withOpacity(0.3),
+                      //               spreadRadius: 0.5,
+                      //               blurRadius: 10,
+                      //               offset: const Offset(
+                      //                   0, 25), // changes position of shadow
+                      //             ),
+                      //           ],
+                      //         ),
+                      //         child: const Icon(
+                      //           Icons.location_on,
+                      //           size: 50,
+                      //           color: ColorConsts.kCancelButtonColor,
+                      //         ),
+                      //       ),
+                      //     ),
+                      //   ],
+                      // ),
+
+                      ),
                 ),
                 Positioned(
                     bottom: 10,
