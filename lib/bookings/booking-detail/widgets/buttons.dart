@@ -218,7 +218,7 @@ class BookingButtons {
           ),
           color: Colors.green.withOpacity(0.8),
           onPressed: () {
-            if (photovaultController.link.value != "" ||
+            if (photovaultController.linkController.value.text != "" ||
                 photovaultController.folderName!.totalFiles != 0) {
               EasyLoading.show(status: 'Please wait...');
               photovaultController.getDownloadLink(bookingId).then((value) => {

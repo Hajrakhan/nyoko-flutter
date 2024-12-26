@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:gal/gal.dart';
@@ -19,9 +20,12 @@ import 'package:url_launcher/url_launcher.dart';
 
 class PhotovaultController extends GetxController {
   List<String> files = [];
+
+  Rx<TextEditingController> linkController = TextEditingController().obs;
+
   List<DropboxFileModel> dropboxFile = [];
   DeliverableModel? folderName;
-  Rx<String> link = "".obs;
+  // Rx<String> link = "".obs;
   RxBool isLoading = false.obs;
   FileManagerController filerManagerController =
       Get.put(FileManagerController());
@@ -86,7 +90,7 @@ class PhotovaultController extends GetxController {
 
     folderName = await photovaultBackend.getFolder(bookingId);
     if (folderName!.externalLink != null) {
-      link.value = folderName!.externalLink!;
+      linkController.value.text = folderName!.externalLink!;
     }
     await getFiles(bookingId);
     isLoading.value = false;

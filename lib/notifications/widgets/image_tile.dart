@@ -115,7 +115,7 @@ class ImageTile extends StatelessWidget {
                 }
               },
               child: Padding(
-                padding: EdgeInsets.all(7),
+                padding: EdgeInsets.all(12),
                 child: CircleAvatar(
                   radius: 15,
                   backgroundColor: Colors.white.withOpacity(0.5),

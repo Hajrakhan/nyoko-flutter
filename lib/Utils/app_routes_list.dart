@@ -7,6 +7,7 @@ import 'package:nyoko/becomeaph/onboarding.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
@@ -158,24 +159,13 @@ class AppRouteList {
       redirect: (context, state) => redirect(context),
       builder: (_, __) {
         Get.delete<ProfileController>();
+        Get.delete<ReviewsController>();
 
         return ProfileScreen();
       });
   becomPhotographer(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.becomePhotographerScreen,
       parentNavigatorKey: _shellNavigatorKey,
-      // redirect: (context, state) {
-      //   bool? isLoggedIn = Get.find<AuthController>().isLoggedIn;
-
-      //   if (isLoggedIn == false) {
-      //     return AppRoutes.initialRoute;
-      //   } else {
-      //     if (state.extra == null) {
-      //       return '/${AppRoutes.onBoardAsPhotographerScreen}';
-      //     }
-      //     return null;
-      //   }
-      // },
       builder: (_, __) => BecomePhotographerScreen());
   onBoardAsPhotographerScreen(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,

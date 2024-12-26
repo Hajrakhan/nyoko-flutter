@@ -429,17 +429,21 @@ class Bookings {
       final response = await ApiWrapper.post('/files/external-link/',
           body: {'booking_id': bookingId, 'link': link}, isauthenticated: true);
       debugPrint(utf8.decode(response.bodyBytes));
-      return response.statusCode;
+      if (response.statusCode == 200) {
+        return response.statusCode;
+      } else {
+        Map<String, dynamic> map = json.decode(response.body);
+        if (map.containsKey('message')) {
+          throw Exception(map['message']); // Server-specific error message
+        } else {
+          throw Exception(
+              "An error occurred while adding the link. Please check your link and try again.");
+        }
+      }
     } catch (e) {
-      throw Exception(e);
+      rethrow;
     }
   }
-
-  ///booking/availability/2/2023-03-14
-  ///get availability of a photographer
-  ///booking/availability/{photographer_id}/{date}
-  ///date format yyyy-mm-dd
-  ///return a list of time
 
   Future<List<DateTime>> getAvailability(int id, String date) async {
     try {

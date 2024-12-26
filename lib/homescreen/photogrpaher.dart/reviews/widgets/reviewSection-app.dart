@@ -25,7 +25,6 @@ class ReviewSectionWidget extends StatefulWidget {
 
 class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
   late PhotographerFullProfile photographerProfile;
-  int selectedIndex = 0;
   @override
   void initState() {
     super.initState();

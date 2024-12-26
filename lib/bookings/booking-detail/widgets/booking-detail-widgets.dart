@@ -4,12 +4,14 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
+import 'package:nyoko/Utils/functions/parse_error.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
@@ -29,8 +31,6 @@ import 'package:nyoko/splash/auth_controller.dart';
 import '../../../settings/profile/widgets/inpurfeild.dart';
 
 class BookingDetailWidgets {
-  static final formKey = GlobalKey<FormState>();
-
   static Widget errorCard() {
     BookingDetailController bookingDetailController = Get.find();
 
@@ -389,10 +389,8 @@ class BookingDetailWidgets {
   }
 
   static Widget attachALinkWidget(context, bookingId, bookingStatus, isWeb) {
-    TextEditingController link = TextEditingController();
     PhotovaultController photovaultController = Get.find();
-
-    link.text = photovaultController.link.value;
+    final formKey = GlobalKey<FormState>();
 
     return Form(
         key: formKey,
@@ -420,7 +418,7 @@ class BookingDetailWidgets {
               context: context,
               isWeb: isWeb,
               title: 'Add a link here',
-              controller: link,
+              controller: photovaultController.linkController.value,
               inputType: TextInputType.text,
               obscureText: false,
               maxLines: 1,
@@ -450,29 +448,38 @@ class BookingDetailWidgets {
                       onPressed: () async {
                         if (formKey.currentState!.validate()) {
                           EasyLoading.show(status: 'Adding link');
-                          int status = await Bookings()
-                              .attachALink(bookingId, link.text);
-                          EasyLoading.dismiss();
-                          if (status == 200) {
-                            photovaultController.link.value = link.text;
-                            Navigator.of(context).pop();
-                            if (bookingStatus == "Confirmed") {
-                              showSnackBar(
-                                  "Link successfully attached, now you can deliver the booking",
-                                  true,
-                                  context);
-                            } else {
-                              showSnackBar(
-                                  "Link successfully updated", true, context);
-                            }
-                          } else {
-                            if (isWeb) {
+                          try {
+                            int status = await Bookings().attachALink(bookingId,
+                                photovaultController.linkController.value.text);
+                            EasyLoading.dismiss();
+                            if (status == 200) {
                               Navigator.of(context).pop();
+                              if (bookingStatus == "Confirmed") {
+                                showSnackBar(
+                                    "Link successfully attached, now you can deliver the booking",
+                                    true,
+                                    context);
+                              } else {
+                                showSnackBar(
+                                    "Link successfully updated", true, context);
+                              }
+                            } else {
+                              if (isWeb) {
+                                Navigator.of(context).pop();
+                              }
+                              showSnackBar(
+                                  "Failed to attach Link. Try again later",
+                                  false,
+                                  context);
                             }
-                            showSnackBar(
-                                "Failed to attach Link. Try again later",
-                                false,
-                                context);
+                          } catch (e) {
+                            // Handle errors gracefully
+                            EasyLoading.dismiss();
+                            String errorMessage = parseError(e);
+                            showSnackBar(errorMessage, true, context);
+                            debugPrint("Error in createPackage: $errorMessage");
+                          } finally {
+                            EasyLoading.dismiss();
                           }
                         }
                       }),
@@ -480,8 +487,9 @@ class BookingDetailWidgets {
               ],
             ),
             SizedBox(
-              height: isWeb ? 20 : 40,
+              height: isWeb ? 0 : 40,
             ),
+            AlignmentConstants().bottomPaddingConst(context)
           ],
         ));
   }
