@@ -52,8 +52,8 @@ class LayoutScaffold1 extends StatelessWidget {
     chatController.getUnreadMessagesCount();
     return Scaffold(
         resizeToAvoidBottomInset: false,
-        // extendBodyBehindAppBar: true,
-        // extendBody: true,
+        extendBodyBehindAppBar: true,
+        extendBody: true,
         backgroundColor: ColorConsts.kBackgroundColor,
         bottomNavigationBar: size < 600
             ? Obx(() {
@@ -74,7 +74,9 @@ class LayoutScaffold1 extends StatelessWidget {
                     items: getItem());
               })
             : null,
-        body: child);
+        body: SafeArea(
+          child: child,
+        ));
   }
 
   TextStyle labelStyle(Color? color) {
