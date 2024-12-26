@@ -50,6 +50,7 @@ class NotificationAppScreen extends StatelessWidget {
                     AnnouncementsTab(),
                   ],
                 )),
+            AlignmentConstants().bottomPaddingConst(context)
           ],
         ),
       ),

@@ -26,7 +26,8 @@ class _InboxScreenAppState extends State<InboxScreenApp> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ReusedWidgets.topBar(title: "Inbox"),
-            Expanded(flex: 9, child: ChatAppWidget())
+            Expanded(flex: 9, child: ChatAppWidget()),
+            AlignmentConstants().bottomPaddingConst(context)
           ],
         ),
       ),

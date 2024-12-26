@@ -180,33 +180,33 @@ class NotificationController extends GetxController {
       RegExp regex = RegExp(r'^\/photoshoot-details\/\d+$');
       double screenWidth = MediaQuery.of(context).size.width;
 
-      if (regex.hasMatch(url) && screenWidth > 600) {
+      // if (regex.hasMatch(url) && screenWidth > 600) {
+      //   final bookingId = url.split('/').last;
+      //   Get.delete<BookingDetailController>();
+      //   BookingDetailController photoshootController =
+      //       Get.put(BookingDetailController());
+      //   photoshootController.selectedBooking == null;
+      //   await photoshootController.getBookingByIdBe(bookingId);
+      //   if (photoshootController.selectedBooking == null) {
+      //     showSnackBar("Booking not found", false, context);
+      //   } else {
+      //     BookingDetailWeb.show(context: context);
+      //   }
+      // } else {
+      if (regex.hasMatch(url)) {
         final bookingId = url.split('/').last;
-        Get.delete<BookingDetailController>();
-        BookingDetailController photoshootController =
-            Get.put(BookingDetailController());
-        photoshootController.selectedBooking == null;
-        await photoshootController.getBookingByIdBe(bookingId);
-        if (photoshootController.selectedBooking == null) {
-          showSnackBar("Booking not found", false, context);
-        } else {
-          BookingDetailWeb.show(context: context);
-        }
+        final link = '/photoshoot-details/';
+        final currentPath =
+            GoRouter.of(context).routerDelegate.currentConfiguration.fullPath;
+        GoRouter.of(context).go(
+            currentPath + link + '${encodeBookingId(bookingId)}',
+            extra: {"app": true});
       } else {
-        if (regex.hasMatch(url)) {
-          final bookingId = url.split('/').last;
-          final link = '/photoshoot-details/';
-          final currentPath =
-              GoRouter.of(context).routerDelegate.currentConfiguration.fullPath;
-          GoRouter.of(context).go(
-              currentPath + link + '${encodeBookingId(bookingId)}',
-              extra: {"app": true});
-        } else {
-          final currentPath =
-              GoRouter.of(context).routerDelegate.currentConfiguration.fullPath;
-          GoRouter.of(context).go(currentPath + url, extra: {"app": true});
-        }
+        final currentPath =
+            GoRouter.of(context).routerDelegate.currentConfiguration.fullPath;
+        GoRouter.of(context).go(currentPath + url, extra: {"app": true});
       }
+      // }
     }
   }
 

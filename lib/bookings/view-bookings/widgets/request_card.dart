@@ -98,11 +98,6 @@ class RequestCard {
                             AlignmentConstants.borderRadius)),
                   ),
                   onPressed: () {
-                    // Get.delete<BookingDetailController>();
-                    // Get.delete<PhotovaultController>();
-                    // BookingDetailController bookingDetailController =
-                    //     Get.put(BookingDetailController());
-                    // bookingDetailController.setSelectedBooking(booking!);
                     String encryptedBookingId =
                         encodeBookingId(booking!.id.toString());
                     final currentPath = GoRouter.of(context)

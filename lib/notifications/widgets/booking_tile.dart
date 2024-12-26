@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/app_routes_list.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -9,7 +8,6 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
-import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-web.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
@@ -79,15 +77,12 @@ class BookingTile extends StatelessWidget {
                   BookingDetailController bookingDetailController =
                       Get.put(BookingDetailController());
                   bookingDetailController.setSelectedBooking(booking!);
-                  if (isWeb!) {
-                    BookingDetailWeb.show(context: context);
-                  } else {
-                    GoRouter.of(context).push(
-                        '/${AppRoutes.photoshootDetailScreen}/$bookingId');
-                    // Navigator.of(context).push(MaterialPageRoute(
-                    //     builder: (context) =>
-                    //         ViewBookingDetailScreen(bookingId: bookingId!)));
-                  }
+
+                  GoRouter.of(context)
+                      .push('/${AppRoutes.photoshootDetailScreen}/$bookingId');
+                  // Navigator.of(context).push(MaterialPageRoute(
+                  //     builder: (context) =>
+                  //         ViewBookingDetailScreen(bookingId: bookingId!)));
                 }
               },
               child: Container(

@@ -287,6 +287,7 @@ class TermsAndConditionsScreenWidget extends StatelessWidget {
                       section26Widget(),
                       section27Widget(),
                       section28Widget(),
+                      AlignmentConstants().bottomPaddingConst(context)
                     ],
                   ),
                 ),

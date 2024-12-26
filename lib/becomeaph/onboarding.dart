@@ -270,7 +270,8 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
             Padding(
               padding: const EdgeInsets.only(top: 70, bottom: 30),
               child: letsStartButton(false),
-            )
+            ),
+            AlignmentConstants().bottomPaddingConst(context)
           ],
         )));
   }

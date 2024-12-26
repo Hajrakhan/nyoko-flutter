@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/auth/message.dart';
-import 'package:nyoko/auth/widgets/reused_widgets.dart';
-import 'package:nyoko/becomeaph/screens/become-photographer-web.dart';
 
 class WebReusedWidgets {
   static Widget headingWidget(String title) =>
-      Text(title, style: WebStyles.h2SemiBold(letterspacing: 0.2));
+      Text(title, style: WebStyles.h2SemiBold(letterspacing: 0.1));
 
   static Widget bodyWidget(
       {required String title,

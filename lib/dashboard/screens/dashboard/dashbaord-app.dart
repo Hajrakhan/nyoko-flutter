@@ -128,7 +128,8 @@ class DashboardScreenApp extends StatelessWidget {
                               },
                             ),
                           ],
-                        )
+                        ),
+                  AlignmentConstants().bottomPaddingConst(context)
                 ])))));
   }
 }

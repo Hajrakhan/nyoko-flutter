@@ -110,7 +110,8 @@ class _HomeScreenAppState extends State<HomeScreenApp> {
                             user: pagingController1.itemList![index],
                           ));
                     })),
-              )
+              ),
+              AlignmentConstants().bottomPaddingConst(context)
             ],
           ),
         ));

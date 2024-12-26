@@ -27,14 +27,14 @@ import 'package:shimmer/shimmer.dart';
 import 'package:nyoko/Utils/web-functions.dart'
     if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
 
-class ActionButtons {
+class BookingButtons {
   uploadPhotos(context, isWeb) {
     PhotovaultController photovaultController = Get.find();
     BookingDetailController bookingDetailController = Get.find();
 
     return Obx(() => Expanded(
         child: photovaultController.isLoading.value == true
-            ? ActionButtons().uploadButtonShimmer(context)
+            ? BookingButtons().uploadButtonShimmer(context)
             : BookingDetailWidgets.actionButton(
                 isWeb: isWeb,
                 fill: false,

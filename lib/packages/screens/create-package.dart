@@ -15,20 +15,17 @@ class CreatePackage extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            Column(
-              children: [
-                const SizedBox(
-                  height: 20,
-                ),
-                Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 20),
-                  child: CreatePkgForm(isWeb: false),
-                ),
-                const SizedBox(
-                  height: AlignmentConstants.bottomPadding,
-                )
-              ],
-            )
+            const SizedBox(
+              height: 20,
+            ),
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 20),
+              child: CreatePkgForm(isWeb: false),
+            ),
+            const SizedBox(
+              height: AlignmentConstants.bottomPadding,
+            ),
+            AlignmentConstants().bottomPaddingConst(context)
           ],
         ),
       ),

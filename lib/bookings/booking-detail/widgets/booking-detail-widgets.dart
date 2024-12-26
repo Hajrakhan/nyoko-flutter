@@ -63,7 +63,6 @@ class BookingDetailWidgets {
               ? defaultUserIcon()
               : InkWell(
                   onTap: () {
-                    // if (isWeb!) {
                     String bookingId = encodeBookingId(
                         bookingDetailController.bookingId.toString());
                     final currentPath = GoRouter.of(context)
@@ -74,20 +73,6 @@ class BookingDetailWidgets {
                     GoRouter.of(context).go(
                         '${currentPath}/${AppRoutes.photographerProfileScreen}/${encodeBookingId(bookingDetailController.userId!.toString())}',
                         extra: {"fromChat": true});
-//                     } else {
-//                       final currentPath = GoRouter.of(context)
-//                           .routerDelegate
-//                           .currentConfiguration
-//                           .fullPath;
-//                       final updatedPath = currentPath.replaceFirst(
-//                           ':id', bookingDetailController.bookingId.toString());
-
-// // Append the new segment and navigate
-//                       GoRouter.of(context).go(
-//                         '$updatedPath/photographer-Profile/${bookingDetailController.userId!}',
-//                         extra: {"fromChat": false},
-//                       );
-//                     }
                   },
                   child: CircleAvatar(
                     radius: 50,
@@ -102,40 +87,46 @@ class BookingDetailWidgets {
                   ),
                 ),
           const SizedBox(width: 11),
-          Flexible(
-            fit: FlexFit.loose,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                RichText(
-                  maxLines: 6,
-                  textHeightBehavior: const TextHeightBehavior(
-                    applyHeightToFirstAscent: false,
-                    applyHeightToLastDescent: false,
-                  ),
-                  text: TextSpan(
-                      text: bookingDetailController.pacakgeName,
-                      children: [
-                        TextSpan(
-                            text: ' photoshoot with ',
-                            style: AppStyles.bodyLarge(lineHeight: 1)),
-                        TextSpan(
-                            text: bookingDetailController.name,
-                            style: AppStyles.bodyLargeBold(),
-                            recognizer: TapGestureRecognizer()
-                              ..onTap = () {
-                                GoRouter.of(context).go(
-                                    '/${AppRoutes.homeScreen}/photographer-Profile/${encodeBookingId(bookingDetailController.userId.toString())}',
-                                    extra: {"fromChat": false});
-                              }),
-                      ],
-                      style: AppStyles.bodyLargeBold()),
-                ),
-                const SizedBox(height: 10),
-              ],
+          bookingDetailHeader(context)
+        ],
+      ),
+    );
+  }
+
+  Widget bookingDetailHeader(context) {
+    BookingDetailController bookingDetailController = Get.find();
+
+    return Flexible(
+      fit: FlexFit.loose,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          RichText(
+            maxLines: 6,
+            textHeightBehavior: const TextHeightBehavior(
+              applyHeightToFirstAscent: false,
+              applyHeightToLastDescent: false,
             ),
+            text: TextSpan(
+                text: bookingDetailController.pacakgeName,
+                children: [
+                  TextSpan(
+                      text: ' photoshoot with ',
+                      style: AppStyles.bodyLarge(lineHeight: 1)),
+                  TextSpan(
+                      text: bookingDetailController.name,
+                      style: AppStyles.bodyLargeBold(),
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () {
+                          GoRouter.of(context).go(
+                              '/${AppRoutes.homeScreen}/photographer-Profile/${encodeBookingId(bookingDetailController.userId.toString())}',
+                              extra: {"fromChat": false});
+                        }),
+                ],
+                style: AppStyles.bodyLargeBold()),
           ),
+          const SizedBox(height: 10),
         ],
       ),
     );
@@ -149,7 +140,8 @@ class BookingDetailWidgets {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: 22, bottom: 22),
+          padding:
+              EdgeInsets.only(top: isWeb ? 10 : 22, bottom: isWeb ? 10 : 22),
           child: BookingDetailCommonWidgets.smallHeading(
               AppString.dateTimeAndDuration),
         ),
@@ -163,13 +155,13 @@ class BookingDetailWidgets {
                   text: bookingDetailController.date,
                   icon: Icons.timelapse_outlined,
                   width: width),
-              const SizedBox(width: 15),
+              SizedBox(width: isWeb ? 70 : 15),
               BookingDetailCommonWidgets.card(
                   text: bookingDetailController.time,
                   isWeb: isWeb,
                   icon: Icons.calendar_today_outlined,
                   width: width),
-              const SizedBox(width: 15),
+              SizedBox(width: isWeb ? 70 : 15),
               BookingDetailCommonWidgets.card(
                   text: bookingDetailController.duration,
                   isWeb: isWeb,
@@ -326,11 +318,7 @@ class BookingDetailWidgets {
     if (bookingDetailController.dispute == true) {
       return const SizedBox.shrink();
     } else {
-      if (AuthController().isVerifiedPhotographer == true) {
-        return UserActionButtons().show(context, isWeb);
-      } else {
-        return UserActionButtons().show(context, isWeb);
-      }
+      return ActionButtons().show(context, isWeb);
     }
   }
 

@@ -253,7 +253,8 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
                         ],
                       ),
                     ),
-                    if (bottomsheets == true) showBottombar()
+                    if (bottomsheets == true) showBottombar(),
+                    AlignmentConstants().bottomPaddingConst(context)
                   ],
                 ),
               ),

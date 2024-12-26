@@ -373,6 +373,7 @@ class EditProfile extends StatelessWidget {
                   ),
                 ),
               ),
+              AlignmentConstants().bottomPaddingConst(context)
             ],
           )),
     ));

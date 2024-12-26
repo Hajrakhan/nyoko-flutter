@@ -79,6 +79,7 @@ class PhotoshootScreenApp extends StatelessWidget {
                 ),
               ),
             ),
+            AlignmentConstants().bottomPaddingConst(context)
           ],
         ),
       ),

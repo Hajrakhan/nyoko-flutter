@@ -316,6 +316,7 @@ class PackagesScreen extends StatelessWidget {
                               },
                             ))),
                 )),
+            AlignmentConstants().bottomPaddingConst(context)
           ],
         ),
       ),

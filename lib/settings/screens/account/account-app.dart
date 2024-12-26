@@ -107,7 +107,8 @@ class AccountScreenApp extends StatelessWidget {
                     GoRouter.of(context).go(
                         '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}/${AppRoutes.deleteAccountScreen}');
                   }),
-              divider()
+              divider(),
+              AlignmentConstants().bottomPaddingConst(context)
             ],
           ),
         ),

@@ -333,6 +333,7 @@ class _BecomePhotographerScreenState
                     ),
                   ),
                 ),
+                AlignmentConstants().bottomPaddingConst(context)
               ],
             )),
       ),
@@ -725,6 +726,7 @@ class _BecomePhotographerScreenState
                         ),
                       ),
                     ),
+                    AlignmentConstants().bottomPaddingConst(context)
                   ],
                 )),
           )),
@@ -756,7 +758,6 @@ class _BecomePhotographerScreenState
             const SizedBox(
               height: 20,
             ),
-
             Obx(
               () => profileController.portfolioController.error.value != ""
                   ? InfoWidget(
@@ -983,9 +984,7 @@ class _BecomePhotographerScreenState
                 ],
               ),
             ),
-
-            // }),
-            const SizedBox(height: 48),
+            AlignmentConstants().bottomPaddingConst(context)
           ],
         ),
       ),

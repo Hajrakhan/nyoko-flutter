@@ -106,6 +106,7 @@ class PotfolioWidget extends StatelessWidget {
               );
             },
           ),
+          AlignmentConstants().bottomPaddingConst(context)
         ],
       ),
     ));

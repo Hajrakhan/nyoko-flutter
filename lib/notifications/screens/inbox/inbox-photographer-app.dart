@@ -58,6 +58,7 @@ class InboxPhotographerApp extends StatelessWidget {
                     AnnouncementsTab(),
                   ],
                 )),
+            AlignmentConstants().bottomPaddingConst(context)
           ],
         ),
       ),

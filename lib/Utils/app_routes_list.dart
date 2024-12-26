@@ -112,7 +112,6 @@ class AppRouteList {
           path: '${AppRoutes.photoshootDetailScreen}/:id',
           redirect: (context, state) => redirect(context),
           builder: (context, state) {
-            // Get.delete<BookingDetailController>();
             int bookingId =
                 int.parse(decodeBookingId(state.pathParameters['id']!)!);
             final bookingModel = state.extra is Map

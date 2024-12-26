@@ -153,6 +153,7 @@ class SettingScreen extends StatelessWidget {
                       },
                     )
                   : const SizedBox(),
+              AlignmentConstants().bottomPaddingConst(context)
             ],
           ),
         ),

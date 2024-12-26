@@ -487,6 +487,7 @@ class EditPackageForm extends StatelessWidget {
                 ],
               ),
             ),
+            AlignmentConstants().bottomPaddingConst(context)
           ],
         ),
       ),
