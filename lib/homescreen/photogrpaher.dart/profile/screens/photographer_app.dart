@@ -902,12 +902,6 @@ class PhotographerScreenApp extends StatelessWidget {
                           GoRouter.of(context)
                               .replace('/${AppRoutes.homeScreen}');
 
-                          // GoRouter.of(context).go('/${AppRoutes.homeScreen}');
-                          // GoRouter.of(context)
-                          //     .go('/${AppRoutes.photoshootsScreen}');
-
-                          // PersistentNavBarNavigator.pushNewScreen(context,
-                          //     screen: HomeScreen());
                           showSnackBar(
                               "The user has been blocked", true, context);
                         } else {
@@ -1067,8 +1061,6 @@ class PhotographerScreenApp extends StatelessWidget {
                             await UserData()
                                 .blockUser(snapshot.id!)
                                 .then((value) {
-                              ChatControllerGetx chatControllerGetx =
-                                  Get.find();
                               if (value == 201) {
                                 HomeController homeController = Get.find();
                                 BottombarController bottombarController =

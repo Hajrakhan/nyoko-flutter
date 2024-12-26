@@ -40,12 +40,18 @@ class ChatControllerGetx extends GetxController {
   }
 
   int get haveNewNotificationsOnOtherSide {
+    int userUnreadChats = unreadNotifications.value.userUnreadChats ?? 0;
+    int photographerUnreadChats =
+        unreadNotifications.value.photographerUnreadChats ?? 0;
+    int userUnreadNotifications =
+        unreadNotifications.value.userUnreadNotifications ?? 0;
+    int photographerUnreadNotifications =
+        unreadNotifications.value.photographerUnreadNotifications ?? 0;
+
     if (AuthController().isVerifiedPhotographer) {
-      return unreadNotifications.value.userUnreadChats! +
-          unreadNotifications.value.userUnreadNotifications!;
+      return userUnreadChats + userUnreadNotifications;
     } else {
-      return unreadNotifications.value.photographerUnreadNotifications! +
-          unreadNotifications.value.photographerUnreadChats!;
+      return photographerUnreadNotifications + photographerUnreadChats;
     }
   }
 

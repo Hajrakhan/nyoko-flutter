@@ -241,6 +241,10 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
                   if (_isBusy(time)) {
                     return;
                   }
+                  // Prevent the same time being selected for both start and end
+                  if (_start == time || _end == time) {
+                    return;
+                  }
                   if (_start == null) {
                     _start = time;
                     return;
@@ -267,6 +271,8 @@ class _TimeRangePickCustomState extends State<TimeRangePickCustom> {
                     _end = temp;
                     //clear temp
                   }
+                  print(_start);
+                  print(_end);
                   widget.onDateRangeSelected(_start!, _end!);
                   Navigator.pop(context);
                 }

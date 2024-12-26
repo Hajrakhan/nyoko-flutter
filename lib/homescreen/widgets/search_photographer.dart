@@ -111,7 +111,7 @@ class SearchPhotographer extends StatelessWidget {
               onPressed: () {
                 GoRouter.of(context).go(
                     '/${AppRoutes.homeScreen}/photographer-Profile/${encodeBookingId(suggestion.id.toString())}',
-                    extra: {"fromChat": true});
+                    extra: {"fromChat": false});
               },
               icon: const Icon(
                 Icons.arrow_forward_ios,
