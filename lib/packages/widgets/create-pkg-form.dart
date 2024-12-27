@@ -355,12 +355,12 @@ class CreatePkgForm extends StatelessWidget {
                                   ? false
                                   : true,
                           onChanged: (value) async {
-                            if (value.length > 5) {
-                              packagesController.predictions.value =
-                                  await places.findAutocompletePredictions(
-                                value,
-                              );
-                            }
+                            // if (value.length > 5) {
+                            packagesController.predictions.value =
+                                await places.findAutocompletePredictions(
+                              value,
+                            );
+                            // }
                           },
                           validator: Validators.locationValidation),
                     )

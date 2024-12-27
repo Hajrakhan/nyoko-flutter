@@ -501,7 +501,8 @@ class PhotographerScreenApp extends StatelessWidget {
                             fontSize: 14,
                             fontWeight: FontWeight.w600)),
                   ),
-                )
+                ),
+                AlignmentConstants().bottomPaddingConst(context)
               ],
             ),
           );
@@ -622,6 +623,7 @@ class PhotographerScreenApp extends StatelessWidget {
                         );
                       }
                     })),
+                AlignmentConstants().bottomPaddingConst(context)
               ],
             ),
           );
@@ -679,7 +681,7 @@ class PhotographerScreenApp extends StatelessWidget {
                 Radius.circular(20),
               ),
             ),
-            height: MediaQuery.of(context).size.height * 0.4,
+            height: MediaQuery.of(context).size.height * 0.5,
             padding: const EdgeInsets.symmetric(horizontal: 20),
             width: MediaQuery.of(context).size.width,
             child: Column(
@@ -717,9 +719,7 @@ class PhotographerScreenApp extends StatelessWidget {
                         fontFamily: kFontFamily),
                   ),
                 ),
-                const SizedBox(
-                  height: 40,
-                ),
+                AlignmentConstants().bottomPaddingConst(context)
               ],
             ),
           );
@@ -963,9 +963,7 @@ class PhotographerScreenApp extends StatelessWidget {
                         color: ColorConsts.kBodyTextColor,
                         fontFamily: kFontFamily),
                   ),
-                  const SizedBox(
-                    height: 20,
-                  )
+                  AlignmentConstants().bottomPaddingConst(context)
                 ],
               ),
             ),
@@ -1062,22 +1060,14 @@ class PhotographerScreenApp extends StatelessWidget {
                                 .blockUser(snapshot.id!)
                                 .then((value) {
                               if (value == 201) {
-                                HomeController homeController = Get.find();
-                                BottombarController bottombarController =
-                                    Get.find();
                                 Navigator.of(context).pop();
                                 Navigator.of(context).pop();
-                                Navigator.of(context).pop();
-                                if (fromChat! == true) {
-                                  Navigator.of(context).pop();
-                                }
+                                Get.find<BottombarController>()
+                                    .selectedIndex
+                                    .value = 0;
+                                GoRouter.of(context)
+                                    .replace('/${AppRoutes.homeScreen}');
 
-                                homeController.getBookMarkedPhotographers();
-
-                                bottombarController.onUpdated(0);
-
-                                // PersistentNavBarNavigator.pushNewScreen(context,
-                                //     screen: HomeScreen());
                                 showSnackBar(
                                     "The user has been blocked", true, context);
                               } else {
@@ -1130,9 +1120,7 @@ class PhotographerScreenApp extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(
-                  height: 20,
-                ),
+                AlignmentConstants().bottomPaddingConst(context)
               ],
             ),
           );

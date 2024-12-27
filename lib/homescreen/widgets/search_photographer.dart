@@ -11,6 +11,7 @@ import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/loading_message.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
+import 'package:nyoko/models/transection.dart';
 import 'package:shimmer/shimmer.dart';
 
 class SearchPhotographer extends StatelessWidget {
@@ -24,7 +25,6 @@ class SearchPhotographer extends StatelessWidget {
 
     return TypeAheadField(
       suggestionsCallback: (pattern) async {
-        print(pattern);
         return await exploreController.getPhotographerByUsername(pattern);
       },
       key: const Key('Search'),
@@ -110,7 +110,7 @@ class SearchPhotographer extends StatelessWidget {
             trailing: IconButton(
               onPressed: () {
                 GoRouter.of(context).go(
-                    '/${AppRoutes.homeScreen}/photographer-Profile/${encodeBookingId(suggestion.id.toString())}',
+                    '/${AppRoutes.homeScreen}/${AppRoutes.photographerProfileScreen}/${encodeBookingId(suggestion.id.toString())}',
                     extra: {"fromChat": false});
               },
               icon: const Icon(
@@ -141,7 +141,7 @@ class SearchPhotographer extends StatelessWidget {
         _typeAheadController.clear();
         GoRouter.of(context).go(
             '/${AppRoutes.homeScreen}/photographer-Profile/${encodeBookingId(suggestion.id.toString())}',
-            extra: {"fromChat": true});
+            extra: {"fromChat": false});
       },
     );
   }

@@ -373,6 +373,7 @@ class BookingDetailWidgets {
                     ),
                     // Text("wewewe")
                     attachALinkWidget(context, bookingId, bookingStatus, isWeb),
+                    AlignmentConstants().bottomPaddingConst(context)
                   ],
                 ));
           });
@@ -489,7 +490,6 @@ class BookingDetailWidgets {
             SizedBox(
               height: isWeb ? 0 : 40,
             ),
-            AlignmentConstants().bottomPaddingConst(context)
           ],
         ));
   }
