@@ -110,7 +110,10 @@ class _PrivacyPolicyScreenWidgetState extends State<PrivacyPolicyScreenWidget> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       isWeb
-                          ? WebReusedWidgets.headingWidget("Privacy Policy")
+                          ? Padding(
+                              padding: EdgeInsets.only(top: 20),
+                              child: WebReusedWidgets.headingWidget(
+                                  "Privacy Policy"))
                           : ReusedWidgets.headingWidget("Privacy Policy"),
                       const SizedBox(
                         height: 20,

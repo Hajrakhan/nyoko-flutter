@@ -97,7 +97,9 @@ class _InboxScreenWebState extends State<InboxScreenWeb> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                  width: width1,
+                  width: pagingController.itemList != null
+                      ? width1
+                      : screenWidth * 0.8,
                   height: screenHeight * 0.9,
                   child: PagedListView<int, ChatModel>(
                       pagingController: pagingController,
@@ -169,41 +171,43 @@ class _InboxScreenWebState extends State<InboxScreenWeb> {
                           },
                         );
                       }))),
-              Container(
-                width: 0.7,
-                height: MediaQuery.of(context).size.height * 0.9,
-                color: ColorConsts.kCardsColor,
-              ),
-              SizedBox(
-                width: width2,
-                height: screenHeight * 0.9,
-                child: Obx(() {
-                  if (chatControllerGetx.isSelected.value == -1) {
-                    return const SizedBox();
-                  } else {
-                    final selectedItem = pagingController.value
-                        .itemList![chatControllerGetx.isSelected.value].chat!;
-                    final isVerifiedPhotographer =
-                        AuthController().isVerifiedPhotographer;
-                    final id = isVerifiedPhotographer
-                        ? selectedItem.userId!.id
-                        : selectedItem.photographerId!.id;
-                    final name = isVerifiedPhotographer
-                        ? '${selectedItem.userId!.firstName} ${selectedItem.id}'
-                        : '${selectedItem.photographerId?.firstName} ${selectedItem.photographerId?.lastName}';
-                    final avatar = isVerifiedPhotographer
-                        ? selectedItem.userId!.profilePhoto
-                        : selectedItem.photographerId?.profilePhoto;
+              if (pagingController.itemList != null)
+                Container(
+                  width: 0.7,
+                  height: MediaQuery.of(context).size.height * 0.9,
+                  color: ColorConsts.kCardsColor,
+                ),
+              if (pagingController.itemList != null)
+                SizedBox(
+                  width: width2,
+                  height: screenHeight * 0.9,
+                  child: Obx(() {
+                    if (chatControllerGetx.isSelected.value == -1) {
+                      return const SizedBox();
+                    } else {
+                      final selectedItem = pagingController.value
+                          .itemList![chatControllerGetx.isSelected.value].chat!;
+                      final isVerifiedPhotographer =
+                          AuthController().isVerifiedPhotographer;
+                      final id = isVerifiedPhotographer
+                          ? selectedItem.userId!.id
+                          : selectedItem.photographerId!.id;
+                      final name = isVerifiedPhotographer
+                          ? '${selectedItem.userId!.firstName} ${selectedItem.id}'
+                          : '${selectedItem.photographerId?.firstName} ${selectedItem.photographerId?.lastName}';
+                      final avatar = isVerifiedPhotographer
+                          ? selectedItem.userId!.profilePhoto
+                          : selectedItem.photographerId?.profilePhoto;
 
-                    return MessagingWebWidget(
-                        inInbox: true,
-                        id: id,
-                        chatId: selectedItem.id,
-                        name: name,
-                        avatar: avatar);
-                  }
-                }),
-              ),
+                      return MessagingWebWidget(
+                          inInbox: true,
+                          id: id,
+                          chatId: selectedItem.id,
+                          name: name,
+                          avatar: avatar);
+                    }
+                  }),
+                ),
             ],
           )),
     );

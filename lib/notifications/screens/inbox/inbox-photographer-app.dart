@@ -68,15 +68,9 @@ class InboxPhotographerApp extends StatelessWidget {
   getNotificationTab(tabWidth) => Obx(() => SizedBox(
         width: tabWidth,
         child: getTab(
-          AppString.notificationTab2,
-          notificationController.notifications.isNotEmpty
-              ? notificationController.notifications
-                      .map((e) => e.read == false ? 1 : 0)
-                      .reduce((value, element) => value + element) >
-                  0
-              : false,
-          '${notificationController.notifications.isNotEmpty ? notificationController.notifications.map((e) => e.read == false ? 1 : 0).reduce((value, element) => value + element) : 0}',
-        ),
+            AppString.notificationTab2,
+            chatControllerGetx.newNotificationCount > 0 ? true : false,
+            '${chatControllerGetx.newNotificationCount}'),
       ));
 
   getChatTab(double tabWidth, context) => SizedBox(
