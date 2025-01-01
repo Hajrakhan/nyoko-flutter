@@ -108,23 +108,20 @@ class BookingDetailWidgets {
               applyHeightToFirstAscent: false,
               applyHeightToLastDescent: false,
             ),
-            text: TextSpan(
-                text: bookingDetailController.pacakgeName,
-                children: [
-                  TextSpan(
-                      text: ' photoshoot with ',
-                      style: AppStyles.bodyLarge(lineHeight: 1)),
-                  TextSpan(
-                      text: bookingDetailController.name,
-                      style: AppStyles.bodyLargeBold(),
-                      recognizer: TapGestureRecognizer()
-                        ..onTap = () {
-                          GoRouter.of(context).go(
-                              '/${AppRoutes.homeScreen}/photographer-Profile/${encodeBookingId(bookingDetailController.userId.toString())}',
-                              extra: {"fromChat": false});
-                        }),
-                ],
-                style: AppStyles.bodyLargeBold()),
+            text: TextSpan(children: [
+              TextSpan(
+                  text: 'Photoshoot with ',
+                  style: AppStyles.bodyLarge(lineHeight: 1)),
+              TextSpan(
+                  text: bookingDetailController.name,
+                  style: AppStyles.bodyLargeBold(),
+                  recognizer: TapGestureRecognizer()
+                    ..onTap = () {
+                      GoRouter.of(context).go(
+                          '/${AppRoutes.homeScreen}/photographer-Profile/${encodeBookingId(bookingDetailController.userId.toString())}',
+                          extra: {"fromChat": false});
+                    }),
+            ], style: AppStyles.bodyLargeBold()),
           ),
           const SizedBox(height: 10),
         ],
@@ -371,7 +368,6 @@ class BookingDetailWidgets {
                             thickness: 5, color: ColorConsts.other),
                       ),
                     ),
-                    // Text("wewewe")
                     attachALinkWidget(context, bookingId, bookingStatus, isWeb),
                     AlignmentConstants().bottomPaddingConst(context)
                   ],
@@ -391,10 +387,9 @@ class BookingDetailWidgets {
 
   static Widget attachALinkWidget(context, bookingId, bookingStatus, isWeb) {
     PhotovaultController photovaultController = Get.find();
-    final formKey = GlobalKey<FormState>();
 
     return Form(
-        key: formKey,
+        key: photovaultController.formKey,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -447,7 +442,8 @@ class BookingDetailWidgets {
                       isWeb: isWeb,
                       text: AppString.accountSettingSubmitButton,
                       onPressed: () async {
-                        if (formKey.currentState!.validate()) {
+                        if (photovaultController.formKey.currentState!
+                            .validate()) {
                           EasyLoading.show(status: 'Adding link');
                           try {
                             int status = await Bookings().attachALink(bookingId,

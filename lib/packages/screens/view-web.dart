@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
@@ -7,10 +8,120 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
+import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
+import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
 import 'package:nyoko/packages/widgets/reused-widgets.dart';
+import 'package:shimmer/shimmer.dart';
+
+class PackageDetailWeb extends StatelessWidget {
+  PackageDetailWeb({super.key, required this.index});
+  final int index;
+  PackagesController packagesController = Get.find();
+
+  @override
+  Widget build(BuildContext context) {
+    var size = MediaQuery.of(context).size;
+    final yourScrollController = ScrollController();
+
+    double itemHeight = 400;
+    final double itemWidth = (size.width * 0.64) / 2;
+    final screenWidth = MediaQuery.of(context).size.width;
+
+    // Calculate number of columns dynamically based on screen width
+    final crossAxisCount = (screenWidth / 150).floor();
+
+    return Scaffold(
+        appBar: MyAppBar(),
+        body: RawScrollbar(
+            thumbColor: ColorConsts.kCardsColor,
+            radius: const Radius.circular(20),
+            thumbVisibility: true,
+            controller: yourScrollController,
+            thickness: 10,
+            trackVisibility: true,
+            child: Padding(
+                padding: EdgeInsets.only(
+                    top: 30,
+                    bottom: 30,
+                    left: AlignmentConstants.getHorizontalPaddingWeb(context),
+                    right: AlignmentConstants.getHorizontalPaddingWeb(context)),
+                child: SingleChildScrollView(
+                    controller: yourScrollController,
+                    child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                              packagesController
+                                  .packages[index].bookingItem!.name!,
+                              style: WebStyles.h2SemiBold(
+                                color: ColorConsts.kHeadingsAndLogosColor,
+                              )),
+                          SizedBox(
+                            height: 20,
+                          ),
+                          Row(
+                            children: [
+                              coverImage(),
+                              Container(
+                                height: size.height * 0.7,
+                                width: size.width * 0.4,
+                                child: GridView.builder(
+                                  gridDelegate:
+                                      SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: crossAxisCount,
+                                    crossAxisSpacing: 10,
+                                    mainAxisSpacing: 10,
+                                    childAspectRatio: 1.0,
+                                  ),
+                                  padding: const EdgeInsets.all(10),
+                                  itemCount: packagesController
+                                      .getPortfolioImages(index)
+                                      .length,
+                                  itemBuilder: (context, index) {
+                                    return Container(
+                                      height: 500,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(10),
+                                        image: DecorationImage(
+                                          image: NetworkImage(packagesController
+                                              .packages[index]
+                                              .bookingItem!
+                                              .portfolioImages![index]
+                                              .file),
+                                          fit: BoxFit.cover,
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                ),
+                              )
+                            ],
+                          )
+                        ])))));
+  }
+
+  Widget coverImage() {
+    return CachedNetworkImage(
+      imageUrl: packagesController.packages[index].bookingItem!.coverImage!,
+      placeholder: (context, url) => Center(
+        child: Shimmer.fromColors(
+          baseColor: Colors.black,
+          highlightColor: Colors.grey,
+          child: SizedBox(
+            height: MediaQuery.of(context).size.height * 0.4,
+            child: const Icon(
+              Icons.image,
+              size: 50,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 ViewPackageWeb(context, index) {
   PackagesController packagesController = Get.find();

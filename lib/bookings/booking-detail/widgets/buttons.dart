@@ -51,9 +51,17 @@ class BookingButtons {
                 ),
                 color: ColorConsts.kHighlightColor,
                 onPressed: () {
+                  String bookingId = encodeBookingId(
+                      bookingDetailController.bookingId.toString());
+                  final currentPath = GoRouter.of(context)
+                      .routerDelegate
+                      .currentConfiguration
+                      .fullPath
+                      .replaceFirst(':id', bookingId);
+
                   if (isWeb) {
-                    GoRouter.of(context).go(
-                        '/upload-screen/${photovaultController.folderName!.folder!.split('/')[1]}/${bookingDetailController.bookingStatus}');
+                    GoRouter.of(context).push(
+                        '$currentPath/upload-screen/$bookingId/${encodeBookingId(bookingDetailController.bookingStatus)}');
                   } else {
                     Navigator.of(context).push(MaterialPageRoute(
                         builder: (context) => UploadManagerScreen(

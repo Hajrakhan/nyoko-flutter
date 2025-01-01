@@ -440,4 +440,8 @@ class PackagesController extends GetxController {
       });
     }
   }
+
+  List<PortfolioModel> getPortfolioImages(index) {
+    return packages[index].bookingItem!.portfolioImages!;
+  }
 }

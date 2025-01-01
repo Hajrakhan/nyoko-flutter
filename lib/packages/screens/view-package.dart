@@ -8,15 +8,16 @@ import 'package:nyoko/Utils/consts/env_file.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
+import 'package:nyoko/packages/screens/view-web.dart';
 import 'package:nyoko/packages/widgets/reused-widgets.dart';
 import 'package:photo_view/photo_view.dart';
 
 import '../../Utils/consts/color_consts.dart';
 
-class ViewPackage extends StatelessWidget {
+class PackageDetailScreen extends StatelessWidget {
   //get package as argument
   final int index;
-  ViewPackage({super.key, required this.index});
+  PackageDetailScreen({super.key, required this.index});
   PackagesController packagesController = Get.find();
 
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
@@ -26,6 +27,18 @@ class ViewPackage extends StatelessWidget {
   int currentIndex = 0;
   @override
   Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, constraints) {
+      if (constraints.maxWidth > 600) {
+        return PackageDetailWeb(
+          index: index,
+        );
+      } else {
+        return app(context);
+      }
+    });
+  }
+
+  Widget app(context) {
     return SafeArea(
       child: Scaffold(
           extendBodyBehindAppBar: true,

@@ -9,6 +9,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
@@ -192,12 +193,18 @@ class PackagesScreen extends StatelessWidget {
                                   category:
                                       '${packagesController.packages[packagesController.packages.length >= packagesLimit ? index : index - 1].bookingItem!.catagory?.name}',
                                   onPressed: () async {
-                                    ViewPackageWeb(
-                                        context,
+                                    final currentPath = GoRouter.of(context)
+                                        .routerDelegate
+                                        .currentConfiguration
+                                        .fullPath;
+
+                                    int index1 =
                                         packagesController.packages.length >=
                                                 packagesLimit
                                             ? index
-                                            : index - 1);
+                                            : index - 1;
+                                    GoRouter.of(context).go(
+                                        '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(index1.toString())}');
                                   },
                                 );
                               },
@@ -307,10 +314,18 @@ class PackagesScreen extends StatelessWidget {
                                   category:
                                       '${packagesController.packages[index - 1].bookingItem!.catagory?.name}',
                                   onPressed: () async {
-                                    Navigator.of(context).push(
-                                        MaterialPageRoute(
-                                            builder: (context) =>
-                                                ViewPackage(index: index - 1)));
+                                    final currentPath = GoRouter.of(context)
+                                        .routerDelegate
+                                        .currentConfiguration
+                                        .fullPath;
+
+                                    int index1 =
+                                        packagesController.packages.length >=
+                                                packagesLimit
+                                            ? index
+                                            : index - 1;
+                                    GoRouter.of(context).go(
+                                        '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(index1.toString())}');
                                   },
                                 );
                               },

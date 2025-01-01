@@ -5,33 +5,50 @@ import 'package:lottie/lottie.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
-import 'package:nyoko/Utils/functions/validators.dart';
-import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
-import 'package:nyoko/Utils/text_consts/app_strings.dart';
-import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/bookings/dispute/dispute-controller.dart';
-import 'package:nyoko/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 
 class DisputeReusedWidgets {
-  Widget getText({required String text, required Widget icon, context, width}) {
+  Widget getText(
+      {required String text,
+      String? underlineText,
+      required Widget icon,
+      context,
+      width,
+      required bool isWeb}) {
     return Padding(
       padding: const EdgeInsets.only(left: 5, top: 10),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment:
+            isWeb ? MainAxisAlignment.center : MainAxisAlignment.start,
+        crossAxisAlignment:
+            isWeb ? CrossAxisAlignment.center : CrossAxisAlignment.start,
         children: [
           icon,
           const SizedBox(
             width: 10,
           ),
-          SizedBox(
-            width: width * 0.75,
-            child: Text(text,
-                maxLines: 2,
+          RichText(
+            text: TextSpan(
+                text: text,
                 style: AppStyles.smallBodySemiBold(
-                    ColorConsts.kHeadingsAndLogosColor)),
-          ),
+                    ColorConsts.kHeadingsAndLogosColor),
+                children: [
+                  if (underlineText != null)
+                    TextSpan(
+                        text: underlineText,
+                        style: const TextStyle(
+                            fontSize: 14,
+                            color: ColorConsts.kHeadingsAndLogosColor,
+                            fontWeight: FontWeight.w600,
+                            fontFamily: kFontFamily,
+                            decoration: TextDecoration.underline))
+                ]),
+          )
+          // Text(text,
+          //     maxLines: 2,
+          //     style: AppStyles.smallBodySemiBold(
+          //         ColorConsts.kHeadingsAndLogosColor)),
         ],
       ),
     );

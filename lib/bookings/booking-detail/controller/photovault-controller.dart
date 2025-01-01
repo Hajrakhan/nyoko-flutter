@@ -22,6 +22,7 @@ class PhotovaultController extends GetxController {
   List<String> files = [];
 
   Rx<TextEditingController> linkController = TextEditingController().obs;
+  final formKey = GlobalKey<FormState>();
 
   List<DropboxFileModel> dropboxFile = [];
   DeliverableModel? folderName;

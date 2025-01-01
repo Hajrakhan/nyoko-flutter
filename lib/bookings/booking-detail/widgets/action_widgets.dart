@@ -18,6 +18,7 @@ class ActionButtons {
       if (bookingDetailController.userActionStatuses
           .contains(bookingDetailController.bookingStatus)) {
         return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
                 padding: isWeb
@@ -26,23 +27,13 @@ class ActionButtons {
                         vertical: 22,
                       ),
                 child: BookingDetailCommonWidgets.smallHeading('ACTIONS')),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (bookingDetailController.bookingStatus == 'Pending')
-                      ActionButtons().pending(context: context, isWeb: isWeb!),
-                    if (bookingDetailController.bookingStatus == 'Delivered')
-                      ActionButtons().delivered(context, isWeb),
-                    if (bookingDetailController.bookingStatus == 'Completed')
-                      viewPhotosandDownload(
-                          bookingDetailController.bookingId, context, isWeb),
-                  ],
-                ),
-              ],
-            ),
+            if (bookingDetailController.bookingStatus == 'Pending')
+              ActionButtons().pending(context: context, isWeb: isWeb!),
+            if (bookingDetailController.bookingStatus == 'Delivered')
+              ActionButtons().delivered(context, isWeb),
+            if (bookingDetailController.bookingStatus == 'Completed')
+              viewPhotosandDownload(
+                  bookingDetailController.bookingId, context, isWeb),
           ],
         );
       } else {
@@ -192,7 +183,17 @@ class ActionButtons {
         return Column(
           children: [
             if (photovaultController.folderName!.externalLink != null)
-              BookingButtons().seeLinkedPhotos(context, isWeb),
+              isWeb == true
+                  ? Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                            width: MediaQuery.of(context).size.width * 0.5,
+                            child: BookingButtons()
+                                .seeLinkedPhotos(context, isWeb)),
+                      ],
+                    )
+                  : BookingButtons().seeLinkedPhotos(context, isWeb),
             if (photovaultController.folderName!.totalFiles! > 0)
               Row(
                 children: [

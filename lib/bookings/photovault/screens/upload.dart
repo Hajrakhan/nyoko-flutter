@@ -147,6 +147,7 @@ class UploadManagerScreen extends StatelessWidget {
                         child: totalImages(),
                       ),
                       imagesGridView(false),
+                      AlignmentConstants().bottomPaddingConst(context)
                     ],
                   ),
                 ))));

@@ -105,19 +105,17 @@ class _CalenderScreenState extends State<CalenderScreen> {
 
   Widget app(context) {
     return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 10),
-                calender(),
-                const SizedBox(height: 20),
-                bookingsSection(false)
-              ],
-            ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 10),
+              calender(),
+              const SizedBox(height: 20),
+              bookingsSection(false)
+            ],
           ),
         ),
       ),

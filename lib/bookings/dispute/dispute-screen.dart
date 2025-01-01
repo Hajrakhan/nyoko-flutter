@@ -39,84 +39,92 @@ class Dispute extends StatelessWidget {
   };
   @override
   Widget build(BuildContext context) {
-    return disputeScreenWidget(context);
-  }
-
-  Widget disputeScreenWidget(context) {
     double width = isWeb!
         ? MediaQuery.of(context).size.width * 0.3
         : MediaQuery.of(context).size.width;
     final bookingStatus = controller.selectedBooking!.value.bookingStatus!.name;
 
-    return Column(children: [
-      if (['Confirmed', 'Delivered', 'Cancelled'].contains(bookingStatus))
-        Obx(() => InkWell(
+    return Column(
+        crossAxisAlignment:
+            isWeb! ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          if (['Confirmed', 'Delivered', 'Cancelled'].contains(bookingStatus))
+            Obx(() => InkWell(
+                  onTap: () {
+                    if (controller.dispute == true) {
+                      disputeController.reset();
+                      disputeController.getDisputeDetails(
+                          context, controller.selectedBooking!.value.id);
+                      if (isWeb == true) {
+                        DisputeReusedWidgets().alertBox(context,
+                            DisputeReusedWidgets().bookingInDispute(true));
+                      } else {
+                        bookingInDisputeBottomSheet(context, width);
+                      }
+                    } else {
+                      disputeController.reset();
+                      if (isWeb == true) {
+                        DisputeReusedWidgets().alertBox(
+                            context,
+                            startADispute(context,
+                                () => onDisputeSubmit(context, true), true));
+                      } else {
+                        startADisputeBottomSheet(context, width);
+                      }
+                    }
+                  },
+                  child: DisputeReusedWidgets().getText(
+                      isWeb: isWeb!,
+                      icon: const Icon(
+                        Icons.help_center,
+                        size: 20,
+                        color: ColorConsts.kBodyTextColor,
+                      ),
+                      text: controller.selectedBooking!.value.dispute == true
+                          ? 'This booking is in dispute'
+                          : 'Trouble With Booking? ',
+                      context: context,
+                      width: width,
+                      underlineText:
+                          controller.selectedBooking!.value.dispute == true
+                              ? null
+                              : 'Start a Dispute'),
+                )),
+          if (validStatuses
+              .contains(controller.selectedBooking!.value.bookingStatus!.name))
+            InkWell(
               onTap: () {
-                if (controller.dispute == true) {
-                  disputeController.reset();
-                  disputeController.getDisputeDetails(
-                      context, controller.selectedBooking!.value.id);
-                  if (isWeb == true) {
-                    DisputeReusedWidgets().alertBox(
-                        context, DisputeReusedWidgets().bookingInDispute(true));
-                  } else {
-                    bookingInDisputeBottomSheet(context, width);
-                  }
-                } else {
-                  disputeController.reset();
-                  if (isWeb == true) {
-                    DisputeReusedWidgets().alertBox(
-                        context,
-                        startADispute(context,
-                            () => onDisputeSubmit(context, true), true));
-                  } else {
-                    startADisputeBottomSheet(context, width);
-                  }
+                Get.delete<SettingController>();
+
+                final currentPath = GoRouter.of(context)
+                    .routerDelegate
+                    .currentConfiguration
+                    .fullPath
+                    .replaceFirst(
+                        ':id',
+                        encodeBookingId(
+                            controller.selectedBooking!.value.id.toString()));
+                if (isWeb! == true) {
+                  Navigator.of(context).pop();
                 }
+                GoRouter.of(context)
+                    .go('$currentPath/${AppRoutes.feedbackScreen}');
               },
               child: DisputeReusedWidgets().getText(
-                  icon: const Icon(
-                    Icons.help_center,
-                    size: 20,
-                    color: ColorConsts.kBodyTextColor,
+                  isWeb: isWeb!,
+                  icon: SvgPicture.asset(
+                    AppIcons.feedbackIcon,
+                    height: 20,
+                    fit: BoxFit.fitWidth,
+                    allowDrawingOutsideViewBox: true,
                   ),
-                  text: controller.selectedBooking!.value.dispute == true
-                      ? 'This booking is in dispute'
-                      : 'Trouble With Booking? Start a Dispute',
+                  text: "Got feedback? ",
+                  underlineText: "Click here",
                   context: context,
                   width: width),
-            )),
-      if (validStatuses
-          .contains(controller.selectedBooking!.value.bookingStatus!.name))
-        InkWell(
-          onTap: () {
-            Get.delete<SettingController>();
-
-            final currentPath = GoRouter.of(context)
-                .routerDelegate
-                .currentConfiguration
-                .fullPath
-                .replaceFirst(
-                    ':id',
-                    encodeBookingId(
-                        controller.selectedBooking!.value.id.toString()));
-            if (isWeb! == true) {
-              Navigator.of(context).pop();
-            }
-            GoRouter.of(context).go('$currentPath/${AppRoutes.feedbackScreen}');
-          },
-          child: DisputeReusedWidgets().getText(
-              icon: SvgPicture.asset(
-                AppIcons.feedbackIcon,
-                height: 20,
-                fit: BoxFit.fitWidth,
-                allowDrawingOutsideViewBox: true,
-              ),
-              text: "Got feedback? Click here",
-              context: context,
-              width: width),
-        )
-    ]);
+            )
+        ]);
   }
 
   startADisputeBottomSheet(context, width) {
