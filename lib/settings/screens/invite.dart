@@ -87,7 +87,7 @@ class InviteScreen extends StatelessWidget {
               child: SettingButtons.cancelBtnCommon(
                   isWeb: isWeb,
                   text: 'Cancel',
-                  onPressed: () => settingController.onCancel(context)),
+                  onPressed: () => settingController.onCancel(context, isWeb)),
             ),
             const SizedBox(
               width: 30,

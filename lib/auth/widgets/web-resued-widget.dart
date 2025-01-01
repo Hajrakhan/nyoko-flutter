@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/auth/message.dart';
 
 class WebReusedWidgets {
-  static Widget headingWidget(String title) =>
-      Text(title, style: WebStyles.h2SemiBold(letterspacing: 0.1));
+  static Widget headingWidget(String title) => Text(title,
+      style: const TextStyle(
+          color: ColorConsts.kHeadingsAndLogosColor,
+          letterSpacing: 0.1,
+          fontSize: 32,
+          fontWeight: FontWeight.w600,
+          fontFamily: kFontFamily));
 
   static Widget bodyWidget(
       {required String title,

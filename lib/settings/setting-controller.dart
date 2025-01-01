@@ -118,9 +118,17 @@ class SettingController extends GetxController {
     }
   }
 
-  onCancel(context) {
+  onCancel(context, isWeb) {
     clearFeilds();
-    Navigator.of(context).pop();
+    if (isWeb) {
+      if (AuthController().isVerifiedPhotographer) {
+        GoRouter.of(context).go('/${AppRoutes.dashbaordScreen}');
+      } else {
+        GoRouter.of(context).go('/${AppRoutes.homeScreen}');
+      }
+    } else {
+      GoRouter.of(context).pop();
+    }
   }
 
   Future<String> isProfileSubmittedForApproval() async {

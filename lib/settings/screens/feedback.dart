@@ -143,7 +143,8 @@ class FeedBackScreen extends StatelessWidget {
                     child: SettingButtons.cancelBtnCommon(
                         isWeb: isWeb,
                         text: AppString.accountSettingCancelButton,
-                        onPressed: () => settingController.onCancel(context)),
+                        onPressed: () =>
+                            settingController.onCancel(context, isWeb)),
                   ),
                   const SizedBox(
                     width: 20,

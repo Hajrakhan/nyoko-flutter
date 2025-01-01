@@ -66,6 +66,7 @@ class PackageDetailWeb extends StatelessWidget {
                             children: [
                               coverImage(),
                               Container(
+                                color: Colors.yellow,
                                 height: size.height * 0.7,
                                 width: size.width * 0.4,
                                 child: GridView.builder(
