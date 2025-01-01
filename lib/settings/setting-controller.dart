@@ -121,6 +121,7 @@ class SettingController extends GetxController {
   onCancel(context, isWeb) {
     clearFeilds();
     if (isWeb) {
+      selectedTab.value = 0;
       if (AuthController().isVerifiedPhotographer) {
         GoRouter.of(context).go('/${AppRoutes.dashbaordScreen}');
       } else {
