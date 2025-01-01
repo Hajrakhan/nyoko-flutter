@@ -114,8 +114,9 @@ class TermsAndConditionsScreenWidget extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       isWeb
-                          ? WebReusedWidgets.headingWidget("Privacy Policy")
-                          : ReusedWidgets.headingWidget("Privacy Policy"),
+                          ? WebReusedWidgets.headingWidget(
+                              "Terms and Conditions")
+                          : ReusedWidgets.headingWidget("Terms and Conditions"),
                       const SizedBox(
                         height: 20,
                       ),
