@@ -19,6 +19,7 @@ Widget showMessages(int chatId, MessagingController messagingController,
     scrollController: scrollController,
     pagingController: messagingController.messagesPagingController.value,
     reverse: true,
+    padding: EdgeInsets.all(0),
     restorationId: "messages",
     builderDelegate: PagedChildBuilderDelegate<Message>(
       //loading initial

@@ -286,7 +286,7 @@ GoRouter webRoutes = GoRouter(
         ),
         routes: [
           GoRoute(
-            path: AppRoutes.uploadPhotosScreen,
+            path: '${AppRoutes.uploadPhotosScreen}/:bookingId/:bookingStatus',
             redirect: (context, state) => redirect(context),
             builder: (_, __) {
               Map map = __.pathParameters as Map;
@@ -498,9 +498,9 @@ GoRouter webRoutes = GoRouter(
               redirect: (context, state) => redirect(context),
               builder: (_, __) => DeleteAccount()),
           GoRoute(
-              path: AppRoutes.viewPackageScreen,
+              path: AppRoutes.packagesDetailScreen,
               redirect: (context, state) => redirect(context),
-              builder: (_, __) => ViewPackage(
+              builder: (_, __) => PackageDetailScreen(
                     index: 0,
                   )),
           GoRoute(

@@ -229,7 +229,6 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
                           widget.name ?? '', false, ScrollController()),
                     ),
                     Container(
-                      // padding: MediaQuery.of(context).viewInsets,
                       decoration: const BoxDecoration(
                         color: ColorConsts.kCardsColor,
                       ),

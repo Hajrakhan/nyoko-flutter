@@ -21,7 +21,7 @@ class AlignmentConstants {
 
   bottomPaddingConst(context) {
     return SizedBox(
-      height: MediaQuery.of(context).viewInsets.bottom > 0 ? 0 : 70,
+      height: MediaQuery.of(context).viewInsets.bottom > 0 ? 0 : 60,
     );
   }
 }

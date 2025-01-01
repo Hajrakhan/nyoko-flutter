@@ -38,12 +38,12 @@ class AppRoutes {
   static const viewPhotosScreenWeb = 'viewPhotosScreen';
   static const viewPhotosScreen = 'view-photos-screen';
 
-  static const uploadPhotosScreen = 'upload-screen/:bookingId/:bookingStatus';
+  static const uploadPhotosScreen = 'upload-screen';
 
   static const viewPictureScreen = 'viewPictureScreen';
 
   static const packagesScreen = 'packages';
-  static const viewPackageScreen = 'packages-view';
+  static const packagesDetailScreen = 'packages-detail';
   static const editPackageScreen = 'editPkg';
   static const createPackageScreen = 'createPkg';
 

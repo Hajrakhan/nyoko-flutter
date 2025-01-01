@@ -61,8 +61,6 @@ Widget header(BookingModel bookingModel) {
             child: createBookingController.selectedPkg!.value.catagoryId != null
                 ? RichText(
                     text: TextSpan(
-                      text: createBookingController
-                          .selectedPkg!.value.name!.capitalize,
                       style: const TextStyle(
                         fontSize: 15,
                         fontFamily: kFontFamily,
@@ -71,7 +69,7 @@ Widget header(BookingModel bookingModel) {
                       ),
                       children: [
                         const TextSpan(
-                          text: ' Photoshoot with ',
+                          text: 'Photoshoot with ',
                           style: TextStyle(
                             fontSize: 15,
                             fontFamily: kFontFamily,

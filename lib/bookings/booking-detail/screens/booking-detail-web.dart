@@ -64,24 +64,13 @@ class BookingDetailWeb extends StatelessWidget {
                         children: [
                           BookingDetailWidgets.errorCard(),
                           space(),
+                          WebReusedWidgets.headingWidget("Booking Details"),
+                          const SizedBox(
+                            height: 30,
+                          ),
                           Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            mainAxisAlignment: MainAxisAlignment.start,
                             children: [
-                              Container(
-                                  height: 150,
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      WebReusedWidgets.headingWidget(
-                                          "Booking Detail"),
-                                      const SizedBox(
-                                        height: 30,
-                                      ),
-                                      BookingDetailWidgets()
-                                          .bookingDetailHeader(context),
-                                    ],
-                                  )),
                               bookingDetailController.profilePicture == ''
                                   ? defaultUserIcon(size: 90, square: true)
                                   : InkWell(
@@ -99,8 +88,8 @@ class BookingDetailWeb extends StatelessWidget {
                                             extra: {"fromChat": true});
                                       },
                                       child: Container(
-                                        height: 140,
-                                        width: 140,
+                                        height: 130,
+                                        width: 130,
                                         child: ClipRRect(
                                           borderRadius: BorderRadius.circular(
                                               AlignmentConstants.borderRadius),
@@ -108,14 +97,20 @@ class BookingDetailWeb extends StatelessWidget {
                                             imageUrl: bookingDetailController
                                                 .profilePicture!,
                                             fit: BoxFit.cover,
-                                            height: 140,
-                                            width: 140,
+                                            height: 130,
+                                            width: 130,
                                           ),
                                         ),
                                       ),
                                     ),
+                              SizedBox(
+                                width: 20,
+                              ),
+                              BookingDetailWidgets()
+                                  .bookingDetailHeader(context),
                             ],
                           ),
+                          space(),
                           BookingDetailWidgets.dateTimeDurationCard(
                               context, true, MediaQuery.of(context).size.width),
                           space(),
@@ -165,8 +160,7 @@ class BookingDetailWeb extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Padding(
-                                padding:
-                                    const EdgeInsets.only(top: 20, bottom: 40),
+                                padding: const EdgeInsets.only(bottom: 40),
                                 child: Dispute(isWeb: true),
                               ),
                             ],
