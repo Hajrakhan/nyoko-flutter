@@ -62,18 +62,7 @@ class BookingDetailWidgets {
           bookingDetailController.profilePicture == ''
               ? defaultUserIcon()
               : InkWell(
-                  onTap: () {
-                    String bookingId = encodeBookingId(
-                        bookingDetailController.bookingId.toString());
-                    final currentPath = GoRouter.of(context)
-                        .routerDelegate
-                        .currentConfiguration
-                        .fullPath
-                        .replaceFirst(':id', bookingId);
-                    GoRouter.of(context).go(
-                        '${currentPath}/${AppRoutes.photographerProfileScreen}/${encodeBookingId(bookingDetailController.userId!.toString())}',
-                        extra: {"fromChat": true});
-                  },
+                  onTap: () => openPhotogrpapherProfile(context),
                   child: CircleAvatar(
                     radius: 50,
                     backgroundColor: ColorConsts.kCardsColor,
@@ -91,6 +80,22 @@ class BookingDetailWidgets {
         ],
       ),
     );
+  }
+
+  openPhotogrpapherProfile(context) {
+    BookingDetailController bookingDetailController = Get.find();
+
+    String bookingId =
+        encodeBookingId(bookingDetailController.bookingId.toString());
+    final currentPath = GoRouter.of(context)
+        .routerDelegate
+        .currentConfiguration
+        .fullPath
+        .replaceFirst(':id', bookingId);
+
+    GoRouter.of(context).go(
+        '${currentPath}/${AppRoutes.photographerProfileScreen}/${encodeBookingId(bookingDetailController.userId!.toString())}',
+        extra: {"fromChat": false});
   }
 
   Widget bookingDetailHeader(context) {
@@ -116,11 +121,7 @@ class BookingDetailWidgets {
                   text: bookingDetailController.name,
                   style: AppStyles.bodyLargeBold(),
                   recognizer: TapGestureRecognizer()
-                    ..onTap = () {
-                      GoRouter.of(context).go(
-                          '/${AppRoutes.homeScreen}/photographer-Profile/${encodeBookingId(bookingDetailController.userId.toString())}',
-                          extra: {"fromChat": false});
-                    }),
+                    ..onTap = () => openPhotogrpapherProfile(context)),
             ], style: AppStyles.bodyLargeBold()),
           ),
           const SizedBox(height: 10),

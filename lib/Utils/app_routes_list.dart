@@ -52,7 +52,6 @@ class AppRouteList {
         } else {
           return PhotographerScreen(
             fromChat: false,
-            key: UniqueKey(),
             id: id,
           );
         }

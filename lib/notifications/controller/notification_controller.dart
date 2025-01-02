@@ -178,21 +178,7 @@ class NotificationController extends GetxController {
 
     if (url.isNotEmpty) {
       RegExp regex = RegExp(r'^\/photoshoot-details\/\d+$');
-      double screenWidth = MediaQuery.of(context).size.width;
 
-      // if (regex.hasMatch(url) && screenWidth > 600) {
-      //   final bookingId = url.split('/').last;
-      //   Get.delete<BookingDetailController>();
-      //   BookingDetailController photoshootController =
-      //       Get.put(BookingDetailController());
-      //   photoshootController.selectedBooking == null;
-      //   await photoshootController.getBookingByIdBe(bookingId);
-      //   if (photoshootController.selectedBooking == null) {
-      //     showSnackBar("Booking not found", false, context);
-      //   } else {
-      //     BookingDetailWeb.show(context: context);
-      //   }
-      // } else {
       if (regex.hasMatch(url)) {
         final bookingId = url.split('/').last;
         final link = '/photoshoot-details/';
