@@ -7,16 +7,9 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
-import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
-import 'package:nyoko/auth/controller/login_controller.dart';
-import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/becomeaph/widgets/message.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/controller/notification_controller.dart';
-import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/settings/account_settings/account_setting_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
@@ -38,7 +31,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
             bottom: 5,
             left: AlignmentConstants.getHorizontalPaddingWeb(context),
             right: AlignmentConstants.getHorizontalPaddingWeb(context),
-          ), //adjust the padding as you want
+          ),
           child: AppBar(
             automaticallyImplyLeading: false,
             titleSpacing: 0.0,
@@ -249,8 +242,8 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                               ));
                         });
                   } else {
-                    GoRouter.of(context)
-                        .go('/${AppRoutes.onBoardAsPhotographerScreen}');
+                    GoRouter.of(context).go(
+                        '/${AppRoutes.settinScreen}/${AppRoutes.onBoardAsPhotographerScreen}');
                   }
                 },
                 style: ElevatedButton.styleFrom(

@@ -26,12 +26,13 @@ class PackageDetailWeb extends StatelessWidget {
     var size = MediaQuery.of(context).size;
     final yourScrollController = ScrollController();
 
-    double itemHeight = 400;
-    final double itemWidth = (size.width * 0.64) / 2;
-    final screenWidth = MediaQuery.of(context).size.width;
+    double itemHeight = size.height * 0.7;
+    double itemHeight1 = size.height * 0.6;
 
-    // Calculate number of columns dynamically based on screen width
-    final crossAxisCount = (screenWidth / 150).floor();
+    final double width1 = size.width * 0.45;
+    final double width2 = size.width * 0.35;
+    final double imageWidth = size.width * 0.2;
+    final double imageHeight = size.height * 0.1;
 
     return Scaffold(
         appBar: MyAppBar(),
@@ -45,7 +46,6 @@ class PackageDetailWeb extends StatelessWidget {
             child: Padding(
                 padding: EdgeInsets.only(
                     top: 30,
-                    bottom: 30,
                     left: AlignmentConstants.getHorizontalPaddingWeb(context),
                     right: AlignmentConstants.getHorizontalPaddingWeb(context)),
                 child: SingleChildScrollView(
@@ -59,40 +59,82 @@ class PackageDetailWeb extends StatelessWidget {
                               style: WebStyles.h2SemiBold(
                                 color: ColorConsts.kHeadingsAndLogosColor,
                               )),
-                          SizedBox(
+                          const SizedBox(
                             height: 20,
                           ),
                           Row(
                             children: [
-                              coverImage(),
-                              Container(
-                                color: Colors.yellow,
-                                height: size.height * 0.7,
-                                width: size.width * 0.4,
-                                child: GridView.builder(
-                                  gridDelegate:
-                                      SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: crossAxisCount,
-                                    crossAxisSpacing: 10,
-                                    mainAxisSpacing: 10,
-                                    childAspectRatio: 1.0,
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(
+                                    AlignmentConstants.borderRadius),
+                                child: CachedNetworkImage(
+                                  fit: BoxFit.cover,
+                                  imageUrl: packagesController
+                                      .packages[index].bookingItem!.coverImage!,
+                                  height: itemHeight,
+                                  width: width1,
+                                  placeholder: (context, url) => Center(
+                                    child: Shimmer.fromColors(
+                                      baseColor: Colors.black,
+                                      highlightColor: Colors.grey,
+                                      child: SizedBox(
+                                        height: itemHeight,
+                                        child: const Icon(
+                                          Icons.image,
+                                          size: 50,
+                                        ),
+                                      ),
+                                    ),
                                   ),
-                                  padding: const EdgeInsets.all(10),
+                                ),
+                              ),
+                              const Padding(padding: EdgeInsets.only(left: 40)),
+                              Container(
+                                width: width2,
+                                height: itemHeight,
+                                child: GridView.builder(
+                                  padding: EdgeInsets.zero,
+                                  gridDelegate:
+                                      const SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 2,
+                                    crossAxisSpacing: 25,
+                                    mainAxisSpacing: 25,
+                                    childAspectRatio: 1.1,
+                                  ),
                                   itemCount: packagesController
-                                      .getPortfolioImages(index)
-                                      .length,
-                                  itemBuilder: (context, index) {
+                                              .getPortfolioImages(index)
+                                              .length >
+                                          4
+                                      ? 4
+                                      : packagesController
+                                          .getPortfolioImages(index)
+                                          .length,
+                                  itemBuilder: (context, index1) {
                                     return Container(
-                                      height: 500,
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(10),
-                                        image: DecorationImage(
-                                          image: NetworkImage(packagesController
-                                              .packages[index]
-                                              .bookingItem!
-                                              .portfolioImages![index]
-                                              .file),
+                                      height: imageHeight,
+                                      child: ClipRRect(
+                                        borderRadius: BorderRadius.circular(
+                                            AlignmentConstants.borderRadius),
+                                        child: CachedNetworkImage(
                                           fit: BoxFit.cover,
+                                          imageUrl: packagesController
+                                              .getPortfolioImages(index)[index1]
+                                              .file,
+                                          height: imageHeight,
+                                          width: imageWidth,
+                                          placeholder: (context, url) => Center(
+                                            child: Shimmer.fromColors(
+                                              baseColor: Colors.black,
+                                              highlightColor: Colors.grey,
+                                              child: SizedBox(
+                                                height: itemHeight * 0.5,
+                                                child: const Icon(
+                                                  Icons.image,
+                                                  size: 50,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
                                         ),
                                       ),
                                     );
@@ -100,28 +142,83 @@ class PackageDetailWeb extends StatelessWidget {
                                 ),
                               )
                             ],
-                          )
+                          ),
+
+                          SizedBox(
+                            height: 40,
+                          ),
+                          // profileWidget()
                         ])))));
   }
 
-  Widget coverImage() {
-    return CachedNetworkImage(
-      imageUrl: packagesController.packages[index].bookingItem!.coverImage!,
-      placeholder: (context, url) => Center(
-        child: Shimmer.fromColors(
-          baseColor: Colors.black,
-          highlightColor: Colors.grey,
-          child: SizedBox(
-            height: MediaQuery.of(context).size.height * 0.4,
-            child: const Icon(
-              Icons.image,
-              size: 50,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+//   Widget profileWidget({int? totalReviews, String? rating, context}) {
+//     return Container(
+//       padding: EdgeInsets.only(top: 20),
+//       width: MediaQuery.of(context).size.width * 0.38,
+//       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+//         Row(
+//           crossAxisAlignment: CrossAxisAlignment.start,
+//           children: [
+//             Container(
+//               margin: const EdgeInsets.only(right: 25),
+//               height: 150,
+//               width: 150,
+//               child: profileController.profile.value.profileImage == ""
+//                   ? defaultUserIcon(size: 100, square: true)
+//                   : ClipRRect(
+//                       borderRadius: BorderRadius.circular(
+//                           AlignmentConstants.borderRadius),
+//                       child: CachedNetworkImage(
+//                         imageUrl: profileController.profile.value.profileImage!,
+//                         fit: BoxFit.cover,
+//                         height: 150,
+//                         width: 150,
+//                       ),
+//                     ),
+//             ),
+//             Column(
+//               crossAxisAlignment: CrossAxisAlignment.start,
+//               mainAxisAlignment: MainAxisAlignment.start,
+//               children: [
+//                 Container(
+//                   width: MediaQuery.of(context).size.width * 0.2,
+//                   padding: const EdgeInsets.only(top: 10),
+//                   child: Text(
+//                       '${profileController.profile.value.firstName} ${profileController.profile.value.lastName}',
+//                       maxLines: 2,
+//                       overflow: TextOverflow.ellipsis,
+//                       style: WebStyles.h3Bold()),
+//                 ),
+//                 if (profileController.photographerProfile.value.homeLocation !=
+//                     null)
+//                   Container(
+//                     width: MediaQuery.of(context).size.width * 0.2,
+//                     padding: const EdgeInsets.only(top: 10, bottom: 10),
+//                     child: Text(profileController.profile.value.homeLocation!,
+//                         maxLines: 2,
+//                         overflow: TextOverflow.ellipsis,
+//                         style: WebStyles.h4()),
+//                   ),
+//                 RatingWidgets.web(rating: rating)
+//               ],
+//             )
+//           ],
+//         ),
+//         if (profileController.photographerProfile.value.about != null)
+//           ProfileHeading.web("About"),
+//         if (profileController.photographerProfile.value.about != null)
+//           Padding(
+//             padding: const EdgeInsets.only(
+//               bottom: 20,
+//             ),
+//             child: Text(
+//               profileController.photographerProfile.value.about ?? "",
+//               style: WebStyles.h7(),
+//             ),
+//           ),
+//       ]),
+//     );
+//   }
 }
 
 ViewPackageWeb(context, index) {

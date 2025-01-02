@@ -47,7 +47,7 @@ class PotfolioWidget extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             itemCount: portfolioController.portfolio.length + 1,
             padding: const EdgeInsets.only(top: 10),
-            gridDelegate: //auto increase the main axis count
+            gridDelegate:
                 const SliverGridDelegateWithMaxCrossAxisExtent(
               maxCrossAxisExtent: 300,
               childAspectRatio: 1 / 1,
@@ -56,7 +56,6 @@ class PotfolioWidget extends StatelessWidget {
             ),
             itemBuilder: (context, index) {
               if (index == 0) {
-                //if the porttfolio is more then 10 do not show the add button
                 if (portfolioController.portfolio.length >= 30) {
                   return Container(
                     height: 200,
