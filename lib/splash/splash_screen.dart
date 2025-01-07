@@ -25,7 +25,7 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   void _navigateAfterDelay() async {
-    await Future.delayed(const Duration(seconds: 2));
+    // await Future.delayed(const Duration(seconds: 2));
     _checkLoginStatus();
   }
 
@@ -75,7 +75,7 @@ class SplashScreenView extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, constraints) {
       if (constraints.maxWidth > 600) {
-        return splashScreenWeb();
+        return splashScreenWeb(context);
       } else {
         return splashScreen();
       }
@@ -98,19 +98,17 @@ class SplashScreenView extends StatelessWidget {
     );
   }
 
-  Widget splashScreenWeb() {
+  Widget splashScreenWeb(context) {
     return Scaffold(
-      resizeToAvoidBottomInset: false,
-      body: Center(
-        child: Container(
-          decoration: const BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage('assets/splash.gif'),
-              fit: BoxFit.fitWidth,
+        resizeToAvoidBottomInset: false,
+        body: Center(
+          child: SizedBox(
+            width: MediaQuery.of(context).size.width * 0.3,
+            child: const Image(
+              fit: BoxFit.fill,
+              image: AssetImage('assets/splash_web.gif'),
             ),
           ),
-        ),
-      ),
-    );
+        ));
   }
 }

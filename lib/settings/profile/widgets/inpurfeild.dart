@@ -48,8 +48,9 @@ Widget inputField(
       fontSize: 15,
       fontWeight: FontWeight.w600,
       fontFamily: kFontFamily,
-      color:
-          readOnly == true ? Colors.grey : ColorConsts.kHeadingsAndLogosColor,
+      color: readOnly == true
+          ? Color(0xff5B5A5F)
+          : ColorConsts.kHeadingsAndLogosColor,
     ),
     readOnly: readOnly!,
     onEditingComplete: () {

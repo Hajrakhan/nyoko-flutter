@@ -5,6 +5,7 @@
 import 'dart:convert';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/portfolio.dart';
+import 'package:nyoko/models/user.dart';
 
 class PackageModel {
   PackageModel({
@@ -37,11 +38,11 @@ class BookingItem {
       this.name,
       this.catagoryId,
       this.photographerId,
-      this.price,
       this.time,
       this.priceindigit,
       this.photos,
       this.description,
+      this.price,
       this.coverImage,
       this.catagory,
       this.portfolioImages});
@@ -49,7 +50,7 @@ class BookingItem {
   int? id;
   String? name;
   int? catagoryId;
-  int? photographerId;
+  UserModel? photographerId;
   String? price;
   int? time;
   String? priceindigit;
@@ -69,11 +70,13 @@ class BookingItem {
       id: json["id"],
       name: json["name"],
       catagoryId: json["catagory_id"],
-      photographerId: json["photographer_id"],
       catagory: BookingCatagory.fromMap(json['catagory']),
       price: json["price"],
       time: json["time"],
       priceindigit: json["priceindigit"].toString(),
+      photographerId: json["photographer"] == null
+          ? null
+          : UserModel.fromMap(json["photographer"]),
       photos: json["photos"],
       description: json["description"],
       coverImage: json["cover_image"],

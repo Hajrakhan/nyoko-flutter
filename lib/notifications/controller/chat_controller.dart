@@ -8,7 +8,6 @@ class ChatControllerGetx extends GetxController {
   Rx<UnreadNotifications> unreadNotifications = UnreadNotifications().obs;
   ChatController chatController = ChatController();
   Rx<ChatModel> chat = ChatModel().obs;
-  RxInt isSelected = (-1).obs;
 
   RxBool isLoading = false.obs;
 

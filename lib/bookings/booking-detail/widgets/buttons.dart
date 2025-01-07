@@ -13,6 +13,7 @@ import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
+import 'package:nyoko/bookings/booking-detail/widgets/action_widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/create-booking/screens/create-booking-web.dart';
@@ -112,15 +113,14 @@ class BookingButtons {
                 color: ColorConsts.kHighlightColor, size: 20),
             color: ColorConsts.kHighlightColor,
             onPressed: () {
-              if (isWeb) {
-                GoRouter.of(context).go(
-                    '/${AppRoutes.viewPhotosScreenWeb}/${encodeBookingId(bookingId.toString())}');
-              } else {
-                Navigator.of(context).push(MaterialPageRoute(
-                    builder: (context) => ViewPhotosScreen(
-                          bookingId: bookingId,
-                        )));
-              }
+              String bookingId1 = encodeBookingId(bookingId.toString());
+              final currentPath = GoRouter.of(context)
+                  .routerDelegate
+                  .currentConfiguration
+                  .fullPath
+                  .replaceFirst(':id', bookingId1);
+              GoRouter.of(context)
+                  .go('$currentPath/${AppRoutes.viewPhotosScreen}/$bookingId1');
             }),
       );
   Widget downloadButton(context, bookingid, isWeb) {
@@ -153,46 +153,41 @@ class BookingButtons {
 
   Widget seeLinkedPhotos(context, isWeb) {
     PhotovaultController photovaultController = Get.find();
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 20),
-      child: Row(children: [
-        Expanded(
-          child: BookingDetailWidgets.actionButton(
-              title: "See Linked Photos",
-              isWeb: isWeb,
-              fill: false,
-              icon: const Icon(Icons.link,
-                  color: ColorConsts.kExtraColor, size: 15),
-              color: ColorConsts.kExtraColor,
-              onPressed: () {
-                if (kIsWeb) {
-                  try {
-                    js.WebFunctions().open(photovaultController.folderName!
-                        .externalLink!); // js.context.callMethod('open',
-                    // [photovaultController.folderName!.externalLink]);
-                  } catch (e) {
-                    showSnackBar("Unable to open this link, Invalid url", false,
-                        context);
-                  }
-                } else {
-                  Navigator.of(context).push(MaterialPageRoute(
-                      builder: (context) => ExternalLinkScreen(
-                          photovaultController.folderName!.externalLink!)));
-                }
-              },
-              icon2: InkWell(
-                  child: const Icon(
-                    Icons.content_copy,
-                    size: 15,
-                    color: ColorConsts.kBodyTextColor,
-                  ),
-                  onTap: () async {
-                    await Clipboard.setData(ClipboardData(
-                        text: photovaultController.folderName!.externalLink!));
-                    showSnackBar("Copied to Clipboard!", true, context);
-                  })),
-        ),
-      ]),
+    return Expanded(
+      child: BookingDetailWidgets.actionButton(
+          title: "See Linked Photos",
+          isWeb: isWeb,
+          fill: false,
+          icon:
+              const Icon(Icons.link, color: ColorConsts.kExtraColor, size: 15),
+          color: ColorConsts.kExtraColor,
+          onPressed: () {
+            if (kIsWeb) {
+              try {
+                js.WebFunctions().open(photovaultController.folderName!
+                    .externalLink!); // js.context.callMethod('open',
+                // [photovaultController.folderName!.externalLink]);
+              } catch (e) {
+                showSnackBar(
+                    "Unable to open this link, Invalid url", false, context);
+              }
+            } else {
+              Navigator.of(context).push(MaterialPageRoute(
+                  builder: (context) => ExternalLinkScreen(
+                      photovaultController.folderName!.externalLink!)));
+            }
+          },
+          icon2: InkWell(
+              child: const Icon(
+                Icons.content_copy,
+                size: 15,
+                color: ColorConsts.kBodyTextColor,
+              ),
+              onTap: () async {
+                await Clipboard.setData(ClipboardData(
+                    text: photovaultController.folderName!.externalLink!));
+                showSnackBar("Copied to Clipboard!", true, context);
+              })),
     );
   }
 

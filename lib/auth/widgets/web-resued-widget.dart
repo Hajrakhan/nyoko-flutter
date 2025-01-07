@@ -4,6 +4,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/auth/message.dart';
+import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 
 class WebReusedWidgets {
   static Widget headingWidget(String title) => Text(title,
@@ -41,8 +42,7 @@ class WebReusedWidgets {
   }
 
   successMessageBox(context, ScreenArguments args) {
-    return showDialog<void>(
-        barrierDismissible: false,
+    showDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
             backgroundColor: ColorConsts.popupColor,

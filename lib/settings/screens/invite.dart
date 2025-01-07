@@ -21,7 +21,7 @@ class InviteScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, constraints) {
+    return LayoutBuilder(builder: (context1, constraints) {
       if (constraints.maxWidth > 600) {
         return web(context);
       } else {

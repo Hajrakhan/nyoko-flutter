@@ -16,8 +16,8 @@ import 'package:nyoko/Utils/web-functions.dart'
     if (dart.library.io) 'package:nyoko/Utils/random.dart' as functions;
 
 class ViewPhotosScreen extends StatelessWidget {
-  ViewPhotosScreen({super.key, this.bookingId});
-  int? bookingId;
+  ViewPhotosScreen({super.key, required this.bookingId});
+  int bookingId;
   PhotovaultController photovaultController = Get.find();
 
   @override

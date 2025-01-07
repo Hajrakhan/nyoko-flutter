@@ -23,6 +23,7 @@ class InboxScreenWeb extends StatefulWidget {
 
 class _InboxScreenWebState extends State<InboxScreenWeb> {
   static const _pageSize = 5;
+  RxInt isSelected = (-1).obs;
 
   PagingController<int, ChatModel> pagingController =
       PagingController(firstPageKey: 0);
@@ -35,7 +36,7 @@ class _InboxScreenWebState extends State<InboxScreenWeb> {
           await ChatController.getChats(pageKey, _pageSize);
 
       if (pageKey == 0) {
-        chatControllerGetx.isSelected.value = 0;
+        isSelected.value = 0;
         if (newItems.isNotEmpty) {
           chatControllerGetx.chat.value = newItems[0];
         }
@@ -97,9 +98,7 @@ class _InboxScreenWebState extends State<InboxScreenWeb> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                  width: pagingController.itemList != null
-                      ? width1
-                      : screenWidth * 0.8,
+                  width: width1,
                   height: screenHeight * 0.9,
                   child: PagedListView<int, ChatModel>(
                       pagingController: pagingController,
@@ -107,6 +106,7 @@ class _InboxScreenWebState extends State<InboxScreenWeb> {
                       builderDelegate: PagedChildBuilderDelegate<ChatModel>(
                           noItemsFoundIndicatorBuilder: (context) {
                         return Container(
+                          width: screenWidth * 0.8,
                           alignment: Alignment.topCenter,
                           padding: const EdgeInsets.only(top: 20, bottom: 140),
                           child: nothingFound(
@@ -120,11 +120,9 @@ class _InboxScreenWebState extends State<InboxScreenWeb> {
                         return chatLazyLoading();
                       }, itemBuilder: (context, chats, index) {
                         return ChatTile().web(
+                          selectedChat: isSelected.value,
                           index: index,
-                          isSelected:
-                              chatControllerGetx.isSelected.value == index
-                                  ? true
-                                  : false,
+                          isSelected: isSelected.value == index ? true : false,
                           image: isPhotographer
                               ? chats.chat?.userId?.profilePhoto
                               : chats.chat?.photographerId?.profilePhoto,
@@ -165,49 +163,55 @@ class _InboxScreenWebState extends State<InboxScreenWeb> {
                               chats.message!.seen = true;
                               messagingController.currentChatId.value =
                                   chats.chat!.id;
-                              chatControllerGetx.isSelected.value = index;
+                              isSelected.value = index;
                               messagingController.disconnectFromChat();
                             }
                           },
                         );
                       }))),
               if (pagingController.itemList != null)
-                Container(
-                  width: 0.7,
-                  height: MediaQuery.of(context).size.height * 0.9,
-                  color: ColorConsts.kCardsColor,
-                ),
-              if (pagingController.itemList != null)
-                SizedBox(
-                  width: width2,
-                  height: screenHeight * 0.9,
-                  child: Obx(() {
-                    if (chatControllerGetx.isSelected.value == -1) {
-                      return const SizedBox();
-                    } else {
-                      final selectedItem = pagingController.value
-                          .itemList![chatControllerGetx.isSelected.value].chat!;
-                      final isVerifiedPhotographer =
-                          AuthController().isVerifiedPhotographer;
-                      final id = isVerifiedPhotographer
-                          ? selectedItem.userId!.id
-                          : selectedItem.photographerId!.id;
-                      final name = isVerifiedPhotographer
-                          ? '${selectedItem.userId!.firstName} ${selectedItem.id}'
-                          : '${selectedItem.photographerId?.firstName} ${selectedItem.photographerId?.lastName}';
-                      final avatar = isVerifiedPhotographer
-                          ? selectedItem.userId!.profilePhoto
-                          : selectedItem.photographerId?.profilePhoto;
+                if (pagingController.itemList!.isNotEmpty)
+                  Container(
+                    width: 0.7,
+                    height: MediaQuery.of(context).size.height * 0.9,
+                    color: ColorConsts.kCardsColor,
+                  ),
+              Obx(() {
+                if (isSelected.value == -1) {
+                  return const SizedBox();
+                } else if (pagingController.value.itemList!.isEmpty) {
+                  return SizedBox();
+                } else {
+                  final selectedItem =
+                      pagingController.value.itemList?[isSelected.value].chat!;
+                  if (selectedItem == null) {
+                    return SizedBox();
+                  } else {
+                    final isVerifiedPhotographer =
+                        AuthController().isVerifiedPhotographer;
+                    final id = isVerifiedPhotographer
+                        ? selectedItem.userId!.id
+                        : selectedItem.photographerId!.id;
+                    final name = isVerifiedPhotographer
+                        ? '${selectedItem?.userId!.firstName} ${selectedItem?.id}'
+                        : '${selectedItem?.photographerId?.firstName} ${selectedItem?.photographerId?.lastName}';
+                    final avatar = isVerifiedPhotographer
+                        ? selectedItem?.userId!.profilePhoto
+                        : selectedItem?.photographerId?.profilePhoto;
 
-                      return MessagingWebWidget(
+                    return SizedBox(
+                      width: width2,
+                      height: screenHeight * 0.9,
+                      child: MessagingWebWidget(
                           inInbox: true,
                           id: id,
-                          chatId: selectedItem.id,
+                          chatId: selectedItem!.id,
                           name: name,
-                          avatar: avatar);
-                    }
-                  }),
-                ),
+                          avatar: avatar),
+                    );
+                  }
+                }
+              }),
             ],
           )),
     );

@@ -26,10 +26,8 @@ import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/models/prediction.dart';
-import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/screens/messages/Widgets/show_messages.dart';
 import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
@@ -159,7 +157,6 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
   @override
   void dispose() {
     messagingController.disconnectFromChat();
-    print('dispise');
     super.dispose();
   }
 

@@ -7,6 +7,7 @@ import 'package:nyoko/becomeaph/onboarding.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/photovault/screens/upload.dart';
+import 'package:nyoko/bookings/photovault/screens/viewPhotos.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
@@ -130,8 +131,18 @@ class AppRouteList {
             AppRouteList().photographerProfileScreen(_shellNavigatorKey),
             AppRouteList().bookingsHistory(_shellNavigatorKey),
             AppRouteList().feedbackScreen(_shellNavigatorKey),
-            AppRouteList().uploadPhotosScreen(_shellNavigatorKey)
+            AppRouteList().uploadPhotosScreen(_shellNavigatorKey),
+            AppRouteList().viewPhotosScreen(_shellNavigatorKey)
           ]);
+  viewPhotosScreen(_shellNavigatorKey) => GoRoute(
+      path: AppRoutes.viewPhotosScreen + '/:id',
+      redirect: (context, state) => redirect(context),
+      builder: (_, __) {
+        int bookingId = int.parse(decodeBookingId(__.pathParameters['id']!));
+        return ViewPhotosScreen(
+          bookingId: bookingId,
+        );
+      });
   uploadPhotosScreen(_shellNavigatorKey) => GoRoute(
         parentNavigatorKey: _shellNavigatorKey,
         path: '${AppRoutes.uploadPhotosScreen}/:bookingId/:bookingStatus',

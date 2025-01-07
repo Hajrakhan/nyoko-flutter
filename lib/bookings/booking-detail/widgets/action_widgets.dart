@@ -5,15 +5,17 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/buttons.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 import 'common-widgets.dart';
 
 class ActionButtons {
+  getButtonWidth(context) {
+    return MediaQuery.of(context).size.width * 0.5;
+  }
+
   show(context, isWeb) {
     BookingDetailController bookingDetailController = Get.find();
-
     if (!AuthController().isVerifiedPhotographer) {
       if (bookingDetailController.userActionStatuses
           .contains(bookingDetailController.bookingStatus)) {
@@ -31,9 +33,13 @@ class ActionButtons {
               ActionButtons().pending(context: context, isWeb: isWeb!),
             if (bookingDetailController.bookingStatus == 'Delivered')
               ActionButtons().delivered(context, isWeb),
+            // confirmedAndDelivered(context, isWeb, 'Confirmed'),
             if (bookingDetailController.bookingStatus == 'Completed')
               viewPhotosandDownload(
                   bookingDetailController.bookingId, context, isWeb),
+            const SizedBox(
+              height: 35,
+            )
           ],
         );
       } else {
@@ -59,12 +65,14 @@ class ActionButtons {
                   isWeb: isWeb,
                   bookingid: bookingDetailController.bookingId),
             if (bookingDetailController.bookingStatus == 'Confirmed')
-              ActionButtons()
-                  .confirmedAndDelivered(context, isWeb, 'Confirmed'),
+              confirmedAndDelivered(context, isWeb, 'Confirmed'),
             if (bookingDetailController.bookingStatus == 'Delivered')
               confirmedAndDelivered(context, isWeb, 'Delivered'),
             if (bookingDetailController.bookingStatus == 'Completed')
               confirmedAndDelivered(context, isWeb, 'Completed'),
+            const SizedBox(
+              height: 35,
+            )
           ],
         );
       } else {
@@ -130,38 +138,111 @@ class ActionButtons {
   }
 
   Widget pendingPhotographer({context, required bool isWeb, bookingid}) {
-    return Row(
-      children: [
-        BookingButtons().acceptButton(bookingid, isWeb),
-        SizedBox(
-          width: isWeb ? 20 : 10,
-        ),
-        BookingButtons().cancelButton(isWeb),
-      ],
-    );
+    return isWeb
+        ? Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                width: getButtonWidth(context),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: BookingButtons().acceptButton(bookingid, isWeb),
+                    ),
+                    SizedBox(
+                      width: isWeb ? 20 : 10,
+                    ),
+                    Expanded(child: BookingButtons().cancelButton(isWeb)),
+                  ],
+                ),
+              )
+            ],
+          )
+        : Row(
+            children: [
+              BookingButtons().acceptButton(bookingid, isWeb),
+              SizedBox(
+                width: isWeb ? 20 : 10,
+              ),
+              BookingButtons().cancelButton(isWeb),
+            ],
+          );
   }
 
-  Widget pending({context, required bool isWeb}) => Column(
-        children: [
-          BookingButtons().withdrawButton(context, isWeb),
-          SizedBox(
-            height: isWeb ? 20 : 10,
-          ),
-          BookingButtons().reviseButton(context, isWeb)
-        ],
-      );
+  Widget pending({context, required bool isWeb}) => isWeb
+      ? Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              width: getButtonWidth(context),
+              child: Row(
+                children: [
+                  Expanded(
+                      child: BookingButtons().withdrawButton(context, isWeb)),
+                  SizedBox(
+                    width: isWeb ? 20 : 10,
+                  ),
+                  Expanded(child: BookingButtons().reviseButton(context, isWeb))
+                ],
+              ),
+            )
+          ],
+        )
+      : Column(
+          children: [
+            BookingButtons().withdrawButton(context, isWeb),
+            SizedBox(
+              height: isWeb ? 20 : 10,
+            ),
+            BookingButtons().reviseButton(context, isWeb)
+          ],
+        );
 
   Widget delivered(context, isWeb) {
     BookingDetailController bookingDetailController = Get.find();
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        viewPhotosandDownload(
-            bookingDetailController.bookingId, context, isWeb),
+        Text(
+          'You can either attach an external link or upload photos directly through Nyoko.',
+          style: AppStyles.smallBody(ColorConsts.kBodyTextColor),
+        ),
         const SizedBox(
           height: 20,
         ),
-        BookingButtons().completeButton(context),
+        Container(
+          width: isWeb ? MediaQuery.of(context).size.width : double.infinity,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              viewPhotosandDownload(
+                  bookingDetailController.bookingId, context, isWeb),
+              SizedBox(
+                height: isWeb ? 20 : 10,
+              ),
+              Container(
+                width: isWeb ? getButtonWidth(context) : double.infinity,
+                child: BookingButtons().completeButton(context),
+              )
+            ],
+          ),
+        ),
       ],
+    );
+
+    return Container(
+      width: isWeb ? MediaQuery.of(context).size.width * 0.6 : double.infinity,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          viewPhotosandDownload(
+              bookingDetailController.bookingId, context, isWeb),
+          const SizedBox(
+            height: 20,
+          ),
+        ],
+      ),
     );
   }
 
@@ -170,6 +251,7 @@ class ActionButtons {
     return Obx(() {
       if (photovaultController.isLoading.value == true) {
         return Row(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Expanded(child: BookingButtons().buttonShimmer(context)),
             Expanded(child: BookingButtons().buttonShimmer(context)),
@@ -183,27 +265,31 @@ class ActionButtons {
         return Column(
           children: [
             if (photovaultController.folderName!.externalLink != null)
-              isWeb == true
-                  ? Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Container(
-                            width: MediaQuery.of(context).size.width * 0.5,
-                            child: BookingButtons()
-                                .seeLinkedPhotos(context, isWeb)),
-                      ],
-                    )
+              isWeb!
+                  ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                      Container(
+                        width: ActionButtons().getButtonWidth(context),
+                        padding: const EdgeInsets.only(bottom: 20),
+                        child: BookingButtons().seeLinkedPhotos(context, isWeb),
+                      )
+                    ])
                   : BookingButtons().seeLinkedPhotos(context, isWeb),
             if (photovaultController.folderName!.totalFiles! > 0)
-              Row(
-                children: [
-                  BookingButtons().viewButton(context, isWeb, bookingid),
-                  const SizedBox(
-                    width: 10,
+              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Container(
+                  width: ActionButtons().getButtonWidth(context),
+                  child: Row(
+                    children: [
+                      BookingButtons().viewButton(context, isWeb, bookingid),
+                      const SizedBox(
+                        width: 10,
+                      ),
+                      BookingButtons()
+                          .downloadButton(context, bookingid, isWeb),
+                    ],
                   ),
-                  BookingButtons().downloadButton(context, bookingid, isWeb),
-                ],
-              ),
+                ),
+              ]),
           ],
         );
       }

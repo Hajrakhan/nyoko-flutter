@@ -159,13 +159,10 @@ class CreateBookingController extends GetxController {
             button: MessageText.requestSentButton,
           );
           if (isWeb) {
-            PhotoshootController photoshootController = Get.find();
-
-            photoshootController.getBookingsBe();
             args.onPressed = () {
-              SettingController settingController = Get.find();
-              settingController.isSelected.value = 1;
-              photoshootController.selectedIndex.value = 0;
+              Navigator.pop(context);
+              Navigator.pop(context);
+              Get.find<SettingController>().isSelected.value = 1;
               GoRouter.of(context).go('/${AppRoutes.photoshootsScreen}');
             };
             WebReusedWidgets().successMessageBox(context, args);

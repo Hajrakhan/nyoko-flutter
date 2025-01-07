@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
@@ -16,11 +17,13 @@ import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controll
 import 'package:nyoko/bookings/dispute/dispute-controller.dart';
 import 'package:nyoko/bookings/dispute/dispute-widgets.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
-import 'package:nyoko/settings/screens/feedback.dart';
 import 'package:nyoko/settings/setting-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class Dispute extends StatelessWidget {
-  Dispute({this.isWeb});
+  Dispute({
+    this.isWeb,
+  });
   BookingDetailController controller = Get.find();
   DisputeController disputeController = Get.put(DisputeController());
   int? bookingId;
@@ -43,10 +46,10 @@ class Dispute extends StatelessWidget {
         ? MediaQuery.of(context).size.width * 0.3
         : MediaQuery.of(context).size.width;
     final bookingStatus = controller.selectedBooking!.value.bookingStatus!.name;
+    final isPhotographer = AuthController().isVerifiedPhotographer;
 
     return Column(
-        crossAxisAlignment:
-            isWeb! ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           if (['Confirmed', 'Delivered', 'Cancelled'].contains(bookingStatus))
@@ -246,7 +249,8 @@ class Dispute extends StatelessWidget {
           ),
         ),
       ),
-      SizedBox(height: isWeb == true ? 20 : 40),
+      SizedBox(height: 20),
+      AlignmentConstants().bottomPaddingConst(context)
     ]);
   }
 
@@ -307,7 +311,8 @@ class Dispute extends StatelessWidget {
                     const SizedBox(
                       height: 40,
                     ),
-                    DisputeReusedWidgets().disputeSubmitted(isWeb)
+                    DisputeReusedWidgets().disputeSubmitted(isWeb),
+                    AlignmentConstants().bottomPaddingConst(context)
                   ]));
         });
   }
@@ -353,7 +358,8 @@ class Dispute extends StatelessWidget {
                         const Divider(thickness: 5, color: ColorConsts.other),
                   ),
                 ),
-                DisputeReusedWidgets().bookingInDispute(false)
+                DisputeReusedWidgets().bookingInDispute(false),
+                AlignmentConstants().bottomPaddingConst(context)
               ],
             ),
           );

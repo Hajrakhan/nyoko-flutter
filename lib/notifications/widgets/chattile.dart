@@ -7,14 +7,13 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
-import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
 import 'package:shimmer/shimmer.dart';
 
 class ChatTile {
   Widget web(
       {required String? title,
+      required int selectedChat,
       required String? subtitle,
       required bool isSelected,
       required int index,
@@ -30,14 +29,14 @@ class ChatTile {
             margin: const EdgeInsets.only(bottom: 10, top: 10, right: 20),
             padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
             decoration: BoxDecoration(
-              color: chatControllerGetx.isSelected.value == index
+              color: selectedChat == index
                   ? ColorConsts.kCardsColor
                   : isSeen == false
                       ? ColorConsts.kCardsColor.withOpacity(0.5)
                       : Colors.transparent,
               borderRadius: BorderRadius.circular(3),
               border: Border.all(
-                color: chatControllerGetx.isSelected.value == index
+                color: selectedChat == index
                     ? ColorConsts.kCardsColor
                     : ColorConsts.kBodyTextColor,
                 width: 0.1,

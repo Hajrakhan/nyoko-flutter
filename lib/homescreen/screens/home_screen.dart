@@ -1,7 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:nyoko/backend/search.dart';
-import 'package:nyoko/homescreen/models/searchedUser.dart';
 import 'package:nyoko/homescreen/screens/home-screen-web.dart';
 import 'package:nyoko/homescreen/screens/homescreen-app.dart';
 

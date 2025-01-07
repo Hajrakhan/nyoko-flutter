@@ -67,7 +67,9 @@ class BookingDetailApp extends StatelessWidget {
                               Padding(
                                 padding:
                                     const EdgeInsets.only(top: 20, bottom: 40),
-                                child: Dispute(isWeb: false),
+                                child: Dispute(
+                                  isWeb: false,
+                                ),
                               ),
                               AlignmentConstants().bottomPaddingConst(context)
                             ],

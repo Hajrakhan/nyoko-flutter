@@ -53,67 +53,59 @@ class SettingController extends GetxController {
     areYouPhotographer = false.obs;
   }
 
-  shareFeedback(context, String fullname, String email, isWeb) {
+  shareFeedback(context, String fullname, String email, isWeb) async {
     if (questionController.text.isEmpty || detailsController.text.isEmpty) {
       isError.value = true;
       error.value = 'Please fill out all required fields';
     } else {
       if (formKey.currentState!.validate()) {
         EasyLoading.show(status: 'Submitting...');
-        FeedbackModel feedbackModel = FeedbackModel(
+        ScreenArguments args;
+        int value = await CommonFunctinalities.sendFeedback(FeedbackModel(
           name: fullname,
           subject: questionController.text,
           message: detailsController.text,
           email: email,
-        );
-        ScreenArguments args;
-        CommonFunctinalities.sendFeedback(feedbackModel).then((value) => {
-              if (value == 201)
-                {
-                  EasyLoading.dismiss(),
-                  args = ScreenArguments(
-                      message2: null,
-                      title: 'Thank you',
-                      message:
-                          'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
-                      button: 'Back',
-                      onPressed: () {
-                        Navigator.of(context).pop();
-                        Navigator.of(context).pop();
-                      }),
-                  if (isWeb)
-                    {
-                      args.onPressed = () {
-                        Navigator.of(context).pop();
-                        isSelected.value = 0;
-                        clearFeilds();
+        ));
+        EasyLoading.dismiss();
 
-                        if (AuthController().isVerifiedPhotographer) {
-                          GoRouter.of(context)
-                              .replace('/${AppRoutes.dashbaordScreen}');
-                        } else {
-                          GoRouter.of(context)
-                              .replace('/${AppRoutes.homeScreen}');
-                        }
-                      },
-                      args.button = "Go back to Homepage",
-                      WebReusedWidgets().successMessageBox(context, args)
-                    }
-                  else
-                    {
-                      Navigator.of(context).push(MaterialPageRoute(
-                          builder: (context) =>
-                              SuccessMessageScreen(args: args)))
-                    }
-                }
-              else
-                {
-                  EasyLoading.dismiss(),
-                  isError.value = true,
-                  error.value =
-                      'We are not able to share your feedback at the moment. Please try again later'
-                }
-            });
+        if (value == 201) {
+          args = ScreenArguments(
+              message2: null,
+              title: 'Thank you',
+              message:
+                  'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
+              button: 'Back',
+              onPressed: () {
+                Navigator.of(context).pop();
+                Navigator.of(context).pop();
+              });
+          if (isWeb) {
+            args.onPressed = () {
+              Navigator.of(context, rootNavigator: true)
+                  .pop(); // This targets the root Navigator.
+
+              isSelected.value = 0;
+              clearFeilds();
+
+              if (AuthController().isVerifiedPhotographer) {
+                GoRouter.of(context).go('/${AppRoutes.dashbaordScreen}');
+              } else {
+                GoRouter.of(context).go('/${AppRoutes.homeScreen}');
+              }
+            };
+            args.button = "Go back to Homepage";
+            WebReusedWidgets().successMessageBox(context, args);
+          } else {
+            Navigator.of(context).push(MaterialPageRoute(
+                builder: (context) => SuccessMessageScreen(args: args)));
+          }
+        } else {
+          EasyLoading.dismiss();
+          isError.value = true;
+          error.value =
+              'We are not able to share your feedback at the moment. Please try again later';
+        }
       }
     }
   }
@@ -167,7 +159,9 @@ class SettingController extends GetxController {
                       if (isWeb)
                         {
                           args.onPressed = () {
-                            Navigator.of(context).pop();
+                            Navigator.of(context, rootNavigator: true)
+                                .pop(); // This targets the root Navigator.
+
                             isSelected.value = 0;
                             if (AuthController().isVerifiedPhotographer) {
                               GoRouter.of(context)

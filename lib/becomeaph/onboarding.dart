@@ -360,9 +360,11 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
           EasyLoading.dismiss();
 
           profileController.initializeController();
+
           if (isWeb) {
-            GoRouter.of(context)
-                .go('/${AppRoutes.becomePhotographerScreen}', extra: "inapp");
+            GoRouter.of(context).go(
+                '/${AppRoutes.settinScreen}/${AppRoutes.becomePhotographerScreen}',
+                extra: "inapp");
           } else {
             GoRouter.of(context).push(
                 '/${AppRoutes.settinScreen}/${AppRoutes.becomePhotographerScreen}',

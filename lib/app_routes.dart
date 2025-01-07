@@ -598,11 +598,6 @@ GoRouter webRoutes = GoRouter(
               builder: (_, __) => BecomePhotographerScreen()),
 
           GoRoute(
-              path: AppRoutes.viewPhotosScreen,
-              redirect: (context, state) => redirect(context),
-              builder: (_, __) => ViewPhotosScreen()),
-
-          GoRoute(
               path: AppRoutes.leaderBoardScreen,
               redirect: (context, state) => redirect(context),
               builder: (_, __) => LeaderBoardScreen()),
