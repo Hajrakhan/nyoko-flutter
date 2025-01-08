@@ -40,8 +40,6 @@ class Bookings {
           await ApiWrapper.get('/booking/booking/$id/', isauthenticated: true);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
-        // BookingModel? bookings;
-
         BookingModel booking = BookingModel.fromMap(data);
 
         return booking;
@@ -203,20 +201,34 @@ class Bookings {
           await ApiWrapper.get('/booking/bookingItem/', isauthenticated: true);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
-        //create a list of packages
         final List<PackageModel> packages = [];
-        //loop through the data
         for (var i = 0; i < data.length; i++) {
-          //add catagory to the package
-          // data[i]['catagory'] =
-          //     await getByCatagoryId(data[i]['booking_item']['catagory_id']);
-          //convert the data to a package and add it to the list
           packages.add(PackageModel.fromMap(data[i]));
         }
 
         return packages;
       } else {
         return [];
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  Future<PackageModel?> getPackageById(id) async {
+    try {
+      final response = await ApiWrapper.get('/booking/bookingItem/$id/',
+          isauthenticated: true);
+      if (response.statusCode == 200) {
+        final data = json.decode(utf8.decode(response.bodyBytes));
+
+        final map = {
+          "booking_item": data["booking_item"][0],
+          "location": data["location"]
+        };
+        PackageModel packages = PackageModel.fromMap(map);
+
+        return packages;
       }
     } catch (e) {
       throw Exception(e);
@@ -278,9 +290,7 @@ class Bookings {
       // 2. If the response is successful, decode the JSON data and store it in a variable.
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
-        // 3. Create an empty list of type BookingItem.
         final List<BookingItem> packages = [];
-        // 4. Loop through the JSON data and add each item to the list.
         for (var i = 0; i < data.length; i++) {
           packages.add(BookingItem.fromMap(data[i]));
         }

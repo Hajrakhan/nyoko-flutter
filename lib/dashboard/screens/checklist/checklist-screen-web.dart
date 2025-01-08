@@ -23,6 +23,7 @@ class ChecklistScreenWeb extends StatefulWidget {
 class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
   BecomePhotographerController becomePhotographerController =
       Get.put(BecomePhotographerController());
+  bool isSwitched = false;
 
   @override
   void initState() {
@@ -166,7 +167,18 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                       child: BecomePhotographerReusedWidgets().getImage(250),
                     )
                   ],
-                )
+                ),
+                Switch(
+                  value: isSwitched,
+                  onChanged: (value) {
+                    setState(() {
+                      isSwitched = value;
+                      print(isSwitched);
+                    });
+                  },
+                  activeTrackColor: Colors.lightGreenAccent,
+                  activeColor: Colors.green,
+                ),
               ],
             ),
           )),

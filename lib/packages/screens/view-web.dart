@@ -3,39 +3,27 @@ import 'dart:ui';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
-import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
-import 'package:nyoko/auth/widgets/web-resued-widget.dart';
-import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/rating-widget.dart';
-import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/packages/packages-controller.dart';
-import 'package:nyoko/packages/screens/edit-package.dart';
-import 'package:nyoko/packages/widgets/reused-widgets.dart';
-import 'package:nyoko/settings/profile/widgets/about-section.dart';
-import 'package:nyoko/settings/widgets/settingTile.dart';
 import 'package:shimmer/shimmer.dart';
 
 class PackageDetailWeb extends StatelessWidget {
-  PackageDetailWeb({super.key, required this.index});
-  final int index;
+  PackageDetailWeb({
+    super.key,
+  });
   PackagesController packagesController = Get.find();
-  late PackageModel package;
   @override
   Widget build(BuildContext context) {
-    package = packagesController.packages[index];
     var size = MediaQuery.of(context).size;
     final yourScrollController = ScrollController();
 
     double itemHeight = size.height * 0.6;
-    double itemHeight1 = size.height * 0.5;
 
     final double width1 = size.width * 0.45;
     final double width2 = size.width * 0.35;
@@ -58,215 +46,385 @@ class PackageDetailWeb extends StatelessWidget {
                     right: AlignmentConstants.getHorizontalPaddingWeb(context)),
                 child: SingleChildScrollView(
                     controller: yourScrollController,
-                    child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                              packagesController
-                                  .packages[index].bookingItem!.name!,
-                              style: WebStyles.h2SemiBold(
-                                color: ColorConsts.kHeadingsAndLogosColor,
-                              )),
-                          const SizedBox(
-                            height: 20,
-                          ),
-                          Row(
+                    child: Obx(() => packagesController.isLoading.value == true
+                        ? shimmerLoading(
+                            imageWidth, width1, context, imageHeight)
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(
-                                    AlignmentConstants.borderRadius),
-                                child: CachedNetworkImage(
-                                  fit: BoxFit.cover,
-                                  imageUrl: packagesController
-                                      .packages[index].bookingItem!.coverImage!,
-                                  height: itemHeight,
-                                  width: width1,
-                                  placeholder: (context, url) => Center(
-                                    child: Shimmer.fromColors(
-                                      baseColor: Colors.black,
-                                      highlightColor: Colors.grey,
-                                      child: SizedBox(
+                                Text(
+                                    packagesController.selectedPackage.value
+                                        .bookingItem!.name!,
+                                    style: WebStyles.h2SemiBold(
+                                      color: ColorConsts.kHeadingsAndLogosColor,
+                                    )),
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                                Row(
+                                  children: [
+                                    ClipRRect(
+                                      borderRadius: BorderRadius.circular(
+                                          AlignmentConstants.borderRadius),
+                                      child: CachedNetworkImage(
+                                        fit: BoxFit.cover,
+                                        imageUrl: packagesController
+                                            .selectedPackage
+                                            .value
+                                            .bookingItem!
+                                            .coverImage!,
                                         height: itemHeight,
-                                        child: const Icon(
-                                          Icons.image,
-                                          size: 50,
+                                        width: width1,
+                                        placeholder: (context, url) => Center(
+                                          child: Shimmer.fromColors(
+                                            baseColor: Colors.black,
+                                            highlightColor: Colors.grey,
+                                            child: SizedBox(
+                                              height: itemHeight,
+                                              child: const Icon(
+                                                Icons.image,
+                                                size: 50,
+                                              ),
+                                            ),
+                                          ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                ),
-                              ),
-                              const Padding(padding: EdgeInsets.only(left: 20)),
-                              Container(
-                                width: width2,
-                                height: itemHeight,
-                                child: GridView.builder(
-                                  padding: EdgeInsets.zero,
-                                  gridDelegate:
-                                      const SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 2,
-                                    crossAxisSpacing: 20,
-                                    mainAxisSpacing: 20,
-                                    childAspectRatio: 1.23,
-                                  ),
-                                  itemCount: packagesController
-                                              .getPortfolioImages(index)
-                                              .length >
-                                          4
-                                      ? 4
-                                      : packagesController
-                                          .getPortfolioImages(index)
-                                          .length,
-                                  itemBuilder: (context, index1) {
-                                    final isLastImage = index1 == 3 &&
-                                        packagesController
-                                                .getPortfolioImages(index)
-                                                .length >
-                                            4;
+                                    const Padding(
+                                        padding: EdgeInsets.only(left: 20)),
+                                    SizedBox(
+                                      width: width2,
+                                      height: itemHeight,
+                                      child: GridView.builder(
+                                        padding: EdgeInsets.zero,
+                                        gridDelegate:
+                                            const SliverGridDelegateWithFixedCrossAxisCount(
+                                          crossAxisCount: 2,
+                                          crossAxisSpacing: 20,
+                                          mainAxisSpacing: 20,
+                                          childAspectRatio: 1.23,
+                                        ),
+                                        itemCount: packagesController
+                                                    .selectedPackage
+                                                    .value
+                                                    .bookingItem!
+                                                    .portfolioImages!
+                                                    .length >
+                                                4
+                                            ? 4
+                                            : packagesController
+                                                .selectedPackage
+                                                .value
+                                                .bookingItem!
+                                                .portfolioImages!
+                                                .length,
+                                        itemBuilder: (context, index1) {
+                                          final isLastImage = index1 == 3 &&
+                                              packagesController
+                                                      .selectedPackage
+                                                      .value
+                                                      .bookingItem!
+                                                      .portfolioImages!
+                                                      .length >
+                                                  4;
 
-                                    return Container(
-                                      height: imageHeight,
-                                      child: ClipRRect(
-                                        borderRadius: BorderRadius.circular(
-                                            AlignmentConstants.borderRadius),
-                                        child: Stack(
-                                          children: [
-                                            CachedNetworkImage(
-                                              fit: BoxFit.cover,
-                                              imageUrl: packagesController
-                                                  .getPortfolioImages(
-                                                      index)[index1]
-                                                  .file,
-                                              height: imageHeight,
-                                              width: imageWidth,
-                                              placeholder: (context, url) =>
-                                                  Center(
-                                                child: Shimmer.fromColors(
-                                                  baseColor: Colors.black,
-                                                  highlightColor: Colors.grey,
-                                                  child: SizedBox(
-                                                    height: itemHeight * 0.5,
-                                                    child: const Icon(
-                                                      Icons.image,
-                                                      size: 50,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                            if (isLastImage)
-                                              Positioned.fill(
-                                                  child: ClipRRect(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              AlignmentConstants
-                                                                  .borderRadius),
-                                                      child: BackdropFilter(
-                                                        filter:
-                                                            ImageFilter.blur(
-                                                                sigmaX: 5.0,
-                                                                sigmaY: 5.0),
-                                                        child: Container(
-                                                          color: Colors.black
-                                                              .withOpacity(0.5),
-                                                          child: Center(
-                                                            child: Text(
-                                                              'View All',
-                                                              style: TextStyle(
-                                                                color: Colors
-                                                                    .white,
-                                                                fontSize: 18,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .bold,
-                                                              ),
-                                                            ),
+                                          return SizedBox(
+                                            height: imageHeight,
+                                            child: ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                      AlignmentConstants
+                                                          .borderRadius),
+                                              child: Stack(
+                                                children: [
+                                                  CachedNetworkImage(
+                                                    fit: BoxFit.cover,
+                                                    imageUrl: packagesController
+                                                        .selectedPackage
+                                                        .value
+                                                        .bookingItem!
+                                                        .portfolioImages![
+                                                            index1]
+                                                        .file,
+                                                    height: imageHeight,
+                                                    width: imageWidth,
+                                                    placeholder:
+                                                        (context, url) =>
+                                                            Center(
+                                                      child: Shimmer.fromColors(
+                                                        baseColor: Colors.black,
+                                                        highlightColor:
+                                                            Colors.grey,
+                                                        child: SizedBox(
+                                                          height:
+                                                              itemHeight * 0.5,
+                                                          child: const Icon(
+                                                            Icons.image,
+                                                            size: 50,
                                                           ),
                                                         ),
-                                                      )))
-                                          ],
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  if (isLastImage)
+                                                    Positioned.fill(
+                                                        child: ClipRRect(
+                                                            borderRadius:
+                                                                BorderRadius.circular(
+                                                                    AlignmentConstants
+                                                                        .borderRadius),
+                                                            child:
+                                                                BackdropFilter(
+                                                              filter: ImageFilter
+                                                                  .blur(
+                                                                      sigmaX:
+                                                                          5.0,
+                                                                      sigmaY:
+                                                                          5.0),
+                                                              child: Container(
+                                                                color: Colors
+                                                                    .black
+                                                                    .withOpacity(
+                                                                        0.5),
+                                                                child: Center(
+                                                                  child: Text(
+                                                                    'View All',
+                                                                    style:
+                                                                        TextStyle(
+                                                                      color: Colors
+                                                                          .white,
+                                                                      fontSize:
+                                                                          18,
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .bold,
+                                                                    ),
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            )))
+                                                ],
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    )
+                                  ],
+                                ),
+                                const SizedBox(
+                                  height: 30,
+                                ),
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    SizedBox(
+                                      width: width1,
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          profileWidget(context, width1),
+                                          const SizedBox(
+                                            height: 30,
+                                          ),
+                                          packageDetails(width1)
+                                        ],
+                                      ),
+                                    ),
+                                    const Padding(
+                                        padding: EdgeInsets.only(left: 20)),
+                                    Container(
+                                      padding:
+                                          EdgeInsets.symmetric(horizontal: 30),
+                                      width: width2,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(7),
+                                        border: Border.all(
+                                          color: ColorConsts.kCardsColor,
+                                          width: 1,
                                         ),
                                       ),
-                                    );
-                                  },
+                                      child: Column(
+                                        children: [
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              headingBody(
+                                                  "CATEGORY",
+                                                  packagesController
+                                                      .selectedPackage
+                                                      .value
+                                                      .bookingItem!
+                                                      .catagory!
+                                                      .name,
+                                                  context),
+                                              headingBody(
+                                                  "PRICE",
+                                                  '${packagesController.selectedPackage.value.bookingItem!.price}',
+                                                  context),
+                                            ],
+                                          ),
+                                          const Divider(
+                                            color: ColorConsts.kCardsColor,
+                                            thickness: 1,
+                                          ),
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              headingBody(
+                                                  "DURATION",
+                                                  '${packagesController.selectedPackage.value.bookingItem!.time} hour',
+                                                  context),
+                                              headingBody(
+                                                  "LOCATION",
+                                                  packagesController
+                                                      .selectedPackage
+                                                      .value
+                                                      .location!
+                                                      .first
+                                                      .address!,
+                                                  context),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
+                                    )
+                                  ],
                                 ),
-                              )
-                            ],
+                                SizedBox(
+                                  height:
+                                      MediaQuery.of(context).size.height * 0.12,
+                                )
+                              ]))))));
+  }
+
+  Widget shimmerLoading(
+      double imageWidth, double width1, context, imageheight) {
+    return SingleChildScrollView(
+      child: Container(
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  width: width1,
+                  child: Shimmer.fromColors(
+                      baseColor: ColorConsts.kCardsColor,
+                      highlightColor:
+                          ColorConsts.kBodyTextColor.withOpacity(0.3),
+                      child: Container(
+                        width: width1,
+                        height: MediaQuery.of(context).size.height * 0.55,
+                        color: ColorConsts.kCardsColor,
+                      )),
+                ),
+                const Padding(padding: EdgeInsets.only(left: 20)),
+                SizedBox(
+                  height: MediaQuery.of(context).size.height * 0.6,
+                  width: MediaQuery.of(context).size.width * 0.35,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      for (int i = 0; i < 2; i++)
+                        Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              for (int i = 0; i < 2; i++)
+                                Shimmer.fromColors(
+                                    baseColor: ColorConsts.kCardsColor,
+                                    highlightColor: ColorConsts.kBodyTextColor
+                                        .withOpacity(0.3),
+                                    child: Container(
+                                        color: ColorConsts.kCardsColor,
+                                        height:
+                                            MediaQuery.of(context).size.width *
+                                                0.12,
+                                        width:
+                                            MediaQuery.of(context).size.width *
+                                                0.16)),
+                            ]),
+                      const SizedBox(
+                        height: 30,
+                      ),
+                    ],
+                  ),
+                )
+              ],
+            ),
+            SizedBox(
+              height: 20,
+            ),
+            Row(
+              children: [
+                SizedBox(
+                  width: imageWidth,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Shimmer.fromColors(
+                            baseColor: ColorConsts.kCardsColor,
+                            highlightColor:
+                                ColorConsts.kBodyTextColor.withOpacity(0.3),
+                            direction: ShimmerDirection.ltr,
+                            child: Container(
+                              color: ColorConsts.kCardsColor.withOpacity(0.5),
+                              margin: EdgeInsets.only(right: 25),
+                              height: 90,
+                              width: 90,
+                            ),
                           ),
-                          const SizedBox(
-                            height: 30,
-                          ),
-                          Row(
+                          Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
-                              Container(
-                                width: width1,
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    profileWidget(context, width1),
-                                    const SizedBox(
-                                      height: 30,
-                                    ),
-                                    packageDetails(width1)
-                                  ],
-                                ),
-                              ),
-                              const Padding(padding: EdgeInsets.only(left: 20)),
-                              Container(
-                                padding: EdgeInsets.symmetric(horizontal: 30),
-                                width: width2,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(7),
-                                  border: Border.all(
-                                    color: ColorConsts.kCardsColor,
-                                    width: 1,
-                                  ),
-                                ),
-                                child: Column(
-                                  children: [
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        headingBody(
-                                            "CATEGORY",
-                                            package.bookingItem!.catagory!.name,
-                                            context),
-                                        headingBody(
-                                            "PRICE",
-                                            '${package.bookingItem!.price}',
-                                            context),
-                                      ],
-                                    ),
-                                    const Divider(
+                              Shimmer.fromColors(
+                                  baseColor: ColorConsts.kCardsColor,
+                                  highlightColor: ColorConsts.kBodyTextColor
+                                      .withOpacity(0.3),
+                                  child: Container(
+                                      margin: EdgeInsets.only(bottom: 10),
                                       color: ColorConsts.kCardsColor,
-                                      thickness: 1,
-                                    ),
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        headingBody(
-                                            "DURATION",
-                                            '${package.bookingItem!.time} hour',
-                                            context),
-                                        headingBody(
-                                            "LOCATION",
-                                            package.location!.first.address!,
-                                            context),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              )
+                                      height: 20,
+                                      width: 170)),
+                              Shimmer.fromColors(
+                                  baseColor: ColorConsts.kCardsColor,
+                                  highlightColor: ColorConsts.kBodyTextColor
+                                      .withOpacity(0.3),
+                                  child: Container(
+                                      margin: EdgeInsets.only(bottom: 10),
+                                      color: ColorConsts.kCardsColor,
+                                      height: 20,
+                                      width: 130)),
+                              Shimmer.fromColors(
+                                  baseColor: ColorConsts.kCardsColor,
+                                  highlightColor: ColorConsts.kBodyTextColor
+                                      .withOpacity(0.3),
+                                  child: Container(
+                                      color: ColorConsts.kCardsColor,
+                                      height: 20,
+                                      width: 50)),
                             ],
-                          ),
-                          SizedBox(
-                            height: MediaQuery.of(context).size.height * 0.12,
                           )
-                        ])))));
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   headingBody(String h1, String h2, context) {
@@ -298,10 +456,11 @@ class PackageDetailWeb extends StatelessWidget {
         SizedBox(
           height: 15,
         ),
-        Container(
+        SizedBox(
             width: width,
             child: Text(
-              package.bookingItem!.description!,
+              packagesController
+                  .selectedPackage.value.bookingItem!.description!,
               style: WebStyles.h6Bold(color: ColorConsts.kBodyTextColor),
             ))
       ],
@@ -317,14 +476,16 @@ class PackageDetailWeb extends StatelessWidget {
             margin: const EdgeInsets.only(right: 25),
             height: 120,
             width: 120,
-            child: package.bookingItem!.photographerId!.profilePhoto == ""
+            child: packagesController.selectedPackage.value.bookingItem!
+                        .photographerId!.profilePhoto ==
+                    ""
                 ? defaultUserIcon(size: 90, square: true)
                 : ClipRRect(
                     borderRadius:
                         BorderRadius.circular(AlignmentConstants.borderRadius),
                     child: CachedNetworkImage(
-                      imageUrl:
-                          package.bookingItem!.photographerId!.profilePhoto!,
+                      imageUrl: packagesController.selectedPackage.value
+                          .bookingItem!.photographerId!.profilePhoto!,
                       fit: BoxFit.cover,
                       height: 100,
                       width: 100,
@@ -339,17 +500,20 @@ class PackageDetailWeb extends StatelessWidget {
                 width: width1 - 200,
                 padding: const EdgeInsets.only(top: 10),
                 child: Text(
-                    '${package.bookingItem!.photographerId!.firstName} ${package.bookingItem!.photographerId!.lastName}',
+                    '${packagesController.selectedPackage.value.bookingItem!.photographerId!.firstName} ${packagesController.selectedPackage.value.bookingItem!.photographerId!.lastName}',
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: WebStyles.h4BoldLato()),
               ),
-              if (package.bookingItem!.photographerId!.homeLocation != null)
+              if (packagesController.selectedPackage.value.bookingItem!
+                      .photographerId!.homeLocation !=
+                  null)
                 Container(
                   width: width1 - 200,
                   padding: const EdgeInsets.only(top: 10, bottom: 10),
                   child: Text(
-                      package.bookingItem!.photographerId!.homeLocation!,
+                      packagesController.selectedPackage.value.bookingItem!
+                          .photographerId!.homeLocation!,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: WebStyles.h6()),

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/app_routes_list.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -14,8 +13,6 @@ import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/packages/packages-controller.dart';
-import 'package:nyoko/packages/screens/view-package.dart';
-import 'package:nyoko/packages/screens/view-web.dart';
 import 'package:nyoko/packages/widgets/reused-widgets.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 
@@ -198,13 +195,10 @@ class PackagesScreen extends StatelessWidget {
                                         .currentConfiguration
                                         .fullPath;
 
-                                    int index1 =
-                                        packagesController.packages.length >=
-                                                packagesLimit
-                                            ? index
-                                            : index - 1;
                                     GoRouter.of(context).go(
-                                        '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(index1.toString())}');
+                                        '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(packagesController.packages[index - 1].bookingItem!.id.toString())}',
+                                        extra: packagesController
+                                            .packages[index - 1]);
                                   },
                                 );
                               },
@@ -319,13 +313,10 @@ class PackagesScreen extends StatelessWidget {
                                         .currentConfiguration
                                         .fullPath;
 
-                                    int index1 =
-                                        packagesController.packages.length >=
-                                                packagesLimit
-                                            ? index
-                                            : index - 1;
                                     GoRouter.of(context).go(
-                                        '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(index1.toString())}');
+                                        '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(packagesController.packages[index - 1].bookingItem!.id.toString())}',
+                                        extra: packagesController
+                                            .packages[index - 1]);
                                   },
                                 );
                               },

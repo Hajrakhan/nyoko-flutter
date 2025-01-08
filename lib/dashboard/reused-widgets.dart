@@ -92,8 +92,6 @@ class DashboardReusedWidgets {
                             ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
                             : '0',
                         onTap: () async {
-                          // GoRouter.of(context)
-                          //     .push('/${AppRoutes.leaderBoardScreen}');
                           GoRouter.of(context).go(
                               '/${AppRoutes.dashbaordScreen}/${AppRoutes.leaderBoardScreen}');
 
@@ -122,9 +120,6 @@ class DashboardReusedWidgets {
                               : "",
                           onTap: () async {
                             Get.delete<PackagesController>();
-                            PackagesController packagesController =
-                                Get.put(PackagesController());
-                            packagesController.getPackages();
                             GoRouter.of(context).go(
                                 '/${AppRoutes.dashbaordScreen}/${AppRoutes.packagesScreen}');
                             dashboardCOntroller.getDashboardData();
@@ -158,46 +153,33 @@ class DashboardReusedWidgets {
                 width: width,
                 height: height,
                 child: cardContainer(
-                  isWeb: true,
-                  title: 'Profile',
-                  svgIcon: dashboardCOntroller
-                              .dashbaordData.value!.profileCompletion ==
-                          100
-                      ? AppIcons.dashboardComplete
-                      : AppIcons.dashboardInComplete,
-                  text: dashboardCOntroller
-                              .dashbaordData.value!.profileCompletion !=
-                          null
-                      ? dashboardCOntroller
-                                  .dashbaordData.value!.profileCompletion ==
-                              100
-                          ? "Published"
-                          : "Unpublished"
-                      : 'Unpublished',
-                  onTap: () async {
-                    if (dashboardCOntroller
-                            .dashbaordData.value!.profileCompletion ==
-                        100) {
-                      Get.delete<ProfileController>();
-
-                      GoRouter.of(context).go('/${AppRoutes.profileScreen}');
-                    } else {
+                    isWeb: true,
+                    title: 'Profile',
+                    svgIcon: dashboardCOntroller
+                                .dashbaordData.value!.profileCompletion ==
+                            100
+                        ? AppIcons.dashboardComplete
+                        : AppIcons.dashboardInComplete,
+                    text: dashboardCOntroller
+                                .dashbaordData.value!.profileCompletion !=
+                            null
+                        ? dashboardCOntroller
+                                    .dashbaordData.value!.profileCompletion ==
+                                100
+                            ? "Published"
+                            : "Unpublished"
+                        : 'Unpublished',
+                    onTap: () async {
                       EasyLoading.show(status: "Loading");
                       Get.delete<ProfileController>();
-                      Get.delete<PackagesController>();
                       ProfileController profileController =
                           Get.put(ProfileController());
-                      PackagesController packagesController =
-                          Get.put(PackagesController());
                       await profileController.getProfilePortfolio();
-                      packagesController.getPackages();
-                      packagesController.resetControllers();
                       EasyLoading.dismiss();
                       profileController.initializeController();
-                      GoRouter.of(context).go('/${AppRoutes.checklistScreen}');
-                    }
-                  },
-                ),
+                      GoRouter.of(context).go(
+                          '/${AppRoutes.dashbaordScreen}/${AppRoutes.checklistScreen}');
+                    }),
               ),
               spacebetween(context),
               Container(
@@ -212,10 +194,8 @@ class DashboardReusedWidgets {
                         ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
                         : '0',
                     onTap: () async {
-                      GoRouter.of(context)
-                          .go('/${AppRoutes.leaderBoardScreen}');
-                      // await PersistentNavBarNavigator.pushNewScreen(context,
-                      //     screen: LeaderBoardScreen());
+                      GoRouter.of(context).go(
+                          '/${AppRoutes.dashbaordScreen}/${AppRoutes.leaderBoardScreen}');
                     },
                   )),
               spacebetween(context),
@@ -232,10 +212,6 @@ class DashboardReusedWidgets {
                               .toString()
                           : "",
                   onTap: () async {
-                    Get.delete<PackagesController>();
-                    PackagesController packagesController =
-                        Get.put(PackagesController());
-                    packagesController.getPackages();
                     GoRouter.of(context).go(
                         '/${AppRoutes.settinScreen}/${AppRoutes.packagesScreen}');
                   },

@@ -17,7 +17,7 @@ import 'package:path/path.dart';
 
 class BecomePhotographerController extends GetxController {
   ProfileController profileController = Get.find();
-  PackagesController packagesController = Get.find();
+  PackagesController packagesController = Get.put(PackagesController());
   RxString nationalId = "".obs;
   RxInt currentIndex = 0.obs;
   final RegExp urlRegex = RegExp(r'^(?:[a-z]+:)?//', caseSensitive: false);

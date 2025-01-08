@@ -11,6 +11,7 @@ import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/settings/setting-controller.dart';
 
 import '../backend/auth.dart';
 
@@ -48,6 +49,7 @@ class AuthController extends GetxController {
     Get.delete<ProfileController>();
     Get.delete<NotificationController>();
     Get.delete<BottombarController>();
+    Get.delete<SettingController>();
 
     Get.delete<ChatControllerGetx>();
     Get.delete<HomeController>();

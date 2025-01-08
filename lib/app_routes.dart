@@ -241,7 +241,8 @@ GoRouter appRoutes = GoRouter(
                   AppRouteList().profileScreen(_shellNavigatorKey),
                   AppRouteList().packagesScreen(_shellNavigatorKey),
                   AppRouteList().leaderBoardScreen(_shellNavigatorKey),
-                  AppRouteList().photoshootDetailScreen(_shellNavigatorKey)
+                  AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
+                  AppRouteList().checklistScreen(_shellNavigatorKey)
                 ]),
           ],
         ),
@@ -498,11 +499,15 @@ GoRouter webRoutes = GoRouter(
               redirect: (context, state) => redirect(context),
               builder: (_, __) => DeleteAccount()),
           GoRoute(
-              path: AppRoutes.packagesDetailScreen,
+              path: AppRoutes.packagesDetailScreen + '/:id',
               redirect: (context, state) => redirect(context),
-              builder: (_, __) => PackageDetailScreen(
-                    index: 0,
-                  )),
+              builder: (_, __) {
+                int id = int.parse(__.pathParameters['id']!);
+
+                return PackageDetailScreen(
+                  packageId: id,
+                );
+              }),
           GoRoute(
               path: '${AppRoutes.photographerProfileScreen}/:id',
               redirect: (context, state) => redirect(context),

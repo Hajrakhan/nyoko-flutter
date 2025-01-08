@@ -25,27 +25,35 @@ class PhotographerCardApp extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 10),
       child: Stack(
         children: [
-          Positioned(
-            left: 0,
-            top: 0,
-            child: Container(
-                height: 228,
-                margin: const EdgeInsets.only(bottom: 20),
-                width: MediaQuery.of(context).size.width * 0.9,
-                decoration: BoxDecoration(
-                  borderRadius:
-                      BorderRadius.circular(AlignmentConstants.borderRadius),
-                  gradient: LinearGradient(
-                    begin: Alignment.bottomRight,
-                    colors: [
-                      Colors.black.withOpacity(.8),
-                      Colors.black.withOpacity(.2),
-                    ],
-                  ),
-                ),
+          Positioned.fill(
+            bottom: 60,
+            child: ClipRRect(
+                borderRadius:
+                    BorderRadius.circular(AlignmentConstants.borderRadius),
                 child: user!.photographer!.coverPhoto == null
                     ? const SizedBox()
                     : imageLoader(user!.photographer!.coverPhoto!)),
+            // Positioned(
+            //   left: 0,
+            //   top: 0,
+            //   child: Container(
+            //       height: 228,
+            //       margin: const EdgeInsets.only(bottom: 20),
+            //       width: MediaQuery.of(context).size.width * 0.9,
+            //       decoration: BoxDecoration(
+            //         borderRadius:
+            //             BorderRadius.circular(AlignmentConstants.borderRadius),
+            //         gradient: LinearGradient(
+            //           begin: Alignment.bottomRight,
+            //           colors: [
+            //             Colors.black.withOpacity(.8),
+            //             Colors.black.withOpacity(.2),
+            //           ],
+            //         ),
+            //       ),
+            //       child: user!.photographer!.coverPhoto == null
+            //           ? const SizedBox()
+            //           : imageLoader(user!.photographer!.coverPhoto!)),
           ),
           //bookmark sign
 

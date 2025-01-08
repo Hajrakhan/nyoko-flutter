@@ -127,7 +127,6 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                       text: 'Packages',
                                       iconPath: AppIcons.packagesIcon,
                                       onPressed: () {
-                                        Get.put(PackagesController());
                                         GoRouter.of(context).go(
                                             '/${AppRoutes.settinScreen}/${AppRoutes.packagesScreen}');
                                       })
@@ -250,6 +249,10 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                   backgroundColor: const Color.fromARGB(255, 53, 50, 50),
                   padding:
                       const EdgeInsets.symmetric(horizontal: 25, vertical: 20),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AlignmentConstants
+                        .borderRadius), // Adjust the radius value for roundness
+                  ),
                 ),
                 child: FittedBox(
                   // Adjust text size to fit the button
@@ -269,7 +272,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
       offset: const Offset(0, 45),
       padding: EdgeInsets.zero,
       color: ColorConsts.kCardsColor,
-      constraints: const BoxConstraints.expand(width: 210, height: 45),
+      constraints: const BoxConstraints.expand(width: 190, height: 45),
       itemBuilder: (BuildContext context) {
         return [
           PopupMenuItem<int>(
@@ -295,9 +298,12 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
         ];
       },
       child: Container(
-        width: 210,
+        width: 190,
         padding: const EdgeInsets.symmetric(vertical: 14),
-        color: ColorConsts.kCardsColor,
+        decoration: BoxDecoration(
+          color: ColorConsts.kCardsColor,
+          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+        ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,

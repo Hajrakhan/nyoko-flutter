@@ -10,7 +10,9 @@ import 'package:nyoko/bookings/photovault/screens/upload.dart';
 import 'package:nyoko/bookings/photovault/screens/viewPhotos.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
+import 'package:nyoko/dashboard/screens/checklist/checklist.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
+import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/packages/screens/view-package.dart';
 import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dart';
@@ -110,6 +112,11 @@ class AppRouteList {
         );
       },
       routes: []);
+  checklistScreen(_shellNavigatorKey) => GoRoute(
+      path: AppRoutes.checklistScreen,
+      parentNavigatorKey: _shellNavigatorKey,
+      redirect: (context, state) => redirect(context),
+      builder: (_, __) => const ChecklistScreen());
 
   photoshootDetailScreen(_shellNavigatorKey) => GoRoute(
           parentNavigatorKey: _shellNavigatorKey,
@@ -253,11 +260,20 @@ class AppRouteList {
           ]);
   packagesDetailScreen(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
-      path: '${AppRoutes.packagesDetailScreen}/:index',
+      path: '${AppRoutes.packagesDetailScreen}/:id',
       redirect: (context, state) => redirect(context),
       builder: (_, __) {
-        int index = int.parse(decodeBookingId(__.pathParameters['index']!));
-        return PackageDetailScreen(index: index);
+        PackageModel? packageModel;
+        if (__.extra != null) {
+          packageModel = __.extra as PackageModel;
+        }
+
+        int id = int.parse(decodeBookingId(__.pathParameters['id']!));
+
+        return PackageDetailScreen(
+          packageId: id,
+          packageModel: packageModel,
+        );
       });
   createPackageScreen(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.createPackageScreen,

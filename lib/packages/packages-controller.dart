@@ -8,7 +8,6 @@ import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/functions/parse_error.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/locations.dart';
-import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/models/location.dart';
@@ -20,6 +19,7 @@ import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 
 class PackagesController extends GetxController {
   RxBool locationSelected = false.obs;
+  Rx<PackageModel> selectedPackage = PackageModel().obs;
   RxList<PackageModel> packages = <PackageModel>[].obs;
   // int? noOfPackage;
   RxBool isLoading = false.obs;
@@ -72,19 +72,26 @@ class PackagesController extends GetxController {
     isLoading.value = false;
   }
 
-  deletePackage(index, context) async {
-    Bookings()
-        .deleteBookingItem(packages[index].bookingItem!.id!)
-        .then((value) => {
-              if (value == 200)
-                {
-                  packages.removeAt(index),
-                  packages.refresh(),
-                  profileController.getFullProfile(),
-                  Navigator.pop(context),
-                  // Navigator.pop(context)
-                }
-            });
+  getPackageById(int packageId) async {
+    isLoading.value = true;
+    PackageModel? package = await Bookings().getPackageById(packageId);
+    if (package != null) {
+      selectedPackage.value = package;
+      isLoading.value = false;
+    }
+  }
+
+  deletePackage(id, context) async {
+    Bookings().deleteBookingItem(id).then((value) => {
+          if (value == 200)
+            {
+              // packages.removeAt(index),
+              packages.refresh(),
+              profileController.getFullProfile(),
+              Navigator.pop(context),
+              // Navigator.pop(context)
+            }
+        });
   }
 
   resetControllers() {
@@ -344,6 +351,8 @@ class PackagesController extends GetxController {
         throw Exception("Please select a cover image.");
       } else if (portfolioIds.isEmpty) {
         throw Exception("Please attach portfolio images.");
+      } else if (portfolioIds.length < 4) {
+        throw Exception("Please attach at least 4 portfolio images");
       } else if (selectedCategory == null) {
         throw Exception("Please select a category.");
       } else if (locationIds.value == -1) {
