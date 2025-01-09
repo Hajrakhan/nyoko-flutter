@@ -39,7 +39,7 @@ class MessagingController extends GetxController {
           .where((event) => event != 'messages_past')
           .listen((event) async {
         var newMessage = json.decode(event);
-        connectionStatus.value = "Connected";
+        connectionStatus.value = "";
         if (newMessage['message'] != null) {
           final messageNew = Message.fromJson(newMessage['message']);
 
