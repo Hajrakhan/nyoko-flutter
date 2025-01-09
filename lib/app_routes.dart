@@ -27,7 +27,7 @@ import 'package:nyoko/notifications/screens/inbox/inbox-photographer-app.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
 import 'package:nyoko/packages/screens/packages-screen.dart';
-import 'package:nyoko/packages/screens/view-package.dart';
+import 'package:nyoko/packages/screens/package-detail/view-package.dart';
 import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
 import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';

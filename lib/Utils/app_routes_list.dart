@@ -15,7 +15,7 @@ import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-co
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/packages/screens/portfolio-view-screen.dart';
-import 'package:nyoko/packages/screens/view-package.dart';
+import 'package:nyoko/packages/screens/package-detail/view-package.dart';
 import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
 import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';

@@ -28,7 +28,6 @@ class EditPkgApp extends StatelessWidget {
                   minWidth: double.infinity,
                 ),
                 child: EditPackageForm(
-                  index: index,
                   isWeb: false,
                 ))),
       ),
@@ -36,11 +35,11 @@ class EditPkgApp extends StatelessWidget {
   }
 }
 
-editPkgWeb(context, index) {
+editPkgWeb(context) {
   showDialog(
       context: context,
       builder: (BuildContext context) => CustomDialog(
             width: MediaQuery.of(context).size.width * 0.45,
-            widget: EditPackageForm(index: index, isWeb: true),
+            widget: EditPackageForm(isWeb: true),
           ));
 }

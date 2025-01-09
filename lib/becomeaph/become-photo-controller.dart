@@ -132,7 +132,11 @@ class BecomePhotographerController extends GetxController {
   Future<bool> updatePackage(context) async {
     bool status;
     if (packagesController.packages.isNotEmpty) {
-      status = await packagesController.updatePackage(pop: false, context, 0);
+      packagesController.selectedPackage.value = packagesController.packages[0];
+      status = await packagesController.updatePackage(
+        pop: false,
+        context,
+      );
       if (status == true) {
         packagesController.error.value = "";
         EasyLoading.showSuccess("Package updated successfully");

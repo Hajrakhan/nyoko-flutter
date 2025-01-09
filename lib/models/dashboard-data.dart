@@ -1,8 +1,6 @@
-// To parse this JSON data, do
-//
-//     final dashbaordData = dashbaordDataFromJson(jsonString);
-
 import 'dart:convert';
+
+import 'package:nyoko/models/user.dart';
 
 DashbaordData dashbaordDataFromJson(String str) =>
     DashbaordData.fromJson(json.decode(str));
@@ -17,10 +15,12 @@ class DashbaordData {
   int? profileCompletion;
   int? ranking;
   String? currency;
+  UserModel? user;
 
   DashbaordData({
     this.rating,
     this.packages,
+    this.user,
     this.completedBookings,
     this.totalEarning,
     this.profileCompletion,
@@ -36,6 +36,9 @@ class DashbaordData {
         profileCompletion: json["profile_completion"],
         ranking: json["ranking"],
         currency: json["currency"],
+        user: json["bookmarked_user"] == null
+            ? null
+            : UserModel.fromMap(json["profile"]),
       );
 
   Map<String, dynamic> toJson() => {

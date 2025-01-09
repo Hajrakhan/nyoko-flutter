@@ -6,16 +6,13 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/env_file.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
-import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/packages/packages-controller.dart';
-import 'package:nyoko/packages/screens/edit-package.dart';
-import 'package:nyoko/packages/screens/view-web.dart';
+import 'package:nyoko/packages/screens/package-detail/view-web.dart';
 import 'package:nyoko/packages/widgets/reused-widgets.dart';
-import 'package:path/path.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:shimmer/shimmer.dart';
 
-import '../../Utils/consts/color_consts.dart';
+import '../../../Utils/consts/color_consts.dart';
 
 class PackageDetailScreen extends StatelessWidget {
   int packageId;

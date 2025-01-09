@@ -28,10 +28,8 @@ class EditPackageForm extends StatelessWidget {
   EditPackageForm({
     super.key,
     required this.isWeb,
-    required this.index,
   });
   bool isWeb;
-  int index;
   PackagesController packagesController = Get.find();
   ProfileController profileController = Get.put(ProfileController());
   final RegExp urlRegex = RegExp(r'^(?:[a-z]+:)?//', caseSensitive: false);
@@ -443,7 +441,7 @@ class EditPackageForm extends StatelessWidget {
                                       fontFamily: kFontFamily,
                                     )),
                                 onTap: () => packagesController
-                                    .onLocationUpdated(index, index1));
+                                    .onLocationUpdated(index1));
                           },
                         )
                       : const SizedBox(),
@@ -480,7 +478,7 @@ class EditPackageForm extends StatelessWidget {
                       context: context,
                       title: 'Submit',
                       onPressed: () =>
-                          packagesController.updatePackage(context, index)),
+                          packagesController.updatePackage(context)),
                   const SizedBox(
                     height: AlignmentConstants.bottomPadding,
                   )

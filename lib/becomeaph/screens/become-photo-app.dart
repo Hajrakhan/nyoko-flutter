@@ -249,7 +249,9 @@ class _BecomePhotographerScreenState
                         packagesController.packages.isNotEmpty ? true : false,
                         () {
                         if (packagesController.packages.value.isNotEmpty) {
-                          packagesController.initializeEditPackage(0);
+                          packagesController.selectedPackage.value =
+                              packagesController.packages[0];
+                          packagesController.initializeEditPackage();
                         }
                         setState(() {
                           currentIndex = 3;
@@ -968,7 +970,9 @@ class _BecomePhotographerScreenState
                         if (profileController
                             .portfolioController.portfolio.isNotEmpty) {
                           if (packagesController.packages.value.isNotEmpty) {
-                            packagesController.initializeEditPackage(0);
+                            packagesController.selectedPackage.value =
+                                packagesController.packages[0];
+                            packagesController.initializeEditPackage();
                           }
 
                           setState(() {

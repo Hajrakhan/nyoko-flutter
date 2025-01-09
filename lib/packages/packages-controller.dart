@@ -85,11 +85,8 @@ class PackagesController extends GetxController {
     Bookings().deleteBookingItem(id).then((value) => {
           if (value == 200)
             {
-              // packages.removeAt(index),
               packages.refresh(),
-              profileController.getFullProfile(),
               Navigator.pop(context),
-              // Navigator.pop(context)
             }
         });
   }
@@ -119,12 +116,12 @@ class PackagesController extends GetxController {
     isError.value = false;
   }
 
-  initializeEditPackage(index) async {
+  initializeEditPackage() async {
     imagesFromGallery.value = [];
-    for (var element in packages[index].bookingItem!.portfolioImages!) {
+    for (var element in selectedPackage.value.bookingItem!.portfolioImages!) {
       if (portfolioController.portfolio.any((e) => e.id == element.id)) {
       } else {
-        imagesFromGallery.value.add(element);
+        imagesFromGallery.add(element);
       }
 
       portfolioIds.add(element.id);
@@ -132,41 +129,42 @@ class PackagesController extends GetxController {
 
     isLoading.value = true;
 
-    var localprice = packages[index].bookingItem?.price = packages[index]
-        .bookingItem!
-        .price
+    var localprice = selectedPackage.value.bookingItem?.price = selectedPackage
+        .value.bookingItem!.price
         .toString()
         .replaceAll(RegExp('[^0-9.]'), '')
         .toString();
     predictions.value = const FindAutocompletePredictionsResponse([]);
     predictions.refresh();
     titleController.value.text =
-        '${packages[index].bookingItem?.name}'.capitalize ?? '';
+        '${selectedPackage.value.bookingItem?.name}'.capitalize ?? '';
     priceController.value.text = localprice ?? '';
     durationController.value.text =
-        packages[index].bookingItem?.time.toString() ?? '';
-    photoController.value.text = packages[index].bookingItem?.photos ?? '';
+        selectedPackage.value.bookingItem?.time.toString() ?? '';
+    photoController.value.text =
+        selectedPackage.value.bookingItem?.photos ?? '';
     descriptionController.value.text =
-        '${packages[index].bookingItem?.description}'.capitalize ?? '';
-    selectedImagePath.value = packages[index].bookingItem?.coverImage ?? "";
+        '${selectedPackage.value.bookingItem?.description}'.capitalize ?? '';
+    selectedImagePath.value =
+        selectedPackage.value.bookingItem?.coverImage ?? "";
     localportfolioIds.value = [...portfolioIds];
 
     await getAllCatagories();
     selectedCategory = catagories
         .where((element) =>
-            element.id == packages[index].bookingItem!.catagory!.id)
+            element.id == selectedPackage.value.bookingItem!.catagory!.id)
         .first
         .obs;
     location.value = Location(
-        id: packages[index].location![0].id,
-        address: packages[index].location![0].address);
+        id: selectedPackage.value.location![0].id,
+        address: selectedPackage.value.location![0].address);
 
-    locationIds.value = packages[index].location![0].id!;
+    locationIds.value = selectedPackage.value.location![0].id!;
     isLoading.value = false;
     bookingItemToBeUpdated = UpdateBookingItem(
       portfolioImages: portfolioIds.value,
-      id: packages[index].bookingItem!.id ?? 0,
-      catagoryId: packages[index].bookingItem!.catagoryId ?? 0,
+      id: selectedPackage.value.bookingItem!.id ?? 0,
+      catagoryId: selectedPackage.value.bookingItem!.catagoryId ?? 0,
       name: titleController.value.text,
       price: priceController.value.text,
       time: int.parse(durationController.value.text),
@@ -181,7 +179,7 @@ class PackagesController extends GetxController {
     catagories.refresh();
   }
 
-  updatePackage(context, index, {bool pop = true}) async {
+  updatePackage(context, {bool pop = true}) async {
     try {
       if (selectedImagePath.value == "") {
         throw Exception("Please select a cover image.");
@@ -205,7 +203,7 @@ class PackagesController extends GetxController {
             : durationController.value.text;
         bookingItemToBeUpdated = UpdateBookingItem(
           portfolioImages: portfolioIds,
-          id: packages[index].bookingItem!.id ?? 0,
+          id: selectedPackage.value.bookingItem!.id ?? 0,
           name: titleController.value.text,
           description: descriptionController.value.text,
           time: int.parse(durationController.value.text),
@@ -265,7 +263,7 @@ class PackagesController extends GetxController {
     return response;
   }
 
-  onLocationUpdated(packageIndex, index) {
+  onLocationUpdated(index) {
     LocationsModel location1 = LocationsModel(
       name: predictions.value.predictions[index].primaryText,
       googlePlaceId: predictions.value.predictions[index].placeId,
@@ -285,7 +283,7 @@ class PackagesController extends GetxController {
     predictions.refresh();
 
     addLocation(location1).then((value) {
-      packages[packageIndex].location![0].address = value.address;
+      selectedPackage.value.location![0].address = value.address;
       // locations.add(value);
       locationIds.value = value.id!;
       locationSelected.value = true;
@@ -293,7 +291,7 @@ class PackagesController extends GetxController {
       location.refresh();
       packages.refresh();
       Bookings()
-          .updateLocation(value.id!, packages[packageIndex].bookingItem!.id!);
+          .updateLocation(value.id!, selectedPackage.value.bookingItem!.id!);
     });
   }
 

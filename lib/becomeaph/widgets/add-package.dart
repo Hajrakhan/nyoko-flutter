@@ -488,7 +488,14 @@ class AddPackage {
                                                 .packages.isNotEmpty)
                                               {
                                                 controller.packagesController
-                                                    .onLocationUpdated(0, index)
+                                                        .selectedPackage.value =
+                                                    controller
+                                                        .packagesController
+                                                        .packages[0],
+                                                controller.packagesController
+                                                    .onLocationUpdated(
+                                                  0,
+                                                )
                                               }
                                             else
                                               {

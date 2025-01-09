@@ -130,8 +130,14 @@ class _BecomePhotographerScreenState
                                         .packages
                                         .isNotEmpty) {
                                       becomePhotographerController
+                                              .packagesController
+                                              .selectedPackage
+                                              .value =
+                                          becomePhotographerController
+                                              .packagesController.packages[0];
+                                      becomePhotographerController
                                           .packagesController
-                                          .initializeEditPackage(0);
+                                          .initializeEditPackage();
                                     }
                                     addPackage();
                                   }),
@@ -255,8 +261,12 @@ class _BecomePhotographerScreenState
                 Navigator.of(context).pop();
                 if (becomePhotographerController
                     .packagesController.packages.isNotEmpty) {
+                  becomePhotographerController
+                          .packagesController.selectedPackage.value =
+                      becomePhotographerController
+                          .packagesController.packages[0];
                   becomePhotographerController.packagesController
-                      .initializeEditPackage(0);
+                      .initializeEditPackage();
                 }
                 addPackage();
               } else {
