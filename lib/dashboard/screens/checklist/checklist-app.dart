@@ -3,7 +3,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/profile_provider.dart';
+import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/models/checklist.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
@@ -20,11 +23,20 @@ class ChecklistScreenApp extends StatefulWidget {
 }
 
 class _ChecklistScreenState extends State<ChecklistScreenApp> {
+  bool isSwitched = false;
+  DashboardController dashboardController = Get.find();
   @override
   void didChangeDependencies() {
     Provider.of<ProfileP>(context, listen: false).getChecklist();
 
     super.didChangeDependencies();
+  }
+
+  @override
+  void initState() {
+    isSwitched = dashboardController.dashbaordData.value!.user!.published!;
+
+    super.initState();
   }
 
   @override
@@ -151,8 +163,8 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
                     ),
                     const SizedBox(height: 30),
 
-                    TextButton(
-                        onPressed: () async {
+                    InkWell(
+                        onTap: () async {
                           if (user.checklist!.profileCompleted != true) {
                             await Navigator.of(context).push(MaterialPageRoute(
                                 builder: (context) => ProfileScreen(
@@ -168,9 +180,10 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
                           "Complete your Profile",
                           user.checklist!.profileCompleted,
                         )),
+                    const SizedBox(height: 10),
 
-                    TextButton(
-                        onPressed: () async {
+                    InkWell(
+                        onTap: () async {
                           if (user.checklist!.portfolio != true) {
                             await Navigator.of(context).push(MaterialPageRoute(
                                 builder: (context) => ProfileScreen(
@@ -183,9 +196,10 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
                         },
                         child: getFields("Upload Portfolio Images",
                             user.checklist!.portfolio)),
+                    const SizedBox(height: 10),
 
-                    TextButton(
-                        onPressed: () async {
+                    InkWell(
+                        onTap: () async {
                           if (user.checklist!.bookingItem != true) {
                             PackagesController packagesController =
                                 Get.put(PackagesController());
@@ -200,9 +214,44 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
                         },
                         child: getFields(
                             "Add a Package", user.checklist!.bookingItem)),
-                    TextButton(
-                        onPressed: () async {},
+                    const SizedBox(height: 10),
+
+                    InkWell(
+                        onTap: () async {},
                         child: getFields("Verify Your Identity", true)),
+
+                    const SizedBox(
+                      height: 30,
+                    ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 20),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Listing Status",
+                            style: WebStyles.h8Bold(
+                                ColorConsts.kHeadingsAndLogosColor),
+                          ),
+                          GestureDetector(
+                            onTap: () async {
+                              setState(() {
+                                isSwitched = !isSwitched;
+                              });
+                              int status =
+                                  await Profile.updatePublishUnpublish();
+                            },
+                            child: SvgPicture.asset(
+                              isSwitched
+                                  ? 'assets/icons/published.svg'
+                                  : 'assets/icons/unpublished.svg',
+                              height: 25,
+                              width: 27,
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
                     const SizedBox(
                       height: 30,
                     )

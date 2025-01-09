@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
+import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/becomeaph/become-photo-controller.dart';
 import 'package:nyoko/becomeaph/widgets/become-photo-widgets.dart';
 import 'package:nyoko/becomeaph/widgets/Update-profile.dart';
 import 'package:nyoko/becomeaph/widgets/add-package.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/becomeaph/widgets/portfolio-uplaod.dart';
+import 'package:nyoko/dashboard/dashboard-controller.dart';
 
 class ChecklistScreenWeb extends StatefulWidget {
   const ChecklistScreenWeb({
@@ -24,12 +27,13 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
   BecomePhotographerController becomePhotographerController =
       Get.put(BecomePhotographerController());
   bool isSwitched = false;
+  DashboardController dashboardController = Get.find();
 
   @override
   void initState() {
     becomePhotographerController.error.value = "";
     becomePhotographerController.isError.value = false;
-
+    isSwitched = dashboardController.dashbaordData.value!.user!.published!;
     super.initState();
   }
 
@@ -126,7 +130,7 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                                         .isNotEmpty) {
                                       becomePhotographerController
                                           .packagesController
-                                          .initializeEditPackage(0);
+                                          .initializeEditPackage();
                                     }
                                     addPackage();
                                   }),
@@ -157,6 +161,37 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                                   onPressed: () {}),
                         ),
                         const SizedBox(
+                          height: 30,
+                        ),
+                        SizedBox(
+                          width: MediaQuery.of(context).size.width * 0.3,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                "Listing Status",
+                                style: WebStyles.h4BoldLato(),
+                              ),
+                              GestureDetector(
+                                onTap: () async {
+                                  setState(() {
+                                    isSwitched = !isSwitched;
+                                  });
+                                  int status =
+                                      await Profile.updatePublishUnpublish();
+                                },
+                                child: SvgPicture.asset(
+                                  isSwitched
+                                      ? 'assets/icons/published.svg'
+                                      : 'assets/icons/unpublished.svg',
+                                  height: 25,
+                                  width: 27,
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+                        const SizedBox(
                           height: 40,
                         ),
                       ],
@@ -168,17 +203,7 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                     )
                   ],
                 ),
-                Switch(
-                  value: isSwitched,
-                  onChanged: (value) {
-                    setState(() {
-                      isSwitched = value;
-                      print(isSwitched);
-                    });
-                  },
-                  activeTrackColor: Colors.lightGreenAccent,
-                  activeColor: Colors.green,
-                ),
+                // FutureBuilder(future: future, builder: builder)
               ],
             ),
           )),
@@ -220,7 +245,7 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                 if (becomePhotographerController
                     .packagesController.packages.isNotEmpty) {
                   becomePhotographerController.packagesController
-                      .initializeEditPackage(0);
+                      .initializeEditPackage();
                 }
                 addPackage();
               } else {

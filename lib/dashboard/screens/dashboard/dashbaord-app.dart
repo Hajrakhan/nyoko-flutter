@@ -6,11 +6,9 @@ import 'package:nyoko/bookings/view-bookings/widgets/loading_card.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/dashboard/reused-widgets.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/not_found.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/request_card.dart';
-import 'package:nyoko/models/prediction.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 class DashboardScreenApp extends StatelessWidget {

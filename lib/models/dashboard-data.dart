@@ -36,9 +36,8 @@ class DashbaordData {
         profileCompletion: json["profile_completion"],
         ranking: json["ranking"],
         currency: json["currency"],
-        user: json["bookmarked_user"] == null
-            ? null
-            : UserModel.fromMap(json["profile"]),
+        user:
+            json["profile"] == null ? null : UserModel.fromMap(json["profile"]),
       );
 
   Map<String, dynamic> toJson() => {

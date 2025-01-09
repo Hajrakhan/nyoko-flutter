@@ -11,14 +11,9 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
-import 'package:nyoko/dashboard/screens/checklist/checklist.dart';
 import 'package:nyoko/packages/packages-controller.dart';
-import 'package:nyoko/packages/screens/packages-screen.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/settings/profile/screens/profile-screen.dart';
 import 'package:shimmer/shimmer.dart';
-
-import 'screens/rank/leaderboard.dart';
 
 class DashboardReusedWidgets {
   Widget topGridApp(context, {bool isWeb = false}) {
@@ -45,19 +40,15 @@ class DashboardReusedWidgets {
                           isWeb: isWeb,
                           title: 'Profile',
                           svgIcon: dashboardCOntroller
-                                      .dashbaordData.value!.profileCompletion ==
-                                  100
+                                      .dashbaordData.value!.user!.published ==
+                                  true
                               ? AppIcons.dashboardComplete
                               : AppIcons.dashboardInComplete,
                           text: dashboardCOntroller
-                                      .dashbaordData.value!.profileCompletion !=
-                                  null
-                              ? dashboardCOntroller.dashbaordData.value!
-                                          .profileCompletion ==
-                                      100
-                                  ? "Published"
-                                  : "Unpublished"
-                              : 'Unpublished',
+                                      .dashbaordData.value!.user!.published ==
+                                  true
+                              ? "Published"
+                              : "Unpublished",
                           onTap: () async {
                             GoRouter.of(context).go(
                                 '/${AppRoutes.dashbaordScreen}/${AppRoutes.checklistScreen}');
@@ -145,19 +136,15 @@ class DashboardReusedWidgets {
                     isWeb: true,
                     title: 'Profile',
                     svgIcon: dashboardCOntroller
-                                .dashbaordData.value!.profileCompletion ==
-                            100
+                                .dashbaordData.value!.user!.published ==
+                            true
                         ? AppIcons.dashboardComplete
                         : AppIcons.dashboardInComplete,
                     text: dashboardCOntroller
-                                .dashbaordData.value!.profileCompletion !=
-                            null
-                        ? dashboardCOntroller
-                                    .dashbaordData.value!.profileCompletion ==
-                                100
-                            ? "Published"
-                            : "Unpublished"
-                        : 'Unpublished',
+                                .dashbaordData.value!.user!.published ==
+                            true
+                        ? "Published"
+                        : "Unpublished",
                     onTap: () async {
                       EasyLoading.show(status: "Loading");
                       Get.delete<ProfileController>();
