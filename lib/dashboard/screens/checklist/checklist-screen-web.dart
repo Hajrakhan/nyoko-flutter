@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/becomeaph/become-photo-controller.dart';
@@ -12,6 +15,7 @@ import 'package:nyoko/becomeaph/widgets/Update-profile.dart';
 import 'package:nyoko/becomeaph/widgets/add-package.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/becomeaph/widgets/portfolio-uplaod.dart';
+import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 
 class ChecklistScreenWeb extends StatefulWidget {
@@ -58,7 +62,7 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
               children: [
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Column(
                       mainAxisAlignment: MainAxisAlignment.start,
@@ -163,34 +167,6 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                         const SizedBox(
                           height: 30,
                         ),
-                        SizedBox(
-                          width: MediaQuery.of(context).size.width * 0.3,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                "Listing Status",
-                                style: WebStyles.h4BoldLato(),
-                              ),
-                              GestureDetector(
-                                onTap: () async {
-                                  setState(() {
-                                    isSwitched = !isSwitched;
-                                  });
-                                  int status =
-                                      await Profile.updatePublishUnpublish();
-                                },
-                                child: SvgPicture.asset(
-                                  isSwitched
-                                      ? 'assets/icons/published.svg'
-                                      : 'assets/icons/unpublished.svg',
-                                  height: 25,
-                                  width: 27,
-                                ),
-                              )
-                            ],
-                          ),
-                        ),
                         const SizedBox(
                           height: 40,
                         ),
@@ -198,12 +174,75 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                     ),
                     Container(
                       alignment: Alignment.centerRight,
-                      width: MediaQuery.of(context).size.width * 0.4,
+                      width: MediaQuery.of(context).size.width * 0.35,
                       child: BecomePhotographerReusedWidgets().getImage(250),
                     )
                   ],
                 ),
-                // FutureBuilder(future: future, builder: builder)
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width * 0.3,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Listing Status",
+                            style: WebStyles.h4BoldLato(),
+                          ),
+                          GestureDetector(
+                            onTap: () async {
+                              setState(() {
+                                isSwitched = !isSwitched;
+                              });
+                              int status =
+                                  await Profile.updatePublishUnpublish();
+                            },
+                            child: SvgPicture.asset(
+                              isSwitched
+                                  ? 'assets/icons/published.svg'
+                                  : 'assets/icons/unpublished.svg',
+                              height: 25,
+                              width: 27,
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                    if (dashboardController
+                            .dashbaordData.value!.user!.published ==
+                        true)
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Container(
+                            width: MediaQuery.of(context).size.width * 0.35,
+                            padding: EdgeInsets.symmetric(horizontal: 50),
+                            height: 40,
+                            child: BookingDetailWidgets.actionButton(
+                                title: "View Profile",
+                                icon: const Icon(Icons.visibility,
+                                    color: ColorConsts.kHeadingsAndLogosColor,
+                                    size: 20),
+                                color: const Color.fromRGBO(52, 199, 89, 1),
+                                onPressed: () {
+                                  final currentPath = GoRouter.of(context)
+                                      .routerDelegate
+                                      .currentConfiguration
+                                      .fullPath;
+                                  String userId = encodeBookingId(
+                                      dashboardController
+                                          .dashbaordData.value!.user!.id
+                                          .toString());
+                                  GoRouter.of(context).go(
+                                      '$currentPath/${AppRoutes.photographerProfileScreen}/$userId');
+                                }),
+                          ),
+                        ],
+                      )
+                  ],
+                )
               ],
             ),
           )),

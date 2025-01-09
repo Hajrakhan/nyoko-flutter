@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/profile_provider.dart';
+import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/models/checklist.dart';
 import 'package:nyoko/packages/packages-controller.dart';
@@ -42,7 +46,32 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(
+          actions: [
+            if (dashboardController.dashbaordData.value!.user!.published ==
+                true)
+              Container(
+                padding: EdgeInsets.only(right: 20),
+                child: GestureDetector(
+                    onTap: () {
+                      final currentPath = GoRouter.of(context)
+                          .routerDelegate
+                          .currentConfiguration
+                          .fullPath;
+                      String userId = encodeBookingId(dashboardController
+                          .dashbaordData.value!.user!.id
+                          .toString());
+                      GoRouter.of(context).go(
+                          '$currentPath/${AppRoutes.photographerProfileScreen}/$userId');
+                    },
+                    child: SvgPicture.asset(
+                      'assets/icons/visiblity.svg',
+                      height: 25,
+                      width: 27,
+                    )),
+              ),
+          ],
+        ),
         body: Consumer<ProfileP>(builder: (context, ProfileP user, child) {
           if (user.isLoading == true) {
             return Shimmer.fromColors(
@@ -84,6 +113,7 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     //pie chart
+
                     Container(
                       height: 150, // Adjust the height as needed
                       decoration: BoxDecoration(

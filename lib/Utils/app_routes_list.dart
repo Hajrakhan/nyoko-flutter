@@ -117,7 +117,8 @@ class AppRouteList {
       path: AppRoutes.checklistScreen,
       parentNavigatorKey: _shellNavigatorKey,
       redirect: (context, state) => redirect(context),
-      builder: (_, __) => const ChecklistScreen());
+      builder: (_, __) => const ChecklistScreen(),
+      routes: [AppRouteList().photographerProfileScreen(_shellNavigatorKey)]);
 
   photoshootDetailScreen(_shellNavigatorKey) => GoRoute(
           parentNavigatorKey: _shellNavigatorKey,
