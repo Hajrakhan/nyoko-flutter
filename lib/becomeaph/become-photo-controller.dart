@@ -155,6 +155,8 @@ class BecomePhotographerController extends GetxController {
     }
   }
 
+  publishUnpublishPhotographer() {}
+
   get isChecklistComplete =>
       isProfileComplete == true &&
       isPortfolioComplete &&

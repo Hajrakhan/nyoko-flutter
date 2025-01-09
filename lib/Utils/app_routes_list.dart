@@ -14,6 +14,7 @@ import 'package:nyoko/dashboard/screens/checklist/checklist.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
+import 'package:nyoko/packages/screens/portfolio-view-screen.dart';
 import 'package:nyoko/packages/screens/view-package.dart';
 import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
@@ -256,7 +257,8 @@ class AppRouteList {
           builder: (_, __) => PackagesScreen(),
           routes: [
             AppRouteList().createPackageScreen(_shellNavigatorKey),
-            AppRouteList().packagesDetailScreen(_shellNavigatorKey)
+            AppRouteList().packagesDetailScreen(_shellNavigatorKey),
+            AppRouteList().packagesDetailScreen(_shellNavigatorKey),
           ]);
   packagesDetailScreen(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
@@ -272,8 +274,16 @@ class AppRouteList {
 
         return PackageDetailScreen(
           packageId: id,
-          packageModel: packageModel,
         );
+      },
+      routes: [AppRouteList().packagesPortfolioScreen(_shellNavigatorKey)]);
+
+  packagesPortfolioScreen(_shellNavigatorKey) => GoRoute(
+      parentNavigatorKey: _shellNavigatorKey,
+      path: AppRoutes.packagesPortfolioScreen,
+      redirect: (context, state) => redirect(context),
+      builder: (_, __) {
+        return PackagePortfolio();
       });
   createPackageScreen(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.createPackageScreen,

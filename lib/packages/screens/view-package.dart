@@ -18,9 +18,8 @@ import 'package:shimmer/shimmer.dart';
 import '../../Utils/consts/color_consts.dart';
 
 class PackageDetailScreen extends StatelessWidget {
-  PackageModel? packageModel;
   int packageId;
-  PackageDetailScreen({super.key, this.packageModel, required this.packageId});
+  PackageDetailScreen({super.key, required this.packageId});
   PackagesController packagesController = Get.find();
 
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
@@ -30,9 +29,8 @@ class PackageDetailScreen extends StatelessWidget {
   int currentIndex = 0;
   @override
   Widget build(BuildContext context) {
-    if (packageModel != null) {
-      packagesController.selectedPackage.value = packageModel!;
-    } else {
+    if (packagesController
+        .selectedPackage.value.bookingItem!.portfolioImages!.isEmpty) {
       packagesController.getPackageById(packageId);
     }
     return LayoutBuilder(builder: (context, constraints) {

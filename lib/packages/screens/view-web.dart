@@ -4,9 +4,12 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/rating-widget.dart';
@@ -168,41 +171,61 @@ class PackageDetailWeb extends StatelessWidget {
                                                   ),
                                                   if (isLastImage)
                                                     Positioned.fill(
-                                                        child: ClipRRect(
-                                                            borderRadius:
-                                                                BorderRadius.circular(
-                                                                    AlignmentConstants
-                                                                        .borderRadius),
-                                                            child:
-                                                                BackdropFilter(
-                                                              filter: ImageFilter
-                                                                  .blur(
-                                                                      sigmaX:
-                                                                          5.0,
-                                                                      sigmaY:
-                                                                          5.0),
-                                                              child: Container(
-                                                                color: Colors
-                                                                    .black
-                                                                    .withOpacity(
-                                                                        0.5),
-                                                                child: Center(
-                                                                  child: Text(
-                                                                    'View All',
-                                                                    style:
-                                                                        TextStyle(
-                                                                      color: Colors
-                                                                          .white,
-                                                                      fontSize:
-                                                                          18,
-                                                                      fontWeight:
-                                                                          FontWeight
-                                                                              .bold,
-                                                                    ),
+                                                        child: GestureDetector(
+                                                      onTap: () {
+                                                        final currentPath = GoRouter
+                                                                .of(context)
+                                                            .routerDelegate
+                                                            .currentConfiguration
+                                                            .fullPath
+                                                            .replaceFirst(
+                                                                ':id',
+                                                                encodeBookingId(packagesController
+                                                                    .selectedPackage
+                                                                    .value
+                                                                    .bookingItem!
+                                                                    .id
+                                                                    .toString()));
+                                                        GoRouter.of(context)
+                                                            .push(
+                                                          '$currentPath/${AppRoutes.packagesPortfolioScreen}',
+                                                        );
+                                                      },
+                                                      child: ClipRRect(
+                                                          borderRadius:
+                                                              BorderRadius.circular(
+                                                                  AlignmentConstants
+                                                                      .borderRadius),
+                                                          child: BackdropFilter(
+                                                            filter: ImageFilter
+                                                                .blur(
+                                                                    sigmaX: 5.0,
+                                                                    sigmaY:
+                                                                        5.0),
+                                                            child: Container(
+                                                              color: Colors
+                                                                  .black
+                                                                  .withOpacity(
+                                                                      0.5),
+                                                              child:
+                                                                  const Center(
+                                                                child: Text(
+                                                                  'View All',
+                                                                  style:
+                                                                      TextStyle(
+                                                                    color: Colors
+                                                                        .white,
+                                                                    fontSize:
+                                                                        18,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .bold,
                                                                   ),
                                                                 ),
                                                               ),
-                                                            )))
+                                                            ),
+                                                          )),
+                                                    ))
                                                 ],
                                               ),
                                             ),

@@ -148,6 +148,23 @@ class Profile {
     }
   }
 
+  static Future<int> updatePublishUnpublish() async {
+    try {
+      final response = await ApiWrapper.post(
+        '/user/account/publishing/',
+        isauthenticated: true,
+      );
+
+      if (response.statusCode == 200) {
+        return 200;
+      } else {
+        return response.statusCode;
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
   //set password
   static Future<String> setPassword(UpdatePasswordModel password) async {
     try {

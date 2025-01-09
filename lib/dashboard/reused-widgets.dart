@@ -59,21 +59,10 @@ class DashboardReusedWidgets {
                                   : "Unpublished"
                               : 'Unpublished',
                           onTap: () async {
-                            if (dashboardCOntroller
-                                    .dashbaordData.value!.profileCompletion ==
-                                100) {
-                              Get.delete<ProfileController>();
-                              GoRouter.of(context).go(
-                                  '/${AppRoutes.dashbaordScreen}/${AppRoutes.profileScreen}');
+                            GoRouter.of(context).go(
+                                '/${AppRoutes.dashbaordScreen}/${AppRoutes.checklistScreen}');
 
-                              dashboardCOntroller.getDashboardData();
-                            } else {
-                              await Navigator.of(context).push(
-                                  MaterialPageRoute(
-                                      builder: (context) =>
-                                          const ChecklistScreen()));
-                              dashboardCOntroller.getDashboardData();
-                            }
+                            dashboardCOntroller.getDashboardData();
                           },
                         )),
                     Expanded(

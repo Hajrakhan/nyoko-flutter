@@ -194,11 +194,11 @@ class PackagesScreen extends StatelessWidget {
                                         .routerDelegate
                                         .currentConfiguration
                                         .fullPath;
-
+                                    packagesController.selectedPackage.value =
+                                        packagesController.packages[index - 1];
                                     GoRouter.of(context).go(
-                                        '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(packagesController.packages[index - 1].bookingItem!.id.toString())}',
-                                        extra: packagesController
-                                            .packages[index - 1]);
+                                      '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(packagesController.packages[index - 1].bookingItem!.id.toString())}',
+                                    );
                                   },
                                 );
                               },
