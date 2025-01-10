@@ -41,26 +41,29 @@ import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
 class AppRouteList {
   //AUTH
   photographerProfileScreen(_shellNavigatorKey) => GoRoute(
-      parentNavigatorKey: _shellNavigatorKey,
-      path: '${AppRoutes.photographerProfileScreen}/:photographerId',
-      // redirect: (context, state) => redirect(context),
-      builder: (context, __) {
-        int id =
-            int.parse(decodeBookingId(__.pathParameters['photographerId']!));
-        if (__.extra != null) {
-          Map map = __.extra as Map;
-          return PhotographerScreen(
-            fromChat: map["fromChat"],
-            id: id,
-          );
-        } else {
-          return PhotographerScreen(
-            fromChat: false,
-            id: id,
-          );
-        }
-      },
-      routes: [AppRouteList().sendAMessage(_shellNavigatorKey)]);
+          parentNavigatorKey: _shellNavigatorKey,
+          path: '${AppRoutes.photographerProfileScreen}/:photographerId',
+          // redirect: (context, state) => redirect(context),
+          builder: (context, __) {
+            int id = int.parse(
+                decodeBookingId(__.pathParameters['photographerId']!));
+            if (__.extra != null) {
+              Map map = __.extra as Map;
+              return PhotographerScreen(
+                fromChat: map["fromChat"],
+                id: id,
+              );
+            } else {
+              return PhotographerScreen(
+                fromChat: false,
+                id: id,
+              );
+            }
+          },
+          routes: [
+            AppRouteList().sendAMessage(_shellNavigatorKey),
+            AppRouteList().packagesDetailScreen(_shellNavigatorKey)
+          ]);
 
   messageDetailScreen(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,

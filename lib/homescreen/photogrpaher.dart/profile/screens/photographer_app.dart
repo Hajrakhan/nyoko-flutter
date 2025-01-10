@@ -20,8 +20,6 @@ import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/template.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/screens/messages/messaging.dart';
-import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
 import 'package:nyoko/bookings/create-booking/screens/create-booking-screen.dart';
 import 'package:nyoko/packages/widgets/packageslider.dart';

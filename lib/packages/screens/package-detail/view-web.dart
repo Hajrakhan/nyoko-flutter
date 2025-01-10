@@ -11,11 +11,17 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
+import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
+import 'package:nyoko/backend/search.dart';
+import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
+import 'package:nyoko/bookings/create-booking/screens/create-booking-web.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/rating-widget.dart';
+import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:shimmer/shimmer.dart';
 
 class PackageDetailWeb extends StatelessWidget {
@@ -23,6 +29,7 @@ class PackageDetailWeb extends StatelessWidget {
     super.key,
   });
   PackagesController packagesController = Get.find();
+  PhotographerFullProfile photographerProfile = PhotographerFullProfile();
   @override
   Widget build(BuildContext context) {
     var size = MediaQuery.of(context).size;
@@ -34,6 +41,7 @@ class PackageDetailWeb extends StatelessWidget {
     final double width2 = size.width * 0.35;
     final double imageWidth = size.width * 0.2;
     final double imageHeight = size.height * 0.28;
+
     return Scaffold(
         appBar: MyAppBar(),
         body: RawScrollbar(
@@ -67,108 +75,112 @@ class PackageDetailWeb extends StatelessWidget {
                                           color: ColorConsts
                                               .kHeadingsAndLogosColor,
                                         )),
-                                    Padding(
-                                      padding:
-                                          const EdgeInsets.only(right: 30.0),
-                                      child: PopupMenuButton<String>(
-                                        //theme settings
-                                        color: ColorConsts.kCardsColor,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(10),
-                                        ),
-                                        elevation: 10,
+                                    if (ProfileController().isMe(
+                                        packagesController.selectedPackage.value
+                                            .bookingItem!.photographerId!.id))
+                                      Padding(
+                                        padding:
+                                            const EdgeInsets.only(right: 30.0),
+                                        child: PopupMenuButton<String>(
+                                          //theme settings
+                                          color: ColorConsts.kCardsColor,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(10),
+                                          ),
+                                          elevation: 10,
 
-                                        onSelected: (value) {
-                                          if (value == 'delete') {
-                                            // delete option
-                                            showCupertinoDialog(
-                                                context: context,
-                                                builder:
-                                                    (BuildContext context) =>
-                                                        CupertinoAlertDialog(
-                                                          title: const Padding(
-                                                            padding:
-                                                                EdgeInsets.only(
-                                                                    bottom: 10),
-                                                            child: Text(
-                                                              'Delete',
-                                                              style: TextStyle(
-                                                                  fontFamily:
-                                                                      kFontFamily,
-                                                                  fontSize: 16,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .bold),
-                                                            ),
-                                                          ),
-                                                          content: const Text(
-                                                            'Are you sure you want to delete this package?',
+                                          onSelected: (value) {
+                                            if (value == 'delete') {
+                                              // delete option
+                                              showCupertinoDialog(
+                                                  context: context,
+                                                  builder: (BuildContext
+                                                          context) =>
+                                                      CupertinoAlertDialog(
+                                                        title: const Padding(
+                                                          padding:
+                                                              EdgeInsets.only(
+                                                                  bottom: 10),
+                                                          child: Text(
+                                                            'Delete',
                                                             style: TextStyle(
-                                                                fontSize: 14,
                                                                 fontFamily:
                                                                     kFontFamily,
-                                                                color: ColorConsts
-                                                                    .kBodyTextColor,
+                                                                fontSize: 16,
                                                                 fontWeight:
                                                                     FontWeight
-                                                                        .w400),
+                                                                        .bold),
                                                           ),
-                                                          actions: [
-                                                            CupertinoDialogAction(
-                                                              child: const Text(
-                                                                'Cancel',
-                                                                style: TextStyle(
-                                                                    color: Colors
-                                                                        .white),
-                                                              ),
-                                                              onPressed: () {
-                                                                Navigator.pop(
-                                                                    context);
-                                                              },
+                                                        ),
+                                                        content: const Text(
+                                                          'Are you sure you want to delete this package?',
+                                                          style: TextStyle(
+                                                              fontSize: 14,
+                                                              fontFamily:
+                                                                  kFontFamily,
+                                                              color: ColorConsts
+                                                                  .kBodyTextColor,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w400),
+                                                        ),
+                                                        actions: [
+                                                          CupertinoDialogAction(
+                                                            child: const Text(
+                                                              'Cancel',
+                                                              style: TextStyle(
+                                                                  color: Colors
+                                                                      .white),
                                                             ),
-                                                            CupertinoDialogAction(
-                                                                child: const Text(
-                                                                    'Delete',
-                                                                    style: TextStyle(
-                                                                        color: ColorConsts
-                                                                            .kCancelButtonColor)),
-                                                                onPressed: () => packagesController.deletePackage(
-                                                                    packagesController
-                                                                        .selectedPackage
-                                                                        .value
-                                                                        .bookingItem!
-                                                                        .id!,
-                                                                    context)),
-                                                          ],
-                                                        )).then((value) => {
-                                                  Navigator.pop(context),
-                                                });
-                                          } else if (value == 'edit') {
-                                            packagesController
-                                                .initializeEditPackage();
-                                            editPkgWeb(context);
-                                          }
-                                        },
-                                        itemBuilder: (BuildContext context) =>
-                                            <PopupMenuEntry<String>>[
-                                          const PopupMenuItem<String>(
-                                            value: 'delete',
-                                            child: Text('Delete'),
+                                                            onPressed: () {
+                                                              Navigator.pop(
+                                                                  context);
+                                                            },
+                                                          ),
+                                                          CupertinoDialogAction(
+                                                              child: const Text(
+                                                                  'Delete',
+                                                                  style: TextStyle(
+                                                                      color: ColorConsts
+                                                                          .kCancelButtonColor)),
+                                                              onPressed: () =>
+                                                                  packagesController.deletePackage(
+                                                                      packagesController
+                                                                          .selectedPackage
+                                                                          .value
+                                                                          .bookingItem!
+                                                                          .id!,
+                                                                      context)),
+                                                        ],
+                                                      )).then((value) => {
+                                                    Navigator.pop(context),
+                                                  });
+                                            } else if (value == 'edit') {
+                                              packagesController
+                                                  .initializeEditPackage();
+                                              editPkgWeb(context);
+                                            }
+                                          },
+                                          itemBuilder: (BuildContext context) =>
+                                              <PopupMenuEntry<String>>[
+                                            const PopupMenuItem<String>(
+                                              value: 'delete',
+                                              child: Text('Delete'),
+                                            ),
+                                            const PopupMenuItem<String>(
+                                              value: 'edit',
+                                              child: Text('Edit'),
+                                            ),
+                                          ],
+                                          child: const Icon(
+                                            Icons.more_horiz,
+                                            size: 30,
+                                            color: ColorConsts
+                                                .kHeadingsAndLogosColor,
                                           ),
-                                          const PopupMenuItem<String>(
-                                            value: 'edit',
-                                            child: Text('Edit'),
-                                          ),
-                                        ],
-                                        child: const Icon(
-                                          Icons.more_horiz,
-                                          size: 30,
-                                          color: ColorConsts
-                                              .kHeadingsAndLogosColor,
                                         ),
                                       ),
-                                    ),
                                   ],
                                 ),
                                 const SizedBox(
@@ -423,6 +435,46 @@ class PackageDetailWeb extends StatelessWidget {
                                                   context),
                                             ],
                                           ),
+                                          Row(
+                                            children: [
+                                              if (!ProfileController().isMe(
+                                                  packagesController
+                                                      .selectedPackage
+                                                      .value
+                                                      .bookingItem!
+                                                      .photographerId!
+                                                      .id))
+                                                SizedBox(
+                                                  width: MediaQuery.of(context)
+                                                          .size
+                                                          .width *
+                                                      0.18,
+                                                  child: WebbuttonCustom(
+                                                    title: 'Request a Booking',
+                                                    context: context,
+                                                    onPressed: () {
+                                                      // FirebaseAnalytics.instance.logEvent(
+                                                      //     name: 'RequestBooking',
+                                                      //     parameters: {'photographerId': snapshot.id ?? 0});
+
+                                                      CreateBookingController
+                                                          createBookingControlelr =
+                                                          Get.put(
+                                                              CreateBookingController());
+
+                                                      createBookingControlelr
+                                                          .reset();
+
+                                                      CreateBookingWidgets()
+                                                          .CreateBooking(
+                                                              context: context,
+                                                              profile:
+                                                                  photographerProfile);
+                                                    },
+                                                  ),
+                                                ),
+                                            ],
+                                          )
                                         ],
                                       ),
                                     )
@@ -651,7 +703,20 @@ class PackageDetailWeb extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: WebStyles.h6()),
                 ),
-              RatingWidgets.web(rating: "rating")
+              FutureBuilder(
+                  future: SearchData().getPhotographerProfileById(
+                      packagesController.selectedPackage.value.bookingItem!
+                          .photographerId!.id!),
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const SizedBox();
+                    } else {
+                      photographerProfile = snapshot.data!;
+                      return RatingWidgets.web(
+                          rating:
+                              '${photographerProfile.totalRatingAsUser!.toStringAsFixed(1)} (${photographerProfile.totalReviewsAsUser})');
+                    }
+                  })
             ],
           )
         ],

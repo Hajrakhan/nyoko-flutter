@@ -21,31 +21,24 @@ class PackagesController extends GetxController {
   RxBool locationSelected = false.obs;
   Rx<PackageModel> selectedPackage = PackageModel().obs;
   RxList<PackageModel> packages = <PackageModel>[].obs;
-  // int? noOfPackage;
   RxBool isLoading = false.obs;
   Rx<String> error = ''.obs;
   Rx<bool> isError = false.obs;
-
   Rx<TextEditingController> titleController = TextEditingController().obs;
   Rx<TextEditingController> priceController = TextEditingController().obs;
   Rx<TextEditingController> durationController = TextEditingController().obs;
-
   Rx<TextEditingController> photoController = TextEditingController().obs;
   Rx<TextEditingController> descriptionController = TextEditingController().obs;
   Rx<TextEditingController> locationController = TextEditingController().obs;
-
   RxBool locationLoading = false.obs;
-
   Rx<BookingCatagory>? selectedCategory;
   var formKey = GlobalKey<FormState>();
   late UpdateBookingItem bookingItemToBeUpdated;
 
   bool serviceEnabled = false;
-
   RxList<BookingCatagory> catagories = <BookingCatagory>[].obs;
   RxString selectedImagePath = "".obs;
   XFile? file;
-
   int longerThenExpected = 5;
   String currentLocation = '';
   Rx<Location> location = Location().obs;

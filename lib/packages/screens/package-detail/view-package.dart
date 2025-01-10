@@ -17,7 +17,7 @@ import '../../../Utils/consts/color_consts.dart';
 class PackageDetailScreen extends StatelessWidget {
   int packageId;
   PackageDetailScreen({super.key, required this.packageId});
-  PackagesController packagesController = Get.find();
+  PackagesController packagesController = Get.put(PackagesController());
 
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   final places = FlutterGooglePlacesSdk(envConsts().GOOGLE_MAP_API_KEY);
@@ -26,8 +26,7 @@ class PackageDetailScreen extends StatelessWidget {
   int currentIndex = 0;
   @override
   Widget build(BuildContext context) {
-    if (packagesController
-        .selectedPackage.value.bookingItem!.portfolioImages!.isEmpty) {
+    if (packagesController.selectedPackage.value.bookingItem == null) {
       packagesController.getPackageById(packageId);
     }
     return LayoutBuilder(builder: (context, constraints) {
