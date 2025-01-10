@@ -435,46 +435,63 @@ class PackageDetailWeb extends StatelessWidget {
                                                   context),
                                             ],
                                           ),
-                                          Row(
-                                            children: [
-                                              if (!ProfileController().isMe(
-                                                  packagesController
-                                                      .selectedPackage
-                                                      .value
-                                                      .bookingItem!
-                                                      .photographerId!
-                                                      .id))
-                                                SizedBox(
-                                                  width: MediaQuery.of(context)
-                                                          .size
-                                                          .width *
-                                                      0.18,
-                                                  child: WebbuttonCustom(
-                                                    title: 'Request a Booking',
-                                                    context: context,
-                                                    onPressed: () {
-                                                      // FirebaseAnalytics.instance.logEvent(
-                                                      //     name: 'RequestBooking',
-                                                      //     parameters: {'photographerId': snapshot.id ?? 0});
-
-                                                      CreateBookingController
-                                                          createBookingControlelr =
-                                                          Get.put(
-                                                              CreateBookingController());
-
-                                                      createBookingControlelr
-                                                          .reset();
-
-                                                      CreateBookingWidgets()
-                                                          .CreateBooking(
-                                                              context: context,
-                                                              profile:
-                                                                  photographerProfile);
-                                                    },
-                                                  ),
+                                          if (!ProfileController().isMe(
+                                              packagesController
+                                                  .selectedPackage
+                                                  .value
+                                                  .bookingItem!
+                                                  .photographerId!
+                                                  .id))
+                                            Column(
+                                              children: [
+                                                const Divider(
+                                                  color:
+                                                      ColorConsts.kCardsColor,
+                                                  thickness: 1,
                                                 ),
-                                            ],
-                                          )
+                                                Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
+                                                  children: [
+                                                    Container(
+                                                      padding:
+                                                          const EdgeInsets.only(
+                                                              bottom: 20,
+                                                              top: 20),
+                                                      width:
+                                                          MediaQuery.of(context)
+                                                                  .size
+                                                                  .width *
+                                                              0.18,
+                                                      child: WebbuttonCustom(
+                                                        title:
+                                                            'Request a Booking',
+                                                        context: context,
+                                                        onPressed: () {
+                                                          // FirebaseAnalytics.instance.logEvent(
+                                                          //     name: 'RequestBooking',
+                                                          //     parameters: {'photographerId': snapshot.id ?? 0});
+                                                          CreateBookingController
+                                                              createBookingControlelr =
+                                                              Get.put(
+                                                                  CreateBookingController());
+
+                                                          createBookingControlelr
+                                                              .reset();
+
+                                                          CreateBookingWidgets()
+                                                              .CreateBooking(
+                                                                  context:
+                                                                      context,
+                                                                  profile:
+                                                                      photographerProfile);
+                                                        },
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ],
+                                            )
                                         ],
                                       ),
                                     )

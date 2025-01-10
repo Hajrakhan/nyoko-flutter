@@ -51,11 +51,11 @@ class _PackagesSliderState extends State<PackagesSliderWeb> {
           width: widget.width1! * 0.8,
           child: PageView(
             physics: NeverScrollableScrollPhysics(),
-            //     onPageChanged: (i) {
-            //       setState(() {
-            //         _activePage = i;
-            //       });
-            //     },
+            onPageChanged: (i) {
+              setState(() {
+                _activePage = i;
+              });
+            },
             controller: controller,
             scrollDirection: Axis.horizontal,
             children: widget.photographerFullProfile!.bookingItems!

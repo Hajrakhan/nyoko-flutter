@@ -26,9 +26,7 @@ class PackageDetailScreen extends StatelessWidget {
   int currentIndex = 0;
   @override
   Widget build(BuildContext context) {
-    if (packagesController.selectedPackage.value.bookingItem == null) {
-      packagesController.getPackageById(packageId);
-    }
+    packagesController.getPackageById(packageId);
     return LayoutBuilder(builder: (context, constraints) {
       if (constraints.maxWidth > 600) {
         return PackageDetailWeb();
