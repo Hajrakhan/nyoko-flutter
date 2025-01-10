@@ -21,6 +21,7 @@ import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/rating-widget
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
+import 'package:nyoko/packages/screens/portfolio-view-screen.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -262,30 +263,39 @@ class PackageDetailWeb extends StatelessWidget {
                                                           .borderRadius),
                                               child: Stack(
                                                 children: [
-                                                  CachedNetworkImage(
-                                                    fit: BoxFit.cover,
-                                                    imageUrl: packagesController
-                                                        .selectedPackage
-                                                        .value
-                                                        .bookingItem!
-                                                        .portfolioImages![
-                                                            index1]
-                                                        .file,
-                                                    height: imageHeight,
-                                                    width: imageWidth,
-                                                    placeholder:
-                                                        (context, url) =>
-                                                            Center(
-                                                      child: Shimmer.fromColors(
-                                                        baseColor: Colors.black,
-                                                        highlightColor:
-                                                            Colors.grey,
-                                                        child: SizedBox(
-                                                          height:
-                                                              itemHeight * 0.5,
-                                                          child: const Icon(
-                                                            Icons.image,
-                                                            size: 50,
+                                                  GestureDetector(
+                                                    onTap: () {
+                                                      showImages(
+                                                          context, index1);
+                                                    },
+                                                    child: CachedNetworkImage(
+                                                      fit: BoxFit.cover,
+                                                      imageUrl:
+                                                          packagesController
+                                                              .selectedPackage
+                                                              .value
+                                                              .bookingItem!
+                                                              .portfolioImages![
+                                                                  index1]
+                                                              .file,
+                                                      height: imageHeight,
+                                                      width: imageWidth,
+                                                      placeholder:
+                                                          (context, url) =>
+                                                              Center(
+                                                        child:
+                                                            Shimmer.fromColors(
+                                                          baseColor:
+                                                              Colors.black,
+                                                          highlightColor:
+                                                              Colors.grey,
+                                                          child: SizedBox(
+                                                            height: itemHeight *
+                                                                0.5,
+                                                            child: const Icon(
+                                                              Icons.image,
+                                                              size: 50,
+                                                            ),
                                                           ),
                                                         ),
                                                       ),

@@ -49,7 +49,8 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
         appBar: AppBar(
           actions: [
             if (dashboardController.dashbaordData.value!.user!.published ==
-                true)
+                    true ||
+                isSwitched == true)
               Container(
                 padding: EdgeInsets.only(right: 20),
                 child: GestureDetector(
@@ -224,7 +225,7 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
                                 .getChecklist();
                           }
                         },
-                        child: getFields("Upload Portfolio Images",
+                        child: getFields("Upload at least 10 portfolio images",
                             user.checklist!.portfolio)),
                     const SizedBox(height: 10),
 

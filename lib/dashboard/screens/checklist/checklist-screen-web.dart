@@ -102,7 +102,7 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                               ? BecomePhotographerReusedWidgets().loadin()
                               : BecomePhotographerReusedWidgets().getCheckBox(
                                   isWeb: true,
-                                  text: "Upload Portfolio Images",
+                                  text: "Upload at least 10 portfolio images",
                                   complete: becomePhotographerController
                                       .isPortfolioComplete,
                                   onPressed: () {
@@ -211,8 +211,9 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                       ),
                     ),
                     if (dashboardController
-                            .dashbaordData.value!.user!.published ==
-                        true)
+                                .dashbaordData.value!.user!.published ==
+                            true ||
+                        isSwitched == true)
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -231,6 +232,7 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                                       .routerDelegate
                                       .currentConfiguration
                                       .fullPath;
+                                  isSwitched = !isSwitched;
                                   String userId = encodeBookingId(
                                       dashboardController
                                           .dashbaordData.value!.user!.id
