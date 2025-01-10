@@ -48,9 +48,7 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
     return Scaffold(
         appBar: AppBar(
           actions: [
-            if (dashboardController.dashbaordData.value!.user!.published ==
-                    true ||
-                isSwitched == true)
+            if (isSwitched == true)
               Container(
                 padding: EdgeInsets.only(right: 20),
                 child: GestureDetector(

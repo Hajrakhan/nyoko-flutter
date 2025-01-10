@@ -210,10 +210,7 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                         ],
                       ),
                     ),
-                    if (dashboardController
-                                .dashbaordData.value!.user!.published ==
-                            true ||
-                        isSwitched == true)
+                    if (isSwitched == true)
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -232,7 +229,9 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                                       .routerDelegate
                                       .currentConfiguration
                                       .fullPath;
-                                  isSwitched = !isSwitched;
+                                  setState(() {
+                                    isSwitched = !isSwitched;
+                                  });
                                   String userId = encodeBookingId(
                                       dashboardController
                                           .dashbaordData.value!.user!.id

@@ -39,15 +39,23 @@ class DashboardReusedWidgets {
                         child: cardContainer(
                           isWeb: isWeb,
                           title: 'Profile',
-                          svgIcon: dashboardCOntroller
-                                      .dashbaordData.value!.user!.published ==
-                                  true
-                              ? AppIcons.dashboardComplete
+                          svgIcon: dashboardCOntroller.dashbaordData.value!
+                                      .profileCompletion! ==
+                                  100
+                              ? dashboardCOntroller.dashbaordData.value!.user!
+                                          .published ==
+                                      true
+                                  ? AppIcons.dashboardComplete
+                                  : AppIcons.dashboardInComplete
                               : AppIcons.dashboardInComplete,
-                          text: dashboardCOntroller
-                                      .dashbaordData.value!.user!.published ==
-                                  true
-                              ? "Published"
+                          text: dashboardCOntroller.dashbaordData.value!
+                                      .profileCompletion! ==
+                                  100
+                              ? dashboardCOntroller.dashbaordData.value!.user!
+                                          .published ==
+                                      true
+                                  ? "Published"
+                                  : "Unpublished"
                               : "Unpublished",
                           onTap: () async {
                             GoRouter.of(context).go(
