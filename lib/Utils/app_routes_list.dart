@@ -194,13 +194,17 @@ class AppRouteList {
           ]);
   profileScreen(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
-      path: AppRoutes.profileScreen,
+      path: AppRoutes.profileScreen + ':index',
       redirect: (context, state) => redirect(context),
       builder: (_, __) {
+        int index = int.parse(decodeBookingId(__.pathParameters['index']!));
+
         Get.delete<ProfileController>();
         Get.delete<ReviewsController>();
 
-        return ProfileScreen();
+        return ProfileScreen(
+          currentIndex: index,
+        );
       });
   becomPhotographer(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.becomePhotographerScreen,

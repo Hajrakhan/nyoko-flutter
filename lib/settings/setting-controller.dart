@@ -179,8 +179,6 @@ class SettingController extends GetxController {
                           Navigator.of(context).push(MaterialPageRoute(
                               builder: (context) =>
                                   SuccessMessageScreen(args: args)))
-                          // PersistentNavBarNavigator.pushNewScreen(context,
-                          //     screen: SuccessMessageScreen(args: args))
                         }
                     }
                   else
@@ -219,12 +217,11 @@ class SettingController extends GetxController {
       EasyLoading.dismiss();
       chatControllerGetx.getUnreadMessagesCount();
       BottombarController bottombarController = Get.find();
-
       bottombarController.onUpdated(4);
 
       if (!isWeb) {
         GoRouter.of(context)
-            .go('/${AppRoutes.settinScreen}/${AppRoutes.profileScreen}');
+            .go('/${AppRoutes.settinScreen}/${AppRoutes.profileScreen}/1');
       } else {
         GoRouter.of(context).go('/${AppRoutes.profileScreen}');
       }

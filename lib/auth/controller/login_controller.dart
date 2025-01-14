@@ -46,7 +46,7 @@ class LoginController extends GetxController {
   forgetPassword(context) {
     reset();
     Get.delete<ResetPasswordController>();
-    GoRouter.of(context).go('/${AppRoutes.forgotPassword}');
+    GoRouter.of(context).push('/${AppRoutes.forgotPassword}');
   }
 
   Future<int> login(context,

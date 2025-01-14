@@ -112,7 +112,7 @@ class ResetPasswordController extends GetxController {
                 {
                   args.button = "Go to Login Page",
                   args.onPressed = () {
-                    GoRouter.of(context).go(AppRoutes.initialRoute);
+                    GoRouter.of(context).push(AppRoutes.initialRoute);
                   },
                   WebReusedWidgets().successMessageBox(context, args)
                 }
