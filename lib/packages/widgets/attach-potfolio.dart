@@ -159,7 +159,7 @@ attachPortfolioWidget(context, isWeb) {
               url: packagesController.imagesFromGallery[index].file,
               uploadFromGallery: true,
               thumbnail: '',
-              id: packagesController.imagesFromGallery[index].id,
+              id: packagesController.imagesFromGallery[index].id!,
             );
           },
         ),
@@ -192,7 +192,7 @@ attachPortfolioWidget(context, isWeb) {
                     uploadFromGallery: false,
                     thumbnail:
                         portfolioController.portfolio[index].thumbnail ?? '',
-                    id: portfolioController.portfolio[index].id,
+                    id: portfolioController.portfolio[index].id!,
                   );
                 },
               ),

@@ -137,6 +137,7 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
         },
         child: Obx(
           () => Scaffold(
+            resizeToAvoidBottomInset: kIsWeb ? false : true,
             appBar: AppBar(
               backgroundColor: Colors.black,
               leading: IconButton(

@@ -327,28 +327,40 @@ class Bookings {
     Uint8List? bytes,
   ) async {
     try {
+      final response;
       if (kIsWeb) {
         if (bytes == null) {
-          final response = await ApiWrapper.updatePackageWithWeb(
+          response = await ApiWrapper.updatePackageWithWeb(
               '/booking/bookingItem/', null,
               body: bookingItem, isauthenticated: true);
-          return response.statusCode;
         } else {
-          final response = await ApiWrapper.updatePackageWithWeb(
+          response = await ApiWrapper.updatePackageWithWeb(
               '/booking/bookingItem/', bytes!,
               body: bookingItem, isauthenticated: true);
-          return response.statusCode;
         }
       } else {
-        final response = await ApiWrapper.updatePackageWithMultipart(
+        response = await ApiWrapper.updatePackageWithMultipart(
             '/booking/bookingItem/',
             body: bookingItem,
             isauthenticated: true);
+      }
 
+      if (response.statusCode == 201) {
         return response.statusCode;
+      } else {
+        String responseBody = await response.stream.bytesToString();
+        Map<String, dynamic> map = json.decode(responseBody);
+        if (map.containsKey('error')) {
+          throw Exception(map['error']); // Server-specific error message
+        } else {
+          throw Exception(
+              "An error occurred while creating the package. Please check your details and try again.");
+        }
       }
     } catch (e) {
-      throw Exception(e);
+      debugPrint("Error in createnewBookingItem: $e");
+
+      rethrow;
     }
   }
 

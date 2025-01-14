@@ -194,16 +194,14 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
 
                     InkWell(
                         onTap: () async {
-                          if (user.checklist!.profileCompleted != true) {
-                            await Navigator.of(context).push(MaterialPageRoute(
-                                builder: (context) => ProfileScreen(
-                                      currentIndex: 1,
-                                    )));
+                          await Navigator.of(context).push(MaterialPageRoute(
+                              builder: (context) => ProfileScreen(
+                                    currentIndex: 1,
+                                  )));
 
-                            setState(() {});
-                            await Provider.of<ProfileP>(context, listen: false)
-                                .getChecklist();
-                          }
+                          setState(() {});
+                          await Provider.of<ProfileP>(context, listen: false)
+                              .getChecklist();
                         },
                         child: getFields(
                           "Complete your Profile",

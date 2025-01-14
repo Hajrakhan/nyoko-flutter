@@ -15,7 +15,6 @@ class DashboardScreen extends StatelessWidget {
     dashboardCOntroller.getDashboardData();
     photoshootController.getBookingsBe();
 
-    print("dashboard");
     return LayoutBuilder(builder: (context, constraints) {
       if (constraints.maxWidth > 600) {
         return DashboardWebScreen();

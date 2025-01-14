@@ -2,8 +2,8 @@ import 'dart:convert';
 
 class PortfolioModel {
   PortfolioModel({
-    required this.id,
-    required this.user,
+    this.id,
+    this.user,
     this.type,
     required this.file,
     this.thumbnail,
@@ -13,8 +13,8 @@ class PortfolioModel {
     this.tags,
   });
 
-  int id;
-  int user;
+  int? id;
+  int? user;
   String? type;
   String file;
   String? thumbnail;

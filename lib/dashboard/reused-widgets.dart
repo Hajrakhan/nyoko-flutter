@@ -60,8 +60,6 @@ class DashboardReusedWidgets {
                           onTap: () async {
                             GoRouter.of(context).go(
                                 '/${AppRoutes.dashbaordScreen}/${AppRoutes.checklistScreen}');
-
-                            dashboardCOntroller.getDashboardData();
                           },
                         )),
                     Expanded(

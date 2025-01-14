@@ -8,15 +8,16 @@ import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 
 class EditPkgApp extends StatelessWidget {
   final PackageModel? pkg;
-  final int index;
-  EditPkgApp({super.key, this.pkg, required this.index});
+  EditPkgApp({
+    super.key,
+    this.pkg,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
           leading: backButton(context, onPressed: () {
-        Navigator.of(context).pop();
         Navigator.of(context).pop();
       })),
       body: SingleChildScrollView(

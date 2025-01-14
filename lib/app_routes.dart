@@ -529,7 +529,7 @@ GoRouter webRoutes = GoRouter(
           GoRoute(
               path: AppRoutes.editPackageScreen,
               redirect: (context, state) => redirect(context),
-              builder: (context, __) => EditPkgApp(index: 0)),
+              builder: (context, __) => EditPkgApp()),
           GoRoute(
               path: AppRoutes.viewPictureScreen,
               redirect: (context, state) => redirect(context),

@@ -19,6 +19,8 @@ import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 
 class PackagesController extends GetxController {
   RxBool locationSelected = false.obs;
+  RxInt currentIndex = 0.obs;
+
   Rx<PackageModel> selectedPackage = PackageModel().obs;
   RxList<PackageModel> packages = <PackageModel>[].obs;
   RxBool isLoading = false.obs;
@@ -59,6 +61,18 @@ class PackagesController extends GetxController {
     super.onInit();
   }
 
+  List<PortfolioModel> getAllImages() {
+    PortfolioModel portfolioModel = PortfolioModel(
+        id: null,
+        user: null,
+        file: selectedPackage.value.bookingItem!.coverImage!);
+
+    return [
+      portfolioModel,
+      ...selectedPackage.value.bookingItem!.portfolioImages!
+    ];
+  }
+
   Future<void> getPackages() async {
     isLoading.value = true;
     packages.value = await Bookings().getMyPackages();
@@ -68,6 +82,7 @@ class PackagesController extends GetxController {
   getPackageById(int packageId) async {
     isLoading.value = true;
     PackageModel? package = await Bookings().getPackageById(packageId);
+    print(package);
     if (package != null) {
       selectedPackage.value = package;
       isLoading.value = false;
@@ -229,10 +244,11 @@ class PackagesController extends GetxController {
             error.value = "";
             isError.value = false;
           });
+          Navigator.of(context).pop();
+
           if (pop == true) {
             profileController.getFullProfile();
             EasyLoading.dismiss();
-            Navigator.of(context).pop();
             Navigator.of(context).pop();
           }
           return true;
