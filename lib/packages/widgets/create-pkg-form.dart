@@ -344,7 +344,7 @@ class CreatePkgForm extends StatelessWidget {
                       padding: const EdgeInsets.only(bottom: 20),
                       child: inputField(
                           context: context,
-                          title: 'Search Location',
+                          title: 'Shoot Location',
                           required: true,
                           controller:
                               packagesController.locationController.value,

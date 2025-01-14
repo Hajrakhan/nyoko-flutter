@@ -199,32 +199,30 @@ class PackageDetailMobile extends StatelessWidget {
                                 width: MediaQuery.of(context).size.width * 0.2,
                                 child: Text("Location",
                                     maxLines: 2, style: WebStyles.h6Bold())),
-                            Chip(
-                              padding: EdgeInsets.zero,
-                              shape: const RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.all(
-                                      Radius.circular(
-                                          AlignmentConstants.borderRadius))),
-                              backgroundColor: ColorConsts.other,
-                              label: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Flexible(
+                            Container(
+                                alignment: Alignment.centerRight,
+                                width: MediaQuery.of(context).size.width * 0.4,
+                                child: Chip(
+                                  padding: EdgeInsets.zero,
+                                  shape: const RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.all(
+                                          Radius.circular(AlignmentConstants
+                                              .borderRadius))),
+                                  backgroundColor: ColorConsts.other,
+                                  label: Flexible(
                                     child: Text(
                                       packagesController.selectedPackage.value!
                                               .location![0].address ??
                                           "",
+                                      maxLines: 4,
                                       style: const TextStyle(
                                           fontSize: 15,
                                           fontWeight: FontWeight.w400,
                                           color: ColorConsts
                                               .kHeadingsAndLogosColor),
-                                      overflow: TextOverflow.ellipsis,
                                     ),
                                   ),
-                                ],
-                              ),
-                            ),
+                                )),
                           ],
                         ),
                       ),
