@@ -8,6 +8,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:photo_view/photo_view.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class PackagePortfolioMobile extends StatelessWidget {
   PackagePortfolioMobile({
@@ -66,91 +67,57 @@ class PackagePortfolioImageView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(),
       body: Container(
-        height: MediaQuery.of(context).size.height * 0.7,
-        width: MediaQuery.of(context).size.width * 0.9,
         color: Colors.black.withOpacity(0.8),
         padding: const EdgeInsets.only(bottom: 60, top: 40),
-        child: PageView.builder(
-          controller: pageController,
-          itemCount: packagesController
-              .selectedPackage.value.bookingItem!.portfolioImages!.length,
-          onPageChanged: (index) {
-            print('index is $index');
-            currentIndex = index;
-          },
-          itemBuilder: (context, index) {
-            return PhotoView(
-              imageProvider: CachedNetworkImageProvider(packagesController
-                  .selectedPackage
-                  .value
-                  .bookingItem!
-                  .portfolioImages![index]
-                  .file),
-              minScale: PhotoViewComputedScale.contained * 0.9,
-              maxScale: PhotoViewComputedScale.covered * 2,
-              enableRotation: true,
-            );
-          },
+        child: Column(
+          children: [
+            Container(
+              height: MediaQuery.of(context).size.height * 0.7,
+              child: PageView.builder(
+                controller: pageController,
+                itemCount: packagesController
+                    .selectedPackage.value.bookingItem!.portfolioImages!.length,
+                onPageChanged: (index) {
+                  print('index is $index');
+                  currentIndex = index;
+                },
+                itemBuilder: (context, index) {
+                  return PhotoView(
+                    imageProvider: CachedNetworkImageProvider(packagesController
+                        .selectedPackage
+                        .value
+                        .bookingItem!
+                        .portfolioImages![index]
+                        .file),
+                    minScale: PhotoViewComputedScale.contained * 0.9,
+                    maxScale: PhotoViewComputedScale.covered * 2,
+                    enableRotation: true,
+                  );
+                },
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.only(
+                top: 10,
+              ),
+              child: SmoothPageIndicator(
+                  controller: pageController,
+                  count: packagesController.getAllImages().length,
+                  axisDirection: Axis.horizontal,
+                  effect: const ScrollingDotsEffect(
+                    activeDotColor: ColorConsts.kHeadingsAndLogosColor,
+                    activeStrokeWidth: 2.6,
+                    activeDotScale: 1.3,
+                    maxVisibleDots: 5,
+                    radius: 8,
+                    spacing: 3,
+                    dotHeight: 8,
+                    dotWidth: 8,
+                  )),
+            ),
+          ],
         ),
       ),
     );
   }
-}
-
-showImages(context, currentIndex) {
-  PageController pageController = PageController(initialPage: currentIndex!);
-  PackagesController packagesController = Get.find();
-
-  showDialog(
-    context: context,
-    builder: (BuildContext context) {
-      return CustomDialog(
-          color: ColorConsts.kBackgroundColor,
-          width: MediaQuery.of(context).size.width * 0.9,
-          showCrossButton: true,
-          widget: StatefulBuilder(builder: (context, setState) {
-            return Container(
-              height: MediaQuery.of(context).size.height * 0.8,
-              width: MediaQuery.of(context).size.width * 0.9,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Container(
-                    height: MediaQuery.of(context).size.height * 0.7,
-                    width: MediaQuery.of(context).size.width * 0.9,
-                    color: Colors.black.withOpacity(0.8),
-                    padding: const EdgeInsets.only(
-                        bottom: 60,
-                        top: 40), // Adjust for preview at the bottom
-                    child: PageView.builder(
-                      controller: pageController,
-                      itemCount: packagesController.selectedPackage.value
-                          .bookingItem!.portfolioImages!.length,
-                      onPageChanged: (index) {
-                        setState(() {
-                          currentIndex = index;
-                        });
-                      },
-                      itemBuilder: (context, index) {
-                        return PhotoView(
-                          imageProvider: CachedNetworkImageProvider(
-                              packagesController
-                                  .selectedPackage
-                                  .value
-                                  .bookingItem!
-                                  .portfolioImages![currentIndex]
-                                  .file),
-                          minScale: PhotoViewComputedScale.contained * 0.9,
-                          maxScale: PhotoViewComputedScale.covered * 2,
-                          enableRotation: true,
-                        );
-                      },
-                    ),
-                  ),
-                ],
-              ),
-            );
-          }));
-    },
-  );
 }

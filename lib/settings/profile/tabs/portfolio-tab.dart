@@ -1,19 +1,22 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
+import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/settings/profile/widgets/portfolio_element.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/settings/profile/widgets/portfolio_upload_btton.dart';
 import 'package:photo_view/photo_view.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class PotfolioWidget extends StatelessWidget {
   PotfolioWidget({super.key, this.isWeb});
-  int? currentIndex = 0;
   bool? isWeb;
   PortfolioController portfolioController = Get.find();
 
@@ -42,23 +45,19 @@ class PotfolioWidget extends StatelessWidget {
                   ),
                 )
               : const SizedBox.shrink(),
-          GridView.builder(
+          MasonryGridView.builder(
             shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: portfolioController.portfolio.length + 1,
-            padding: const EdgeInsets.only(top: 10),
-            gridDelegate:
-                const SliverGridDelegateWithMaxCrossAxisExtent(
-              maxCrossAxisExtent: 300,
-              childAspectRatio: 1 / 1,
-              crossAxisSpacing: 20,
-              mainAxisSpacing: 20,
+            physics: NeverScrollableScrollPhysics(),
+            gridDelegate: SliverSimpleGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: isWeb! ? 3 : 2, // Number of columns
             ),
+            itemCount: portfolioController.portfolio.length + 1,
+            mainAxisSpacing: 10, // Vertical spacing
+            crossAxisSpacing: 10, // Horizontal spacing
             itemBuilder: (context, index) {
               if (index == 0) {
                 if (portfolioController.portfolio.length >= 30) {
                   return Container(
-                    height: 200,
                     width: double.infinity,
                     decoration: BoxDecoration(
                       color: ColorConsts.kCardsColor,
@@ -91,16 +90,25 @@ class PotfolioWidget extends StatelessWidget {
                     },
                     child: potfolioButton2());
               }
+
               return GestureDetector(
                 onTap: () {
-                  currentIndex = index - 1;
-                  showPortfolioImage(context);
+                  showImages(context, index);
+                  if (isWeb!) {
+                  } else {
+                    Navigator.of(context).push(MaterialPageRoute(
+                        builder: (context) => PackagePortfolioImageView(
+                              currentIndex: index - 1,
+                            )));
+                  }
                 },
-                child: PortfolioElement(
-                  url: portfolioController.portfolio[index - 1].file,
-                  thumbnail:
-                      portfolioController.portfolio[index - 1].thumbnail ?? '',
-                  id: portfolioController.portfolio[index - 1].id.toString(),
+                child: ClipRRect(
+                  borderRadius:
+                      BorderRadius.circular(AlignmentConstants.borderRadius),
+                  child: Image.network(
+                    portfolioController.portfolio[index - 1].file,
+                    fit: BoxFit.contain,
+                  ),
                 ),
               );
             },
@@ -110,22 +118,41 @@ class PotfolioWidget extends StatelessWidget {
       ),
     ));
   }
+}
 
-  showPortfolioImage(context) {
-    PageController pageController = PageController(initialPage: currentIndex!);
-
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return Dialog(
-          backgroundColor: Colors.transparent,
-          insetPadding: const EdgeInsets.only(bottom: 69),
-          child: StatefulBuilder(
-            builder: (context, setState) {
-              return Stack(
-                alignment: Alignment.bottomCenter,
+showImages(context, currentIndex) {
+  PageController pageController = PageController(initialPage: currentIndex!);
+  PortfolioController portfolioController = Get.find();
+  showDialog(
+    context: context,
+    builder: (BuildContext context) {
+      return CustomDialog(
+          color: ColorConsts.kBackgroundColor,
+          width: MediaQuery.of(context).size.width * 0.9,
+          showCrossButton: true,
+          widget: StatefulBuilder(builder: (context, setState) {
+            return Container(
+              height: MediaQuery.of(context).size.height * 0.9,
+              width: MediaQuery.of(context).size.width * 0.9,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
+                  IconButton(
+                    icon: Icon(Icons.arrow_back_ios,
+                        color: currentIndex == 0
+                            ? ColorConsts.kBodyTextColor
+                            : Colors.white),
+                    onPressed: () {
+                      if (currentIndex > 0) {
+                        pageController.previousPage(
+                            duration: Duration(milliseconds: 300),
+                            curve: Curves.easeIn);
+                      }
+                    },
+                  ),
                   Container(
+                    height: MediaQuery.of(context).size.height * 0.7,
+                    width: MediaQuery.of(context).size.width * 0.7,
                     color: Colors.black.withOpacity(0.8),
                     padding: const EdgeInsets.only(
                         bottom: 60,
@@ -141,8 +168,7 @@ class PotfolioWidget extends StatelessWidget {
                       itemBuilder: (context, index) {
                         return PhotoView(
                           imageProvider: CachedNetworkImageProvider(
-                              portfolioController
-                                  .portfolio[currentIndex!].file),
+                              portfolioController.portfolio[currentIndex].file),
                           minScale: PhotoViewComputedScale.contained * 0.9,
                           maxScale: PhotoViewComputedScale.covered * 2,
                           enableRotation: true,
@@ -150,76 +176,89 @@ class PotfolioWidget extends StatelessWidget {
                       },
                     ),
                   ),
-                  Positioned(
-                    top: 10,
-                    right: 10,
-                    child: InkWell(
-                      onTap: () {
-                        Navigator.of(context).pop();
-                      },
-                      child: SizedBox(
-                        width: MediaQuery.of(context).size.width * 0.1,
-                        child: const CircleAvatar(
-                          backgroundColor: Color(0xff3A3B3B),
-                          child: ClipOval(
-                            child: Icon(Icons.close,
-                                color: ColorConsts.kHeadingsAndLogosColor),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    bottom: 0, // Adjust this for preview height
-                    left: 10,
-                    right: 10,
-                    child: SizedBox(
-                      height: 70,
-                      child: ListView.builder(
-                        scrollDirection: Axis.horizontal,
-                        itemCount: portfolioController.portfolio.length,
-                        itemBuilder: (context, index) {
-                          return GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                currentIndex = index;
-                              });
-                            },
-                            child: Container(
-                              width: 70,
-                              margin: const EdgeInsets.only(right: 5),
-                              height: 70,
-                              decoration: BoxDecoration(
-                                border: currentIndex == index
-                                    ? Border.all(
-                                        color: ColorConsts.kBodyTextColor,
-                                        width: 1,
-                                      )
-                                    : null,
-                                borderRadius: BorderRadius.circular(
-                                    AlignmentConstants.borderRadius),
-                              ),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(
-                                    AlignmentConstants.borderRadius),
-                                child: CachedNetworkImage(
-                                  imageUrl:
-                                      portfolioController.portfolio[index].file,
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
+                  IconButton(
+                    icon: Icon(Icons.arrow_forward_ios,
+                        color: portfolioController.portfolio.length - 1 ==
+                                currentIndex
+                            ? ColorConsts.kBodyTextColor
+                            : Colors.white),
+                    onPressed: () {
+                      if (currentIndex <
+                          portfolioController.portfolio.length - 1) {
+                        pageController.nextPage(
+                            duration: Duration(milliseconds: 300),
+                            curve: Curves.easeIn);
+                      }
+                    },
                   ),
                 ],
-              );
-            },
-          ),
-        );
-      },
+              ),
+            );
+          }));
+    },
+  );
+}
+
+class PackagePortfolioImageView extends StatelessWidget {
+  PackagePortfolioImageView({super.key, this.currentIndex});
+  PageController pageController = PageController();
+
+  int? currentIndex;
+  @override
+  Widget build(BuildContext context) {
+    PageController pageController = PageController(initialPage: currentIndex!);
+
+    print("currentIndex is $currentIndex");
+    PortfolioController portfolioController = Get.find();
+    return Scaffold(
+      appBar: AppBar(),
+      body: Container(
+        color: Colors.black.withOpacity(0.8),
+        padding: const EdgeInsets.only(bottom: 60, top: 40),
+        child: Column(
+          children: [
+            Container(
+              height: MediaQuery.of(context).size.height * 0.7,
+              child: PageView.builder(
+                controller: pageController,
+                itemCount: portfolioController.portfolio.length,
+                onPageChanged: (index) {
+                  print('index is $index');
+                  currentIndex = index;
+                },
+                itemBuilder: (context, index) {
+                  return PhotoView(
+                    imageProvider: CachedNetworkImageProvider(
+                        portfolioController.portfolio![index].file),
+                    minScale: PhotoViewComputedScale.contained * 0.9,
+                    maxScale: PhotoViewComputedScale.covered * 2,
+                    enableRotation: true,
+                  );
+                },
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.only(
+                top: 10,
+              ),
+              child: SmoothPageIndicator(
+                  controller: pageController,
+                  count: portfolioController.portfolio.length,
+                  axisDirection: Axis.horizontal,
+                  effect: const ScrollingDotsEffect(
+                    activeDotColor: ColorConsts.kHeadingsAndLogosColor,
+                    activeStrokeWidth: 2.6,
+                    activeDotScale: 1.3,
+                    maxVisibleDots: 5,
+                    radius: 8,
+                    spacing: 3,
+                    dotHeight: 8,
+                    dotWidth: 8,
+                  )),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
