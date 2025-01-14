@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
@@ -72,6 +73,7 @@ class CreateBookingScreen extends StatelessWidget {
                   CreateReusedWidget.divider(),
                   CreateReusedWidget.PriceWidget(),
                   const SizedBox(height: 40),
+                  AlignmentConstants().bottomPaddingConst(context)
                 ],
               ),
             ],
