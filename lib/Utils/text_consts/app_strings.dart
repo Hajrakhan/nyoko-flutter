@@ -3,7 +3,7 @@ class AppString {
   static String appName = 'NYOKO';
   static String recievedInvite = 'Recieved an invite? ';
   static String signupHere = 'Sign up here';
-  static String signInButton = 'Sign in';
+  static String signInButton = 'Sign In';
 
   //INVITE
   static String addInviteCode = 'Your Invite Code';
