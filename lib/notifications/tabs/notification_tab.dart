@@ -264,7 +264,7 @@ class NotificationTab extends StatelessWidget {
                     ),
                     const SizedBox(height: 5),
                     Text(notification.description ?? '',
-                        maxLines: 4,
+                        maxLines: 10,
                         overflow: TextOverflow.ellipsis,
                         style: AppStyles.smallBody(
                             ColorConsts.kHeadingsAndLogosColor)),
