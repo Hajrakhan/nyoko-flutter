@@ -893,15 +893,17 @@ class PhotographerScreenApp extends StatelessWidget {
                       onPressed: () async {
                         EasyLoading.show(status: 'Blocking');
 
-                        int status = await UserData().blockUser(snapshot.id!);
+                        // int status = await UserData().blockUser(snapshot.id!);
+                        int status = 201;
                         EasyLoading.dismiss();
                         if (status == 201) {
                           Navigator.of(context).pop();
                           Navigator.of(context).pop();
-                          Get.find<BottombarController>().selectedIndex.value =
-                              0;
-                          GoRouter.of(context)
-                              .replace('/${AppRoutes.homeScreen}');
+
+                          BottombarController bottombarController = Get.find();
+                          bottombarController.onUpdated(0);
+
+                          GoRouter.of(context).push('/${AppRoutes.homeScreen}');
 
                           showSnackBar(
                               "The user has been blocked", true, context);

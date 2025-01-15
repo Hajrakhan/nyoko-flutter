@@ -184,21 +184,21 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    if (!kIsWeb) {
-      FlutterUxcam
-          .optIntoSchematicRecordings(); // Confirm that you have user permission for screen recording
-      FlutterUxConfig config = FlutterUxConfig(
-        userAppKey: dotenv.env['UX_CAM_APP_KEY'] ?? '',
-        enableAutomaticScreenNameTagging: true,
-        enableCrashHandling: true,
-        enableNetworkLogging: true,
-      );
-      FlutterUxcam.setUserIdentity(
-        LocalStorage('nyoko').getItem('username') ?? '',
-      );
+    // if (!kIsWeb) {
+    //   FlutterUxcam
+    //       .optIntoSchematicRecordings(); // Confirm that you have user permission for screen recording
+    //   FlutterUxConfig config = FlutterUxConfig(
+    //     userAppKey: dotenv.env['UX_CAM_APP_KEY'] ?? '',
+    //     enableAutomaticScreenNameTagging: true,
+    //     enableCrashHandling: true,
+    //     enableNetworkLogging: true,
+    //   );
+    //   FlutterUxcam.setUserIdentity(
+    //     LocalStorage('nyoko').getItem('username') ?? '',
+    //   );
 
-      FlutterUxcam.startWithConfiguration(config);
-    }
+    //   FlutterUxcam.startWithConfiguration(config);
+    // }
     EasyLoading.instance
       ..displayDuration = const Duration(milliseconds: 2000)
       ..indicatorType = EasyLoadingIndicatorType.wave

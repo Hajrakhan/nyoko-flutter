@@ -277,7 +277,9 @@ class ActionButtons {
             if (photovaultController.folderName!.totalFiles! > 0)
               Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Container(
-                  width: ActionButtons().getButtonWidth(context),
+                  width: isWeb!
+                      ? ActionButtons().getButtonWidth(context)
+                      : MediaQuery.of(context).size.width * 0.9,
                   child: Row(
                     children: [
                       BookingButtons().viewButton(context, isWeb, bookingid),

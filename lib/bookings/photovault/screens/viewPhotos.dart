@@ -96,32 +96,30 @@ class ViewPhotosScreen extends StatelessWidget {
   }
 
   Widget app(context) {
-    return FlutterEasyLoading(
-      child: Scaffold(
-          appBar: AppBar(
-            title: const Text('View Photos'),
-            centerTitle: false,
-            // leading: backButton(context),
-          ),
-          body: Container(
-              padding: const EdgeInsets.only(
-                top: 20,
-                left: AlignmentConstants.horizontalPadding,
-                right: AlignmentConstants.horizontalPadding,
+    return Scaffold(
+        appBar: AppBar(
+          title: const Text('View Photos'),
+          centerTitle: false,
+        ),
+        body: Container(
+            padding: const EdgeInsets.only(
+              top: 20,
+              left: AlignmentConstants.horizontalPadding,
+              right: AlignmentConstants.horizontalPadding,
+            ),
+            color: ColorConsts.kBackgroundColor,
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  totalImages(),
+                  const SizedBox(
+                    height: 30,
+                  ),
+                  imagesGridView(false),
+                  AlignmentConstants().bottomPaddingConst(context)
+                ],
               ),
-              color: ColorConsts.kBackgroundColor,
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    totalImages(),
-                    const SizedBox(
-                      height: 30,
-                    ),
-                    imagesGridView(false)
-                  ],
-                ),
-              ))),
-    );
+            )));
   }
 
   Widget totalImages() => Text(
@@ -144,6 +142,7 @@ class ViewPhotosScreen extends StatelessWidget {
       itemBuilder: (context, index) {
         return GestureDetector(
           onTap: () {
+            print("hey");
             BookingImagePreviews().view(
                 context: context,
                 initialIndex: index,

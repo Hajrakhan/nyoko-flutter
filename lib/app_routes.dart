@@ -99,6 +99,11 @@ GoRouter appRoutes = GoRouter(
             path: AppRoutes.loginScreen,
             builder: (_, __) => LoginScreen()),
         GoRoute(
+            path: AppRoutes.resetPasswordScreen,
+            builder: (context, __) => ResetPassScreen(
+                  code: __.pathParameters['code']!,
+                )),
+        GoRoute(
           path: AppRoutes.otpScreen,
           redirect: (context, state) {
             if (state.extra == null) {

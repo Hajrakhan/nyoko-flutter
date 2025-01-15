@@ -147,7 +147,7 @@ class AppRouteList {
             AppRouteList().viewPhotosScreen(_shellNavigatorKey)
           ]);
   viewPhotosScreen(_shellNavigatorKey) => GoRoute(
-      path: AppRoutes.viewPhotosScreen + '/:id',
+      path: '${AppRoutes.viewPhotosScreen}/:id',
       redirect: (context, state) => redirect(context),
       builder: (_, __) {
         int bookingId = int.parse(decodeBookingId(__.pathParameters['id']!));
