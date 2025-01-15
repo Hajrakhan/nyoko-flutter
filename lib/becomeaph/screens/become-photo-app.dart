@@ -235,7 +235,7 @@ class _BecomePhotographerScreenState
                 profileController.isLoading.value == true
                     ? loadin()
                     : getFields(
-                        "Upload Portfolio Images",
+                        "Upload at least 10 portfolio images",
                         profileController.portfolioController.portfolio.isEmpty
                             ? false
                             : true, () {
@@ -361,15 +361,15 @@ class _BecomePhotographerScreenState
           complete == true
               ? SvgPicture.asset(
                   'assets/icons/checkbox.svg',
-                  height: 25,
-                  width: 27,
+                  height: 22,
+                  width: 25,
                 )
               : SvgPicture.asset(
                   'assets/icons/checkbox_unchecked.svg',
-                  height: 25,
-                  width: 27,
+                  height: 22,
+                  width: 25,
                 ),
-          const SizedBox(width: 16),
+          const SizedBox(width: 15),
           Text(
             text!,
             style: const TextStyle(
@@ -968,8 +968,9 @@ class _BecomePhotographerScreenState
                       onPressed: () {
                         _scrollToTop();
                         if (profileController
-                            .portfolioController.portfolio.isNotEmpty) {
-                          if (packagesController.packages.value.isNotEmpty) {
+                                .portfolioController.portfolio.length >=
+                            10) {
+                          if (packagesController.packages.isNotEmpty) {
                             packagesController.selectedPackage.value =
                                 packagesController.packages[0];
                             packagesController.initializeEditPackage();
@@ -980,7 +981,7 @@ class _BecomePhotographerScreenState
                           });
                         } else {
                           profileController.portfolioController.error.value =
-                              "Please upload at least one photo to your portfolio and try again";
+                              "Please upload at least 10 photos to your portfolio and try again";
                           profileController.portfolioController.isError.value =
                               true;
                         }

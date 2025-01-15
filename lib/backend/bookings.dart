@@ -352,6 +352,9 @@ class Bookings {
         Map<String, dynamic> map = json.decode(responseBody);
         if (map.containsKey('error')) {
           throw Exception(map['error']); // Server-specific error message
+        }
+        if (map.containsKey('message')) {
+          throw Exception(map['message']); // Server-specific error message
         } else {
           throw Exception(
               "An error occurred while creating the package. Please check your details and try again.");

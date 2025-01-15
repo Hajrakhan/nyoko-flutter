@@ -99,7 +99,7 @@ class _BecomePhotographerScreenState
                               ? BecomePhotographerReusedWidgets().loadin()
                               : BecomePhotographerReusedWidgets().getCheckBox(
                                   isWeb: true,
-                                  text: "Upload Portfolio Images",
+                                  text: "Upload at least 10 portfolio images",
                                   complete: becomePhotographerController
                                       .isPortfolioComplete,
                                   onPressed: () {
