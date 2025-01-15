@@ -194,7 +194,7 @@ class AppRouteList {
           ]);
   profileScreen(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
-      path: AppRoutes.profileScreen + ':index',
+      path: '${AppRoutes.profileScreen}/:index',
       redirect: (context, state) => redirect(context),
       builder: (_, __) {
         int index = int.parse(decodeBookingId(__.pathParameters['index']!));
