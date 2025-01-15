@@ -272,7 +272,7 @@ class _BecomePhotographerScreenState
               } else {
                 becomePhotographerController
                         .profileController.portfolioController.error.value =
-                    "Please upload at least one photo to your portfolio and try again";
+                    "Please upload at least 10 photos to your portfolio and try again";
                 becomePhotographerController
                     .profileController.portfolioController.isError.value = true;
               }
