@@ -500,6 +500,9 @@ class PhotographerScreenApp extends StatelessWidget {
                             fontWeight: FontWeight.w600)),
                   ),
                 ),
+                SizedBox(
+                  height: 20,
+                ),
                 AlignmentConstants().bottomPaddingConst(context)
               ],
             ),
@@ -961,6 +964,9 @@ class PhotographerScreenApp extends StatelessWidget {
                         color: ColorConsts.kBodyTextColor,
                         fontFamily: kFontFamily),
                   ),
+                  const SizedBox(
+                    height: 20,
+                  ),
                   AlignmentConstants().bottomPaddingConst(context)
                 ],
               ),
@@ -1117,6 +1123,9 @@ class PhotographerScreenApp extends StatelessWidget {
                       ),
                     ),
                   ),
+                ),
+                SizedBox(
+                  height: 20,
                 ),
                 AlignmentConstants().bottomPaddingConst(context)
               ],

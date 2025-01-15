@@ -73,45 +73,36 @@ class InboxPhotographerApp extends StatelessWidget {
             '${chatControllerGetx.newNotificationCount}'),
       ));
 
-  getChatTab(double tabWidth, context) => SizedBox(
-      width: tabWidth,
-      child: Obx(() {
-        return Tab(
-          child: badges.Badge(
-            position: badges.BadgePosition.topEnd(top: -13, end: -16),
-            showBadge: chatControllerGetx.newMessagesCount > 0 ? true : false,
-            badgeContent: Text(chatControllerGetx.newMessagesCount.toString(),
-                style: const TextStyle(
-                  color: ColorConsts.kCancelButtonColor,
-                  fontWeight: FontWeight.w500,
-                  fontSize: (12),
-                )),
-            badgeStyle: badges.BadgeStyle(
-              padding: const EdgeInsets.all(5),
-              badgeColor: ColorConsts.kCancelButtonColor
-                  .withOpacity(0.2), // Adjust the opacity as needed
-              borderRadius: BorderRadius.circular(4),
-              borderSide: const BorderSide(
-                  color: ColorConsts.kCancelButtonColor, width: 1),
+  getChatTab(double tabWidth, context) {
+    return SizedBox(
+        width: tabWidth,
+        child: Obx(() {
+          int length = chatControllerGetx.newMessagesCount.toString().length;
+          return Tab(
+            child: badges.Badge(
+              position: badges.BadgePosition.topEnd(
+                  top: length > 1 ? -11 : -12, end: length > 1 ? -22 : -18),
+              showBadge: chatControllerGetx.newMessagesCount > 0 ? true : false,
+              badgeContent: Text(chatControllerGetx.newMessagesCount.toString(),
+                  style: TextStyle(
+                      color: ColorConsts.kCancelButtonColor,
+                      fontWeight: FontWeight.w500,
+                      fontSize: length > 1 ? 10 : 12)),
+              badgeStyle: badges.BadgeStyle(
+                padding: EdgeInsets.all(length > 1 ? 4 : 5),
+                badgeColor: ColorConsts.kCancelButtonColor
+                    .withOpacity(0.2), // Adjust the opacity as needed
+                borderRadius: BorderRadius.circular(4),
+                borderSide: const BorderSide(
+                    color: ColorConsts.kCancelButtonColor, width: 1),
+              ),
+              child: Text(
+                AppString.notificationTab1,
+              ),
             ),
-            child: Text(
-              AppString.notificationTab1,
-            ),
-          ),
-        );
-        // return getTab(
-        //     AppString.notificationTab1,
-        //     chatControllerGetx.newMessagesCount > 0 ? true : false,
-        //     chatControllerGetx.chats.length.toString()
-        //     // chatControllerGetx.chats
-        //     //     .where((e) =>
-        //     //         e.message?.seen == false &&
-        //     //         e.message?.userId!.id != e.chat?.photographerId!.id)
-        //     //     .toList()
-        //     //     .length
-        //     //     .toString()
-        //     );
-      }));
+          );
+        }));
+  }
 
   Widget getTab(title, bool showBadge, String text) => Tab(
         child: badges.Badge(

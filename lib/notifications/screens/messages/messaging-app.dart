@@ -329,12 +329,6 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
   }
 
   showBottombar() {
-    // return showModalBottomSheet(
-    //   context: context,
-    //   shape: const RoundedRectangleBorder(
-    //     borderRadius: BorderRadius.vertical(top: Radius.circular(7)),
-    //   ),
-    //   builder: (BuildContext context) {
     return Container(
       width: double.infinity,
       color: ColorConsts.kCardsColor,
@@ -358,8 +352,6 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
               color: const Color(0xff0CFFC1)),
         ],
       ),
-      // );
-      // },
     );
   }
 
@@ -531,7 +523,6 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
                       padding: const EdgeInsets.symmetric(horizontal: 20),
                       height: MediaQuery.of(context).size.height * 0.58,
                       width: MediaQuery.of(context).size.width,
-                      color: ColorConsts.kCardsColor,
                       child: Stack(children: [
                         Container(
                           height: MediaQuery.of(context).size.height * 0.53,

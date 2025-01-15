@@ -7,6 +7,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/becomeaph/widgets/message.dart';
@@ -110,7 +111,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                     Get.delete<ProfileController>();
 
                                     GoRouter.of(context).go(
-                                        '/${AppRoutes.settinScreen}/${AppRoutes.profileScreen}');
+                                        '/${AppRoutes.settinScreen}/${AppRoutes.profileScreen}/${encodeBookingId(0.toString())}');
                                   }),
                               const PopupMenuDivider(),
                               popupMenuItem(

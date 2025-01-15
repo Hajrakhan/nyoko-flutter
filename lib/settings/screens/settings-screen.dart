@@ -5,6 +5,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/becomeaph/widgets/message.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
@@ -66,7 +67,7 @@ class SettingScreen extends StatelessWidget {
                 iconPath: AppIcons.profileIconsvg,
                 onTap: () {
                   GoRouter.of(context).go(
-                      '/${AppRoutes.settinScreen}/${AppRoutes.profileScreen}');
+                      '/${AppRoutes.settinScreen}/${AppRoutes.profileScreen}/${encodeBookingId(0.toString())}');
                 },
               ),
               divider(),
