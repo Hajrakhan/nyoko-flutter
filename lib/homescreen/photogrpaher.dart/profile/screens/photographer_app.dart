@@ -377,6 +377,12 @@ class PhotographerScreenApp extends StatelessWidget {
           CreateBookingController createBookingControlelr =
               Get.put(CreateBookingController());
           createBookingControlelr.reset();
+          final currentPath = GoRouter.of(context)
+              .routerDelegate
+              .currentConfiguration
+              .fullPath
+              .replaceFirst(
+                  ':photographerId', encodeBookingId(snapshot.id.toString()));
 
           Navigator.of(context).push(MaterialPageRoute(
               builder: (Co) => CreateBookingScreen(profile: snapshot)));

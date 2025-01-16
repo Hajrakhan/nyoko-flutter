@@ -6,6 +6,7 @@ import 'package:nyoko/app_routes.dart';
 import 'package:nyoko/becomeaph/onboarding.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
+import 'package:nyoko/bookings/create-booking/screens/create-booking-screen.dart';
 import 'package:nyoko/bookings/photovault/screens/upload.dart';
 import 'package:nyoko/bookings/photovault/screens/viewPhotos.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
@@ -13,6 +14,7 @@ import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
 import 'package:nyoko/dashboard/screens/checklist/checklist.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
 import 'package:nyoko/models/packages.dart';
+import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/packages/screens/portfolio-view-screen.dart';
 import 'package:nyoko/packages/screens/package-detail/view-package.dart';
@@ -62,8 +64,25 @@ class AppRouteList {
           },
           routes: [
             AppRouteList().sendAMessage(_shellNavigatorKey),
+            AppRouteList().createabooking(_shellNavigatorKey),
             AppRouteList().packagesDetailScreen(_shellNavigatorKey)
           ]);
+  createabooking(_shellNavigatorKey) {
+    return GoRoute(
+        path: AppRoutes.createBooking,
+        parentNavigatorKey: _shellNavigatorKey,
+        redirect: (context, state) => redirect(context),
+        builder: (_, __) {
+          PhotographerFullProfile? snapshot;
+          if (__.extra != null) {
+            Map map = __.extra as Map;
+            snapshot = map["photographerprofile"];
+          }
+          return CreateBookingScreen(
+            profile: snapshot,
+          );
+        });
+  }
 
   messageDetailScreen(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,

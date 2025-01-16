@@ -20,6 +20,8 @@ class AppRoutes {
   static const bookingsHistory = 'bookings-history';
 
   static const messageDetailScreen = 'chat';
+  static const createBooking = 'create-booking-screen';
+
   static const sendamessage = 'send-a-message';
 
   static const bottomBarNew = 'bottombarnew/:selectedIndex';
