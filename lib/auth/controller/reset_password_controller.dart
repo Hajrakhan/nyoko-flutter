@@ -95,7 +95,7 @@ class ResetPasswordController extends GetxController {
     FocusScope.of(context).unfocus();
     ScreenArguments args = ScreenArguments(
       onBack: () {
-        GoRouter.of(context).go(AppRoutes.initialRoute);
+        GoRouter.of(context).go('/${AppRoutes.loginScreen}');
       },
       title: MessageText.resetPasswordLinkSent,
       message: MessageText.resetPasswordLinkSentBody,
