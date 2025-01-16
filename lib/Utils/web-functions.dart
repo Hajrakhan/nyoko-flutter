@@ -36,7 +36,7 @@ class WebFunctions {
     }
   }
 
-  downloadOneImageWeb(String imageUrl, context) async {
+  downloadOneImageWeb(String imageUrl) async {
     try {
       final http.Response r = await http.get(
         Uri.parse(imageUrl),
