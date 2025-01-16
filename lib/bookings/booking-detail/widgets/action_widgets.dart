@@ -279,7 +279,7 @@ class ActionButtons {
                 Container(
                   width: isWeb!
                       ? ActionButtons().getButtonWidth(context)
-                      : MediaQuery.of(context).size.width * 0.9,
+                      : MediaQuery.of(context).size.width * 0.88,
                   child: Row(
                     children: [
                       BookingButtons().viewButton(context, isWeb, bookingid),

@@ -190,16 +190,16 @@ class PackagesController extends GetxController {
   updatePackage(context, {bool pop = true}) async {
     try {
       if (selectedImagePath.value == "") {
-        throw Exception("Please select a cover image.");
+        throw Exception("Please select a cover image");
       } else if (portfolioIds.isEmpty) {
-        throw Exception("Please attach portfolio images.");
+        throw Exception("Please attach portfolio images");
       } else if (selectedCategory == null) {
-        throw Exception("Please select a category.");
+        throw Exception("Please select a category");
       } else if (locationIds.value == -1) {
-        throw Exception("Please add a location.");
+        throw Exception("Please add a location");
       } else if (!formKey.currentState!.validate()) {
         throw Exception(
-            "Please ensure you fill in all mandatory details correctly and try again.");
+            "Please ensure you fill in all mandatory details correctly and try again");
       } else {
         error.value = "";
         isError.value = false;
