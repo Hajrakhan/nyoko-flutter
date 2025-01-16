@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -111,7 +113,8 @@ class ViewPhotosScreen extends StatelessWidget {
             child: SingleChildScrollView(
               child: Column(
                 children: [
-                  Text("testing"),
+                  Text("kis web is ${kIsWeb}"),
+                  Text("is IOS  ${Platform.isIOS}"),
                   totalImages(),
                   const SizedBox(
                     height: 30,
@@ -143,7 +146,6 @@ class ViewPhotosScreen extends StatelessWidget {
       itemBuilder: (context, index) {
         return GestureDetector(
           onTap: () {
-            print("hey");
             BookingImagePreviews().view(
                 context: context,
                 initialIndex: index,
@@ -192,17 +194,27 @@ class ViewPhotosScreen extends StatelessWidget {
                 right: 0,
                 top: 0,
                 child: GestureDetector(
-                    onTap: () {
-                      kIsWeb
-                          ? functions.WebFunctions().downloadOneImageWeb(
-                              photovaultController.files[index],
-                            )
-                          : photovaultController.downloadOneImage(
-                              photovaultController.files[index],
-                            );
+                    onTap: () async {
+                      if (kIsWeb) {
+                        await functions.WebFunctions().downloadOneImageWeb(
+                          photovaultController.files[index],
+                        );
+                      } else {
+                        await PhotovaultController().downloadOneImage(
+                          photovaultController.files[index],
+                        );
+                      }
+
+                      // kIsWeb
+                      //     ? functions.WebFunctions().downloadOneImageWeb(
+                      //         photovaultController.files[index],
+                      //       )
+                      //     : photovaultController.downloadOneImage(
+                      //         photovaultController.files[index],
+                      //       );
                     },
                     child: Padding(
-                      padding: EdgeInsets.all(7),
+                      padding: EdgeInsets.all(12),
                       child: CircleAvatar(
                         radius: 15,
                         backgroundColor: Colors.white.withOpacity(0.5),
