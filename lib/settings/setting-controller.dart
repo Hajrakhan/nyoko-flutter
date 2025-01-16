@@ -55,7 +55,8 @@ class SettingController extends GetxController {
   }
 
   shareFeedback(context, String fullname, String email, isWeb) async {
-    if (questionController.text.isEmpty || detailsController.text.isEmpty) {
+    if (questionController.text.trim().isEmpty ||
+        detailsController.text.trim().isEmpty) {
       isError.value = true;
       error.value = 'Please fill out all required fields';
     } else {
