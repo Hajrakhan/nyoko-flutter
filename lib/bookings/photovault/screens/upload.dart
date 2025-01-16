@@ -249,7 +249,7 @@ class UploadManagerScreen extends StatelessWidget {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(
                           AlignmentConstants.borderRadius),
-                      child: isWeb
+                      child: kIsWeb
                           ? Image.network(
                               url,
                               height: double.infinity,

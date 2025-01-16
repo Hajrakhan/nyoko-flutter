@@ -141,7 +141,7 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
                   left: 20,
                 ),
                 child: Text(
-                    'Starting at ${createBookingController.profileController.photographerProfile.value.bookingItems?.last.price}',
+                    'Starting at ${createBookingController.profileController.photographerProfile.value.minPrice}',
                     style: AppStyles.mediumSemiBoldBody()),
               ),
               const SizedBox(height: 10),

@@ -42,9 +42,6 @@ class addReviewScreen extends StatelessWidget {
           if (snapshot.data!.isNotEmpty) {
             return Column(
               children: [
-                const SizedBox(
-                  height: 20,
-                ),
                 reviewCard(snapshot.data![0], true),
                 if (snapshot.data![0].reviewReply != null)
                   Builder(
