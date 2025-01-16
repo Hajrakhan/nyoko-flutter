@@ -9,12 +9,6 @@ import 'dart:html' if (dart.library.io) 'package:nyoko/Utils/random.dart'
     as html;
 
 import 'package:http/http.dart' as http;
-import 'package:nyoko/Utils/web-functions.dart';
-import 'package:nyoko/Utils/web-functions.dart';
-import 'package:path_provider/path_provider.dart';
-
-import 'package:flutter_file_dialog/flutter_file_dialog.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class WebFunctions {
   open(String url) {
