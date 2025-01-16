@@ -196,8 +196,7 @@ class ViewPhotosScreen extends StatelessWidget {
                     onTap: () async {
                       if (kIsWeb) {
                         await functions.WebFunctions().downloadOneImageWeb(
-                          photovaultController.files[index],
-                        );
+                            photovaultController.files[index], context);
                       } else {
                         await PhotovaultController().downloadOneImage(
                           photovaultController.files[index],

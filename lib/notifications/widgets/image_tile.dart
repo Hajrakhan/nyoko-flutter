@@ -107,9 +107,8 @@ class ImageTile extends StatelessWidget {
             child: GestureDetector(
               onTap: () async {
                 if (kIsWeb) {
-                  await functions.WebFunctions().downloadOneImageWeb(
-                    imageUrl,
-                  );
+                  await functions.WebFunctions()
+                      .downloadOneImageWeb(imageUrl, context);
                 } else {
                   await PhotovaultController().downloadOneImage(imageUrl);
                 }

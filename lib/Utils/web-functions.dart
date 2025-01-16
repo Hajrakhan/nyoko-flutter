@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:js' if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
 import 'dart:ui';
 
@@ -8,6 +9,9 @@ import 'dart:html' if (dart.library.io) 'package:nyoko/Utils/random.dart'
     as html;
 
 import 'package:http/http.dart' as http;
+import 'package:path_provider/path_provider.dart';
+
+import 'package:flutter_file_dialog/flutter_file_dialog.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class WebFunctions {
@@ -15,42 +19,64 @@ class WebFunctions {
     js.context.callMethod('open', [url]);
   }
 
-  Future<void> websaveAndLaunchFile(String imageUrl, String fileName) async {
-    final http.Response r = await http.get(
-      Uri.parse(imageUrl),
-    );
+  Future<void> _saveImage(BuildContext context, _url) async {
+    String? message;
+    final scaffoldMessenger = ScaffoldMessenger.of(context);
 
-    final data = r.bodyBytes;
-    html.AnchorElement(
-        href:
-            "data:application/octet-stream;charset=ut16le;base64,${base64.encode(data)}")
-      ..setAttribute("Download", fileName)
-      ..click();
+    try {
+      final http.Response response = await http.get(Uri.parse(_url));
+
+      final dir = await getTemporaryDirectory();
+      var filename = '${dir.path}/image.png';
+
+      final file = File(filename);
+      await file.writeAsBytes(response.bodyBytes);
+
+      final params = SaveFileDialogParams(sourceFilePath: file.path);
+      final finalPath = await FlutterFileDialog.saveFile(params: params);
+
+      if (finalPath != null) {
+        message = 'Image saved to disk';
+      }
+    } catch (e) {
+      message = 'An error occurred while saving the image';
+    }
+
+    if (message != null) {
+      scaffoldMessenger.showSnackBar(SnackBar(content: Text(message)));
+    }
   }
 
-  downloadOneImageWeb(String imageUrl) async {
+  Future<void> websaveAndLaunchFile(String imageUrl, String fileName) async {
+    print('here I am');
+  }
+
+  downloadOneImageWeb(String imageUrl, context) async {
     final isIOS = html.window.navigator.userAgent.contains('iPhone') ||
         html.window.navigator.userAgent.contains('iPad') ||
         html.window.navigator.userAgent.contains('android');
     if (isIOS) {
       websaveAndLaunchFile(imageUrl, "download.jpg");
-    }
-    try {
-      final http.Response r = await http.get(
-        Uri.parse(imageUrl),
-      );
+      _saveImage(context, imageUrl);
+    } else {
+      try {
+        final http.Response r = await http.get(
+          Uri.parse(imageUrl),
+        );
 
-      final data = r.bodyBytes;
-      final base64data = base64Encode(data);
+        final data = r.bodyBytes;
+        final base64data = base64Encode(data);
 
-      final a = html.AnchorElement(href: 'data:image/jpeg;base64,$base64data');
+        final a =
+            html.AnchorElement(href: 'data:image/jpeg;base64,$base64data');
 
-      a.download = 'download.jpg';
+        a.download = 'download.jpg';
 
-      a.click();
-      a.remove();
-    } catch (e) {
-      print(e);
+        a.click();
+        a.remove();
+      } catch (e) {
+        print(e);
+      }
     }
   }
 
