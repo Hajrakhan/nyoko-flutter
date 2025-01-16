@@ -111,6 +111,7 @@ class ViewPhotosScreen extends StatelessWidget {
             child: SingleChildScrollView(
               child: Column(
                 children: [
+                  Text("testing"),
                   totalImages(),
                   const SizedBox(
                     height: 30,

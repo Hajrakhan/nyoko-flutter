@@ -8,7 +8,6 @@ import 'dart:html' if (dart.library.io) 'package:nyoko/Utils/random.dart'
     as html;
 
 import 'package:http/http.dart' as http;
-import 'package:path/path.dart';
 
 class WebFunctions {
   open(String url) {
