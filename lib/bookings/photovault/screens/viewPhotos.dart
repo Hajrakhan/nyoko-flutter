@@ -203,7 +203,7 @@ class ViewPhotosScreen extends StatelessWidget {
                         );
                       }
                     },
-                    child: Padding(
+                    child: Container(
                       padding: EdgeInsets.all(12),
                       child: CircleAvatar(
                         radius: 15,

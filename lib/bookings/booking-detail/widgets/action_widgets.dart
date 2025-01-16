@@ -273,7 +273,11 @@ class ActionButtons {
                         child: BookingButtons().seeLinkedPhotos(context, isWeb),
                       )
                     ])
-                  : BookingButtons().seeLinkedPhotos(context, isWeb),
+                  : Container(
+                      width: isWeb
+                          ? ActionButtons().getButtonWidth(context)
+                          : MediaQuery.of(context).size.width * 0.88,
+                      child: BookingButtons().seeLinkedPhotos(context, isWeb)),
             if (photovaultController.folderName!.totalFiles! > 0)
               Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Container(
