@@ -113,8 +113,6 @@ class ViewPhotosScreen extends StatelessWidget {
             child: SingleChildScrollView(
               child: Column(
                 children: [
-                  Text("kis web is ${kIsWeb}"),
-                  Text("is IOS  ${Platform.isIOS}"),
                   totalImages(),
                   const SizedBox(
                     height: 30,
