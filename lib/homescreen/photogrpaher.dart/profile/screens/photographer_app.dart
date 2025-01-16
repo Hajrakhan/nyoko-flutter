@@ -83,26 +83,22 @@ class PhotographerScreenApp extends StatelessWidget {
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                    Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: AlignmentConstants.horizontalPadding),
-                        child: profileController.loading.value == true
-                            ? Shimmer.fromColors(
-                                baseColor: Colors.grey,
-                                highlightColor: Colors.white,
-                                child: Container(
-                                  height: 330,
-                                  width:
-                                      MediaQuery.of(context).size.width * 0.9,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(12),
-                                    color: ColorConsts.kCardsColor,
-                                  ),
-                                ),
-                              )
-                            : ImagesSlider(
-                                portfolio: profileController
-                                    .photographerProfile.value)),
+                    profileController.loading.value == true
+                        ? Shimmer.fromColors(
+                            baseColor: Colors.grey,
+                            highlightColor: Colors.white,
+                            child: Container(
+                              height: 330,
+                              width: MediaQuery.of(context).size.width * 0.9,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(12),
+                                color: ColorConsts.kCardsColor,
+                              ),
+                            ),
+                          )
+                        : ImagesSlider(
+                            portfolio:
+                                profileController.photographerProfile.value),
                     const SizedBox(
                       height: 40,
                     ),

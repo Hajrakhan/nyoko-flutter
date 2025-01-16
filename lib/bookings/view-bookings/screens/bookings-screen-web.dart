@@ -15,16 +15,28 @@ import 'package:nyoko/bookings/view-bookings/widgets/not_found.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/request_card_web.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-class PhotoshootScreenWeb extends StatelessWidget {
+class PhotoshootScreenWeb extends StatefulWidget {
+  PhotoshootScreenWeb({super.key});
+
+  @override
+  State<PhotoshootScreenWeb> createState() => _PhotoshootScreenWebState();
+}
+
+class _PhotoshootScreenWebState extends State<PhotoshootScreenWeb> {
   RefreshController chatRefreshController =
       RefreshController(initialRefresh: false);
-  PhotoshootScreenWeb({super.key});
-  PhotoshootController photoshootController = Get.put(PhotoshootController());
+
   final yourScrollController = ScrollController();
 
   @override
   Widget build(BuildContext context) {
-    photoshootController.getBookingsBe();
+    PhotoshootController photoshootController = Get.put(PhotoshootController());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (ModalRoute.of(context)?.isCurrent ?? false) {
+        photoshootController.getBookingsBe();
+      }
+    });
 
     chatRefreshController = RefreshController(initialRefresh: false);
     double width1 = MediaQuery.of(context).size.width * 0.12;
@@ -159,6 +171,7 @@ class PhotoshootScreenWeb extends StatelessWidget {
 
   Widget itemGrid(context, String? title, List<BookingModel> bookings) {
     int count = bookings.length;
+    PhotoshootController photoshootController = Get.find();
 
     var size = MediaQuery.of(context).size;
     double itemHeight = 243;
@@ -231,6 +244,8 @@ class PhotoshootScreenWeb extends StatelessWidget {
   }
 
   Widget inActiveTab(String? text, int index) {
+    PhotoshootController photoshootController = Get.find();
+
     return InkWell(
       onTap: () {
         photoshootController.selectedIndex.value = index;
