@@ -19,19 +19,24 @@ class WebFunctions {
       final http.Response r = await http.get(
         Uri.parse(imageUrl),
       );
+      final isIOS = html.window.navigator.userAgent.contains('iPhone') ||
+          html.window.navigator.userAgent.contains('iPad');
+      if (isIOS) {
+        final base64data = base64Encode(r.bodyBytes);
+        final url = 'data:image/jpeg;base64,$base64data';
+        html.window.open(url, '_blank');
+      } else {
+        final data = r.bodyBytes;
+        final base64data = base64Encode(data);
 
-      final data = r.bodyBytes;
-      final base64data = base64Encode(data);
+        final a =
+            html.AnchorElement(href: 'data:image/jpeg;base64,$base64data');
 
-      // then we create and AnchorElement with the html package
-      final a = html.AnchorElement(href: 'data:image/jpeg;base64,$base64data');
+        a.download = 'download.jpg';
 
-      a.download = 'download.jpg';
-
-      // and we click the AnchorElement which downloads the image
-      a.click();
-      // finally we remove the AnchorElement
-      a.remove();
+        a.click();
+        a.remove();
+      }
     } catch (e) {
       print(e);
     }
