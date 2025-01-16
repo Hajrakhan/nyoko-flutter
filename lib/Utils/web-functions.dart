@@ -21,7 +21,7 @@ class WebFunctions {
     js.context.callMethod('open', [url]);
   }
 
-  Future<void> _saveImage(BuildContext context, _url) async {
+  Future<void> saveImageFromViewphotos(BuildContext context, _url) async {
     String? message;
     final scaffoldMessenger = ScaffoldMessenger.of(context);
 
@@ -37,34 +37,25 @@ class WebFunctions {
   }
 
   downloadOneImageWeb(String imageUrl, context) async {
-    _saveImage(context, imageUrl);
-  }
+    try {
+      final http.Response r = await http.get(
+        Uri.parse(imageUrl),
+      );
+      print("hehrere");
+      final data = r.bodyBytes;
+      print(data);
 
-  downloadOneaaaImageWeb(String imageUrl, context) async {
-    final isIOS = html.window.navigator.userAgent.contains('iPhone') ||
-        html.window.navigator.userAgent.contains('iPad') ||
-        html.window.navigator.userAgent.contains('android');
-    if (isIOS) {
-      _saveImage(context, imageUrl);
-    } else {
-      try {
-        final http.Response r = await http.get(
-          Uri.parse(imageUrl),
-        );
+      final base64data = base64Encode(data);
+      print(base64data);
 
-        final data = r.bodyBytes;
-        final base64data = base64Encode(data);
+      final a = html.AnchorElement(href: 'data:image/jpeg;base64,$base64data');
 
-        final a =
-            html.AnchorElement(href: 'data:image/jpeg;base64,$base64data');
+      a.download = 'download.jpg';
 
-        a.download = 'download.jpg';
-
-        a.click();
-        a.remove();
-      } catch (e) {
-        print(e);
-      }
+      a.click();
+      a.remove();
+    } catch (e) {
+      print(e);
     }
   }
 

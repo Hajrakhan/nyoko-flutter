@@ -195,8 +195,10 @@ class ViewPhotosScreen extends StatelessWidget {
                 child: GestureDetector(
                     onTap: () async {
                       if (kIsWeb) {
-                        await functions.WebFunctions().downloadOneImageWeb(
-                            photovaultController.files[index], context);
+                        await functions.WebFunctions().saveImageFromViewphotos(
+                          context,
+                          photovaultController.files[index],
+                        );
                       } else {
                         await PhotovaultController().downloadOneImage(
                           photovaultController.files[index],

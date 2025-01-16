@@ -38,7 +38,7 @@ class ImageTile extends StatelessWidget {
     return Obx(() {
       final messages = chatController.messagesPagingController.value.itemList;
       if (messages == null || index == null || index! >= messages.length) {
-        return SizedBox(); // Return an empty widget if the data is not available yet
+        return SizedBox();
       }
 
       final message = messages[index!];
