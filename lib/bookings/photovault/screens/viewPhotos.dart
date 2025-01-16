@@ -16,6 +16,7 @@ import 'package:shimmer/shimmer.dart';
 
 import 'package:nyoko/Utils/web-functions.dart'
     if (dart.library.io) 'package:nyoko/Utils/random.dart' as functions;
+import 'package:url_launcher/url_launcher.dart';
 
 class ViewPhotosScreen extends StatelessWidget {
   ViewPhotosScreen({super.key, required this.bookingId});
@@ -202,14 +203,6 @@ class ViewPhotosScreen extends StatelessWidget {
                           photovaultController.files[index],
                         );
                       }
-
-                      // kIsWeb
-                      //     ? functions.WebFunctions().downloadOneImageWeb(
-                      //         photovaultController.files[index],
-                      //       )
-                      //     : photovaultController.downloadOneImage(
-                      //         photovaultController.files[index],
-                      //       );
                     },
                     child: Padding(
                       padding: EdgeInsets.all(12),

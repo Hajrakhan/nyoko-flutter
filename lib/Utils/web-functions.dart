@@ -8,35 +8,47 @@ import 'dart:html' if (dart.library.io) 'package:nyoko/Utils/random.dart'
     as html;
 
 import 'package:http/http.dart' as http;
+import 'package:url_launcher/url_launcher.dart';
 
 class WebFunctions {
   open(String url) {
     js.context.callMethod('open', [url]);
   }
 
+  Future<void> websaveAndLaunchFile(String imageUrl, String fileName) async {
+    final http.Response r = await http.get(
+      Uri.parse(imageUrl),
+    );
+
+    final data = r.bodyBytes;
+    html.AnchorElement(
+        href:
+            "data:application/octet-stream;charset=ut16le;base64,${base64.encode(data)}")
+      ..setAttribute("Download", fileName)
+      ..click();
+  }
+
   downloadOneImageWeb(String imageUrl) async {
+    final isIOS = html.window.navigator.userAgent.contains('iPhone') ||
+        html.window.navigator.userAgent.contains('iPad') ||
+        html.window.navigator.userAgent.contains('android');
+    if (isIOS) {
+      websaveAndLaunchFile(imageUrl, "download.jpg");
+    }
     try {
       final http.Response r = await http.get(
         Uri.parse(imageUrl),
       );
-      final isIOS = html.window.navigator.userAgent.contains('iPhone') ||
-          html.window.navigator.userAgent.contains('iPad');
-      if (isIOS) {
-        final base64data = base64Encode(r.bodyBytes);
-        final url = 'data:image/jpeg;base64,$base64data';
-        html.window.open(url, '_blank');
-      } else {
-        final data = r.bodyBytes;
-        final base64data = base64Encode(data);
 
-        final a =
-            html.AnchorElement(href: 'data:image/jpeg;base64,$base64data');
+      final data = r.bodyBytes;
+      final base64data = base64Encode(data);
 
-        a.download = 'download.jpg';
+      final a = html.AnchorElement(href: 'data:image/jpeg;base64,$base64data');
 
-        a.click();
-        a.remove();
-      }
+      a.download = 'download.jpg';
+
+      a.click();
+      a.remove();
     } catch (e) {
       print(e);
     }

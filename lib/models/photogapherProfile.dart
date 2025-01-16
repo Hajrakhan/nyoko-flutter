@@ -136,7 +136,6 @@ class PhotographerFullProfile {
     this.lastName,
     this.email,
     this.phone,
-    this.currency,
     this.languages,
     this.homeLocation,
     this.gender,
@@ -157,6 +156,8 @@ class PhotographerFullProfile {
     this.busyHours,
     this.totalReviewsAsUser,
     this.totalRatingAsUser,
+    this.maxPrice,
+    this.minPrice,
     this.reviewsAsUser,
   });
 
@@ -166,7 +167,6 @@ class PhotographerFullProfile {
   String? lastName;
   String? email;
   String? phone;
-  int? currency;
   String? languages;
   String? homeLocation;
   String? gender;
@@ -188,57 +188,64 @@ class PhotographerFullProfile {
   int? totalReviewsAsUser;
   double? totalRatingAsUser;
   List<Review>? reviewsAsUser;
+  String? minPrice;
+  String? maxPrice;
 
   factory PhotographerFullProfile.fromJson(String str) =>
       PhotographerFullProfile.fromMap(json.decode(str));
 
   String toJson() => json.encode(toMap());
 
-  factory PhotographerFullProfile.fromMap(Map<String, dynamic> json) => PhotographerFullProfile(
-      id: json["id"],
-      username: json["username"],
-      firstName: json["first_name"],
-      lastName: json["last_name"],
-      email: json["email"],
-      phone: json["phone"],
-      currency: json["currency"],
-      languages: json["languages"],
-      homeLocation: json["home_location"],
-      gender: json["gender"],
-      profilePhoto: json["profile_photo"],
-      coverPhoto: json["cover_photo"],
-      dateBirth: json["date_birth"] == null
-          ? null
-          : DateTime.parse(json["date_birth"]),
-      availability: json["availability"],
-      published: json["published"],
-      camera: json["camera"],
-      warning: json["warning"],
-      about: json["about"],
-      dataVerified: json["data_verified"],
-      bookingItems: json["booking_items"] == null
-          ? []
-          : List<BookingItem>.from(
-              json["booking_items"]!.map((x) => BookingItem.fromMap(x))),
-      portfolioImages: json["portfolio_images"] == null
-          ? []
-          : List<PortfolioImage>.from(
-              json["portfolio_images"]!.map((x) => PortfolioImage.fromMap(x))),
-      totalReviewsAsUser: json["total_reviews_as_user"] ?? 0,
-      totalRatingAsUser: json["total_rating_as_user"]?.toDouble() ?? 0.0,
-      reviewsAsUser: json["reviews_as_user"] == null
-          ? []
-          : List<Review>.from(
-              json["reviews_as_user"]!.map((x) => Review.fromMap(x))),
-      reviews: json["reviews"] == null
-          ? []
-          : List<Review>.from(json["reviews"]!.map((x) => Review.fromMap(x))),
-      totalReviews: json["total_reviews"],
-      totalRating: json["total_rating"]==null?0.0:json["total_rating"]?.toDouble(),
-      busyHours: json["busy_hours"] == null
-          ? []
-          : List<BusyHours>.from(
-              json["busy_hours"]!.map((x) => BusyHours.fromMap(x))));
+  factory PhotographerFullProfile.fromMap(Map<String, dynamic> json) =>
+      PhotographerFullProfile(
+          id: json["id"],
+          username: json["username"],
+          firstName: json["first_name"],
+          lastName: json["last_name"],
+          email: json["email"],
+          phone: json["phone"],
+          languages: json["languages"],
+          homeLocation: json["home_location"],
+          gender: json["gender"],
+          profilePhoto: json["profile_photo"],
+          coverPhoto: json["cover_photo"],
+          minPrice: json["minPrice"].toString(),
+          maxPrice: json["maxPrice"].toString(),
+          dateBirth: json["date_birth"] == null
+              ? null
+              : DateTime.parse(json["date_birth"]),
+          availability: json["availability"],
+          published: json["published"],
+          camera: json["camera"],
+          warning: json["warning"],
+          about: json["about"],
+          dataVerified: json["data_verified"],
+          bookingItems: json["booking_items"] == null
+              ? []
+              : List<BookingItem>.from(
+                  json["booking_items"]!.map((x) => BookingItem.fromMap(x))),
+          portfolioImages:
+              json["portfolio_images"] == null
+                  ? []
+                  : List<PortfolioImage>.from(json["portfolio_images"]!.map((x) =>
+                      PortfolioImage.fromMap(x))),
+          totalReviewsAsUser: json["total_reviews_as_user"] ?? 0,
+          totalRatingAsUser: json["total_rating_as_user"]?.toDouble() ?? 0.0,
+          reviewsAsUser: json["reviews_as_user"] == null
+              ? []
+              : List<Review>.from(
+                  json["reviews_as_user"]!.map((x) => Review.fromMap(x))),
+          reviews: json["reviews"] == null
+              ? []
+              : List<Review>.from(
+                  json["reviews"]!.map((x) => Review.fromMap(x))),
+          totalReviews: json["total_reviews"],
+          totalRating: json["total_rating"] == null
+              ? 0.0
+              : json["total_rating"]?.toDouble(),
+          busyHours: json["busy_hours"] == null
+              ? []
+              : List<BusyHours>.from(json["busy_hours"]!.map((x) => BusyHours.fromMap(x))));
 
   Map<String, dynamic> toMap() => {
         "id": id,
@@ -247,7 +254,6 @@ class PhotographerFullProfile {
         "last_name": lastName,
         "email": email,
         "phone": phone,
-        "currency": currency,
         "languages": languages,
         "home_location": homeLocation,
         "gender": gender,
