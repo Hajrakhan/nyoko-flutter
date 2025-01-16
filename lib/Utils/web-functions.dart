@@ -9,6 +9,8 @@ import 'dart:html' if (dart.library.io) 'package:nyoko/Utils/random.dart'
     as html;
 
 import 'package:http/http.dart' as http;
+import 'package:nyoko/Utils/web-functions.dart';
+import 'package:nyoko/Utils/web-functions.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'package:flutter_file_dialog/flutter_file_dialog.dart';
@@ -24,20 +26,7 @@ class WebFunctions {
     final scaffoldMessenger = ScaffoldMessenger.of(context);
 
     try {
-      final http.Response response = await http.get(Uri.parse(_url));
-
-      final dir = await getTemporaryDirectory();
-      var filename = '${dir.path}/image.png';
-
-      final file = File(filename);
-      await file.writeAsBytes(response.bodyBytes);
-
-      final params = SaveFileDialogParams(sourceFilePath: file.path);
-      final finalPath = await FlutterFileDialog.saveFile(params: params);
-
-      if (finalPath != null) {
-        message = 'Image saved to disk';
-      }
+      open(_url);
     } catch (e) {
       message = 'An error occurred while saving the image';
     }
@@ -47,16 +36,15 @@ class WebFunctions {
     }
   }
 
-  Future<void> websaveAndLaunchFile(String imageUrl, String fileName) async {
-    print('here I am');
+  downloadOneImageWeb(String imageUrl, context) async {
+    _saveImage(context, imageUrl);
   }
 
-  downloadOneImageWeb(String imageUrl, context) async {
+  downloadOneaaaImageWeb(String imageUrl, context) async {
     final isIOS = html.window.navigator.userAgent.contains('iPhone') ||
         html.window.navigator.userAgent.contains('iPad') ||
         html.window.navigator.userAgent.contains('android');
     if (isIOS) {
-      websaveAndLaunchFile(imageUrl, "download.jpg");
       _saveImage(context, imageUrl);
     } else {
       try {
