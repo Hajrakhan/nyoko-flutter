@@ -91,9 +91,7 @@ class Validators {
     if (value == null || value.isEmpty) {
       return 'Please add a price';
     }
-    if (double.tryParse(value) == null || double.tryParse(value)! <= 0) {
-      return 'Please enter a valid price';
-    }
+
     return null;
   }
 

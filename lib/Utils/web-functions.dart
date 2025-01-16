@@ -18,7 +18,6 @@ class WebFunctions {
   Future<void> saveImageFromViewphotos(BuildContext context, _url) async {
     String? message;
     final scaffoldMessenger = ScaffoldMessenger.of(context);
-
     try {
       open(_url);
     } catch (e) {
