@@ -32,7 +32,7 @@ class LayoutScaffold1 extends StatelessWidget {
   Color selectedColor = ColorConsts.kHeadingsAndLogosColor;
 
   void _goOtherTab(BuildContext context, int index) {
-    if (index == bottombarController.selectedIndex.value) return;
+    // if (index == bottombarController.selectedIndex.value) return;
     GoRouter router = GoRouter.of(context);
     String location = getItem()[index].initialLocation;
 
