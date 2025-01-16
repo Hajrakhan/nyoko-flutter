@@ -1,5 +1,7 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:js' if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
+import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:dio/dio.dart';
@@ -8,10 +10,41 @@ import 'dart:html' if (dart.library.io) 'package:nyoko/Utils/random.dart'
     as html;
 
 import 'package:http/http.dart' as http;
+import 'package:path_provider/path_provider.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class WebFunctions {
   open(String url) {
     js.context.callMethod('open', [url]);
+  }
+
+  Future<void> downloadOneImageAndroid(String imageUrl) async {
+    try {
+      // Request permission to write to storage
+      if (await Permission.storage.request().isGranted) {
+        final http.Response response = await http.get(Uri.parse(imageUrl));
+
+        if (response.statusCode == 200) {
+          final Uint8List data = response.bodyBytes;
+
+          // Get the directory to save the file
+          final directory = await getExternalStorageDirectory();
+          final path = '${directory?.path}/download.jpg';
+
+          // Save the image
+          final file = File(path);
+          await file.writeAsBytes(data);
+
+          print('Image saved to: $path');
+        } else {
+          print('Failed to download image: ${response.statusCode}');
+        }
+      } else {
+        print('Permission denied');
+      }
+    } catch (e) {
+      print('Error downloading image: $e');
+    }
   }
 
   downloadOneImageWeb(String imageUrl) async {

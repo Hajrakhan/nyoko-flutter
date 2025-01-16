@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -193,13 +195,15 @@ class ViewPhotosScreen extends StatelessWidget {
                 top: 0,
                 child: GestureDetector(
                     onTap: () {
-                      kIsWeb
-                          ? functions.WebFunctions().downloadOneImageWeb(
-                              photovaultController.files[index],
-                            )
-                          : photovaultController.downloadOneImage(
-                              photovaultController.files[index],
-                            );
+                      if (Platform.isIOS || Platform.isAndroid) {
+                        photovaultController.downloadOneImage(
+                          photovaultController.files[index],
+                        );
+                      } else {
+                        functions.WebFunctions().downloadOneImageWeb(
+                          photovaultController.files[index],
+                        );
+                      }
                     },
                     child: Padding(
                       padding: EdgeInsets.all(7),
