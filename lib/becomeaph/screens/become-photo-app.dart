@@ -554,62 +554,6 @@ class _BecomePhotographerScreenState
                               onTap: () async {
                                 becomephotographerController
                                     .uploadPortfolioPdf(context);
-
-                                // bool? temp = await checkForPermissions(context);
-                                // if (temp == true) {
-                                //   FilePickerResult? result =
-                                //       await FilePicker.platform.pickFiles(
-                                //           // type: FileType.custom
-
-                                //           // allowedExtensions: [
-                                //           //   'pdf',
-                                //           // ],
-                                //           );
-                                //   if (result != null) {
-                                //     if (kIsWeb) {
-                                //       if (filePath.endsWith('.pdf')) {
-                                //         Uint8List imageBytes =
-                                //             result.files.single.bytes!;
-
-                                //         int status1 =
-                                //             await Profile.updatePortfolioWeb(
-                                //                 imageBytes);
-                                //         if (status1 == 200) {
-                                //           EasyLoading.dismiss();
-                                //           EasyLoading.showSuccess("Uploaded");
-                                //           profileController
-                                //               .profile.value.pdfAttached = true;
-
-                                //           portfolio =
-                                //               File(result.files.single.name);
-                                //         } else {
-                                //           showSnackBar(
-                                //               "Please select a valid PDF file.",
-                                //               false,
-                                //               context);
-                                //         }
-                                //       }
-                                //     } else {
-                                //       String filePath =
-                                //           result.files.single.path!;
-
-                                //       EasyLoading.show(status: "uploading");
-
-                                //       String status = await ProfileController()
-                                //           .uplaodPortfolioPdf(filePath!);
-                                //       EasyLoading.dismiss();
-                                //       EasyLoading.showSuccess("Uploaded");
-
-                                //       if (status == "success") {
-                                //         portfolio =
-                                //             File(result.files.single.path!);
-                                //         setState(() {
-                                //           portfolioattached = true;
-                                //         });
-                                //       }
-                                //     }
-                                //   }
-                                // }
                               },
                               child: Container(
                                 width: MediaQuery.of(context).size.width * 0.9,

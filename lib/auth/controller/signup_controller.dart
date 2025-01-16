@@ -170,7 +170,11 @@ class SignupController extends GetxController {
           if (value.statusCode == 200)
             {
               if (!fromSignup)
-                {isError.value = false, error.value = MessageText.otpSent}
+                {isError.value = false, error.value = MessageText.otpSent},
+              Future.delayed(const Duration(seconds: 2), () {
+                error.value = "";
+                isError.value = false;
+              })
             }
           else
             {isError.value = true, error.value = value.body}
