@@ -907,10 +907,9 @@ class PhotographerScreenApp extends StatelessWidget {
                           bottombarController.onUpdated(0);
                           if (AuthController().isVerifiedPhotographer) {
                             GoRouter.of(context)
-                                .push('/${AppRoutes.dashbaordScreen}');
+                                .go('/${AppRoutes.dashbaordScreen}');
                           } else {
-                            GoRouter.of(context)
-                                .push('/${AppRoutes.homeScreen}');
+                            GoRouter.of(context).go('/${AppRoutes.homeScreen}');
                           }
                           showSnackBar(
                               "The user has been blocked", true, context);

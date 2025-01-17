@@ -462,8 +462,4 @@ class PackagesController extends GetxController {
   }
 
   String name(index) => packages[index].bookingItem!.name!;
-  //  image(index) => packages[index].bookingItem!.photographerId!;
-  // String name(index) => packages[index].bookingItem!.name!;
-  // String name(index) => packages[index].bookingItem!.name!;
-  // String name(index) => packages[index].bookingItem!.name!;
 }
