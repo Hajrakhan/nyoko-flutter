@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider_plus/carousel_slider_plus.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -10,13 +11,17 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:nyoko/backend/search.dart';
+import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
+import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
 import 'package:nyoko/packages/screens/package-detail/portfolio-view-mobile.dart';
-import 'package:nyoko/packages/screens/portfolio-view-screen.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+
+import '../../../bookings/create-booking/screens/create-booking-screen.dart';
 
 class PackageDetailMobile extends StatelessWidget {
   PackageDetailMobile({
@@ -24,6 +29,7 @@ class PackageDetailMobile extends StatelessWidget {
     super.key,
   });
   int packageId;
+  PhotographerFullProfile photographerProfile = PhotographerFullProfile();
 
   PackagesController packagesController = Get.find();
   final controller = PageController(viewportFraction: 0.8, keepPage: true);
@@ -201,7 +207,7 @@ class PackageDetailMobile extends StatelessWidget {
                                     maxLines: 2, style: WebStyles.h6Bold())),
                             Container(
                                 alignment: Alignment.centerRight,
-                                width: MediaQuery.of(context).size.width * 0.4,
+                                width: MediaQuery.of(context).size.width * 0.55,
                                 child: Chip(
                                   padding: EdgeInsets.zero,
                                   shape: const RoundedRectangleBorder(
@@ -209,25 +215,93 @@ class PackageDetailMobile extends StatelessWidget {
                                           Radius.circular(AlignmentConstants
                                               .borderRadius))),
                                   backgroundColor: ColorConsts.other,
-                                  label: Flexible(
-                                    child: Text(
-                                      packagesController.selectedPackage.value!
-                                              .location![0].address ??
-                                          "",
-                                      maxLines: 4,
-                                      style: const TextStyle(
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.w400,
-                                          color: ColorConsts
-                                              .kHeadingsAndLogosColor),
-                                    ),
+                                  label: Text(
+                                    packagesController.selectedPackage.value!
+                                            .location![0].address ??
+                                        "",
+                                    maxLines: 4,
+                                    style: const TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w400,
+                                        color:
+                                            ColorConsts.kHeadingsAndLogosColor),
                                   ),
                                 )),
                           ],
                         ),
                       ),
-                      const SizedBox(
+                      SizedBox(
                         height: 20,
+                      ),
+                      if (!ProfileController().isMe(packagesController
+                          .selectedPackage
+                          .value
+                          .bookingItem!
+                          .photographerId!
+                          .id))
+                        FutureBuilder(
+                            future: SearchData().getPhotographerProfileById(
+                                packagesController.selectedPackage.value
+                                    .bookingItem!.photographerId!.id!),
+                            builder: (context, snapshot1) {
+                              return Container(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 20),
+                                width: MediaQuery.of(context).size.width,
+                                child: TextButton(
+                                  onPressed: () {
+                                    // FirebaseAnalytics.instance.logEvent(
+                                    //     name: 'RequestBooking',
+                                    //     parameters: {'photographerId': snapshot.id ?? 0});
+                                    Get.delete<CreateBookingController>();
+                                    CreateBookingController
+                                        createBookingControlelr =
+                                        Get.put(CreateBookingController());
+
+                                    createBookingControlelr.selectedPkg!.value =
+                                        snapshot1.data!.bookingItems!
+                                            .where((element) =>
+                                                element.id ==
+                                                packagesController
+                                                    .selectedPackage
+                                                    .value
+                                                    .bookingItem!
+                                                    .id)
+                                            .first;
+
+                                    Navigator.of(context).push(
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                CreateBookingScreen(
+                                                    profile: snapshot1.data!)));
+                                  },
+                                  style: ButtonStyle(
+                                    backgroundColor: WidgetStateProperty.all(
+                                        ColorConsts.kHeadingsAndLogosColor),
+                                    shape: WidgetStateProperty.all<
+                                        RoundedRectangleBorder>(
+                                      RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(7),
+                                      ),
+                                    ),
+                                    padding: WidgetStateProperty.all(
+                                      const EdgeInsets.symmetric(
+                                          vertical: 13, horizontal: 40),
+                                    ),
+                                  ),
+                                  child: const Text(
+                                    'Request a Booking',
+                                    style: TextStyle(
+                                      color: Colors.black,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+                                ),
+                              );
+                            }),
+                      SizedBox(
+                        height: 30,
                       ),
                       AlignmentConstants().bottomPaddingConst(context)
                     ],

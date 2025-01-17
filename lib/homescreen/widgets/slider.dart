@@ -80,6 +80,7 @@ class _ImagesSliderState extends State<ImagesSlider> {
                       child: CachedNetworkImage(
                         imageUrl: i.file!,
                         useOldImageOnUrlChange: true,
+                        width: MediaQuery.of(context).size.width * 0.98,
                         fit: BoxFit.fitHeight,
                         placeholder: (context, url) => Center(
                           child: Shimmer.fromColors(

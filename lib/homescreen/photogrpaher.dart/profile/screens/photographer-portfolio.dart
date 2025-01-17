@@ -18,10 +18,9 @@ class PhotographerPortfolioMobile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: Colors.yellow,
         appBar: AppBar(),
         body: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+          padding: EdgeInsets.all(10),
           child: MasonryGridView.builder(
             gridDelegate: const SliverSimpleGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2, // Number of columns
