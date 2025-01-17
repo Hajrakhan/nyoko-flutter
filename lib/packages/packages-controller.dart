@@ -111,6 +111,7 @@ class PackagesController extends GetxController {
     priceController.value.text = "";
     selectedImagePath.value = "";
     localportfolioIds.value = [];
+    localImagesFromGallery.value = [];
     durationController.value.text = "";
     photoController.value.text = "";
     descriptionController.value.text = "";
