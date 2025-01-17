@@ -46,8 +46,7 @@ class DashboardScreenApp extends StatelessWidget {
                           children: [
                             DashboardReusedWidgets().pendinReqBarDesktop(
                                 context,
-                                photoshootController.pendingBookings.length
-                                    .toString(),
+                                photoshootController.pendingBookings.length,
                                 false),
                             ListView.builder(
                               shrinkWrap: true,
