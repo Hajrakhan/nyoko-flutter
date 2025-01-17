@@ -165,9 +165,9 @@ class _MapScreenState extends State<MapScreen> {
                               });
                             }
                             //location changed programatically
-                            else {
-                              widget.isMapDragged = true;
-                            }
+                          } else {
+                            print('map dreagged enabled');
+                            widget.isMapDragged = true;
                           }
                         },
                         onMapCreated: (GoogleMapController controller) {
