@@ -95,10 +95,10 @@ class BecomePhotographerController extends GetxController {
         }
       }
     } catch (e) {
+      EasyLoading.dismiss();
+
       showSnackBar("There was an error uploading PDF file. Please try again",
           false, context);
-
-      EasyLoading.dismiss();
     }
   }
 
