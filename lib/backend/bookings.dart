@@ -345,7 +345,7 @@ class Bookings {
             isauthenticated: true);
       }
 
-      if (response.statusCode == 201) {
+      if (response.statusCode == 200) {
         return response.statusCode;
       } else {
         String responseBody = await response.stream.bytesToString();

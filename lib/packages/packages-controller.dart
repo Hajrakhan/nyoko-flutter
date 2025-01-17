@@ -125,6 +125,7 @@ class PackagesController extends GetxController {
   }
 
   initializeEditPackage() async {
+    await portfolioController.getPortfolioBe();
     imagesFromGallery.value = [];
     for (var element in selectedPackage.value.bookingItem!.portfolioImages!) {
       if (portfolioController.portfolio.any((e) => e.id == element.id)) {
@@ -191,8 +192,8 @@ class PackagesController extends GetxController {
     try {
       if (selectedImagePath.value == "") {
         throw Exception("Please select a cover image");
-      } else if (portfolioIds.isEmpty) {
-        throw Exception("Please attach portfolio images");
+      } else if (portfolioIds.length < 4) {
+        throw Exception("Please attach at least 4 portfolio images");
       } else if (selectedCategory == null) {
         throw Exception("Please select a category");
       } else if (locationIds.value == -1) {
