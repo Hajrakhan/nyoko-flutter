@@ -46,16 +46,13 @@ class ImageTile extends StatelessWidget {
       final fileMessage = message.fileMessage;
 
       return Container(
-        margin: const EdgeInsets.symmetric(vertical: 10),
+        margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisAlignment:
               isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
           children: [
-            if (!isMe &&
-                userId?.profilePhoto != null &&
-                userId!.profilePhoto!.isNotEmpty)
-              showProfileImage(userId.profilePhoto),
+            if (!isMe) showProfileImage(userId!.profilePhoto),
             const SizedBox(width: 10),
             if (type == "Photo" && fileMessage?.file != null)
               showImageShared(fileMessage!.file!, context),
@@ -63,10 +60,7 @@ class ImageTile extends StatelessWidget {
             if (type == "File" && fileMessage?.file != null)
               showFileShared(context, fileMessage!.file!),
             const SizedBox(width: 10),
-            if (isMe &&
-                userId?.profilePhoto != null &&
-                userId!.profilePhoto!.isNotEmpty)
-              showProfileImage(userId.profilePhoto),
+            if (isMe) showProfileImage(userId!.profilePhoto),
           ],
         ),
       );

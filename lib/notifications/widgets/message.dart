@@ -1,7 +1,7 @@
-
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
+import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 
 class MessageTile extends StatelessWidget {
   final String message;
@@ -109,10 +109,12 @@ class MessageTile extends StatelessWidget {
   }
 }
 
-Widget showProfileImage(profileImageUrl) => Container(
-      decoration: const BoxDecoration(
-        shape: BoxShape.circle,
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: imageLoader(profileImageUrl, height: 20, width: 20),
-    );
+Widget showProfileImage(String? profileImageUrl) => profileImageUrl == null
+    ? defaultUserIcon(size: 10)
+    : Container(
+        decoration: const BoxDecoration(
+          shape: BoxShape.circle,
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: imageLoader(profileImageUrl, height: 20, width: 20),
+      );
