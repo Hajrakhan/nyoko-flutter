@@ -48,6 +48,7 @@ class PackagesController extends GetxController {
   RxList portfolioIds = [].obs;
   RxList localportfolioIds = [].obs;
   RxList<PortfolioModel> imagesFromGallery = <PortfolioModel>[].obs;
+  RxList<PortfolioModel> localImagesFromGallery = <PortfolioModel>[].obs;
 
   Rx<FindAutocompletePredictionsResponse> predictions =
       const FindAutocompletePredictionsResponse([]).obs;
@@ -157,6 +158,7 @@ class PackagesController extends GetxController {
     selectedImagePath.value =
         selectedPackage.value.bookingItem?.coverImage ?? "";
     localportfolioIds.value = [...portfolioIds];
+    localImagesFromGallery.value = [...imagesFromGallery];
 
     await getAllCatagories();
     selectedCategory = catagories
@@ -447,7 +449,7 @@ class PackagesController extends GetxController {
                 Bookings().addPackageImages(value[i]).then((value) => {
                       EasyLoading.dismiss(),
                       EasyLoading.showSuccess("Uploaded"),
-                      imagesFromGallery.add(value),
+                      localImagesFromGallery.add(value),
                       localportfolioIds.add(value.id)
                     });
               }

@@ -37,7 +37,8 @@ class _PortfolioElementState extends State<PackagesPortfolioElement> {
       onTap: () => {
         setState(() {
           if (widget.uploadFromGallery) {
-            packagesController.imagesFromGallery.removeAt(widget.index);
+            packagesController.localImagesFromGallery.removeAt(widget.index);
+
             packagesController.localportfolioIds.remove(widget.id);
           } else {
             if (packagesController.localportfolioIds.contains(widget.id)) {
