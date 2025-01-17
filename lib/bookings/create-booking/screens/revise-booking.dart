@@ -815,7 +815,7 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
               ],
             ),
           ),
-
+          AlignmentConstants().bottomPaddingConst(context),
           const SizedBox(height: 40),
         ],
       ));

@@ -260,7 +260,7 @@ class _BecomePhotographerScreenState
                 profileController.isLoading.value == true
                     ? loadin()
                     : getFields(
-                        "Verify Your Identity",
+                        "Verify your Identity",
                         profileController.profile.value.idCard != null ||
                                 becomephotographerController.nationalId.value !=
                                     ""

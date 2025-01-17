@@ -263,102 +263,101 @@ class CreateBookingController extends GetxController {
 
   revise(context, bookingid, chatId, isWeb) async {
     //check if the package is selected
-    if (selectedPkg == null) {
-      isError.value = true;
-      error.value = 'Please select a package';
-      return;
-    } else if (location.value == "") {
-      isError.value = true;
-      error.value = 'Please select a location';
-      return;
-      // ignore: unnecessary_null_comparison
-    } else if (descriptionController.value.text == "") {
-      isError.value = true;
-      error.value = "Please add a description";
-    } else {
-      isError.value = false;
-      error.value = "";
-      //   //make the booking request
-      EasyLoading.show(status: 'Please wait...');
-      BookingModel model = BookingModel(
-          startDate: DateTime(
-              startDateTime.value.year,
-              startDateTime.value.month,
-              startDateTime.value.day,
-              startDateTime.value.hour),
-          endDate: DateTime(endDateTime.value.year, endDateTime.value.month,
-              endDateTime.value.day, endDateTime.value.hour),
-          bookingLocation: location.value,
-          bookingItemId: BookingItemBookingModel(
-            id: selectedPkg!.value.id,
-          ),
-          about: descriptionController.value.text,
-          priceindigit:
-              '${currency.value} ${(startDateTime.value.difference(endDateTime.value).inHours * double.parse(selectedPkg!.value.priceindigits ?? '0.0')).abs().round()}',
-          price:
-              '${(startDateTime.value.difference(endDateTime.value).inHours * double.parse(selectedPkg!.value.priceindigits ?? '0.0')).abs().round()}',
-          lat: myLocation.value.latitude.toString(),
-          lng: myLocation.value.longitude.toString(),
-          booking_id: bookingid);
-      if (!AuthController().isVerifiedPhotographer) {
-        int status = await Bookings().revisePackage(model.toMap());
-
-        EasyLoading.dismiss();
-
-        if (status == 200) {
-          FirebaseAnalytics.instance
-              .logEvent(name: 'booking_request_sent', parameters: {
-            'package_id': selectedPkg!.value.id ?? 0,
-            'location': location.value,
-          });
-          ScreenArguments args = ScreenArguments(
-              title: 'Booking Request Revised',
-              message:
-                  'Your booking request has been revised successfully. We will notify you once the photgrapher responds to your request.',
-              message2: MessageText.requestSentMessage2,
-              button: MessageText.requestSentButton,
-              onPressed: () {
-                BottombarController bottombarController = Get.find();
-                Navigator.pop(context);
-                Navigator.pop(context);
-
-                Navigator.pop(context);
-
-                bottombarController.onUpdated(1);
-              });
-          PhotoshootController photoshootController = Get.find();
-
-          photoshootController.getBookingsBe();
-
-          if (isWeb) {
-            photoshootController.getBookingsBe();
-            args.onPressed = () {
-              SettingController settingController = Get.find();
-              settingController.isSelected.value = 1;
-              photoshootController.selectedIndex.value = 0;
-              GoRouter.of(context).pop();
-              GoRouter.of(context).pop();
-              GoRouter.of(context).pop();
-            };
-            WebReusedWidgets().successMessageBox(context, args);
-          } else {
-            Navigator.of(context).push(MaterialPageRoute(
-                builder: (context) => SuccessMessageScreen(args: args)));
-          }
-
-          // ignore: use_build_context_synchronously
-        } else {
-          isError.value = true;
-          error.value = "This Slot is not available";
-          // EasyLoading.showError('Booking request failed');
-        }
+    try {
+      if (selectedPkg == null) {
+        isError.value = true;
+        error.value = 'Please select a package';
+        return;
+      } else if (location.value == "") {
+        isError.value = true;
+        error.value = 'Please select a location';
+        return;
+        // ignore: unnecessary_null_comparison
+      } else if (descriptionController.value.text == "") {
+        isError.value = true;
+        error.value = "Please add a description";
       } else {
-        await requestARevision(
-          context,
-          model,
-          chatId,
-        );
+        isError.value = false;
+        error.value = "";
+        //   //make the booking request
+        EasyLoading.show(status: 'Please wait...');
+        BookingModel model = BookingModel(
+            startDate: DateTime(
+                startDateTime.value.year,
+                startDateTime.value.month,
+                startDateTime.value.day,
+                startDateTime.value.hour),
+            endDate: DateTime(endDateTime.value.year, endDateTime.value.month,
+                endDateTime.value.day, endDateTime.value.hour),
+            bookingLocation: location.value,
+            bookingItemId: BookingItemBookingModel(
+              id: selectedPkg!.value.id,
+            ),
+            about: descriptionController.value.text,
+            priceindigit:
+                '${currency.value} ${(startDateTime.value.difference(endDateTime.value).inHours * double.parse(selectedPkg!.value.priceindigits ?? '0.0')).abs().round()}',
+            price:
+                '${(startDateTime.value.difference(endDateTime.value).inHours * double.parse(selectedPkg!.value.priceindigits ?? '0.0')).abs().round()}',
+            lat: myLocation.value.latitude.toString(),
+            lng: myLocation.value.longitude.toString(),
+            booking_id: bookingid);
+        if (!AuthController().isVerifiedPhotographer) {
+          int status = await Bookings().revisePackage(model.toMap());
+
+          EasyLoading.dismiss();
+
+          if (status == 200) {
+            FirebaseAnalytics.instance
+                .logEvent(name: 'booking_request_sent', parameters: {
+              'package_id': selectedPkg!.value.id ?? 0,
+              'location': location.value,
+            });
+            ScreenArguments args = ScreenArguments(
+                title: 'Booking Request Revised',
+                message:
+                    'Your booking request has been revised successfully. We will notify you once the photgrapher responds to your request.',
+                message2: MessageText.requestSentMessage2,
+                button: MessageText.requestSentButton,
+                onPressed: () {
+                  BottombarController bottombarController = Get.find();
+                  Navigator.pop(context);
+                  Navigator.pop(context);
+
+                  Navigator.pop(context);
+
+                  bottombarController.onUpdated(1);
+                });
+            PhotoshootController photoshootController = Get.find();
+
+            if (isWeb) {
+              photoshootController.getBookingsBe();
+              args.onPressed = () {
+                SettingController settingController = Get.find();
+                settingController.isSelected.value = 1;
+                photoshootController.selectedIndex.value = 0;
+                GoRouter.of(context).pop();
+                GoRouter.of(context).pop();
+                GoRouter.of(context).pop();
+              };
+              WebReusedWidgets().successMessageBox(context, args);
+            } else {
+              Navigator.of(context).push(MaterialPageRoute(
+                  builder: (context) => SuccessMessageScreen(args: args)));
+            }
+          } else {
+            isError.value = true;
+            error.value = "This Slot is not available";
+          }
+        } else {
+          await requestARevision(
+            context,
+            model,
+            chatId,
+          );
+        }
       }
+    } catch (e) {
+      EasyLoading.dismiss();
     }
   }
 

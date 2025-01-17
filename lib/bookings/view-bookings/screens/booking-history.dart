@@ -221,6 +221,7 @@ class BookingHistory extends StatelessWidget {
                           },
                         )),
             ),
+            AlignmentConstants().bottomPaddingConst(context)
           ],
         ),
       ),

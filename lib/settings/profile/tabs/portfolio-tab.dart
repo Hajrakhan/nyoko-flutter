@@ -93,11 +93,11 @@ class PotfolioWidget extends StatelessWidget {
 
               return GestureDetector(
                 onTap: () {
-                  showImages(context, index);
                   if (isWeb!) {
+                    showImages(context, index);
                   } else {
                     Navigator.of(context).push(MaterialPageRoute(
-                        builder: (context) => PackagePortfolioImageView(
+                        builder: (context) => PortfolioImageView(
                               currentIndex: index - 1,
                             )));
                   }
@@ -199,8 +199,8 @@ showImages(context, currentIndex) {
   );
 }
 
-class PackagePortfolioImageView extends StatelessWidget {
-  PackagePortfolioImageView({super.key, this.currentIndex});
+class PortfolioImageView extends StatelessWidget {
+  PortfolioImageView({super.key, this.currentIndex});
   PageController pageController = PageController();
 
   int? currentIndex;
@@ -208,7 +208,6 @@ class PackagePortfolioImageView extends StatelessWidget {
   Widget build(BuildContext context) {
     PageController pageController = PageController(initialPage: currentIndex!);
 
-    print("currentIndex is $currentIndex");
     PortfolioController portfolioController = Get.find();
     return Scaffold(
       appBar: AppBar(),
@@ -223,7 +222,6 @@ class PackagePortfolioImageView extends StatelessWidget {
                 controller: pageController,
                 itemCount: portfolioController.portfolio.length,
                 onPageChanged: (index) {
-                  print('index is $index');
                   currentIndex = index;
                 },
                 itemBuilder: (context, index) {
