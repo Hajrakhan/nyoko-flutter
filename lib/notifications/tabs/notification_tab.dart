@@ -164,8 +164,13 @@ class NotificationTab extends StatelessWidget {
         ),
         Obx(() => notificationController.isLoading.value == true
             ? Expanded(child: lazyLoading(false))
-            : notificationController.notifications.isNotEmpty
-                ? Expanded(
+            // : Text(notificationController.isLoading.value.toString()),
+            : notificationController.notifications.isEmpty
+                ? nothingFound(
+                    'You don\'t have any new notifications yet, but when you do, you\'ll see them here.',
+                    false,
+                    context)
+                : Expanded(
                     flex: 1,
                     child: ListView.builder(
                       padding: EdgeInsets.zero,
@@ -189,11 +194,7 @@ class NotificationTab extends StatelessWidget {
                         }, false);
                       },
                     ),
-                  )
-                : nothingFound(
-                    'You don\'t have any new notifications yet, but when you do, you\'ll see them here.',
-                    false,
-                    context)),
+                  )),
       ],
     );
   }

@@ -24,57 +24,61 @@ class BookingDetailApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     BookingDetailController bookingDetailController = Get.find();
-    return Scaffold(
-        resizeToAvoidBottomInset: kIsWeb ? false : true,
-        appBar: getAppBar(context),
-        body: SingleChildScrollView(
-          child: Container(
-            width: MediaQuery.of(context).size.width,
-            margin: const EdgeInsets.only(
-              left: AlignmentConstants.horizontalPadding,
-              right: AlignmentConstants.horizontalPadding,
-            ),
-            child: Obx(() => bookingDetailController.isLoading.value == true
-                ? const SizedBox()
-                : bookingDetailController.selectedBooking == null
-                    ? notFound(context)
-                    : Column(
-                        children: [
-                          Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
+    return Obx(() => Scaffold(
+          resizeToAvoidBottomInset: kIsWeb ? false : true,
+          appBar: getAppBar(context),
+          body: SingleChildScrollView(
+            child: Container(
+                width: MediaQuery.of(context).size.width,
+                margin: const EdgeInsets.only(
+                  left: AlignmentConstants.horizontalPadding,
+                  right: AlignmentConstants.horizontalPadding,
+                ),
+                child: bookingDetailController.isLoading.value == true
+                    ? const SizedBox()
+                    : bookingDetailController.selectedBooking == null
+                        ? notFound(context)
+                        : Column(
                             children: [
-                              BookingDetailWidgets.errorCard(),
-                              BookingDetailWidgets().topCard(
-                                isWeb: false,
-                                context: context,
+                              Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  BookingDetailWidgets.errorCard(),
+                                  BookingDetailWidgets().topCard(
+                                    isWeb: false,
+                                    context: context,
+                                  ),
+                                  BookingDetailWidgets.dateTimeDurationCard(
+                                      context,
+                                      false,
+                                      MediaQuery.of(context).size.width),
+                                  BookingDetailCommonWidgets.dividerLine(),
+                                  BookingDetailWidgets.locationWidget(
+                                      context, false),
+                                  BookingDetailCommonWidgets.dividerLine(),
+                                  BookingDetailWidgets.description(
+                                      false, context),
+                                  BookingDetailCommonWidgets.dividerLine(),
+                                  BookingDetailWidgets.paymentMethod(
+                                      false, context),
+                                  BookingDetailCommonWidgets.dividerLine(),
+                                  BookingDetailWidgets.statusCard(),
+                                  BookingDetailWidgets.actionsWidget(
+                                      context: context, isWeb: false),
+                                  BookingDetailWidgets.reviewWidget()!,
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 40),
+                                    child: Dispute(
+                                      isWeb: false,
+                                    ),
+                                  ),
+                                  AlignmentConstants()
+                                      .bottomPaddingConst(context)
+                                ],
                               ),
-                              BookingDetailWidgets.dateTimeDurationCard(context,
-                                  false, MediaQuery.of(context).size.width),
-                              BookingDetailCommonWidgets.dividerLine(),
-                              BookingDetailWidgets.locationWidget(
-                                  context, false),
-                              BookingDetailCommonWidgets.dividerLine(),
-                              BookingDetailWidgets.description(false, context),
-                              BookingDetailCommonWidgets.dividerLine(),
-                              BookingDetailWidgets.paymentMethod(
-                                  false, context),
-                              BookingDetailCommonWidgets.dividerLine(),
-                              BookingDetailWidgets.statusCard(),
-                              BookingDetailWidgets.actionsWidget(
-                                  context: context, isWeb: false),
-                              BookingDetailWidgets.reviewWidget()!,
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 40),
-                                child: Dispute(
-                                  isWeb: false,
-                                ),
-                              ),
-                              AlignmentConstants().bottomPaddingConst(context)
                             ],
-                          ),
-                        ],
-                      )),
+                          )),
           ),
         ));
   }
@@ -120,12 +124,12 @@ class BookingDetailApp extends StatelessWidget {
             Container(
               padding: const EdgeInsets.only(right: 20, top: 10, bottom: 10),
               child: InkWell(
-                  onTap: () {
+                  onTap: () async {
                     PhotoshootController photoshootController =
                         Get.put(PhotoshootController());
 
                     photoshootController.discardedBookings.value = [];
-                    photoshootController.setDiscardedBookings(
+                    await photoshootController.setDiscardedBookings(
                         bookingDetailController
                             .selectedBooking!.value.revisedForm);
                     final currentPath = GoRouter.of(context)
