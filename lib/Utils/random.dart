@@ -11,6 +11,7 @@ class WebFunctions {
 
   Future<void> downloadOnePDFWeb(String pdfUrl) async {}
   void addSafariFocusOutListener() {}
+  Future<void> saveImageFromViewphotos(context, _url) async {}
 }
 
 class FocusOutDetector {

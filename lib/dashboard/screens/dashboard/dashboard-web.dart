@@ -81,8 +81,7 @@ class _DashboardWebScreenState extends State<DashboardWebScreen> {
                                           .pendinReqBarDesktop(
                                               context,
                                               photoshootController
-                                                  .pendingBookings.length
-                                                  .toString(),
+                                                  .pendingBookings.length,
                                               true),
                                       const SizedBox(
                                         height: 20,

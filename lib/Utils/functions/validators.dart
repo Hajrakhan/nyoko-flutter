@@ -67,21 +67,21 @@ class Validators {
   }
 
   static String? questionValidation(value) {
-    if (value.isEmpty) {
+    if (value.trim().isEmpty) {
       return 'Please add your question';
     }
     return null;
   }
 
   static String? titleValidation(value) {
-    if (value.isEmpty) {
+    if (value.trim().isEmpty) {
       return 'Please add a title';
     }
     return null;
   }
 
   static String? descriptionValidation(value) {
-    if (value.isEmpty) {
+    if (value.trim().isEmpty) {
       return 'Please add a description';
     }
     return null;
@@ -91,9 +91,7 @@ class Validators {
     if (value == null || value.isEmpty) {
       return 'Please add a price';
     }
-    if (double.tryParse(value) == null || double.tryParse(value)! <= 0) {
-      return 'Please enter a valid price';
-    }
+
     return null;
   }
 

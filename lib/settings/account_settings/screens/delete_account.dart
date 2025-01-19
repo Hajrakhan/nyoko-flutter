@@ -458,6 +458,9 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                   )
                 ],
               ),
+              SizedBox(
+                height: 30,
+              ),
               AlignmentConstants().bottomPaddingConst(context)
             ],
           ),

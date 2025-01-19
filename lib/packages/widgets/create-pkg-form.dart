@@ -164,16 +164,15 @@ class CreatePkgForm extends StatelessWidget {
                         ),
                         Padding(
                             padding: const EdgeInsets.only(right: 20),
-                            child:
-                                packagesController.portfolioIds.value.isNotEmpty
-                                    ? const Icon(
-                                        Icons.done,
-                                        color: ColorConsts.kAcceptButtonColor,
-                                      )
-                                    : const Icon(
-                                        Icons.link,
-                                        color: ColorConsts.kBodyTextColor,
-                                      ))
+                            child: packagesController.portfolioIds.length >= 4
+                                ? const Icon(
+                                    Icons.done,
+                                    color: ColorConsts.kAcceptButtonColor,
+                                  )
+                                : const Icon(
+                                    Icons.link,
+                                    color: ColorConsts.kBodyTextColor,
+                                  ))
                       ],
                     ),
                   )),

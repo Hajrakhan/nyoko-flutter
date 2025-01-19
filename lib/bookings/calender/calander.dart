@@ -114,7 +114,8 @@ class _CalenderScreenState extends State<CalenderScreen> {
               const SizedBox(height: 10),
               calender(),
               const SizedBox(height: 20),
-              bookingsSection(false)
+              bookingsSection(false),
+              AlignmentConstants().bottomPaddingConst(context)
             ],
           ),
         ),

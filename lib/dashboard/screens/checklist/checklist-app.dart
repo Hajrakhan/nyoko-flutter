@@ -245,7 +245,7 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
 
                     InkWell(
                         onTap: () async {},
-                        child: getFields("Verify Your Identity", true)),
+                        child: getFields("Verify your Identity", true)),
 
                     const SizedBox(
                       height: 30,

@@ -8,7 +8,6 @@ import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/packages/widgets/packagedetail.dart';
 import 'package:shimmer/shimmer.dart';
 
 class PackagesSliderWeb extends StatefulWidget {

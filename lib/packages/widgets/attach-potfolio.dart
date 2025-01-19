@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/notifications/widgets/nothing-found.dart';
 import 'package:nyoko/packages/packages-controller.dart';
@@ -18,6 +17,11 @@ attachPortfolio(
   if (packagesController.portfolioIds.isNotEmpty) {
     packagesController.localportfolioIds.value = [
       ...packagesController.portfolioIds
+    ];
+  }
+  if (packagesController.imagesFromGallery.isNotEmpty) {
+    packagesController.localImagesFromGallery.value = [
+      ...packagesController.imagesFromGallery
     ];
   }
   final yourScrollController = ScrollController();
@@ -76,7 +80,7 @@ attachPortfolioWidget(context, isWeb) {
                   InkWell(
                       onTap: () {
                         packagesController.localportfolioIds.clear();
-                        packagesController.imagesFromGallery.clear();
+                        packagesController.localImagesFromGallery.clear();
                         Navigator.of(context).pop();
                       },
                       child: Text(
@@ -96,6 +100,8 @@ attachPortfolioWidget(context, isWeb) {
                     onTap: () {
                       packagesController.portfolioIds.value =
                           List.from(packagesController.localportfolioIds);
+                      packagesController.imagesFromGallery.value =
+                          List.from(packagesController.localImagesFromGallery);
                       Navigator.of(context).pop();
                     },
                     child: Text("Attach",
@@ -145,7 +151,7 @@ attachPortfolioWidget(context, isWeb) {
           shrinkWrap: true,
           scrollDirection: Axis.vertical,
           physics: ScrollPhysics(),
-          itemCount: packagesController.imagesFromGallery.length,
+          itemCount: packagesController.localImagesFromGallery.length,
           padding: const EdgeInsets.only(top: 10),
           gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
             maxCrossAxisExtent: 170,
@@ -156,15 +162,15 @@ attachPortfolioWidget(context, isWeb) {
           itemBuilder: (context, index) {
             return PackagesPortfolioElement(
               index: index,
-              url: packagesController.imagesFromGallery[index].file,
+              url: packagesController.localImagesFromGallery[index].file,
               uploadFromGallery: true,
               thumbnail: '',
-              id: packagesController.imagesFromGallery[index].id!,
+              id: packagesController.localImagesFromGallery[index].id!,
             );
           },
         ),
         SizedBox(
-          height: packagesController.imagesFromGallery.isEmpty ? 0 : 20,
+          height: packagesController.localImagesFromGallery.isEmpty ? 0 : 20,
         ),
         Text(
           "Portfolio Images",

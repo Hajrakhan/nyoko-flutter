@@ -48,16 +48,13 @@ class MapTile extends StatelessWidget {
 
       return Container(
         key: Key(index.toString()),
-        margin: const EdgeInsets.symmetric(vertical: 10),
+        margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisAlignment:
               isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
           children: [
-            if (!isMe &&
-                userId?.profilePhoto != null &&
-                userId!.profilePhoto!.isNotEmpty)
-              showProfileImage(userId.profilePhoto),
+            if (!isMe) showProfileImage(userId!.profilePhoto),
             const SizedBox(width: 10),
             InkWell(
               onTap: () {
@@ -123,10 +120,7 @@ class MapTile extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 10),
-            if (isMe &&
-                userId?.profilePhoto != null &&
-                userId!.profilePhoto!.isNotEmpty)
-              showProfileImage(userId.profilePhoto),
+            if (isMe) showProfileImage(userId!.profilePhoto),
           ],
         ),
       );

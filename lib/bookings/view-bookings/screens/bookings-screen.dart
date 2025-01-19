@@ -11,10 +11,19 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/functions/tab_bar_properties.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 
-// ignore: must_be_immutable
-class PhotoshootScreenApp extends StatelessWidget {
+class PhotoshootScreenApp extends StatefulWidget {
   PhotoshootScreenApp({super.key});
-  PhotoshootController photoshootController = Get.find();
+
+  @override
+  State<PhotoshootScreenApp> createState() => _PhotoshootScreenAppState();
+}
+
+class _PhotoshootScreenAppState extends State<PhotoshootScreenApp> {
+  @override
+  void initState() {
+    super.initState();
+  }
+
   final tabList = [
     SizedBox(
       width: Get.width * 0.29,
@@ -31,8 +40,16 @@ class PhotoshootScreenApp extends StatelessWidget {
       child: Tab(text: AppString.photoshootTab3),
     ),
   ];
+
   @override
   Widget build(BuildContext context) {
+    PhotoshootController photoshootController = Get.put(PhotoshootController());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (ModalRoute.of(context)?.isCurrent ?? false) {
+        photoshootController.getBookingsBe();
+      }
+    });
     return Scaffold(
       body: Container(
         padding: const EdgeInsets.only(

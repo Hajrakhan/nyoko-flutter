@@ -48,7 +48,6 @@ class ProfileShow extends StatelessWidget {
                     ),
                   )
                 : const SizedBox.shrink(),
-
             profileController.isLoading.value == true
                 ? Container(
                     height: 200,
@@ -67,20 +66,13 @@ class ProfileShow extends StatelessWidget {
                                   AlignmentConstants.borderRadius),
                               image: DecorationImage(
                                 image: CachedNetworkImageProvider(
-                                  profileController.profile.value.coverImage ==
-                                          ""
-                                      ? 'https://via.placeholder.com/150'
-                                      : profileController
-                                          .profile.value.coverImage!,
+                                  profileController.profile.value.coverImage!,
                                 ),
                                 fit: BoxFit.cover,
                               ),
                             ),
                           ),
-
-            //row  with profile picture and name
             const SizedBox(height: 30),
-
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               profileWidget(
                 rating: profileController.photographerProfile.value.totalRating!

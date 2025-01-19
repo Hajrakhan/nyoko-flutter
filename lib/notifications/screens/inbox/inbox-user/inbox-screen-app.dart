@@ -16,6 +16,7 @@ class _InboxScreenAppState extends State<InboxScreenApp> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       body: Container(
         padding: const EdgeInsets.only(
             top: AlignmentConstants.topPadding,

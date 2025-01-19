@@ -514,7 +514,7 @@ class CreateReusedWidget {
 
   static Widget packagedropdown(List<BookingItem> bookingItems) {
     CreateBookingController createBookingController = Get.find();
-
+    print(createBookingController.selectedPkg!.value);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
       child: Column(
@@ -529,12 +529,84 @@ class CreateReusedWidget {
             ),
           ),
           const SizedBox(height: 8),
+          //   SizedBox(
+          //     width: double.infinity,
+          //     child: DropdownButtonFormField(
+          //       isExpanded: true,
+          //       dropdownColor: ColorConsts.kCardsColor.withOpacity(0.9),
+          //       value: createBookingController.selectedPkg?.value,
+          //       decoration: const InputDecoration(
+          //         border: InputBorder.none,
+          //       ),
+          //       borderRadius: BorderRadius.circular(6),
+          //       hint: Text(
+          //         'Select Package',
+          //         style: AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor),
+          //       ),
+          //       style: const TextStyle(
+          //         fontSize: 16,
+          //         color: Colors.white,
+          //         fontWeight: FontWeight.bold,
+          //       ),
+          //       selectedItemBuilder: (context) {
+          //         return bookingItems!
+          //             .map((e) => Text(
+          //                   '${e.name} - ${e.price}/hr',
+          //                   maxLines: 1,
+          //                   style: const TextStyle(
+          //                     fontSize: 16,
+          //                     color: ColorConsts.kHeadingsAndLogosColor,
+          //                     fontWeight: FontWeight.w600,
+          //                   ),
+          //                 ))
+          //             .toList()
+          //             .reversed
+          //             .toList();
+          //       },
+          //       items: [
+          //         ...bookingItems
+          //                 ?.map((e) => DropdownMenuItem(
+          //                       value: e,
+          //                       child: Container(
+          //                         padding: const EdgeInsets.all(12),
+          //                         decoration: BoxDecoration(
+          //                           color: ColorConsts.kCardsColor,
+          //                           borderRadius: BorderRadius.circular(6),
+          //                         ),
+          //                         child: Row(
+          //                           mainAxisAlignment:
+          //                               MainAxisAlignment.spaceBetween,
+          //                           children: [
+          //                             Flexible(
+          //                               child: Text(
+          //                                 '  ${e.name}',
+          //                                 overflow: TextOverflow.ellipsis,
+          //                               ),
+          //                             ),
+          //                             Text('${e.price}/hr'),
+          //                           ],
+          //                         ),
+          //                       ),
+          //                     ))
+          //                 .toList()
+          //                 .reversed
+          //                 .toList() ??
+          //             [],
+          //       ],
+          //       onChanged: (value) {
+          //         createBookingController.selectedPkg!.value =
+          //             value as BookingItem;
+          //       },
+          //     ),
+          //   )
           SizedBox(
             width: double.infinity,
-            child: DropdownButtonFormField(
+            child: DropdownButtonFormField<BookingItem>(
               isExpanded: true,
               dropdownColor: ColorConsts.kCardsColor.withOpacity(0.9),
-              value: null,
+              value: createBookingController.selectedPkg!.value.id == null
+                  ? null
+                  : createBookingController.selectedPkg!.value,
               decoration: const InputDecoration(
                 border: InputBorder.none,
               ),
@@ -549,53 +621,53 @@ class CreateReusedWidget {
                 fontWeight: FontWeight.bold,
               ),
               selectedItemBuilder: (context) {
-                return bookingItems!
-                    .map((e) => Text(
-                          '${e.name} - ${e.price}/hr',
-                          maxLines: 1,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            color: ColorConsts.kHeadingsAndLogosColor,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ))
-                    .toList()
-                    .reversed
-                    .toList();
-              },
-              items: [
-                ...bookingItems
-                        ?.map((e) => DropdownMenuItem(
-                              value: e,
-                              child: Container(
-                                padding: const EdgeInsets.all(12),
-                                decoration: BoxDecoration(
-                                  color: ColorConsts.kCardsColor,
-                                  borderRadius: BorderRadius.circular(6),
-                                ),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Flexible(
-                                      child: Text(
-                                        '  ${e.name}',
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                    ),
-                                    Text('${e.price}/hr'),
-                                  ],
-                                ),
+                return bookingItems
+                        ?.map((e) => Text(
+                              '${e.name} - ${e.price}/hr',
+                              maxLines: 1,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                color: ColorConsts.kHeadingsAndLogosColor,
+                                fontWeight: FontWeight.w600,
                               ),
                             ))
                         .toList()
                         .reversed
                         .toList() ??
-                    [],
-              ],
+                    [];
+              },
+              items: bookingItems
+                      ?.map((e) => DropdownMenuItem<BookingItem>(
+                            value: e,
+                            child: Container(
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: ColorConsts.kCardsColor,
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Flexible(
+                                    child: Text(
+                                      '  ${e.name}',
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                  Text('${e.price}/hr'),
+                                ],
+                              ),
+                            ),
+                          ))
+                      .toList()
+                      .reversed
+                      .toList() ??
+                  [],
               onChanged: (value) {
-                createBookingController.selectedPkg!.value =
-                    value as BookingItem;
+                if (value != null) {
+                  createBookingController.selectedPkg!.value = value;
+                }
               },
             ),
           )

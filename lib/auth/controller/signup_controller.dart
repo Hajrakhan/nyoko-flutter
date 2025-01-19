@@ -56,10 +56,9 @@ class SignupController extends GetxController {
         isError.value = false;
         error.value = "";
         otpController.value.text = "";
-        resendOTP();
-        GoRouter.of(context).go('/${AppRoutes.otpScreen}',
+        resendOTP(fromSignup: true);
+        GoRouter.of(context).push('/${AppRoutes.otpScreen}',
             extra: {"email": emailController.value.text});
-        resendOTP();
       } else if (value != 200) {
         // FirebaseAnalytics.instance
         //     .logSignUp(signUpMethod: 'email', parameters: {
@@ -92,7 +91,7 @@ class SignupController extends GetxController {
                     {
                       isError.value = false,
                       error.value = "",
-                      GoRouter.of(context).go('/${AppRoutes.otpScreen}',
+                      GoRouter.of(context).push('/${AppRoutes.otpScreen}',
                           extra: {"email": emailController.value.text})
                       // Navigator.of(context).push(
                       //     MaterialPageRoute(builder: (BuildContext context) {
@@ -166,10 +165,17 @@ class SignupController extends GetxController {
     }
   }
 
-  Future<void> resendOTP() async {
+  Future<void> resendOTP({bool fromSignup = false}) async {
     Auth.resendActivation(emailController.value.text).then((value) => {
           if (value.statusCode == 200)
-            {isError.value = false, error.value = MessageText.otpSent}
+            {
+              if (!fromSignup)
+                {isError.value = false, error.value = MessageText.otpSent},
+              Future.delayed(const Duration(seconds: 2), () {
+                error.value = "";
+                isError.value = false;
+              })
+            }
           else
             {isError.value = true, error.value = value.body}
         });

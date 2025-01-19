@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:io';
 import 'dart:js' if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
 import 'dart:typed_data';
 import 'dart:ui';
@@ -18,32 +19,17 @@ class WebFunctions {
     js.context.callMethod('open', [url]);
   }
 
-  Future<void> downloadOneImageAndroid(String imageUrl) async {
+  Future<void> saveImageFromViewphotos(BuildContext context, _url) async {
+    String? message;
+    final scaffoldMessenger = ScaffoldMessenger.of(context);
     try {
-      // Request permission to write to storage
-      if (await Permission.storage.request().isGranted) {
-        final http.Response response = await http.get(Uri.parse(imageUrl));
-
-        if (response.statusCode == 200) {
-          final Uint8List data = response.bodyBytes;
-
-          // Get the directory to save the file
-          final directory = await getExternalStorageDirectory();
-          final path = '${directory?.path}/download.jpg';
-
-          // Save the image
-          final file = File(path);
-          await file.writeAsBytes(data);
-
-          print('Image saved to: $path');
-        } else {
-          print('Failed to download image: ${response.statusCode}');
-        }
-      } else {
-        print('Permission denied');
-      }
+      open(_url);
     } catch (e) {
-      print('Error downloading image: $e');
+      message = 'An error occurred while saving the image';
+    }
+
+    if (message != null) {
+      scaffoldMessenger.showSnackBar(SnackBar(content: Text(message)));
     }
   }
 
@@ -52,18 +38,18 @@ class WebFunctions {
       final http.Response r = await http.get(
         Uri.parse(imageUrl),
       );
-
+      print("hehrere");
       final data = r.bodyBytes;
-      final base64data = base64Encode(data);
+      print(data);
 
-      // then we create and AnchorElement with the html package
+      final base64data = base64Encode(data);
+      print(base64data);
+
       final a = html.AnchorElement(href: 'data:image/jpeg;base64,$base64data');
 
       a.download = 'download.jpg';
 
-      // and we click the AnchorElement which downloads the image
       a.click();
-      // finally we remove the AnchorElement
       a.remove();
     } catch (e) {
       print(e);

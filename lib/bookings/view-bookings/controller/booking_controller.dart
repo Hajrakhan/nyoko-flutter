@@ -45,15 +45,21 @@ class PhotoshootController extends GetxController {
         });
   }
 
-  setDiscardedBookings(bookingId) {
+  setDiscardedBookings(bookingId) async {
+    BookingModel? model;
     if (bookingId != null) {
-      BookingModel model = bookings
-          .where((element) =>
-              element.bookingStatus!.name == "Discarded" &&
-              element.id == bookingId)
-          .first;
+      if (bookings.isEmpty) {
+        model = await Bookings().getBookingById(bookingId);
+      } else {
+        model = bookings
+            .where((element) =>
+                element.bookingStatus!.name == "Discarded" &&
+                element.id == bookingId)
+            .first;
+      }
 
-      discardedBookings.value.add(model);
+      discardedBookings.add(model!);
+      print("discarded booking ${discardedBookings.length}");
       if (model.revisedForm != null) {
         setDiscardedBookings(model.revisedForm);
       }

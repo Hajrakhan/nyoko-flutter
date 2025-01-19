@@ -50,48 +50,55 @@ class BecomePhotographerController extends GetxController {
   }
 
   uploadPortfolioPdf(context) async {
-    bool? temp = await checkForPermissions(context);
-    if (temp == true) {
-      FilePickerResult? result = await FilePicker.platform.pickFiles(
-        type: FileType.custom,
-        allowedExtensions: [
-          'pdf',
-        ],
-      );
-      if (result != null) {
-        if (result.files.first.name.endsWith('.pdf')) {
-          EasyLoading.show(status: "uploading");
+    try {
+      bool? temp = await checkForPermissions(context);
+      if (temp == true) {
+        FilePickerResult? result = await FilePicker.platform.pickFiles(
+          type: FileType.custom,
+          allowedExtensions: [
+            'pdf',
+          ],
+        );
+        if (result != null) {
+          if (result.files.first.name.endsWith('.pdf')) {
+            EasyLoading.show(status: "uploading");
 
-          if (kIsWeb) {
-            Uint8List imageBytes = result.files.single.bytes!;
+            if (kIsWeb) {
+              Uint8List imageBytes = result.files.single.bytes!;
 
-            int status1 = await Profile.updatePortfolioWeb(imageBytes);
-            if (status1 == 200) {
+              int status1 = await Profile.updatePortfolioWeb(imageBytes);
+              if (status1 == 200) {
+                EasyLoading.dismiss();
+                EasyLoading.showSuccess("Uploaded");
+                profileController.profile.value.pdfAttached = true;
+
+                portfolio.value = result.files.single.name;
+              }
+            } else {
+              String status = await profileController
+                  .uplaodPortfolioPdf(result.files.single.path!);
               EasyLoading.dismiss();
               EasyLoading.showSuccess("Uploaded");
-              profileController.profile.value.pdfAttached = true;
 
-              portfolio.value = result.files.single.name;
+              if (status == "success") {
+                portfolio.value = result.files.single.path!;
+                profileController.profile.update((val) {
+                  if (val != null) {
+                    val.pdfAttached = true;
+                  }
+                });
+              } else {}
             }
           } else {
-            String status = await profileController
-                .uplaodPortfolioPdf(result.files.single.path!);
-            EasyLoading.dismiss();
-            EasyLoading.showSuccess("Uploaded");
-
-            if (status == "success") {
-              portfolio.value = result.files.single.path!;
-              profileController.profile.update((val) {
-                if (val != null) {
-                  val.pdfAttached = true;
-                }
-              });
-            } else {}
+            showSnackBar("Please select a valid PDF file.", false, context);
           }
-        } else {
-          showSnackBar("Please select a valid PDF file.", false, context);
         }
       }
+    } catch (e) {
+      EasyLoading.dismiss();
+
+      showSnackBar("There was an error uploading PDF file. Please try again",
+          false, context);
     }
   }
 

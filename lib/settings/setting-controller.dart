@@ -55,7 +55,8 @@ class SettingController extends GetxController {
   }
 
   shareFeedback(context, String fullname, String email, isWeb) async {
-    if (questionController.text.isEmpty || detailsController.text.isEmpty) {
+    if (questionController.text.trim().isEmpty ||
+        detailsController.text.trim().isEmpty) {
       isError.value = true;
       error.value = 'Please fill out all required fields';
     } else {
@@ -208,26 +209,27 @@ class SettingController extends GetxController {
   }
 
   Future<void> switchToEditProfile(context, isWeb) async {
-    EasyLoading.show(status: 'Switching');
+    if (!AuthController().isVerifiedPhotographer) {
+      EasyLoading.show(status: 'Switching');
 
-    Profile.switchProfile().then((value) async {
-      ProfileController profileController = Get.put(ProfileController());
-      await profileController.getFullProfile();
-      profileController.initializeController();
-      Navigator.of(context).pop();
-      EasyLoading.dismiss();
-      chatControllerGetx.getUnreadMessagesCount();
-      BottombarController bottombarController = Get.find();
-      bottombarController.onUpdated(4);
+      String value = await Profile.switchProfile();
+    }
+    ProfileController profileController = Get.put(ProfileController());
+    await profileController.getFullProfile();
+    profileController.initializeController();
+    Navigator.of(context).pop();
+    EasyLoading.dismiss();
+    chatControllerGetx.getUnreadMessagesCount();
+    BottombarController bottombarController = Get.find();
+    bottombarController.onUpdated(4);
 
-      if (!isWeb) {
-        GoRouter.of(context).go(
-            '/${AppRoutes.settinScreen}/${AppRoutes.profileScreen}/${encodeBookingId(0.toString())}');
-      } else {
-        GoRouter.of(context).go(
-            '/${AppRoutes.settinScreen}/${AppRoutes.profileScreen}/${encodeBookingId(0.toString())}');
-      }
-    });
+    if (!isWeb) {
+      GoRouter.of(context).go(
+          '/${AppRoutes.settinScreen}/${AppRoutes.profileScreen}/${encodeBookingId(0.toString())}');
+    } else {
+      GoRouter.of(context).go(
+          '/${AppRoutes.settinScreen}/${AppRoutes.profileScreen}/${encodeBookingId(0.toString())}');
+    }
   }
 
   Future<void> switchProfile(context, isWeb) async {

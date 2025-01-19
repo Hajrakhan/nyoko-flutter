@@ -8,6 +8,7 @@ import 'package:nyoko/Utils/app_routes_list.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/app.dart';
+import 'package:nyoko/auth/screens/forgot-password/forget_password_screen.dart';
 import 'package:nyoko/auth/screens/otp_verification_screen.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
@@ -59,7 +60,6 @@ import 'package:nyoko/splash/no_connection.dart';
 import 'package:nyoko/splash/splash_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_username_screen.dart';
-import 'package:nyoko/auth/screens/forget_password_screen.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 
 Future<bool?> internetConnection() async {

@@ -150,7 +150,7 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                               ? BecomePhotographerReusedWidgets().loadin()
                               : BecomePhotographerReusedWidgets().getCheckBox(
                                   isWeb: true,
-                                  text: "Verify Your Identity",
+                                  text: "Verify your Identity",
                                   complete: becomePhotographerController
                                                   .profileController
                                                   .profile

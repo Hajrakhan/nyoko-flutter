@@ -492,41 +492,45 @@ class DashboardReusedWidgets {
               ));
   }
 
-  Widget pendinReqBarDesktop(BuildContext context, String count, isWeb) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Row(
-          children: [
-            Text('($count)',
-                style: AppStyles.h10SemiBold(
-                    color: ColorConsts.kHeadingsAndLogosColor)),
-            Text(
-                ' Active Requests'
-                    .split(' ')
-                    .map((word) => word.isNotEmpty ? word.toUpperCase() : word)
-                    .join(' '),
-                style: AppStyles.h10SemiBold()),
-          ],
-        ),
-        TextButton(
-            style: TextButton.styleFrom(
-              padding: EdgeInsets.zero,
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            ),
-            onPressed: () {
-              if (isWeb) {
-                GoRouter.of(context).go('/${AppRoutes.photoshootsScreen}');
-              } else {
-                BottombarController bottombarController = Get.find();
-                bottombarController.onUpdated(1);
-              }
-            },
-            child: Text('View All',
-                style: AppStyles.h8SemiBoldUnderlined(
-                    ColorConsts.kHeadingsAndLogosColor, true))),
-      ],
-    );
+  Widget pendinReqBarDesktop(BuildContext context, int count, isWeb) {
+    return count == 0
+        ? SizedBox()
+        : Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  Text('($count)',
+                      style: AppStyles.h10SemiBold(
+                          color: ColorConsts.kHeadingsAndLogosColor)),
+                  Text(
+                      ' Active Requests'
+                          .split(' ')
+                          .map((word) =>
+                              word.isNotEmpty ? word.toUpperCase() : word)
+                          .join(' '),
+                      style: AppStyles.h10SemiBold()),
+                ],
+              ),
+              TextButton(
+                  style: TextButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  onPressed: () {
+                    if (isWeb) {
+                      GoRouter.of(context)
+                          .go('/${AppRoutes.photoshootsScreen}');
+                    } else {
+                      BottombarController bottombarController = Get.find();
+                      bottombarController.onUpdated(1);
+                    }
+                  },
+                  child: Text('View All',
+                      style: AppStyles.h8SemiBoldUnderlined(
+                          ColorConsts.kHeadingsAndLogosColor, true))),
+            ],
+          );
   }
 
   Widget shimmerLoaderTopGrid() => Expanded(

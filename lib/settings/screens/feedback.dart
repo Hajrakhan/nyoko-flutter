@@ -50,6 +50,7 @@ class FeedBackScreen extends StatelessWidget {
               ReusedWidgets.headingWidget('Share Feedback'),
               const SizedBox(height: 20),
               getForm(context, false),
+              AlignmentConstants().bottomPaddingConst(context)
             ],
           ),
         ),

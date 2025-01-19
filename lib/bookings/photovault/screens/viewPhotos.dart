@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'dart:io';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -16,6 +18,7 @@ import 'package:shimmer/shimmer.dart';
 
 import 'package:nyoko/Utils/web-functions.dart'
     if (dart.library.io) 'package:nyoko/Utils/random.dart' as functions;
+import 'package:url_launcher/url_launcher.dart';
 
 class ViewPhotosScreen extends StatelessWidget {
   ViewPhotosScreen({super.key, required this.bookingId});
@@ -113,7 +116,6 @@ class ViewPhotosScreen extends StatelessWidget {
             child: SingleChildScrollView(
               child: Column(
                 children: [
-                  Text("testing"),
                   totalImages(),
                   const SizedBox(
                     height: 30,
@@ -145,7 +147,6 @@ class ViewPhotosScreen extends StatelessWidget {
       itemBuilder: (context, index) {
         return GestureDetector(
           onTap: () {
-            print("hey");
             BookingImagePreviews().view(
                 context: context,
                 initialIndex: index,
@@ -194,19 +195,20 @@ class ViewPhotosScreen extends StatelessWidget {
                 right: 0,
                 top: 0,
                 child: GestureDetector(
-                    onTap: () {
-                      if (Platform.isIOS || Platform.isAndroid) {
-                        photovaultController.downloadOneImage(
+                    onTap: () async {
+                      if (kIsWeb) {
+                        await functions.WebFunctions().saveImageFromViewphotos(
+                          context,
                           photovaultController.files[index],
                         );
                       } else {
-                        functions.WebFunctions().downloadOneImageWeb(
+                        await PhotovaultController().downloadOneImage(
                           photovaultController.files[index],
                         );
                       }
                     },
-                    child: Padding(
-                      padding: EdgeInsets.all(7),
+                    child: Container(
+                      padding: EdgeInsets.all(12),
                       child: CircleAvatar(
                         radius: 15,
                         backgroundColor: Colors.white.withOpacity(0.5),

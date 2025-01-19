@@ -242,7 +242,8 @@ class AddPackage {
                                   Padding(
                                       padding: const EdgeInsets.only(right: 20),
                                       child: controller.packagesController
-                                              .portfolioIds.value.isNotEmpty
+                                                  .portfolioIds.length >=
+                                              4
                                           ? const Icon(
                                               Icons.done,
                                               color: ColorConsts

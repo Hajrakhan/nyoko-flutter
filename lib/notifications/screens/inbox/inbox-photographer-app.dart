@@ -15,13 +15,13 @@ import 'package:nyoko/notifications/tabs/notification_tab.dart';
 import 'package:shimmer/shimmer.dart';
 
 class InboxPhotographerApp extends StatelessWidget {
-  NotificationController notificationController =
-      Get.put(NotificationController());
   ChatControllerGetx chatControllerGetx = Get.find();
 
   InboxPhotographerApp({super.key});
   @override
   Widget build(BuildContext context) {
+    NotificationController notificationController =
+        Get.put(NotificationController());
     double width = MediaQuery.of(context).size.width;
 
     return Scaffold(

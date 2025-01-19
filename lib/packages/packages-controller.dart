@@ -48,6 +48,7 @@ class PackagesController extends GetxController {
   RxList portfolioIds = [].obs;
   RxList localportfolioIds = [].obs;
   RxList<PortfolioModel> imagesFromGallery = <PortfolioModel>[].obs;
+  RxList<PortfolioModel> localImagesFromGallery = <PortfolioModel>[].obs;
 
   Rx<FindAutocompletePredictionsResponse> predictions =
       const FindAutocompletePredictionsResponse([]).obs;
@@ -110,6 +111,7 @@ class PackagesController extends GetxController {
     priceController.value.text = "";
     selectedImagePath.value = "";
     localportfolioIds.value = [];
+    localImagesFromGallery.value = [];
     durationController.value.text = "";
     photoController.value.text = "";
     descriptionController.value.text = "";
@@ -125,6 +127,7 @@ class PackagesController extends GetxController {
   }
 
   initializeEditPackage() async {
+    await portfolioController.getPortfolioBe();
     imagesFromGallery.value = [];
     for (var element in selectedPackage.value.bookingItem!.portfolioImages!) {
       if (portfolioController.portfolio.any((e) => e.id == element.id)) {
@@ -156,6 +159,7 @@ class PackagesController extends GetxController {
     selectedImagePath.value =
         selectedPackage.value.bookingItem?.coverImage ?? "";
     localportfolioIds.value = [...portfolioIds];
+    localImagesFromGallery.value = [...imagesFromGallery];
 
     await getAllCatagories();
     selectedCategory = catagories
@@ -190,16 +194,16 @@ class PackagesController extends GetxController {
   updatePackage(context, {bool pop = true}) async {
     try {
       if (selectedImagePath.value == "") {
-        throw Exception("Please select a cover image.");
-      } else if (portfolioIds.isEmpty) {
-        throw Exception("Please attach portfolio images.");
+        throw Exception("Please select a cover image");
+      } else if (portfolioIds.length < 4) {
+        throw Exception("Please attach at least 4 portfolio images");
       } else if (selectedCategory == null) {
-        throw Exception("Please select a category.");
+        throw Exception("Please select a category");
       } else if (locationIds.value == -1) {
-        throw Exception("Please add a location.");
+        throw Exception("Please add a location");
       } else if (!formKey.currentState!.validate()) {
         throw Exception(
-            "Please ensure you fill in all mandatory details correctly and try again.");
+            "Please ensure you fill in all mandatory details correctly and try again");
       } else {
         error.value = "";
         isError.value = false;
@@ -446,7 +450,7 @@ class PackagesController extends GetxController {
                 Bookings().addPackageImages(value[i]).then((value) => {
                       EasyLoading.dismiss(),
                       EasyLoading.showSuccess("Uploaded"),
-                      imagesFromGallery.add(value),
+                      localImagesFromGallery.add(value),
                       localportfolioIds.add(value.id)
                     });
               }
@@ -462,8 +466,4 @@ class PackagesController extends GetxController {
   }
 
   String name(index) => packages[index].bookingItem!.name!;
-  //  image(index) => packages[index].bookingItem!.photographerId!;
-  // String name(index) => packages[index].bookingItem!.name!;
-  // String name(index) => packages[index].bookingItem!.name!;
-  // String name(index) => packages[index].bookingItem!.name!;
 }

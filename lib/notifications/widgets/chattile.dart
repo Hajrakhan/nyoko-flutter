@@ -165,10 +165,7 @@ class ChatTile {
     return GestureDetector(
       onTap: () => onTap(),
       child: Container(
-        margin: const EdgeInsets.only(
-          bottom: 10,
-          top: 10,
-        ),
+        margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
         decoration: BoxDecoration(
           color: !isSeen ? ColorConsts.kCardsColor : Colors.transparent,

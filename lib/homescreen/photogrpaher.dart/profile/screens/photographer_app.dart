@@ -30,6 +30,7 @@ import 'package:nyoko/settings/profile/widgets/about-section.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/reviewSection-app.dart';
 import 'package:nyoko/settings/setting-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 import 'package:shimmer/shimmer.dart';
 import '../../../../../Utils/consts/color_consts.dart';
@@ -83,26 +84,22 @@ class PhotographerScreenApp extends StatelessWidget {
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                    Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: AlignmentConstants.horizontalPadding),
-                        child: profileController.loading.value == true
-                            ? Shimmer.fromColors(
-                                baseColor: Colors.grey,
-                                highlightColor: Colors.white,
-                                child: Container(
-                                  height: 330,
-                                  width:
-                                      MediaQuery.of(context).size.width * 0.9,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(12),
-                                    color: ColorConsts.kCardsColor,
-                                  ),
-                                ),
-                              )
-                            : ImagesSlider(
-                                portfolio: profileController
-                                    .photographerProfile.value)),
+                    profileController.loading.value == true
+                        ? Shimmer.fromColors(
+                            baseColor: Colors.grey,
+                            highlightColor: Colors.white,
+                            child: Container(
+                              height: 330,
+                              width: MediaQuery.of(context).size.width * 0.9,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(12),
+                                color: ColorConsts.kCardsColor,
+                              ),
+                            ),
+                          )
+                        : ImagesSlider(
+                            portfolio:
+                                profileController.photographerProfile.value),
                     const SizedBox(
                       height: 40,
                     ),
@@ -176,6 +173,7 @@ class PhotographerScreenApp extends StatelessWidget {
                             photographerProfile:
                                 profileController.photographerProfile.value)),
                     const SizedBox(height: 20),
+                    AlignmentConstants().bottomPaddingConst(context)
                   ]))));
         });
   }
@@ -377,6 +375,12 @@ class PhotographerScreenApp extends StatelessWidget {
           CreateBookingController createBookingControlelr =
               Get.put(CreateBookingController());
           createBookingControlelr.reset();
+          final currentPath = GoRouter.of(context)
+              .routerDelegate
+              .currentConfiguration
+              .fullPath
+              .replaceFirst(
+                  ':photographerId', encodeBookingId(snapshot.id.toString()));
 
           Navigator.of(context).push(MaterialPageRoute(
               builder: (Co) => CreateBookingScreen(profile: snapshot)));
@@ -893,8 +897,7 @@ class PhotographerScreenApp extends StatelessWidget {
                       onPressed: () async {
                         EasyLoading.show(status: 'Blocking');
 
-                        // int status = await UserData().blockUser(snapshot.id!);
-                        int status = 201;
+                        int status = await UserData().blockUser(snapshot.id!);
                         EasyLoading.dismiss();
                         if (status == 201) {
                           Navigator.of(context).pop();
@@ -902,9 +905,12 @@ class PhotographerScreenApp extends StatelessWidget {
 
                           BottombarController bottombarController = Get.find();
                           bottombarController.onUpdated(0);
-
-                          GoRouter.of(context).push('/${AppRoutes.homeScreen}');
-
+                          if (AuthController().isVerifiedPhotographer) {
+                            GoRouter.of(context)
+                                .go('/${AppRoutes.dashbaordScreen}');
+                          } else {
+                            GoRouter.of(context).go('/${AppRoutes.homeScreen}');
+                          }
                           showSnackBar(
                               "The user has been blocked", true, context);
                         } else {
