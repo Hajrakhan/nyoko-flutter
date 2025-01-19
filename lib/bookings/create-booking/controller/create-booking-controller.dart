@@ -268,12 +268,12 @@ class CreateBookingController extends GetxController {
         isError.value = true;
         error.value = 'Please select a package';
         return;
-      } else if (location.value == "") {
+      } else if (location.value.trim() == "") {
         isError.value = true;
         error.value = 'Please select a location';
         return;
         // ignore: unnecessary_null_comparison
-      } else if (descriptionController.value.text == "") {
+      } else if (descriptionController.value.text.trim() == "") {
         isError.value = true;
         error.value = "Please add a description";
       } else {

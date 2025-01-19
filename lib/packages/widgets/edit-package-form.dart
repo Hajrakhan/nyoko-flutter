@@ -213,8 +213,8 @@ class EditPackageForm extends StatelessWidget {
                             ),
                             Padding(
                                 padding: const EdgeInsets.only(right: 20),
-                                child: packagesController
-                                        .portfolioIds.isNotEmpty
+                                child: packagesController.portfolioIds.length >=
+                                        4
                                     ? const Icon(
                                         Icons.done,
                                         color: ColorConsts.kAcceptButtonColor,
