@@ -91,7 +91,10 @@ class Validators {
     if (value == null || value.isEmpty) {
       return 'Please add a price';
     }
-
+    final priceRegex = RegExp(r'^[0-9]+(\.[0-9]{1,2})?$');
+    if (!priceRegex.hasMatch(value)) {
+      return 'Please enter a valid price (numbers only, with up to 2 decimal places)';
+    }
     return null;
   }
 
