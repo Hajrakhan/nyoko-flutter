@@ -18,6 +18,7 @@ import '../backend/auth.dart';
 class AuthController extends GetxController {
   int? userId;
   bool? isLoggedIn;
+  String? _redirectAfterLogin;
   //try auto login
   Future<bool> tryAutoLogin() async {
     int status = await Auth.verifyToken();
@@ -36,6 +37,16 @@ class AuthController extends GetxController {
         return false;
       }
     }
+  }
+
+  void setRedirectAfterLogin(String route) {
+    _redirectAfterLogin = route;
+  }
+
+  String? get redirectAfterLogin => _redirectAfterLogin;
+
+  void clearRedirectAfterLogin() {
+    _redirectAfterLogin = null; // Clear once used
   }
 
   Future<void> logout(context) async {

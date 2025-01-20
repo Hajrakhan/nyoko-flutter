@@ -19,7 +19,7 @@ class SearchData {
       final String url =
           '/search/user?format=json&searchterm=$search${pageKey != null ? '&offset=$pageKey&limit=$pageSize' : '/'}';
 
-      final response = await ApiWrapper.get(url, isauthenticated: true);
+      final response = await ApiWrapper.get(url, isauthenticated: false);
       print("search user $pageKey");
       if (response.statusCode == 200) {
         final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));
