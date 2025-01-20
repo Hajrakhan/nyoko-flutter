@@ -518,13 +518,9 @@ class DashboardReusedWidgets {
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                   onPressed: () {
-                    if (isWeb) {
-                      GoRouter.of(context)
-                          .go('/${AppRoutes.photoshootsScreen}');
-                    } else {
-                      BottombarController bottombarController = Get.find();
-                      bottombarController.onUpdated(1);
-                    }
+                    BottombarController bottombarController = Get.find();
+                    bottombarController.onUpdated(1);
+                    GoRouter.of(context).go('/${AppRoutes.photoshootsScreen}');
                   },
                   child: Text('View All',
                       style: AppStyles.h8SemiBoldUnderlined(
