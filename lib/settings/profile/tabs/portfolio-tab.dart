@@ -7,9 +7,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
-import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
-import 'package:nyoko/settings/profile/widgets/portfolio_element.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/settings/profile/widgets/portfolio_upload_btton.dart';
 import 'package:photo_view/photo_view.dart';
@@ -90,33 +88,90 @@ class PotfolioWidget extends StatelessWidget {
                     },
                     child: potfolioButton2());
               }
-
-              return GestureDetector(
-                onTap: () {
-                  if (isWeb!) {
-                    showImages(context, index);
-                  } else {
-                    Navigator.of(context).push(MaterialPageRoute(
-                        builder: (context) => PortfolioImageView(
-                              currentIndex: index - 1,
-                            )));
-                  }
-                },
-                child: ClipRRect(
-                  borderRadius:
-                      BorderRadius.circular(AlignmentConstants.borderRadius),
-                  child: Image.network(
-                    portfolioController.portfolio[index - 1].file,
-                    fit: BoxFit.contain,
-                  ),
-                ),
-              );
+              return ImageView(isWeb: isWeb!, index: index);
             },
           ),
           AlignmentConstants().bottomPaddingConst(context)
         ],
       ),
     ));
+  }
+}
+
+class ImageView extends StatefulWidget {
+  ImageView({super.key, required this.isWeb, required this.index});
+  bool isWeb;
+  int index;
+  @override
+  State<ImageView> createState() => _ImageViewState();
+}
+
+class _ImageViewState extends State<ImageView> {
+  PortfolioController portfolioController = Get.find();
+  bool isSelected = false;
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onLongPress: () {
+        setState(() {
+          isSelected = !isSelected;
+        });
+      },
+      onTap: () {
+        if (widget.isWeb) {
+          showImages(context, widget.index);
+        } else {
+          Navigator.of(context).push(MaterialPageRoute(
+              builder: (context) => PortfolioImageView(
+                    currentIndex: widget.index - 1,
+                  )));
+        }
+      },
+      child: Stack(
+        children: [
+          ClipRRect(
+            borderRadius:
+                BorderRadius.circular(AlignmentConstants.borderRadius),
+            child: Image.network(
+              portfolioController.portfolio[widget.index - 1].file,
+              fit: BoxFit.contain,
+            ),
+          ),
+          if (isSelected == true)
+            Positioned(
+                top: 10,
+                right: 10,
+                child: Container(
+                  height: 45,
+                  width: 45,
+                  decoration: BoxDecoration(
+                    color: const Color.fromARGB(66, 255, 255, 255),
+                    borderRadius: BorderRadius.circular(50),
+                  ),
+                  child: IconButton(
+                    icon: const Icon(Icons.delete_outline),
+                    color: Colors.white,
+                    onPressed: () => {
+                      // setState(() {
+                      //   is_loading = true;
+                      // }),
+                      portfolioController
+                          .deletePortfolio(
+                              portfolioController
+                                  .portfolio[widget.index - 1].id!,
+                              context)
+                          .then((value) => {
+                                setState(() {
+                                  //   is_loading = false;
+                                  //   is_selected = false;
+                                }),
+                              })
+                    },
+                  ),
+                )),
+        ],
+      ),
+    );
   }
 }
 
