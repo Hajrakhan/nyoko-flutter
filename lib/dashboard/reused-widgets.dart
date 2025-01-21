@@ -142,14 +142,22 @@ class DashboardReusedWidgets {
                     isWeb: true,
                     title: 'Profile',
                     svgIcon: dashboardCOntroller
-                                .dashbaordData.value!.user!.published ==
-                            true
-                        ? AppIcons.dashboardComplete
+                                .dashbaordData.value!.profileCompletion! ==
+                            100
+                        ? dashboardCOntroller
+                                    .dashbaordData.value!.user!.published ==
+                                true
+                            ? AppIcons.dashboardComplete
+                            : AppIcons.dashboardInComplete
                         : AppIcons.dashboardInComplete,
                     text: dashboardCOntroller
-                                .dashbaordData.value!.user!.published ==
-                            true
-                        ? "Published"
+                                .dashbaordData.value!.profileCompletion! ==
+                            100
+                        ? dashboardCOntroller
+                                    .dashbaordData.value!.user!.published ==
+                                true
+                            ? "Published"
+                            : "Unpublished"
                         : "Unpublished",
                     onTap: () async {
                       EasyLoading.show(status: "Loading");

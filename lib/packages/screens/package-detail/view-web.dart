@@ -152,7 +152,7 @@ class PackageDetailWeb extends StatelessWidget {
                                                                                   style: TextStyle(color: Colors.white),
                                                                                 ),
                                                                                 onPressed: () {
-                                                                                  Navigator.pop(context);
+                                                                                  GoRouter.of(context).pop();
                                                                                 },
                                                                               ),
                                                                               CupertinoDialogAction(child: const Text('Delete', style: TextStyle(color: ColorConsts.kCancelButtonColor)), onPressed: () => packagesController.deletePackage(packagesController.selectedPackage.value.bookingItem!.id!, context)),
@@ -160,7 +160,8 @@ class PackageDetailWeb extends StatelessWidget {
                                                                           )).then(
                                                                       (value) =>
                                                                           {
-                                                                            Navigator.pop(context),
+                                                                            GoRouter.of(context).pop(),
+                                                                            GoRouter.of(context).pop()
                                                                           });
                                                                 } else if (value ==
                                                                     'edit') {

@@ -48,27 +48,29 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
     return Scaffold(
         appBar: AppBar(
           actions: [
-            if (isSwitched == true)
-              Container(
-                padding: EdgeInsets.only(right: 20),
-                child: GestureDetector(
-                    onTap: () {
-                      final currentPath = GoRouter.of(context)
-                          .routerDelegate
-                          .currentConfiguration
-                          .fullPath;
-                      String userId = encodeBookingId(dashboardController
-                          .dashbaordData.value!.user!.id
-                          .toString());
-                      GoRouter.of(context).go(
-                          '$currentPath/${AppRoutes.photographerProfileScreen}/$userId');
-                    },
-                    child: SvgPicture.asset(
-                      'assets/icons/visiblity.svg',
-                      height: 25,
-                      width: 27,
-                    )),
-              ),
+            if (dashboardController.dashbaordData.value!.profileCompletion! ==
+                100)
+              if (isSwitched == true)
+                Container(
+                  padding: EdgeInsets.only(right: 20),
+                  child: GestureDetector(
+                      onTap: () {
+                        final currentPath = GoRouter.of(context)
+                            .routerDelegate
+                            .currentConfiguration
+                            .fullPath;
+                        String userId = encodeBookingId(dashboardController
+                            .dashbaordData.value!.user!.id
+                            .toString());
+                        GoRouter.of(context).go(
+                            '$currentPath/${AppRoutes.photographerProfileScreen}/$userId');
+                      },
+                      child: SvgPicture.asset(
+                        'assets/icons/visiblity.svg',
+                        height: 25,
+                        width: 27,
+                      )),
+                ),
           ],
         ),
         body: Consumer<ProfileP>(builder: (context, ProfileP user, child) {
@@ -250,35 +252,38 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
                     const SizedBox(
                       height: 30,
                     ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 20),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            "Listing Status",
-                            style: WebStyles.h8Bold(
-                                ColorConsts.kHeadingsAndLogosColor),
-                          ),
-                          GestureDetector(
-                            onTap: () async {
-                              setState(() {
-                                isSwitched = !isSwitched;
-                              });
-                              int status =
-                                  await Profile.updatePublishUnpublish();
-                            },
-                            child: SvgPicture.asset(
-                              isSwitched
-                                  ? 'assets/icons/published.svg'
-                                  : 'assets/icons/unpublished.svg',
-                              height: 25,
-                              width: 27,
+                    if (dashboardController
+                            .dashbaordData.value!.profileCompletion! ==
+                        100)
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 20),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              "Listing Status",
+                              style: WebStyles.h8Bold(
+                                  ColorConsts.kHeadingsAndLogosColor),
                             ),
-                          )
-                        ],
+                            GestureDetector(
+                              onTap: () async {
+                                setState(() {
+                                  isSwitched = !isSwitched;
+                                });
+                                int status =
+                                    await Profile.updatePublishUnpublish();
+                              },
+                              child: SvgPicture.asset(
+                                isSwitched
+                                    ? 'assets/icons/published.svg'
+                                    : 'assets/icons/unpublished.svg',
+                                height: 25,
+                                width: 27,
+                              ),
+                            )
+                          ],
+                        ),
                       ),
-                    ),
                     const SizedBox(
                       height: 30,
                     )
