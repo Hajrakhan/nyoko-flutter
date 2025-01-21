@@ -28,6 +28,7 @@ class BookingDetailWeb extends StatelessWidget {
   final BookingModel? bookingModel;
 
   BookingDetailWeb({super.key, required this.bookingId, this.bookingModel});
+  final yourScrollController = ScrollController();
 
   @override
   Widget build(BuildContext context) {
@@ -36,121 +37,136 @@ class BookingDetailWeb extends StatelessWidget {
     return Scaffold(
         resizeToAvoidBottomInset: kIsWeb ? false : true,
         appBar: MyAppBar(),
-        body: SingleChildScrollView(
-          child: Container(
-            width: MediaQuery.of(context).size.width,
-            margin: EdgeInsets.symmetric(
-              horizontal: AlignmentConstants.getHorizontalPaddingWeb(context),
-            ),
-            child: Obx(() => bookingDetailController.isLoading.value == true
-                ? const SizedBox()
-                : bookingDetailController.selectedBooking == null
-                    ? notFound(context)
-                    : Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          BookingDetailWidgets.errorCard(),
-                          space(),
-                          WebReusedWidgets.headingWidget("Booking Details"),
-                          const SizedBox(
-                            height: 30,
-                          ),
-                          Row(
+        body: RawScrollbar(
+            thumbColor: ColorConsts.kCardsColor,
+            radius: Radius.circular(20),
+            thumbVisibility: true,
+            controller: yourScrollController,
+            thickness: 10,
+            trackVisibility: true,
+            child: SingleChildScrollView(
+              controller: yourScrollController,
+              child: Container(
+                width: MediaQuery.of(context).size.width,
+                margin: EdgeInsets.symmetric(
+                  horizontal:
+                      AlignmentConstants.getHorizontalPaddingWeb(context),
+                ),
+                child: Obx(() => bookingDetailController.isLoading.value == true
+                    ? const SizedBox()
+                    : bookingDetailController.selectedBooking == null
+                        ? notFound(context)
+                        : Column(
                             mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              bookingDetailController.profilePicture == ''
-                                  ? defaultUserIcon(size: 90, square: true)
-                                  : InkWell(
-                                      onTap: () => BookingDetailWidgets()
-                                          .openPhotogrpapherProfile(context),
-                                      child: Container(
-                                        height: 130,
-                                        width: 130,
-                                        child: ClipRRect(
-                                          borderRadius: BorderRadius.circular(
-                                              AlignmentConstants.borderRadius),
-                                          child: CachedNetworkImage(
-                                            imageUrl: bookingDetailController
-                                                .profilePicture!,
-                                            fit: BoxFit.cover,
+                              BookingDetailWidgets.errorCard(),
+                              space(),
+                              WebReusedWidgets.headingWidget("Booking Details"),
+                              const SizedBox(
+                                height: 30,
+                              ),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  bookingDetailController.profilePicture == ''
+                                      ? defaultUserIcon(size: 90, square: true)
+                                      : InkWell(
+                                          onTap: () => BookingDetailWidgets()
+                                              .openPhotogrpapherProfile(
+                                                  context),
+                                          child: Container(
                                             height: 130,
                                             width: 130,
+                                            child: ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                      AlignmentConstants
+                                                          .borderRadius),
+                                              child: CachedNetworkImage(
+                                                imageUrl:
+                                                    bookingDetailController
+                                                        .profilePicture!,
+                                                fit: BoxFit.cover,
+                                                height: 130,
+                                                width: 130,
+                                              ),
+                                            ),
                                           ),
                                         ),
-                                      ),
-                                    ),
-                              SizedBox(
-                                width: 20,
+                                  SizedBox(
+                                    width: 20,
+                                  ),
+                                  BookingDetailWidgets()
+                                      .bookingDetailHeader(context),
+                                ],
                               ),
-                              BookingDetailWidgets()
-                                  .bookingDetailHeader(context),
-                            ],
-                          ),
-                          space(),
-                          BookingDetailWidgets.dateTimeDurationCard(
-                              context, true, MediaQuery.of(context).size.width),
-                          space(),
-                          BookingDetailWidgets.locationWidget(context, true),
-                          space(),
-                          BookingDetailWidgets.description(true, context),
-                          space(),
-                          BookingDetailWidgets.paymentMethod(true, context),
-                          space(),
-                          BookingDetailCommonWidgets.headingAndText(
-                            isWeb: true,
-                            heading: 'BOOKING STATUS',
-                            context: context,
-                            icon: null,
-                            bodyText: AuthController().isVerifiedPhotographer
-                                ? '${statusGuidesPhotographer.firstWhere((element) => element['status'] == bookingDetailController.selectedBooking!.value.bookingStatus?.name)['description']}'
-                                : '${statusGuidesUser.firstWhere((element) => element['status'] == bookingDetailController.selectedBooking!.value.bookingStatus?.name)['description']}',
-                          ),
-                          SizedBox(
-                            height: 20,
-                          ),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              vertical: 10,
-                            ),
-                            width: 180,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: ColorConsts.kCardsColor,
-                              borderRadius: BorderRadius.circular(7),
-                            ),
-                            child: Row(
+                              space(),
+                              BookingDetailWidgets.dateTimeDurationCard(context,
+                                  true, MediaQuery.of(context).size.width),
+                              space(),
+                              BookingDetailWidgets.locationWidget(
+                                  context, true),
+                              space(),
+                              BookingDetailWidgets.description(true, context),
+                              space(),
+                              BookingDetailWidgets.paymentMethod(true, context),
+                              space(),
+                              BookingDetailCommonWidgets.headingAndText(
+                                isWeb: true,
+                                heading: 'BOOKING STATUS',
+                                context: context,
+                                icon: null,
+                                bodyText: AuthController()
+                                        .isVerifiedPhotographer
+                                    ? '${statusGuidesPhotographer.firstWhere((element) => element['status'] == bookingDetailController.selectedBooking!.value.bookingStatus?.name)['description']}'
+                                    : '${statusGuidesUser.firstWhere((element) => element['status'] == bookingDetailController.selectedBooking!.value.bookingStatus?.name)['description']}',
+                              ),
+                              SizedBox(
+                                height: 20,
+                              ),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 10,
+                                ),
+                                width: 180,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: ColorConsts.kCardsColor,
+                                  borderRadius: BorderRadius.circular(7),
+                                ),
+                                child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      statusWidget(bookingDetailController
+                                          .selectedBooking!
+                                          .value
+                                          .bookingStatus!
+                                          .name),
+                                    ]),
+                              ),
+                              space(),
+                              BookingDetailWidgets.actionsWidget(
+                                  context: context, isWeb: true),
+                              BookingDetailWidgets.reviewWidget()!,
+                              Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  statusWidget(bookingDetailController
-                                      .selectedBooking!
-                                      .value
-                                      .bookingStatus!
-                                      .name),
-                                ]),
-                          ),
-                          space(),
-                          BookingDetailWidgets.actionsWidget(
-                              context: context, isWeb: true),
-                          BookingDetailWidgets.reviewWidget()!,
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 40),
-                                child: Dispute(
-                                  isWeb: true,
-                                ),
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 40),
+                                    child: Dispute(
+                                      isWeb: true,
+                                    ),
+                                  ),
+                                ],
                               ),
+                              const SizedBox(
+                                height: 80,
+                              )
                             ],
-                          ),
-                          const SizedBox(
-                            height: 80,
-                          )
-                        ],
-                      )),
-          ),
-        ));
+                          )),
+              ),
+            )));
   }
 
   space() => const SizedBox(
