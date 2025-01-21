@@ -150,6 +150,8 @@ class SettingScreen extends StatelessWidget {
                       title: 'Logout',
                       iconPath: AppIcons.logoutIcon,
                       onTap: () async {
+                        Get.find<AuthController>().isLoggedIn.value = false;
+
                         await AuthController().logout(context);
                       },
                     )

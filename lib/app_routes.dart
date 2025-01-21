@@ -4,23 +4,17 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/app_routes_list.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
-import 'package:nyoko/auth/screens/forgot-password/forget_password_screen.dart';
-import 'package:nyoko/auth/screens/otp_verification_screen.dart';
+import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings_screen-app.dart';
 import 'package:nyoko/dashboard/screens/dashboard/dashboard.dart';
 import 'package:nyoko/homescreen/screens/home_screen.dart';
 import 'package:nyoko/notifications/screens/inbox/inbox-user/inbox_screen.dart';
 import 'package:nyoko/notifications/screens/notifications/notifications.dart';
 import 'package:nyoko/notifications/screens/inbox/inbox-photographer-app.dart';
-import 'package:nyoko/auth/screens/login_screen.dart';
-import 'package:nyoko/auth/screens/reset_password_screen.dart';
-import 'package:nyoko/auth/screens/signup_screen.dart';
 import 'package:nyoko/bookings/calender/calander.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/settings/screens/account/account-screen.dart';
-import 'package:nyoko/settings/screens/privacypolicy.dart';
 import 'package:nyoko/settings/screens/settings-screen.dart';
-import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/splash/splash_screen.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
@@ -127,7 +121,7 @@ GoRouter appRoutes = GoRouter(
                 path: AppRoutes.calenderScreen,
                 parentNavigatorKey: _shellNavigatorKey,
                 pageBuilder: (context, state) {
-                  return NoTransitionPage(child: CalenderScreen());
+                  return const NoTransitionPage(child: CalenderScreen());
                 },
                 routes: [
                   AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
@@ -136,6 +130,7 @@ GoRouter appRoutes = GoRouter(
             GoRoute(
                 path: AppRoutes.inboxPhotographerApp,
                 parentNavigatorKey: _shellNavigatorKey,
+                redirect: (context, state) => redirectToLogin(state),
                 pageBuilder: (context, state) {
                   return NoTransitionPage(
                     child: InboxPhotographerApp(),
@@ -147,6 +142,7 @@ GoRouter appRoutes = GoRouter(
                 ]),
             GoRoute(
                 parentNavigatorKey: _shellNavigatorKey,
+                redirect: (context, state) => redirectToLogin(state),
                 path: AppRoutes.settinScreen,
                 pageBuilder: (context, state) {
                   return NoTransitionPage(child: SettingScreen());
@@ -183,6 +179,7 @@ GoRouter appRoutes = GoRouter(
             GoRoute(
                 parentNavigatorKey: _shellNavigatorKey,
                 path: AppRoutes.inboxScreen,
+                redirect: (context, state) => redirectToLogin(state),
                 pageBuilder: (context, state) {
                   return NoTransitionPage(
                     child: InboxScreen(),
@@ -194,6 +191,7 @@ GoRouter appRoutes = GoRouter(
                 ]),
             GoRoute(
                 parentNavigatorKey: _shellNavigatorKey,
+                redirect: (context, state) => redirectToLogin(state),
                 path: AppRoutes.notificationScreen,
                 pageBuilder: (context, state) {
                   return NoTransitionPage(child: NotificationsScreen());
@@ -206,7 +204,7 @@ GoRouter appRoutes = GoRouter(
                 parentNavigatorKey: _shellNavigatorKey,
                 redirect: (context, state) => redirect(context),
                 pageBuilder: (_, __) =>
-                    NoTransitionPage(child: DashboardScreen()),
+                    const NoTransitionPage(child: DashboardScreen()),
                 routes: [
                   AppRouteList().profileScreen(_shellNavigatorKey),
                   AppRouteList().packagesScreen(_shellNavigatorKey),
@@ -232,20 +230,17 @@ String? redirectToLogin(GoRouterState state) {
   final isLoggedIn = Get.find<AuthController>().isLoggedIn;
 
   if (isLoggedIn == true) {
-    return null; // User is logged in, proceed to the target route
+    return null;
   }
 
-  // Save the target route in the AuthController
-  final targetRoute =
-      state.fullPath; // This gives the full path the user was trying to access
-  Get.find<AuthController>().setRedirectAfterLogin(targetRoute!);
-  final message =
-      Uri.encodeComponent("This functionality requires you to be signed in");
-  return "${AppRoutes.loginScreen}?message=$message";
+  final targetRoute = state.fullPath;
+  Get.find<AuthController>().redirectAfterLogin = targetRoute!;
+  Get.delete<LoginController>();
+  return "/${AppRoutes.loginScreen}";
 }
 
 String? redirect(BuildContext context) {
-  bool? isLoggedIn = Get.find<AuthController>().isLoggedIn;
+  bool? isLoggedIn = Get.find<AuthController>().isLoggedIn.value;
 
   return isLoggedIn == true ? null : AppRoutes.initialRoute;
   return null;

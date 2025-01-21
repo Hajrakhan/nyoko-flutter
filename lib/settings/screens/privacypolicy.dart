@@ -16,7 +16,7 @@ import 'package:nyoko/Utils/web-functions.dart'
 class PrivacyPolicy extends StatelessWidget {
   PrivacyPolicy({super.key});
 
-  bool? isLoggedIn = Get.find<AuthController>().isLoggedIn;
+  bool? isLoggedIn = Get.find<AuthController>().isLoggedIn.value;
 
   @override
   Widget build(BuildContext context) {

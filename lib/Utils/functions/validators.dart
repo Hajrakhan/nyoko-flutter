@@ -15,7 +15,7 @@ class Validators {
 
   static String? validateFirstName(String? value) {
     if (value!.isEmpty || value == '') {
-      return 'Please add your first name.';
+      return 'Please add your first name';
     }
     return null;
   }

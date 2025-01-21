@@ -45,10 +45,12 @@ class LayoutScaffold1 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ChatControllerGetx chatController = Get.find();
-
     double size = MediaQuery.of(context).size.width;
-    chatController.getUnreadMessagesCount();
+    if (Get.find<AuthController>().isLoggedIn == true) {
+      ChatControllerGetx chatController = Get.find();
+
+      chatController.getUnreadMessagesCount();
+    }
     return Scaffold(
       resizeToAvoidBottomInset: false,
       extendBodyBehindAppBar: true,
@@ -124,63 +126,99 @@ class LayoutScaffold1 extends StatelessWidget {
   }
 
   List<MyCustomBottomNavBarItem> getItem() {
-    ChatControllerGetx chatController = Get.find();
-    return [
-      isPhotographer == true
-          ? customNavBarItem(
-              initialLocation: '/${AppRoutes.dashbaordScreen}',
-              AppIcons.dashboardIcon,
-              "Home",
-              0,
-            )
-          : customNavBarItem(
-              initialLocation: '/${AppRoutes.homeScreen}',
-              AppIcons.homeIcon,
-              "Home",
-              0,
-            ),
-      customNavBarItem(
-        initialLocation: '/${AppRoutes.photoshootsScreen}',
-        AppIcons.photoshootIcon,
-        "Bookings",
-        1,
-      ),
-      isPhotographer == true
-          ? customNavBarItem(
-              initialLocation: '/${AppRoutes.calenderScreen}',
-              AppIcons.calenderIconpng,
-              "Calender",
-              2,
-            )
-          : customNavBarItem(
-              initialLocation: '/${AppRoutes.inboxScreen}',
-              AppIcons.chatIcon2,
-              "Inbox",
-              2,
-              anyNew: chatController.newMessagesCount > 0 ? true : false),
-      isPhotographer == true
-          ? customNavBarItem(
-              initialLocation: '/${AppRoutes.inboxPhotographerApp}',
-              AppIcons.chatIcon2,
-              "Inbox",
-              3,
-              anyNew: chatController.newNotificationCount > 0 ||
-                      chatController.newMessagesCount > 0
-                  ? true
-                  : false)
-          : customNavBarItem(
-              initialLocation: '/${AppRoutes.notificationScreen}',
-              AppIcons.notificationsIcon,
-              "Notifications",
-              3,
-              anyNew: chatController.newNotificationCount > 0 ? true : false),
-      customNavBarItem(
-          initialLocation: '/${AppRoutes.settinScreen}',
-          AppIcons.profileIconpng,
-          "Profile",
-          4,
-          anyNew: chatController.haveNewNotificationsOnOtherSide > 0),
-    ];
+    if (Get.find<AuthController>().isLoggedIn.value == true) {
+      ChatControllerGetx chatController = Get.find();
+
+      return [
+        isPhotographer == true
+            ? customNavBarItem(
+                initialLocation: '/${AppRoutes.dashbaordScreen}',
+                AppIcons.dashboardIcon,
+                "Home",
+                0,
+              )
+            : customNavBarItem(
+                initialLocation: '/${AppRoutes.homeScreen}',
+                AppIcons.homeIcon,
+                "Home",
+                0,
+              ),
+        customNavBarItem(
+          initialLocation: '/${AppRoutes.photoshootsScreen}',
+          AppIcons.photoshootIcon,
+          "Bookings",
+          1,
+        ),
+        isPhotographer == true
+            ? customNavBarItem(
+                initialLocation: '/${AppRoutes.calenderScreen}',
+                AppIcons.calenderIconpng,
+                "Calender",
+                2,
+              )
+            : customNavBarItem(
+                initialLocation: '/${AppRoutes.inboxScreen}',
+                AppIcons.chatIcon2,
+                "Inbox",
+                2,
+                anyNew: chatController.newMessagesCount > 0 ? true : false),
+        isPhotographer == true
+            ? customNavBarItem(
+                initialLocation: '/${AppRoutes.inboxPhotographerApp}',
+                AppIcons.chatIcon2,
+                "Inbox",
+                3,
+                anyNew: chatController.newNotificationCount > 0 ||
+                        chatController.newMessagesCount > 0
+                    ? true
+                    : false)
+            : customNavBarItem(
+                initialLocation: '/${AppRoutes.notificationScreen}',
+                AppIcons.notificationsIcon,
+                "Notifications",
+                3,
+                anyNew: chatController.newNotificationCount > 0 ? true : false),
+        customNavBarItem(
+            initialLocation: '/${AppRoutes.settinScreen}',
+            AppIcons.profileIconpng,
+            "Profile",
+            4,
+            anyNew: chatController.haveNewNotificationsOnOtherSide > 0),
+      ];
+    } else {
+      return [
+        customNavBarItem(
+          initialLocation: '/${AppRoutes.homeScreen}',
+          AppIcons.homeIcon,
+          "Home",
+          0,
+        ),
+        customNavBarItem(
+          initialLocation: '/${AppRoutes.photoshootsScreen}',
+          AppIcons.photoshootIcon,
+          "Bookings",
+          1,
+        ),
+        customNavBarItem(
+            initialLocation: '/${AppRoutes.inboxScreen}',
+            AppIcons.chatIcon2,
+            "Inbox",
+            2,
+            anyNew: false),
+        customNavBarItem(
+            initialLocation: '/${AppRoutes.notificationScreen}',
+            AppIcons.notificationsIcon,
+            "Notifications",
+            3,
+            anyNew: false),
+        customNavBarItem(
+            initialLocation: '/${AppRoutes.settinScreen}',
+            AppIcons.profileIconpng,
+            "Profile",
+            4,
+            anyNew: false),
+      ];
+    }
   }
 }
 

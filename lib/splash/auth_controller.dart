@@ -17,55 +17,53 @@ import '../backend/auth.dart';
 
 class AuthController extends GetxController {
   int? userId;
-  bool? isLoggedIn;
-  String? _redirectAfterLogin;
+  RxBool isLoggedIn = false.obs;
+  String? redirectAfterLogin = "";
+  String? showText;
   //try auto login
+
+  @override
+  void onInit() {
+    tryAutoLogin();
+    super.onInit();
+  }
+
   Future<bool> tryAutoLogin() async {
     int status = await Auth.verifyToken();
+    print("is  try login ");
+
     if (status == 200) {
-      isLoggedIn = true;
+      isLoggedIn.value = true;
       return true;
     } else {
       int response = await Auth.refreshToken();
       if (response == 200) {
-        isLoggedIn = true;
+        isLoggedIn.value = true;
 
         return true;
       } else {
-        isLoggedIn = false;
+        isLoggedIn.value = false;
 
         return false;
       }
     }
   }
 
-  void setRedirectAfterLogin(String route) {
-    _redirectAfterLogin = route;
-  }
-
-  String? get redirectAfterLogin => _redirectAfterLogin;
-
-  void clearRedirectAfterLogin() {
-    _redirectAfterLogin = null; // Clear once used
-  }
+  get isUserLoggedIn => isLoggedIn.value;
 
   Future<void> logout(context) async {
     await Auth.storage.clear();
-
     Notifications.disconnect();
-
     Get.delete<LoginController>();
     Get.delete<PhotoshootController>();
     Get.delete<NotificationController>();
     Get.delete<ProfileController>();
     Get.delete<NotificationController>();
-    Get.delete<BottombarController>();
-    Get.delete<SettingController>();
-
     Get.delete<ChatControllerGetx>();
-    Get.delete<HomeController>();
     Get.delete<MessagingController>();
-    GoRouter.of(context).go('/${AppRoutes.loginScreen}?logout');
+    Get.find<BottombarController>().onUpdated(0);
+    Get.find<SettingController>().isSelected.value = 0;
+    GoRouter.of(context).go('/${AppRoutes.homeScreen}?logout');
   }
 
   int get getUserId {

@@ -48,7 +48,6 @@ class InitialBindings extends Bindings {
     Get.lazyPut<SettingController>(() => SettingController());
     Get.lazyPut<BottombarController>(() => BottombarController());
     Get.lazyPut<ChatControllerGetx>(() => ChatControllerGetx());
-
     Get.put(InitializationController());
     Get.put(LifecycleController());
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -15,6 +16,7 @@ import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import '../../Utils/functions/validators.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -25,10 +27,6 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final queryParams =
-        GoRouter.of(context).routerDelegate.currentConfiguration.pathParameters;
-    final message = queryParams['message'];
-    print(message);
     return Scaffold(
         resizeToAvoidBottomInset: true,
         extendBodyBehindAppBar: true,
@@ -185,8 +183,69 @@ class LoginScreen extends StatelessWidget {
                   children: [
                     Text(AppString.appName, style: AppStyles.H1Bold()),
                     const SizedBox(
-                      height: 50,
+                      height: 25,
                     ),
+                    SizedBox(
+                      height: 25,
+                    ),
+                    if (Get.find<AuthController>().redirectAfterLogin != "")
+                      Container(
+                        width: MediaQuery.of(context).size.width,
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 8, horizontal: 10),
+                        decoration: BoxDecoration(
+                          color: Color(0xffFF9500).withOpacity(0.22),
+
+                          borderRadius: BorderRadius.circular(7),
+                          //red colour border
+                          border: Border.all(
+                            color: Color(0xffFF9500),
+                            width: 1.5,
+                          ),
+                        ),
+                        child: Center(
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                width: 18,
+                                height: 18,
+                                decoration: BoxDecoration(
+                                  color: Color(0xffFF9500).withOpacity(0.22),
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                    color: const Color(0xffFF9500),
+                                    width: 1.5,
+                                  ),
+                                ),
+                                child: const Center(
+                                    child: Text(
+                                  'i',
+                                  style: TextStyle(
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.bold),
+                                )),
+                              ),
+                              const SizedBox(
+                                width: 9,
+                              ),
+                              Flexible(
+                                child: Text(
+                                  "This page requires you to be signed in",
+                                  style: const TextStyle(
+                                    fontFamily: kFontFamily,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color.fromARGB(255, 238, 238, 238),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                     controller.getError != ""
                         ? InfoWidget(
                             content: MessageText.invalidEmailPassword,

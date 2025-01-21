@@ -14,12 +14,10 @@ import 'package:nyoko/splash/auth_controller.dart';
 class TermsAndConditions extends StatelessWidget {
   TermsAndConditions({super.key});
 
-  bool? isLoggedIn = Get.find<AuthController>().isLoggedIn;
-
   @override
   Widget build(BuildContext context) {
     return TermsAndConditionsScreenWidget(
-      isLoggedIn: isLoggedIn!,
+      isLoggedIn: Get.find<AuthController>().isLoggedIn.value!,
     );
   }
 }

@@ -287,7 +287,8 @@ class PhotographerScreenWeb extends StatelessWidget {
             )
           ],
         ),
-        if (!profileController.isMe(id))
+        if (!profileController.isMe(id) &&
+            Get.find<AuthController>().isLoggedIn.value)
           popupButton(profileController.photographerProfile.value, context)
       ],
     );
