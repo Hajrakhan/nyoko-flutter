@@ -477,8 +477,8 @@ class EditPackageForm extends StatelessWidget {
                   buttonCustom(
                       context: context,
                       title: 'Submit',
-                      onPressed: () =>
-                          packagesController.updatePackage(context)),
+                      onPressed: () => packagesController.updatePackage(context,
+                          pop: false)),
                   const SizedBox(
                     height: AlignmentConstants.bottomPadding,
                   )

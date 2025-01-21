@@ -21,7 +21,9 @@ class PackageDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, constraints) {
       if (constraints.maxWidth > 600) {
-        return PackageDetailWeb();
+        return PackageDetailWeb(
+          packageId: packageId,
+        );
       } else {
         return PackageDetailMobile(
           packageId: packageId,

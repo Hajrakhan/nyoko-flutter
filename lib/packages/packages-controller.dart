@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/functions/parse_error.dart';
@@ -240,8 +241,8 @@ class PackagesController extends GetxController {
         }
 
         if (status == 200) {
-          await getPackages();
-          isLoading.value = false;
+          getPackageById(selectedPackage.value.bookingItem!.id!);
+
           isError.value = false;
           error.value = 'Package updated successfully';
           Future.delayed(const Duration(seconds: 3), () {
@@ -250,16 +251,10 @@ class PackagesController extends GetxController {
           });
           Navigator.of(context).pop();
 
-          if (pop == true) {
-            profileController.getFullProfile();
-            EasyLoading.dismiss();
-            Navigator.of(context).pop();
-          }
           return true;
         }
       }
     } catch (e) {
-      // Handle errors gracefully
       EasyLoading.dismiss();
       String errorMessage = parseError(e);
       error.value = errorMessage;
