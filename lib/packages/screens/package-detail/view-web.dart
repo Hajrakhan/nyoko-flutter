@@ -160,7 +160,6 @@ class PackageDetailWeb extends StatelessWidget {
                                                                           )).then(
                                                                       (value) =>
                                                                           {
-                                                                            GoRouter.of(context).pop(),
                                                                             GoRouter.of(context).pop()
                                                                           });
                                                                 } else if (value ==
