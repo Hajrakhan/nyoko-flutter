@@ -96,43 +96,108 @@ Widget changeCurrencyWidget(context, isWeb) {
                 );
               }
               // }
-
               return DropdownButtonFormField(
-                  icon: const Icon(
-                    Icons.arrow_drop_down,
-                    color: Colors.white,
+                isExpanded: true,
+                dropdownColor: ColorConsts.kCardsColor,
+                value: profileController.selectedCurrency.value,
+                menuMaxHeight: 300,
+                alignment: Alignment.centerLeft,
+                decoration: InputDecoration(
+                  label: const Text(
+                    "Currency",
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                      color: ColorConsts.kBodyTextColor,
+                    ),
                   ),
-                  decoration: InputDecoration(
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(
-                          AlignmentConstants.borderRadius),
-                      borderSide: const BorderSide(
-                        color: ColorConsts.kInputFieldColor,
-                      ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius:
+                        BorderRadius.circular(AlignmentConstants.borderRadius),
+                    borderSide: const BorderSide(
+                      color: ColorConsts.kInputFieldColor,
                     ),
-                    enabledBorder: OutlineInputBorder(
-                      borderSide: const BorderSide(
-                          color: ColorConsts.kCardsColor, width: 2),
-                      borderRadius: BorderRadius.circular(
-                          AlignmentConstants.borderRadius),
-                    ),
-                    contentPadding: const EdgeInsets.symmetric(
-                        vertical: 10, horizontal: 20),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(
-                          AlignmentConstants.borderRadius),
-                    ),
-                    filled: true,
-                    fillColor: ColorConsts.kCardsColor,
                   ),
-                  validator: (value) =>
-                      value == null ? "Select a Currency" : null,
-                  dropdownColor: Colors.black,
-                  value: profileController.selectedCurrency.value,
-                  onChanged: (String? newValue) {
-                    profileController.currency.value = newValue!;
-                  },
-                  items: dropdownItems);
+                  enabledBorder: OutlineInputBorder(
+                    borderSide: const BorderSide(
+                        color: ColorConsts.kCardsColor, width: 2),
+                    borderRadius:
+                        BorderRadius.circular(AlignmentConstants.borderRadius),
+                  ),
+                  contentPadding:
+                      const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+                  border: OutlineInputBorder(
+                    borderRadius:
+                        BorderRadius.circular(AlignmentConstants.borderRadius),
+                  ),
+                  filled: true,
+                  fillColor: ColorConsts.kCardsColor,
+                ),
+                borderRadius: BorderRadius.circular(6),
+                iconSize: 30,
+                iconEnabledColor: ColorConsts.kBodyTextColor,
+                hint: const Text(
+                  "Select a Currency",
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    color: ColorConsts.kBodyTextColor,
+                  ),
+                ),
+                items: currencies
+                    .map((e) => DropdownMenuItem<String>(
+                          value: e.code,
+                          child: Text(
+                            e.code,
+                            style: const TextStyle(
+                              fontSize: 15,
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ))
+                    .toList(),
+                onChanged: (String? newValue) {
+                  profileController.currency.value = newValue!;
+                },
+              );
+              // return DropdownButtonFormField(
+              //     menuMaxHeight: 300,
+              //     icon: const Icon(
+              //       Icons.arrow_drop_down,
+              //       color: Colors.white,
+              //     ),
+              //     decoration: InputDecoration(
+              //       focusedBorder: OutlineInputBorder(
+              //         borderRadius: BorderRadius.circular(
+              //             AlignmentConstants.borderRadius),
+              //         borderSide: const BorderSide(
+              //           color: ColorConsts.kInputFieldColor,
+              //         ),
+              //       ),
+              //       enabledBorder: OutlineInputBorder(
+              //         borderSide: const BorderSide(
+              //             color: ColorConsts.kCardsColor, width: 2),
+              //         borderRadius: BorderRadius.circular(
+              //             AlignmentConstants.borderRadius),
+              //       ),
+              //       contentPadding: const EdgeInsets.symmetric(
+              //           vertical: 10, horizontal: 20),
+              //       border: OutlineInputBorder(
+              //         borderRadius: BorderRadius.circular(
+              //             AlignmentConstants.borderRadius),
+              //       ),
+              //       filled: true,
+              //       fillColor: ColorConsts.kCardsColor,
+              //     ),
+              //     validator: (value) =>
+              //         value == null ? "Select a Currency" : null,
+              //     dropdownColor: Colors.black,
+              //     value: profileController.selectedCurrency.value,
+              //     onChanged: (String? newValue) {
+              //       profileController.currency.value = newValue!;
+              //     },
+              //     items: dropdownItems);
             },
           ),
           const SizedBox(height: 30),
