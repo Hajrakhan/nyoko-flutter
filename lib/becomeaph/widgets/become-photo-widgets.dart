@@ -15,7 +15,7 @@ import 'package:shimmer/shimmer.dart';
 
 class BecomePhotographerReusedWidgets {
   String checklistString = 'Complete these steps to become a photographer';
-  Widget getImage(double height) {
+  Widget getImage(double height, bool isWeb) {
     ProfileController profileController = Get.find();
     PackagesController packagesController = Get.find();
 
@@ -60,7 +60,7 @@ class BecomePhotographerReusedWidgets {
             decoration: BoxDecoration(
               image: DecorationImage(
                 image: AssetImage(s),
-                fit: BoxFit.fitHeight,
+                fit: isWeb ? BoxFit.fitWidth : BoxFit.fitHeight,
               ),
             ),
           ),

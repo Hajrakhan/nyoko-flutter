@@ -26,7 +26,7 @@ class MessageBecomePhotographer {
                 ColorConsts.kBodyTextColor,
               )),
           const SizedBox(height: 50),
-          BecomePhotographerReusedWidgets().getImage(140),
+          BecomePhotographerReusedWidgets().getImage(140, isWeb),
           const SizedBox(height: 50),
           buttonCustom(
             context: context,

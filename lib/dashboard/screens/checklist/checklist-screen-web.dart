@@ -19,9 +19,8 @@ import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dar
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 
 class ChecklistScreenWeb extends StatefulWidget {
-  const ChecklistScreenWeb({
-    super.key,
-  });
+  bool isWeb;
+  ChecklistScreenWeb({super.key, required this.isWeb});
 
   @override
   State<ChecklistScreenWeb> createState() => _BecomePhotographerScreenState();
@@ -174,8 +173,9 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                     ),
                     Container(
                       alignment: Alignment.centerRight,
-                      width: MediaQuery.of(context).size.width * 0.35,
-                      child: BecomePhotographerReusedWidgets().getImage(250),
+                      width: MediaQuery.of(context).size.width * 0.32,
+                      child: BecomePhotographerReusedWidgets()
+                          .getImage(260, widget.isWeb),
                     )
                   ],
                 ),

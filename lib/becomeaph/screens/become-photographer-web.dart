@@ -217,7 +217,8 @@ class _BecomePhotographerScreenState
                     Container(
                       alignment: Alignment.centerRight,
                       width: MediaQuery.of(context).size.width * 0.4,
-                      child: BecomePhotographerReusedWidgets().getImage(250),
+                      child:
+                          BecomePhotographerReusedWidgets().getImage(250, true),
                     )
                   ],
                 )
