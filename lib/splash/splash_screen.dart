@@ -48,7 +48,8 @@ class _SplashScreenState extends State<SplashScreen> {
           GoRouter.of(context).go('/${AppRoutes.homeScreen}');
         }
       } else {
-        GoRouter.of(context).go('/${AppRoutes.loginScreen}');
+        GoRouter.of(context).go('/${AppRoutes.homeScreen}');
+        // GoRouter.of(context).go('/${AppRoutes.loginScreen}');
         Notifications.disconnect();
       }
     }

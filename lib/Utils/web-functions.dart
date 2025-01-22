@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:io';
 import 'dart:js' if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
+import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:dio/dio.dart';
@@ -9,6 +11,8 @@ import 'dart:html' if (dart.library.io) 'package:nyoko/Utils/random.dart'
     as html;
 
 import 'package:http/http.dart' as http;
+import 'package:path_provider/path_provider.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class WebFunctions {
   open(String url) {

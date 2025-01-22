@@ -64,7 +64,8 @@ class PhotographerScreenApp extends StatelessWidget {
                 backgroundColor: Colors.transparent,
                 elevation: 20,
                 actions: [
-                  if (!profileController.isMe(id))
+                  if (!profileController.isMe(id) &&
+                      Get.find<AuthController>().isLoggedIn.value)
                     IconButton(
                         onPressed: () => {
                               _showBottomSheet(
@@ -368,22 +369,24 @@ class PhotographerScreenApp extends StatelessWidget {
       width: MediaQuery.of(context).size.width,
       child: TextButton(
         onPressed: () {
-          FirebaseAnalytics.instance.logEvent(
-              name: 'RequestBooking',
-              parameters: {'photographerId': snapshot.id ?? 0});
-          Get.delete<CreateBookingController>();
-          CreateBookingController createBookingControlelr =
-              Get.put(CreateBookingController());
-          createBookingControlelr.reset();
-          final currentPath = GoRouter.of(context)
-              .routerDelegate
-              .currentConfiguration
-              .fullPath
-              .replaceFirst(
-                  ':photographerId', encodeBookingId(snapshot.id.toString()));
+          if (Get.find<AuthController>().isLoggedIn.value) {
+            FirebaseAnalytics.instance.logEvent(
+                name: 'RequestBooking',
+                parameters: {'photographerId': snapshot.id ?? 0});
+            Get.delete<CreateBookingController>();
+            CreateBookingController createBookingControlelr =
+                Get.put(CreateBookingController());
+            createBookingControlelr.reset();
+            final currentPath = GoRouter.of(context)
+                .routerDelegate
+                .currentConfiguration
+                .fullPath
+                .replaceFirst(
+                    ':photographerId', encodeBookingId(snapshot.id.toString()));
 
-          Navigator.of(context).push(MaterialPageRoute(
-              builder: (Co) => CreateBookingScreen(profile: snapshot)));
+            Navigator.of(context).push(MaterialPageRoute(
+                builder: (Co) => CreateBookingScreen(profile: snapshot)));
+          } else {}
         },
         style: ButtonStyle(
           backgroundColor:

@@ -12,6 +12,7 @@ import 'package:nyoko/homescreen/widgets/user-lazy-loading.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
 import 'package:nyoko/homescreen/widgets/photographer_card_app.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class HomeScreenApp extends StatefulWidget {
   HomeScreenApp({super.key});
@@ -29,8 +30,13 @@ class _HomeScreenAppState extends State<HomeScreenApp> {
 
   Future<void> getPaginatedPhotographers(int pageKey) async {
     try {
-      List<SearchedUserModel> newItems = await SearchData()
-          .searchUser('Qatar', pageKey: pageKey, pageSize: pageSize);
+      print(Get.find<AuthController>().isLoggedIn);
+
+      List<SearchedUserModel> newItems = await SearchData().searchUser(
+        'Qatar',
+        pageKey: pageKey,
+        pageSize: pageSize,
+      );
       List<SearchedUserModel> filteredNewItems = newItems;
 
       final isLastPage = filteredNewItems.length < pageSize;

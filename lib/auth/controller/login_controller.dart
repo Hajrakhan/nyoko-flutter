@@ -73,13 +73,22 @@ class LoginController extends GetxController {
             loginModel.email,
           );
         }
-        if (AuthController().isVerifiedPhotographer) {
-          EasyLoading.dismiss();
-          GoRouter.of(context).go('/dashboard');
-        } else {
-          GoRouter.of(context).go('/home');
+        Get.find<AuthController>().isLoggedIn.value = true;
 
-          EasyLoading.dismiss();
+        if (Get.find<AuthController>().redirectAfterLogin != "") {
+          GoRouter.of(context)
+              .go('${Get.find<AuthController>().redirectAfterLogin}');
+
+          Get.find<AuthController>().redirectAfterLogin = "";
+        } else {
+          if (AuthController().isVerifiedPhotographer) {
+            EasyLoading.dismiss();
+            GoRouter.of(context).go('/dashboard');
+          } else {
+            GoRouter.of(context).go('/home');
+
+            EasyLoading.dismiss();
+          }
         }
 
         return 200;

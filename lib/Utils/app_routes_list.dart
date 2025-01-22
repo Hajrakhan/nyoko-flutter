@@ -3,6 +3,10 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/app_routes.dart';
+import 'package:nyoko/auth/screens/forgot-password/forget_password_screen.dart';
+import 'package:nyoko/auth/screens/login_screen.dart';
+import 'package:nyoko/auth/screens/otp_verification_screen.dart';
+import 'package:nyoko/auth/screens/reset_password_screen.dart';
 import 'package:nyoko/becomeaph/onboarding.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
@@ -40,8 +44,54 @@ import 'package:nyoko/settings/screens/invite.dart';
 import 'package:nyoko/settings/screens/privacypolicy.dart';
 import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
 
+import '../auth/screens/signup_screen.dart';
+
 class AppRouteList {
   //AUTH
+
+  loginScreen(_shellNavigatorKey) => GoRoute(
+      parentNavigatorKey: _shellNavigatorKey,
+      path: AppRoutes.loginScreen,
+      pageBuilder: (_, __) => NoTransitionPage(child: LoginScreen()));
+  resetPasswordScreen(_shellNavigatorKey) => GoRoute(
+      path: AppRoutes.resetPasswordScreen,
+      parentNavigatorKey: _shellNavigatorKey,
+      builder: (context, __) => ResetPassScreen(
+            code: __.pathParameters['code']!,
+          ));
+  otpScreen(_shellNavigatorKey) => GoRoute(
+        path: AppRoutes.otpScreen,
+        parentNavigatorKey: _shellNavigatorKey,
+        redirect: (context, state) {
+          if (state.extra == null) {
+            return '/${AppRoutes.signupScreen}';
+          }
+          return null;
+        },
+        builder: (_, state) {
+          final Map map = state.extra as Map;
+          final String email = map["email"];
+          return OtpVerificationScreen(email: email);
+        },
+      );
+  signupScreen(_shellNavigatorKey) => GoRoute(
+      parentNavigatorKey: _shellNavigatorKey,
+      path: AppRoutes.signupScreen,
+      builder: (_, __) => SignupScreen());
+  forgotPassword(_shellNavigatorKey) => GoRoute(
+      parentNavigatorKey: _shellNavigatorKey,
+      path: AppRoutes.forgotPassword,
+      builder: (_, __) => ForgotPasswordScreen());
+  termsAndConditions1(_shellNavigatorKey) => GoRoute(
+      parentNavigatorKey: _shellNavigatorKey,
+      path: AppRoutes.termsAndConditions,
+      builder: (_, __) => TermsAndConditions());
+
+  privacyPolicyScreen1(_shellNavigatorKey) => GoRoute(
+      parentNavigatorKey: _shellNavigatorKey,
+      path: AppRoutes.privacyPolicyScreen,
+      builder: (_, __) => PrivacyPolicy());
+
   photographerProfileScreen(_shellNavigatorKey) => GoRoute(
           parentNavigatorKey: _shellNavigatorKey,
           path: '${AppRoutes.photographerProfileScreen}/:photographerId',
