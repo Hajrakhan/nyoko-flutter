@@ -174,11 +174,13 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                     Container(
                       alignment: Alignment.centerRight,
                       width: MediaQuery.of(context).size.width * 0.32,
-                      child: BecomePhotographerReusedWidgets()
-                          .getImage(260, widget.isWeb),
+                      child: BecomePhotographerReusedWidgets().getImage(
+                          MediaQuery.of(context).size.height * 0.35,
+                          widget.isWeb),
                     )
                   ],
                 ),
+                const SizedBox(height: 20),
                 if (dashboardController
                         .dashbaordData.value!.profileCompletion! ==
                     100)
@@ -218,8 +220,8 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Container(
-                              width: MediaQuery.of(context).size.width * 0.35,
-                              padding: EdgeInsets.symmetric(horizontal: 50),
+                              width: MediaQuery.of(context).size.width * 0.31,
+                              padding: EdgeInsets.symmetric(horizontal: 20),
                               height: 40,
                               child: BookingDetailWidgets.actionButton(
                                   title: "View Profile",
