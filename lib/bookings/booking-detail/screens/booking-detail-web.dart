@@ -8,7 +8,6 @@ import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/Utils/text_consts/photoshoot_detail_action_text.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
-import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
@@ -16,7 +15,6 @@ import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart'
 import 'package:nyoko/bookings/view-bookings/widgets/request_card_web.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import '../../dispute/dispute-screen.dart';
-// ignore: must_be_immutable
 import 'package:flutter/foundation.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
@@ -62,7 +60,61 @@ class BookingDetailWeb extends StatelessWidget {
                             children: [
                               BookingDetailWidgets.errorCard(),
                               space(),
-                              WebReusedWidgets.headingWidget("Booking Details"),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  WebReusedWidgets.headingWidget(
+                                      "Booking Details"),
+                                  if (bookingDetailController.selectedBooking
+                                          ?.value.bookingStatus!.name !=
+                                      "Discarded")
+                                    if (bookingDetailController.selectedBooking
+                                            ?.value.revisedForm !=
+                                        null)
+                                      InkWell(
+                                        onTap: () {
+                                          PhotoshootController
+                                              photoshootController =
+                                              Get.put(PhotoshootController());
+
+                                          photoshootController
+                                              .discardedBookings.value = [];
+                                          photoshootController
+                                              .setDiscardedBookings(
+                                                  bookingDetailController
+                                                      .selectedBooking!
+                                                      .value
+                                                      .revisedForm);
+                                          final currentPath = GoRouter.of(
+                                                  context)
+                                              .routerDelegate
+                                              .currentConfiguration
+                                              .fullPath
+                                              .replaceFirst(
+                                                  ':id',
+                                                  encodeBookingId(
+                                                      bookingId.toString()));
+                                          GoRouter.of(context).go(
+                                              '$currentPath/${AppRoutes.bookingsHistory}');
+                                        },
+                                        child: Container(
+                                            padding: const EdgeInsets.only(
+                                                right: 20, top: 10, bottom: 10),
+                                            child: Container(
+                                                height: 20,
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                        horizontal: 5),
+                                                child: const Icon(
+                                                  Icons.history,
+                                                  size: 35,
+                                                  color: ColorConsts
+                                                      .kHeadingsAndLogosColor,
+                                                ))),
+                                      ),
+                                ],
+                              ),
                               const SizedBox(
                                 height: 30,
                               ),
@@ -195,60 +247,6 @@ class BookingDetailWeb extends StatelessWidget {
               textAlign: TextAlign.center,
               style: AppStyles.smallBody(ColorConsts.kBodyTextColor)),
         ],
-      ),
-    );
-  }
-
-  AppBar getAppBar(BuildContext context) {
-    BookingDetailController bookingDetailController = Get.find();
-    return AppBar(
-      title: const Text(''),
-      backgroundColor: Colors.transparent,
-      elevation: 0,
-      actions: [
-        if (bookingDetailController
-                .selectedBooking?.value.bookingStatus!.name !=
-            "Discarded")
-          if (bookingDetailController.selectedBooking?.value.revisedForm !=
-              null)
-            Container(
-              padding: const EdgeInsets.only(right: 20, top: 10, bottom: 10),
-              child: InkWell(
-                  onTap: () {
-                    PhotoshootController photoshootController =
-                        Get.put(PhotoshootController());
-
-                    photoshootController.discardedBookings.value = [];
-                    photoshootController.setDiscardedBookings(
-                        bookingDetailController
-                            .selectedBooking!.value.revisedForm);
-                    final currentPath = GoRouter.of(context)
-                        .routerDelegate
-                        .currentConfiguration
-                        .fullPath
-                        .replaceFirst(
-                            ':id', encodeBookingId(bookingId.toString()));
-                    GoRouter.of(context)
-                        .go('$currentPath/${AppRoutes.bookingsHistory}');
-                  },
-                  child: Container(
-                      height: 20,
-                      padding: const EdgeInsets.symmetric(horizontal: 5),
-                      child: const Icon(
-                        Icons.history,
-                        size: 27,
-                        color: ColorConsts.kHeadingsAndLogosColor,
-                      ))),
-            ),
-      ],
-      leading: Container(
-        padding: const EdgeInsets.only(left: 10),
-        child: IconButton(
-          icon: const Icon(Icons.arrow_back_ios),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-        ),
       ),
     );
   }
