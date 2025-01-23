@@ -153,42 +153,39 @@ class BookingButtons {
 
   Widget seeLinkedPhotos(context, isWeb) {
     PhotovaultController photovaultController = Get.find();
-    return Expanded(
-      child: BookingDetailWidgets.actionButton(
-          title: "See Linked Photos",
-          isWeb: isWeb,
-          fill: false,
-          icon:
-              const Icon(Icons.link, color: ColorConsts.kExtraColor, size: 15),
-          color: ColorConsts.kExtraColor,
-          onPressed: () {
-            if (kIsWeb) {
-              try {
-                js.WebFunctions().open(photovaultController.folderName!
-                    .externalLink!); // js.context.callMethod('open',
-                // [photovaultController.folderName!.externalLink]);
-              } catch (e) {
-                showSnackBar(
-                    "Unable to open this link, Invalid url", false, context);
-              }
-            } else {
-              Navigator.of(context).push(MaterialPageRoute(
-                  builder: (context) => ExternalLinkScreen(
-                      photovaultController.folderName!.externalLink!)));
+    return BookingDetailWidgets.actionButton(
+        title: "See Linked Photos",
+        isWeb: isWeb,
+        fill: false,
+        icon: const Icon(Icons.link, color: ColorConsts.kExtraColor, size: 15),
+        color: ColorConsts.kExtraColor,
+        onPressed: () {
+          if (kIsWeb) {
+            try {
+              js.WebFunctions().open(photovaultController
+                  .folderName!.externalLink!); // js.context.callMethod('open',
+              // [photovaultController.folderName!.externalLink]);
+            } catch (e) {
+              showSnackBar(
+                  "Unable to open this link, Invalid url", false, context);
             }
-          },
-          icon2: InkWell(
-              child: const Icon(
-                Icons.content_copy,
-                size: 15,
-                color: ColorConsts.kBodyTextColor,
-              ),
-              onTap: () async {
-                await Clipboard.setData(ClipboardData(
-                    text: photovaultController.folderName!.externalLink!));
-                showSnackBar("Copied to Clipboard!", true, context);
-              })),
-    );
+          } else {
+            Navigator.of(context).push(MaterialPageRoute(
+                builder: (context) => ExternalLinkScreen(
+                    photovaultController.folderName!.externalLink!)));
+          }
+        },
+        icon2: InkWell(
+            child: const Icon(
+              Icons.content_copy,
+              size: 15,
+              color: ColorConsts.kBodyTextColor,
+            ),
+            onTap: () async {
+              await Clipboard.setData(ClipboardData(
+                  text: photovaultController.folderName!.externalLink!));
+              showSnackBar("Copied to Clipboard!", true, context);
+            }));
   }
 
   Widget completeButton(context) {
