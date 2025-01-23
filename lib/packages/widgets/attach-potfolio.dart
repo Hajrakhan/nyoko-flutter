@@ -59,7 +59,14 @@ attachPortfolio(
                         child: attachPortfolioWidget(context, isWeb))));
           }));
     },
-  );
+  ).then((v) {
+    if (packagesController.imagesFromGallery.length +
+            packagesController.localImagesFromGallery.length <
+        4) {
+      Future.delayed(Duration(seconds: 1)).then((v) => showSnackBar(
+          "Please attach at least 4 portfolio images", false, context));
+    }
+  });
 }
 
 attachPortfolioWidget(context, isWeb) {
@@ -97,11 +104,12 @@ attachPortfolioWidget(context, isWeb) {
                         fontWeight: FontWeight.w700,
                       )),
                   InkWell(
-                    onTap: () {
+                    onTap: () async {
                       packagesController.portfolioIds.value =
                           List.from(packagesController.localportfolioIds);
                       packagesController.imagesFromGallery.value =
                           List.from(packagesController.localImagesFromGallery);
+
                       Navigator.of(context).pop();
                     },
                     child: Text("Attach",
