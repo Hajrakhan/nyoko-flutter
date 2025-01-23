@@ -73,6 +73,8 @@ class DeleteAccountWidget extends StatefulWidget {
 
 class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
   AuthController authController = Get.find();
+  final yourScrollController = ScrollController();
+
   bool? isError1;
   final TextEditingController _passController = TextEditingController();
 
@@ -270,9 +272,23 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                         context: context,
                         builder: (context) {
                           return CustomDialog(
-                            width: MediaQuery.of(context).size.width * 0.4,
-                            widget: onOptionSelect(widget.isWeb),
-                          );
+                              width: MediaQuery.of(context).size.width * 0.4,
+                              widget: Padding(
+                                  padding: const EdgeInsets.only(top: 40.0),
+                                  child: RawScrollbar(
+                                      thumbColor: ColorConsts.kCardsColor,
+                                      radius: const Radius.circular(20),
+                                      thumbVisibility: true,
+                                      controller: yourScrollController,
+                                      thickness: 10,
+                                      trackVisibility: true,
+                                      child: SingleChildScrollView(
+                                          controller: yourScrollController,
+                                          child: Padding(
+                                            padding: EdgeInsets.only(
+                                                left: 15, right: 15),
+                                            child: onOptionSelect(widget.isWeb),
+                                          )))));
                         });
                   } else {
                     return showModalBottomSheet(

@@ -60,9 +60,7 @@ attachPortfolio(
           }));
     },
   ).then((v) {
-    if (packagesController.imagesFromGallery.length +
-            packagesController.localImagesFromGallery.length <
-        4) {
+    if (packagesController.portfolioIds.length < 4) {
       Future.delayed(Duration(seconds: 1)).then((v) => showSnackBar(
           "Please attach at least 4 portfolio images", false, context));
     }

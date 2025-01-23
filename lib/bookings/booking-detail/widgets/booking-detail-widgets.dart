@@ -174,6 +174,7 @@ class BookingDetailWidgets {
 
   static Widget locationWidget(context, isWeb) {
     BookingDetailController bookingDetailController = Get.find();
+    final yourScrollController = ScrollController();
 
     return InkWell(
       onTap: () {
@@ -182,15 +183,32 @@ class BookingDetailWidgets {
               context: context,
               builder: (context) {
                 return CustomDialog(
-                    widget: MapViewWidget(
-                      height: MediaQuery.of(context).size.height * 0.5,
-                      width: MediaQuery.of(context).size.width * 0.4,
-                      myLocation: LatLng(
-                          double.parse(bookingDetailController
-                              .selectedBooking!.value.lat!),
-                          double.parse(bookingDetailController
-                              .selectedBooking!.value.lng!)),
-                    ),
+                    widget: Padding(
+                        padding: const EdgeInsets.only(top: 40.0),
+                        child: RawScrollbar(
+                            thumbColor: ColorConsts.kCardsColor,
+                            radius: const Radius.circular(20),
+                            thumbVisibility: true,
+                            controller: yourScrollController,
+                            thickness: 10,
+                            trackVisibility: true,
+                            child: SingleChildScrollView(
+                                controller: yourScrollController,
+                                child: Padding(
+                                    padding:
+                                        EdgeInsets.only(left: 15, right: 15),
+                                    child: MapViewWidget(
+                                      height:
+                                          MediaQuery.of(context).size.height *
+                                              0.5,
+                                      width: MediaQuery.of(context).size.width *
+                                          0.4,
+                                      myLocation: LatLng(
+                                          double.parse(bookingDetailController
+                                              .selectedBooking!.value.lat!),
+                                          double.parse(bookingDetailController
+                                              .selectedBooking!.value.lng!)),
+                                    ))))),
                     width: MediaQuery.of(context).size.width * 0.4);
               });
         } else {

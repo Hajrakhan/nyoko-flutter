@@ -62,7 +62,6 @@ class AuthController extends GetxController {
     Get.delete<ChatControllerGetx>();
     Get.delete<MessagingController>();
     Get.find<BottombarController>().onUpdated(0);
-    Get.find<SettingController>().isSelected.value = 0;
     GoRouter.of(context).go('/${AppRoutes.homeScreen}?logout');
   }
 

@@ -517,138 +517,174 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
     showDialog<void>(
         context: context,
         builder: (context) => CustomDialog(
-            widget: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                const Text("Send Location",
-                    style: TextStyle(
-                      fontFamily: kFontFamily,
-                      fontSize: 18,
-                      letterSpacing: -0.7,
-                      color: ColorConsts.kBodyTextColor,
-                      fontWeight: FontWeight.bold,
-                    )),
-                const SizedBox(
-                  height: 20,
-                ),
-                autoCompleteTextField(_locationFocusNode),
-
-                Container(
-                  margin: const EdgeInsets.only(top: 20, bottom: 20),
-                  height: MediaQuery.of(context).size.height * 0.48,
-                  width: width,
-                  child: Stack(
-                    children: <Widget>[
-                      GoogleMap(
-                        mapType: MapType.normal,
-                        liteModeEnabled: false,
-                        initialCameraPosition: CameraPosition(
-                          target: myLocation!,
-                          zoom: 15,
-                        ),
-                        mapToolbarEnabled: false,
-                        myLocationEnabled: false,
-                        myLocationButtonEnabled: false,
-                        buildingsEnabled: false,
-                        scrollGesturesEnabled: true,
-                        zoomControlsEnabled: false,
-                        zoomGesturesEnabled: true,
-                        cameraTargetBounds: CameraTargetBounds.unbounded,
-                        onCameraMove: (position) async {
-                          FocusManager.instance.primaryFocus?.unfocus();
-                          // Make center of the map as the picked location
-                          setState(() {
-                            myLocation = _searchController.text.isNotEmpty
-                                ? LatLng(
-                                    position.target.latitude,
-                                    position.target.longitude,
-                                  )
-                                : myLocation;
-                          });
-                        },
-                        onCameraIdle: () async {
-                          FocusManager.instance.primaryFocus?.unfocus();
-                          //user dragged map
-                          if (isMapDragged) {
-                            final GoogleMapController controller =
-                                await _controller.future;
-
-                            myLocation = await controller.getLatLng(
-                              ScreenCoordinate(
-                                x: (MediaQuery.of(context).size.width * 0.5)
-                                    .floor(),
-                                y: ((MediaQuery.of(context).size.height) *
-                                        0.70 /
-                                        2)
-                                    .floor(),
-                              ),
-                            );
-                          } else {
-                            isMapDragged = true;
-                          }
-                        },
-                        onMapCreated: (GoogleMapController controller) {
-                          setState(() {
-                            mapController = controller;
-                            controller.moveCamera(
-                              CameraUpdate.newCameraPosition(
-                                CameraPosition(
-                                  target: myLocation!,
-                                  zoom: 15,
+            widget: Padding(
+                padding: const EdgeInsets.only(top: 40.0),
+                child: RawScrollbar(
+                    thumbColor: ColorConsts.kCardsColor,
+                    radius: const Radius.circular(20),
+                    thumbVisibility: true,
+                    controller: yourScrollController,
+                    thickness: 10,
+                    trackVisibility: true,
+                    child: SingleChildScrollView(
+                        controller: yourScrollController,
+                        child: Padding(
+                            padding: EdgeInsets.only(left: 15, right: 15),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                const Text("Send Location",
+                                    style: TextStyle(
+                                      fontFamily: kFontFamily,
+                                      fontSize: 18,
+                                      letterSpacing: -0.7,
+                                      color: ColorConsts.kBodyTextColor,
+                                      fontWeight: FontWeight.bold,
+                                    )),
+                                const SizedBox(
+                                  height: 20,
                                 ),
-                              ),
-                            );
-                          });
-                          _controller.complete(controller);
-                        },
-                      ),
+                                autoCompleteTextField(_locationFocusNode),
 
-                      //pick icon in center
-                      Positioned(
-                        top: MediaQuery.of(context).size.width * 0.5 - 25,
-                        left: MediaQuery.of(context).size.width * 0.5 - 25,
-                        child: Container(
-                          height: 50,
-                          width: 50,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(50),
-                            //little shadow
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withOpacity(0.3),
-                                spreadRadius: 0.5,
-                                blurRadius: 10,
-                                offset: const Offset(
-                                    0, 25), // changes position of shadow
-                              ),
-                            ],
-                          ),
-                          child: const Icon(
-                            Icons.location_on,
-                            size: 50,
-                            color: ColorConsts.kCancelButtonColor,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                                Container(
+                                  margin: const EdgeInsets.only(
+                                      top: 20, bottom: 20),
+                                  height:
+                                      MediaQuery.of(context).size.height * 0.48,
+                                  width: width,
+                                  child: Stack(
+                                    children: <Widget>[
+                                      GoogleMap(
+                                        mapType: MapType.normal,
+                                        liteModeEnabled: false,
+                                        initialCameraPosition: CameraPosition(
+                                          target: myLocation!,
+                                          zoom: 15,
+                                        ),
+                                        mapToolbarEnabled: false,
+                                        myLocationEnabled: false,
+                                        myLocationButtonEnabled: false,
+                                        buildingsEnabled: false,
+                                        scrollGesturesEnabled: true,
+                                        zoomControlsEnabled: false,
+                                        zoomGesturesEnabled: true,
+                                        cameraTargetBounds:
+                                            CameraTargetBounds.unbounded,
+                                        onCameraMove: (position) async {
+                                          FocusManager.instance.primaryFocus
+                                              ?.unfocus();
+                                          // Make center of the map as the picked location
+                                          setState(() {
+                                            myLocation = _searchController
+                                                    .text.isNotEmpty
+                                                ? LatLng(
+                                                    position.target.latitude,
+                                                    position.target.longitude,
+                                                  )
+                                                : myLocation;
+                                          });
+                                        },
+                                        onCameraIdle: () async {
+                                          FocusManager.instance.primaryFocus
+                                              ?.unfocus();
+                                          //user dragged map
+                                          if (isMapDragged) {
+                                            final GoogleMapController
+                                                controller =
+                                                await _controller.future;
 
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    personNameCard(),
-                    sendImageButton("location", onTap: () {
-                      Navigator.of(context).pop();
-                    }),
-                  ],
-                )
+                                            myLocation =
+                                                await controller.getLatLng(
+                                              ScreenCoordinate(
+                                                x: (MediaQuery.of(context)
+                                                            .size
+                                                            .width *
+                                                        0.5)
+                                                    .floor(),
+                                                y: ((MediaQuery.of(context)
+                                                            .size
+                                                            .height) *
+                                                        0.70 /
+                                                        2)
+                                                    .floor(),
+                                              ),
+                                            );
+                                          } else {
+                                            isMapDragged = true;
+                                          }
+                                        },
+                                        onMapCreated:
+                                            (GoogleMapController controller) {
+                                          setState(() {
+                                            mapController = controller;
+                                            controller.moveCamera(
+                                              CameraUpdate.newCameraPosition(
+                                                CameraPosition(
+                                                  target: myLocation!,
+                                                  zoom: 15,
+                                                ),
+                                              ),
+                                            );
+                                          });
+                                          _controller.complete(controller);
+                                        },
+                                      ),
 
-                //map
-              ],
-            ),
+                                      //pick icon in center
+                                      Positioned(
+                                        top: MediaQuery.of(context).size.width *
+                                                0.5 -
+                                            25,
+                                        left:
+                                            MediaQuery.of(context).size.width *
+                                                    0.5 -
+                                                25,
+                                        child: Container(
+                                          height: 50,
+                                          width: 50,
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(50),
+                                            //little shadow
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: Colors.black
+                                                    .withOpacity(0.3),
+                                                spreadRadius: 0.5,
+                                                blurRadius: 10,
+                                                offset: const Offset(0,
+                                                    25), // changes position of shadow
+                                              ),
+                                            ],
+                                          ),
+                                          child: const Icon(
+                                            Icons.location_on,
+                                            size: 50,
+                                            color:
+                                                ColorConsts.kCancelButtonColor,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    personNameCard(),
+                                    sendImageButton("location", onTap: () {
+                                      Navigator.of(context).pop();
+                                    }),
+                                  ],
+                                )
+
+                                //map
+                              ],
+                            ))))),
             width: MediaQuery.of(context).size.width * 0.5));
   }
 
@@ -749,30 +785,45 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
         context: context,
         builder: (context) => CustomDialog(
             width: MediaQuery.of(context).size.width * 0.5,
-            widget: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Container(
-                  height: MediaQuery.of(context).size.height * 0.65,
-                  child: SfPdfViewer.memory(
-                    imageFile.files.first.bytes!,
-                    key: _pdfViewerKey,
-                  ),
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    personNameCard(),
-                    sendImageButton("doc", onTap: () {
-                      Navigator.of(context).pop();
-                    }),
-                  ],
-                )
-              ],
-            )));
+            widget: Padding(
+                padding: const EdgeInsets.only(top: 40.0),
+                child: RawScrollbar(
+                    thumbColor: ColorConsts.kCardsColor,
+                    radius: const Radius.circular(20),
+                    thumbVisibility: true,
+                    controller: yourScrollController,
+                    thickness: 10,
+                    trackVisibility: true,
+                    child: SingleChildScrollView(
+                        controller: yourScrollController,
+                        child: Padding(
+                            padding: EdgeInsets.only(left: 15, right: 15),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                Container(
+                                  height:
+                                      MediaQuery.of(context).size.height * 0.65,
+                                  child: SfPdfViewer.memory(
+                                    imageFile.files.first.bytes!,
+                                    key: _pdfViewerKey,
+                                  ),
+                                ),
+                                const SizedBox(
+                                  height: 10,
+                                ),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    personNameCard(),
+                                    sendImageButton("doc", onTap: () {
+                                      Navigator.of(context).pop();
+                                    }),
+                                  ],
+                                )
+                              ],
+                            )))))));
   }
 
   void _showImagePreview(
@@ -783,127 +834,165 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
     showDialog<void>(
         context: context,
         builder: (context) => CustomDialog(
-              widget: StatefulBuilder(builder: (context, setState) {
-                return Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Container(
-                      width: double.infinity,
-                      height: MediaQuery.of(context).size.height * 0.60,
-                      child: image.isNotEmpty
-                          ? PageView.builder(
-                              itemCount: image.length,
-                              onPageChanged: (index) {
-                                setState(() {
-                                  currentIndex = index;
-                                });
-                              },
-                              itemBuilder: (context, index) {
-                                return Container(
-                                  height: 250,
-                                  width: double.infinity,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                  child: Image.network(
-                                    image[currentIndex].path,
-                                    fit: BoxFit.fitWidth,
-                                  ),
-                                );
-                              },
-                            )
-                          : const Center(
-                              child: Text(
-                                'No images to display',
-                                style: TextStyle(color: Colors.white),
-                              ),
-                            ),
-                    ),
-                    SizedBox(
-                      height: 50,
-                      child: ListView.builder(
-                        shrinkWrap: true,
-                        scrollDirection: Axis.horizontal,
-                        itemCount: image.length,
-                        itemBuilder: (context, index) {
-                          return GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                currentIndex = index;
-                                print(currentIndex);
-                              });
-                            },
-                            child: Stack(
-                              children: [
-                                Container(
-                                    width: 50,
-                                    margin: const EdgeInsets.only(right: 5),
-                                    height: 45,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(
-                                          AlignmentConstants.borderRadius),
+              widget: Padding(
+                  padding: const EdgeInsets.only(top: 40.0),
+                  child: RawScrollbar(
+                      thumbColor: ColorConsts.kCardsColor,
+                      radius: const Radius.circular(20),
+                      thumbVisibility: true,
+                      controller: yourScrollController,
+                      thickness: 10,
+                      trackVisibility: true,
+                      child: SingleChildScrollView(
+                          controller: yourScrollController,
+                          child: Padding(
+                              padding: EdgeInsets.only(left: 15, right: 15),
+                              child:
+                                  StatefulBuilder(builder: (context, setState) {
+                                return Column(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    Container(
+                                      width: double.infinity,
+                                      height:
+                                          MediaQuery.of(context).size.height *
+                                              0.60,
+                                      child: image.isNotEmpty
+                                          ? PageView.builder(
+                                              itemCount: image.length,
+                                              onPageChanged: (index) {
+                                                setState(() {
+                                                  currentIndex = index;
+                                                });
+                                              },
+                                              itemBuilder: (context, index) {
+                                                return Container(
+                                                  height: 250,
+                                                  width: double.infinity,
+                                                  decoration: BoxDecoration(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            10),
+                                                  ),
+                                                  child: Image.network(
+                                                    image[currentIndex].path,
+                                                    fit: BoxFit.fitWidth,
+                                                  ),
+                                                );
+                                              },
+                                            )
+                                          : const Center(
+                                              child: Text(
+                                                'No images to display',
+                                                style: TextStyle(
+                                                    color: Colors.white),
+                                              ),
+                                            ),
                                     ),
-                                    child: ClipRRect(
-                                        borderRadius: BorderRadius.circular(
-                                            AlignmentConstants.borderRadius),
-                                        child: Image.network(
-                                          image[index].path,
-                                          fit: BoxFit.cover,
-                                        ))),
-                                if (currentIndex == index)
-                                  Positioned(
-                                    child: GestureDetector(
-                                      onTap: () {
-                                        setState(() {
-                                          image.removeAt(index);
-                                          if (image.isEmpty) {
-                                            Navigator.of(context).pop();
-                                          } else {
-                                            currentIndex = image.length - 1;
-                                          }
-                                        });
-                                      },
-                                      child: Container(
-                                        width: 50,
-                                        margin: const EdgeInsets.only(right: 5),
-                                        height: 45,
-                                        alignment: Alignment.center,
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(
-                                              AlignmentConstants.borderRadius),
-                                          border: Border.all(
-                                            color: ColorConsts.kBodyTextColor,
-                                            width: 1,
-                                          ),
-                                          color: Colors.black.withOpacity(0.5),
-                                        ),
-                                        child: const Icon(
-                                          Icons.delete_outline,
-                                          color: ColorConsts.kBodyTextColor,
-                                          size: 35,
-                                        ),
+                                    SizedBox(
+                                      height: 50,
+                                      child: ListView.builder(
+                                        shrinkWrap: true,
+                                        scrollDirection: Axis.horizontal,
+                                        itemCount: image.length,
+                                        itemBuilder: (context, index) {
+                                          return GestureDetector(
+                                            onTap: () {
+                                              setState(() {
+                                                currentIndex = index;
+                                                print(currentIndex);
+                                              });
+                                            },
+                                            child: Stack(
+                                              children: [
+                                                Container(
+                                                    width: 50,
+                                                    margin:
+                                                        const EdgeInsets.only(
+                                                            right: 5),
+                                                    height: 45,
+                                                    decoration: BoxDecoration(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              AlignmentConstants
+                                                                  .borderRadius),
+                                                    ),
+                                                    child: ClipRRect(
+                                                        borderRadius:
+                                                            BorderRadius.circular(
+                                                                AlignmentConstants
+                                                                    .borderRadius),
+                                                        child: Image.network(
+                                                          image[index].path,
+                                                          fit: BoxFit.cover,
+                                                        ))),
+                                                if (currentIndex == index)
+                                                  Positioned(
+                                                    child: GestureDetector(
+                                                      onTap: () {
+                                                        setState(() {
+                                                          image.removeAt(index);
+                                                          if (image.isEmpty) {
+                                                            Navigator.of(
+                                                                    context)
+                                                                .pop();
+                                                          } else {
+                                                            currentIndex =
+                                                                image.length -
+                                                                    1;
+                                                          }
+                                                        });
+                                                      },
+                                                      child: Container(
+                                                        width: 50,
+                                                        margin: const EdgeInsets
+                                                            .only(right: 5),
+                                                        height: 45,
+                                                        alignment:
+                                                            Alignment.center,
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          borderRadius:
+                                                              BorderRadius.circular(
+                                                                  AlignmentConstants
+                                                                      .borderRadius),
+                                                          border: Border.all(
+                                                            color: ColorConsts
+                                                                .kBodyTextColor,
+                                                            width: 1,
+                                                          ),
+                                                          color: Colors.black
+                                                              .withOpacity(0.5),
+                                                        ),
+                                                        child: const Icon(
+                                                          Icons.delete_outline,
+                                                          color: ColorConsts
+                                                              .kBodyTextColor,
+                                                          size: 35,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                //size of image
+                                              ],
+                                            ),
+                                          );
+                                        },
                                       ),
                                     ),
-                                  ),
-                                //size of image
-                              ],
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        personNameCard(),
-                        sendImageButton("image", onTap: () {
-                          Navigator.of(context).pop();
-                        }),
-                      ],
-                    )
-                  ],
-                );
-              }),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        personNameCard(),
+                                        sendImageButton("image", onTap: () {
+                                          Navigator.of(context).pop();
+                                        }),
+                                      ],
+                                    )
+                                  ],
+                                );
+                              }))))),
               width: MediaQuery.of(context).size.width * 0.45,
             ));
   }

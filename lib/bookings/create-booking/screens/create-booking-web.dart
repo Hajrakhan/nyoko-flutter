@@ -19,6 +19,7 @@ class CreateBookingWidgets {
   CreateBooking({context, PhotographerFullProfile? profile}) {
     CreateBookingController createBookingController = Get.find();
     createBookingController.getCurrency();
+    final yourScrollController = ScrollController();
 
     return showDialog<void>(
         context: context,
@@ -26,64 +27,95 @@ class CreateBookingWidgets {
           return CustomDialog(
             padding: 0.0,
             width: MediaQuery.of(context).size.width * 0.45,
-            widget: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                CreateReusedWidget.header(
-                    isWeb: true,
-                    profilePhoto: profile!.profilePhoto,
-                    name:
-                        '${profile.firstName ?? ''} ${profile.lastName ?? ''}'),
-                CreateReusedWidget.divider(),
-                CreateReusedWidget.ratingAndPrice(
-                    isWeb: true,
-                    price: profile.minPrice!,
-                    totalRating: profile.totalRating!,
-                    totalReview: profile.totalReviews!),
-                CreateReusedWidget.errorSuccess(),
-                CreateReusedWidget.dateTimePackageForm(context, profile, true),
-                CreateReusedWidget.locationWidget(
-                    context,
-                    () => onLocationTapWeb(
-                        context: context,
-                        myLocation: createBookingController.myLocation.value,
-                        isMapDragged:
-                            createBookingController.location.value == ""
-                                ? true
-                                : false,
-                        location: createBookingController.location.value,
-                        onLocationSelected: (value, _myLocation) {
-                          String lat = _myLocation.latitude.toString();
-                          String lng = _myLocation.longitude.toString();
-                          createBookingController.location.value = value;
-                          createBookingController.myLocation.value = LatLng(
-                              double.parse(
-                                  lat.length > 9 ? lat.substring(0, 9) : lat),
-                              double.parse(
-                                  lng.length > 9 ? lng.substring(0, 9) : lng));
-                        })),
-                CreateReusedWidget.bookingDescriptionWidget(context, true),
-                CreateReusedWidget.paymentMethod(),
-                Container(
-                    width: MediaQuery.of(context).size.width * 0.32,
-                    margin: const EdgeInsets.symmetric(vertical: 8),
-                    child: WebbuttonCustom(
-                        color: ColorConsts.kHeadingsAndLogosColor,
-                        title: 'Request a Booking',
-                        onPressed: () {
-                          createBookingController.createPhotoshoot(
-                              context, true);
-                        },
-                        context: context)),
-                CreateReusedWidget.divider(),
-                CreateReusedWidget.PriceWidget(),
-              ],
-            ),
+            widget: Padding(
+                padding: const EdgeInsets.only(top: 40.0),
+                child: RawScrollbar(
+                    thumbColor: ColorConsts.kCardsColor,
+                    radius: const Radius.circular(20),
+                    thumbVisibility: true,
+                    controller: yourScrollController,
+                    thickness: 10,
+                    trackVisibility: true,
+                    child: SingleChildScrollView(
+                        controller: yourScrollController,
+                        child: Padding(
+                            padding: EdgeInsets.only(left: 15, right: 15),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                CreateReusedWidget.header(
+                                    isWeb: true,
+                                    profilePhoto: profile!.profilePhoto,
+                                    name:
+                                        '${profile.firstName ?? ''} ${profile.lastName ?? ''}'),
+                                CreateReusedWidget.divider(),
+                                CreateReusedWidget.ratingAndPrice(
+                                    isWeb: true,
+                                    price: profile.minPrice!,
+                                    totalRating: profile.totalRating!,
+                                    totalReview: profile.totalReviews!),
+                                CreateReusedWidget.errorSuccess(),
+                                CreateReusedWidget.dateTimePackageForm(
+                                    context, profile, true),
+                                CreateReusedWidget.locationWidget(
+                                    context,
+                                    () => onLocationTapWeb(
+                                        context: context,
+                                        myLocation: createBookingController
+                                            .myLocation.value,
+                                        isMapDragged: createBookingController
+                                                    .location.value ==
+                                                ""
+                                            ? true
+                                            : false,
+                                        location: createBookingController
+                                            .location.value,
+                                        onLocationSelected:
+                                            (value, _myLocation) {
+                                          String lat =
+                                              _myLocation.latitude.toString();
+                                          String lng =
+                                              _myLocation.longitude.toString();
+                                          createBookingController
+                                              .location.value = value;
+                                          createBookingController
+                                                  .myLocation.value =
+                                              LatLng(
+                                                  double.parse(lat.length > 9
+                                                      ? lat.substring(0, 9)
+                                                      : lat),
+                                                  double.parse(lng.length > 9
+                                                      ? lng.substring(0, 9)
+                                                      : lng));
+                                        })),
+                                CreateReusedWidget.bookingDescriptionWidget(
+                                    context, true),
+                                CreateReusedWidget.paymentMethod(),
+                                Container(
+                                    width: MediaQuery.of(context).size.width *
+                                        0.32,
+                                    margin:
+                                        const EdgeInsets.symmetric(vertical: 8),
+                                    child: WebbuttonCustom(
+                                        color:
+                                            ColorConsts.kHeadingsAndLogosColor,
+                                        title: 'Request a Booking',
+                                        onPressed: () {
+                                          createBookingController
+                                              .createPhotoshoot(context, true);
+                                        },
+                                        context: context)),
+                                CreateReusedWidget.divider(),
+                                CreateReusedWidget.PriceWidget(),
+                              ],
+                            ))))),
           );
         });
   }
 
   reviseBooking({context, required BookingModel bookingModel, int? chatId}) {
+    final yourScrollController = ScrollController();
+
     CreateBookingController createBookingController = Get.find();
     createBookingController.getCurrency();
 
@@ -91,10 +123,24 @@ class CreateBookingWidgets {
         context: context,
         builder: (context) {
           return CustomDialog(
-            padding: 0.0,
-            width: MediaQuery.of(context).size.width * 0.45,
-            widget: reviseBookingForm(bookingModel, context, true, chatId),
-          );
+              padding: 0.0,
+              width: MediaQuery.of(context).size.width * 0.45,
+              widget: Padding(
+                  padding: const EdgeInsets.only(top: 40.0),
+                  child: RawScrollbar(
+                      thumbColor: ColorConsts.kCardsColor,
+                      radius: const Radius.circular(20),
+                      thumbVisibility: true,
+                      controller: yourScrollController,
+                      thickness: 10,
+                      trackVisibility: true,
+                      child: SingleChildScrollView(
+                          controller: yourScrollController,
+                          child: Padding(
+                            padding: EdgeInsets.only(left: 15, right: 15),
+                            child: reviseBookingForm(
+                                bookingModel, context, true, chatId),
+                          )))));
         });
   }
 
@@ -104,6 +150,8 @@ class CreateBookingWidgets {
       final OnLocationSelected? onLocationSelected,
       String? location,
       bool? isMapDragged}) {
+    final yourScrollController = ScrollController();
+
     CreateBookingController createBookingController = Get.find();
     Completer<GoogleMapController> _controller =
         Completer<GoogleMapController>();
@@ -112,128 +160,168 @@ class CreateBookingWidgets {
     showDialog<void>(
         context: context,
         builder: (context) => CustomDialog(
-              widget: StatefulBuilder(builder: (context, setState) {
-                return Column(children: [
-                  Container(
-                    height: height * 0.09,
-                    width: MediaQuery.of(context).size.width * 0.42,
-                    child: autoCompleteTextFieldWeb(true),
-                  ),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 0,
-                      horizontal: 10,
-                    ),
-                    child: Stack(children: [
-                      Container(
-                        height: height * 0.5,
-                        width: MediaQuery.of(context).size.width * 0.4,
-                        color: ColorConsts.kCardsColor,
-                        child: Stack(
-                          children: <Widget>[
-                            GoogleMap(
-                              mapType: MapType.normal,
-                              liteModeEnabled: false,
-                              initialCameraPosition: CameraPosition(
-                                target: myLocation!,
-                                zoom: 15,
-                              ),
-                              mapToolbarEnabled: false,
-                              myLocationEnabled: false,
-                              myLocationButtonEnabled: false,
-                              buildingsEnabled: false,
-                              scrollGesturesEnabled: kIsWeb ? false : true,
-                              zoomControlsEnabled: false,
-                              zoomGesturesEnabled: true,
-                              cameraTargetBounds: CameraTargetBounds.unbounded,
-                              onCameraMove: (position) async {
-                                FocusManager.instance.primaryFocus?.unfocus();
-                                // Make center of the map as the picked location
-                                setState(() {
-                                  myLocation = createBookingController
-                                          .searchController.text.isNotEmpty
-                                      ? LatLng(
-                                          position.target.latitude,
-                                          position.target.longitude,
-                                        )
-                                      : myLocation;
-                                });
-                              },
-                              onCameraIdle: () async {
-                                FocusManager.instance.primaryFocus?.unfocus();
-                              },
-                              onMapCreated: (GoogleMapController controller) {
-                                setState(() {
-                                  createBookingController.mapController =
-                                      controller;
-                                  controller.moveCamera(
-                                    CameraUpdate.newCameraPosition(
-                                      CameraPosition(
-                                        target: myLocation!,
-                                        zoom: 15,
-                                      ),
+              widget: Padding(
+                  padding: const EdgeInsets.only(top: 40.0),
+                  child: RawScrollbar(
+                      thumbColor: ColorConsts.kCardsColor,
+                      radius: const Radius.circular(20),
+                      thumbVisibility: true,
+                      controller: yourScrollController,
+                      thickness: 10,
+                      trackVisibility: true,
+                      child: SingleChildScrollView(
+                          controller: yourScrollController,
+                          child: Padding(
+                              padding: EdgeInsets.only(left: 15, right: 15),
+                              child:
+                                  StatefulBuilder(builder: (context, setState) {
+                                return Column(children: [
+                                  Container(
+                                    height: height * 0.09,
+                                    width: MediaQuery.of(context).size.width *
+                                        0.42,
+                                    child: autoCompleteTextFieldWeb(true),
+                                  ),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 0,
+                                      horizontal: 10,
                                     ),
-                                  );
-                                });
-                                _controller.complete(controller);
-                              },
-                            ),
+                                    child: Stack(children: [
+                                      Container(
+                                        height: height * 0.5,
+                                        width:
+                                            MediaQuery.of(context).size.width *
+                                                0.4,
+                                        color: ColorConsts.kCardsColor,
+                                        child: Stack(
+                                          children: <Widget>[
+                                            GoogleMap(
+                                              mapType: MapType.normal,
+                                              liteModeEnabled: false,
+                                              initialCameraPosition:
+                                                  CameraPosition(
+                                                target: myLocation!,
+                                                zoom: 15,
+                                              ),
+                                              mapToolbarEnabled: false,
+                                              myLocationEnabled: false,
+                                              myLocationButtonEnabled: false,
+                                              buildingsEnabled: false,
+                                              scrollGesturesEnabled:
+                                                  kIsWeb ? false : true,
+                                              zoomControlsEnabled: false,
+                                              zoomGesturesEnabled: true,
+                                              cameraTargetBounds:
+                                                  CameraTargetBounds.unbounded,
+                                              onCameraMove: (position) async {
+                                                FocusManager
+                                                    .instance.primaryFocus
+                                                    ?.unfocus();
+                                                // Make center of the map as the picked location
+                                                setState(() {
+                                                  myLocation =
+                                                      createBookingController
+                                                              .searchController
+                                                              .text
+                                                              .isNotEmpty
+                                                          ? LatLng(
+                                                              position.target
+                                                                  .latitude,
+                                                              position.target
+                                                                  .longitude,
+                                                            )
+                                                          : myLocation;
+                                                });
+                                              },
+                                              onCameraIdle: () async {
+                                                FocusManager
+                                                    .instance.primaryFocus
+                                                    ?.unfocus();
+                                              },
+                                              onMapCreated: (GoogleMapController
+                                                  controller) {
+                                                setState(() {
+                                                  createBookingController
+                                                          .mapController =
+                                                      controller;
+                                                  controller.moveCamera(
+                                                    CameraUpdate
+                                                        .newCameraPosition(
+                                                      CameraPosition(
+                                                        target: myLocation!,
+                                                        zoom: 15,
+                                                      ),
+                                                    ),
+                                                  );
+                                                });
+                                                _controller
+                                                    .complete(controller);
+                                              },
+                                            ),
 
-                            //pick icon in center
-                            Positioned(
-                              top: height * 0.2 - 25,
-                              left:
-                                  MediaQuery.of(context).size.width * 0.2 - 25,
-                              child: Container(
-                                height: 50,
-                                width: 50,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(50),
-                                  //little shadow
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.black.withOpacity(0.3),
-                                      spreadRadius: 0.5,
-                                      blurRadius: 10,
-                                      offset: const Offset(
-                                          0, 25), // changes position of shadow
+                                            //pick icon in center
+                                            Positioned(
+                                              top: height * 0.2 - 25,
+                                              left: MediaQuery.of(context)
+                                                          .size
+                                                          .width *
+                                                      0.2 -
+                                                  25,
+                                              child: Container(
+                                                height: 50,
+                                                width: 50,
+                                                decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.circular(50),
+                                                  //little shadow
+                                                  boxShadow: [
+                                                    BoxShadow(
+                                                      color: Colors.black
+                                                          .withOpacity(0.3),
+                                                      spreadRadius: 0.5,
+                                                      blurRadius: 10,
+                                                      offset: const Offset(0,
+                                                          25), // changes position of shadow
+                                                    ),
+                                                  ],
+                                                ),
+                                                child: const Icon(
+                                                  Icons.location_on,
+                                                  size: 50,
+                                                  color: ColorConsts
+                                                      .kCancelButtonColor,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ]),
+                                  ),
+                                  const SizedBox(
+                                    height: 20,
+                                  ),
+                                  //Confirm button
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 0,
+                                      horizontal: 10,
                                     ),
-                                  ],
-                                ),
-                                child: const Icon(
-                                  Icons.location_on,
-                                  size: 50,
-                                  color: ColorConsts.kCancelButtonColor,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ]),
-                  ),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  //Confirm button
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 0,
-                      horizontal: 10,
-                    ),
-                    child: WebbuttonCustom(
-                        title: "Select Location",
-                        onPressed: () {
-                          onLocationSelected!(
-                            createBookingController.searchController.text,
-                            myLocation!,
-                          );
-                          Navigator.of(context).pop();
-                        },
-                        context: context),
-                  )
-                ]);
-              }),
+                                    child: WebbuttonCustom(
+                                        title: "Select Location",
+                                        onPressed: () {
+                                          onLocationSelected!(
+                                            createBookingController
+                                                .searchController.text,
+                                            myLocation!,
+                                          );
+                                          Navigator.of(context).pop();
+                                        },
+                                        context: context),
+                                  )
+                                ]);
+                              }))))),
             ));
   }
 }

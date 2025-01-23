@@ -31,6 +31,7 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
       Get.put(BecomePhotographerController());
   bool isSwitched = false;
   DashboardController dashboardController = Get.find();
+  final yourScrollController = ScrollController();
 
   @override
   void initState() {
@@ -260,20 +261,35 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
       builder: (context) {
         return CustomDialog(
             width: MediaQuery.of(context).size.width * 0.5,
-            widget: UpdateProfile().view(
-                context: context,
-                onPressed: () async {
-                  bool status =
-                      await becomePhotographerController.updateProfile(context);
-                  if (status == true) {
-                    Navigator.of(context).pop();
-                    addPortfolio();
-                  }
-                },
-                uploadPortfolioPDF: () {
-                  becomePhotographerController.uploadPortfolioPdf(context);
-                },
-                isWeb: true));
+            widget: Padding(
+                padding: const EdgeInsets.only(top: 40.0),
+                child: RawScrollbar(
+                    thumbColor: ColorConsts.kCardsColor,
+                    radius: const Radius.circular(20),
+                    thumbVisibility: true,
+                    controller: yourScrollController,
+                    thickness: 10,
+                    trackVisibility: true,
+                    child: SingleChildScrollView(
+                        controller: yourScrollController,
+                        child: Padding(
+                            padding: EdgeInsets.only(left: 15, right: 15),
+                            child: UpdateProfile().view(
+                                context: context,
+                                onPressed: () async {
+                                  bool status =
+                                      await becomePhotographerController
+                                          .updateProfile(context);
+                                  if (status == true) {
+                                    Navigator.of(context).pop();
+                                    addPortfolio();
+                                  }
+                                },
+                                uploadPortfolioPDF: () {
+                                  becomePhotographerController
+                                      .uploadPortfolioPdf(context);
+                                },
+                                isWeb: true))))));
       });
 
   addPortfolio() => showDialog(
@@ -283,24 +299,38 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
             width: becomePhotographerController.isPortfolioComplete
                 ? MediaQuery.of(context).size.width * 0.6
                 : MediaQuery.of(context).size.width * 0.4,
-            widget: PortfolioUpload().view(context, () {
-              if (becomePhotographerController
-                  .profileController.portfolioController.portfolio.isNotEmpty) {
-                Navigator.of(context).pop();
-                if (becomePhotographerController
-                    .packagesController.packages.isNotEmpty) {
-                  becomePhotographerController.packagesController
-                      .initializeEditPackage();
-                }
-                addPackage();
-              } else {
-                becomePhotographerController
-                        .profileController.portfolioController.error.value =
-                    "Please upload at least one photo to your portfolio and try again";
-                becomePhotographerController
-                    .profileController.portfolioController.isError.value = true;
-              }
-            }, true));
+            widget: Padding(
+                padding: const EdgeInsets.only(top: 40.0),
+                child: RawScrollbar(
+                    thumbColor: ColorConsts.kCardsColor,
+                    radius: const Radius.circular(20),
+                    thumbVisibility: true,
+                    controller: yourScrollController,
+                    thickness: 10,
+                    trackVisibility: true,
+                    child: SingleChildScrollView(
+                        controller: yourScrollController,
+                        child: Padding(
+                            padding: EdgeInsets.only(left: 15, right: 15),
+                            child: PortfolioUpload().view(context, () {
+                              if (becomePhotographerController.profileController
+                                  .portfolioController.portfolio.isNotEmpty) {
+                                Navigator.of(context).pop();
+                                if (becomePhotographerController
+                                    .packagesController.packages.isNotEmpty) {
+                                  becomePhotographerController
+                                      .packagesController
+                                      .initializeEditPackage();
+                                }
+                                addPackage();
+                              } else {
+                                becomePhotographerController.profileController
+                                        .portfolioController.error.value =
+                                    "Please upload at least one photo to your portfolio and try again";
+                                becomePhotographerController.profileController
+                                    .portfolioController.isError.value = true;
+                              }
+                            }, true))))));
       });
 
   addPackage() => showDialog(
@@ -308,12 +338,25 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
       builder: (context) {
         return CustomDialog(
             width: MediaQuery.of(context).size.width * 0.45,
-            widget: AddPackage().view(context, () async {
-              bool status =
-                  await becomePhotographerController.updatePackage(context);
-              if (status == true) {
-                Navigator.of(context).pop();
-              }
-            }, true));
+            widget: Padding(
+                padding: const EdgeInsets.only(top: 40.0),
+                child: RawScrollbar(
+                    thumbColor: ColorConsts.kCardsColor,
+                    radius: const Radius.circular(20),
+                    thumbVisibility: true,
+                    controller: yourScrollController,
+                    thickness: 10,
+                    trackVisibility: true,
+                    child: SingleChildScrollView(
+                        controller: yourScrollController,
+                        child: Padding(
+                            padding: EdgeInsets.only(left: 15, right: 15),
+                            child: AddPackage().view(context, () async {
+                              bool status = await becomePhotographerController
+                                  .updatePackage(context);
+                              if (status == true) {
+                                Navigator.of(context).pop();
+                              }
+                            }, true))))));
       });
 }
