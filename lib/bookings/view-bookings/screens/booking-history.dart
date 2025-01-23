@@ -90,6 +90,7 @@ class BookingHistory extends StatelessWidget {
                                                             Builder(
                                                           builder: (context) {
                                                             return RequestCardWeb(
+                                                              isHistory: true,
                                                               booking: controller
                                                                       .discardedBookings[
                                                                   index],
