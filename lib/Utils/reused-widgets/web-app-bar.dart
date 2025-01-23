@@ -197,6 +197,10 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                         text: 'Logout',
                                         iconPath: AppIcons.logoutIcon,
                                         onPressed: () async {
+                                          Get.find<AuthController>()
+                                              .isLoggedIn
+                                              .value = false;
+
                                           await AuthController()
                                               .logout(context);
                                         }),

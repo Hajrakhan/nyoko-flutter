@@ -46,7 +46,7 @@ class LayoutScaffold1 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     double size = MediaQuery.of(context).size.width;
-    if (Get.find<AuthController>().isLoggedIn == true) {
+    if (Get.find<AuthController>().isLoggedIn.value == true) {
       ChatControllerGetx chatController = Get.find();
 
       chatController.getUnreadMessagesCount();
