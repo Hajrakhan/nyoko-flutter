@@ -39,46 +39,44 @@ class ViewPhotosScreen extends StatelessWidget {
   Widget web(context) {
     final yourScrollController = ScrollController();
 
-    return FlutterEasyLoading(
-        child: Scaffold(
-            appBar: MyAppBar(),
-            body: RawScrollbar(
-              thumbColor: ColorConsts.kCardsColor,
-              radius: const Radius.circular(20),
-              thumbVisibility: true,
-              controller: yourScrollController,
-              thickness: 10,
-              trackVisibility: true,
-              child: SingleChildScrollView(
-                controller: yourScrollController,
-                child: Container(
-                    padding: EdgeInsets.only(
-                      top: 50,
-                      left: AlignmentConstants.getHorizontalPaddingWeb(context),
-                      right:
-                          AlignmentConstants.getHorizontalPaddingWeb(context),
-                    ),
-                    child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          WebReusedWidgets.headingWidget("View Photos"),
-                          if (photovaultController.files.isEmpty)
-                            FutureBuilder(
-                                future: photovaultController
-                                    .getDeliverables(bookingId),
-                                builder: (context, snapshot) {
-                                  if (snapshot.connectionState ==
-                                      ConnectionState.waiting) {
-                                    return loading();
-                                  } else {
-                                    return webWidget();
-                                  }
-                                }),
-                          if (photovaultController.files.isNotEmpty) webWidget()
-                        ])),
-              ),
-            )));
+    return Scaffold(
+        appBar: MyAppBar(),
+        body: RawScrollbar(
+          thumbColor: ColorConsts.kCardsColor,
+          radius: const Radius.circular(20),
+          thumbVisibility: true,
+          controller: yourScrollController,
+          thickness: 10,
+          trackVisibility: true,
+          child: SingleChildScrollView(
+            controller: yourScrollController,
+            child: Container(
+                padding: EdgeInsets.only(
+                  top: 50,
+                  left: AlignmentConstants.getHorizontalPaddingWeb(context),
+                  right: AlignmentConstants.getHorizontalPaddingWeb(context),
+                ),
+                child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      WebReusedWidgets.headingWidget("View Photos"),
+                      if (photovaultController.files.isEmpty)
+                        FutureBuilder(
+                            future:
+                                photovaultController.getDeliverables(bookingId),
+                            builder: (context, snapshot) {
+                              if (snapshot.connectionState ==
+                                  ConnectionState.waiting) {
+                                return loading();
+                              } else {
+                                return webWidget();
+                              }
+                            }),
+                      if (photovaultController.files.isNotEmpty) webWidget()
+                    ])),
+          ),
+        ));
   }
 
   webWidget() {
@@ -147,6 +145,7 @@ class ViewPhotosScreen extends StatelessWidget {
       itemBuilder: (context, index) {
         return GestureDetector(
           onTap: () {
+            print("bvcxdftgyhuiuhvgfctgyui");
             BookingImagePreviews().view(
                 context: context,
                 initialIndex: index,
