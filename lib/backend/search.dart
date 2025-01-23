@@ -69,9 +69,10 @@ class SearchData {
   ///return PhotographerFullProfile
   Future<PhotographerFullProfile> getPhotographerProfileById(int id) async {
     try {
+      bool isLoggedIN = Get.find<AuthController>().isLoggedIn.value;
       final response = await ApiWrapper.get(
           '/user/photographer/$id/?format=json',
-          isauthenticated: Get.find<AuthController>().isLoggedIn.value);
+          isauthenticated: isLoggedIN);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
         //remove busy_hours

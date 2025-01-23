@@ -3,7 +3,9 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:localstorage/localstorage.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/settings/account_settings/blocked_model.dart';
 import 'package:nyoko/backend/profile.dart';
@@ -11,6 +13,7 @@ import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
+import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 class AccountController extends GetxController {
@@ -197,8 +200,16 @@ class AccountController extends GetxController {
     if (!isWeb) {
       emptyAllFields();
       FocusScope.of(context).unfocus();
+
+      Navigator.of(context).pop();
+    } else {
+      Get.find<SettingController>().isSelected.value = 0;
+      if (AuthController().isVerifiedPhotographer == true) {
+        GoRouter.of(context).go('/${AppRoutes.dashbaordScreen}');
+      } else {
+        GoRouter.of(context).go('/${AppRoutes.homeScreen}');
+      }
     }
-    Navigator.of(context).pop();
   }
 
   emptyAllFields() {

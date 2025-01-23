@@ -121,7 +121,7 @@ Widget changeUsernameWidget(context, isWeb) {
                     isWeb: isWeb,
                     text: 'Cancel',
                     onPressed: () =>
-                        accountController.onCancel(context, false)),
+                        accountController.onCancel(context, isWeb)),
               ),
               SizedBox(
                 width: isWeb ? 30 : 20,
