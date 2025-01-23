@@ -955,8 +955,8 @@ class PhotographerScreenWeb extends StatelessWidget {
                         .routerDelegate
                         .currentConfiguration
                         .fullPath
-                        .replaceFirst(
-                            ':photographerId', snapshot.id.toString());
+                        .replaceFirst(':photographerId',
+                            encodeBookingId(snapshot.id.toString()));
                     // EasyLoading.showToast('Creating Chat...')
                     ChatControllerGetx chatControllerGetx = Get.find();
                     chatControllerGetx.createChat(id, 0).then((value) => {
