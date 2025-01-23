@@ -432,7 +432,7 @@ class BookingDetailWidgets {
                       isWeb: isWeb,
                       text: AppString.accountSettingCancelButton,
                       onPressed: () {
-                        GoRouter.of(context).pop();
+                        Navigator.of(context, rootNavigator: true).pop();
                       }),
                 ),
                 SizedBox(
@@ -463,7 +463,8 @@ class BookingDetailWidgets {
                               }
                             } else {
                               if (isWeb) {
-                                Navigator.of(context).pop();
+                                Navigator.of(context, rootNavigator: true)
+                                    .pop();
                               }
                               showSnackBar(
                                   "Failed to attach Link. Try again later",
