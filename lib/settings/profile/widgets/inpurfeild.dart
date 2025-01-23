@@ -114,6 +114,7 @@ Widget inputField(
           ),
         ),
         errorText: errorText,
+        errorMaxLines: 2,
         errorStyle: const TextStyle(
           fontSize: 11,
           height: 0.7,
