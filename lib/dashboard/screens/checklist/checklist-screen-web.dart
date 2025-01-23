@@ -177,6 +177,7 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                       width: MediaQuery.of(context).size.width * 0.32,
                       child: BecomePhotographerReusedWidgets().getImage(
                           MediaQuery.of(context).size.height * 0.35,
+                          width: MediaQuery.of(context).size.width * 0.32,
                           widget.isWeb),
                     )
                   ],

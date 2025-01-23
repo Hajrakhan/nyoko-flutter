@@ -15,7 +15,7 @@ import 'package:shimmer/shimmer.dart';
 
 class BecomePhotographerReusedWidgets {
   String checklistString = 'Complete these steps to become a photographer';
-  Widget getImage(double height, bool isWeb) {
+  Widget getImage(double height, bool isWeb, {double width = 243}) {
     ProfileController profileController = Get.find();
     PackagesController packagesController = Get.find();
 
@@ -52,7 +52,6 @@ class BecomePhotographerReusedWidgets {
       } else if (trueConditions == 0) {
         s = 'assets/charts/checklist_0.png';
       }
-
       return Column(
         children: [
           Container(
@@ -65,7 +64,7 @@ class BecomePhotographerReusedWidgets {
             ),
           ),
           SizedBox(
-            width: 243,
+            width: width,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
