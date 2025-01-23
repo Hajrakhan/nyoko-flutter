@@ -432,7 +432,7 @@ class BookingDetailWidgets {
                       isWeb: isWeb,
                       text: AppString.accountSettingCancelButton,
                       onPressed: () {
-                        Navigator.of(context).pop();
+                        GoRouter.of(context).pop();
                       }),
                 ),
                 SizedBox(

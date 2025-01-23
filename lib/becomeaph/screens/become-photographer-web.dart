@@ -258,7 +258,8 @@ class _BecomePhotographerScreenState
                 : MediaQuery.of(context).size.width * 0.4,
             widget: PortfolioUpload().view(context, () {
               if (becomePhotographerController
-                  .profileController.portfolioController.portfolio.isNotEmpty) {
+                      .profileController.portfolioController.portfolio.length >=
+                  10) {
                 Navigator.of(context).pop();
                 if (becomePhotographerController
                     .packagesController.packages.isNotEmpty) {
