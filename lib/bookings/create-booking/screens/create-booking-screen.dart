@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/create-booking/widgets/CreateReusedWidget.dart';
@@ -24,60 +23,57 @@ class CreateBookingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     createBookingController.getCurrency();
 
-    // return Scaffold(
-    //   // resizeToAvoidBottomInset: true,
-    //   // extendBodyBehindAppBar: true,
-    //   // extendBody: true,
-    //   appBar: AppBar(),
-    //   body:
-
-    return SingleChildScrollView(
-      child: GestureDetector(
-        onTap: (() => FocusScope.of(context).unfocus()),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            backButton(context),
-            CreateReusedWidget.header(
-                isWeb: false,
-                profilePhoto: profile!.profilePhoto,
-                name: '${profile!.firstName ?? ''} ${profile!.lastName ?? ''}'),
-            CreateReusedWidget.divider(),
-            CreateReusedWidget.ratingAndPrice(
-                isWeb: false,
-                price: profile!.minPrice!,
-                totalRating: profile!.totalRating!,
-                totalReview: profile!.totalReviews!),
-            CreateReusedWidget.errorSuccess(),
-            CreateReusedWidget.dateTimePackageForm(context, profile!, false),
-            CreateReusedWidget.locationWidget(
-              context,
-              () => onLocationTapApp(
+    return Scaffold(
+      resizeToAvoidBottomInset: true,
+      appBar: AppBar(),
+      body: SingleChildScrollView(
+        child: GestureDetector(
+          onTap: (() => FocusScope.of(context).unfocus()),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CreateReusedWidget.header(
+                  isWeb: false,
+                  profilePhoto: profile!.profilePhoto,
+                  name:
+                      '${profile!.firstName ?? ''} ${profile!.lastName ?? ''}'),
+              CreateReusedWidget.divider(),
+              CreateReusedWidget.ratingAndPrice(
+                  isWeb: false,
+                  price: profile!.minPrice!,
+                  totalRating: profile!.totalRating!,
+                  totalReview: profile!.totalReviews!),
+              CreateReusedWidget.errorSuccess(),
+              CreateReusedWidget.dateTimePackageForm(context, profile!, false),
+              CreateReusedWidget.locationWidget(
                 context,
-              ),
-            ),
-            CreateReusedWidget.bookingDescriptionWidget(context, true),
-            CreateReusedWidget.paymentMethod(),
-            Container(
-                width: MediaQuery.of(context).size.width,
-                margin: const EdgeInsets.symmetric(
-                  horizontal: 20,
+                () => onLocationTapApp(
+                  context,
                 ),
-                child: buttonCustom(
-                    color: ColorConsts.kHeadingsAndLogosColor,
-                    title: 'Request a Booking',
-                    onPressed: () {
-                      createBookingController.createPhotoshoot(context, false);
-                    },
-                    context: context)),
-            CreateReusedWidget.divider(),
-            CreateReusedWidget.PriceWidget(),
-            const SizedBox(height: 40),
-            AlignmentConstants().bottomPaddingConst(context)
-          ],
+              ),
+              CreateReusedWidget.bookingDescriptionWidget(context, true),
+              CreateReusedWidget.paymentMethod(),
+              Container(
+                  width: MediaQuery.of(context).size.width,
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                  ),
+                  child: buttonCustom(
+                      color: ColorConsts.kHeadingsAndLogosColor,
+                      title: 'Request a Booking',
+                      onPressed: () {
+                        createBookingController.createPhotoshoot(
+                            context, false);
+                      },
+                      context: context)),
+              CreateReusedWidget.divider(),
+              CreateReusedWidget.PriceWidget(),
+              const SizedBox(height: 40),
+              AlignmentConstants().bottomPaddingConst(context)
+            ],
+          ),
         ),
       ),
-      // ),
     );
   }
 

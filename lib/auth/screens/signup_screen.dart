@@ -254,12 +254,16 @@ class SignupScreen extends StatelessWidget {
         resizeToAvoidBottomInset: true,
         extendBodyBehindAppBar: true,
         extendBody: true,
-
         // resizeToAvoidBottomInset: true,
         body: Container(
-          height: MediaQuery.of(context).size.height,
+          // height: MediaQuery.of(context).size.height,
           width: MediaQuery.of(context).size.width,
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: EdgeInsets.only(
+            top: 30,
+            left: 20,
+            right: 20,
+            bottom: MediaQuery.of(context).viewInsets.bottom,
+          ),
           child: SingleChildScrollView(
             child: Obx(() => Form(
                   key: formKey1,
