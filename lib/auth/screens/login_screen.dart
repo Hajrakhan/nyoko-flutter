@@ -30,7 +30,7 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        resizeToAvoidBottomInset: isAndroidBrowser() ? false : true,
+        resizeToAvoidBottomInset: true,
         extendBodyBehindAppBar: true,
         extendBody: true,
         body: LayoutBuilder(builder: (context, constraints) {
@@ -235,7 +235,7 @@ class LoginScreen extends StatelessWidget {
               top: 30,
               left: 20,
               right: 20,
-              bottom: MediaQuery.of(context).viewInsets.bottom + 20,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
             ),
             child: SingleChildScrollView(
               child: Form(
