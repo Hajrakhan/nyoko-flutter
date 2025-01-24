@@ -19,6 +19,8 @@ import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import '../../Utils/functions/validators.dart';
 
+import 'package:nyoko/Utils/web-functions.dart';
+
 class LoginScreen extends StatelessWidget {
   LoginScreen({super.key});
   final formKey = GlobalKey<FormState>();
@@ -28,7 +30,7 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        resizeToAvoidBottomInset: true,
+        resizeToAvoidBottomInset: isAndroidBrowser() ? false : true,
         extendBodyBehindAppBar: true,
         extendBody: true,
         body: LayoutBuilder(builder: (context, constraints) {

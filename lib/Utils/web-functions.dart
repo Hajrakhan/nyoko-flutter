@@ -143,5 +143,11 @@ bool isMobileBrowser() {
   final userAgent = html.window.navigator.userAgent.toLowerCase();
   return userAgent.contains('iphone') ||
       // userAgent.contains('android') ||
+
       userAgent.contains('ipad');
+}
+
+bool isAndroidBrowser() {
+  final userAgent = html.window.navigator.userAgent.toLowerCase();
+  return userAgent.contains('android');
 }

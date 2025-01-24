@@ -423,7 +423,8 @@ class SignupScreen extends StatelessWidget {
                               controller.signup(context);
                             }
                           }),
-                      const SizedBox(height: 20)
+                      const SizedBox(height: 20),
+                      AlignmentConstants().bottomPaddingConst(context)
                     ],
                   ),
                 )),
