@@ -136,7 +136,7 @@ class ProfileShow extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(
-              height: 20,
+              height: 10,
             ),
             profileController.error.value != ""
                 ? Container(
@@ -151,8 +151,8 @@ class ProfileShow extends StatelessWidget {
                 : const SizedBox.shrink(),
             Center(
               child: Container(
-                height: 200,
-                padding: const EdgeInsets.only(top: 20, bottom: 20),
+                height: 230,
+                padding: const EdgeInsets.only(top: 10, bottom: 20),
                 decoration: BoxDecoration(
                   borderRadius:
                       BorderRadius.circular(AlignmentConstants.borderRadius),

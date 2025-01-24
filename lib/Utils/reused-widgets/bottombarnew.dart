@@ -52,7 +52,7 @@ class LayoutScaffold1 extends StatelessWidget {
       chatController.getUnreadMessagesCount();
     }
     return Scaffold(
-      resizeToAvoidBottomInset: false,
+      resizeToAvoidBottomInset: true,
       extendBodyBehindAppBar: true,
       extendBody: true,
       backgroundColor: ColorConsts.kBackgroundColor,

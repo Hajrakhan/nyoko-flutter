@@ -23,18 +23,36 @@ class ProfileScreenApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     bool isVefiedPhotographer = AuthController().isVerifiedPhotographer;
-    return Scaffold(
-        resizeToAvoidBottomInset: true,
-        appBar: AppBar(
-          title: ReusedWidgets.headingWidget(
-            'Profile',
+    return
+        // appBar: AppBar(
+        //   title: ReusedWidgets.headingWidget(
+        //     'Profile',
+        //   ),
+        //   centerTitle: false,
+        //   backgroundColor: Colors.transparent,
+        //   elevation: 0,
+        //   leading: backButton((context)),
+        // ),
+        Column(
+      mainAxisAlignment: MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsets.symmetric(vertical: 20),
+          child: Row(
+            children: [
+              backButton(context),
+              const SizedBox(
+                height: 10,
+              ),
+              ReusedWidgets.headingWidget(
+                'Profile',
+              ),
+            ],
           ),
-          centerTitle: false,
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          leading: backButton((context)),
         ),
-        body: Container(
+        Container(
+            height: MediaQuery.of(context).size.height * 0.88,
             padding: const EdgeInsets.only(
               left: AlignmentConstants.horizontalPadding,
               right: AlignmentConstants.horizontalPadding,
@@ -48,7 +66,6 @@ class ProfileScreenApp extends StatelessWidget {
                 EasyLoading.dismiss();
 
                 return ContainedTabBarView(
-                  // key: _key,
                   tabs: [
                     SizedBox(
                       width: isVefiedPhotographer
@@ -100,6 +117,8 @@ class ProfileScreenApp extends StatelessWidget {
                   tabBarViewProperties: const TabBarViewProperties(),
                 );
               }
-            })));
+            })),
+      ],
+    );
   }
 }
