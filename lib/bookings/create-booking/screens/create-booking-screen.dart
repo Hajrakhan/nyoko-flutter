@@ -25,6 +25,8 @@ class CreateBookingScreen extends StatelessWidget {
 
     return Scaffold(
       resizeToAvoidBottomInset: true,
+      extendBodyBehindAppBar: true,
+      extendBody: true,
       appBar: AppBar(),
       body: SingleChildScrollView(
         child: GestureDetector(
