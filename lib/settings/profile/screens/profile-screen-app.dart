@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/tab_bar_properties.dart';
+import 'package:nyoko/Utils/web-functions.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
@@ -24,7 +25,7 @@ class ProfileScreenApp extends StatelessWidget {
   Widget build(BuildContext context) {
     bool isVefiedPhotographer = AuthController().isVerifiedPhotographer;
     return Scaffold(
-        resizeToAvoidBottomInset: true,
+        resizeToAvoidBottomInset: isAndroidBrowser() ? false : true,
         appBar: AppBar(
           title: ReusedWidgets.headingWidget(
             'Profile',

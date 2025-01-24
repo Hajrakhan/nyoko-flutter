@@ -248,9 +248,6 @@ class LoginScreen extends StatelessWidget {
                     const SizedBox(
                       height: 25,
                     ),
-                    SizedBox(
-                      height: 25,
-                    ),
                     if (Get.find<AuthController>().redirectAfterLogin != "")
                       Container(
                         width: MediaQuery.of(context).size.width,
@@ -309,6 +306,9 @@ class LoginScreen extends StatelessWidget {
                           ),
                         ),
                       ),
+                    SizedBox(
+                      height: 25,
+                    ),
                     controller.getError != ""
                         ? InfoWidget(
                             content: MessageText.invalidEmailPassword,
