@@ -385,8 +385,10 @@ class PhotographerScreenApp extends StatelessWidget {
                 .replaceFirst(
                     ':photographerId', encodeBookingId(snapshot.id.toString()));
 
-            Navigator.of(context).push(MaterialPageRoute(
-                builder: (Co) => CreateBookingScreen(profile: snapshot)));
+            GoRouter.of(context).go('$currentPath/${AppRoutes.createBooking}',
+                extra: {"photographerprofile": snapshot});
+            // Navigator.of(context).push(MaterialPageRoute(
+            //     builder: (Co) => CreateBookingScreen(profile: snapshot)));
           } else {}
         },
         style: ButtonStyle(
