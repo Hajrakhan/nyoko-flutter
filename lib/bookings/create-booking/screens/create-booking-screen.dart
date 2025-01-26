@@ -68,8 +68,8 @@ class CreateBookingScreen extends StatelessWidget {
                       context: context)),
               CreateReusedWidget.divider(),
               CreateReusedWidget.PriceWidget(),
-              const SizedBox(height: 40),
-              AlignmentConstants().bottomPaddingConst(context)
+              // const SizedBox(height: 40),
+              // AlignmentConstants().bottomPaddingConst(context)
             ],
           ),
         ),
