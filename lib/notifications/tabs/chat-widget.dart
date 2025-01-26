@@ -5,11 +5,14 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/app_routes_list.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
+import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/backend/chat.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/screens/messages/messaging-app.dart';
+import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/screens/messages/messaging.dart';
 import 'package:nyoko/notifications/widgets/lazy_loading_chat.dart';
 import 'package:nyoko/notifications/widgets/chattile.dart';
@@ -144,21 +147,14 @@ class _ChatAppWidgetState extends State<ChatAppWidget> {
                               ? chats.chat?.userId?.profilePhoto
                               : chats.chat?.photographerId?.profilePhoto,
                         });
-
-                    // Navigator.of(context).push(MaterialPageRoute(
-                    //     builder: (context) => MessagingScreen(
-                    //           id: isPhotographer
-                    //               ? chats.chat!.userId!.id!
-                    //               : chats.chat!.photographerId!.id!,
-                    //           chatId: chats.chat!.id,
-                    //           name: isPhotographer
-                    //               ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
-                    //               : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
-                    //           avatar: isPhotographer
-                    //               ? chats.chat?.userId?.profilePhoto
-                    //               : chats.chat?.photographerId?.profilePhoto,
-                    //         )));
                   });
             }))));
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    pagingController.value.dispose();
+    super.dispose();
   }
 }
