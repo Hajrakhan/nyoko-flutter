@@ -22,6 +22,7 @@ import 'package:nyoko/models/template.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
 import 'package:nyoko/bookings/create-booking/screens/create-booking-screen.dart';
+import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
 import 'package:nyoko/packages/widgets/packageslider.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/widgets/loading-app.dart';
 import 'package:nyoko/homescreen/widgets/slider.dart';
@@ -412,9 +413,9 @@ class PhotographerScreenApp extends StatelessWidget {
     );
   }
 
-  _showBottomSheet(snapshot, context) {
+  _showBottomSheet(snapshot, context12) {
     return showModalBottomSheet(
-        context: context,
+        context: context12,
         backgroundColor: ColorConsts.kBackgroundColor,
         constraints: const BoxConstraints(),
         shape: const RoundedRectangleBorder(
@@ -444,7 +445,7 @@ class PhotographerScreenApp extends StatelessWidget {
                     children: [
                       InkWell(
                         onTap: () {
-                          _showBlockBottomSheet(snapshot, context);
+                          _showBlockBottomSheet(snapshot, context12);
                         },
                         child: Container(
                           height: 45,
@@ -734,12 +735,12 @@ class PhotographerScreenApp extends StatelessWidget {
         });
   }
 
-  _showBlockBottomSheet(PhotographerFullProfile snapshot, context) {
+  _showBlockBottomSheet(PhotographerFullProfile snapshot, context1) {
     return showModalBottomSheet(
         // enableDrag: true,
         // isDismissible: true,
         isScrollControlled: true,
-        context: context,
+        context: context1,
         backgroundColor: ColorConsts.kCardsColor,
         constraints: const BoxConstraints(),
         shape: const RoundedRectangleBorder(
@@ -903,19 +904,24 @@ class PhotographerScreenApp extends StatelessWidget {
                         int status = await UserData().blockUser(snapshot.id!);
                         EasyLoading.dismiss();
                         if (status == 201) {
+                          //   .then((v) {
+
                           Navigator.of(context).pop();
                           Navigator.of(context).pop();
+                          showSnackBar(
+                              "The user has been blocked", true, context1);
+                          await Future.delayed(Duration(seconds: 1));
 
                           BottombarController bottombarController = Get.find();
                           bottombarController.onUpdated(0);
                           if (AuthController().isVerifiedPhotographer) {
-                            GoRouter.of(context)
+                            GoRouter.of(context1)
                                 .go('/${AppRoutes.dashbaordScreen}');
                           } else {
-                            GoRouter.of(context).go('/${AppRoutes.homeScreen}');
+                            GoRouter.of(context1)
+                                .go('/${AppRoutes.homeScreen}');
                           }
-                          showSnackBar(
-                              "The user has been blocked", true, context);
+                          //
                         } else {
                           Navigator.of(context).pop();
                           Navigator.of(context).pop();
