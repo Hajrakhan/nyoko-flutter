@@ -184,12 +184,16 @@ class _HomeScreenWebState extends State<HomeScreenWeb> {
                     },
                     child: PhotographerCardWeb(
                       onBookmark: () async {
-                        bool? isBookmarked = await controller.bookmarkUser(
-                            pagingController1
-                                .value.itemList![index].photographer!.id);
-                        if (isBookmarked == true) {
-                          searched.isBookmarked = !searched.isBookmarked!;
-                          pagingController1.refresh();
+                        if (Get.find<AuthController>().isLoggedIn.value) {
+                          bool? isBookmarked = await controller.bookmarkUser(
+                              pagingController1
+                                  .value.itemList![index].photographer!.id);
+                          if (isBookmarked == true) {
+                            searched.isBookmarked = !searched.isBookmarked!;
+                            pagingController1.refresh();
+                          }
+                        } else {
+                          GoRouter.of(context).go('/${AppRoutes.loginScreen}');
                         }
                       },
                       user: pagingController1.value.itemList![index],

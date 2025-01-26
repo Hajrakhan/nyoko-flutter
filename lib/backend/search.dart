@@ -45,9 +45,10 @@ class SearchData {
 
   Future<List<UserModel>> searchPhotographerUsername(String search) async {
     try {
+      bool isLoggedin = Get.find<AuthController>().isLoggedIn.value;
       final response = await ApiWrapper.get(
           '/search/photographer/searched/$search?name=$search',
-          isauthenticated: true);
+          isauthenticated: isLoggedin);
 
       if (response.statusCode == 200) {
         final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));

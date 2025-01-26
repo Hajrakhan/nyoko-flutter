@@ -968,18 +968,28 @@ class PhotographerScreenWeb extends StatelessWidget {
                         .fullPath
                         .replaceFirst(':photographerId',
                             encodeBookingId(snapshot.id.toString()));
-                    // EasyLoading.showToast('Creating Chat...')
-                    ChatControllerGetx chatControllerGetx = Get.find();
-                    chatControllerGetx.createChat(id, 0).then((value) => {
-                          EasyLoading.dismiss(),
-                          GoRouter.of(context).go(
-                              '$currentPath/${AppRoutes.sendamessage}/${encodeBookingId(snapshot.id.toString())}/${encodeBookingId(value.chat!.id.toString())}',
-                              extra: {
-                                "name":
-                                    ' ${snapshot.firstName} ${snapshot.lastName}',
-                                "avatar": snapshot.profilePhoto
-                              })
-                        });
+                    final route =
+                        "$currentPath/${AppRoutes.sendamessage}/${encodeBookingId(snapshot.id.toString())}";
+                    if (Get.find<AuthController>().isLoggedIn.value) {
+                      // EasyLoading.showToast('Creating Chat...')
+                      ChatControllerGetx chatControllerGetx = Get.find();
+                      chatControllerGetx.createChat(id, 0).then((value) => {
+                            EasyLoading.dismiss(),
+                            GoRouter.of(context).go(
+                                '/${encodeBookingId(value.chat!.id.toString())}',
+                                extra: {
+                                  "name":
+                                      ' ${snapshot.firstName} ${snapshot.lastName}',
+                                  "avatar": snapshot.profilePhoto
+                                })
+                          });
+                    } else {
+                      Get.find<AuthController>().redirectAfterLogin = route;
+
+                      GoRouter.of(context).go(
+                        '/${AppRoutes.loginScreen}',
+                      );
+                    }
                   },
                   child: RichText(
                     text: TextSpan(

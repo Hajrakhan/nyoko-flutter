@@ -19,6 +19,7 @@ import 'package:nyoko/dashboard/screens/checklist/checklist.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/packages/screens/portfolio-view-screen.dart';
 import 'package:nyoko/packages/screens/package-detail/view-package.dart';
@@ -160,10 +161,24 @@ class AppRouteList {
       },
       routes: [AppRouteList().photographerProfileScreen(_shellNavigatorKey)]);
 
+  // sendAMessageRedirect(_shellNavigatorKey) => GoRoute(
+  //     parentNavigatorKey: _shellNavigatorKey,
+  //     path: '${AppRoutes.sendamessage}/:id',
+  //     redirect: (context, state) => redirectToLogin(state),
+  //     builder: (_, __) {
+  //       int? id;
+  //       int? chatId;
+  //       String? name;
+  //       String? avatar;
+  //       id = int.parse(decodeBookingId(__.pathParameters['id']!));
+  //       return sendAMessage(_shellNavigatorKey);
+  //     },
+  //     routes: []);
+
   sendAMessage(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
       path: '${AppRoutes.sendamessage}/:id/:chatId',
-      redirect: (context, state) => redirect(context),
+      redirect: (context, state) => redirectToLogin(state),
       builder: (_, __) {
         int? id;
         int? chatId;
@@ -340,7 +355,6 @@ class AppRouteList {
   packagesDetailScreen(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
       path: '${AppRoutes.packagesDetailScreen}/:id',
-      redirect: (context, state) => redirect(context),
       builder: (_, __) {
         PackageModel? packageModel;
         if (__.extra != null) {

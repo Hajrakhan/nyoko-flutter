@@ -5,6 +5,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
@@ -14,6 +15,7 @@ import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/auth/models/login.dart';
 import 'package:nyoko/main.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
@@ -76,10 +78,32 @@ class LoginController extends GetxController {
         Get.find<AuthController>().isLoggedIn.value = true;
 
         if (Get.find<AuthController>().redirectAfterLogin != "") {
-          GoRouter.of(context)
-              .go('${Get.find<AuthController>().redirectAfterLogin}');
+          if (Get.find<AuthController>()
+              .redirectAfterLogin!
+              .contains(AppRoutes.sendamessage)) {
+            print(Get.find<AuthController>().redirectAfterLogin!);
+            String eid =
+                Get.find<AuthController>().redirectAfterLogin!.split("/").last;
+            String sid = decodeBookingId(eid);
+            int id = int.parse(sid);
+            if (!AuthController().isMe(id)) {
+              Get.find<ChatControllerGetx>().createChat(id, 0).then((value) => {
+                    EasyLoading.dismiss(),
+                    GoRouter.of(context).go(
+                      '${Get.find<AuthController>().redirectAfterLogin}/${encodeBookingId(value.chat!.id.toString())}',
+                    )
+                  });
+            } else {
+              GoRouter.of(context).go(
+                '${Get.find<AuthController>().redirectAfterLogin}/',
+              );
+            }
+          } else {
+            GoRouter.of(context)
+                .go('${Get.find<AuthController>().redirectAfterLogin}');
 
-          Get.find<AuthController>().redirectAfterLogin = "";
+            Get.find<AuthController>().redirectAfterLogin = "";
+          }
         } else {
           if (AuthController().isVerifiedPhotographer) {
             EasyLoading.dismiss();

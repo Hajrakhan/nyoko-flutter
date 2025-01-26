@@ -286,27 +286,37 @@ class PhotographerScreenApp extends StatelessWidget {
                 const SizedBox(height: 20),
                 InkWell(
                   onTap: () {
-                    ChatControllerGetx chatControllerGetx = Get.find();
-                    if (fromChat == true) {
-                      Navigator.of(context).pop();
-                    } else {
-                      final currentPath = GoRouter.of(context)
-                          .routerDelegate
-                          .currentConfiguration
-                          .fullPath
-                          .replaceFirst(':photographerId',
-                              encodeBookingId(snapshot.id.toString()));
+                    final currentPath = GoRouter.of(context)
+                        .routerDelegate
+                        .currentConfiguration
+                        .fullPath
+                        .replaceFirst(':photographerId',
+                            encodeBookingId(snapshot.id.toString()));
+                    String route =
+                        '$currentPath/${AppRoutes.sendamessage}/${encodeBookingId(snapshot.id.toString())}';
 
-                      chatControllerGetx.createChat(id, 0).then((value) => {
-                            EasyLoading.dismiss(),
-                            GoRouter.of(context).go(
-                                '$currentPath/${AppRoutes.sendamessage}/${encodeBookingId(snapshot.id.toString())}/${encodeBookingId(value.chat!.id.toString())}',
-                                extra: {
-                                  "name":
-                                      ' ${snapshot.firstName} ${snapshot.lastName}',
-                                  "avatar": snapshot.profilePhoto
-                                })
-                          });
+                    if (Get.find<AuthController>().isLoggedIn.value == true) {
+                      ChatControllerGetx chatControllerGetx = Get.find();
+                      if (fromChat == true) {
+                        Navigator.of(context).pop();
+                      } else {
+                        chatControllerGetx.createChat(id, 0).then((value) => {
+                              EasyLoading.dismiss(),
+                              GoRouter.of(context).go(
+                                  '$route/${encodeBookingId(value.chat!.id.toString())}',
+                                  extra: {
+                                    "name":
+                                        ' ${snapshot.firstName} ${snapshot.lastName}',
+                                    "avatar": snapshot.profilePhoto
+                                  })
+                            });
+                      }
+                    } else {
+                      Get.find<AuthController>().redirectAfterLogin = route;
+
+                      GoRouter.of(context).go(
+                        '/${AppRoutes.loginScreen}',
+                      );
                     }
                   },
                   child: RichText(
@@ -383,9 +393,12 @@ class PhotographerScreenApp extends StatelessWidget {
                 .fullPath
                 .replaceFirst(
                     ':photographerId', encodeBookingId(snapshot.id.toString()));
+            // GoRouter.of(context).go('/${AppRoutes.signupScreen}');
 
-            Navigator.of(context).push(MaterialPageRoute(
-                builder: (Co) => CreateBookingScreen(profile: snapshot)));
+            GoRouter.of(context).go('$currentPath/${AppRoutes.createBooking}',
+                extra: {"photographerprofile": snapshot});
+            // Navigator.of(context).push(MaterialPageRoute(
+            //     builder: (Co) => CreateBookingScreen(profile: snapshot)));
           } else {}
         },
         style: ButtonStyle(

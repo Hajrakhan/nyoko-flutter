@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
+import 'package:get/get.dart';
 import 'package:http/http.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/functions/api.dart';
@@ -8,6 +9,7 @@ import 'package:nyoko/backend/dispute.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/models/portfolio.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class Bookings {
   //call the getBookings api on init
@@ -217,8 +219,9 @@ class Bookings {
 
   Future<PackageModel?> getPackageById(id) async {
     try {
+      bool isloggedIn = Get.find<AuthController>().isLoggedIn.value;
       final response = await ApiWrapper.get('/booking/bookingItem/$id/',
-          isauthenticated: true);
+          isauthenticated: isloggedIn);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
 
