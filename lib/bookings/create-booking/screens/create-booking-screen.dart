@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
+import 'package:nyoko/Utils/web-functions.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/create-booking/widgets/CreateReusedWidget.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
@@ -24,7 +25,7 @@ class CreateBookingScreen extends StatelessWidget {
     createBookingController.getCurrency();
 
     return Scaffold(
-      resizeToAvoidBottomInset: true,
+      resizeToAvoidBottomInset: isAndroidBrowser() ? false : true,
       appBar: AppBar(),
       body: SingleChildScrollView(
         child: GestureDetector(
@@ -68,8 +69,8 @@ class CreateBookingScreen extends StatelessWidget {
                       context: context)),
               CreateReusedWidget.divider(),
               CreateReusedWidget.PriceWidget(),
-              // const SizedBox(height: 40),
-              // AlignmentConstants().bottomPaddingConst(context)
+              const SizedBox(height: 40),
+              AlignmentConstants().bottomPaddingConst(context)
             ],
           ),
         ),
