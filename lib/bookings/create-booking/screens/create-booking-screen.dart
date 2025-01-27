@@ -9,6 +9,8 @@ import 'package:nyoko/bookings/create-booking/widgets/CreateReusedWidget.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/bookings/create-booking/widgets/select-location-screen.dart';
 
+import 'package:nyoko/Utils/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class CreateBookingScreen extends StatelessWidget {
@@ -25,7 +27,8 @@ class CreateBookingScreen extends StatelessWidget {
     createBookingController.getCurrency();
 
     return Scaffold(
-      resizeToAvoidBottomInset: isAndroidBrowser() ? false : true,
+      resizeToAvoidBottomInset:
+          js.WebFunctions().isAndroidBrowser() ? false : true,
       appBar: AppBar(),
       body: SingleChildScrollView(
         child: GestureDetector(

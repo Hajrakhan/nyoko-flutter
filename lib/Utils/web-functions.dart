@@ -19,6 +19,19 @@ class WebFunctions {
     js.context.callMethod('open', [url]);
   }
 
+  bool isAndroidBrowser() {
+    final userAgent = html.window.navigator.userAgent.toLowerCase();
+    return userAgent.contains('android');
+  }
+
+  bool isMobileBrowser() {
+    final userAgent = html.window.navigator.userAgent.toLowerCase();
+    return userAgent.contains('iphone') ||
+        // userAgent.contains('android') ||
+
+        userAgent.contains('ipad');
+  }
+
   Future<void> saveImageFromViewphotos(BuildContext context, _url) async {
     String? message;
     final scaffoldMessenger = ScaffoldMessenger.of(context);
@@ -137,17 +150,4 @@ class FocusOutDetector {
     FocusManager.instance.primaryFocus?.unfocus();
     onFocusOut?.call();
   }
-}
-
-bool isMobileBrowser() {
-  final userAgent = html.window.navigator.userAgent.toLowerCase();
-  return userAgent.contains('iphone') ||
-      // userAgent.contains('android') ||
-
-      userAgent.contains('ipad');
-}
-
-bool isAndroidBrowser() {
-  final userAgent = html.window.navigator.userAgent.toLowerCase();
-  return userAgent.contains('android');
 }
