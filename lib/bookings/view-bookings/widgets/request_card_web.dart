@@ -122,6 +122,10 @@ class RequestCardWeb extends StatelessWidget {
                           GoRouter.of(context).go(
                               '$currentPath/${AppRoutes.photoshootDetailHistoryScreen}/$encryptedBookingId',
                               extra: {"booking": booking});
+                        } else if (currentPath == '/') {
+                          GoRouter.of(context).go(
+                              '/${AppRoutes.photoshootDetailScreen}/$encryptedBookingId',
+                              extra: {"booking": booking});
                         } else {
                           GoRouter.of(context).go(
                               '$currentPath/${AppRoutes.photoshootDetailScreen}/$encryptedBookingId',
