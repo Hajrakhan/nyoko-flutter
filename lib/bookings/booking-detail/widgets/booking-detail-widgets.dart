@@ -410,6 +410,7 @@ class BookingDetailWidgets {
     return Form(
         key: photovaultController.formKey,
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
