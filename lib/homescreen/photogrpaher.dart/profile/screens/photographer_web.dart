@@ -976,7 +976,7 @@ class PhotographerScreenWeb extends StatelessWidget {
                       chatControllerGetx.createChat(id, 0).then((value) => {
                             EasyLoading.dismiss(),
                             GoRouter.of(context).go(
-                                '/${encodeBookingId(value.chat!.id.toString())}',
+                                '$route/${encodeBookingId(value.chat!.id.toString())}',
                                 extra: {
                                   "name":
                                       ' ${snapshot.firstName} ${snapshot.lastName}',
