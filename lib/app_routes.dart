@@ -243,5 +243,4 @@ String? redirect(BuildContext context) {
   bool? isLoggedIn = Get.find<AuthController>().isLoggedIn.value;
 
   return isLoggedIn == true ? null : AppRoutes.initialRoute;
-  return null;
 }

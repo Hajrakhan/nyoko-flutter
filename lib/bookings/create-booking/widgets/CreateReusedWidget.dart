@@ -20,67 +20,66 @@ class CreateReusedWidget {
 
     return Obx(() => Container(
         padding: isWeb
-            ? const EdgeInsets.only(bottom: 12, left: 27, right: 27)
+            ? const EdgeInsets.only(
+                bottom: 12,
+              )
             : const EdgeInsets.all(27),
         child: Row(
           children: [
             profilePhoto == "" || profilePhoto == null
                 ? defaultUserIcon()
                 : CircleAvatar(
-                    radius: 35,
+                    radius: isWeb ? 45 : 35,
                     backgroundImage: NetworkImage(profilePhoto ?? ''),
                   ),
             const SizedBox(
               width: 10,
             ),
-            Flexible(
-              child: createBookingController.selectedPkg!.value.name != null
-                  ? RichText(
-                      text: TextSpan(
-                        text: createBookingController.selectedPkg!.value.name !=
-                                null
-                            ? '${createBookingController.selectedPkg!.value!.name} '
-                            : "",
-                        style: AppStyles.mediumSemiBoldBody(),
-                        children: [
-                          TextSpan(
-                              text: 'Photoshoot with ',
-                              style: AppStyles.mediumBody()),
-                          const TextSpan(
-                            text: '\n',
-                          ),
-                          TextSpan(
-                              text: name?.capitalize,
-                              style: AppStyles.mediumSemiBoldBody()),
-                        ],
-                      ),
-                    )
-                  : RichText(
-                      text: TextSpan(
-                        text: 'Select a Photoshoot with ',
-                        style: AppStyles.mediumBody(),
-                        children: [
-                          TextSpan(
-                              text: name,
-                              style: AppStyles.mediumSemiBoldBody()),
-                        ],
-                      ),
+            createBookingController.selectedPkg!.value.name != null
+                ? RichText(
+                    text: TextSpan(
+                      text: createBookingController.selectedPkg!.value.name !=
+                              null
+                          ? '${createBookingController.selectedPkg!.value!.name} '
+                          : "",
+                      style: AppStyles.mediumSemiBoldBody(),
+                      children: [
+                        TextSpan(
+                            text: 'Photoshoot with ',
+                            style: AppStyles.mediumBody()),
+                        const TextSpan(
+                          text: '\n',
+                        ),
+                        TextSpan(
+                            text: name?.capitalize,
+                            style: AppStyles.mediumSemiBoldBody()),
+                      ],
                     ),
-            ),
+                  )
+                : RichText(
+                    text: TextSpan(
+                      text: 'Select a Photoshoot with ',
+                      style: AppStyles.mediumBody(),
+                      children: [
+                        TextSpan(
+                            text: name, style: AppStyles.mediumSemiBoldBody()),
+                      ],
+                    ),
+                  ),
           ],
         )));
   }
 
-  static ratingAndPrice(
-          {required String price,
-          double? totalRating,
-          required int totalReview,
-          required bool isWeb}) =>
+  static ratingAndPrice({
+    required String price,
+    double? totalRating,
+    required int totalReview,
+  }) =>
       Container(
         padding: EdgeInsets.only(
-          top: isWeb ? 12 : 30,
+          top: 30,
           left: 20,
-          bottom: isWeb ? 12 : 27,
+          bottom: 27,
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('Starting at ${price}', style: AppStyles.mediumSemiBoldBody()),
@@ -122,7 +121,9 @@ class CreateReusedWidget {
   }
 
   static Widget dateTimePackageForm(
-      context, PhotographerFullProfile profile, bool? isWeb) {
+    context,
+    PhotographerFullProfile profile,
+  ) {
     return Obx(
       () => Container(
         margin: const EdgeInsets.only(top: 10, bottom: 10, left: 20, right: 20),
@@ -142,7 +143,7 @@ class CreateReusedWidget {
                 children: [
                   datePicker(context),
                   verticalDivider(),
-                  timePickerWidget(context, profile.busyHours, isWeb),
+                  timePickerWidget(context, profile.busyHours, false),
                 ],
               ),
             ),
@@ -216,7 +217,9 @@ class CreateReusedWidget {
     );
   }
 
-  static Widget bookingDescriptionWidget(context, isWeb) {
+  static Widget bookingDescriptionWidget(
+    context,
+  ) {
     CreateBookingController createBookingController = Get.find();
 
     return Container(
@@ -233,7 +236,7 @@ class CreateReusedWidget {
       child: TextFormField(
           controller: createBookingController.descriptionController.value,
           maxLines: 14,
-          minLines: isWeb ? 5 : 9,
+          minLines: 9,
           maxLength: 500,
           keyboardType: TextInputType.text,
           autofocus: false,

@@ -380,6 +380,12 @@ class PhotographerScreenApp extends StatelessWidget {
       width: MediaQuery.of(context).size.width,
       child: TextButton(
         onPressed: () {
+          final currentPath = GoRouter.of(context)
+              .routerDelegate
+              .currentConfiguration
+              .fullPath
+              .replaceFirst(
+                  ':photographerId', encodeBookingId(snapshot.id.toString()));
           if (Get.find<AuthController>().isLoggedIn.value) {
             FirebaseAnalytics.instance.logEvent(
                 name: 'RequestBooking',
@@ -388,19 +394,13 @@ class PhotographerScreenApp extends StatelessWidget {
             CreateBookingController createBookingControlelr =
                 Get.put(CreateBookingController());
             createBookingControlelr.reset();
-            final currentPath = GoRouter.of(context)
-                .routerDelegate
-                .currentConfiguration
-                .fullPath
-                .replaceFirst(
-                    ':photographerId', encodeBookingId(snapshot.id.toString()));
-            // GoRouter.of(context).go('/${AppRoutes.signupScreen}');
 
             GoRouter.of(context).go('$currentPath/${AppRoutes.createBooking}',
                 extra: {"photographerprofile": snapshot});
-            // Navigator.of(context).push(MaterialPageRoute(
-            //     builder: (Co) => CreateBookingScreen(profile: snapshot)));
-          } else {}
+          } else {
+            GoRouter.of(context).go('$currentPath/${AppRoutes.createBooking}',
+                extra: {"photographerprofile": snapshot});
+          }
         },
         style: ButtonStyle(
           backgroundColor:

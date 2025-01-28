@@ -81,7 +81,6 @@ class LoginController extends GetxController {
           if (Get.find<AuthController>()
               .redirectAfterLogin!
               .contains(AppRoutes.sendamessage)) {
-            print(Get.find<AuthController>().redirectAfterLogin!);
             String eid =
                 Get.find<AuthController>().redirectAfterLogin!.split("/").last;
             String sid = decodeBookingId(eid);
@@ -94,16 +93,14 @@ class LoginController extends GetxController {
                     )
                   });
             } else {
-              GoRouter.of(context).go(
-                '${Get.find<AuthController>().redirectAfterLogin}/',
-              );
+              GoRouter.of(context)
+                  .go('/home/${AppRoutes.photographerProfileScreen}/$eid');
             }
           } else {
             GoRouter.of(context)
                 .go('${Get.find<AuthController>().redirectAfterLogin}');
-
-            Get.find<AuthController>().redirectAfterLogin = "";
           }
+          Get.find<AuthController>().redirectAfterLogin = "";
         } else {
           if (AuthController().isVerifiedPhotographer) {
             EasyLoading.dismiss();

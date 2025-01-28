@@ -16,7 +16,7 @@ import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/bookings/create-booking/screens/create-booking-web.dart';
+import 'package:nyoko/bookings/create-booking/screens/create-booking-widgets.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/rating-widget.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/packages/packages-controller.dart';

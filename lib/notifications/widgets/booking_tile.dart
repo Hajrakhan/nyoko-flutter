@@ -11,7 +11,7 @@ import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.d
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-web.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/bookings/create-booking/screens/create-booking-web.dart';
+import 'package:nyoko/bookings/create-booking/screens/create-booking-widgets.dart';
 import 'package:nyoko/bookings/create-booking/screens/revise-booking.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/chat_model.dart';

@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/app_routes.dart';
+import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/auth/screens/forgot-password/forget_password_screen.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
 import 'package:nyoko/auth/screens/otp_verification_screen.dart';
@@ -44,6 +45,7 @@ import 'package:nyoko/settings/screens/feedback.dart';
 import 'package:nyoko/settings/screens/invite.dart';
 import 'package:nyoko/settings/screens/privacypolicy.dart';
 import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 import '../auth/screens/signup_screen.dart';
 
@@ -122,14 +124,34 @@ class AppRouteList {
     return GoRoute(
         path: AppRoutes.createBooking,
         parentNavigatorKey: _shellNavigatorKey,
-        redirect: (context, state) => redirect(context),
-        builder: (_, __) {
+        redirect: (context, state) {
+          bool? isLoggedIn = Get.find<AuthController>().isLoggedIn.value;
+          int id = int.parse(
+              decodeBookingId(state.pathParameters['photographerId']!));
+          if (isLoggedIn == true) {
+            if (AuthController().isMe(id)) {
+              return "/home/${AppRoutes.photographerProfileScreen}/${state.pathParameters["photographerId"]}";
+            } else {
+              return null;
+            }
+          } else {
+            final targetRoute = state.fullPath!.replaceAll(
+                ":photographerId", state.pathParameters["photographerId"]!);
+            Get.find<AuthController>().redirectAfterLogin = targetRoute!;
+            Get.delete<LoginController>();
+            return "/${AppRoutes.loginScreen}";
+          }
+        },
+        builder: (context, state) {
+          int id = int.parse(
+              decodeBookingId(state.pathParameters['photographerId']!));
           PhotographerFullProfile? snapshot;
-          if (__.extra != null) {
-            Map map = __.extra as Map;
+          if (state.extra != null) {
+            Map map = state.extra as Map;
             snapshot = map["photographerprofile"];
           }
           return CreateBookingScreen(
+            id: id,
             profile: snapshot,
           );
         });

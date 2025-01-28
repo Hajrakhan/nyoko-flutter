@@ -160,8 +160,6 @@ class CreateBookingController extends GetxController {
           );
           if (isWeb) {
             args.onPressed = () {
-              Navigator.pop(context);
-              Navigator.pop(context);
               Get.find<SettingController>().isSelected.value = 1;
               GoRouter.of(context).go('/${AppRoutes.photoshootsScreen}');
             };

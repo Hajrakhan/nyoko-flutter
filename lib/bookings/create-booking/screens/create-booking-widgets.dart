@@ -25,91 +25,9 @@ class CreateBookingWidgets {
         context: context,
         builder: (context) {
           return CustomDialog(
-            padding: 0.0,
-            width: MediaQuery.of(context).size.width * 0.45,
-            widget: Padding(
-                padding: const EdgeInsets.only(top: 40.0),
-                child: RawScrollbar(
-                    thumbColor: ColorConsts.kCardsColor,
-                    radius: const Radius.circular(20),
-                    thumbVisibility: true,
-                    controller: yourScrollController,
-                    thickness: 10,
-                    trackVisibility: true,
-                    child: SingleChildScrollView(
-                        controller: yourScrollController,
-                        child: Padding(
-                            padding: EdgeInsets.only(left: 15, right: 15),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: <Widget>[
-                                CreateReusedWidget.header(
-                                    isWeb: true,
-                                    profilePhoto: profile!.profilePhoto,
-                                    name:
-                                        '${profile.firstName ?? ''} ${profile.lastName ?? ''}'),
-                                CreateReusedWidget.divider(),
-                                CreateReusedWidget.ratingAndPrice(
-                                    isWeb: true,
-                                    price: profile.minPrice!,
-                                    totalRating: profile.totalRating!,
-                                    totalReview: profile.totalReviews!),
-                                CreateReusedWidget.errorSuccess(),
-                                CreateReusedWidget.dateTimePackageForm(
-                                    context, profile, true),
-                                CreateReusedWidget.locationWidget(
-                                    context,
-                                    () => onLocationTapWeb(
-                                        context: context,
-                                        myLocation: createBookingController
-                                            .myLocation.value,
-                                        isMapDragged: createBookingController
-                                                    .location.value ==
-                                                ""
-                                            ? true
-                                            : false,
-                                        location: createBookingController
-                                            .location.value,
-                                        onLocationSelected:
-                                            (value, _myLocation) {
-                                          String lat =
-                                              _myLocation.latitude.toString();
-                                          String lng =
-                                              _myLocation.longitude.toString();
-                                          createBookingController
-                                              .location.value = value;
-                                          createBookingController
-                                                  .myLocation.value =
-                                              LatLng(
-                                                  double.parse(lat.length > 9
-                                                      ? lat.substring(0, 9)
-                                                      : lat),
-                                                  double.parse(lng.length > 9
-                                                      ? lng.substring(0, 9)
-                                                      : lng));
-                                        })),
-                                CreateReusedWidget.bookingDescriptionWidget(
-                                    context, true),
-                                CreateReusedWidget.paymentMethod(),
-                                Container(
-                                    width: MediaQuery.of(context).size.width *
-                                        0.32,
-                                    margin:
-                                        const EdgeInsets.symmetric(vertical: 8),
-                                    child: WebbuttonCustom(
-                                        color:
-                                            ColorConsts.kHeadingsAndLogosColor,
-                                        title: 'Request a Booking',
-                                        onPressed: () {
-                                          createBookingController
-                                              .createPhotoshoot(context, true);
-                                        },
-                                        context: context)),
-                                CreateReusedWidget.divider(),
-                                CreateReusedWidget.PriceWidget(),
-                              ],
-                            ))))),
-          );
+              padding: 0.0,
+              width: MediaQuery.of(context).size.width * 0.45,
+              widget: SizedBox());
         });
   }
 

@@ -20,7 +20,7 @@ import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/bookings/create-booking/screens/create-booking-web.dart';
+import 'package:nyoko/bookings/create-booking/screens/create-booking-widgets.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/rating-widget.dart';
@@ -949,13 +949,30 @@ class PhotographerScreenWeb extends StatelessWidget {
                       //     name: 'RequestBooking',
                       //     parameters: {'photographerId': snapshot.id ?? 0});
 
-                      CreateBookingController createBookingControlelr =
-                          Get.put(CreateBookingController());
+                      final currentPath = GoRouter.of(context)
+                          .routerDelegate
+                          .currentConfiguration
+                          .fullPath
+                          .replaceFirst(':photographerId',
+                              encodeBookingId(snapshot.id.toString()));
+                      if (Get.find<AuthController>().isLoggedIn.value) {
+                        // FirebaseAnalytics.instance.logEvent(
+                        //     name: 'RequestBooking',
+                        //     parameters: {'photographerId': snapshot.id ?? 0});
+                        Get.delete<CreateBookingController>();
+                        CreateBookingController createBookingControlelr =
+                            Get.put(CreateBookingController());
+                        createBookingControlelr.reset();
 
-                      createBookingControlelr.reset();
-
-                      CreateBookingWidgets()
-                          .CreateBooking(context: context, profile: snapshot);
+                        GoRouter.of(context).go(
+                          '$currentPath/${AppRoutes.createBooking}',
+                          // extra: {"photographerprofile": snapshot}
+                        );
+                      } else {
+                        GoRouter.of(context).go(
+                            '$currentPath/${AppRoutes.createBooking}',
+                            extra: {"photographerprofile": snapshot});
+                      }
                     },
                   ),
                 ),
