@@ -51,7 +51,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
     return Scaffold(
         appBar: AppBar(leading: backButton(context)),
         body: SizedBox(
-          width: AlignmentConstants.formWidth,
+          width: MediaQuery.of(context).size.width * 0.8,
           child: SingleChildScrollView(
               padding: const EdgeInsets.only(
                   left: AlignmentConstants.horizontalPadding,
@@ -436,6 +436,8 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                             if (value == 200) {
                               Navigator.of(context).pop();
                               Navigator.of(context).pop();
+                              Get.find<AuthController>().isLoggedIn.value =
+                                  false;
                               AuthController().logout(context).then((value) => {
                                     if (AuthController()
                                             .isVerifiedPhotographer ==
