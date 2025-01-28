@@ -76,20 +76,20 @@ class LoginController extends GetxController {
           );
         }
         Get.find<AuthController>().isLoggedIn.value = true;
+        String redirect = Get.find<AuthController>().redirectAfterLogin!;
 
         if (Get.find<AuthController>().redirectAfterLogin != "") {
           if (Get.find<AuthController>()
               .redirectAfterLogin!
               .contains(AppRoutes.sendamessage)) {
-            String eid =
-                Get.find<AuthController>().redirectAfterLogin!.split("/").last;
+            String eid = redirect.split("/").last;
             String sid = decodeBookingId(eid);
             int id = int.parse(sid);
             if (!AuthController().isMe(id)) {
               Get.find<ChatControllerGetx>().createChat(id, 0).then((value) => {
                     EasyLoading.dismiss(),
                     GoRouter.of(context).go(
-                      '${Get.find<AuthController>().redirectAfterLogin}/${encodeBookingId(value.chat!.id.toString())}',
+                      '$redirect/${encodeBookingId(value.chat!.id.toString())}',
                     )
                   });
             } else {
@@ -97,8 +97,7 @@ class LoginController extends GetxController {
                   .go('/home/${AppRoutes.photographerProfileScreen}/$eid');
             }
           } else {
-            GoRouter.of(context)
-                .go('${Get.find<AuthController>().redirectAfterLogin}');
+            GoRouter.of(context).go('$redirect');
           }
           Get.find<AuthController>().redirectAfterLogin = "";
         } else {
