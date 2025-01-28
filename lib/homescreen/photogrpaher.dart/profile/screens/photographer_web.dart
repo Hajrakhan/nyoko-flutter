@@ -341,7 +341,7 @@ class PhotographerScreenWeb extends StatelessWidget {
               SizedBox(
                   width: MediaQuery.of(context).size.width * 0.36,
                   child: profileDetailSection(context)),
-              // SizedBox(width: width2, child: ReviewSectionWeb()),
+              SizedBox(width: width2, child: ReviewSectionWeb()),
             ]),
       ],
     );
