@@ -34,92 +34,71 @@ class ProfileScreenApp extends StatelessWidget {
           elevation: 0,
           leading: backButton((context)),
         ),
-        body: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: EdgeInsets.symmetric(vertical: 20),
-              child: Row(
-                children: [
-                  backButton(context),
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  ReusedWidgets.headingWidget(
-                    'Profile',
-                  ),
-                ],
-              ),
+        body: Container(
+            padding: const EdgeInsets.only(
+              left: AlignmentConstants.horizontalPadding,
+              right: AlignmentConstants.horizontalPadding,
             ),
-            Container(
-                height: MediaQuery.of(context).size.height * 0.88,
-                padding: const EdgeInsets.only(
-                  left: AlignmentConstants.horizontalPadding,
-                  right: AlignmentConstants.horizontalPadding,
-                ),
-                color: ColorConsts.kBackgroundColor,
-                child: Obx(() {
-                  if (profileController.isLoading.value == true) {
-                    EasyLoading.show(status: 'Loading');
-                    return const SizedBox();
-                  } else {
-                    EasyLoading.dismiss();
+            color: ColorConsts.kBackgroundColor,
+            child: Obx(() {
+              if (profileController.isLoading.value == true) {
+                EasyLoading.show(status: 'Loading');
+                return const SizedBox();
+              } else {
+                EasyLoading.dismiss();
 
-                    return ContainedTabBarView(
-                      tabs: [
-                        SizedBox(
-                          width: isVefiedPhotographer
-                              ? MediaQuery.of(context).size.width * 0.29
-                              : MediaQuery.of(context).size.width * 0.44,
-                          child: const Tab(
-                            text: 'Profile',
-                          ),
+                return ContainedTabBarView(
+                  tabs: [
+                    SizedBox(
+                      width: isVefiedPhotographer
+                          ? MediaQuery.of(context).size.width * 0.29
+                          : MediaQuery.of(context).size.width * 0.44,
+                      child: const Tab(
+                        text: 'Profile',
+                      ),
+                    ),
+                    SizedBox(
+                      width: isVefiedPhotographer
+                          ? MediaQuery.of(context).size.width * 0.29
+                          : MediaQuery.of(context).size.width * 0.44,
+                      child: const Tab(
+                        text: 'Edit Profile',
+                      ),
+                    ),
+                    if (isVefiedPhotographer)
+                      SizedBox(
+                        width: isVefiedPhotographer
+                            ? MediaQuery.of(context).size.width * 0.30
+                            : MediaQuery.of(context).size.width * 0.45,
+                        child: const Tab(
+                          text: 'Portfolio',
                         ),
-                        SizedBox(
-                          width: isVefiedPhotographer
-                              ? MediaQuery.of(context).size.width * 0.29
-                              : MediaQuery.of(context).size.width * 0.44,
-                          child: const Tab(
-                            text: 'Edit Profile',
-                          ),
-                        ),
-                        if (isVefiedPhotographer)
-                          SizedBox(
-                            width: isVefiedPhotographer
-                                ? MediaQuery.of(context).size.width * 0.30
-                                : MediaQuery.of(context).size.width * 0.45,
-                            child: const Tab(
-                              text: 'Portfolio',
-                            ),
-                          ),
-                      ],
-                      tabBarProperties: TabBarPropertiesGet.app,
-                      initialIndex: currentIndex!,
-                      onChange: (index) {
-                        profileController.error.value = "";
-                        profileController.isError.value = false;
-                        if (index == 1) {
-                          profileController.initializeController();
-                        }
+                      ),
+                  ],
+                  tabBarProperties: TabBarPropertiesGet.app,
+                  initialIndex: currentIndex!,
+                  onChange: (index) {
+                    profileController.error.value = "";
+                    profileController.isError.value = false;
+                    if (index == 1) {
+                      profileController.initializeController();
+                    }
+                  },
+                  views: [
+                    ProfileShow(),
+                    EditProfile(
+                      onPressed: () {
+                        _key.currentState!.previous();
                       },
-                      views: [
-                        ProfileShow(),
-                        EditProfile(
-                          onPressed: () {
-                            _key.currentState!.previous();
-                          },
-                        ),
-                        if (isVefiedPhotographer)
-                          PotfolioWidget(
-                            isWeb: false,
-                          ),
-                      ],
-                      tabBarViewProperties: const TabBarViewProperties(),
-                    );
-                  }
-                })),
-          ],
-        ));
+                    ),
+                    if (isVefiedPhotographer)
+                      PotfolioWidget(
+                        isWeb: false,
+                      ),
+                  ],
+                  tabBarViewProperties: const TabBarViewProperties(),
+                );
+              }
+            })));
   }
 }

@@ -26,11 +26,11 @@ class ProfileShow extends StatelessWidget {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
         child: AuthController().isVerifiedPhotographer == true
-            ? photographerProfile()
-            : userProfile());
+            ? photographerProfile(context)
+            : userProfile(context));
   }
 
-  Widget photographerProfile() {
+  Widget photographerProfile(context) {
     return Obx(() => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -124,12 +124,13 @@ class ProfileShow extends StatelessWidget {
                   )
                 ],
               )
-            ])
+            ]),
+            AlignmentConstants().bottomPaddingConst(context)
           ],
         ));
   }
 
-  Widget userProfile() {
+  Widget userProfile(context) {
     ProfileController profileController = Get.find();
     return Obx(() => Column(
           mainAxisAlignment: MainAxisAlignment.start,
@@ -195,6 +196,7 @@ class ProfileShow extends StatelessWidget {
               const SizedBox(
                 height: 20,
               ),
+              AlignmentConstants().bottomPaddingConst(context)
             ]),
           ],
         ));
