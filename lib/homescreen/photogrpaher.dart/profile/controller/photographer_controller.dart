@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/backend/search.dart';
+import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
@@ -12,10 +13,22 @@ class PhotographerController extends GetxController {
   SearchedUserModel? searchedUserModel;
   RxBool loading = false.obs;
 
-  Future<void> getPhotographerProfileById(id) async {
+  Future<void> getPhotographerProfileById(id, {int? packageDetailId}) async {
+    print("2345");
+
     loading.value = true;
-    await SearchData().getPhotographerProfileById(id).then(
-        (value) => {photographerProfile.value = value, loading.value = false});
+    SearchData().getPhotographerProfileById(id).then((value) => {
+          photographerProfile.value = value,
+          if (packageDetailId != null)
+            {
+              print("mnjbhvgcfdxcfgtyhujikoljhgvfctgyhuioklp"),
+              Get.find<CreateBookingController>().selectedPkg!.value =
+                  photographerProfile.value.bookingItems!
+                      .firstWhere((element) => element.id == packageDetailId),
+              print("kijuhygtfrdftgyhujiko"),
+            },
+          loading.value = false,
+        });
   }
 
   bool isPhotographer(context) {

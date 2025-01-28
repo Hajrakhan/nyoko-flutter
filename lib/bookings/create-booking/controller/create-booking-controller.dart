@@ -49,8 +49,6 @@ class CreateBookingController extends GetxController {
   initialize(BookingModel bookingModel) async {
     isError.value = false;
     error.value = "";
-    await profileController
-        .getPhotographerProfileById(bookingModel.photographer!.id);
     startDateTime.value = bookingModel.startDate!;
     endDateTime.value = bookingModel.endDate!;
 

@@ -19,20 +19,37 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:shimmer/shimmer.dart';
 
-class CreateBookingScreen extends StatelessWidget {
-  CreateBookingScreen({super.key, required this.profile, required this.id});
+class CreateBookingScreen extends StatefulWidget {
+  CreateBookingScreen({super.key, required this.id, this.packageDetailId});
+  int? packageDetailId;
   int id;
-  PhotographerFullProfile? profile;
+
+  @override
+  State<CreateBookingScreen> createState() => _CreateBookingScreenState();
+}
+
+class _CreateBookingScreenState extends State<CreateBookingScreen> {
   CreateBookingController createBookingController =
       Get.put(CreateBookingController());
+
   PhotographerController photographerController =
       Get.put(PhotographerController());
+
   final yourScrollController = ScrollController();
 
   @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      createBookingController.getCurrency();
+      photographerController.getPhotographerProfileById(widget.id,
+          packageDetailId: widget.packageDetailId);
+    });
+
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    photographerController.getPhotographerProfileById(id);
-    createBookingController.getCurrency();
     return LayoutBuilder(builder: (context, constraints) {
       if (constraints.maxWidth > 600) {
         return web(context);
@@ -46,7 +63,7 @@ class CreateBookingScreen extends StatelessWidget {
     return Scaffold(
       appBar: MyAppBar(),
       body: Padding(
-          padding: EdgeInsets.only(
+          padding: const EdgeInsets.only(
             top: 40.0,
           ),
           child: RawScrollbar(
@@ -223,62 +240,67 @@ class CreateBookingScreen extends StatelessWidget {
 
   Widget app(context) {
     return Scaffold(
-      resizeToAvoidBottomInset:
-          js.WebFunctions().isAndroidBrowser() ? false : true,
-      appBar: AppBar(),
-      body: SingleChildScrollView(
-        child: GestureDetector(
-          onTap: (() => FocusScope.of(context).unfocus()),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              CreateReusedWidget.header(
-                  isWeb: false,
-                  profilePhoto: profile!.profilePhoto,
-                  name:
-                      '${profile!.firstName ?? ''} ${profile!.lastName ?? ''}'),
-              CreateReusedWidget.divider(),
-              CreateReusedWidget.ratingAndPrice(
-                  price: profile!.minPrice!,
-                  totalRating: profile!.totalRating!,
-                  totalReview: profile!.totalReviews!),
-              CreateReusedWidget.errorSuccess(),
-              CreateReusedWidget.dateTimePackageForm(
-                context,
-                profile!,
-              ),
-              CreateReusedWidget.locationWidget(
-                context,
-                () => onLocationTapApp(
-                  context,
-                ),
-              ),
-              CreateReusedWidget.bookingDescriptionWidget(
-                context,
-              ),
-              CreateReusedWidget.paymentMethod(),
-              Container(
-                  width: MediaQuery.of(context).size.width,
-                  margin: const EdgeInsets.symmetric(
-                    horizontal: 20,
+        resizeToAvoidBottomInset:
+            js.WebFunctions().isAndroidBrowser() ? false : true,
+        appBar: AppBar(),
+        body: Obx(
+          () => SingleChildScrollView(
+            child: GestureDetector(
+              onTap: (() => FocusScope.of(context).unfocus()),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  photographerController.loading.value == true
+                      ? profileLoader()
+                      : CreateReusedWidget.header(
+                          isWeb: false,
+                          profilePhoto: photographerController
+                              .photographerProfile.value.profilePhoto,
+                          name:
+                              '${photographerController.photographerProfile.value.firstName ?? ''} ${photographerController.photographerProfile.value.lastName ?? ''}'),
+                  CreateReusedWidget.divider(),
+                  CreateReusedWidget.ratingAndPrice(
+                      price: photographerController
+                          .photographerProfile.value.minPrice!,
+                      totalRating: photographerController
+                          .photographerProfile.value.totalRating!,
+                      totalReview: photographerController
+                          .photographerProfile.value.totalReviews!),
+                  CreateReusedWidget.errorSuccess(),
+                  CreateReusedWidget.dateTimePackageForm(context,
+                      photographerController.photographerProfile.value),
+                  CreateReusedWidget.locationWidget(
+                    context,
+                    () => onLocationTapApp(
+                      context,
+                    ),
                   ),
-                  child: buttonCustom(
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                      title: 'Request a Booking',
-                      onPressed: () {
-                        createBookingController.createPhotoshoot(
-                            context, false);
-                      },
-                      context: context)),
-              CreateReusedWidget.divider(),
-              CreateReusedWidget.PriceWidget(),
-              const SizedBox(height: 40),
-              AlignmentConstants().bottomPaddingConst(context)
-            ],
+                  CreateReusedWidget.bookingDescriptionWidget(
+                    context,
+                  ),
+                  CreateReusedWidget.paymentMethod(),
+                  Container(
+                      width: MediaQuery.of(context).size.width,
+                      margin: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                      ),
+                      child: buttonCustom(
+                          color: ColorConsts.kHeadingsAndLogosColor,
+                          title: 'Request a Booking',
+                          onPressed: () {
+                            createBookingController.createPhotoshoot(
+                                context, false);
+                          },
+                          context: context)),
+                  CreateReusedWidget.divider(),
+                  CreateReusedWidget.PriceWidget(),
+                  const SizedBox(height: 40),
+                  AlignmentConstants().bottomPaddingConst(context)
+                ],
+              ),
+            ),
           ),
-        ),
-      ),
-    );
+        ));
   }
 
   onLocationTapApp(context) => Navigator.push(

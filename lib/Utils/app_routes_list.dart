@@ -151,14 +151,16 @@ class AppRouteList {
         builder: (context, state) {
           int id = int.parse(
               decodeBookingId(state.pathParameters['photographerId']!));
-          PhotographerFullProfile? snapshot;
-          if (state.extra != null) {
-            Map map = state.extra as Map;
-            snapshot = map["photographerprofile"];
+          int? packageDetailId;
+          if (state.pathParameters['packageDetailId'] != null) {
+            packageDetailId = int.parse(
+                decodeBookingId(state.pathParameters['packageDetailId']!));
           }
+          print("knbhgvcfdfvgyhujikokijnbhgvfcdxcfrtgyhujiokijnbhgvhyu");
+          print(packageDetailId);
           return CreateBookingScreen(
+            packageDetailId: packageDetailId,
             id: id,
-            profile: snapshot,
           );
         });
   }
@@ -381,22 +383,25 @@ class AppRouteList {
             AppRouteList().packagesDetailScreen(_shellNavigatorKey),
           ]);
   packagesDetailScreen(_shellNavigatorKey) => GoRoute(
-      parentNavigatorKey: _shellNavigatorKey,
-      path: '${AppRoutes.packagesDetailScreen}/:packageDetailId',
-      builder: (_, __) {
-        PackageModel? packageModel;
-        if (__.extra != null) {
-          packageModel = __.extra as PackageModel;
-        }
+          parentNavigatorKey: _shellNavigatorKey,
+          path: '${AppRoutes.packagesDetailScreen}/:packageDetailId',
+          builder: (_, __) {
+            PackageModel? packageModel;
+            if (__.extra != null) {
+              packageModel = __.extra as PackageModel;
+            }
 
-        int id =
-            int.parse(decodeBookingId(__.pathParameters['packageDetailId']!));
+            int id = int.parse(
+                decodeBookingId(__.pathParameters['packageDetailId']!));
 
-        return PackageDetailScreen(
-          packageId: id,
-        );
-      },
-      routes: [AppRouteList().packagesPortfolioScreen(_shellNavigatorKey)]);
+            return PackageDetailScreen(
+              packageId: id,
+            );
+          },
+          routes: [
+            AppRouteList().packagesPortfolioScreen(_shellNavigatorKey),
+            AppRouteList().createabooking(_shellNavigatorKey),
+          ]);
 
   packagesPortfolioScreen(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,

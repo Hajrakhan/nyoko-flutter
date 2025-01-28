@@ -84,7 +84,6 @@ class PackagesController extends GetxController {
   getPackageById(int packageId) async {
     isLoading.value = true;
     PackageModel? package = await Bookings().getPackageById(packageId);
-    print(package);
     if (package != null) {
       selectedPackage.value = package;
       isLoading.value = false;

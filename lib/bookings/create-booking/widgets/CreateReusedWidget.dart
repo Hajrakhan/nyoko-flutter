@@ -11,7 +11,9 @@ import 'package:nyoko/bookings/create-booking/controller/create-booking-controll
 import 'package:nyoko/bookings/create-booking/widgets/timerangepick.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/common.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
+import 'package:shimmer/shimmer.dart';
 
 class CreateReusedWidget {
   PhotoshootController photoshootController = Get.find();
@@ -516,167 +518,114 @@ class CreateReusedWidget {
   }
 
   static Widget packagedropdown(List<BookingItem> bookingItems) {
+    PhotographerController photographerController = Get.find();
+
     CreateBookingController createBookingController = Get.find();
     print(createBookingController.selectedPkg!.value);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            "PACKAGE",
-            style: TextStyle(
-              fontSize: 12,
-              color: ColorConsts.kBodyTextColor,
-              fontWeight: FontWeight.w600,
-            ),
+    return Obx(() => Container(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                "PACKAGE",
+                style: TextStyle(
+                  fontSize: 12,
+                  color: ColorConsts.kBodyTextColor,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 8),
+              photographerController.loading.value == true
+                  ? Shimmer.fromColors(
+                      baseColor: ColorConsts.kCardsColor,
+                      highlightColor:
+                          ColorConsts.kBodyTextColor.withOpacity(0.3),
+                      child: Container(
+                          color: ColorConsts.kCardsColor,
+                          height: 40,
+                          width: 100))
+                  : SizedBox(
+                      width: double.infinity,
+                      child: DropdownButtonFormField<BookingItem>(
+                        isExpanded: true,
+                        dropdownColor: ColorConsts.kCardsColor.withOpacity(0.9),
+                        value: createBookingController.selectedPkg!.value !=
+                                    null &&
+                                bookingItems.contains(
+                                    createBookingController.selectedPkg!.value)
+                            ? createBookingController.selectedPkg!.value
+                            : null,
+                        decoration: const InputDecoration(
+                          border: InputBorder.none,
+                        ),
+                        borderRadius: BorderRadius.circular(6),
+                        hint: Text(
+                          'Select Package',
+                          style: AppStyles.smallBodySemiBold(
+                              ColorConsts.kBodyTextColor),
+                        ),
+                        style: const TextStyle(
+                          fontSize: 16,
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        selectedItemBuilder: (context) {
+                          return bookingItems
+                                  .map((e) => Text(
+                                        '${e.name} - ${e.price}/hr',
+                                        maxLines: 1,
+                                        style: const TextStyle(
+                                          fontSize: 16,
+                                          color: ColorConsts
+                                              .kHeadingsAndLogosColor,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ))
+                                  .toList()
+                                  .reversed
+                                  .toList() ??
+                              [];
+                        },
+                        items: bookingItems
+                                ?.map((e) => DropdownMenuItem<BookingItem>(
+                                      value: e,
+                                      child: Container(
+                                        padding: const EdgeInsets.all(12),
+                                        decoration: BoxDecoration(
+                                          color: ColorConsts.kCardsColor,
+                                          borderRadius:
+                                              BorderRadius.circular(6),
+                                        ),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Flexible(
+                                              child: Text(
+                                                '  ${e.name}',
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                            ),
+                                            Text('${e.price}/hr'),
+                                          ],
+                                        ),
+                                      ),
+                                    ))
+                                .toList()
+                                .reversed
+                                .toList() ??
+                            [],
+                        onChanged: (value) {
+                          if (value != null) {
+                            createBookingController.selectedPkg!.value = value;
+                          }
+                        },
+                      ),
+                    )
+            ],
           ),
-          const SizedBox(height: 8),
-          //   SizedBox(
-          //     width: double.infinity,
-          //     child: DropdownButtonFormField(
-          //       isExpanded: true,
-          //       dropdownColor: ColorConsts.kCardsColor.withOpacity(0.9),
-          //       value: createBookingController.selectedPkg?.value,
-          //       decoration: const InputDecoration(
-          //         border: InputBorder.none,
-          //       ),
-          //       borderRadius: BorderRadius.circular(6),
-          //       hint: Text(
-          //         'Select Package',
-          //         style: AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor),
-          //       ),
-          //       style: const TextStyle(
-          //         fontSize: 16,
-          //         color: Colors.white,
-          //         fontWeight: FontWeight.bold,
-          //       ),
-          //       selectedItemBuilder: (context) {
-          //         return bookingItems!
-          //             .map((e) => Text(
-          //                   '${e.name} - ${e.price}/hr',
-          //                   maxLines: 1,
-          //                   style: const TextStyle(
-          //                     fontSize: 16,
-          //                     color: ColorConsts.kHeadingsAndLogosColor,
-          //                     fontWeight: FontWeight.w600,
-          //                   ),
-          //                 ))
-          //             .toList()
-          //             .reversed
-          //             .toList();
-          //       },
-          //       items: [
-          //         ...bookingItems
-          //                 ?.map((e) => DropdownMenuItem(
-          //                       value: e,
-          //                       child: Container(
-          //                         padding: const EdgeInsets.all(12),
-          //                         decoration: BoxDecoration(
-          //                           color: ColorConsts.kCardsColor,
-          //                           borderRadius: BorderRadius.circular(6),
-          //                         ),
-          //                         child: Row(
-          //                           mainAxisAlignment:
-          //                               MainAxisAlignment.spaceBetween,
-          //                           children: [
-          //                             Flexible(
-          //                               child: Text(
-          //                                 '  ${e.name}',
-          //                                 overflow: TextOverflow.ellipsis,
-          //                               ),
-          //                             ),
-          //                             Text('${e.price}/hr'),
-          //                           ],
-          //                         ),
-          //                       ),
-          //                     ))
-          //                 .toList()
-          //                 .reversed
-          //                 .toList() ??
-          //             [],
-          //       ],
-          //       onChanged: (value) {
-          //         createBookingController.selectedPkg!.value =
-          //             value as BookingItem;
-          //       },
-          //     ),
-          //   )
-          SizedBox(
-            width: double.infinity,
-            child: DropdownButtonFormField<BookingItem>(
-              isExpanded: true,
-              dropdownColor: ColorConsts.kCardsColor.withOpacity(0.9),
-              value: createBookingController.selectedPkg!.value.id == null
-                  ? null
-                  : createBookingController.selectedPkg!.value,
-              decoration: const InputDecoration(
-                border: InputBorder.none,
-              ),
-              borderRadius: BorderRadius.circular(6),
-              hint: Text(
-                'Select Package',
-                style: AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor),
-              ),
-              style: const TextStyle(
-                fontSize: 16,
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-              ),
-              selectedItemBuilder: (context) {
-                return bookingItems
-                        ?.map((e) => Text(
-                              '${e.name} - ${e.price}/hr',
-                              maxLines: 1,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                color: ColorConsts.kHeadingsAndLogosColor,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ))
-                        .toList()
-                        .reversed
-                        .toList() ??
-                    [];
-              },
-              items: bookingItems
-                      ?.map((e) => DropdownMenuItem<BookingItem>(
-                            value: e,
-                            child: Container(
-                              padding: const EdgeInsets.all(12),
-                              decoration: BoxDecoration(
-                                color: ColorConsts.kCardsColor,
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Flexible(
-                                    child: Text(
-                                      '  ${e.name}',
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                  Text('${e.price}/hr'),
-                                ],
-                              ),
-                            ),
-                          ))
-                      .toList()
-                      .reversed
-                      .toList() ??
-                  [],
-              onChanged: (value) {
-                if (value != null) {
-                  createBookingController.selectedPkg!.value = value;
-                }
-              },
-            ),
-          )
-        ],
-      ),
-    );
+        ));
   }
 
   static Widget divider() => const Padding(

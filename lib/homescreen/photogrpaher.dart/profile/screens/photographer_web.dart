@@ -966,9 +966,8 @@ class PhotographerScreenWeb extends StatelessWidget {
                         createBookingControlelr.reset();
 
                         GoRouter.of(context).go(
-                          '$currentPath/${AppRoutes.createBooking}',
-                          // extra: {"photographerprofile": snapshot}
-                        );
+                            '$currentPath/${AppRoutes.createBooking}',
+                            extra: {"photographerprofile": snapshot});
                       } else {
                         GoRouter.of(context).go(
                             '$currentPath/${AppRoutes.createBooking}',

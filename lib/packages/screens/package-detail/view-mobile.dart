@@ -2,7 +2,6 @@ import 'dart:ui';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider_plus/carousel_slider_plus.dart';
-import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -24,8 +23,6 @@ import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-
-import '../../../bookings/create-booking/screens/create-booking-screen.dart';
 
 class PackageDetailMobile extends StatelessWidget {
   PackageDetailMobile({
@@ -258,40 +255,35 @@ class PackageDetailMobile extends StatelessWidget {
                                     //     name: 'RequestBooking',
                                     //     parameters: {'photographerId': snapshot.id ?? 0});
 
-                                    final currentPath = GoRouter.of(context)
+                                    var currentPath = GoRouter.of(context)
                                         .routerDelegate
                                         .currentConfiguration
                                         .fullPath
                                         .replaceFirst(
                                             ':photographerId',
                                             encodeBookingId(
-                                                snapshot1.data.toString()));
+                                                snapshot1.data!.id.toString()));
+                                    currentPath = currentPath.replaceFirst(
+                                        ":packageDetailId",
+                                        encodeBookingId(packagesController
+                                            .selectedPackage
+                                            .value
+                                            .bookingItem!
+                                            .id!
+                                            .toString()));
+
                                     if (Get.find<AuthController>()
                                         .isLoggedIn
                                         .value) {
                                       Get.delete<CreateBookingController>();
-                                      CreateBookingController
-                                          createBookingControlelr =
-                                          Get.put(CreateBookingController());
 
-                                      createBookingControlelr
-                                              .selectedPkg!.value =
-                                          snapshot1.data!.bookingItems!
-                                              .where((element) =>
-                                                  element.id ==
-                                                  packagesController
-                                                      .selectedPackage
-                                                      .value
-                                                      .bookingItem!
-                                                      .id)
-                                              .first;
+                                      GoRouter.of(context).go(
+                                        '$currentPath/${AppRoutes.createBooking}',
+                                      );
                                     } else {
                                       GoRouter.of(context).go(
-                                          '$currentPath/${AppRoutes.createBooking}',
-                                          extra: {
-                                            "photographerprofile":
-                                                snapshot1.data
-                                          });
+                                        '$currentPath/${AppRoutes.createBooking}',
+                                      );
                                     }
                                   },
                                   style: ButtonStyle(
