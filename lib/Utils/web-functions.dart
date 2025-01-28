@@ -144,10 +144,4 @@ class FocusOutDetector {
   void dispose() {
     // html.document.removeEventListener('focusout', _handleFocusOut);
   }
-
-  void _handleFocusOut(html.Event event) {
-    print("Focusout detected");
-    FocusManager.instance.primaryFocus?.unfocus();
-    onFocusOut?.call();
-  }
 }
