@@ -470,16 +470,18 @@ class BookingDetailWidgets {
                                 photovaultController.linkController.value.text);
                             EasyLoading.dismiss();
                             if (status == 200) {
-                              Navigator.of(context).pop();
-                              if (bookingStatus == "Confirmed") {
-                                showSnackBar(
-                                    "Link successfully attached, now you can deliver the booking",
-                                    true,
-                                    context);
-                              } else {
-                                showSnackBar(
-                                    "Link successfully updated", true, context);
-                              }
+                              Navigator.of(context, rootNavigator: true).pop();
+                              Future.delayed(const Duration(seconds: 1), () {
+                                if (bookingStatus == "Confirmed") {
+                                  showSnackBar(
+                                      "Link successfully attached, now you can deliver the booking",
+                                      true,
+                                      context);
+                                } else {
+                                  showSnackBar("Link successfully updated",
+                                      true, context);
+                                }
+                              });
                             } else {
                               if (isWeb) {
                                 Navigator.of(context, rootNavigator: true)
