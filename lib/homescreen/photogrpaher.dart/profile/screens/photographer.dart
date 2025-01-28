@@ -5,11 +5,10 @@ import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer_
 class PhotographerScreen extends StatelessWidget {
   final int id;
   bool? fromChat;
-  PhotographerScreen({
-    Key? key,
-    required this.fromChat,
-    required this.id,
-  }) : super(key: key);
+  int? bookingId;
+  PhotographerScreen(
+      {Key? key, required this.fromChat, required this.id, this.bookingId})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -18,10 +17,12 @@ class PhotographerScreen extends StatelessWidget {
         return PhotographerScreenWeb(
           id: id,
           fromChat: fromChat,
+          bookingId: bookingId,
         );
       } else {
         return PhotographerScreenApp(
           id: id,
+          bookingId: bookingId,
           fromChat: fromChat,
         );
       }

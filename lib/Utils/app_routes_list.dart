@@ -100,18 +100,24 @@ class AppRouteList {
           path: '${AppRoutes.photographerProfileScreen}/:photographerId',
           // redirect: (context, state) => redirect(context),
           builder: (context, __) {
+            int? bookingId;
             int id = int.parse(
                 decodeBookingId(__.pathParameters['photographerId']!));
+            if (__.pathParameters['id'] != null) {
+              bookingId = int.parse(decodeBookingId(__.pathParameters['id']!));
+            }
             if (__.extra != null) {
               Map map = __.extra as Map;
               return PhotographerScreen(
                 fromChat: map["fromChat"],
                 id: id,
+                bookingId: bookingId,
               );
             } else {
               return PhotographerScreen(
                 fromChat: false,
                 id: id,
+                bookingId: bookingId,
               );
             }
           },
@@ -376,14 +382,15 @@ class AppRouteList {
           ]);
   packagesDetailScreen(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
-      path: '${AppRoutes.packagesDetailScreen}/:id',
+      path: '${AppRoutes.packagesDetailScreen}/:packageDetailId',
       builder: (_, __) {
         PackageModel? packageModel;
         if (__.extra != null) {
           packageModel = __.extra as PackageModel;
         }
 
-        int id = int.parse(decodeBookingId(__.pathParameters['id']!));
+        int id =
+            int.parse(decodeBookingId(__.pathParameters['packageDetailId']!));
 
         return PackageDetailScreen(
           packageId: id,

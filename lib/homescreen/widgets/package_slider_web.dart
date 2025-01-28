@@ -14,10 +14,12 @@ class PackagesSliderWeb extends StatefulWidget {
   PhotographerFullProfile? photographerFullProfile;
   double? width1;
   bool? isWeb;
+  int? bookingId;
   PackagesSliderWeb({
     super.key,
     this.width1,
     this.isWeb,
+    this.bookingId,
     this.photographerFullProfile,
   });
 
@@ -63,7 +65,7 @@ class _PackagesSliderState extends State<PackagesSliderWeb> {
                       builder: (BuildContext context) {
                         return GestureDetector(
                           onTap: () {
-                            final currentPath = GoRouter.of(context)
+                            var currentPath = GoRouter.of(context)
                                 .routerDelegate
                                 .currentConfiguration
                                 .fullPath
@@ -72,6 +74,13 @@ class _PackagesSliderState extends State<PackagesSliderWeb> {
                                     encodeBookingId(widget
                                         .photographerFullProfile!.id
                                         .toString()));
+
+                            if (widget.bookingId != null) {
+                              currentPath = currentPath.replaceFirst(
+                                  ":id",
+                                  encodeBookingId(
+                                      widget.bookingId!.toString()));
+                            }
                             GoRouter.of(context).go(
                                 '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(widget.photographerFullProfile!.bookingItems![i].id!.toString())}');
                           },

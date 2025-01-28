@@ -47,12 +47,11 @@ class PhotographerScreenWeb extends StatelessWidget {
   final TextEditingController _detailsController = TextEditingController();
   PhotographerController profileController = Get.put(PhotographerController());
   final yourScrollController = ScrollController();
+  int? bookingId;
 
-  PhotographerScreenWeb({
-    Key? key,
-    required this.fromChat,
-    required this.id,
-  }) : super(key: key);
+  PhotographerScreenWeb(
+      {Key? key, required this.fromChat, this.bookingId, required this.id})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -168,6 +167,8 @@ class PhotographerScreenWeb extends StatelessWidget {
                                                         ? PackagesSliderWeb(
                                                             isWeb: true,
                                                             width1: width1,
+                                                            bookingId:
+                                                                bookingId,
                                                             photographerFullProfile:
                                                                 profileController
                                                                     .photographerProfile

@@ -21,8 +21,6 @@ import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/template.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
-import 'package:nyoko/bookings/create-booking/screens/create-booking-screen.dart';
-import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
 import 'package:nyoko/packages/widgets/packageslider.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/widgets/loading-app.dart';
 import 'package:nyoko/homescreen/widgets/slider.dart';
@@ -39,14 +37,13 @@ import '../../../../../Utils/consts/color_consts.dart';
 class PhotographerScreenApp extends StatelessWidget {
   final int id;
   bool? fromChat;
+  int? bookingId;
   final TextEditingController _detailsController = TextEditingController();
   PhotographerController photographerController =
       Get.put(PhotographerController());
-  PhotographerScreenApp({
-    Key? key,
-    required this.fromChat,
-    required this.id,
-  }) : super(key: key);
+  PhotographerScreenApp(
+      {Key? key, required this.fromChat, required this.id, this.bookingId})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {

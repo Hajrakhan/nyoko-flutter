@@ -10,9 +10,10 @@ import 'package:nyoko/models/photogapherProfile.dart';
 
 class PackagesSlider extends StatefulWidget {
   final PhotographerFullProfile? photographerFullProfile;
-
-  const PackagesSlider({
+  int? bookingId;
+  PackagesSlider({
     super.key,
+    this.bookingId,
     this.photographerFullProfile,
   });
 
@@ -51,7 +52,7 @@ class _PackagesSliderState extends State<PackagesSlider> {
                           }
                           return GestureDetector(
                             onTap: () {
-                              final currentPath = GoRouter.of(context)
+                              var currentPath = GoRouter.of(context)
                                   .routerDelegate
                                   .currentConfiguration
                                   .fullPath
@@ -59,7 +60,12 @@ class _PackagesSliderState extends State<PackagesSlider> {
                                       ":photographerId",
                                       encodeBookingId(
                                           element.photographerId!.toString()));
-
+                              if (widget.bookingId != null) {
+                                currentPath = currentPath.replaceFirst(
+                                    ":id",
+                                    encodeBookingId(
+                                        widget.bookingId!.toString()));
+                              }
                               GoRouter.of(context).go(
                                 '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(element.id!.toString())}',
                               );
