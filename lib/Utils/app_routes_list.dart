@@ -258,7 +258,8 @@ class AppRouteList {
             AppRouteList().bookingsHistory(_shellNavigatorKey),
             AppRouteList().feedbackScreen(_shellNavigatorKey),
             AppRouteList().uploadPhotosScreen(_shellNavigatorKey),
-            AppRouteList().viewPhotosScreen(_shellNavigatorKey)
+            AppRouteList().viewPhotosScreen(_shellNavigatorKey),
+            AppRouteList().photoshootHistoryDetailScreen(_shellNavigatorKey)
           ]);
   viewPhotosScreen(_shellNavigatorKey) => GoRoute(
       path: '${AppRoutes.viewPhotosScreen}/:id',

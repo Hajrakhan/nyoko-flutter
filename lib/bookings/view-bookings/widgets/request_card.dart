@@ -106,7 +106,7 @@ class RequestCard {
                         .fullPath
                         .replaceFirst(':id', encryptedBookingId);
                     if (isHistory) {
-                      GoRouter.of(context).go(
+                      GoRouter.of(context).push(
                           '$currentPath/${AppRoutes.photoshootDetailHistoryScreen}/$encryptedBookingId',
                           extra: {"booking": booking});
                     } else {
