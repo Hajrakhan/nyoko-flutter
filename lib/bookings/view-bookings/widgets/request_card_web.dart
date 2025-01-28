@@ -119,7 +119,7 @@ class RequestCardWeb extends StatelessWidget {
                             .replaceFirst(':id', encryptedBookingId);
 
                         if (isHistory) {
-                          GoRouter.of(context).push(
+                          GoRouter.of(context).go(
                               '$currentPath/${AppRoutes.photoshootDetailHistoryScreen}/$encryptedBookingId',
                               extra: {"booking": booking});
                         } else if (currentPath == '/') {
