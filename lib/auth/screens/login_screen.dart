@@ -19,8 +19,6 @@ import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import '../../Utils/functions/validators.dart';
 
-import 'package:nyoko/Utils/web-functions.dart';
-
 class LoginScreen extends StatelessWidget {
   LoginScreen({super.key});
   final formKey = GlobalKey<FormState>();
