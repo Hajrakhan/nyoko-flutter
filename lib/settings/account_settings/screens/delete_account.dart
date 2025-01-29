@@ -50,8 +50,8 @@ class _DeleteAccountState extends State<DeleteAccount> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(leading: backButton(context)),
-        body: SizedBox(
-          width: MediaQuery.of(context).size.width * 0.8,
+        body: Container(
+          width: MediaQuery.of(context).size.width,
           child: SingleChildScrollView(
               padding: const EdgeInsets.only(
                   left: AlignmentConstants.horizontalPadding,

@@ -32,7 +32,7 @@ class BookingCradsList extends StatelessWidget {
   Widget build(BuildContext context) {
     return Builder(builder: (context) {
       if (bookings.isEmpty) {
-        return NoPhotoshoot(index: 3);
+        return NoPhotoshoot(index: headingIndex);
       }
       String typeText;
       switch (headingIndex) {
