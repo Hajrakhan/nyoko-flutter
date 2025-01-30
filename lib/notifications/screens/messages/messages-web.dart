@@ -634,13 +634,12 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
 
                                       //pick icon in center
                                       Positioned(
-                                        top: MediaQuery.of(context).size.width *
-                                                0.5 -
-                                            25,
-                                        left:
-                                            MediaQuery.of(context).size.width *
-                                                    0.5 -
+                                        top:
+                                            MediaQuery.of(context).size.height *
+                                                    0.48 /
+                                                    2 -
                                                 25,
+                                        left: width / 2 - 25,
                                         child: Container(
                                           height: 50,
                                           width: 50,
