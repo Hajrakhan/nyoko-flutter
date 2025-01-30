@@ -95,21 +95,26 @@ class AppRouteList {
           // redirect: (context, state) => redirect(context),
           builder: (context, __) {
             int? bookingId;
+            int chatId = 0;
             int id = int.parse(
                 decodeBookingId(__.pathParameters['photographerId']!));
+            if (__.pathParameters['chatId'] != null) {
+              chatId = int.parse(decodeBookingId(__.pathParameters['chatId']!));
+            }
+
             if (__.pathParameters['id'] != null) {
               bookingId = int.parse(decodeBookingId(__.pathParameters['id']!));
             }
             if (__.extra != null) {
               Map map = __.extra as Map;
               return PhotographerScreen(
-                fromChat: map["fromChat"],
+                chatId: chatId,
                 id: id,
                 bookingId: bookingId,
               );
             } else {
               return PhotographerScreen(
-                fromChat: false,
+                chatId: chatId,
                 id: id,
                 bookingId: bookingId,
               );

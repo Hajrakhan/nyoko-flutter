@@ -36,13 +36,13 @@ import '../../../../../Utils/consts/color_consts.dart';
 
 class PhotographerScreenApp extends StatelessWidget {
   final int id;
-  bool? fromChat;
+  int chatId;
   int? bookingId;
   final TextEditingController _detailsController = TextEditingController();
   PhotographerController photographerController =
       Get.put(PhotographerController());
   PhotographerScreenApp(
-      {Key? key, required this.fromChat, required this.id, this.bookingId})
+      {Key? key, required this.chatId, required this.id, this.bookingId})
       : super(key: key);
 
   @override
@@ -156,6 +156,7 @@ class PhotographerScreenApp extends StatelessWidget {
                                                   .horizontalPadding -
                                               5),
                                       child: PackagesSlider(
+                                        chatId: chatId,
                                         photographerFullProfile:
                                             profileController
                                                 .photographerProfile.value,
@@ -304,7 +305,7 @@ class PhotographerScreenApp extends StatelessWidget {
 
                     if (Get.find<AuthController>().isLoggedIn.value == true) {
                       ChatControllerGetx chatControllerGetx = Get.find();
-                      if (fromChat == true) {
+                      if (chatId != 0) {
                         Navigator.of(context).pop();
                       } else {
                         chatControllerGetx.createChat(id, 0).then((value) => {

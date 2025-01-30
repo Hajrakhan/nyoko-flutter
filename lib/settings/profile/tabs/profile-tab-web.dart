@@ -96,6 +96,7 @@ class ProfileShowWeb extends StatelessWidget {
                                   children: [
                                     ProfileHeading.web("Packages"),
                                     PackagesSliderWeb(
+                                        chatId: 022,
                                         width1:
                                             MediaQuery.of(context).size.width *
                                                 0.38,

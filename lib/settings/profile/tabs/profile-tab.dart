@@ -97,6 +97,7 @@ class ProfileShow extends StatelessWidget {
                   profileController
                           .photographerProfile.value.bookingItems!.isNotEmpty
                       ? PackagesSlider(
+                          chatId: 0,
                           photographerFullProfile:
                               profileController.photographerProfile.value)
                       : const Column(

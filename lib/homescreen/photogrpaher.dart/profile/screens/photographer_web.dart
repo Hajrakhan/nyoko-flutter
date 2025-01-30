@@ -42,14 +42,14 @@ import '../../../../../Utils/consts/color_consts.dart';
 
 class PhotographerScreenWeb extends StatelessWidget {
   final int id;
-  bool? fromChat;
+  int? chatId;
   final TextEditingController _detailsController = TextEditingController();
   PhotographerController profileController = Get.put(PhotographerController());
   final yourScrollController = ScrollController();
   int? bookingId;
 
   PhotographerScreenWeb(
-      {Key? key, required this.fromChat, this.bookingId, required this.id})
+      {Key? key, required this.chatId, this.bookingId, required this.id})
       : super(key: key);
 
   @override
@@ -164,6 +164,7 @@ class PhotographerScreenWeb extends StatelessWidget {
                                                             .bookingItems!
                                                             .isNotEmpty
                                                         ? PackagesSliderWeb(
+                                                            chatId: chatId!,
                                                             isWeb: true,
                                                             width1: width1,
                                                             bookingId:

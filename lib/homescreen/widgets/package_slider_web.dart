@@ -15,9 +15,11 @@ class PackagesSliderWeb extends StatefulWidget {
   double? width1;
   bool? isWeb;
   int? bookingId;
+  int chatId;
   PackagesSliderWeb({
     super.key,
     this.width1,
+    required this.chatId,
     this.isWeb,
     this.bookingId,
     this.photographerFullProfile,
@@ -80,6 +82,15 @@ class _PackagesSliderState extends State<PackagesSliderWeb> {
                                   ":id",
                                   encodeBookingId(
                                       widget.bookingId!.toString()));
+                            }
+                            if (widget.chatId! != 0) {
+                              currentPath = currentPath.replaceAll(
+                                  ":id",
+                                  encodeBookingId(widget
+                                      .photographerFullProfile!.id
+                                      .toString()));
+                              currentPath = currentPath.replaceFirst(":chatId",
+                                  encodeBookingId(widget.chatId.toString()));
                             }
                             GoRouter.of(context).go(
                                 '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(widget.photographerFullProfile!.bookingItems![i].id!.toString())}');
