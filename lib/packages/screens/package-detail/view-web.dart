@@ -534,6 +534,10 @@ class PackageDetailWeb extends StatelessWidget {
                                                                                   '$currentPath/${AppRoutes.createBooking}',
                                                                                 );
                                                                               } else {
+                                                                                Get.find<AuthController>().redirectAfterLogin = currentPath;
+
+                                                                                Get.find<AuthController>().Uid = photographerProfile.id;
+
                                                                                 GoRouter.of(context).go(
                                                                                   '$currentPath/${AppRoutes.createBooking}',
                                                                                 );

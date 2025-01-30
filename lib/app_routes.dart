@@ -233,9 +233,14 @@ String? redirectToLogin(GoRouterState state) {
     return null;
   }
 
-  final targetRoute = state.fullPath;
+  var targetRoute = state.fullPath;
+
+  targetRoute = targetRoute!
+      .replaceAll(":photographerId", state.pathParameters["photographerId"]!);
+
   Get.find<AuthController>().redirectAfterLogin = targetRoute!;
   Get.delete<LoginController>();
+
   return "/${AppRoutes.loginScreen}";
 }
 

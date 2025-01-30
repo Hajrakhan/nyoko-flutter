@@ -281,6 +281,7 @@ class PackageDetailMobile extends StatelessWidget {
                                         '$currentPath/${AppRoutes.createBooking}',
                                       );
                                     } else {
+                                      print(currentPath);
                                       GoRouter.of(context).go(
                                         '$currentPath/${AppRoutes.createBooking}',
                                       );

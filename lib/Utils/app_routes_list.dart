@@ -135,8 +135,14 @@ class AppRouteList {
               return null;
             }
           } else {
-            final targetRoute = state.fullPath!.replaceAll(
+            var targetRoute = state.fullPath!.replaceAll(
                 ":photographerId", state.pathParameters["photographerId"]!);
+            Get.find<AuthController>().Uid = int.parse(
+                decodeBookingId(state.pathParameters["photographerId"]!));
+            if (state.pathParameters["packageDetailId"] != null) {
+              targetRoute = targetRoute!.replaceAll(
+                  ":packageDetailId", state.pathParameters["packageDetailId"]!);
+            }
             Get.find<AuthController>().redirectAfterLogin = targetRoute!;
             Get.delete<LoginController>();
             return "/${AppRoutes.loginScreen}";

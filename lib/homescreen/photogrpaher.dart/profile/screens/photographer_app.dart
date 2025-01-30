@@ -393,7 +393,6 @@ class PhotographerScreenApp extends StatelessWidget {
               .fullPath
               .replaceFirst(
                   ':photographerId', encodeBookingId(snapshot.id.toString()));
-          Get.find<AuthController>().Uid = snapshot.id;
 
           if (Get.find<AuthController>().isLoggedIn.value) {
             FirebaseAnalytics.instance.logEvent(
