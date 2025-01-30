@@ -309,7 +309,7 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
         child: const Icon(Icons.send, color: Colors.white),
         onTap: () async {
           if (_messageController.text.isNotEmpty) {
-            final message = Message(
+            final message = MessageModel(
                 message: _messageController.text,
                 seen: false,
                 chatId: widget.chatId,
@@ -1362,7 +1362,7 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
           await messagingController.sendFile(
               filePicked!, widget.chatId, context);
         } else if (type == "location") {
-          final message = Message(
+          final message = MessageModel(
             message: "${myLocation!.latitude},${myLocation!.longitude}",
             seen: false,
             type: "location",

@@ -4,11 +4,13 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/functions/parse_error.dart';
 import 'package:nyoko/backend/bookings.dart';
+import 'package:nyoko/backend/photovault.dart';
 import 'package:nyoko/backend/raiting.dart';
-import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
+import 'package:nyoko/Utils/eliminated-functionality/photovault-controller.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/common.dart';
+import 'package:nyoko/models/deliverable.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
@@ -17,16 +19,31 @@ class BookingDetailController extends GetxController {
   RxInt ratingSelected = 0.obs;
   final TextEditingController reviewController = TextEditingController();
   RxBool isError = false.obs;
+
   RxString error = "".obs;
   Rx<BookingModel>? selectedBooking;
   Rx<bool> isLoading = false.obs;
-  PhotovaultController photovaultController = Get.put(PhotovaultController());
+
   final userActionStatuses = ['Pending', 'Delivered', 'Completed'];
   final photographerActionStatuses = [
     'Pending',
     'Confirmed',
     'Delivered',
   ];
+
+  RxBool isLinkLoading = false.obs;
+  DeliverableModel? folderName;
+  Rx<TextEditingController> linkController = TextEditingController().obs;
+  final formKey = GlobalKey<FormState>();
+
+  Future getDeliverables(bookingId) async {
+    isLinkLoading.value = true;
+    PhotovaultBackend photovaultBackend = PhotovaultBackend();
+
+    folderName = await photovaultBackend.getFolder(bookingId);
+    linkController.value.text = folderName!.externalLink!;
+    isLinkLoading.value = false;
+  }
 
   reset() {
     reviewController.text = "";
@@ -41,7 +58,7 @@ class BookingDetailController extends GetxController {
     List statuses = ['Delivered', 'Completed', 'Confirmed'];
     if (statuses.contains(bookingStatus)) {
       try {} catch (e) {}
-      photovaultController.getDeliverables(booking.id);
+      getDeliverables(booking.id);
     }
   }
 
@@ -127,6 +144,8 @@ class BookingDetailController extends GetxController {
 
   updateBookingStatus({required String status, required context}) async {
     try {
+      EasyLoading.show(status: 'Please wait...');
+
       isError.value = false;
       error.value = "";
       int response =
@@ -136,7 +155,7 @@ class BookingDetailController extends GetxController {
 
       if (response == 200) {
         if (status == 'Confirmed') {
-          photovaultController.getDeliverables(selectedBooking!.value.id);
+          getDeliverables(selectedBooking!.value.id);
         }
         selectedBooking!.value.bookingStatus!.name = status;
         selectedBooking!.refresh();
@@ -146,6 +165,8 @@ class BookingDetailController extends GetxController {
       EasyLoading.dismiss();
       String errorMessage = parseError(e);
       showSnackBar(errorMessage, false, context);
+    } finally {
+      EasyLoading.dismiss();
     }
   }
 

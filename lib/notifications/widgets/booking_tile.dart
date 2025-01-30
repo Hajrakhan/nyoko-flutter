@@ -7,7 +7,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
-import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
+import 'package:nyoko/Utils/eliminated-functionality/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-web.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
@@ -72,7 +72,6 @@ class BookingTile extends StatelessWidget {
               onTap: () {
                 if (booking?.id != null) {
                   Get.delete<BookingDetailController>();
-                  Get.delete<PhotovaultController>();
                   BookingDetailController bookingDetailController =
                       Get.put(BookingDetailController());
                   bookingDetailController.setSelectedBooking(booking!);
@@ -211,7 +210,7 @@ class BookingTile extends StatelessWidget {
     );
   }
 
-  Widget status(Message message) {
+  Widget status(MessageModel message) {
     return Column(
       children: [
         Row(

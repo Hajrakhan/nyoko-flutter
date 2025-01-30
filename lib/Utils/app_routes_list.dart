@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
@@ -10,17 +9,12 @@ import 'package:nyoko/auth/screens/otp_verification_screen.dart';
 import 'package:nyoko/auth/screens/reset_password_screen.dart';
 import 'package:nyoko/becomeaph/onboarding.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
-import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/create-booking/screens/create-booking-screen.dart';
-import 'package:nyoko/bookings/photovault/screens/upload.dart';
-import 'package:nyoko/bookings/photovault/screens/viewPhotos.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
 import 'package:nyoko/dashboard/screens/checklist/checklist.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
 import 'package:nyoko/models/packages.dart';
-import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/packages/screens/portfolio-view-screen.dart';
 import 'package:nyoko/packages/screens/package-detail/view-package.dart';
@@ -191,20 +185,6 @@ class AppRouteList {
       },
       routes: [AppRouteList().photographerProfileScreen(_shellNavigatorKey)]);
 
-  // sendAMessageRedirect(_shellNavigatorKey) => GoRoute(
-  //     parentNavigatorKey: _shellNavigatorKey,
-  //     path: '${AppRoutes.sendamessage}/:id',
-  //     redirect: (context, state) => redirectToLogin(state),
-  //     builder: (_, __) {
-  //       int? id;
-  //       int? chatId;
-  //       String? name;
-  //       String? avatar;
-  //       id = int.parse(decodeBookingId(__.pathParameters['id']!));
-  //       return sendAMessage(_shellNavigatorKey);
-  //     },
-  //     routes: []);
-
   sendAMessage(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
       path: '${AppRoutes.sendamessage}/:id/:chatId',
@@ -257,32 +237,9 @@ class AppRouteList {
             AppRouteList().photographerProfileScreen(_shellNavigatorKey),
             AppRouteList().bookingsHistory(_shellNavigatorKey),
             AppRouteList().feedbackScreen(_shellNavigatorKey),
-            AppRouteList().uploadPhotosScreen(_shellNavigatorKey),
-            AppRouteList().viewPhotosScreen(_shellNavigatorKey),
             AppRouteList().photoshootHistoryDetailScreen(_shellNavigatorKey)
           ]);
-  viewPhotosScreen(_shellNavigatorKey) => GoRoute(
-      path: '${AppRoutes.viewPhotosScreen}/:id',
-      redirect: (context, state) => redirect(context),
-      builder: (_, __) {
-        int bookingId = int.parse(decodeBookingId(__.pathParameters['id']!));
-        return ViewPhotosScreen(
-          bookingId: bookingId,
-        );
-      });
-  uploadPhotosScreen(_shellNavigatorKey) => GoRoute(
-        parentNavigatorKey: _shellNavigatorKey,
-        path: '${AppRoutes.uploadPhotosScreen}/:bookingId/:bookingStatus',
-        redirect: (context, state) => redirect(context),
-        builder: (_, __) {
-          Map map = __.pathParameters as Map;
-          Get.lazyPut(() => PhotovaultController());
 
-          return UploadManagerScreen(
-              bookingStatus: decodeBookingId(map['bookingStatus']),
-              bookingId: int.parse(decodeBookingId(map['bookingId'])));
-        },
-      );
   photoshootHistoryDetailScreen(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
       path: '${AppRoutes.photoshootDetailHistoryScreen}/:id',

@@ -15,13 +15,13 @@ import 'package:nyoko/splash/auth_controller.dart';
 
 Widget showMessages(int chatId, MessagingController messagingController,
     String name, bool isWeb, ScrollController scrollController) {
-  return PagedListView<int, Message>(
+  return PagedListView<int, MessageModel>(
     scrollController: scrollController,
     pagingController: messagingController.messagesPagingController.value,
     reverse: true,
     padding: EdgeInsets.all(0),
     restorationId: "messages",
-    builderDelegate: PagedChildBuilderDelegate<Message>(
+    builderDelegate: PagedChildBuilderDelegate<MessageModel>(
       //loading initial
       firstPageProgressIndicatorBuilder: (context) => Scaffold(
         body: Center(child: shimmerMessages(isWeb)),

@@ -310,7 +310,7 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
             event.logicalKey == LogicalKeyboardKey.enter) {
           // Prevent the cursor from moving to the next line
           if (_messageController.text.isNotEmpty) {
-            final message = Message(
+            final message = MessageModel(
               message: _messageController.text,
               seen: false,
               chatId: widget.chatId,
@@ -344,7 +344,7 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
           textInputAction: TextInputAction.send, // Change enter behavior
           onFieldSubmitted: (value) async {
             if (_messageController.text.isNotEmpty) {
-              final message = Message(
+              final message = MessageModel(
                 message: _messageController.text,
                 seen: false,
                 chatId: widget.chatId,
@@ -393,7 +393,7 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
         child: const Icon(Icons.send, color: Colors.white),
         onTap: () async {
           if (_messageController.text.isNotEmpty) {
-            final message = Message(
+            final message = MessageModel(
                 message: _messageController.text,
                 seen: false,
                 chatId: widget.chatId,
@@ -1033,7 +1033,7 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
           await messagingController.sendFile(
               filePicked!, widget.chatId, context);
         } else if (type == "location") {
-          final message = Message(
+          final message = MessageModel(
             message: "${myLocation!.latitude},${myLocation!.longitude}",
             seen: false,
             type: "location",

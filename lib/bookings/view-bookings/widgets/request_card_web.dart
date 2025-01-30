@@ -14,7 +14,7 @@ import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
-import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
+import 'package:nyoko/Utils/eliminated-functionality/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-web.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 
@@ -122,11 +122,10 @@ class RequestCardWeb extends StatelessWidget {
                           GoRouter.of(context).go(
                               '$currentPath/${AppRoutes.photoshootDetailHistoryScreen}/$encryptedBookingId',
                               extra: {"booking": booking});
-                        } else if (currentPath == '/') {
-                          GoRouter.of(context).go(
-                              '/${AppRoutes.photoshootDetailScreen}/$encryptedBookingId',
-                              extra: {"booking": booking});
                         } else {
+                          if (currentPath == '/') {
+                            currentPath = '/${AppRoutes.dashbaordScreen}';
+                          }
                           GoRouter.of(context).go(
                               '$currentPath/${AppRoutes.photoshootDetailScreen}/$encryptedBookingId',
                               extra: {"booking": booking});

@@ -12,7 +12,7 @@ String chatMessageModelToJson(List<ChatModel> data) =>
 
 class ChatModel {
   Chat? chat;
-  Message? message;
+  MessageModel? message;
 
   ChatModel({
     this.chat,
@@ -23,7 +23,7 @@ class ChatModel {
         chat: json["chat"] == null ? null : Chat.fromJson(json["chat"]),
         message: json["last_message"] == null
             ? null
-            : Message.fromJson(
+            : MessageModel.fromJson(
                 json["last_message"],
               ),
       );
@@ -167,8 +167,8 @@ class ErId {
       };
 }
 
-class Message {
-  Message(
+class MessageModel {
+  MessageModel(
       {this.id,
       this.chatId,
       this.userId,
@@ -198,10 +198,10 @@ class Message {
   String toJson() => json.encode(toMap());
   String? file;
 
-  factory Message.fromJson(
+  factory MessageModel.fromJson(
     Map<String, dynamic> json,
   ) =>
-      Message(
+      MessageModel(
         id: json["id"],
         type: json['type'] != null ? json["type"] : json["file_type"],
         latlng: json["type"] == "location"

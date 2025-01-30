@@ -4,8 +4,8 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
-import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
-import 'package:nyoko/bookings/photovault/viewPicture.dart';
+import 'package:nyoko/Utils/eliminated-functionality/photovault-controller.dart';
+import 'package:nyoko/notifications/widgets/viewPicture.dart';
 import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/notifications/widgets/pdf_view_screen.dart';
@@ -105,7 +105,7 @@ class ImageTile extends StatelessWidget {
                     imageUrl,
                   );
                 } else {
-                  await PhotovaultController().downloadOneImage(imageUrl);
+                  await MessagingController().downloadOneImage(imageUrl);
                 }
               },
               child: Padding(
@@ -162,7 +162,7 @@ class ImageTile extends StatelessWidget {
                   fileUrl,
                 );
               }
-              await PhotovaultController().downloadOnePDF(fileUrl);
+              await MessagingController().downloadOnePDF(fileUrl);
             },
             child: CircleAvatar(
               radius: 15,

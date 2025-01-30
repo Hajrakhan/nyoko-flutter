@@ -262,7 +262,6 @@ class SignupScreen extends StatelessWidget {
             top: 30,
             left: 20,
             right: 20,
-            bottom: MediaQuery.of(context).viewInsets.bottom,
           ),
           child: SingleChildScrollView(
             child: Obx(() => Form(
