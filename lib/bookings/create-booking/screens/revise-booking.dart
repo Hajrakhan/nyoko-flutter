@@ -438,8 +438,12 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
                                 isExpanded: true,
                                 dropdownColor:
                                     ColorConsts.kCardsColor.withOpacity(0.9),
-                                value:
-                                    createBookingController.selectedPkg!.value,
+                                value: createBookingController
+                                            .selectedPkg!.value.id ==
+                                        null
+                                    ? null
+                                    : createBookingController
+                                        .selectedPkg!.value,
                                 decoration: const InputDecoration(
                                   border: InputBorder.none,
                                 ),

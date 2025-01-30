@@ -21,11 +21,9 @@ class PhotographerController extends GetxController {
           photographerProfile.value = value,
           if (packageDetailId != null)
             {
-              print("mnjbhvgcfdxcfgtyhujikoljhgvfctgyhuioklp"),
               Get.find<CreateBookingController>().selectedPkg!.value =
                   photographerProfile.value.bookingItems!
                       .firstWhere((element) => element.id == packageDetailId),
-              print("kijuhygtfrdftgyhujiko"),
             },
           loading.value = false,
         });

@@ -195,7 +195,7 @@ class PackagesScreen extends StatelessWidget {
                                       } else {
                                         i = index - 1;
                                       }
-                                      print("iidisdjsndjs : $i");
+
                                       return packageCard(
                                         context: context,
                                         isWeb: true,

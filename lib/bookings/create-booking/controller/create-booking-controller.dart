@@ -54,6 +54,10 @@ class CreateBookingController extends GetxController {
 
     location.value = bookingModel.bookingLocation!;
     descriptionController.value.text = bookingModel.about!;
+    await profileController.getPhotographerProfileById(
+        bookingModel.photographer!.id,
+        packageDetailId: bookingModel.bookingItemId!.id);
+
     if (profileController.loading.value == false) {
       selectedPkg!.value = profileController
           .photographerProfile.value.bookingItems!
