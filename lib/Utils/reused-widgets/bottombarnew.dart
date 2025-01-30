@@ -55,7 +55,6 @@ class LayoutScaffold1 extends StatelessWidget {
         resizeToAvoidBottomInset: false,
         extendBodyBehindAppBar: true,
         extendBody: true,
-        backgroundColor: ColorConsts.kCancelButtonColor,
         bottomNavigationBar: size < 600
             ? Obx(() {
                 isPhotographer = AuthController().isVerifiedPhotographer;
