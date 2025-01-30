@@ -30,13 +30,16 @@ import 'package:nyoko/Utils/web-functions.dart'
 
 class BookingButtons {
   attachLink(bookingStatus, bookingId, context, isWeb) {
+    BookingDetailController bookingDetailController = Get.find();
     return Expanded(
         child: BookingDetailWidgets.actionButton(
       icon: const Icon(Icons.visibility,
-          color: ColorConsts.kAuthButtonColor, size: 20),
+          color: ColorConsts.kBodyTextColor, size: 20),
       isWeb: isWeb,
       fill: false,
-      title: 'Attach Link',
+      title: bookingDetailController.linkController.value.text == ''
+          ? 'Attach Link'
+          : 'Link Attached',
       color: ColorConsts.kBodyTextColor,
       onPressed: () => BookingDetailWidgets.attachALinkPopup(
           isWeb, context, bookingId, bookingStatus),

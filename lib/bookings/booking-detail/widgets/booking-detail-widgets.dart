@@ -442,12 +442,15 @@ class BookingDetailWidgets {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Expanded(
-                    child: SettingButtons.cancelBtnCommon(
-                        isWeb: true,
-                        text: AppString.accountSettingCancelButton,
-                        onPressed: () =>
-                            Navigator.of(context, rootNavigator: true).pop()),
-                  ),
+                      child: SettingButtons.cancelBtnCommon(
+                          isWeb: true,
+                          text: AppString.accountSettingCancelButton,
+                          onPressed: () {
+                            bookingDetailController.linkController.value.text =
+                                bookingDetailController
+                                    .folderName!.externalLink!;
+                            Navigator.of(context, rootNavigator: true).pop();
+                          })),
                   SizedBox(width: 30),
                   Expanded(
                     child: SettingButtons.submitBtnCommon(
