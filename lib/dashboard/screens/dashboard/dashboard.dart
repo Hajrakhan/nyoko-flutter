@@ -12,8 +12,13 @@ class DashboardScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     DashboardController dashboardCOntroller = Get.put(DashboardController());
     PhotoshootController photoshootController = Get.put(PhotoshootController());
-    dashboardCOntroller.getDashboardData();
-    photoshootController.getBookingsBe();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (ModalRoute.of(context)?.isCurrent ?? false) {
+        dashboardCOntroller.getDashboardData();
+        photoshootController.getBookingsBe();
+      }
+    });
 
     return LayoutBuilder(builder: (context, constraints) {
       if (constraints.maxWidth > 600) {
