@@ -375,7 +375,6 @@ class AppRouteList {
   packagesPortfolioScreen(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
       path: AppRoutes.packagesPortfolioScreen,
-      redirect: (context, state) => redirect(context),
       builder: (_, __) {
         return PackagePortfolio();
       });
