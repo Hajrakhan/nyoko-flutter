@@ -968,6 +968,8 @@ class PhotographerScreenWeb extends StatelessWidget {
                             '$currentPath/${AppRoutes.createBooking}',
                             extra: {"photographerprofile": snapshot});
                       } else {
+                        Get.find<AuthController>().Uid = snapshot.id;
+
                         GoRouter.of(context).go(
                             '$currentPath/${AppRoutes.createBooking}',
                             extra: {"photographerprofile": snapshot});
@@ -984,8 +986,7 @@ class PhotographerScreenWeb extends StatelessWidget {
                         .fullPath
                         .replaceFirst(':photographerId',
                             encodeBookingId(snapshot.id.toString()));
-                    final route =
-                        "$currentPath/${AppRoutes.sendamessage}/${encodeBookingId(snapshot.id.toString())}";
+                    final route = "$currentPath/${AppRoutes.sendamessage}";
                     if (Get.find<AuthController>().isLoggedIn.value) {
                       // EasyLoading.showToast('Creating Chat...')
                       ChatControllerGetx chatControllerGetx = Get.find();
@@ -1001,6 +1002,7 @@ class PhotographerScreenWeb extends StatelessWidget {
                           });
                     } else {
                       Get.find<AuthController>().redirectAfterLogin = route;
+                      Get.find<AuthController>().Uid = snapshot.id;
 
                       GoRouter.of(context).go(
                         '/${AppRoutes.loginScreen}',

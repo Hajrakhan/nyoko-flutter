@@ -78,28 +78,43 @@ class LoginController extends GetxController {
         Get.find<AuthController>().isLoggedIn.value = true;
         String redirect = Get.find<AuthController>().redirectAfterLogin!;
 
-        if (Get.find<AuthController>().redirectAfterLogin != "") {
-          if (Get.find<AuthController>()
-              .redirectAfterLogin!
-              .contains(AppRoutes.sendamessage)) {
-            String eid = redirect.split("/").last;
-            String sid = decodeBookingId(eid);
-            int id = int.parse(sid);
-            if (!AuthController().isMe(id)) {
-              Get.find<ChatControllerGetx>().createChat(id, 0).then((value) => {
-                    EasyLoading.dismiss(),
-                    GoRouter.of(context).go(
-                      '$redirect/${encodeBookingId(value.chat!.id.toString())}',
-                    )
-                  });
+        if (redirect != "") {
+          try {
+            if (redirect.contains(AppRoutes.sendamessage) ||
+                redirect.contains(AppRoutes.createBooking)) {
+              int photographerId = Get.find<AuthController>().Uid!;
+
+              if (!AuthController().isMe(photographerId)) {
+//check for blocked
+                bool? isBlocked = await Auth.checkBlocked(
+                    Get.find<AuthController>().getMyId(), photographerId);
+                if (isBlocked == true) {
+                  GoRouter.of(context).go('/home');
+                } else {
+                  if (redirect.contains(AppRoutes.sendamessage)) {
+                    Get.find<ChatControllerGetx>()
+                        .createChat(photographerId, 0)
+                        .then((value) => {
+                              EasyLoading.dismiss(),
+                              GoRouter.of(context).go(
+                                '$redirect/${encodeBookingId(value.chat!.id.toString())}',
+                              )
+                            });
+                  } else {
+                    GoRouter.of(context).go('$redirect');
+                  }
+                }
+              } else {
+                GoRouter.of(context).go(
+                    '/home/${AppRoutes.photographerProfileScreen}/${encodeBookingId(photographerId.toString())}');
+              }
             } else {
-              GoRouter.of(context)
-                  .go('/home/${AppRoutes.photographerProfileScreen}/$eid');
+              GoRouter.of(context).go('$redirect');
             }
-          } else {
-            GoRouter.of(context).go('$redirect');
+            Get.find<AuthController>().redirectAfterLogin = "";
+          } catch (e) {
+            GoRouter.of(context).go('/home');
           }
-          Get.find<AuthController>().redirectAfterLogin = "";
         } else {
           if (AuthController().isVerifiedPhotographer) {
             EasyLoading.dismiss();

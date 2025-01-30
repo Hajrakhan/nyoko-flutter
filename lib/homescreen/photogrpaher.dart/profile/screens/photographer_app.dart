@@ -300,8 +300,7 @@ class PhotographerScreenApp extends StatelessWidget {
                         .fullPath
                         .replaceFirst(':photographerId',
                             encodeBookingId(snapshot.id.toString()));
-                    String route =
-                        '$currentPath/${AppRoutes.sendamessage}/${encodeBookingId(snapshot.id.toString())}';
+                    String route = '$currentPath/${AppRoutes.sendamessage}';
 
                     if (Get.find<AuthController>().isLoggedIn.value == true) {
                       ChatControllerGetx chatControllerGetx = Get.find();
@@ -321,6 +320,7 @@ class PhotographerScreenApp extends StatelessWidget {
                       }
                     } else {
                       Get.find<AuthController>().redirectAfterLogin = route;
+                      Get.find<AuthController>().Uid = snapshot.id;
 
                       GoRouter.of(context).go(
                         '/${AppRoutes.loginScreen}',
@@ -393,6 +393,8 @@ class PhotographerScreenApp extends StatelessWidget {
               .fullPath
               .replaceFirst(
                   ':photographerId', encodeBookingId(snapshot.id.toString()));
+          Get.find<AuthController>().Uid = snapshot.id;
+
           if (Get.find<AuthController>().isLoggedIn.value) {
             FirebaseAnalytics.instance.logEvent(
                 name: 'RequestBooking',

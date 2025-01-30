@@ -19,6 +19,7 @@ class AuthController extends GetxController {
   int? userId;
   RxBool isLoggedIn = false.obs;
   String? redirectAfterLogin = "";
+  int? Uid = 0;
   String? showText;
   //try auto login
 
@@ -63,6 +64,11 @@ class AuthController extends GetxController {
     Get.delete<MessagingController>();
     Get.find<BottombarController>().onUpdated(0);
     GoRouter.of(context).go('/${AppRoutes.homeScreen}?logout');
+  }
+
+  getMyId() {
+    LocalStorage storage = LocalStorage('nyoko');
+    return storage.getItem('id');
   }
 
   bool isMe(int? id, {String? username}) {

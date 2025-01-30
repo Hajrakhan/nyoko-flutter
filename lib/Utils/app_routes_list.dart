@@ -187,7 +187,7 @@ class AppRouteList {
 
   sendAMessage(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
-      path: '${AppRoutes.sendamessage}/:id/:chatId',
+      path: '${AppRoutes.sendamessage}/:chatId',
       redirect: (context, state) => redirectToLogin(state),
       builder: (_, __) {
         int? id;
@@ -195,7 +195,7 @@ class AppRouteList {
         String? name;
         String? avatar;
 
-        id = int.parse(decodeBookingId(__.pathParameters['id']!));
+        id = int.parse(decodeBookingId(__.pathParameters['photographerId']!));
         chatId = int.parse(decodeBookingId(__.pathParameters['chatId']!));
         if (__.extra != null) {
           Map map = __.extra as Map;

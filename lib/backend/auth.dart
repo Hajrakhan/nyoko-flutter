@@ -70,6 +70,22 @@ class Auth {
     }
   }
 
+  static Future<bool?> checkBlocked(int userId, int photographerId) async {
+    try {
+      final response = await ApiWrapper.post('/user/check/blocked/',
+          body: {"user_id": userId, "photographer_id": photographerId});
+      if (response.statusCode == 200) {
+        final data = json.decode(utf8.decode(response.bodyBytes));
+        print(data);
+        return data["is_blocked"];
+      } else {
+        return false;
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
   //sign up
   // TODO: Not Tested in Integration Tests
   static Future<Response> signUp(SignupModel signup) async {
