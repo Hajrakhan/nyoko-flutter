@@ -141,86 +141,87 @@ class PackagesScreen extends StatelessWidget {
                                             1,
                                     padding: EdgeInsets.zero,
                                     itemBuilder: (context, index) {
-                                      if (index == 0) {
-                                        if (packagesController.packages.length <
-                                            packagesLimit) {
-                                          return GestureDetector(
-                                            onTap: () {
-                                              PortfolioController
-                                                  portfolioController =
-                                                  Get.find();
-                                              portfolioController
-                                                  .getPortfolioBe();
-                                              packagesController
-                                                  .resetControllers();
-                                              createPkgWeb(context);
-                                            },
-                                            child: Container(
-                                              decoration: BoxDecoration(
-                                                color: ColorConsts.kCardsColor,
-                                                borderRadius:
-                                                    BorderRadius.circular(
-                                                        AlignmentConstants
-                                                            .borderRadius),
-                                              ),
-                                              child: Column(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.center,
-                                                children: [
-                                                  SvgPicture.asset(
-                                                    'assets/icons/addicon.svg',
-                                                    height: 50,
-                                                  ),
-                                                  const SizedBox(
-                                                    height: 20,
-                                                  ),
-                                                  Center(
-                                                    child: Text('Add Package',
-                                                        textAlign:
-                                                            TextAlign.center,
-                                                        style: WebStyles.h5(
-                                                            color: ColorConsts
-                                                                .kHeadingsAndLogosColor)),
-                                                  ),
-                                                ],
-                                              ),
+                                      if (index == 0 &&
+                                          packagesController.packages.length <
+                                              packagesLimit) {
+                                        return GestureDetector(
+                                          onTap: () {
+                                            PortfolioController
+                                                portfolioController =
+                                                Get.find();
+                                            portfolioController
+                                                .getPortfolioBe();
+                                            packagesController
+                                                .resetControllers();
+                                            createPkgWeb(context);
+                                          },
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                              color: ColorConsts.kCardsColor,
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                      AlignmentConstants
+                                                          .borderRadius),
                                             ),
-                                          );
-                                        } else {}
+                                            child: Column(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                SvgPicture.asset(
+                                                  'assets/icons/addicon.svg',
+                                                  height: 50,
+                                                ),
+                                                const SizedBox(
+                                                  height: 20,
+                                                ),
+                                                Center(
+                                                  child: Text('Add Package',
+                                                      textAlign:
+                                                          TextAlign.center,
+                                                      style: WebStyles.h5(
+                                                          color: ColorConsts
+                                                              .kHeadingsAndLogosColor)),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        );
                                       }
+
+                                      int i;
+                                      if (packagesController.packages.length >=
+                                          packagesLimit) {
+                                        i = index;
+                                      } else {
+                                        i = index - 1;
+                                      }
+                                      print("iidisdjsndjs : $i");
                                       return packageCard(
                                         context: context,
                                         isWeb: true,
                                         id: packagesController
-                                            .packages[packagesController
-                                                        .packages.length >=
-                                                    packagesLimit
-                                                ? index
-                                                : index - 1]
-                                            .bookingItem!
-                                            .id!,
+                                            .packages[i].bookingItem!.id!,
                                         title:
-                                            '${packagesController.packages[packagesController.packages.length >= packagesLimit ? index : index - 1].bookingItem!.name}',
+                                            '${packagesController.packages[i].bookingItem!.name}',
                                         price:
-                                            ' ${packagesController.packages[packagesController.packages.length >= packagesLimit ? index : index - 1].bookingItem!.price}',
+                                            ' ${packagesController.packages[i].bookingItem!.price}',
                                         image:
-                                            '${packagesController.packages[packagesController.packages.length >= packagesLimit ? index : index - 1].bookingItem!.coverImage}',
+                                            '${packagesController.packages[i].bookingItem!.coverImage}',
                                         location:
-                                            '${packagesController.packages[packagesController.packages.length >= packagesLimit ? index : index - 1].location?.first.address}',
+                                            '${packagesController.packages[i].location?.first.address}',
                                         category:
-                                            '${packagesController.packages[packagesController.packages.length >= packagesLimit ? index : index - 1].bookingItem!.catagory?.name}',
+                                            '${packagesController.packages[i].bookingItem!.catagory?.name}',
                                         onPressed: () async {
                                           final currentPath =
                                               GoRouter.of(context)
                                                   .routerDelegate
                                                   .currentConfiguration
                                                   .fullPath;
-                                          // packagesController
-                                          //         .selectedPackage.value =
-                                          //     packagesController
-                                          //         .packages[index - 1];
+                                          packagesController
+                                                  .selectedPackage.value =
+                                              packagesController.packages[i];
                                           GoRouter.of(context).go(
-                                            '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(packagesController.packages[index - 1].bookingItem!.id.toString())}',
+                                            '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(packagesController.packages[i].bookingItem!.id.toString())}',
                                           );
                                         },
                                       );
