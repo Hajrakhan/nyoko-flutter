@@ -173,22 +173,9 @@ class NotificationController extends GetxController {
     url = url.replaceFirst('https://api.nyoko.com', "");
 
     if (url.isNotEmpty) {
-      RegExp regex = RegExp(r'^\/photoshoot-details\/\d+$');
-
-      if (regex.hasMatch(url)) {
-        final bookingId = url.split('/').last;
-        final link = '/photoshoot-details/';
-        final currentPath =
-            GoRouter.of(context).routerDelegate.currentConfiguration.fullPath;
-        GoRouter.of(context).go(
-            currentPath + link + '${encodeBookingId(bookingId)}',
-            extra: {"app": true});
-      } else {
-        final currentPath =
-            GoRouter.of(context).routerDelegate.currentConfiguration.fullPath;
-        GoRouter.of(context).go(currentPath + url, extra: {"app": true});
-      }
-      // }
+      final currentPath =
+          GoRouter.of(context).routerDelegate.currentConfiguration.fullPath;
+      GoRouter.of(context).go(currentPath + url, extra: {"app": true});
     }
   }
 

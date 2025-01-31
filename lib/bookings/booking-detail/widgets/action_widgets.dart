@@ -25,7 +25,7 @@ class ActionButtons {
                 padding: isWeb
                     ? const EdgeInsets.only(bottom: 10)
                     : const EdgeInsets.symmetric(
-                        vertical: 22,
+                        vertical: 15,
                       ),
                 child: BookingDetailCommonWidgets.smallHeading('ACTIONS')),
             if (bookingDetailController.bookingStatus == 'Pending')
@@ -97,9 +97,7 @@ class ActionButtons {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Container(
-                width: isWeb
-                    ? MediaQuery.of(context).size.width * 0.6
-                    : double.infinity,
+                width: isWeb ? getButtonWidth(context) : double.infinity,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -111,14 +109,10 @@ class ActionButtons {
                   ],
                 ),
               ),
-              SizedBox(
-                height: isWeb ? 20 : 10,
-              ),
+              SizedBox(height: 20),
               if (bookingStatus == 'Confirmed')
                 Container(
-                  width: isWeb
-                      ? MediaQuery.of(context).size.width * 0.6
-                      : double.infinity,
+                  width: isWeb ? getButtonWidth(context) : double.infinity,
                   child: BookingButtons().deliverPhotos(
                       bookingDetailController.bookingId, context, isWeb),
                 )
@@ -208,7 +202,7 @@ class ActionButtons {
               seeLinkedPhotos(
                   bookingDetailController.bookingId, context, isWeb),
               SizedBox(
-                height: isWeb ? 20 : 10,
+                height: 20,
               ),
               Container(
                 width: isWeb ? getButtonWidth(context) : double.infinity,
@@ -239,9 +233,7 @@ class ActionButtons {
                       )
                     ])
                   : Container(
-                      width: isWeb
-                          ? ActionButtons().getButtonWidth(context)
-                          : MediaQuery.of(context).size.width * 0.88,
+                      width: isWeb ? getButtonWidth(context) : double.infinity,
                       child: BookingButtons()
                           .seeLinkedPhotosButton(context, isWeb)),
           ],

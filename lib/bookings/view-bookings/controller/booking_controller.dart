@@ -48,15 +48,7 @@ class PhotoshootController extends GetxController {
   setDiscardedBookings(bookingId) async {
     BookingModel? model;
     if (bookingId != null) {
-      if (bookings.isEmpty) {
-        model = await Bookings().getBookingById(bookingId);
-      } else {
-        model = bookings
-            .where((element) =>
-                element.bookingStatus!.name == "Discarded" &&
-                element.id == bookingId)
-            .first;
-      }
+      model = await Bookings().getBookingById(bookingId);
 
       discardedBookings.add(model!);
       print("discarded booking ${discardedBookings.length}");
