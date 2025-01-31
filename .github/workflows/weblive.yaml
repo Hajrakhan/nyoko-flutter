@@ -99,6 +99,12 @@ jobs:
                     default_type application/json;
                     try_files \$uri \$uri/ /assetlinks.json;
                 }
+                
+                location ~ /\.well-known/apple-app-site-association {
+                    root /var/www/nyoko;
+                    default_type application/json;
+                    try_files \$uri \$uri/ /apple-app-site-association.json;
+                }
             }
             EOF
 
