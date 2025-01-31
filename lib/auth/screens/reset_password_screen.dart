@@ -84,6 +84,8 @@ class ResetPassScreen extends StatelessWidget {
                             validator: (value) {
                               if (value == "" || value.trim().isEmpty) {
                                 return 'Please enter the OTP sent to your email.';
+                              } else if (double.tryParse(value)! <= 0) {
+                                return 'Please enter a valid OTP';
                               } else if (value.length < 6) {
                                 // Assuming OTP is 6 digits long
                                 return 'Invalid OTP. Please enter the correct 6-digit code.';
@@ -231,10 +233,17 @@ class ResetPassScreen extends StatelessWidget {
                                 obscureText: false,
                                 inputType: TextInputType.emailAddress,
                                 validator: (value) {
-                                  if (value.isEmpty) {}
+                                  if (value == "" || value.trim().isEmpty) {
+                                    return 'Please enter the OTP sent to your email.';
+                                  } else if (double.tryParse(value)! <= 0) {
+                                    return 'Please enter a valid OTP';
+                                  } else if (value.length < 6) {
+                                    // Assuming OTP is 6 digits long
+                                    return 'Invalid OTP. Please enter the correct 6-digit code.';
+                                  }
                                   return null;
                                 },
-                                readOnly: true),
+                                readOnly: false),
                             const SizedBox(
                               height: 20,
                             ),
