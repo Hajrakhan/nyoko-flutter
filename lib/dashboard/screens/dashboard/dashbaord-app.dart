@@ -28,7 +28,15 @@ class DashboardScreenApp extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(
                     horizontal: AlignmentConstants.horizontalPadding),
                 child: Column(children: [
-                  DashboardReusedWidgets().topGridApp(context),
+                  dashboardController.isLoading.value == true
+                      ? Row(
+                          children: [
+                            DashboardReusedWidgets().shimmerLoaderTopGrid(),
+                            DashboardReusedWidgets().shimmerLoaderTopGrid(),
+                            DashboardReusedWidgets().shimmerLoaderTopGrid()
+                          ],
+                        )
+                      : DashboardReusedWidgets().topGridApp(context),
                   dashboardController.isLoading.value == true
                       ? Shimmer.fromColors(
                           direction: ShimmerDirection.ltr,

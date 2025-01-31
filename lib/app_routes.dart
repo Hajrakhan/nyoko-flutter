@@ -138,7 +138,8 @@ GoRouter appRoutes = GoRouter(
                 },
                 routes: [
                   AppRouteList().messageDetailScreen(_shellNavigatorKey),
-                  AppRouteList().photoshootDetailScreen(_shellNavigatorKey)
+                  AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
+                  AppRouteList().feedbackScreen(_shellNavigatorKey),
                 ]),
             GoRoute(
                 parentNavigatorKey: _shellNavigatorKey,
@@ -197,6 +198,8 @@ GoRouter appRoutes = GoRouter(
                   return NoTransitionPage(child: NotificationsScreen());
                 },
                 routes: [
+                  AppRouteList().messageDetailScreen(_shellNavigatorKey),
+                  AppRouteList().feedbackScreen(_shellNavigatorKey),
                   AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
                 ]),
             GoRoute(

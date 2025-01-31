@@ -19,103 +19,91 @@ class DashboardReusedWidgets {
   Widget topGridApp(context, {bool isWeb = false}) {
     DashboardController dashboardCOntroller = Get.find();
 
-    return Obx(() => dashboardCOntroller.isLoading.value == true
-        ? Row(
+    return Container(
+      padding: const EdgeInsets.symmetric(
+          vertical: AlignmentConstants.spaceBetweenCards),
+      child: Column(
+        children: [
+          Row(
             children: [
-              shimmerLoaderTopGrid(),
-              shimmerLoaderTopGrid(),
-              shimmerLoaderTopGrid()
-            ],
-          )
-        : Container(
-            padding: const EdgeInsets.symmetric(
-                vertical: AlignmentConstants.spaceBetweenCards),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                        flex: isWeb ? 15 : 20,
-                        child: cardContainer(
-                          isWeb: isWeb,
-                          title: 'Profile',
-                          svgIcon: dashboardCOntroller.dashbaordData.value!
-                                      .profileCompletion! ==
-                                  100
-                              ? dashboardCOntroller.dashbaordData.value!.user!
-                                          .published ==
-                                      true
-                                  ? AppIcons.dashboardComplete
-                                  : AppIcons.dashboardInComplete
-                              : AppIcons.dashboardInComplete,
-                          text: dashboardCOntroller.dashbaordData.value!
-                                      .profileCompletion! ==
-                                  100
-                              ? dashboardCOntroller.dashbaordData.value!.user!
-                                          .published ==
-                                      true
-                                  ? "Published"
-                                  : "Unpublished"
-                              : "Unpublished",
-                          onTap: () async {
-                            GoRouter.of(context).go(
-                                '/${AppRoutes.dashbaordScreen}/${AppRoutes.checklistScreen}');
-                          },
-                        )),
-                    Expanded(
-                      flex: isWeb ? 2 : 1,
-                      child: SizedBox(),
-                    ),
-                    Expanded(
-                      flex: isWeb ? 15 : 20,
-                      child: cardContainer(
-                        isWeb: isWeb,
-                        title: 'Rank',
-                        svgIcon: 'assets/icons/dashboard_rank.svg',
-                        text: dashboardCOntroller
-                                    .dashbaordData.value!.ranking !=
-                                null
-                            ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
-                            : '0',
-                        onTap: () async {
-                          GoRouter.of(context).go(
-                              '/${AppRoutes.dashbaordScreen}/${AppRoutes.leaderBoardScreen}');
+              Expanded(
+                  flex: isWeb ? 15 : 20,
+                  child: cardContainer(
+                    isWeb: isWeb,
+                    title: 'Profile',
+                    svgIcon: dashboardCOntroller
+                                .dashbaordData.value!.profileCompletion! ==
+                            100
+                        ? dashboardCOntroller
+                                    .dashbaordData.value!.user!.published ==
+                                true
+                            ? AppIcons.dashboardComplete
+                            : AppIcons.dashboardInComplete
+                        : AppIcons.dashboardInComplete,
+                    text: dashboardCOntroller
+                                .dashbaordData.value!.profileCompletion! ==
+                            100
+                        ? dashboardCOntroller
+                                    .dashbaordData.value!.user!.published ==
+                                true
+                            ? "Published"
+                            : "Unpublished"
+                        : "Unpublished",
+                    onTap: () async {
+                      GoRouter.of(context).go(
+                          '/${AppRoutes.dashbaordScreen}/${AppRoutes.checklistScreen}');
+                    },
+                  )),
+              Expanded(
+                flex: isWeb ? 2 : 1,
+                child: SizedBox(),
+              ),
+              Expanded(
+                flex: isWeb ? 15 : 20,
+                child: cardContainer(
+                  isWeb: isWeb,
+                  title: 'Rank',
+                  svgIcon: 'assets/icons/dashboard_rank.svg',
+                  text: dashboardCOntroller.dashbaordData.value!.ranking != null
+                      ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
+                      : '0',
+                  onTap: () async {
+                    GoRouter.of(context).go(
+                        '/${AppRoutes.dashbaordScreen}/${AppRoutes.leaderBoardScreen}');
 
-                          // Navigator.of(context, rootNavigator: true).push(
-                          //     MaterialPageRoute(
-                          //         builder: (context) => LeaderBoardScreen()));
-                        },
-                      ),
-                    ),
-                    Expanded(
-                      flex: isWeb ? 2 : 1,
-                      child: SizedBox(),
-                    ),
-                    Expanded(
-                        flex: isWeb ? 15 : 20,
-                        child: cardContainer(
-                          isWeb: isWeb,
-                          title: 'Packages',
-                          svgIcon: 'assets/icons/dashboard_box.svg',
-                          text: dashboardCOntroller
-                                      .dashbaordData.value!.packages !=
-                                  null
-                              ? dashboardCOntroller
-                                  .dashbaordData.value!.packages!
-                                  .toString()
-                              : "",
-                          onTap: () async {
-                            Get.delete<PackagesController>();
-                            GoRouter.of(context).go(
-                                '/${AppRoutes.dashbaordScreen}/${AppRoutes.packagesScreen}');
-                            dashboardCOntroller.getDashboardData();
-                          },
-                        ))
-                  ],
+                    // Navigator.of(context, rootNavigator: true).push(
+                    //     MaterialPageRoute(
+                    //         builder: (context) => LeaderBoardScreen()));
+                  },
                 ),
-              ],
-            ),
-          ));
+              ),
+              Expanded(
+                flex: isWeb ? 2 : 1,
+                child: SizedBox(),
+              ),
+              Expanded(
+                  flex: isWeb ? 15 : 20,
+                  child: cardContainer(
+                    isWeb: isWeb,
+                    title: 'Packages',
+                    svgIcon: 'assets/icons/dashboard_box.svg',
+                    text: dashboardCOntroller.dashbaordData.value!.packages !=
+                            null
+                        ? dashboardCOntroller.dashbaordData.value!.packages!
+                            .toString()
+                        : "",
+                    onTap: () async {
+                      Get.delete<PackagesController>();
+                      GoRouter.of(context).go(
+                          '/${AppRoutes.dashbaordScreen}/${AppRoutes.packagesScreen}');
+                      dashboardCOntroller.getDashboardData();
+                    },
+                  ))
+            ],
+          ),
+        ],
+      ),
+    );
   }
 
   Widget topGridWeb(context, {bool isWeb = false}) {
