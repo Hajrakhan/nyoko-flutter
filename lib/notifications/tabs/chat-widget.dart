@@ -42,6 +42,16 @@ class _ChatAppWidgetState extends State<ChatAppWidget> {
     super.initState();
   }
 
+  @override
+  void didChangeDependencies() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (ModalRoute.of(context)?.isCurrent ?? false) {
+        pagingController.value.refresh();
+      }
+    });
+    super.didChangeDependencies();
+  }
+
   Future<void> getPaginatedChats(int pageKey) async {
     try {
       List<ChatModel> newItems =

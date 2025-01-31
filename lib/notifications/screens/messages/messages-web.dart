@@ -63,6 +63,7 @@ class _MState extends State<MessagingScreenWeb> {
           width: MediaQuery.of(context).size.width,
           height: MediaQuery.of(context).size.height * 0.9,
           child: MessagingWebWidget(
+            onPressed: () {},
             inInbox: false,
             id: widget.id,
             chatId: widget.chatId,
@@ -77,9 +78,12 @@ class MessagingWebWidget extends StatefulWidget {
   final int? id;
   String? avatar;
   bool? inInbox;
+  Function()? onPressed;
+
   MessagingWebWidget(
       {super.key,
       required this.chatId,
+      required this.onPressed,
       this.name,
       this.avatar,
       this.id,
@@ -321,8 +325,8 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
             setState(() {
               _messageController.clear();
             });
-
             await messagingController.sendMessage(message);
+            widget.onPressed!();
             _focusNode.requestFocus();
           }
         }
@@ -357,6 +361,7 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
               });
 
               await messagingController.sendMessage(message);
+              widget.onPressed!();
             }
           },
           style: const TextStyle(color: Colors.white),
@@ -405,6 +410,7 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
             });
             if (type == 'text') {
               await messagingController.sendMessage(message);
+              widget.onPressed!();
             }
           }
         },
