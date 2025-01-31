@@ -964,13 +964,13 @@ class _BecomePhotographerScreenState
       if (packagesNotEmpty) trueConditions++;
 
       if (trueConditions == 4) {
-        s = 'assets/charts/checklist_100.png';
+        s = 'assets/charts/g_100.png';
       } else if (trueConditions == 3) {
-        s = 'assets/charts/checklist_75.png';
+        s = 'assets/charts/g_75.png';
       } else if (trueConditions == 2) {
-        s = 'assets/charts/checklist_50.png';
+        s = 'assets/charts/g_50.png';
       } else if (trueConditions == 1) {
-        s = 'assets/charts/checklist_25.png';
+        s = 'assets/charts/g_25.png';
       } else if (trueConditions == 0) {
         s = 'assets/charts/checklist_0.png';
       }
