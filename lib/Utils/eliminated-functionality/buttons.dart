@@ -195,3 +195,23 @@
 //       ),
 //     ]);
 // }
+
+// Widget viewButton(context, isWeb, bookingId) => Expanded(
+//         child: BookingDetailWidgets.actionButton(
+//             fill: false,
+//             isWeb: isWeb,
+//             title: "View Photos",
+//             icon: const Icon(Icons.visibility,
+//                 color: ColorConsts.kHighlightColor, size: 20),
+//             color: ColorConsts.kHighlightColor,
+//             onPressed: () {
+//               String bookingId1 = encodeBookingId(bookingId.toString());
+//               final currentPath = GoRouter.of(context)
+//                   .routerDelegate
+//                   .currentConfiguration
+//                   .fullPath
+//                   .replaceFirst(':id', bookingId1);
+//               GoRouter.of(context)
+//                   .go('$currentPath/${AppRoutes.viewPhotosScreen}/$bookingId1');
+//             }),
+      // );

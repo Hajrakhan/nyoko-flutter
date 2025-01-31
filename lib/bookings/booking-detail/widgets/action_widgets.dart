@@ -10,7 +10,7 @@ import 'common-widgets.dart';
 
 class ActionButtons {
   getButtonWidth(context) {
-    return MediaQuery.of(context).size.width * 0.5;
+    return MediaQuery.of(context).size.width * 0.4;
   }
 
   show(context, isWeb) {
@@ -139,7 +139,8 @@ class ActionButtons {
                 child: Row(
                   children: [
                     Expanded(
-                      child: BookingButtons().acceptButton(bookingid, isWeb),
+                      child: BookingButtons()
+                          .acceptButton(bookingid, isWeb, context),
                     ),
                     SizedBox(
                       width: isWeb ? 20 : 10,
@@ -152,7 +153,7 @@ class ActionButtons {
           )
         : Row(
             children: [
-              BookingButtons().acceptButton(bookingid, isWeb),
+              BookingButtons().acceptButton(bookingid, isWeb, context),
               SizedBox(
                 width: isWeb ? 20 : 10,
               ),
@@ -224,13 +225,7 @@ class ActionButtons {
     BookingDetailController bookingDetailController = Get.find();
     return Obx(() {
       if (bookingDetailController.isLinkLoading.value == true) {
-        return Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Expanded(child: BookingButtons().buttonShimmer(context)),
-            Expanded(child: BookingButtons().buttonShimmer(context)),
-          ],
-        );
+        return BookingButtons().buttonShimmer(context);
       } else {
         return Column(
           children: [
@@ -239,13 +234,11 @@ class ActionButtons {
                   ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                       Container(
                         width: ActionButtons().getButtonWidth(context),
-                        padding: const EdgeInsets.only(bottom: 20),
                         child: BookingButtons()
                             .seeLinkedPhotosButton(context, isWeb),
                       )
                     ])
                   : Container(
-                      padding: const EdgeInsets.only(bottom: 20),
                       width: isWeb
                           ? ActionButtons().getButtonWidth(context)
                           : MediaQuery.of(context).size.width * 0.88,

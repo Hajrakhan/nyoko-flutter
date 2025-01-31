@@ -53,9 +53,7 @@ class AppRouteList {
   resetPasswordScreen(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.resetPasswordScreen,
       parentNavigatorKey: _shellNavigatorKey,
-      builder: (context, __) => ResetPassScreen(
-            code: __.pathParameters['code']!,
-          ));
+      builder: (context, __) => ResetPassScreen());
   otpScreen(_shellNavigatorKey) => GoRoute(
         path: AppRoutes.otpScreen,
         parentNavigatorKey: _shellNavigatorKey,

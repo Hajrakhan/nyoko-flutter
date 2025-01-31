@@ -33,47 +33,30 @@ class BookingButtons {
     BookingDetailController bookingDetailController = Get.find();
     return Expanded(
         child: BookingDetailWidgets.actionButton(
-      icon: const Icon(Icons.visibility,
-          color: ColorConsts.kBodyTextColor, size: 20),
+      icon: const Icon(Icons.visibility_outlined,
+          color: ColorConsts.kAcceptButtonColor, size: 20),
       isWeb: isWeb,
-      fill: false,
+      fill: bookingDetailController.linkController.value.text == ""
+          ? true
+          : false,
       title: bookingDetailController.linkController.value.text == ''
           ? 'Attach Link'
           : 'Link Attached',
-      color: ColorConsts.kBodyTextColor,
+      color: Colors.green.withOpacity(0.8),
       onPressed: () => BookingDetailWidgets.attachALinkPopup(
           isWeb, context, bookingId, bookingStatus),
     ));
   }
-
-  Widget viewButton(context, isWeb, bookingId) => Expanded(
-        child: BookingDetailWidgets.actionButton(
-            fill: false,
-            isWeb: isWeb,
-            title: "View Photos",
-            icon: const Icon(Icons.visibility,
-                color: ColorConsts.kHighlightColor, size: 20),
-            color: ColorConsts.kHighlightColor,
-            onPressed: () {
-              String bookingId1 = encodeBookingId(bookingId.toString());
-              final currentPath = GoRouter.of(context)
-                  .routerDelegate
-                  .currentConfiguration
-                  .fullPath
-                  .replaceFirst(':id', bookingId1);
-              GoRouter.of(context)
-                  .go('$currentPath/${AppRoutes.viewPhotosScreen}/$bookingId1');
-            }),
-      );
 
   Widget seeLinkedPhotosButton(context, isWeb) {
     BookingDetailController bookingDetailController = Get.find();
     return BookingDetailWidgets.actionButton(
         title: "See Linked Photos",
         isWeb: isWeb,
-        fill: false,
-        icon: const Icon(Icons.link, color: ColorConsts.kExtraColor, size: 15),
-        color: ColorConsts.kExtraColor,
+        fill: true,
+        icon: const Icon(Icons.link_outlined,
+            color: ColorConsts.kHighlightColor, size: 15),
+        color: ColorConsts.kHighlightColor.withOpacity(0.8),
         onPressed: () {
           if (kIsWeb) {
             try {
@@ -156,7 +139,7 @@ class BookingButtons {
     );
   }
 
-  Widget acceptButton(bookingid, isWeb) {
+  Widget acceptButton(bookingid, isWeb, context) {
     BookingDetailController bookingDetailController = Get.find();
 
     return Expanded(
