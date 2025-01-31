@@ -99,7 +99,7 @@ class _MyAppState extends State<MyApp> {
           launchUrl(Uri.parse(url0));
         } else if (isAppLink(notificationResponse.payload!)) {
           String url = notificationResponse.payload!
-              .replaceFirst('https://api.nyoko.com', "");
+              .replaceFirst('https://nyoko.com', "");
 
           GoRouter.of(navigatorKey.currentContext!).push(url);
         }
