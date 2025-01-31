@@ -1,9 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -103,10 +101,10 @@ class LoginScreen extends StatelessWidget {
                                 const SizedBox(
                                   width: 9,
                                 ),
-                                Flexible(
+                                const Flexible(
                                   child: Text(
                                     "This page requires you to be signed in",
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontFamily: kFontFamily,
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,
@@ -160,10 +158,6 @@ class LoginScreen extends StatelessWidget {
                           obscureText: false,
                           inputType: TextInputType.emailAddress,
                           validator: Validators.validateEmail),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      Text(TextFieldHint.emailNote, style: AppStyles.h10()),
                       const SizedBox(
                         height: 20,
                       ),
