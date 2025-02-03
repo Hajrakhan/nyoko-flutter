@@ -441,14 +441,16 @@ class Bookings {
         String responseBody = response.body;
         Map<String, dynamic> map = json.decode(responseBody);
         if (map.containsKey('message')) {
-          throw Exception(map['message']); // Server-specific error message
+          throw Exception(map['message']);
+        } else if (map.containsKey('error')) {
+          throw Exception(map['error']);
         } else {
           throw Exception(
-              "An error occurred while update the booking. Please try again later.");
+              "An error occurred while updating the booking. Please try again later.");
         }
       }
     } catch (e) {
-      throw Exception(e);
+      rethrow;
     }
   }
 
