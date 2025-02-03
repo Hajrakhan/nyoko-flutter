@@ -10,7 +10,8 @@ class MessageText {
   static String emailNotFound = 'Email address not found';
   static String usernameAlreadyExist = 'Username already exists';
   static String unableToSignIn = 'Invalid verification code';
-  static String otpVerificationFailed = 'OTP verification failed';
+  static String otpVerificationFailed =
+      'OTP verification failed. Please try again later.';
   static String loginFailed = 'Login failed';
   static String emptyOtp = 'Please enter OTP sent to your email address';
   static String otpSent = 'OTP sent';

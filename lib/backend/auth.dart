@@ -7,6 +7,8 @@ import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/auth/models/login.dart';
 import 'package:nyoko/auth/models/signup.dart';
 
+import '../Utils/text_consts/message_texts.dart';
+
 class Auth {
   static final LocalStorage storage = LocalStorage('nyoko');
   static Future<int> login(String email, String password) async {
@@ -193,7 +195,7 @@ class Auth {
 
   //verify email
   // TODO: Not Tested in Integration Tests
-  static Future<int> verifyEmail(String email, String otp) async {
+  static Future<String?> verifyEmail(String email, String otp) async {
     try {
       final response = await ApiWrapper.post(
         '/user/verify/otp/',
@@ -202,9 +204,20 @@ class Auth {
           'otp': otp,
         },
       );
-      return response.statusCode;
+      if (response.statusCode == 200) {
+        return "success";
+      } else {
+        var decodedJson = json.decode(response.body);
+        print(decodedJson);
+        if (decodedJson.containsKey("error")) {
+          throw Exception(decodedJson["error"]);
+        } else {
+          throw Exception(MessageText.otpVerificationFailed);
+        }
+      }
     } catch (e) {
-      throw Exception(e);
+      print(e);
+      rethrow;
     }
   }
 
