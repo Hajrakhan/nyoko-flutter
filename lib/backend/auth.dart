@@ -23,43 +23,6 @@ class Auth {
         final login = LoginModel.fromJson(data);
         storage.setItem('token', login.token);
         storage.setItem('refresh', login.refreshToken);
-        if (kIsWeb) {
-          try {
-            FirebaseMessaging.instance.requestPermission();
-            final webKey = await FirebaseMessaging.instance.getToken(
-                    vapidKey:
-                        "BG8fd2MtMrDgeOesBm1De0g5bJRpMzvmQnf1lSPzddDhF8PHHojkMpNspX1e3_QmtaGl-KBg-YVdXBHrcGZceAI") ??
-                '';
-            if (webKey.isNotEmpty) {
-              await ApiWrapper.post(
-                '/user/add/device/token/',
-                body: {
-                  'device_token': webKey,
-                },
-                isauthenticated: true,
-              );
-            }
-          } catch (e) {
-            print(e);
-          }
-        } else {
-          try {
-            String deviceToken =
-                await FirebaseMessaging.instance.getToken() ?? '';
-            if (deviceToken.isNotEmpty) {
-              await ApiWrapper.post(
-                '/user/add/device/token/',
-                body: {
-                  'device_token': deviceToken,
-                },
-                isauthenticated: true,
-              );
-              await storage.setItem('device_token', deviceToken);
-            }
-          } catch (e) {
-            print(e);
-          }
-        }
 
         return response.statusCode;
       } else {
