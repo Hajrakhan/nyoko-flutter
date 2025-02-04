@@ -36,7 +36,7 @@ import '../../../../../Utils/consts/color_consts.dart';
 
 class PhotographerScreenApp extends StatelessWidget {
   final int id;
-  int chatId;
+  int? chatId;
   int? bookingId;
   final TextEditingController _detailsController = TextEditingController();
   PhotographerController photographerController =
@@ -193,7 +193,7 @@ class PhotographerScreenApp extends StatelessWidget {
                                                     .horizontalPadding -
                                                 5),
                                         child: PackagesSlider(
-                                          chatId: chatId,
+                                          chatId: chatId!,
                                           photographerFullProfile:
                                               profileController
                                                   .photographerProfile.value,
@@ -428,7 +428,7 @@ class PhotographerScreenApp extends StatelessWidget {
       width: MediaQuery.of(context).size.width,
       child: TextButton(
         onPressed: () {
-          final currentPath = GoRouter.of(context)
+          var currentPath = GoRouter.of(context)
               .routerDelegate
               .currentConfiguration
               .fullPath
@@ -443,6 +443,13 @@ class PhotographerScreenApp extends StatelessWidget {
             CreateBookingController createBookingControlelr =
                 Get.put(CreateBookingController());
             createBookingControlelr.reset();
+            if (chatId != null) {
+              currentPath = currentPath.replaceAll(
+                  ":chatId", encodeBookingId(chatId.toString()));
+              currentPath =
+                  currentPath.replaceAll(":id", encodeBookingId(id.toString()));
+              print(currentPath);
+            }
 
             GoRouter.of(context).go(
               '$currentPath/${AppRoutes.createBooking}',
