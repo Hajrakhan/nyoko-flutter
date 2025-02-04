@@ -217,7 +217,7 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
                 });
               },
               child: Container(
-                height: MediaQuery.of(context).size.height,
+                height: MediaQuery.of(context).size.height * 0.9,
                 width: MediaQuery.of(context).size.width,
                 color: ColorConsts.kBackgroundColor,
                 child: Column(
