@@ -14,11 +14,10 @@ class PhotographerController extends GetxController {
   RxBool loading = false.obs;
 
   Future<void> getPhotographerProfileById(id, {int? packageDetailId}) async {
-    print("2345");
-
     loading.value = true;
     SearchData().getPhotographerProfileById(id).then((value) => {
           photographerProfile.value = value,
+          print(photographerProfile.value),
           if (packageDetailId != null)
             {
               Get.find<CreateBookingController>().selectedPkg!.value =

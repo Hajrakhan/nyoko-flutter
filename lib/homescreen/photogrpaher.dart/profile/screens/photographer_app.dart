@@ -54,10 +54,46 @@ class PhotographerScreenApp extends StatelessWidget {
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return shimmerEffect(context);
-          } else if (snapshot.hasData) {
-            return Obx(() => profileController.loading.value == true
-                ? shimmerEffect(context)
-                : Scaffold(
+          } else {
+            return Obx(() {
+              if (profileController.loading.value == true) {
+                return shimmerEffect(context);
+              } else if (profileController.photographerProfile.value.id ==
+                  null) {
+                return Scaffold(
+                  backgroundColor: ColorConsts.kBackgroundColor,
+                  appBar: AppBar(),
+                  body: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal:
+                          AlignmentConstants.getHorizontalPaddingWeb(context),
+                    ),
+                    child: SizedBox(
+                      width: MediaQuery.of(context).size.width * 0.8,
+                      height: MediaQuery.of(context).size.height * 0.8,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Text("User Not Found",
+                              style: AppStyles.bodySemiBold(
+                                color: ColorConsts.kHeadingsAndLogosColor,
+                              )),
+                          const SizedBox(
+                            height: 10,
+                          ),
+                          Text(
+                              "This user’s account may have been deleted or disabled. Please contact support for further queries.",
+                              textAlign: TextAlign.center,
+                              style: AppStyles.smallBody(
+                                  ColorConsts.kBodyTextColor)),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              } else {
+                return Scaffold(
                     backgroundColor: ColorConsts.kBackgroundColor,
                     appBar: AppBar(
                       automaticallyImplyLeading: false,
@@ -185,43 +221,9 @@ class PhotographerScreenApp extends StatelessWidget {
                                       .photographerProfile.value)),
                           const SizedBox(height: 20),
                           AlignmentConstants().bottomPaddingConst(context)
-                        ]))));
-          } else {
-            return Scaffold(
-              backgroundColor: ColorConsts.kBackgroundColor,
-              appBar: AppBar(),
-              body: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal:
-                      AlignmentConstants.getHorizontalPaddingWeb(context),
-                ),
-                child: SizedBox(
-                  width: MediaQuery.of(context).size.width * 0.8,
-                  height: MediaQuery.of(context).size.height * 0.9,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      const SizedBox(
-                        height: 50,
-                      ),
-                      Text("User Not Found",
-                          style: AppStyles.bodySemiBold(
-                            color: ColorConsts.kHeadingsAndLogosColor,
-                          )),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      Text(
-                          "This user’s account may have been deleted or disabled. Please contact support for further queries.",
-                          textAlign: TextAlign.center,
-                          style:
-                              AppStyles.smallBody(ColorConsts.kBodyTextColor)),
-                    ],
-                  ),
-                ),
-              ),
-            );
+                        ])));
+              }
+            });
           }
         });
   }

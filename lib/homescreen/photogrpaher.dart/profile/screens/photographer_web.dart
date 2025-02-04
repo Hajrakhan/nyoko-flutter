@@ -73,16 +73,51 @@ class PhotographerScreenWeb extends StatelessWidget {
                 ),
                 child: shimmerLoading(width1, width2, context),
               );
-            } else if (snapshot.hasData) {
-              return Obx(() => profileController.loading.value == true
-                  ? Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal:
-                            AlignmentConstants.getHorizontalPaddingWeb(context),
+            } else {
+              return Obx(() {
+                if (profileController.loading.value == true) {
+                  return Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal:
+                          AlignmentConstants.getHorizontalPaddingWeb(context),
+                    ),
+                    child: shimmerLoading(width1, width2, context),
+                  );
+                } else if (profileController.photographerProfile.value.id ==
+                    null) {
+                  return Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal:
+                          AlignmentConstants.getHorizontalPaddingWeb(context),
+                    ),
+                    child: SizedBox(
+                      width: MediaQuery.of(context).size.width * 0.8,
+                      height: MediaQuery.of(context).size.height * 0.9,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          const SizedBox(
+                            height: 0,
+                          ),
+                          Text("User Not Found",
+                              style: AppStyles.bodySemiBold(
+                                color: ColorConsts.kHeadingsAndLogosColor,
+                              )),
+                          const SizedBox(
+                            height: 10,
+                          ),
+                          Text(
+                              "This user’s account may have been deleted or disabled. Please contact support for further queries.",
+                              textAlign: TextAlign.center,
+                              style: AppStyles.smallBody(
+                                  ColorConsts.kBodyTextColor)),
+                        ],
                       ),
-                      child: shimmerLoading(width1, width2, context),
-                    )
-                  : RawScrollbar(
+                    ),
+                  );
+                } else {
+                  return RawScrollbar(
                       thumbColor: ColorConsts.kCardsColor,
                       radius: Radius.circular(20),
                       thumbVisibility: true,
@@ -243,39 +278,9 @@ class PhotographerScreenWeb extends StatelessWidget {
                                           ),
                                         ],
                                       )),
-                      )));
-            } else {
-              return Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal:
-                      AlignmentConstants.getHorizontalPaddingWeb(context),
-                ),
-                child: SizedBox(
-                  width: MediaQuery.of(context).size.width * 0.8,
-                  height: MediaQuery.of(context).size.height * 0.9,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      const SizedBox(
-                        height: 50,
-                      ),
-                      Text("User Not Found",
-                          style: AppStyles.bodySemiBold(
-                            color: ColorConsts.kHeadingsAndLogosColor,
-                          )),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      Text(
-                          "This user’s account may have been deleted or disabled. Please contact support for further queries.",
-                          textAlign: TextAlign.center,
-                          style:
-                              AppStyles.smallBody(ColorConsts.kBodyTextColor)),
-                    ],
-                  ),
-                ),
-              );
+                      ));
+                }
+              });
             }
           }),
     );
