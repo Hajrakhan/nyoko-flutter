@@ -217,7 +217,7 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
                 });
               },
               child: Container(
-                height: MediaQuery.of(context).size.height * 0.9,
+                height: MediaQuery.of(context).size.height,
                 width: MediaQuery.of(context).size.width,
                 color: ColorConsts.kBackgroundColor,
                 child: Column(
@@ -227,32 +227,30 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
                       child: showMessages(widget.chatId, messagingController,
                           widget.name ?? '', false, ScrollController()),
                     ),
-                    Container(
-                      decoration: const BoxDecoration(
-                        color: ColorConsts.kCardsColor,
-                      ),
-                      child: Row(
-                        children: [
-                          SizedBox(
-                            width: MediaQuery.of(context).size.width * 0.1,
-                            child: InkWell(
-                                child:
-                                    const Icon(Icons.add, color: Colors.white),
-                                onTap: () => {
-                                      FocusScope.of(context).unfocus(),
-                                      setState(() {
-                                        bottomsheets = true;
-                                      })
-                                      // showBottombar()
-                                    }),
-                          ),
-                          textField(),
-                          sendButton("text")
-                        ],
-                      ),
+                    Row(
+                      children: [
+                        SizedBox(
+                          width: MediaQuery.of(context).size.width * 0.1,
+                          child: InkWell(
+                              child: const Icon(Icons.add, color: Colors.white),
+                              onTap: () => {
+                                    FocusScope.of(context).unfocus(),
+                                    setState(() {
+                                      bottomsheets = true;
+                                    })
+                                    // showBottombar()
+                                  }),
+                        ),
+                        textField(),
+                        sendButton("text")
+                      ],
                     ),
                     if (bottomsheets == true) showBottombar(),
-                    AlignmentConstants().bottomPaddingConst(context)
+                    SizedBox(
+                      height: MediaQuery.of(context).viewInsets.bottom > 0
+                          ? 0
+                          : MediaQuery.of(context).size.height * 0.1,
+                    )
                   ],
                 ),
               ),
