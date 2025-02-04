@@ -222,9 +222,11 @@ class _BecomePhotographerScreenState
                     ),
                     Container(
                       alignment: Alignment.centerRight,
-                      width: MediaQuery.of(context).size.width * 0.4,
-                      child:
-                          BecomePhotographerReusedWidgets().getImage(250, true),
+                      width: MediaQuery.of(context).size.width * 0.32,
+                      child: BecomePhotographerReusedWidgets().getImage(
+                          MediaQuery.of(context).size.height * 0.43,
+                          width: MediaQuery.of(context).size.width * 0.32,
+                          true),
                     )
                   ],
                 )
@@ -276,7 +278,8 @@ class _BecomePhotographerScreenState
       context: context,
       builder: (context) {
         return CustomDialog(
-            width: becomePhotographerController.isPortfolioComplete
+            width: becomePhotographerController
+                    .profileController.portfolioController.portfolio.isNotEmpty
                 ? MediaQuery.of(context).size.width * 0.6
                 : MediaQuery.of(context).size.width * 0.4,
             widget: Padding(

@@ -236,9 +236,11 @@ class _BecomePhotographerScreenState
                     ? loadin()
                     : getFields(
                         "Upload at least 10 portfolio images",
-                        profileController.portfolioController.portfolio.isEmpty
-                            ? false
-                            : true, () {
+                        profileController
+                                    .portfolioController.portfolio.length >=
+                                10
+                            ? true
+                            : false, () {
                         setState(() {
                           currentIndex = 2;
                         });
@@ -248,7 +250,7 @@ class _BecomePhotographerScreenState
                     : getFields("Add a Package",
                         packagesController.packages.isNotEmpty ? true : false,
                         () {
-                        if (packagesController.packages.value.isNotEmpty) {
+                        if (packagesController.packages.isNotEmpty) {
                           packagesController.selectedPackage.value =
                               packagesController.packages[0];
                           packagesController.initializeEditPackage();
@@ -296,7 +298,8 @@ class _BecomePhotographerScreenState
                           profileController.profile.value.homeLocation != "" &&
                           profileController.profile.value.about != "" &&
                           profileController
-                              .portfolioController.portfolio.isNotEmpty &&
+                                  .portfolioController.portfolio.length >=
+                              10 &&
                           packagesController.packages.isNotEmpty &&
                           profileController.profile.value.cardAttached!) {
                         String status =
@@ -964,13 +967,13 @@ class _BecomePhotographerScreenState
       if (packagesNotEmpty) trueConditions++;
 
       if (trueConditions == 4) {
-        s = 'assets/charts/g_100.png';
+        s = 'assets/charts/checklist_100.png';
       } else if (trueConditions == 3) {
-        s = 'assets/charts/g_75.png';
+        s = 'assets/charts/checklist_75.png';
       } else if (trueConditions == 2) {
-        s = 'assets/charts/g_50.png';
+        s = 'assets/charts/checklist_50.png';
       } else if (trueConditions == 1) {
-        s = 'assets/charts/g_25.png';
+        s = 'assets/charts/checklist_25.png';
       } else if (trueConditions == 0) {
         s = 'assets/charts/checklist_0.png';
       }

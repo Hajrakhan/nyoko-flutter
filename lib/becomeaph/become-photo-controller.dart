@@ -175,7 +175,9 @@ class BecomePhotographerController extends GetxController {
       isCardAttached;
 
   get isPortfolioComplete =>
-      profileController.portfolioController.portfolio.isNotEmpty;
+      profileController.portfolioController.portfolio.length >= 10
+          ? true
+          : false;
 
   get isPackageUploaded => packagesController.packages.isNotEmpty;
 
