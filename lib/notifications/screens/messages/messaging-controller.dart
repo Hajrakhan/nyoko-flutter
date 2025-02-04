@@ -182,21 +182,19 @@ class MessagingController extends GetxController {
   }
 
   downloadOneImage(String url) async {
-    downloadOneImage(String dropboxFile) async {
-      notify(
-          filePath: '',
-          text1: 'Downloading',
-          progress: 1,
-          text2: '',
-          sound: false);
-      await downloadAndSaveToGallery(dropboxFile);
-      notify(
-          filePath: 'photos-redirect://',
-          text1: 'Downloaded',
-          progress: 100,
-          text2: 'Download successful',
-          sound: true);
-    }
+    notify(
+        filePath: '',
+        text1: 'Downloading',
+        progress: 1,
+        text2: '',
+        sound: false);
+    await downloadAndSaveToGallery(url);
+    notify(
+        filePath: 'photos-redirect://',
+        text1: 'Downloaded',
+        progress: 100,
+        text2: 'Download successful',
+        sound: true);
   }
 
   Future<void> disconnectFromChat() async {
