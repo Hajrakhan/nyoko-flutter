@@ -28,6 +28,7 @@ import 'package:nyoko/splash/lifecycle-controller.dart';
 import 'package:open_file_manager/open_file_manager.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
+import 'package:upgrader/upgrader.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 const DarwinInitializationSettings initializationSettingsDarwin =
@@ -370,8 +371,9 @@ class _MyAppState extends State<MyApp> {
         routerDelegate: appRoutes.routerDelegate,
         routeInformationProvider: appRoutes.routeInformationProvider,
         builder: EasyLoading.init(
-          builder: (context, child) => child!,
-        ),
+            builder: (context, child) => UpgradeAlert(
+                  child: child!,
+                )),
       ),
     );
   }
