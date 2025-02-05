@@ -111,8 +111,7 @@ class _PortfolioElementState extends State<PortfolioElement> {
                               }),
                               portfolioController
                                   .deletePortfolio(
-                                    int.parse(widget.id),
-                                  )
+                                      int.parse(widget.id), context)
                                   .then((value) => {
                                         setState(() {
                                           is_loading = false;

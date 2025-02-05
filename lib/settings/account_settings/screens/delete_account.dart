@@ -20,7 +20,7 @@ import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart'
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
-import 'package:nyoko/notifications/messages/messaging-controller.dart';
+import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/setting-controller.dart';
@@ -29,7 +29,6 @@ import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/splash/splash_screen.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 String deactivateText =
     "Your data will be retained for 30 days after account deactivation. After this period, it will be permanently deleted if you don't log in to your account.";
@@ -51,8 +50,8 @@ class _DeleteAccountState extends State<DeleteAccount> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(leading: backButton(context)),
-        body: SizedBox(
-          width: AlignmentConstants.formWidth,
+        body: Container(
+          width: MediaQuery.of(context).size.width,
           child: SingleChildScrollView(
               padding: const EdgeInsets.only(
                   left: AlignmentConstants.horizontalPadding,
@@ -74,6 +73,8 @@ class DeleteAccountWidget extends StatefulWidget {
 
 class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
   AuthController authController = Get.find();
+  final yourScrollController = ScrollController();
+
   bool? isError1;
   final TextEditingController _passController = TextEditingController();
 
@@ -271,9 +272,23 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                         context: context,
                         builder: (context) {
                           return CustomDialog(
-                            width: MediaQuery.of(context).size.width * 0.4,
-                            widget: onOptionSelect(widget.isWeb),
-                          );
+                              width: MediaQuery.of(context).size.width * 0.4,
+                              widget: Padding(
+                                  padding: const EdgeInsets.only(top: 40.0),
+                                  child: RawScrollbar(
+                                      thumbColor: ColorConsts.kCardsColor,
+                                      radius: const Radius.circular(20),
+                                      thumbVisibility: true,
+                                      controller: yourScrollController,
+                                      thickness: 10,
+                                      trackVisibility: true,
+                                      child: SingleChildScrollView(
+                                          controller: yourScrollController,
+                                          child: Padding(
+                                            padding: EdgeInsets.only(
+                                                left: 15, right: 15),
+                                            child: onOptionSelect(widget.isWeb),
+                                          )))));
                         });
                   } else {
                     return showModalBottomSheet(
@@ -319,173 +334,154 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
           ),
         ),
         width: MediaQuery.of(context).size.width,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            if (!isWeb)
-              Center(
-                child: Container(
-                  alignment: Alignment.center,
-                  padding: const EdgeInsets.only(top: 7),
-                  width: 40,
-                  child: const Divider(thickness: 5, color: ColorConsts.other),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              if (!isWeb)
+                Center(
+                  child: Container(
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.only(top: 7),
+                    width: 40,
+                    child:
+                        const Divider(thickness: 5, color: ColorConsts.other),
+                  ),
                 ),
+              Container(
+                  padding:
+                      EdgeInsets.only(top: widget.isWeb ? 0 : 15, bottom: 15),
+                  child: Text(
+                    _selectedValue == 1
+                        ? 'Are you sure you want to deactivate this account?'
+                        : 'Are you sure you want to delete this account?',
+                    style: AppStyles.bodyBold(),
+                  )),
+              Text(
+                  '${_selectedValue == 1 ? deactivateText : deleteText} Please enter your password below to perform this action.',
+                  style: widget.isWeb
+                      ? WebStyles.h9(ColorConsts.kBodyTextColor,
+                          letterspacing: 0.5)
+                      : AppStyles.h10()),
+              const SizedBox(
+                height: 20,
               ),
-            Container(
-                padding:
-                    EdgeInsets.only(top: widget.isWeb ? 0 : 15, bottom: 15),
-                child: Text(
-                  _selectedValue == 1
-                      ? 'Are you sure you want to deactivate this account?'
-                      : 'Are you sure you want to delete this account?',
-                  style: AppStyles.bodyBold(),
-                )),
-            Text(
-                '${_selectedValue == 1 ? deactivateText : deleteText} Please enter your password below to perform this action.',
-                style: widget.isWeb
-                    ? WebStyles.h9(ColorConsts.kBodyTextColor,
-                        letterspacing: 0.5)
-                    : AppStyles.h10()),
-            const SizedBox(
-              height: 20,
-            ),
-            error1 != ""
-                ? Container(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: InfoWidget(
-                      content: error1!,
-                      type: isError1 == true
-                          ? AppString.error
-                          : AppString.success,
+              error1 != ""
+                  ? Container(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: InfoWidget(
+                        content: error1!,
+                        type: isError1 == true
+                            ? AppString.error
+                            : AppString.success,
+                      ),
+                    )
+                  : const SizedBox.shrink(),
+              Padding(
+                padding: EdgeInsets.only(top: widget.isWeb ? 0 : 20),
+                child: inputField(
+                    context: context,
+                    isWeb: widget.isWeb,
+                    title: 'Current Password',
+                    controller: _passController,
+                    inputType: TextInputType.visiblePassword,
+                    obscureText: !showPassword,
+                    maxLines: 1,
+                    trailingIcon: IconButton(
+                      icon: Icon(
+                        showPassword ? Icons.visibility : Icons.visibility_off,
+                        color: ColorConsts.kHeadingsAndLogosColor,
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          showPassword = !showPassword;
+                        });
+                      },
+                    ),
+                    validator: Validators.passwordValidation),
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              Row(
+                children: [
+                  Expanded(
+                    child: SettingButtons.cancelBtnCommon(
+                        text: "Cancel",
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                        }),
+                  ),
+                  SizedBox(
+                    width: widget.isWeb ? 30 : 20,
+                  ),
+                  Expanded(
+                    child: SettingButtons.submitBtnCommon(
+                      text: "Submit",
+                      onPressed: () async {
+                        if (_passController.text == "") {
+                          setState(() {
+                            error1 = 'Enter your password';
+                            isError1 = true;
+                          });
+                        } else {
+                          String text =
+                              _selectedValue == 1 ? 'disable' : 'delete';
+
+                          await UserData()
+                              .deleteUser(_passController.text, text)
+                              .then((value) {
+                            if (value == 200) {
+                              Navigator.of(context).pop();
+                              Navigator.of(context).pop();
+                              Get.find<AuthController>().isLoggedIn.value =
+                                  false;
+                              AuthController().logout(context).then((value) => {
+                                    if (AuthController()
+                                            .isVerifiedPhotographer ==
+                                        true)
+                                      {
+                                        Profile.switchToUser(),
+                                      },
+                                  });
+                            } else if (value == 403) {
+                              if (isWeb) {
+                                Navigator.of(context).pop();
+
+                                showSnackBar(
+                                    "This action cannot be performed as you have an active booking. Please go to bookings for more details",
+                                    false,
+                                    context);
+                              } else {
+                                setState(() {
+                                  error =
+                                      "This action cannot be performed as you have an active booking. Please go to bookings for more details";
+                                  isError = true;
+                                });
+                                Navigator.of(context).pop();
+                              }
+                            } else if (value == 400) {
+                              // Navigator.of(context).pop();
+                              setState(() {
+                                error1 = "Incorrect password please try again";
+                                isError1 = true;
+                              });
+                            }
+                          });
+                        }
+                      },
                     ),
                   )
-                : const SizedBox.shrink(),
-            Padding(
-              padding: EdgeInsets.only(top: widget.isWeb ? 0 : 20),
-              child: inputField(
-                  context: context,
-                  isWeb: widget.isWeb,
-                  title: 'Current Password',
-                  controller: _passController,
-                  inputType: TextInputType.visiblePassword,
-                  obscureText: !showPassword,
-                  maxLines: 1,
-                  trailingIcon: IconButton(
-                    icon: Icon(
-                      showPassword ? Icons.visibility : Icons.visibility_off,
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                    ),
-                    onPressed: () {
-                      setState(() {
-                        showPassword = !showPassword;
-                      });
-                    },
-                  ),
-                  validator: Validators.passwordValidation),
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            Row(
-              children: [
-                Expanded(
-                  child: SettingButtons.cancelBtnCommon(
-                      text: "Cancel",
-                      onPressed: () {
-                        Navigator.of(context).pop();
-                      }),
-                ),
-                SizedBox(
-                  width: widget.isWeb ? 30 : 20,
-                ),
-                Expanded(
-                  child: SettingButtons.submitBtnCommon(
-                    text: "Submit",
-                    onPressed: () async {
-                      if (_passController.text == "") {
-                        setState(() {
-                          error1 = 'Enter your password';
-                          isError1 = true;
-                        });
-                      } else {
-                        String text =
-                            _selectedValue == 1 ? 'disable' : 'delete';
-
-                        await UserData()
-                            .deleteUser(_passController.text, text)
-                            .then((value) {
-                          if (value == 200) {
-                            Navigator.of(context).pop();
-                            Navigator.of(context).pop();
-                            AuthController().logout().then((value) => {
-                                  if (AuthController().isVerifiedPhotographer ==
-                                      true)
-                                    {
-                                      Profile.switchToUser(),
-                                    },
-                                  Get.delete<LoginController>(),
-                                  Navigator.of(context)
-                                      .popUntil((route) => route.isFirst),
-                                  if (isWeb)
-                                    {
-                                      Notifications.disconnect(),
-                                      Get.delete<LoginController>(),
-                                      Get.delete<PhotoshootController>(),
-                                      Get.delete<NotificationController>(),
-                                      Get.delete<BottombarController>(),
-                                      Get.delete<ProfileController>(),
-                                      Get.delete<ChatControllerGetx>(),
-                                      Get.delete<HomeController>(),
-                                      Get.delete<SettingController>(),
-                                      Get.delete<MessagingController>(),
-                                      GoRouter.of(context).pushReplacement(
-                                          '/${AppRoutes.loginScreen}')
-                                    }
-                                  else
-                                    {
-                                      PersistentNavBarNavigator.pushNewScreen(
-                                        context,
-                                        withNavBar: false,
-                                        screen: SplashScreen(),
-                                      ),
-                                    }
-                                });
-                          } else if (value == 403) {
-                            if (isWeb) {
-                              Navigator.of(context).pop();
-
-                              showSnackBar(
-                                  "This action cannot be performed as you have an active booking. Please go to bookings for more details",
-                                  false,
-                                  context);
-                            } else {
-                              setState(() {
-                                error =
-                                    "This action cannot be performed as you have an active booking. Please go to bookings for more details";
-                                isError = true;
-                              });
-                              Navigator.of(context).pop();
-                            }
-                          } else if (value == 400) {
-                            // Navigator.of(context).pop();
-                            setState(() {
-                              error1 = "Incorrect password please try again";
-                              isError1 = true;
-                            });
-                          }
-                        });
-                      }
-                    },
-                  ),
-                )
-              ],
-            ),
-            const SizedBox(
-              height: 30,
-            )
-          ],
+                ],
+              ),
+              SizedBox(
+                height: 30,
+              ),
+              AlignmentConstants().bottomPaddingConst(context)
+            ],
+          ),
         ),
       );
     });

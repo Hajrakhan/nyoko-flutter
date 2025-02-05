@@ -1,42 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
-import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
-import 'package:nyoko/auth/controller/login_controller.dart';
-import 'package:nyoko/backend/notifications.dart';
-import 'package:nyoko/becomeaph/onboarding.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
+import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/becomeaph/widgets/message.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/messages/messaging-controller.dart';
-import 'package:nyoko/notifications/controller/notification_controller.dart';
-import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
-import 'package:nyoko/settings/screens/feedback.dart';
-import 'package:nyoko/settings/screens/invite.dart';
-import 'package:nyoko/settings/screens/privacypolicy.dart';
-import 'package:nyoko/packages/screens/packages-screen.dart';
-import 'package:nyoko/settings/profile/profile-screen.dart';
 import 'package:nyoko/settings/setting-controller.dart';
-import 'package:nyoko/settings/screens/account-screen.dart';
-import 'package:nyoko/settings/screens/bookmarkeduser-screen.dart';
 import 'package:nyoko/settings/widgets/settingTile.dart';
 import 'package:nyoko/splash/auth_controller.dart';
-import 'package:nyoko/splash/splash_screen.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 class SettingScreen extends StatelessWidget {
-  SettingScreen({super.key, required this.isPhotographer});
-  bool isPhotographer;
+  SettingScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     SettingController settingController = Get.find();
-    NotificationController notificationController = Get.find();
+    ChatControllerGetx chatControllerGetx = Get.find();
+
     return Scaffold(
       body: Container(
         color: ColorConsts.kBackgroundColor,
@@ -48,43 +33,31 @@ class SettingScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                margin: const EdgeInsets.symmetric(
-                  vertical: AlignmentConstants.spaceBetweenCards,
-                ),
-                child: const Text("Profile",
-                    style: TextStyle(
-                      fontFamily: kFontFamily,
-                      fontSize: 24,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 2,
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                    )),
-              ),
+              ReusedWidgets.topBar(title: "Profile"),
               ProfileController().ableToRequest == true
                   ? settingTile(
                       title: 'Become a Photographer',
                       icon: Icons.camera_alt_outlined,
                       onTap: () async {
                         await settingController.isProfileSubmittedForApproval();
-
                         if (settingController.isAbleToRequest.value ==
                             "not approved") {
-                          PersistentNavBarNavigator.pushNewScreen(context,
-                              screen: const ProfileInReviewApp());
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (context) =>
+                                  const ProfileInReviewApp()));
                         } else {
-                          PersistentNavBarNavigator.pushNewScreen(context,
-                              screen: const OnboardasPhotographer());
+                          GoRouter.of(context).go(
+                              '/${AppRoutes.settinScreen}/${AppRoutes.onBoardAsPhotographerScreen}');
                         }
                       },
                     )
                   : settingTile(
                       title: 'Switch Account',
-                      haveUpdate: notificationController
-                                  .haveNewNotificationsOnOtherSide ==
-                              null
-                          ? false
-                          : true,
+                      haveUpdate:
+                          chatControllerGetx.haveNewNotificationsOnOtherSide ==
+                                  0
+                              ? false
+                              : true,
                       iconPath: AppIcons.switchAccount,
                       onTap: () =>
                           settingController.switchProfile(context, false)),
@@ -93,9 +66,8 @@ class SettingScreen extends StatelessWidget {
                 title: 'Profile',
                 iconPath: AppIcons.profileIconsvg,
                 onTap: () {
-                  Get.delete<ProfileController>();
-                  PersistentNavBarNavigator.pushNewScreen(context,
-                      screen: ProfileScreen());
+                  GoRouter.of(context).go(
+                      '/${AppRoutes.settinScreen}/${AppRoutes.profileScreen}/${encodeBookingId(0.toString())}');
                 },
               ),
               divider(),
@@ -103,8 +75,8 @@ class SettingScreen extends StatelessWidget {
                 title: 'Account',
                 iconPath: AppIcons.settingsIcon,
                 onTap: () {
-                  PersistentNavBarNavigator.pushNewScreen(context,
-                      screen: AccountScreen());
+                  GoRouter.of(context).go(
+                      '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}');
                 },
               ),
               divider(),
@@ -114,18 +86,19 @@ class SettingScreen extends StatelessWidget {
                       title: 'Saved Photographers',
                       icon: Icons.favorite_border_outlined,
                       onTap: () {
-                        PersistentNavBarNavigator.pushNewScreen(context,
-                            screen: BookMarkedUserScreen());
+                        GoRouter.of(context).go(
+                            '/${AppRoutes.settinScreen}/${AppRoutes.bookmarkedUserScreen}');
                       },
                     )
                   : const SizedBox(),
-              if (settingController.isLogedIn && isPhotographer)
+              if (settingController.isLogedIn &&
+                  AuthController().isVerifiedPhotographer)
                 settingTile(
                   title: 'Packages',
                   iconPath: AppIcons.packagesIcon,
                   onTap: () {
-                    PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: PackagesScreen());
+                    GoRouter.of(context).go(
+                        '/${AppRoutes.settinScreen}/${AppRoutes.packagesScreen}');
                   },
                 ),
               const Divider(
@@ -138,8 +111,8 @@ class SettingScreen extends StatelessWidget {
                 onTap: () {
                   settingController.clearFeilds();
 
-                  PersistentNavBarNavigator.pushNewScreen(context,
-                      screen: FeedBackScreen());
+                  GoRouter.of(context).go(
+                      '/${AppRoutes.settinScreen}/${AppRoutes.feedbackScreen}');
                 },
               ),
               divider(),
@@ -149,8 +122,8 @@ class SettingScreen extends StatelessWidget {
                 onTap: () {
                   settingController.clearFeilds();
 
-                  PersistentNavBarNavigator.pushNewScreen(context,
-                      screen: InviteScreen());
+                  GoRouter.of(context).go(
+                      '/${AppRoutes.settinScreen}/${AppRoutes.sendinviteScreen}');
                 },
               ),
               divider(),
@@ -158,8 +131,8 @@ class SettingScreen extends StatelessWidget {
                 title: 'Privacy Policy',
                 iconPath: AppIcons.privacyPolicyIcon,
                 onTap: () {
-                  PersistentNavBarNavigator.pushNewScreen(context,
-                      screen: PrivacyPolicy());
+                  GoRouter.of(context).go(
+                      '/${AppRoutes.settinScreen}/${AppRoutes.privacyPolicyScreen}');
                 },
               ),
               divider(),
@@ -167,8 +140,8 @@ class SettingScreen extends StatelessWidget {
                 title: 'Terms and Conditions',
                 iconPath: AppIcons.termsandconditionsIcon,
                 onTap: () {
-                  PersistentNavBarNavigator.pushNewScreen(context,
-                      screen: TermsAndConditions());
+                  GoRouter.of(context).go(
+                      '/${AppRoutes.settinScreen}/${AppRoutes.termsAndConditions}');
                 },
               ),
               divider(),
@@ -176,31 +149,14 @@ class SettingScreen extends StatelessWidget {
                   ? settingTile(
                       title: 'Logout',
                       iconPath: AppIcons.logoutIcon,
-                      onTap: () {
-                        AuthController().logout().then(
-                              (value) => {
-                                Notifications.disconnect(),
-                                Navigator.of(context)
-                                    .popUntil((route) => route.isFirst),
-                                Get.delete<LoginController>(),
-                                Get.delete<PhotoshootController>(),
-                                Get.delete<NotificationController>(),
-                                Get.delete<BottombarController>(),
-                                Get.delete<ProfileController>(),
-                                Get.delete<NotificationController>(),
-                                Get.delete<ChatControllerGetx>(),
-                                Get.delete<HomeController>(),
-                                Get.delete<MessagingController>(),
-                                PersistentNavBarNavigator.pushNewScreen(
-                                  context,
-                                  withNavBar: false,
-                                  screen: const SplashScreen(),
-                                )
-                              },
-                            );
+                      onTap: () async {
+                        Get.find<AuthController>().isLoggedIn.value = false;
+
+                        await AuthController().logout(context);
                       },
                     )
                   : const SizedBox(),
+              AlignmentConstants().bottomPaddingConst(context)
             ],
           ),
         ),

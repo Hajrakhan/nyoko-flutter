@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/auth/message.dart';
-import 'package:nyoko/auth/widgets/reused_widgets.dart';
-import 'package:nyoko/becomeaph/become-photographer-web.dart';
+import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 
 class WebReusedWidgets {
-  static Widget headingWidget(String title) =>
-      Text(title, style: WebStyles.h2SemiBold(letterspacing: 0.2));
+  static Widget headingWidget(String title) => Text(title,
+      style: const TextStyle(
+          color: ColorConsts.kHeadingsAndLogosColor,
+          letterSpacing: 0.1,
+          fontSize: 32,
+          fontWeight: FontWeight.w500,
+          fontFamily: kFontFamily));
 
   static Widget bodyWidget(
       {required String title,
@@ -38,8 +42,7 @@ class WebReusedWidgets {
   }
 
   successMessageBox(context, ScreenArguments args) {
-    return showDialog<void>(
-        barrierDismissible: false,
+    showDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
             backgroundColor: ColorConsts.popupColor,
@@ -49,16 +52,13 @@ class WebReusedWidgets {
                   child: ListView.builder(
                       shrinkWrap: true,
                       itemCount: 1,
-                      itemBuilder: (context, index) {
+                      itemBuilder: (context1, index) {
                         return Container(
                           width: MediaQuery.of(context).size.width,
-                          //background image
-
                           padding: const EdgeInsets.only(
                             left: 30,
                             right: 30,
                           ),
-
                           child: SingleChildScrollView(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.center,
@@ -99,7 +99,10 @@ class WebReusedWidgets {
                                     ? WebbuttonCustom(
                                         context: context,
                                         title: args.button!,
-                                        onPressed: args.onPressed)
+                                        onPressed: () {
+                                          Navigator.pop(context1);
+                                          args.onPressed!();
+                                        })
                                     : const SizedBox(),
                                 const SizedBox(
                                   height: 20,

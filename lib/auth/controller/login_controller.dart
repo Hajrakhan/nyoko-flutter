@@ -13,13 +13,11 @@ import 'package:nyoko/auth/controller/reset_password_controller.dart';
 import 'package:nyoko/auth/controller/signup_controller.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/auth/models/login.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/main.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/controller/notification_controller.dart';
-import 'package:nyoko/homescreen/controller/home_controller.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/setting-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 import '../../Utils/text_consts/loading_message.dart';
 
@@ -44,13 +42,13 @@ class LoginController extends GetxController {
   signup(context) {
     reset();
     Get.delete<SignupController>();
-    GoRouter.of(context).go('/${AppRoutes.signupScreen}');
+    GoRouter.of(context).push('/${AppRoutes.signupScreen}');
   }
 
   forgetPassword(context) {
     reset();
     Get.delete<ResetPasswordController>();
-    GoRouter.of(context).go('/${AppRoutes.forgotPassword}');
+    GoRouter.of(context).push('/${AppRoutes.forgotPassword}');
   }
 
   Future<int> login(context,
@@ -63,34 +61,69 @@ class LoginController extends GetxController {
       );
       int status = await Auth.login(loginModel.email, loginModel.password);
       await Auth.me();
-      EasyLoading.dismiss();
 
       if (status == 200) {
-        Get.lazyPut<PhotoshootController>(() => PhotoshootController());
         Get.lazyPut<ChatControllerGetx>(() => ChatControllerGetx());
-
-        Get.lazyPut<NotificationController>(() => NotificationController());
-        Get.lazyPut<DashboardController>(() => DashboardController());
-        Get.lazyPut<HomeController>(() => HomeController());
         Get.lazyPut<BottombarController>(() => BottombarController());
         Get.lazyPut<SettingController>(() => SettingController());
-
-        BottombarController bottombarController =
-            Get.find<BottombarController>();
         InitializationController initializationController =
             Get.find<InitializationController>();
         initializationController.refreshApp();
-        bottombarController.onreset();
         EasyLoading.dismiss();
-        // analytics.logLogin(loginMethod: "email");
-        if (!kIsWeb)
+        if (!kIsWeb) {
           FlutterUxcam.setUserIdentity(
             loginModel.email,
           );
-        if (isWeb) {
-          GoRouter.of(context).go('/?home');
+        }
+        Get.find<AuthController>().isLoggedIn.value = true;
+        String redirect = Get.find<AuthController>().redirectAfterLogin!;
+
+        if (redirect != "") {
+          try {
+            if (redirect.contains(AppRoutes.sendamessage) ||
+                redirect.contains(AppRoutes.createBooking)) {
+              int photographerId = Get.find<AuthController>().Uid!;
+
+              if (!AuthController().isMe(photographerId)) {
+//check for blocked
+                bool? isBlocked = await Auth.checkBlocked(
+                    Get.find<AuthController>().getMyId(), photographerId);
+                if (isBlocked == true) {
+                  GoRouter.of(context).go('/home');
+                } else {
+                  if (redirect.contains(AppRoutes.sendamessage)) {
+                    Get.find<ChatControllerGetx>()
+                        .createChat(photographerId, 0)
+                        .then((value) => {
+                              EasyLoading.dismiss(),
+                              GoRouter.of(context).go(
+                                '$redirect/${encodeBookingId(value.chat!.id.toString())}',
+                              )
+                            });
+                  } else {
+                    GoRouter.of(context).go('$redirect');
+                  }
+                }
+              } else {
+                GoRouter.of(context).go(
+                    '/home/${AppRoutes.photographerProfileScreen}/${encodeBookingId(photographerId.toString())}');
+              }
+            } else {
+              GoRouter.of(context).go('$redirect');
+            }
+            Get.find<AuthController>().redirectAfterLogin = "";
+          } catch (e) {
+            GoRouter.of(context).go('/home');
+          }
         } else {
-          GoRouter.of(context).pushReplacement(AppRoutes.initialRoute);
+          if (AuthController().isVerifiedPhotographer) {
+            EasyLoading.dismiss();
+            GoRouter.of(context).go('/dashboard');
+          } else {
+            GoRouter.of(context).go('/home');
+
+            EasyLoading.dismiss();
+          }
         }
 
         return 200;

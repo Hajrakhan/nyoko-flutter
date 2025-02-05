@@ -13,6 +13,7 @@ class MessageBecomePhotographer {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 30),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment:
             isWeb ? CrossAxisAlignment.center : CrossAxisAlignment.start,
@@ -26,18 +27,24 @@ class MessageBecomePhotographer {
                 ColorConsts.kBodyTextColor,
               )),
           const SizedBox(height: 50),
-          BecomePhotographerReusedWidgets().getImage(140),
+          Container(
+            width: MediaQuery.of(context).size.width * 0.9,
+            height: MediaQuery.of(context).size.height *
+                0.25, // Adjust the height as needed
+            decoration: const BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage("assets/charts/checklist_100.png"),
+                fit: BoxFit.contain,
+              ),
+            ),
+          ),
           const SizedBox(height: 50),
           buttonCustom(
             context: context,
             title: 'Done',
             onPressed: () async {
-              //pop two screens
-              if (isWeb) {
-                GoRouter.of(context).go('/${AppRoutes.homeScreenWeb}');
-              } else {
-                GoRouter.of(context).push('/bottombarnew/${0}');
-              }
+              Navigator.of(context, rootNavigator: true).pop();
+              GoRouter.of(context).go('/${AppRoutes.homeScreen}');
             },
           ),
           const SizedBox(
@@ -52,6 +59,7 @@ class MessageBecomePhotographer {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment:
             isWeb ? CrossAxisAlignment.center : CrossAxisAlignment.start,
@@ -79,7 +87,6 @@ class MessageBecomePhotographer {
             context: context,
             title: 'Done',
             onPressed: () async {
-              //pop two screens
               Navigator.pop(context);
             },
           ),

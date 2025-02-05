@@ -14,8 +14,6 @@ import 'package:shimmer/shimmer.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class ChangeCurrency extends StatelessWidget {
-  ProfileController profileController = Get.put(ProfileController());
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -42,7 +40,6 @@ class ChangeCurrency extends StatelessWidget {
 Widget changeCurrencyWidget(context, isWeb) {
   ProfileController profileController = Get.put(ProfileController());
   profileController.getMyCurrency();
-
   return Obx(() => Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -66,74 +63,141 @@ Widget changeCurrencyWidget(context, isWeb) {
           FutureBuilder(
             future: profileController.getCurrency(),
             builder: (context, snapshot) {
-              List<DropdownMenuItem<String>>? dropdownItems = [];
-              if (snapshot.hasData) {
-                List<CurrencyModel> currencies =
-                    snapshot.data as List<CurrencyModel>;
-                for (var element in currencies) {
-                  dropdownItems.add(
-                    DropdownMenuItem(
-                      value: element.code,
-                      child: Text(element.code),
-                    ),
-                  );
-                }
-              }
-              if (snapshot.hasData) {
-                return DropdownButtonFormField(
-                    icon: const Icon(
-                      Icons.arrow_drop_down,
-                      color: Colors.white,
-                    ),
-                    decoration: InputDecoration(
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(
-                            AlignmentConstants.borderRadius),
-                        borderSide: const BorderSide(
-                          color: ColorConsts.kInputFieldColor,
-                        ),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderSide: const BorderSide(
-                            color: ColorConsts.kCardsColor, width: 2),
-                        borderRadius: BorderRadius.circular(
-                            AlignmentConstants.borderRadius),
-                      ),
-                      contentPadding: const EdgeInsets.symmetric(
-                          vertical: 10, horizontal: 20),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(
-                            AlignmentConstants.borderRadius),
-                      ),
-                      filled: true,
-                      fillColor: ColorConsts.kCardsColor,
-                    ),
-                    validator: (value) =>
-                        value == null ? "Select a Currency" : null,
-                    dropdownColor: Colors.black,
-                    value: profileController.selectedCurrency.value,
-                    onChanged: (String? newValue) {
-                      profileController.currency.value = newValue!;
-                    },
-                    items: dropdownItems);
-              }
-              return Shimmer.fromColors(
-                  direction: ShimmerDirection.ltr,
-                  baseColor: Colors.black38,
-                  highlightColor: Colors.white38,
-                  child: Container(
-                      decoration: BoxDecoration(
-                        color: ColorConsts.kCardsColor,
-                        borderRadius: const BorderRadius.all(
-                          Radius.circular(6),
-                        ),
-                        border: Border.all(
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return Shimmer.fromColors(
+                    direction: ShimmerDirection.ltr,
+                    baseColor: Colors.black38,
+                    highlightColor: Colors.white38,
+                    child: Container(
+                        decoration: BoxDecoration(
                           color: ColorConsts.kCardsColor,
-                          width: 0,
+                          borderRadius: const BorderRadius.all(
+                            Radius.circular(6),
+                          ),
+                          border: Border.all(
+                            color: ColorConsts.kCardsColor,
+                            width: 0,
+                          ),
                         ),
-                      ),
-                      height: 50,
-                      width: MediaQuery.of(context).size.width * 0.8));
+                        height: 50,
+                        width: MediaQuery.of(context).size.width * 0.8));
+              }
+
+              List<DropdownMenuItem<String>>? dropdownItems = [];
+              // if (snapshot.hasData) {
+              List<CurrencyModel> currencies =
+                  snapshot.data as List<CurrencyModel>;
+              for (var element in currencies) {
+                dropdownItems.add(
+                  DropdownMenuItem(
+                    value: element.code,
+                    child: Text(element.code),
+                  ),
+                );
+              }
+              // }
+              return DropdownButtonFormField(
+                isExpanded: true,
+                dropdownColor: ColorConsts.kCardsColor,
+                value: profileController.selectedCurrency.value,
+                menuMaxHeight: 300,
+                alignment: Alignment.centerLeft,
+                decoration: InputDecoration(
+                  label: const Text(
+                    "Currency",
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                      color: ColorConsts.kBodyTextColor,
+                    ),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius:
+                        BorderRadius.circular(AlignmentConstants.borderRadius),
+                    borderSide: const BorderSide(
+                      color: ColorConsts.kInputFieldColor,
+                    ),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderSide: const BorderSide(
+                        color: ColorConsts.kCardsColor, width: 2),
+                    borderRadius:
+                        BorderRadius.circular(AlignmentConstants.borderRadius),
+                  ),
+                  contentPadding:
+                      const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+                  border: OutlineInputBorder(
+                    borderRadius:
+                        BorderRadius.circular(AlignmentConstants.borderRadius),
+                  ),
+                  filled: true,
+                  fillColor: ColorConsts.kCardsColor,
+                ),
+                borderRadius: BorderRadius.circular(6),
+                iconSize: 30,
+                iconEnabledColor: ColorConsts.kBodyTextColor,
+                hint: const Text(
+                  "Select a Currency",
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    color: ColorConsts.kBodyTextColor,
+                  ),
+                ),
+                items: currencies
+                    .map((e) => DropdownMenuItem<String>(
+                          value: e.code,
+                          child: Text(
+                            e.code,
+                            style: const TextStyle(
+                              fontSize: 15,
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ))
+                    .toList(),
+                onChanged: (String? newValue) {
+                  profileController.currency.value = newValue!;
+                },
+              );
+              // return DropdownButtonFormField(
+              //     menuMaxHeight: 300,
+              //     icon: const Icon(
+              //       Icons.arrow_drop_down,
+              //       color: Colors.white,
+              //     ),
+              //     decoration: InputDecoration(
+              //       focusedBorder: OutlineInputBorder(
+              //         borderRadius: BorderRadius.circular(
+              //             AlignmentConstants.borderRadius),
+              //         borderSide: const BorderSide(
+              //           color: ColorConsts.kInputFieldColor,
+              //         ),
+              //       ),
+              //       enabledBorder: OutlineInputBorder(
+              //         borderSide: const BorderSide(
+              //             color: ColorConsts.kCardsColor, width: 2),
+              //         borderRadius: BorderRadius.circular(
+              //             AlignmentConstants.borderRadius),
+              //       ),
+              //       contentPadding: const EdgeInsets.symmetric(
+              //           vertical: 10, horizontal: 20),
+              //       border: OutlineInputBorder(
+              //         borderRadius: BorderRadius.circular(
+              //             AlignmentConstants.borderRadius),
+              //       ),
+              //       filled: true,
+              //       fillColor: ColorConsts.kCardsColor,
+              //     ),
+              //     validator: (value) =>
+              //         value == null ? "Select a Currency" : null,
+              //     dropdownColor: Colors.black,
+              //     value: profileController.selectedCurrency.value,
+              //     onChanged: (String? newValue) {
+              //       profileController.currency.value = newValue!;
+              //     },
+              //     items: dropdownItems);
             },
           ),
           const SizedBox(height: 30),

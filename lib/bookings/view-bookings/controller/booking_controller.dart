@@ -33,15 +33,8 @@ class PhotoshootController extends GetxController {
   Rx<bool> isLoading = false.obs;
   RxInt selectedIndex = 0.obs;
 
-  @override
-  void onInit() {
-    // TODO: implement onInit
-    getBookingsBe();
-
-    super.onInit();
-  }
-
   Future<void> getBookingsBe() async {
+    print('get bookings');
     isLoading.value = true;
     await Bookings().getBookings().then((value) => {
           bookings.value = value,
@@ -52,15 +45,13 @@ class PhotoshootController extends GetxController {
         });
   }
 
-  setDiscardedBookings(bookingId) {
+  setDiscardedBookings(bookingId) async {
+    BookingModel? model;
     if (bookingId != null) {
-      BookingModel model = bookings
-          .where((element) =>
-              element.bookingStatus!.name == "Discarded" &&
-              element.id == bookingId)
-          .first;
+      model = await Bookings().getBookingById(bookingId);
 
-      discardedBookings.value.add(model);
+      discardedBookings.add(model!);
+      print("discarded booking ${discardedBookings.length}");
       if (model.revisedForm != null) {
         setDiscardedBookings(model.revisedForm);
       }

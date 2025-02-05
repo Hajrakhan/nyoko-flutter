@@ -1,5 +1,8 @@
 import 'dart:convert';
+import 'dart:io';
+import 'dart:io';
 import 'dart:js' if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
+import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:dio/dio.dart';
@@ -8,11 +11,39 @@ import 'dart:html' if (dart.library.io) 'package:nyoko/Utils/random.dart'
     as html;
 
 import 'package:http/http.dart' as http;
-import 'package:path/path.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class WebFunctions {
   open(String url) {
     js.context.callMethod('open', [url]);
+  }
+
+  bool isAndroidBrowser() {
+    final userAgent = html.window.navigator.userAgent.toLowerCase();
+    return userAgent.contains('android');
+  }
+
+  bool isMobileBrowser() {
+    final userAgent = html.window.navigator.userAgent.toLowerCase();
+    return userAgent.contains('iphone') ||
+        // userAgent.contains('android') ||
+
+        userAgent.contains('ipad');
+  }
+
+  Future<void> saveImageFromViewphotos(BuildContext context, _url) async {
+    String? message;
+    final scaffoldMessenger = ScaffoldMessenger.of(context);
+    try {
+      open(_url);
+    } catch (e) {
+      message = 'An error occurred while saving the image';
+    }
+
+    if (message != null) {
+      scaffoldMessenger.showSnackBar(SnackBar(content: Text(message)));
+    }
   }
 
   downloadOneImageWeb(String imageUrl) async {
@@ -20,18 +51,18 @@ class WebFunctions {
       final http.Response r = await http.get(
         Uri.parse(imageUrl),
       );
-
+      print("hehrere");
       final data = r.bodyBytes;
-      final base64data = base64Encode(data);
+      print(data);
 
-      // then we create and AnchorElement with the html package
+      final base64data = base64Encode(data);
+      print(base64data);
+
       final a = html.AnchorElement(href: 'data:image/jpeg;base64,$base64data');
 
       a.download = 'download.jpg';
 
-      // and we click the AnchorElement which downloads the image
       a.click();
-      // finally we remove the AnchorElement
       a.remove();
     } catch (e) {
       print(e);
@@ -113,17 +144,4 @@ class FocusOutDetector {
   void dispose() {
     // html.document.removeEventListener('focusout', _handleFocusOut);
   }
-
-  void _handleFocusOut(html.Event event) {
-    print("Focusout detected");
-    FocusManager.instance.primaryFocus?.unfocus();
-    onFocusOut?.call();
-  }
-}
-
-bool isMobileBrowser() {
-  final userAgent = html.window.navigator.userAgent.toLowerCase();
-  return userAgent.contains('iphone') ||
-      // userAgent.contains('android') ||
-      userAgent.contains('ipad');
 }

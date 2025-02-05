@@ -12,14 +12,11 @@ import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/becomeaph/become-photo-controller.dart';
-import 'package:nyoko/becomeaph/becomePhotographer.dart';
-import 'package:nyoko/becomeaph/widgets/message.dart';
+import 'package:nyoko/becomeaph/screens/becomePhotographer.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/settings/widgets/reused-widgets.dart';
-import 'package:onboarding/onboarding.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 class OnboardasPhotographer extends StatefulWidget {
   const OnboardasPhotographer({super.key});
@@ -273,7 +270,8 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
             Padding(
               padding: const EdgeInsets.only(top: 70, bottom: 30),
               child: letsStartButton(false),
-            )
+            ),
+            AlignmentConstants().bottomPaddingConst(context)
           ],
         )));
   }
@@ -355,18 +353,22 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
           Get.delete<BecomePhotographerController>();
           ProfileController profileController = Get.put(ProfileController());
           PackagesController packagesController = Get.put(PackagesController());
+
           await profileController.getProfilePortfolio();
           packagesController.getPackages();
           packagesController.resetControllers();
           EasyLoading.dismiss();
 
           profileController.initializeController();
+
           if (isWeb) {
-            GoRouter.of(context).go('/${AppRoutes.becomePhotographerScreenWeb}',
+            GoRouter.of(context).go(
+                '/${AppRoutes.settinScreen}/${AppRoutes.becomePhotographerScreen}',
                 extra: "inapp");
           } else {
-            PersistentNavBarNavigator.pushNewScreen(context,
-                screen: const BecomePhotographerScreen());
+            GoRouter.of(context).push(
+                '/${AppRoutes.settinScreen}/${AppRoutes.becomePhotographerScreen}',
+                extra: "inapp");
           }
         },
       ),

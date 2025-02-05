@@ -136,7 +136,7 @@ Widget changePassword(context, isWeb) {
             child: SettingButtons.cancelBtnCommon(
                 isWeb: isWeb,
                 text: 'Cancel',
-                onPressed: () => accountController.onCancel(context, false)),
+                onPressed: () => accountController.onCancel(context, isWeb)),
           ),
           SizedBox(
             width: isWeb ? 30 : 20,
@@ -145,7 +145,7 @@ Widget changePassword(context, isWeb) {
             child: SettingButtons.submitBtnCommon(
                 isWeb: isWeb,
                 text: 'Submit',
-                onPressed: () =>
+                onPressed: () async =>
                     accountController.onChangePassword(context, isWeb)),
           )
         ],

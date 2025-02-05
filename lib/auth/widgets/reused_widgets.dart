@@ -21,21 +21,18 @@ class ReusedWidgets {
   static Widget topBar({
     required String title,
   }) {
-    return Expanded(
-      flex: 1,
-      child: Container(
-        margin: const EdgeInsets.symmetric(
-          vertical: AlignmentConstants.spaceBetweenCards,
-        ),
-        child: Text(title,
-            style: const TextStyle(
-              fontFamily: kFontFamily,
-              fontSize: 24,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 2,
-              color: ColorConsts.kHeadingsAndLogosColor,
-            )),
+    return Container(
+      margin: const EdgeInsets.symmetric(
+        vertical: AlignmentConstants.spaceBetweenCards,
       ),
+      child: Text(title,
+          style: const TextStyle(
+            fontFamily: kFontFamily,
+            fontSize: 24,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 2,
+            color: ColorConsts.kHeadingsAndLogosColor,
+          )),
     );
   }
 }

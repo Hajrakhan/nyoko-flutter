@@ -3,11 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
+import 'package:nyoko/Utils/functions/parse_error.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/locations.dart';
-import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/models/location.dart';
@@ -19,44 +20,36 @@ import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 
 class PackagesController extends GetxController {
   RxBool locationSelected = false.obs;
+  RxInt currentIndex = 0.obs;
+
+  Rx<PackageModel> selectedPackage = PackageModel().obs;
   RxList<PackageModel> packages = <PackageModel>[].obs;
-  // int? noOfPackage;
   RxBool isLoading = false.obs;
   Rx<String> error = ''.obs;
   Rx<bool> isError = false.obs;
-
-  //edit package
-  DashboardController dashboardController = Get.find();
-
   Rx<TextEditingController> titleController = TextEditingController().obs;
   Rx<TextEditingController> priceController = TextEditingController().obs;
   Rx<TextEditingController> durationController = TextEditingController().obs;
-
   Rx<TextEditingController> photoController = TextEditingController().obs;
   Rx<TextEditingController> descriptionController = TextEditingController().obs;
   Rx<TextEditingController> locationController = TextEditingController().obs;
-
   RxBool locationLoading = false.obs;
-
   Rx<BookingCatagory>? selectedCategory;
   var formKey = GlobalKey<FormState>();
   late UpdateBookingItem bookingItemToBeUpdated;
 
   bool serviceEnabled = false;
-
   RxList<BookingCatagory> catagories = <BookingCatagory>[].obs;
   RxString selectedImagePath = "".obs;
   XFile? file;
-
   int longerThenExpected = 5;
   String currentLocation = '';
   Rx<Location> location = Location().obs;
   Rx<int> locationIds = (-1).obs;
   RxList portfolioIds = [].obs;
   RxList localportfolioIds = [].obs;
-
-  // RxList imageIds = [].obs;
   RxList<PortfolioModel> imagesFromGallery = <PortfolioModel>[].obs;
+  RxList<PortfolioModel> localImagesFromGallery = <PortfolioModel>[].obs;
 
   Rx<FindAutocompletePredictionsResponse> predictions =
       const FindAutocompletePredictionsResponse([]).obs;
@@ -64,12 +57,22 @@ class PackagesController extends GetxController {
   PortfolioController portfolioController = Get.find();
   @override
   void onInit() {
-    // TODO: implement onInit
     getPackages();
     profileController.getMyCurrency();
     getAllCatagories();
-
     super.onInit();
+  }
+
+  List<PortfolioModel> getAllImages() {
+    PortfolioModel portfolioModel = PortfolioModel(
+        id: null,
+        user: null,
+        file: selectedPackage.value.bookingItem!.coverImage!);
+
+    return [
+      portfolioModel,
+      ...selectedPackage.value.bookingItem!.portfolioImages!
+    ];
   }
 
   Future<void> getPackages() async {
@@ -78,24 +81,23 @@ class PackagesController extends GetxController {
     isLoading.value = false;
   }
 
-  deletePackage(index, context) async {
-    Bookings()
-        .deleteBookingItem(packages[index].bookingItem!.id!)
-        .then((value) => {
-              if (value == 200)
-                {
-                  packages.removeAt(index),
-                  packages.refresh(),
-                  profileController.getFullProfile(),
-                  dashboardController.getDashboardData(),
-                  Navigator.pop(context),
-                  // Navigator.pop(context)
-                }
-            });
+  getPackageById(int packageId) async {
+    isLoading.value = true;
+    PackageModel? package = await Bookings().getPackageById(packageId);
+    if (package != null) {
+      selectedPackage.value = package;
+      isLoading.value = false;
+    }
   }
 
-  getLocations(index) {
-    return location;
+  deletePackage(id, context) async {
+    Bookings().deleteBookingItem(id).then((value) => {
+          if (value == 200)
+            {
+              packages.refresh(),
+              Navigator.pop(context),
+            }
+        });
   }
 
   resetControllers() {
@@ -108,6 +110,8 @@ class PackagesController extends GetxController {
     selectedCategory = null;
     priceController.value.text = "";
     selectedImagePath.value = "";
+    localportfolioIds.value = [];
+    localImagesFromGallery.value = [];
     durationController.value.text = "";
     photoController.value.text = "";
     descriptionController.value.text = "";
@@ -122,12 +126,13 @@ class PackagesController extends GetxController {
     isError.value = false;
   }
 
-  initializeEditPackage(index) async {
+  initializeEditPackage() async {
+    await portfolioController.getPortfolioBe();
     imagesFromGallery.value = [];
-    for (var element in packages[index].bookingItem!.portfolioImages!) {
+    for (var element in selectedPackage.value.bookingItem!.portfolioImages!) {
       if (portfolioController.portfolio.any((e) => e.id == element.id)) {
       } else {
-        imagesFromGallery.value.add(element);
+        imagesFromGallery.add(element);
       }
 
       portfolioIds.add(element.id);
@@ -135,40 +140,43 @@ class PackagesController extends GetxController {
 
     isLoading.value = true;
 
-    var localprice = packages[index].bookingItem?.price = packages[index]
-        .bookingItem!
-        .price
+    var localprice = selectedPackage.value.bookingItem?.price = selectedPackage
+        .value.bookingItem!.price
         .toString()
         .replaceAll(RegExp('[^0-9.]'), '')
         .toString();
     predictions.value = const FindAutocompletePredictionsResponse([]);
     predictions.refresh();
     titleController.value.text =
-        '${packages[index].bookingItem?.name}'.capitalize ?? '';
+        '${selectedPackage.value.bookingItem?.name}'.capitalize ?? '';
     priceController.value.text = localprice ?? '';
     durationController.value.text =
-        packages[index].bookingItem?.time.toString() ?? '';
-    photoController.value.text = packages[index].bookingItem?.photos ?? '';
+        selectedPackage.value.bookingItem?.time.toString() ?? '';
+    photoController.value.text =
+        selectedPackage.value.bookingItem?.photos ?? '';
     descriptionController.value.text =
-        '${packages[index].bookingItem?.description}'.capitalize ?? '';
-    selectedImagePath.value = packages[index].bookingItem?.coverImage ?? "";
-    localportfolioIds = portfolioIds;
+        '${selectedPackage.value.bookingItem?.description}'.capitalize ?? '';
+    selectedImagePath.value =
+        selectedPackage.value.bookingItem?.coverImage ?? "";
+    localportfolioIds.value = [...portfolioIds];
+    localImagesFromGallery.value = [...imagesFromGallery];
 
     await getAllCatagories();
     selectedCategory = catagories
-        .where((element) => element.id == packages[index].catagory!.id)
+        .where((element) =>
+            element.id == selectedPackage.value.bookingItem!.catagory!.id)
         .first
         .obs;
     location.value = Location(
-        id: packages[index].location![0].id,
-        address: packages[index].location![0].address);
+        id: selectedPackage.value.location![0].id,
+        address: selectedPackage.value.location![0].address);
 
-    locationIds.value = packages[index].location![0].id!;
+    locationIds.value = selectedPackage.value.location![0].id!;
     isLoading.value = false;
     bookingItemToBeUpdated = UpdateBookingItem(
       portfolioImages: portfolioIds.value,
-      id: packages[index].bookingItem!.id ?? 0,
-      catagoryId: packages[index].bookingItem!.catagoryId ?? 0,
+      id: selectedPackage.value.bookingItem!.id ?? 0,
+      catagoryId: selectedPackage.value.bookingItem!.catagoryId ?? 0,
       name: titleController.value.text,
       price: priceController.value.text,
       time: int.parse(durationController.value.text),
@@ -183,92 +191,76 @@ class PackagesController extends GetxController {
     catagories.refresh();
   }
 
-  updatePackage(context, index, {bool pop = true}) async {
-    if (selectedImagePath.value == "") {
-      error.value = "Please select a cover image";
-      isError.value = true;
-    } else if (portfolioIds.isEmpty) {
-      error.value = "Please attach portfolio images";
-      isError.value = true;
-    } else if (formKey.currentState!.validate()) {
-      error.value = "";
-      isError.value = false;
-      EasyLoading.show(
-        status: 'Updating package...',
-      );
-      durationController.value.text.isEmpty
-          ? durationController.value.text = '60'
-          : durationController.value.text;
-      bookingItemToBeUpdated = UpdateBookingItem(
-        portfolioImages: portfolioIds,
-        id: packages[index].bookingItem!.id ?? 0,
-        name: titleController.value.text,
-        description: descriptionController.value.text,
-        time: int.parse(durationController.value.text),
-        catagoryId: selectedCategory!.value.id,
-        price: priceController.value.text,
-        coverImage: selectedImagePath.value,
-        photos: photoController.value.text,
-      );
-      Map bookingItem;
-      bookingItem = bookingItemToBeUpdated.toMap();
-
-      if (bookingItemToBeUpdated.coverImage!.startsWith('http')) {
-        bookingItem.removeWhere((key, value) => key == 'cover_image');
-      }
-
-      int status;
-      if (kIsWeb && file != null) {
-        Uint8List bytes = await file!.readAsBytes();
-        status = await Bookings().updateBookingItem(bookingItem, bytes);
+  updatePackage(context, {bool pop = true}) async {
+    try {
+      if (selectedImagePath.value == "") {
+        throw Exception("Please select a cover image");
+      } else if (portfolioIds.length < 4) {
+        throw Exception("Please attach at least 4 portfolio images");
+      } else if (selectedCategory == null) {
+        throw Exception("Please select a category");
+      } else if (locationIds.value == -1) {
+        throw Exception("Please add a location");
+      } else if (!formKey.currentState!.validate()) {
+        throw Exception(
+            "Please ensure you fill in all mandatory details correctly and try again");
       } else {
-        status = await Bookings().updateBookingItem(bookingItem, null);
-      }
-
-      if (status == 200) {
-        await getPackages();
-        isLoading.value = false;
+        error.value = "";
         isError.value = false;
-        error.value = 'Package updated successfully';
-        Future.delayed(const Duration(seconds: 3), () {
-          error.value = "";
-          isError.value = false;
-        });
-        if (pop == true) {
-          profileController.getFullProfile();
+        EasyLoading.show(
+          status: 'Updating package',
+        );
+        durationController.value.text.isEmpty
+            ? durationController.value.text = '60'
+            : durationController.value.text;
+        bookingItemToBeUpdated = UpdateBookingItem(
+          portfolioImages: portfolioIds,
+          id: selectedPackage.value.bookingItem!.id ?? 0,
+          name: titleController.value.text,
+          description: descriptionController.value.text,
+          time: int.parse(durationController.value.text),
+          catagoryId: selectedCategory!.value.id,
+          price: priceController.value.text,
+          coverImage: selectedImagePath.value,
+          photos: photoController.value.text,
+        );
+        Map bookingItem;
+        bookingItem = bookingItemToBeUpdated.toMap();
 
-          dashboardController.getDashboardData();
-          EasyLoading.dismiss();
-          Navigator.of(context).pop();
-          Navigator.of(context).pop();
+        if (bookingItemToBeUpdated.coverImage!.startsWith('http')) {
+          bookingItem.removeWhere((key, value) => key == 'cover_image');
         }
-        return true;
+
+        int status;
+        if (kIsWeb && file != null) {
+          Uint8List bytes = await file!.readAsBytes();
+          status = await Bookings().updateBookingItem(bookingItem, bytes);
+        } else {
+          status = await Bookings().updateBookingItem(bookingItem, null);
+        }
+
+        if (status == 200) {
+          getPackageById(selectedPackage.value.bookingItem!.id!);
+
+          isError.value = false;
+          error.value = 'Package updated successfully';
+          Future.delayed(const Duration(seconds: 3), () {
+            error.value = "";
+            isError.value = false;
+          });
+          Navigator.of(context).pop();
+
+          return true;
+        }
       }
+    } catch (e) {
       EasyLoading.dismiss();
-
-      if (status == 400) {
-        EasyLoading.dismiss();
-        isLoading.value = false;
-        return false;
-      }
-      if (status == 403) {
-        isLoading.value = false;
-        isError.value = true;
-        error.value = 'You are not authorized to edit this package';
-        return false;
-      }
-
-      //too many requests
-      if (status == 429) {
-        isLoading.value = false;
-        isError.value = true;
-        error.value = 'You Exceeded the limit of 4 packages on your account';
-        return false;
-      }
-    } else {
-      error.value =
-          "Please ensure you fill in all mandatory details correctly and try again";
+      String errorMessage = parseError(e);
+      error.value = errorMessage;
       isError.value = true;
+      debugPrint("Error in editing: $errorMessage");
+    } finally {
+      EasyLoading.dismiss();
     }
   }
 
@@ -278,7 +270,7 @@ class PackagesController extends GetxController {
     return response;
   }
 
-  onLocationUpdated(packageIndex, index) {
+  onLocationUpdated(index) {
     LocationsModel location1 = LocationsModel(
       name: predictions.value.predictions[index].primaryText,
       googlePlaceId: predictions.value.predictions[index].placeId,
@@ -298,7 +290,7 @@ class PackagesController extends GetxController {
     predictions.refresh();
 
     addLocation(location1).then((value) {
-      packages[packageIndex].location![0].address = value.address;
+      selectedPackage.value.location![0].address = value.address;
       // locations.add(value);
       locationIds.value = value.id!;
       locationSelected.value = true;
@@ -306,7 +298,7 @@ class PackagesController extends GetxController {
       location.refresh();
       packages.refresh();
       Bookings()
-          .updateLocation(value.id!, packages[packageIndex].bookingItem!.id!);
+          .updateLocation(value.id!, selectedPackage.value.bookingItem!.id!);
     });
   }
 
@@ -358,19 +350,21 @@ class PackagesController extends GetxController {
   }
 
   createPackage(context, {bool? pop = true}) async {
-    if (selectedImagePath.value == "") {
-      error.value = "Please select a cover image";
-      isError.value = true;
-    } else if (portfolioIds.isEmpty) {
-      error.value = "Please attach portfolio images";
-      isError.value = true;
-    } else if (selectedCategory == null) {
-      error.value = "Please select a category";
-      isError.value = true;
-    } else if (formKey.currentState!.validate()) {
-      if (locationIds.value == -1) {
-        error.value = "Please add a location";
-        isError.value = true;
+    try {
+      // Input validation
+      if (selectedImagePath.value == "") {
+        throw Exception("Please select a cover image.");
+      } else if (portfolioIds.isEmpty) {
+        throw Exception("Please attach portfolio images.");
+      } else if (portfolioIds.length < 4) {
+        throw Exception("Please attach at least 4 portfolio images");
+      } else if (selectedCategory == null) {
+        throw Exception("Please select a category.");
+      } else if (locationIds.value == -1) {
+        throw Exception("Please add a location.");
+      } else if (!formKey.currentState!.validate()) {
+        throw Exception(
+            "Please ensure you fill in all mandatory details correctly and try again.");
       } else {
         isError.value = false;
         error.value = "";
@@ -407,39 +401,23 @@ class PackagesController extends GetxController {
           });
           if (pop == true) {
             profileController.getFullProfile();
-            dashboardController.getDashboardData();
             EasyLoading.dismiss();
             Navigator.of(context).pop();
           }
+          EasyLoading.dismiss();
+
           return true;
         }
-        EasyLoading.dismiss();
-        if (status == 400) {
-          error.value = 'Try again later';
-          isError.value = true;
-          return false;
-        }
-        if (status == 403) {
-          error.value = 'Unauthorized';
-          isError.value = true;
-          return false;
-        }
-        if (status == 500) {
-          error.value = 'Server error';
-          isError.value = true;
-          return false;
-        }
-        //too many requests
-        if (status == 429) {
-          EasyLoading.showError(
-              'You Exceeded the limit of 4 packages on your account');
-          return false;
-        }
       }
-    } else {
-      error.value =
-          "Please ensure you fill in all mandatory details correctly and try again";
+    } catch (e) {
+      // Handle errors gracefully
+      EasyLoading.dismiss();
+      String errorMessage = parseError(e);
+      error.value = errorMessage;
       isError.value = true;
+      debugPrint("Error in createPackage: $errorMessage");
+    } finally {
+      EasyLoading.dismiss();
     }
   }
 
@@ -456,7 +434,7 @@ class PackagesController extends GetxController {
       ).then((value) {
         if (value != null) {
           if (value.isNotEmpty) {
-            int allowedNo = 20 - portfolioIds.length;
+            int allowedNo = 30 - localportfolioIds.length;
             if (value.length > allowedNo) {
               value = value.take(allowedNo).toList();
             }
@@ -466,17 +444,20 @@ class PackagesController extends GetxController {
                 Bookings().addPackageImages(value[i]).then((value) => {
                       EasyLoading.dismiss(),
                       EasyLoading.showSuccess("Uploaded"),
-                      imagesFromGallery.add(value),
+                      localImagesFromGallery.add(value),
                       localportfolioIds.add(value.id)
                     });
               }
-            } else {
-              showSnackBar(
-                  "You can't attach more than 20 Images", false, context);
             }
           }
         }
       });
     }
   }
+
+  List<PortfolioModel> getPortfolioImages(index) {
+    return packages[index].bookingItem!.portfolioImages!;
+  }
+
+  String name(index) => packages[index].bookingItem!.name!;
 }

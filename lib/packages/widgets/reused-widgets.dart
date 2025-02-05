@@ -64,15 +64,13 @@ class PackagesWidgets {
     );
   }
 
-  static Widget coverImage(int index) {
+  static Widget coverImage(String coverImage) {
     PackagesController packagesController = Get.find();
 
     return Hero(
-      tag:
-          'packageImage${packagesController.packages[index].bookingItem?.coverImage}',
+      tag: 'packageImage$coverImage',
       child: CachedNetworkImage(
-        imageUrl:
-            packagesController.packages[index].bookingItem?.coverImage ?? "",
+        imageUrl: coverImage,
         placeholder: (context, url) => Center(
           child: Shimmer.fromColors(
             baseColor: Colors.black,

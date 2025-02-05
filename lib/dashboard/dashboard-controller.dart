@@ -16,9 +16,14 @@ class DashboardController extends GetxController {
 
   getDashboardData() async {
     isLoading.value = true;
-    DashbaordData? dashbaordData1 = await Profile.getDashboardData();
-    dashbaordData = dashbaordData1.obs;
-    isLoading.value = false;
+    print("isloadin2222222g: ${isLoading.value}");
+
+    Profile.getDashboardData().then((vlue) {
+      dashbaordData.value = vlue;
+      isLoading.value = false;
+      print("isloading1212: ${isLoading.value}");
+    });
+    print("isloading: ${isLoading.value}");
   }
 
   Future<void> getTop10() async {
@@ -34,12 +39,5 @@ class DashboardController extends GetxController {
     var response = await UserData().getProfileChecklist();
     checklist = ChecklistModel.fromMap(response);
     isLoading.value = false;
-  }
-
-  void oninit() {
-    getTop10();
-
-    getDashboardData();
-    super.onInit();
   }
 }

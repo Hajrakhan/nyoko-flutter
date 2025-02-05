@@ -9,7 +9,8 @@ import 'package:nyoko/notifications/widgets/nothing-found.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class AnnouncementsTab extends StatelessWidget {
-  NotificationController notificationController = Get.find();
+  NotificationController notificationController =
+      Get.put(NotificationController());
   final RefreshController announcementRefreshController = RefreshController();
 
   AnnouncementsTab({super.key});
@@ -33,7 +34,7 @@ class AnnouncementsTab extends StatelessWidget {
           context);
     }
     // return Container();
-    if (notificationController.announcementsLoading.value == true) {
+    if (notificationController.isLoading.value == true) {
       return Container(
           alignment: Alignment.topCenter,
           child: const Center(

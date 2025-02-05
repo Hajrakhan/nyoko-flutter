@@ -25,7 +25,6 @@ class ReviewSectionWidget extends StatefulWidget {
 
 class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
   late PhotographerFullProfile photographerProfile;
-  int selectedIndex = 0;
   @override
   void initState() {
     super.initState();
@@ -37,6 +36,7 @@ class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
     ReviewsController reviewController = Get.put(ReviewsController());
 
     return Obx(() => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ProfileHeading.app('Reviews'),
             RatingWidgets.app(

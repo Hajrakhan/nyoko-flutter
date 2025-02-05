@@ -4,12 +4,11 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
-import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
-import 'package:nyoko/bookings/photovault/viewPicture.dart';
-import 'package:nyoko/notifications/messages/messaging-controller.dart';
+import 'package:nyoko/Utils/eliminated-functionality/photovault-controller.dart';
+import 'package:nyoko/notifications/widgets/viewPicture.dart';
+import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/notifications/widgets/pdf_view_screen.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 import 'package:nyoko/Utils/web-functions.dart'
     if (dart.library.io) 'package:nyoko/Utils/random.dart' as functions;
@@ -39,7 +38,7 @@ class ImageTile extends StatelessWidget {
     return Obx(() {
       final messages = chatController.messagesPagingController.value.itemList;
       if (messages == null || index == null || index! >= messages.length) {
-        return SizedBox(); // Return an empty widget if the data is not available yet
+        return SizedBox();
       }
 
       final message = messages[index!];
@@ -47,16 +46,13 @@ class ImageTile extends StatelessWidget {
       final fileMessage = message.fileMessage;
 
       return Container(
-        margin: const EdgeInsets.symmetric(vertical: 10),
+        margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisAlignment:
               isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
           children: [
-            if (!isMe &&
-                userId?.profilePhoto != null &&
-                userId!.profilePhoto!.isNotEmpty)
-              showProfileImage(userId.profilePhoto),
+            if (!isMe) showProfileImage(userId!.profilePhoto),
             const SizedBox(width: 10),
             if (type == "Photo" && fileMessage?.file != null)
               showImageShared(fileMessage!.file!, context),
@@ -64,10 +60,7 @@ class ImageTile extends StatelessWidget {
             if (type == "File" && fileMessage?.file != null)
               showFileShared(context, fileMessage!.file!),
             const SizedBox(width: 10),
-            if (isMe &&
-                userId?.profilePhoto != null &&
-                userId!.profilePhoto!.isNotEmpty)
-              showProfileImage(userId.profilePhoto),
+            if (isMe) showProfileImage(userId!.profilePhoto),
           ],
         ),
       );
@@ -78,11 +71,11 @@ class ImageTile extends StatelessWidget {
         children: [
           InkWell(
             onTap: () {
-              PersistentNavBarNavigator.pushNewScreen(context,
-                  screen: ViewPictureScreen(
-                    url: imageUrl,
-                    fromFile: false,
-                  ));
+              Navigator.of(context).push(MaterialPageRoute(
+                  builder: (context) => ViewPictureScreen(
+                        url: imageUrl,
+                        fromFile: false,
+                      )));
             },
             child: Container(
               width: 140,
@@ -103,8 +96,8 @@ class ImageTile extends StatelessWidget {
             ),
           ),
           Positioned(
-            right: 7,
-            top: 7,
+            right: 0,
+            top: 0,
             child: GestureDetector(
               onTap: () async {
                 if (kIsWeb) {
@@ -112,17 +105,20 @@ class ImageTile extends StatelessWidget {
                     imageUrl,
                   );
                 } else {
-                  await PhotovaultController().downloadOneImage(imageUrl);
+                  await MessagingController().downloadOneImage(imageUrl);
                 }
               },
-              child: CircleAvatar(
-                radius: 15,
-                backgroundColor: Colors.white.withOpacity(0.5),
-                child: const Center(
-                  child: Icon(
-                    Icons.download,
-                    size: 18,
-                    color: Color.fromARGB(255, 64, 82, 64),
+              child: Padding(
+                padding: EdgeInsets.all(12),
+                child: CircleAvatar(
+                  radius: 15,
+                  backgroundColor: Colors.white.withOpacity(0.5),
+                  child: const Center(
+                    child: Icon(
+                      Icons.download,
+                      size: 18,
+                      color: Color.fromARGB(255, 64, 82, 64),
+                    ),
                   ),
                 ),
               ),
@@ -136,8 +132,8 @@ class ImageTile extends StatelessWidget {
       children: [
         InkWell(
           onTap: () {
-            PersistentNavBarNavigator.pushNewScreen(context,
-                screen: HomePagePDFPDF(fileUrl));
+            Navigator.of(context).push(MaterialPageRoute(
+                builder: (context) => HomePagePDFPDF(fileUrl)));
           },
           child: Container(
               width: 100,
@@ -166,7 +162,7 @@ class ImageTile extends StatelessWidget {
                   fileUrl,
                 );
               }
-              await PhotovaultController().downloadOnePDF(fileUrl);
+              await MessagingController().downloadOnePDF(fileUrl);
             },
             child: CircleAvatar(
               radius: 15,

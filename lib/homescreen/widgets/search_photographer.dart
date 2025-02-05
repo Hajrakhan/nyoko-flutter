@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/loading_message.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
+import 'package:nyoko/models/transection.dart';
 import 'package:shimmer/shimmer.dart';
 
 class SearchPhotographer extends StatelessWidget {
@@ -21,7 +25,6 @@ class SearchPhotographer extends StatelessWidget {
 
     return TypeAheadField(
       suggestionsCallback: (pattern) async {
-        print(pattern);
         return await exploreController.getPhotographerByUsername(pattern);
       },
       key: const Key('Search'),
@@ -105,8 +108,11 @@ class SearchPhotographer extends StatelessWidget {
               ),
             ),
             trailing: IconButton(
-              onPressed: () => exploreController.openPhotographerProfile(
-                  context, suggestion.id, isWeb),
+              onPressed: () {
+                GoRouter.of(context).go(
+                    '/${AppRoutes.homeScreen}/${AppRoutes.photographerProfileScreen}/${encodeBookingId(suggestion.id.toString())}',
+                    extra: {"fromChat": false});
+              },
               icon: const Icon(
                 Icons.arrow_forward_ios,
                 color: ColorConsts.kHeadingsAndLogosColor,
@@ -133,8 +139,9 @@ class SearchPhotographer extends StatelessWidget {
       },
       onSuggestionSelected: (suggestion) {
         _typeAheadController.clear();
-        exploreController.openPhotographerProfile(
-            context, suggestion.id, isWeb);
+        GoRouter.of(context).go(
+            '/${AppRoutes.homeScreen}/photographer-Profile/${encodeBookingId(suggestion.id.toString())}',
+            extra: {"fromChat": false});
       },
     );
   }

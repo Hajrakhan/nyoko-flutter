@@ -21,7 +21,7 @@ class InviteScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, constraints) {
+    return LayoutBuilder(builder: (context1, constraints) {
       if (constraints.maxWidth > 600) {
         return web(context);
       } else {
@@ -87,7 +87,7 @@ class InviteScreen extends StatelessWidget {
               child: SettingButtons.cancelBtnCommon(
                   isWeb: isWeb,
                   text: 'Cancel',
-                  onPressed: () => settingController.onCancel(context)),
+                  onPressed: () => settingController.onCancel(context, isWeb)),
             ),
             const SizedBox(
               width: 30,

@@ -2,14 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
+import 'package:nyoko/Utils/functions/parse_error.dart';
 import 'package:nyoko/backend/bookings.dart';
+import 'package:nyoko/backend/photovault.dart';
 import 'package:nyoko/backend/raiting.dart';
-import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
+import 'package:nyoko/Utils/eliminated-functionality/photovault-controller.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/common.dart';
+import 'package:nyoko/models/deliverable.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 class BookingDetailController extends GetxController {
@@ -17,29 +19,46 @@ class BookingDetailController extends GetxController {
   RxInt ratingSelected = 0.obs;
   final TextEditingController reviewController = TextEditingController();
   RxBool isError = false.obs;
+
   RxString error = "".obs;
-  PhotoshootController photoshootController = Get.find();
   Rx<BookingModel>? selectedBooking;
   Rx<bool> isLoading = false.obs;
-  PhotovaultController photovaultController = Get.put(PhotovaultController());
+
   final userActionStatuses = ['Pending', 'Delivered', 'Completed'];
   final photographerActionStatuses = [
     'Pending',
     'Confirmed',
     'Delivered',
-    // 'Completed'
   ];
 
+  RxBool isLinkLoading = false.obs;
+  DeliverableModel? folderName;
+  Rx<TextEditingController> linkController = TextEditingController().obs;
+  final formKey = GlobalKey<FormState>();
+
+  Future getDeliverables(bookingId) async {
+    isLinkLoading.value = true;
+    PhotovaultBackend photovaultBackend = PhotovaultBackend();
+
+    folderName = await photovaultBackend.getFolder(bookingId);
+    linkController.value.text = folderName!.externalLink!;
+    isLinkLoading.value = false;
+  }
+
   reset() {
+    reviewController.text = "";
     isError.value = false;
     error.value = "";
+    ratingSelected.value = 0;
   }
 
   setSelectedBooking(BookingModel booking) {
+    reset();
     selectedBooking = booking.obs;
-    if (userActionStatuses.contains(bookingStatus) ||
-        photographerActionStatuses.contains(bookingStatus)) {
-      photovaultController.getDeliverables(selectedBooking!.value.id);
+    List statuses = ['Delivered', 'Completed', 'Confirmed'];
+    if (statuses.contains(bookingStatus)) {
+      try {} catch (e) {}
+      getDeliverables(booking.id);
     }
   }
 
@@ -123,35 +142,32 @@ class BookingDetailController extends GetxController {
     isLoading.value = false;
   }
 
-  updateBookingStatus({required String status}) async {
-    isError.value = false;
-    error.value = "";
-    int response =
-        await Bookings().updateStatus(selectedBooking!.value.id!, status);
+  updateBookingStatus({required String status, required context}) async {
+    try {
+      EasyLoading.show(status: 'Please wait...');
 
-    EasyLoading.dismiss();
+      isError.value = false;
+      error.value = "";
+      int response =
+          await Bookings().updateStatus(selectedBooking!.value.id!, status);
 
-    if (response == 200) {
-      if (status == 'Confirmed') {
-        photovaultController.getDeliverables(selectedBooking!.value.id);
+      EasyLoading.dismiss();
+
+      if (response == 200) {
+        if (status == 'Confirmed') {
+          getDeliverables(selectedBooking!.value.id);
+        }
+        selectedBooking!.value.bookingStatus!.name = status;
+        selectedBooking!.refresh();
       }
-      selectedBooking!.value.bookingStatus!.name = status;
-
-      photoshootController.bookings
-          .firstWhere((element) => element.id == selectedBooking!.value.id!)
-          .bookingStatus!
-          .name = status;
-      selectedBooking!.refresh();
-
-      photoshootController.getPendingBookingsAndSet();
-      photoshootController.getPastBookingsAndSet();
-      photoshootController.getCancelledBookingsAndSet();
-
-      photoshootController.pastBookings.refresh;
-      photoshootController.cancelledBookings.refresh;
-      photoshootController.pendingBookings.refresh;
+      return response;
+    } catch (e) {
+      EasyLoading.dismiss();
+      String errorMessage = parseError(e);
+      showSnackBar(errorMessage, false, context);
+    } finally {
+      EasyLoading.dismiss();
     }
-    return response;
   }
 
   String? get profilePicture => AuthController().isVerifiedPhotographer == false

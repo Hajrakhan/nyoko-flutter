@@ -16,19 +16,15 @@ import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 
 class ResetPassScreen extends StatelessWidget {
-  String code;
   Function()? onPressed;
   ResetPassScreen({
     super.key,
-    required this.code,
   });
 
   ResetPasswordController controller = Get.put(ResetPasswordController());
 
   @override
   Widget build(BuildContext context) {
-    controller.codeController.value.text = code;
-
     return LayoutBuilder(builder: (context, constraints) {
       if (constraints.maxWidth > 600) {
         return web(context);
@@ -43,75 +39,98 @@ class ResetPassScreen extends StatelessWidget {
       body: Center(
         child: Container(
             width: AlignmentConstants.formWidth,
-            child: SingleChildScrollView(
-              child: Obx(() => Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      WebReusedWidgets.headingWidget(
-                        AppString.resetPasswordHeading,
-                      ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      controller.error.value != ""
-                          ? Container(
-                              padding: const EdgeInsets.only(bottom: 10),
-                              child: InfoWidget(
-                                content: controller.error.value,
-                                type: controller.iserr.value == true
-                                    ? AppString.error
-                                    : AppString.success,
-                              ),
-                            )
-                          : const SizedBox.shrink(),
-                      WebReusedWidgets.bodyWidget(
-                          title: AppString.resetPasswordBody,
-                          maxLines: 2,
-                          color: ColorConsts.kBodyTextColor),
-                      const SizedBox(
-                        height: 30,
-                      ),
-                      controller.iserr == true
-                          ? Container(
-                              padding:
-                                  const EdgeInsets.only(bottom: 10, top: 10),
-                              child: InfoWidget(
-                                content: controller.error.value,
-                                type: controller.iserr.value == true
-                                    ? AppString.error
-                                    : AppString.success,
-                              ),
-                            )
-                          : const SizedBox.shrink(),
+            child: Form(
+              key: controller.formKey,
+              child: SingleChildScrollView(
+                child: Obx(() => Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        WebReusedWidgets.headingWidget(
+                          AppString.resetPasswordHeading,
+                        ),
+                        const SizedBox(
+                          height: 20,
+                        ),
 
-                      inputField(
+                        WebReusedWidgets.bodyWidget(
+                            title: AppString.resetPasswordBody,
+                            maxLines: 2,
+                            color: ColorConsts.kBodyTextColor),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        controller.iserr.value == true
+                            ? Container(
+                                padding:
+                                    const EdgeInsets.only(bottom: 10, top: 10),
+                                child: InfoWidget(
+                                  content: controller.error.value,
+                                  type: controller.iserr.value == true
+                                      ? AppString.error
+                                      : AppString.success,
+                                ),
+                              )
+                            : const SizedBox.shrink(),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        inputField(
+                            context: context,
+                            title: TextFieldHint.codeField,
+                            controller: controller.codeController.value,
+                            obscureText: false,
+                            inputType: TextInputType.emailAddress,
+                            validator: (value) {
+                              if (value == "" || value.trim().isEmpty) {
+                                return 'Please enter the OTP sent to your email.';
+                              } else if (double.tryParse(value)! <= 0) {
+                                return 'Please enter a valid OTP';
+                              } else if (value.length < 6) {
+                                // Assuming OTP is 6 digits long
+                                return 'Invalid OTP. Please enter the correct 6-digit code.';
+                              }
+                              return null;
+                            },
+                            readOnly: false),
+                        const SizedBox(
+                          height: 15,
+                        ),
+                        inputField(
+                            context: context,
+                            title: TextFieldHint.newPassword,
+                            controller: controller.passController.value,
+                            inputType: TextInputType.text,
+                            obscureText: controller.showPass.value == true
+                                ? false
+                                : true,
+                            trailingIcon: GestureDetector(
+                              onTap: controller.showPassword,
+                              child: Padding(
+                                padding: const EdgeInsets.only(right: 10),
+                                child: Icon(
+                                  controller.showPass.value
+                                      ? Icons.visibility
+                                      : Icons.visibility_off,
+                                  color: Colors.grey,
+                                  size: 20,
+                                ),
+                              ),
+                            ),
+                            validator: Validators.passwordValidation),
+                        const SizedBox(
+                          height: 15,
+                        ),
+                        inputField(
                           context: context,
-                          title: TextFieldHint.codeField,
-                          controller: controller.codeController.value,
-                          obscureText: false,
-                          inputType: TextInputType.emailAddress,
-                          validator: (value) {
-                            if (value!.isEmpty) {}
-                            return null;
-                          },
-                          readOnly: true),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      inputField(
-                          context: context,
-                          title: TextFieldHint.newPassword,
-                          controller: controller.passController.value,
-                          inputType: TextInputType.text,
                           obscureText:
-                              controller.showPass.value == true ? false : true,
+                              controller.showPass2.value == true ? false : true,
                           trailingIcon: GestureDetector(
-                            onTap: controller.showPassword,
+                            onTap: controller.showPassword1,
                             child: Padding(
                               padding: const EdgeInsets.only(right: 10),
                               child: Icon(
-                                controller.showPass.value
+                                controller.showPass2.value
                                     ? Icons.visibility
                                     : Icons.visibility_off,
                                 color: Colors.grey,
@@ -119,45 +138,26 @@ class ResetPassScreen extends StatelessWidget {
                               ),
                             ),
                           ),
-                          validator: Validators.passwordValidation),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      inputField(
-                        context: context,
-                        obscureText:
-                            controller.showPass2.value == true ? false : true,
-                        trailingIcon: GestureDetector(
-                          onTap: controller.showPassword1,
-                          child: Padding(
-                            padding: const EdgeInsets.only(right: 10),
-                            child: Icon(
-                              controller.showPass2.value
-                                  ? Icons.visibility
-                                  : Icons.visibility_off,
-                              color: Colors.grey,
-                              size: 20,
-                            ),
-                          ),
+                          title: TextFieldHint.confirmPassword,
+                          controller: controller.npassController.value,
+                          inputType: TextInputType.emailAddress,
+                          validator: Validators.passwordValidation,
                         ),
-                        title: TextFieldHint.confirmPassword,
-                        controller: controller.npassController.value,
-                        inputType: TextInputType.emailAddress,
-                        validator: Validators.passwordValidation,
-                      ),
-                      const SizedBox(
-                        height: 30,
-                      ),
-                      // verify button
-                      SizedBox(
-                        width: MediaQuery.of(context).size.width * 0.9,
-                        child: WebbuttonCustom(
-                            title: AppString.resetPasswordButton,
-                            context: context,
-                            onPressed: () => controller.resetPassword(context)),
-                      ),
-                    ],
-                  )),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        // verify button
+                        SizedBox(
+                          width: MediaQuery.of(context).size.width * 0.9,
+                          child: WebbuttonCustom(
+                              title: AppString.resetPasswordButton,
+                              context: context,
+                              onPressed: () =>
+                                  controller.resetPassword(context)),
+                        ),
+                      ],
+                    )),
+              ),
             )),
       ),
     );
@@ -233,10 +233,17 @@ class ResetPassScreen extends StatelessWidget {
                                 obscureText: false,
                                 inputType: TextInputType.emailAddress,
                                 validator: (value) {
-                                  if (value.isEmpty) {}
+                                  if (value == "" || value.trim().isEmpty) {
+                                    return 'Please enter the OTP sent to your email.';
+                                  } else if (double.tryParse(value)! <= 0) {
+                                    return 'Please enter a valid OTP';
+                                  } else if (value.length < 6) {
+                                    // Assuming OTP is 6 digits long
+                                    return 'Invalid OTP. Please enter the correct 6-digit code.';
+                                  }
                                   return null;
                                 },
-                                readOnly: true),
+                                readOnly: false),
                             const SizedBox(
                               height: 20,
                             ),

@@ -55,10 +55,21 @@ class Profile {
   //update the profile
   static Future<int> updateProfile(ProfileModel profile) async {
     try {
-      print(profile.toMap());
       final response = await ApiWrapper.put('/user/profile/',
           isauthenticated: true, body: profile.toMap());
-      return response.statusCode;
+      if (response.statusCode == 200) {
+        return response.statusCode;
+      } else {
+        Map<String, dynamic> map = json.decode(response.body);
+        if (map.containsKey('message')) {
+          throw Exception(map['message']); // Server-specific error message
+        } else if (map.containsKey('error')) {
+          throw Exception(map['error']); // Server-specific error message
+        } else {
+          throw Exception(
+              "An error occurred while updating your profile. Please check your details and try again.");
+        }
+      }
     } catch (e) {
       throw Exception(e);
     }
@@ -125,12 +136,31 @@ class Profile {
         var decodedJson = json.decode(response.body);
 
         if (decodedJson.containsKey('new_email')) {
-          return MessageText.emailAlreadyExist;
+          throw Exception(decodedJson['new_email']);
         } else if (decodedJson.containsKey('current_password')) {
-          return MessageText.invalidPassword;
+          throw Exception("Incorrect password. Please try again");
         } else {
-          return "fail";
+          print(decodedJson);
+          throw Exception(
+              "An error occurred while changing the email. Please try again.");
         }
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  static Future<int> updatePublishUnpublish() async {
+    try {
+      final response = await ApiWrapper.post(
+        '/user/account/publishing/',
+        isauthenticated: true,
+      );
+
+      if (response.statusCode == 200) {
+        return 200;
+      } else {
+        return response.statusCode;
       }
     } catch (e) {
       throw Exception(e);
@@ -149,13 +179,18 @@ class Profile {
         var decodedJson = json.decode(response.body);
 
         if (decodedJson.containsKey('current_password')) {
-          return "Incorrect current password. Please try again";
+          throw Exception("Incorrect current password. Please try again");
+        } else if (decodedJson.containsKey('current_password')) {
+          throw Exception("Incorrect current password. Please try again");
+        } else if (decodedJson.containsKey("new_password")) {
+          throw Exception(decodedJson["new_password"]);
         } else {
-          return "Please try again";
+          throw Exception(
+              "An error occurred while changing the password. Please check your password and try again.");
         }
       }
     } catch (e) {
-      throw Exception(e);
+      rethrow;
     }
   }
 

@@ -1,16 +1,12 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/backend/notifications.dart';
-import 'package:nyoko/auth/screens/login_screen.dart';
-import 'package:nyoko/dashboard/screens/dashboard-web.dart';
-import 'package:nyoko/homescreen/screens/web_home_screeb.dart';
 import 'package:nyoko/splash/auth_controller.dart';
-import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
-
-import 'package:nyoko/Utils/web-functions.dart'
-    if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
+import 'package:nyoko/splash/no_connection.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({Key? key}) : super(key: key);
@@ -25,83 +21,95 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
+    _navigateAfterDelay();
   }
 
-  Future<int> _checkLoginStatus() async {
-    bool? isloggedIn = await controller.tryAutoLogin();
+  void _navigateAfterDelay() async {
+    // await Future.delayed(const Duration(seconds: 2));
+    _checkLoginStatus();
+  }
 
-    if (isloggedIn == true) {
-      return 1;
+  Future<void> _checkLoginStatus() async {
+    bool result = await InternetConnectionChecker.instance.hasConnection;
+    print(result);
+    if (!result) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+            builder: (context) => NoInternetPage(
+                onRetry: () => retryInternetConnection(context))),
+      );
     } else {
-      Notifications.disconnect();
-      return 0;
+      bool? isLoggedIn = await controller.tryAutoLogin();
+      if (isLoggedIn == true) {
+        if (AuthController().isVerifiedPhotographer) {
+          GoRouter.of(context).go('/${AppRoutes.dashbaordScreen}');
+        } else {
+          GoRouter.of(context).go('/${AppRoutes.homeScreen}');
+        }
+      } else {
+        GoRouter.of(context).go('/${AppRoutes.homeScreen}');
+        // GoRouter.of(context).go('/${AppRoutes.loginScreen}');
+        Notifications.disconnect();
+      }
     }
   }
 
-  Future<bool> _checkInternetConnection() async {
-    bool result = await InternetConnectionChecker().hasConnection;
-    return result;
+  void retryInternetConnection(BuildContext context) async {
+    bool result = await InternetConnectionChecker.instance.hasConnection;
+    if (result) {
+      Navigator.pushReplacement(context,
+          MaterialPageRoute(builder: (context) => const SplashScreen()));
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder(
-        future: _checkLoginStatus(),
-        builder: (context, AsyncSnapshot<int> snapshot) {
-          if (snapshot.hasData) {
-            if (snapshot.data == 1) {
-              return LayoutBuilder(builder: (context, constraints) {
-                if (constraints.maxWidth > 600) {
-                  if (AuthController().isVerifiedPhotographer) {
-                    return DashboardWebScreen();
-                  } else {
-                    return HomeScreenWeb();
-                  }
-                } else {
-                  return BottomBarNew();
-                }
-              });
-            } else {
-              return LoginScreen();
-            }
-          }
-          if (snapshot.hasError) {
-            return LoginScreen();
-          }
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return LayoutBuilder(builder: (context, constraints) {
-              if (constraints.maxWidth > 600) {
-                return Scaffold(
-                  resizeToAvoidBottomInset: false,
-                  body: Center(
-                    child: Container(
-                      decoration: const BoxDecoration(),
-                    ),
-                  ),
-                );
-              } else {
-                return Scaffold(
-                  resizeToAvoidBottomInset: false,
-                  body: Center(
-                    child: Container(
-                      decoration: const BoxDecoration(
-                        image: DecorationImage(
-                          image: AssetImage('assets/splash.gif'),
-                          fit: BoxFit.fitWidth,
-                        ),
-                      ),
-                    ),
-                  ),
-                );
-              }
-            });
-          }
-          return LoginScreen();
-        });
+    return const SplashScreenView();
   }
+}
+
+class SplashScreenView extends StatelessWidget {
+  const SplashScreenView({super.key});
 
   @override
-  void dispose() {
-    super.dispose();
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, constraints) {
+      if (constraints.maxWidth > 600) {
+        return splashScreenWeb(context);
+      } else {
+        return splashScreen();
+      }
+    });
+  }
+
+  Widget splashScreen() {
+    return Scaffold(
+      resizeToAvoidBottomInset: false,
+      body: Center(
+        child: Container(
+          decoration: const BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage('assets/splash.gif'),
+              fit: BoxFit.fitWidth,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget splashScreenWeb(context) {
+    return Scaffold(
+        resizeToAvoidBottomInset: false,
+        body: Center(
+          child: SizedBox(
+            width: MediaQuery.of(context).size.width * 0.3,
+            child: const Image(
+              fit: BoxFit.fill,
+              image: AssetImage('assets/splash_web.gif'),
+            ),
+          ),
+        ));
   }
 }

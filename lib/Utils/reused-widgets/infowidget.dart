@@ -23,9 +23,11 @@ class _InfoWidgetState extends State<InfoWidget> {
   void initState() {
     if (widget.type == 'success') {
       Timer(const Duration(seconds: 4), () {
-        setState(() {
-          _isVisible = false;
-        });
+        if (this.mounted) {
+          setState(() {
+            _isVisible = false;
+          });
+        }
       });
     }
     super.initState();

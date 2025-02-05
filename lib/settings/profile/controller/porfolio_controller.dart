@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/backend/portfolio.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/models/portfolio.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 
@@ -14,6 +15,7 @@ class PortfolioController extends GetxController {
   RxInt currentPage = 0.obs;
   RxString error = "".obs;
   RxBool isError = false.obs;
+  int imagesLimit = 30;
 
   getPortfolioBe() async {
     portfolio.value = await Portfolio.getPortfolio();
@@ -36,7 +38,7 @@ class PortfolioController extends GetxController {
       ).then((value) {
         if (value != null) {
           if (value.isNotEmpty) {
-            int allowedNo = 10 - portfolio.length;
+            int allowedNo = imagesLimit - portfolio.length;
             if (value.length > allowedNo) {
               value = value.take(allowedNo).toList();
             }
@@ -55,15 +57,21 @@ class PortfolioController extends GetxController {
     }
   }
 
-  removePortfolio(id) {
+  removePortfolio(
+    id,
+  ) {
     portfolio.removeWhere((element) => element.id.toString() == id);
   }
 
-  Future<void> deletePortfolio(int id) async {
+  Future<void> deletePortfolio(int id, context) async {
     error.value = "";
     isError.value = false;
     await Portfolio.deletePortfolio(id).then((value) => {
-          if (value == 200) {removePortfolio(id.toString())}
+          if (value == 200)
+            {
+              showSnackBar("Image deleted successfully", true, context),
+              removePortfolio(id.toString())
+            }
         });
   }
 

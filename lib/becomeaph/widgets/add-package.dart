@@ -242,7 +242,8 @@ class AddPackage {
                                   Padding(
                                       padding: const EdgeInsets.only(right: 20),
                                       child: controller.packagesController
-                                              .portfolioIds.value.isNotEmpty
+                                                  .portfolioIds.length >=
+                                              4
                                           ? const Icon(
                                               Icons.done,
                                               color: ColorConsts
@@ -437,7 +438,7 @@ class AddPackage {
                                 padding: const EdgeInsets.only(bottom: 20),
                                 child: inputField(
                                     context: context,
-                                    title: 'Search Location',
+                                    title: 'Shoot Location',
                                     required: true,
                                     inputType: TextInputType.text,
                                     obscureText: false,
@@ -488,7 +489,14 @@ class AddPackage {
                                                 .packages.isNotEmpty)
                                               {
                                                 controller.packagesController
-                                                    .onLocationUpdated(0, index)
+                                                        .selectedPackage.value =
+                                                    controller
+                                                        .packagesController
+                                                        .packages[0],
+                                                controller.packagesController
+                                                    .onLocationUpdated(
+                                                  0,
+                                                )
                                               }
                                             else
                                               {
@@ -544,6 +552,10 @@ class AddPackage {
                     ),
                   ),
                 ),
+                AlignmentConstants().bottomPaddingConst(context),
+                SizedBox(
+                  height: 20,
+                )
               ],
             )));
   }

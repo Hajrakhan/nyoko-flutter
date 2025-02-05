@@ -10,6 +10,7 @@ import 'package:nyoko/common.dart';
 import 'package:nyoko/models/notification.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/notifications/widgets/nothing-found.dart';
+import 'package:nyoko/notifications/widgets/notification_loading.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
@@ -18,9 +19,9 @@ class NotificationTab extends StatelessWidget {
   bool? isWeb;
   final RefreshController notificationRefreshController =
       RefreshController(initialRefresh: false);
-  final NotificationController notificationController = Get.find();
   final SettingController settingController = Get.find();
   final yourScrollController = ScrollController();
+  NotificationController notificationController = Get.find();
 
   @override
   Widget build(BuildContext context) {
@@ -133,11 +134,15 @@ class NotificationTab extends StatelessWidget {
           child: Column(
             children: notifications.map((notification) {
               return notificationTile(notification, context, () {
-                notificationController.onTapNotification(notification, context);
-                notification.read = true;
-                notificationController.notificationsList.refresh();
+                if (notification.type == 'approval_request_approved') {
+                  settingController.switchProfile(context, true);
+                } else {
+                  notificationController.onTapNotification(
+                      notification, context);
+                  notification.read = true;
+                  notificationController.notificationsList.refresh();
+                }
               }, true);
-              // return
             }).toList(),
           ),
         )
@@ -153,44 +158,56 @@ class NotificationTab extends StatelessWidget {
           children: [
             getButton(notificationController.readAllNotifications, 'Read all',
                 ColorConsts.kAcceptButtonColor, Icons.check_circle),
-
             getButton(notificationController.deleteNotifications, 'Delete all',
                 ColorConsts.kCancelButtonColor, Icons.delete),
-            //delete all icon same as mark all as read
           ],
         ),
         const SizedBox(
           height: 10,
         ),
-        Obx(() => notificationController.notifications.isNotEmpty
-            ? Expanded(
-                flex: 1,
-                child: ListView.builder(
-                  padding: EdgeInsets.zero,
-                  itemCount: notificationController.notifications.length,
-                  itemBuilder: (context, index) {
-                    return notificationTile(
-                        notificationController.notifications[index], context,
-                        () {
-                      if (notificationController.notifications[index].type ==
-                          'approval_request_approved') {
-                        settingController.switchProfile(
-                            context, isWeb ?? false);
-                      }
-                      notificationController.onTapNotification(
-                          notificationController.notifications[index], context);
-                      notificationController.notifications[index].read = true;
-                      notificationController.notificationsList.refresh();
-                    }, false);
-                  },
-                ),
-              )
-            : nothingFound(
-                'You don\'t have any new notifications yet, but when you do, you\'ll see them here.',
-                false,
-                context)),
+        Obx(() => notificationController.isLoading.value == true
+            ? Expanded(child: lazyLoading(false))
+            // : Text(notificationController.isLoading.value.toString()),
+            : notificationController.notifications.isEmpty
+                ? nothingFound(
+                    'You don\'t have any new notifications yet, but when you do, you\'ll see them here.',
+                    false,
+                    context)
+                : Expanded(
+                    flex: 1,
+                    child: ListView.builder(
+                      padding: EdgeInsets.zero,
+                      itemCount: notificationController.notifications.length,
+                      itemBuilder: (context, index) {
+                        return notificationTile(
+                            notificationController.notifications[index],
+                            context, () {
+                          if (notificationController
+                                  .notifications[index].type ==
+                              'approval_request_approved') {
+                            settingController.switchProfile(context, true);
+                          }
+                          notificationController.onTapNotification(
+                              notificationController.notifications[index],
+                              context);
+                          notificationController.notifications[index].read =
+                              true;
+                          notificationController.notificationsList.refresh();
+                        }, false);
+                      },
+                    ),
+                  )),
       ],
     );
+  }
+
+  Widget lazyLoading(isWeb) {
+    return ListView.builder(
+        padding: EdgeInsets.zero,
+        itemCount: 6,
+        itemBuilder: (context, index) {
+          return ShimmerNotification();
+        });
   }
 
   Widget getButton(onTap, String? text, Color color, IconData icon) =>
@@ -250,7 +267,7 @@ class NotificationTab extends StatelessWidget {
                     ),
                     const SizedBox(height: 5),
                     Text(notification.description ?? '',
-                        maxLines: 4,
+                        maxLines: 10,
                         overflow: TextOverflow.ellipsis,
                         style: AppStyles.smallBody(
                             ColorConsts.kHeadingsAndLogosColor)),

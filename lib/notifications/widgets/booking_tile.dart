@@ -1,23 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
-import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
-import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
+import 'package:nyoko/Utils/eliminated-functionality/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-web.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/bookings/create-booking/screens/create-booking-web.dart';
+import 'package:nyoko/bookings/create-booking/screens/create-booking-widgets.dart';
 import 'package:nyoko/bookings/create-booking/screens/revise-booking.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/chat_model.dart';
-import 'package:nyoko/notifications/messages/messaging-controller.dart';
+import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 class BookingTile extends StatelessWidget {
@@ -60,29 +60,27 @@ class BookingTile extends StatelessWidget {
       final bookingModel = message.bookingModel;
 
       return Container(
-        margin: const EdgeInsets.symmetric(vertical: 10),
+        margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisAlignment:
               isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
           children: [
-            if (!isMe && userId?.profilePhoto != null)
-              showProfileImage(userId!.profilePhoto!),
+            if (!isMe) showProfileImage(userId!.profilePhoto),
             const SizedBox(width: 10),
             InkWell(
               onTap: () {
                 if (booking?.id != null) {
                   Get.delete<BookingDetailController>();
-                  Get.delete<PhotovaultController>();
                   BookingDetailController bookingDetailController =
                       Get.put(BookingDetailController());
                   bookingDetailController.setSelectedBooking(booking!);
-                  if (isWeb!) {
-                    BookingDetailWeb.show(context: context);
-                  } else {
-                    PersistentNavBarNavigator.pushNewScreen(context,
-                        screen: ViewBookingDetailScreen(bookingId: bookingId!));
-                  }
+
+                  GoRouter.of(context)
+                      .push('/${AppRoutes.photoshootDetailScreen}/$bookingId');
+                  // Navigator.of(context).push(MaterialPageRoute(
+                  //     builder: (context) =>
+                  //         ViewBookingDetailScreen(bookingId: bookingId!)));
                 }
               },
               child: Container(
@@ -119,8 +117,7 @@ class BookingTile extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 10),
-            if (isMe && userId?.profilePhoto != null)
-              showProfileImage(userId!.profilePhoto!),
+            if (isMe) showProfileImage(userId!.profilePhoto),
           ],
         ),
       );
@@ -143,9 +140,9 @@ class BookingTile extends StatelessWidget {
                 return CreateBookingWidgets().reviseBooking(
                     context: context, chatId: chatId, bookingModel: booking!);
               } else {
-                PersistentNavBarNavigator.pushNewScreen(context,
-                    screen: ReviseBookingScreen(
-                        bookingModel: booking!, chatId: chatId));
+                Navigator.of(context).push(MaterialPageRoute(
+                    builder: (context) => ReviseBookingScreen(
+                        bookingModel: booking!, chatId: chatId)));
               }
             },
             text: "Request a Revision",
@@ -213,7 +210,7 @@ class BookingTile extends StatelessWidget {
     );
   }
 
-  Widget status(Message message) {
+  Widget status(MessageModel message) {
     return Column(
       children: [
         Row(

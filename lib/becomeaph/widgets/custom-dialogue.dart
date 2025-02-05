@@ -7,18 +7,21 @@ class CustomDialog extends StatelessWidget {
       this.width,
       this.padding = 15,
       this.showCrossButton = true,
+      this.color = ColorConsts.popupColor,
       this.leftIcon});
   double? width;
   Widget? widget;
   bool showCrossButton;
   double padding;
+
+  Color color;
   Widget? leftIcon;
   @override
   Widget build(BuildContext context) {
     final yourScrollController = ScrollController();
 
     return AlertDialog(
-        backgroundColor: ColorConsts.popupColor,
+        backgroundColor: color,
         content: StatefulBuilder(builder: (context, setState) {
           return SizedBox(
             width: width,
@@ -49,23 +52,7 @@ class CustomDialog extends StatelessWidget {
                     child: Container(
                         padding: EdgeInsets.only(left: padding),
                         child: leftIcon ?? SizedBox())),
-                Padding(
-                  padding: const EdgeInsets.only(top: 40.0),
-                  child: RawScrollbar(
-                      thumbColor: ColorConsts.kCardsColor,
-                      radius: const Radius.circular(20),
-                      thumbVisibility: true,
-                      controller: yourScrollController,
-                      thickness: 10,
-                      trackVisibility: true,
-                      child: SingleChildScrollView(
-                        controller: yourScrollController,
-                        child: Padding(
-                            padding:
-                                EdgeInsets.only(left: padding, right: padding),
-                            child: widget),
-                      )),
-                ),
+                widget!
               ],
             ),
           );

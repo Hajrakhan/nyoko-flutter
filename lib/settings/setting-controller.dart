@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/backend/common.dart';
@@ -14,11 +15,9 @@ import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/models/feedback.dart';
 import 'package:nyoko/models/invite.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 class SettingController extends GetxController {
   RxInt selectedTab = 0.obs;
@@ -31,7 +30,6 @@ class SettingController extends GetxController {
   String termsAndConditionsUrl = 'https://nyoko.com/terms-and-conditions';
   String privacyPolicyUrl = 'https://nyoko.com/privacy-policy';
   ChatControllerGetx chatControllerGetx = Get.find();
-  NotificationController notificationController = Get.find();
 
   //contact us
   final TextEditingController emailController = TextEditingController();
@@ -55,73 +53,76 @@ class SettingController extends GetxController {
     areYouPhotographer = false.obs;
   }
 
-  shareFeedback(context, String fullname, String email, isWeb) {
-    if (questionController.text.isEmpty || detailsController.text.isEmpty) {
+  shareFeedback(context, String fullname, String email, isWeb) async {
+    if (questionController.text.trim().isEmpty ||
+        detailsController.text.trim().isEmpty) {
       isError.value = true;
       error.value = 'Please fill out all required fields';
     } else {
       if (formKey.currentState!.validate()) {
         EasyLoading.show(status: 'Submitting...');
-        FeedbackModel feedbackModel = FeedbackModel(
+        ScreenArguments args;
+        int value = await CommonFunctinalities.sendFeedback(FeedbackModel(
           name: fullname,
           subject: questionController.text,
           message: detailsController.text,
           email: email,
-        );
-        ScreenArguments args;
-        CommonFunctinalities.sendFeedback(feedbackModel).then((value) => {
-              if (value == 201)
-                {
-                  EasyLoading.dismiss(),
-                  args = ScreenArguments(
-                      message2: null,
-                      title: 'Thank you',
-                      message:
-                          'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
-                      button: 'Back',
-                      onPressed: () {
-                        Navigator.of(context).pop();
-                        Navigator.of(context).pop();
-                      }),
-                  if (isWeb)
-                    {
-                      args.onPressed = () {
-                        Navigator.of(context).pop();
-                        isSelected.value = 0;
-                        clearFeilds();
+        ));
+        EasyLoading.dismiss();
 
-                        if (AuthController().isVerifiedPhotographer) {
-                          GoRouter.of(context)
-                              .replace('/${AppRoutes.dashbaordScreenWeb}');
-                        } else {
-                          GoRouter.of(context)
-                              .replace('/${AppRoutes.homeScreenWeb}');
-                        }
-                      },
-                      args.button = "Go back to Homepage",
-                      WebReusedWidgets().successMessageBox(context, args)
-                    }
-                  else
-                    {
-                      PersistentNavBarNavigator.pushNewScreen(context,
-                          screen: SuccessMessageScreen(args: args))
-                    }
-                }
-              else
-                {
-                  EasyLoading.dismiss(),
-                  isError.value = true,
-                  error.value =
-                      'We are not able to share your feedback at the moment. Please try again later'
-                }
-            });
+        if (value == 201) {
+          args = ScreenArguments(
+              message2: null,
+              title: 'Thank you',
+              message:
+                  'Your message has been sent successfully. Our team will review it and get back to you as soon as possible.',
+              button: 'Back',
+              onPressed: () {
+                Navigator.of(context).pop();
+                Navigator.of(context).pop();
+              });
+          if (isWeb) {
+            args.onPressed = () {
+              Navigator.of(context, rootNavigator: true)
+                  .pop(); // This targets the root Navigator.
+
+              isSelected.value = 0;
+              clearFeilds();
+
+              if (AuthController().isVerifiedPhotographer) {
+                GoRouter.of(context).go('/${AppRoutes.dashbaordScreen}');
+              } else {
+                GoRouter.of(context).go('/${AppRoutes.homeScreen}');
+              }
+            };
+            args.button = "Go back to Homepage";
+            WebReusedWidgets().successMessageBox(context, args);
+          } else {
+            Navigator.of(context).push(MaterialPageRoute(
+                builder: (context) => SuccessMessageScreen(args: args)));
+          }
+        } else {
+          EasyLoading.dismiss();
+          isError.value = true;
+          error.value =
+              'We are not able to share your feedback at the moment. Please try again later';
+        }
       }
     }
   }
 
-  onCancel(context) {
+  onCancel(context, isWeb) {
     clearFeilds();
-    Navigator.of(context).pop();
+    if (isWeb) {
+      selectedTab.value = 0;
+      if (AuthController().isVerifiedPhotographer) {
+        GoRouter.of(context).go('/${AppRoutes.dashbaordScreen}');
+      } else {
+        GoRouter.of(context).go('/${AppRoutes.homeScreen}');
+      }
+    } else {
+      GoRouter.of(context).pop();
+    }
   }
 
   Future<String> isProfileSubmittedForApproval() async {
@@ -159,14 +160,16 @@ class SettingController extends GetxController {
                       if (isWeb)
                         {
                           args.onPressed = () {
-                            Navigator.of(context).pop();
+                            Navigator.of(context, rootNavigator: true)
+                                .pop(); // This targets the root Navigator.
+
                             isSelected.value = 0;
                             if (AuthController().isVerifiedPhotographer) {
                               GoRouter.of(context)
-                                  .replace('/${AppRoutes.dashbaordScreenWeb}');
+                                  .replace('/${AppRoutes.dashbaordScreen}');
                             } else {
                               GoRouter.of(context)
-                                  .replace('/${AppRoutes.homeScreenWeb}');
+                                  .replace('/${AppRoutes.homeScreen}');
                             }
                           },
                           args.button = "Go back to Homepage",
@@ -174,25 +177,27 @@ class SettingController extends GetxController {
                         }
                       else
                         {
-                          PersistentNavBarNavigator.pushNewScreen(context,
-                              screen: SuccessMessageScreen(args: args))
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (context) =>
+                                  SuccessMessageScreen(args: args)))
                         }
                     }
                   else
                     {
                       EasyLoading.dismiss(),
-                      PersistentNavBarNavigator.pushNewScreen(context,
-                          screen: SuccessMessageScreen(
-                            args: ScreenArguments(
-                                message2: null,
-                                title: 'Invitation failed',
-                                message: 'Invitation failed, please try again',
-                                button: 'Try again',
-                                onPressed: () {
-                                  Navigator.of(context).pop();
-                                  Navigator.of(context).pop();
-                                }),
-                          ))
+                      Navigator.of(context).push(MaterialPageRoute(
+                          builder: (context) => SuccessMessageScreen(
+                                args: ScreenArguments(
+                                    message2: null,
+                                    title: 'Invitation failed',
+                                    message:
+                                        'Invitation failed, please try again',
+                                    button: 'Try again',
+                                    onPressed: () {
+                                      Navigator.of(context).pop();
+                                      Navigator.of(context).pop();
+                                    }),
+                              )))
                     }
                 });
       }
@@ -203,26 +208,27 @@ class SettingController extends GetxController {
   }
 
   Future<void> switchToEditProfile(context, isWeb) async {
+    if (!AuthController().isVerifiedPhotographer) {
+      EasyLoading.show(status: 'Switching');
+
+      String value = await Profile.switchProfile();
+    }
+    ProfileController profileController = Get.put(ProfileController());
+    await profileController.getFullProfile();
+    profileController.initializeController();
+    Navigator.of(context).pop();
+    EasyLoading.dismiss();
+    chatControllerGetx.getUnreadMessagesCount();
     BottombarController bottombarController = Get.find();
-    EasyLoading.show(status: 'Switching');
+    bottombarController.onUpdated(4);
 
-    Profile.switchProfile().then((value) async {
-      ProfileController profileController = Get.put(ProfileController());
-      await profileController.getFullProfile();
-      profileController.initializeController();
-      Navigator.of(context).pop();
-      EasyLoading.dismiss();
-      chatControllerGetx.reinitializePagingController();
-      Timer(const Duration(milliseconds: 100), () {
-        bottombarController.selectedIndex.refresh();
-      });
-
-      if (!isWeb) {
-        GoRouter.of(context).replace('/');
-      } else {
-        GoRouter.of(context).replace('/${AppRoutes.profileScreenWeb}');
-      }
-    });
+    if (!isWeb) {
+      GoRouter.of(context).go(
+          '/${AppRoutes.settinScreen}/${AppRoutes.profileScreen}/${encodeBookingId(0.toString())}');
+    } else {
+      GoRouter.of(context).go(
+          '/${AppRoutes.settinScreen}/${AppRoutes.profileScreen}/${encodeBookingId(0.toString())}');
+    }
   }
 
   Future<void> switchProfile(context, isWeb) async {
@@ -231,19 +237,21 @@ class SettingController extends GetxController {
       EasyLoading.dismiss();
       isSelected.value = 0;
       BottombarController bottombarController = Get.find();
-      chatControllerGetx.reinitializePagingController();
+      chatControllerGetx.getUnreadMessagesCount();
+
       bottombarController.onUpdated(0);
-      if (!isWeb) {
-        GoRouter.of(context).replace('/');
+      if (isWeb) {
+        if (value == "user") {
+          GoRouter.of(context).replace('/${AppRoutes.homeScreen}');
+        } else {
+          GoRouter.of(context).replace('/${AppRoutes.dashbaordScreen}');
+        }
       } else {
         if (value == "user") {
-          GoRouter.of(context).replace('/${AppRoutes.homeScreenWeb}');
+          GoRouter.of(context).go('/${AppRoutes.homeScreen}');
         } else {
-          GoRouter.of(context).replace('/${AppRoutes.dashbaordScreenWeb}');
+          GoRouter.of(context).go('/${AppRoutes.dashbaordScreen}');
         }
-
-        // PersistentNavBarNavigator.pushNewScreen(context,
-        //     withNavBar: false, screen: SplashScreen());
       }
     });
   }

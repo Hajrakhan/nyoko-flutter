@@ -5,9 +5,8 @@ import 'package:google_maps_flutter/google_maps_flutter.dart' as gms;
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/bookings/create-booking/widgets/location-view-screen.dart';
-import 'package:nyoko/notifications/messages/messaging-controller.dart';
+import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 class MapTile extends StatelessWidget {
   final bool isMe;
@@ -49,24 +48,21 @@ class MapTile extends StatelessWidget {
 
       return Container(
         key: Key(index.toString()),
-        margin: const EdgeInsets.symmetric(vertical: 10),
+        margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisAlignment:
               isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
           children: [
-            if (!isMe &&
-                userId?.profilePhoto != null &&
-                userId!.profilePhoto!.isNotEmpty)
-              showProfileImage(userId.profilePhoto),
+            if (!isMe) showProfileImage(userId!.profilePhoto),
             const SizedBox(width: 10),
             InkWell(
               onTap: () {
                 if (message.latlng != null) {
-                  PersistentNavBarNavigator.pushNewScreen(
-                    context,
-                    screen: MapViewScreen(myLocation: message.latlng!),
-                  );
+                  Navigator.of(context).push(MaterialPageRoute(
+                    builder: (context) =>
+                        MapViewScreen(myLocation: message.latlng!),
+                  ));
                 }
               },
               child: Container(
@@ -124,10 +120,7 @@ class MapTile extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 10),
-            if (isMe &&
-                userId?.profilePhoto != null &&
-                userId!.profilePhoto!.isNotEmpty)
-              showProfileImage(userId.profilePhoto),
+            if (isMe) showProfileImage(userId!.profilePhoto),
           ],
         ),
       );

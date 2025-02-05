@@ -26,11 +26,11 @@ class ProfileShow extends StatelessWidget {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
         child: AuthController().isVerifiedPhotographer == true
-            ? photographerProfile()
-            : userProfile());
+            ? photographerProfile(context)
+            : userProfile(context));
   }
 
-  Widget photographerProfile() {
+  Widget photographerProfile(context) {
     return Obx(() => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -48,7 +48,6 @@ class ProfileShow extends StatelessWidget {
                     ),
                   )
                 : const SizedBox.shrink(),
-
             profileController.isLoading.value == true
                 ? Container(
                     height: 200,
@@ -67,20 +66,13 @@ class ProfileShow extends StatelessWidget {
                                   AlignmentConstants.borderRadius),
                               image: DecorationImage(
                                 image: CachedNetworkImageProvider(
-                                  profileController.profile.value.coverImage ==
-                                          ""
-                                      ? 'https://via.placeholder.com/150'
-                                      : profileController
-                                          .profile.value.coverImage!,
+                                  profileController.profile.value.coverImage!,
                                 ),
                                 fit: BoxFit.cover,
                               ),
                             ),
                           ),
-
-            //row  with profile picture and name
             const SizedBox(height: 30),
-
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               profileWidget(
                 rating: profileController.photographerProfile.value.totalRating!
@@ -105,6 +97,7 @@ class ProfileShow extends StatelessWidget {
                   profileController
                           .photographerProfile.value.bookingItems!.isNotEmpty
                       ? PackagesSlider(
+                          chatId: 0,
                           photographerFullProfile:
                               profileController.photographerProfile.value)
                       : const Column(
@@ -132,78 +125,82 @@ class ProfileShow extends StatelessWidget {
                   )
                 ],
               )
-            ])
+            ]),
+            AlignmentConstants().bottomPaddingConst(context)
           ],
         ));
   }
 
-  Widget userProfile() {
+  Widget userProfile(context) {
     ProfileController profileController = Get.find();
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.start,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const SizedBox(
-          height: 20,
-        ),
-        profileController.error.value != ""
-            ? Container(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: InfoWidget(
-                  content: profileController.error.value,
-                  type: profileController.isError.value == true
-                      ? AppString.error
-                      : AppString.success,
-                ),
-              )
-            : const SizedBox.shrink(),
-        Center(
-          child: Container(
-            height: 200,
-            padding: const EdgeInsets.only(top: 20, bottom: 20),
-            decoration: BoxDecoration(
-              borderRadius:
-                  BorderRadius.circular(AlignmentConstants.borderRadius),
+    return Obx(() => Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(
+              height: 10,
             ),
-            child: profileController.profile.value.coverImage == "" ||
-                    profileController.profile.value.coverImage == null
-                ? defaultCoverImage(height: 200)
-                : ClipRRect(
-                    borderRadius:
-                        BorderRadius.circular(AlignmentConstants.borderRadius),
-                    child: FadeInImage.memoryNetwork(
-                      placeholder: kTransparentImage,
-                      image: profileController.profile.value.coverImage == ""
-                          ? 'https://via.placeholder.com/150'
-                          : profileController.profile.value.coverImage!,
-                      width: double.infinity,
-                      fit: BoxFit.cover,
+            profileController.error.value != ""
+                ? Container(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: InfoWidget(
+                      content: profileController.error.value,
+                      type: profileController.isError.value == true
+                          ? AppString.error
+                          : AppString.success,
                     ),
-                  ),
-          ),
-        ),
-        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          profileWidget(
-            rating: profileController
-                .photographerProfile.value.totalRatingAsUser!
-                .toStringAsFixed(1),
-            totalReviews:
-                profileController.photographerProfile.value.totalReviewsAsUser,
-            location: profileController.profile.value.homeLocation,
-            imageUrl: profileController.profile.value.profileImage,
-            name:
-                '${profileController.profile.value.firstName} ${profileController.profile.value.lastName}',
-          ),
-          ProfileWidgets.about(profileController.profile.value.about),
-          ReviewSectionWidget(
-            photographerProfile: profileController.photographerProfile.value,
-          ),
-          const SizedBox(
-            height: 20,
-          ),
-        ]),
-      ],
-    );
+                  )
+                : const SizedBox.shrink(),
+            Center(
+              child: Container(
+                height: 230,
+                padding: const EdgeInsets.only(top: 10, bottom: 20),
+                decoration: BoxDecoration(
+                  borderRadius:
+                      BorderRadius.circular(AlignmentConstants.borderRadius),
+                ),
+                child: profileController.profile.value.coverImage == "" ||
+                        profileController.profile.value.coverImage == null
+                    ? defaultCoverImage(height: 200)
+                    : ClipRRect(
+                        borderRadius: BorderRadius.circular(
+                            AlignmentConstants.borderRadius),
+                        child: FadeInImage.memoryNetwork(
+                          placeholder: kTransparentImage,
+                          image:
+                              profileController.profile.value.coverImage == ""
+                                  ? 'https://via.placeholder.com/150'
+                                  : profileController.profile.value.coverImage!,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+              ),
+            ),
+            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              profileWidget(
+                rating: profileController
+                    .photographerProfile.value.totalRatingAsUser!
+                    .toStringAsFixed(1),
+                totalReviews: profileController
+                    .photographerProfile.value.totalReviewsAsUser,
+                location: profileController.profile.value.homeLocation,
+                imageUrl: profileController.profile.value.profileImage,
+                name:
+                    '${profileController.profile.value.firstName} ${profileController.profile.value.lastName}',
+              ),
+              ProfileWidgets.about(profileController.profile.value.about),
+              ReviewSectionWidget(
+                photographerProfile:
+                    profileController.photographerProfile.value,
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              AlignmentConstants().bottomPaddingConst(context)
+            ]),
+          ],
+        ));
   }
 
   Widget profileWidget(

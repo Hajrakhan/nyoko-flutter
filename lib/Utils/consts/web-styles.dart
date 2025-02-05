@@ -14,7 +14,7 @@ class WebStyles {
       );
   static TextStyle h2SemiBold(
           {Color color = ColorConsts.kHeadingsAndLogosColor,
-          double? letterspacing=0.0}) =>
+          double? letterspacing = 0.0}) =>
       TextStyle(
           color: color,
           letterSpacing: letterspacing,
@@ -140,11 +140,12 @@ class WebStyles {
         color: color,
       );
 
-  static TextStyle h7bold() => const TextStyle(
+  static TextStyle h7bold({Color color = ColorConsts.kHeadingsAndLogosColor}) =>
+      TextStyle(
         fontSize: 15,
         fontFamily: kFontFamily,
         fontWeight: FontWeight.w600,
-        color: ColorConsts.kHeadingsAndLogosColor,
+        color: color,
       );
 
   static TextStyle h8SemiBold(Color color, {double letterspacing = 0.0}) =>

@@ -10,7 +10,8 @@ class MessageText {
   static String emailNotFound = 'Email address not found';
   static String usernameAlreadyExist = 'Username already exists';
   static String unableToSignIn = 'Invalid verification code';
-  static String otpVerificationFailed = 'OTP verification failed';
+  static String otpVerificationFailed =
+      'OTP verification failed. Please try again later.';
   static String loginFailed = 'Login failed';
   static String emptyOtp = 'Please enter OTP sent to your email address';
   static String otpSent = 'OTP sent';
@@ -23,4 +24,12 @@ class MessageText {
   static String emailUpdatedSuccessfully = 'Email updated successfully';
   static String emailNotUpdated = 'Error updating email';
   static String emailDoNotMatch = 'Please add same email adress in both fields';
+
+  static String requestSent = 'Booking Request Sent';
+  static String requestSentMessage1 =
+      'Your booking request has been sent successfully. We will notify you once the photgrapher responds to your request.';
+  static String requestSentMessage2 =
+      'Your request will be automatically rejected if no response is received from the photographer within 24 hours.';
+
+  static String requestSentButton = 'Go to Photoshoots';
 }

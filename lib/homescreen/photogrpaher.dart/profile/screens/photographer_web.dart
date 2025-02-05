@@ -11,28 +11,24 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
-import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
-import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/bookings/create-booking/screens/create-booking-web.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/rating-widget.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/template.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/messages/messages-web.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/review-section-web.dart';
 import 'package:nyoko/homescreen/widgets/package_slider_web.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/about-section.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
@@ -44,18 +40,17 @@ import 'package:transparent_image/transparent_image.dart';
 
 import '../../../../../Utils/consts/color_consts.dart';
 
-class PhotographerProfileWeb extends StatelessWidget {
+class PhotographerScreenWeb extends StatelessWidget {
   final int id;
-  bool? fromChat;
+  int? chatId;
   final TextEditingController _detailsController = TextEditingController();
   PhotographerController profileController = Get.put(PhotographerController());
   final yourScrollController = ScrollController();
+  int? bookingId;
 
-  PhotographerProfileWeb({
-    Key? key,
-    required this.fromChat,
-    required this.id,
-  }) : super(key: key);
+  PhotographerScreenWeb(
+      {Key? key, required this.chatId, this.bookingId, required this.id})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -63,202 +58,232 @@ class PhotographerProfileWeb extends StatelessWidget {
     double width2 = MediaQuery.of(context).size.width * 0.38;
 
     return Scaffold(
-        resizeToAvoidBottomInset: false,
-        extendBodyBehindAppBar: true,
-        extendBody: true,
-        body: LayoutBuilder(builder: (context, constraints) {
-          if (constraints.maxWidth > 600) {
-            return Scaffold(
-              appBar: MyAppBar(),
-              body: FutureBuilder(
-                  future: profileController.getPhotographerProfileById(id),
-                  builder: (context, snapshot) {
-                    if (snapshot.connectionState == ConnectionState.waiting) {
-                      return Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal:
-                              AlignmentConstants.getHorizontalPaddingWeb(
+      resizeToAvoidBottomInset: false,
+      extendBodyBehindAppBar: true,
+      extendBody: true,
+      appBar: MyAppBar(),
+      body: FutureBuilder(
+          future: profileController.getPhotographerProfileById(id),
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal:
+                      AlignmentConstants.getHorizontalPaddingWeb(context),
+                ),
+                child: shimmerLoading(width1, width2, context),
+              );
+            } else {
+              return Obx(() {
+                if (profileController.loading.value == true) {
+                  return Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal:
+                          AlignmentConstants.getHorizontalPaddingWeb(context),
+                    ),
+                    child: shimmerLoading(width1, width2, context),
+                  );
+                } else if (profileController.photographerProfile.value.id ==
+                    null) {
+                  return Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal:
+                          AlignmentConstants.getHorizontalPaddingWeb(context),
+                    ),
+                    child: SizedBox(
+                      width: MediaQuery.of(context).size.width * 0.8,
+                      height: MediaQuery.of(context).size.height * 0.9,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          const SizedBox(
+                            height: 0,
+                          ),
+                          Text("User Not Found",
+                              style: AppStyles.bodySemiBold(
+                                color: ColorConsts.kHeadingsAndLogosColor,
+                              )),
+                          const SizedBox(
+                            height: 10,
+                          ),
+                          Text(
+                              "This user’s account may have been deleted or disabled. Please contact support for further queries.",
+                              textAlign: TextAlign.center,
+                              style: AppStyles.smallBody(
+                                  ColorConsts.kBodyTextColor)),
+                        ],
+                      ),
+                    ),
+                  );
+                } else {
+                  return RawScrollbar(
+                      thumbColor: ColorConsts.kCardsColor,
+                      radius: Radius.circular(20),
+                      thumbVisibility: true,
+                      controller: yourScrollController,
+                      thickness: 10,
+                      trackVisibility: true,
+                      child: SingleChildScrollView(
+                        controller: yourScrollController,
+                        child: Padding(
+                            padding: EdgeInsets.only(
+                              top: 80,
+                              left: AlignmentConstants.getHorizontalPaddingWeb(
                                   context),
-                        ),
-                        child: shimmerLoading(width1, width2, context),
-                      );
-                    }
-                    return Obx(() => profileController.loading.value == true
-                        ? Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal:
-                                  AlignmentConstants.getHorizontalPaddingWeb(
-                                      context),
+                              right: AlignmentConstants.getHorizontalPaddingWeb(
+                                  context),
                             ),
-                            child: shimmerLoading(width1, width2, context),
-                          )
-                        : RawScrollbar(
-                            thumbColor: ColorConsts.kCardsColor,
-                            radius: Radius.circular(20),
-                            thumbVisibility: true,
-                            controller: yourScrollController,
-                            thickness: 10,
-                            trackVisibility: true,
-                            child: SingleChildScrollView(
-                              controller: yourScrollController,
-                              child: Padding(
-                                  padding: EdgeInsets.only(
-                                    top: 80,
-                                    left: AlignmentConstants
-                                        .getHorizontalPaddingWeb(context),
-                                    right: AlignmentConstants
-                                        .getHorizontalPaddingWeb(context),
-                                  ),
-                                  child: profileController.photographerProfile
-                                              .value.dataVerified ==
-                                          false
-                                      ? userProfile(context)
-                                      : Row(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Container(
-                                              width: width1,
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  profileDetailSection(context),
-                                                  if (profileController.about !=
-                                                          null &&
-                                                      profileController.about !=
-                                                          "")
-                                                    Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        ProfileHeading.web(
-                                                            "About"),
-                                                        Padding(
-                                                          padding:
-                                                              const EdgeInsets
-                                                                  .only(
-                                                            bottom: 20,
-                                                          ),
-                                                          child: Text(
-                                                            profileController
-                                                                    .about ??
-                                                                "",
-                                                            style:
-                                                                WebStyles.h7(),
-                                                          ),
+                            child: profileController.photographerProfile.value
+                                        .dataVerified ==
+                                    null
+                                ? userProfile(context)
+                                : profileController.photographerProfile.value
+                                            .dataVerified ==
+                                        false
+                                    ? userProfile(context)
+                                    : Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Container(
+                                            width: width1,
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                profileDetailSection(context),
+                                                if (profileController.about !=
+                                                        null &&
+                                                    profileController.about !=
+                                                        "")
+                                                  Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      ProfileHeading.web(
+                                                          "About"),
+                                                      Padding(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .only(
+                                                          bottom: 20,
                                                         ),
-                                                      ],
-                                                    ),
-                                                  if (profileController
-                                                      .photographerProfile
-                                                      .value
-                                                      .bookingItems!
-                                                      .isNotEmpty)
-                                                    Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        requestABooking(
-                                                            profileController
-                                                                .photographerProfile
-                                                                .value,
-                                                            context),
-                                                        ProfileHeading.web(
-                                                            "Packages"),
-                                                        profileController
-                                                                .photographerProfile
-                                                                .value
-                                                                .bookingItems!
-                                                                .isNotEmpty
-                                                            ? PackagesSliderWeb(
-                                                                isWeb: true,
-                                                                width1: width1,
-                                                                photographerFullProfile:
-                                                                    profileController
-                                                                        .photographerProfile
-                                                                        .value,
-                                                              )
-                                                            : const Center(
-                                                                child: Text(
-                                                                  'This photographer has no packages',
-                                                                  style:
-                                                                      TextStyle(
-                                                                    fontSize:
-                                                                        15,
-                                                                    color: ColorConsts
-                                                                        .kBodyTextColor,
-                                                                    fontFamily:
-                                                                        kFontFamily,
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .w600,
-                                                                  ),
+                                                        child: Text(
+                                                          profileController
+                                                                  .about ??
+                                                              "",
+                                                          style: WebStyles.h7(),
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                if (profileController
+                                                    .photographerProfile
+                                                    .value
+                                                    .bookingItems!
+                                                    .isNotEmpty)
+                                                  Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      requestABooking(
+                                                          profileController
+                                                              .photographerProfile
+                                                              .value,
+                                                          context),
+                                                      ProfileHeading.web(
+                                                          "Packages"),
+                                                      profileController
+                                                              .photographerProfile
+                                                              .value
+                                                              .bookingItems!
+                                                              .isNotEmpty
+                                                          ? PackagesSliderWeb(
+                                                              chatId: chatId!,
+                                                              isWeb: true,
+                                                              width1: width1,
+                                                              bookingId:
+                                                                  bookingId,
+                                                              photographerFullProfile:
+                                                                  profileController
+                                                                      .photographerProfile
+                                                                      .value,
+                                                            )
+                                                          : const Center(
+                                                              child: Text(
+                                                                'This photographer has no packages',
+                                                                style:
+                                                                    TextStyle(
+                                                                  fontSize: 15,
+                                                                  color: ColorConsts
+                                                                      .kBodyTextColor,
+                                                                  fontFamily:
+                                                                      kFontFamily,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
                                                                 ),
                                                               ),
-                                                      ],
-                                                    ),
-                                                  Container(
-                                                      width:
-                                                          MediaQuery.of(context)
-                                                                  .size
-                                                                  .width *
-                                                              0.4,
-                                                      child:
-                                                          ReviewSectionWeb()),
-                                                ],
-                                              ),
-                                            ),
-                                            SizedBox(
-                                              width: AlignmentConstants
-                                                  .getHorizontalPaddingWeb(
-                                                      context),
-                                            ),
-                                            Container(
-                                              width: width2,
-                                              child: Column(
-                                                children: [
-                                                  profileController
-                                                              .coverPhoto ==
-                                                          null
-                                                      ? SizedBox()
-                                                      : Container(
-                                                          width: width2,
-                                                          height: MediaQuery.of(
-                                                                      context)
-                                                                  .size
-                                                                  .height *
-                                                              0.6,
-                                                          child: ClipRRect(
-                                                            child:
-                                                                CachedNetworkImage(
-                                                              imageUrl:
-                                                                  profileController
-                                                                      .coverPhoto!,
-                                                              fit: BoxFit.cover,
                                                             ),
+                                                    ],
+                                                  ),
+                                                Container(
+                                                    width:
+                                                        MediaQuery.of(context)
+                                                                .size
+                                                                .width *
+                                                            0.4,
+                                                    child: ReviewSectionWeb()),
+                                              ],
+                                            ),
+                                          ),
+                                          SizedBox(
+                                            width: AlignmentConstants
+                                                .getHorizontalPaddingWeb(
+                                                    context),
+                                          ),
+                                          Container(
+                                            width: width2,
+                                            child: Column(
+                                              children: [
+                                                profileController.coverPhoto ==
+                                                        null
+                                                    ? SizedBox()
+                                                    : Container(
+                                                        width: width2,
+                                                        height: MediaQuery.of(
+                                                                    context)
+                                                                .size
+                                                                .height *
+                                                            0.6,
+                                                        child: ClipRRect(
+                                                          child:
+                                                              CachedNetworkImage(
+                                                            imageUrl:
+                                                                profileController
+                                                                    .coverPhoto!,
+                                                            fit: BoxFit.cover,
                                                           ),
                                                         ),
-                                                  const SizedBox(height: 15),
-                                                  itemGrid(width2),
-                                                ],
-                                              ),
+                                                      ),
+                                                const SizedBox(height: 15),
+                                                itemGrid(width2),
+                                              ],
                                             ),
-                                          ],
-                                        )),
-                            ),
-                          ));
-                  }),
-            );
-          } else {
-            // Use a narrower layout for smaller screens
-            return BottomBarNew();
-          }
-        }));
+                                          ),
+                                        ],
+                                      )),
+                      ));
+                }
+              });
+            }
+          }),
+    );
   }
 
   Widget profileDetailSection(context) {
@@ -320,7 +345,8 @@ class PhotographerProfileWeb extends StatelessWidget {
             )
           ],
         ),
-        if (!profileController.isMe(id))
+        if (!profileController.isMe(id) &&
+            Get.find<AuthController>().isLoggedIn.value)
           popupButton(profileController.photographerProfile.value, context)
       ],
     );
@@ -665,16 +691,14 @@ class PhotographerProfileWeb extends StatelessWidget {
                         if (value == 201) {
                           HomeController homeController = Get.find();
                           Navigator.of(context).pop();
-                          homeController.pagingController1.value.refresh();
                           showSnackBar(
                               "The user has been blocked", true, context);
                           if (AuthController().isVerifiedPhotographer) {
                             GoRouter.of(context)
-                                .replace('/${AppRoutes.dashbaordScreenWeb}');
+                                .replace('/${AppRoutes.dashbaordScreen}');
                           } else {
                             GoRouter.of(context)
-                                .replace('/${AppRoutes.homeScreenWeb}');
-                            homeController.pagingController1.value.refresh();
+                                .replace('/${AppRoutes.homeScreen}');
                           }
                         } else {
                           Navigator.of(context).pop();
@@ -781,8 +805,6 @@ class PhotographerProfileWeb extends StatelessWidget {
                                 if (value == 201) {
                                   HomeController homeController = Get.find();
 
-                                  homeController.pagingController1.value
-                                      .refresh();
                                   Navigator.of(context).pop();
 
                                   _showReportSuccessBottomSheet(
@@ -793,10 +815,10 @@ class PhotographerProfileWeb extends StatelessWidget {
 
                                   if (AuthController().isVerifiedPhotographer) {
                                     GoRouter.of(context).replace(
-                                        '/${AppRoutes.dashbaordScreenWeb}');
+                                        '/${AppRoutes.dashbaordScreen}');
                                   } else {
                                     GoRouter.of(context)
-                                        .replace('/${AppRoutes.homeScreenWeb}');
+                                        .replace('/${AppRoutes.homeScreen}');
                                   }
                                 } else {
                                   Navigator.of(context).pop();
@@ -974,26 +996,65 @@ class PhotographerProfileWeb extends StatelessWidget {
                       //     name: 'RequestBooking',
                       //     parameters: {'photographerId': snapshot.id ?? 0});
 
-                      CreateBookingController createBookingControlelr =
-                          Get.put(CreateBookingController());
+                      final currentPath = GoRouter.of(context)
+                          .routerDelegate
+                          .currentConfiguration
+                          .fullPath
+                          .replaceFirst(':photographerId',
+                              encodeBookingId(snapshot.id.toString()));
+                      if (Get.find<AuthController>().isLoggedIn.value) {
+                        // FirebaseAnalytics.instance.logEvent(
+                        //     name: 'RequestBooking',
+                        //     parameters: {'photographerId': snapshot.id ?? 0});
+                        Get.delete<CreateBookingController>();
+                        CreateBookingController createBookingControlelr =
+                            Get.put(CreateBookingController());
+                        createBookingControlelr.reset();
 
-                      createBookingControlelr.reset();
+                        GoRouter.of(context).go(
+                            '$currentPath/${AppRoutes.createBooking}',
+                            extra: {"photographerprofile": snapshot});
+                      } else {
+                        Get.find<AuthController>().Uid = snapshot.id;
 
-                      CreateBookingWidgets()
-                          .CreateBooking(context: context, profile: snapshot);
+                        GoRouter.of(context).go(
+                            '$currentPath/${AppRoutes.createBooking}',
+                            extra: {"photographerprofile": snapshot});
+                      }
                     },
                   ),
                 ),
                 const SizedBox(height: 20),
                 InkWell(
                   onTap: () {
-                    // EasyLoading.showToast('Creating Chat...')
-                    ChatControllerGetx chatControllerGetx = Get.find();
-                    chatControllerGetx.createChat(id, 0).then((value) => {
-                          EasyLoading.dismiss(),
-                          GoRouter.of(context).push(
-                              '/Messages-screen-web/$id/${value.chat!.id}')
-                        });
+                    final currentPath = GoRouter.of(context)
+                        .routerDelegate
+                        .currentConfiguration
+                        .fullPath
+                        .replaceFirst(':photographerId',
+                            encodeBookingId(snapshot.id.toString()));
+                    final route = "$currentPath/${AppRoutes.sendamessage}";
+                    if (Get.find<AuthController>().isLoggedIn.value) {
+                      // EasyLoading.showToast('Creating Chat...')
+                      ChatControllerGetx chatControllerGetx = Get.find();
+                      chatControllerGetx.createChat(id, 0).then((value) => {
+                            EasyLoading.dismiss(),
+                            GoRouter.of(context).go(
+                                '$route/${encodeBookingId(value.chat!.id.toString())}',
+                                extra: {
+                                  "name":
+                                      ' ${snapshot.firstName} ${snapshot.lastName}',
+                                  "avatar": snapshot.profilePhoto
+                                })
+                          });
+                    } else {
+                      Get.find<AuthController>().redirectAfterLogin = route;
+                      Get.find<AuthController>().Uid = snapshot.id;
+
+                      GoRouter.of(context).go(
+                        '/${AppRoutes.loginScreen}',
+                      );
+                    }
                   },
                   child: RichText(
                     text: TextSpan(

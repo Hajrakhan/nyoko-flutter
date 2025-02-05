@@ -257,3 +257,27 @@ class BookingItemBookingModel {
         "cover_image": coverImage,
       };
 }
+
+class BookingModelCodec extends Codec<Map<String, BookingModel>, String> {
+  @override
+  Converter<String, Map<String, BookingModel>> get decoder => _Decoder();
+
+  @override
+  Converter<Map<String, BookingModel>, String> get encoder => _Encoder();
+}
+
+class _Decoder extends Converter<String, Map<String, BookingModel>> {
+  @override
+  Map<String, BookingModel> convert(String input) {
+    final Map<String, dynamic> json = jsonDecode(input);
+    return json.map((key, value) => MapEntry(key, BookingModel.fromMap(value)));
+  }
+}
+
+class _Encoder extends Converter<Map<String, BookingModel>, String> {
+  @override
+  String convert(Map<String, BookingModel> input) {
+    final json = input.map((key, value) => MapEntry(key, value.toMap()));
+    return jsonEncode(json);
+  }
+}

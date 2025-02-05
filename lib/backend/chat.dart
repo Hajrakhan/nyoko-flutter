@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:http/src/response.dart';
 import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/models/chat_model.dart';
+import 'package:nyoko/models/unread_messages_model.dart';
 import 'package:web_socket_channel/io.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
@@ -41,7 +42,28 @@ class ChatController {
     }
   }
 
-  Future<Message> sendFileByWeb(Uint8List file, int chatId, bool isFile) async {
+  static Future<UnreadNotifications?> getUnreadMessagesCount() async {
+    try {
+      final Response response;
+      response = await ApiWrapper.get(
+        '/notification/unread_chats_and_notifications/',
+        isauthenticated: true,
+      );
+
+      if (response.statusCode == 200) {
+        UnreadNotifications unreadNotifications = UnreadNotifications.fromJson(
+            json.decode(utf8.decode(response.bodyBytes)));
+        return unreadNotifications;
+      } else {
+        null;
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  Future<MessageModel> sendFileByWeb(
+      Uint8List file, int chatId, bool isFile) async {
     try {
       final response;
       if (isFile == true) {
@@ -67,7 +89,7 @@ class ChatController {
       if (response.statusCode == 201) {
         String m = await response.stream.bytesToString();
         Map<String, dynamic> map = json.decode(m);
-        final message = Message.fromJson(map);
+        final message = MessageModel.fromJson(map);
         print(message.toString());
         return message;
       } else {
@@ -84,7 +106,7 @@ class ChatController {
     }
   }
 
-  Future<Message> sendFile(String file, int chatId) async {
+  Future<MessageModel> sendFile(String file, int chatId) async {
     try {
       final response = await ApiWrapper.becomeaPhotographer('/chat/file/',
           isauthenticated: true, body: {'chat_id': chatId, 'file': file});
@@ -92,7 +114,7 @@ class ChatController {
       if (response.statusCode == 201) {
         String m = await response.stream.bytesToString();
         Map<String, dynamic> map = json.decode(m);
-        final message = Message.fromJson(map);
+        final message = MessageModel.fromJson(map);
         return message;
       } else {
         String? m = await response.stream.bytesToString();
@@ -129,13 +151,13 @@ class ChatController {
     }
   }
 
-  Future<Message> sendMessage(Map message) async {
+  Future<MessageModel> sendMessage(Map message) async {
     try {
       final response = await ApiWrapper.post('/chat/message/',
           body: message, isauthenticated: true);
       if (response.statusCode == 201) {
         final data = json.decode(utf8.decode(response.bodyBytes));
-        final message = Message.fromJson(data);
+        final message = MessageModel.fromJson(data);
         return message;
       } else {
         throw Exception('Failed to send message');
@@ -181,7 +203,7 @@ class ChatController {
     }
   }
 
-  Future<List<Message>> getPaginatedMessages(
+  Future<List<MessageModel>> getPaginatedMessages(
       int chatId, int take, int skip) async {
     try {
       final response = await ApiWrapper.get(
@@ -189,10 +211,10 @@ class ChatController {
           isauthenticated: true);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
-        List<Message> messages = [];
+        List<MessageModel> messages = [];
         for (var i = 0; i < data.length; i++) {
           try {
-            Message message = Message.fromJson(data[i]);
+            MessageModel message = MessageModel.fromJson(data[i]);
             messages.add(message);
           } catch (e) {
             //skip the message

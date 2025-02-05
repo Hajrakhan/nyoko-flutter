@@ -160,7 +160,7 @@ Widget blockedUsersWidget(context, isWeb) {
                         )
                     ],
                   ),
-        const SizedBox(height: 20),
+        AlignmentConstants().bottomPaddingConst(context)
       ],
     ),
   );

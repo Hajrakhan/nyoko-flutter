@@ -1,390 +1,262 @@
-import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/dashboard/dashboard-controller.dart';
-import 'package:nyoko/dashboard/screens/dashboard.dart';
-import 'package:nyoko/homescreen/controller/home_controller.dart';
-import 'package:nyoko/homescreen/screens/home_screen.dart';
-import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/controller/notification_controller.dart';
-import 'package:nyoko/notifications/screens/chats_screen.dart';
-import 'package:nyoko/notifications/screens/notification_screen.dart';
-import 'package:nyoko/notifications/screens/notification_screen_photographer.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
-import 'package:nyoko/bookings/calender/calander.dart';
-import 'package:nyoko/bookings/view-bookings/screens/bookings_screen.dart';
-import 'package:nyoko/settings/screens/settings-screen.dart';
-import 'package:nyoko/splash/auth_controller.dart';
 
 class BottombarController extends GetxController {
   RxInt selectedIndex = 0.obs;
-  PersistentTabController controller = PersistentTabController(initialIndex: 0);
-  DashboardController dashboardController = Get.find();
-  FirebaseAnalytics instance = FirebaseAnalytics.instance;
-  PhotoshootController photoshootController = Get.find();
-  NotificationController notificationController = Get.find();
-  ChatControllerGetx chatController = Get.find();
-  HomeController homeController = Get.find();
-
-  oninit() {}
-
-  get notificationOnOtherSide =>
-      notificationController.haveNewNotificationsOnOtherSide == null
-          ? false
-          : true;
 
   onUpdated(int index) {
-    if (AuthController().isVerifiedPhotographer) {
-      if (index == 0) {
-        photoshootController.getBookingsBe();
-        dashboardController.getDashboardData();
-      } else if (index == 1 || index == 2) {
-        photoshootController.getBookingsBe();
-      } else if (index == 3) {
-        chatController.pagingController.value.refresh();
-        notificationController.getNotifications();
-        notificationController.notificationsList.refresh();
-      }
-    } else {
-      if (index == 0) {
-        homeController.pagingController1.value.refresh();
-      } else if (index == 1) {
-        photoshootController.getBookingsBe();
-      } else if (index == 2) {
-        chatController.pagingController.value.refresh();
-      } else if (index == 3) {
-        notificationController.getNotifications();
-        notificationController.notificationsList.refresh();
-      }
-    }
-
-    controller.index = index;
     selectedIndex.value = index;
-  }
-
-  _screenName(int index) {
-    if (AuthController().isVerifiedPhotographer) {
-      switch (index) {
-        case 0:
-          return 'Dashboard';
-        case 1:
-          return 'Bookings';
-        case 2:
-          return 'Calender';
-        case 3:
-          return 'Notifications';
-        case 4:
-          return 'Profile';
-        default:
-          return 'Dashboard';
-      }
-    } else {
-      switch (index) {
-        case 0:
-          return 'Home';
-        case 1:
-          return 'Bookings';
-        case 2:
-          return 'Inbox';
-        case 3:
-          return 'Notifications';
-        case 4:
-          return 'Profile';
-        default:
-          return 'Home';
-      }
-    }
-  }
-
-  onreset() {
-    controller.index = 0;
-    selectedIndex.value = 0;
   }
 }
 
-class BottomBarNew extends StatelessWidget {
+class LayoutScaffold1 extends StatelessWidget {
+  LayoutScaffold1(
+      {super.key,
+      this.selectedIndex = 0,
+      required this.location,
+      required this.child});
+  String location;
+  final Widget child;
+  bool? isPhotographer;
   int? selectedIndex;
-  BottomBarNew({super.key, this.selectedIndex});
-  BottombarController bottombarController = Get.find();
 
-  List<Widget> _buildScreens() {
-    if (AuthController().isVerifiedPhotographer) {
-      return [
-        DashboardScreen(),
-        PhotoshootScreen(),
-        const CalenderScreen(),
-        NotificationsScreenPhotographer(),
-        SettingScreen(
-          isPhotographer: AuthController().isVerifiedPhotographer,
-        ),
-      ];
-    } else {
-      return [
-        HomeScreenApp(),
-        PhotoshootScreen(),
-        ChatsScreen(),
-        NotificationsScreenUser(),
-        SettingScreen(
-          isPhotographer: AuthController().isVerifiedPhotographer,
-        ),
-      ];
-    }
-  }
+  BottombarController bottombarController = Get.put(BottombarController());
 
-  List<PersistentBottomNavBarItem> _navBarsItems(bool notificationOnOtherSide) {
-    if (AuthController().isVerifiedPhotographer) {
-      return [
-        customNavBarItem(AppIcons.dashboardIcon, "Home", 0, false),
-        customNavBarItem(AppIcons.photoshootIcon, "Bookings", 1, false),
-        customNavBarItem(AppIcons.calenderIconpng, "Calender", 2, false),
-        customNavBarInboxPhotographer(3),
-        customNavBarItem(AppIcons.profileIconpng, "Profile", 4,
-            notificationOnOtherSide == true ? true : false),
-      ];
+  Color unselectedColor = ColorConsts.otherGrey;
+  Color selectedColor = ColorConsts.kHeadingsAndLogosColor;
+
+  void _goOtherTab(BuildContext context, int index) {
+    GoRouter router = GoRouter.of(context);
+    String location = getItem()[index].initialLocation;
+
+    if (index == bottombarController.selectedIndex.value) {
+      router.go('$location?refresh=${DateTime.now().millisecondsSinceEpoch}');
     } else {
-      return [
-        customNavBarItem(AppIcons.homeIcon, "Home", 0, false),
-        customNavBarItem(AppIcons.photoshootIcon, "Bookings", 1, false),
-        customNavBarInbox(2),
-        customNavBarNotification(3),
-        customNavBarItem(AppIcons.profileIconpng, "Profile", 4,
-            notificationOnOtherSide == true ? true : false),
-      ];
+      bottombarController.selectedIndex.value = index;
+      router.go(location);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() => Scaffold(
-          resizeToAvoidBottomInset: false,
-          restorationId: 'bottombarnew',
-          body: SafeArea(
-            child: PersistentTabView(
-              context,
-              controller: bottombarController.controller,
-              padding: EdgeInsets.zero,
+    double size = MediaQuery.of(context).size.width;
+    if (Get.find<AuthController>().isLoggedIn.value == true) {
+      ChatControllerGetx chatController = Get.find();
 
-              margin: const EdgeInsets.all(0),
-              bottomScreenMargin: 70,
-              onItemSelected: (index) => bottombarController.onUpdated(index),
-
-              screens: _buildScreens(),
-              items: _navBarsItems(bottombarController.notificationOnOtherSide),
-              confineToSafeArea: true,
-              backgroundColor: ColorConsts.kBackgroundColor.withOpacity(0.7),
-              handleAndroidBackButtonPress: true,
-              resizeToAvoidBottomInset: false,
-              hideNavigationBarWhenKeyboardAppears: true,
-              stateManagement: true,
-              isVisible: isKeyboardOpen(context) ? false : true,
-              popBehaviorOnSelectedNavBarItemPress: PopBehavior.all,
-
-              decoration: const NavBarDecoration(
-                colorBehindNavBar: ColorConsts.kBackgroundColor,
-                border: Border(
-                  top: BorderSide(
-                    color: ColorConsts.kCardsColor,
-                    width: 0.8,
-                  ),
-                ),
-              ), //if keyboard is open if open set margin to 0 else set margin to 50
-              popAllScreensOnTapAnyTabs: true,
-              // popAllScreensOnTapOfSelectedTab: true,
-              // popActionScreens: PopActionScreensType.all,
-
-              animationSettings: const NavBarAnimationSettings(
-                navBarItemAnimation: ItemAnimationSettings(
-                  // Navigation Bar's items animation properties.
-                  duration: Duration(milliseconds: 200),
-                  curve: Curves.ease,
-                ),
-                screenTransitionAnimation: ScreenTransitionAnimationSettings(
-                  // Screen transition animation on change of selected tab.
-                  animateTabTransition: true,
-                  duration: Duration(milliseconds: 200),
-                  screenTransitionAnimationType:
-                      ScreenTransitionAnimationType.fadeIn,
-                ),
-              ),
-              navBarHeight: 70,
-              navBarStyle: NavBarStyle.style3,
-            ),
-          ),
-        ));
+      chatController.getUnreadMessagesCount();
+    }
+    return Scaffold(
+        resizeToAvoidBottomInset: false,
+        extendBodyBehindAppBar: true,
+        extendBody: true,
+        bottomNavigationBar: size < 600
+            ? Obx(() {
+                isPhotographer = AuthController().isVerifiedPhotographer;
+                return BottomNavigationBar(
+                    selectedLabelStyle: labelStyle(
+                      selectedColor,
+                    ),
+                    unselectedLabelStyle: labelStyle(unselectedColor),
+                    backgroundColor: ColorConsts.kBackgroundColor,
+                    currentIndex: bottombarController.selectedIndex.value,
+                    type: BottomNavigationBarType.fixed,
+                    selectedItemColor: selectedColor,
+                    unselectedItemColor: unselectedColor,
+                    onTap: (int index) {
+                      _goOtherTab(context, index);
+                    },
+                    items: getItem());
+              })
+            : null,
+        body: child);
+    // resizeToAvoidBottomInset: false,
+    // extendBodyBehindAppBar: true,
+    // extendBody: true,
+    // backgroundColor: ColorConsts.kBackgroundColor,
+    // bottomNavigationBar: size < 600
+    //     ? Obx(() {
+    //         isPhotographer = AuthController().isVerifiedPhotographer;
+    //         return BottomNavigationBar(
+    //             selectedLabelStyle: labelStyle(
+    //               selectedColor,
+    //             ),
+    //             unselectedLabelStyle: labelStyle(unselectedColor),
+    //             backgroundColor: ColorConsts.kBackgroundColor,
+    //             currentIndex: bottombarController.selectedIndex.value,
+    //             type: BottomNavigationBarType.fixed,
+    //             selectedItemColor: selectedColor,
+    //             unselectedItemColor: unselectedColor,
+    //             onTap: (int index) {
+    //               _goOtherTab(context, index);
+    //             },
+    //             items: getItem());
+    //       })
+    //     : null,
+    // body: child,
+    // );
   }
 
-  PersistentBottomNavBarItem customNavBarItem(
-          String assetName, String title, indexNo, bool markRed) =>
-      PersistentBottomNavBarItem(
-        contentPadding: 0,
-        icon: Stack(
-          children: [
-            getIcon(
-              assetName,
-              indexNo,
-              title,
-            ),
-            Positioned(
-              top: 0,
-              right: 0,
-              child: markRed
-                  ? Container(
-                      padding: const EdgeInsets.all(1),
-                      decoration: BoxDecoration(
-                        color: Colors.red,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      constraints: const BoxConstraints(
-                        minWidth: 9,
-                        minHeight: 9,
-                      ),
-                    )
-                  : const SizedBox(),
-            )
-          ],
-        ),
-        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
-        inactiveColorPrimary: ColorConsts.otherGrey,
-        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
-        inactiveColorSecondary: ColorConsts.otherGrey,
-      );
-
-  PersistentBottomNavBarItem customNavBarInbox(int index) =>
-      PersistentBottomNavBarItem(
-        contentPadding: 0,
-        icon: Stack(
-          children: [
-            getIcon(
-              AppIcons.chatIcon2,
-              index,
-              "Inbox",
-            ),
-            Obx(() => Positioned(
-                top: 0,
-                right: 0,
-                child: bottombarController.chatController.newMessagesCount > 0
-                    ? Container(
-                        padding: const EdgeInsets.all(1),
-                        decoration: BoxDecoration(
-                          color: Colors.red,
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        constraints: const BoxConstraints(
-                          minWidth: 9,
-                          minHeight: 9,
-                        ),
-                      )
-                    : const SizedBox()))
-          ],
-        ),
-        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
-        inactiveColorPrimary: ColorConsts.otherGrey,
-        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
-        inactiveColorSecondary: ColorConsts.otherGrey,
-      );
-
-  PersistentBottomNavBarItem customNavBarNotification(int index) =>
-      PersistentBottomNavBarItem(
-        contentPadding: 0,
-        icon: Stack(
-          children: [
-            getIcon(
-              AppIcons.notificationsIcon,
-              index,
-              "Notifications",
-            ),
-            Obx(() => Positioned(
-                top: 5,
-                right: 10,
-                child: bottombarController
-                            .notificationController.newNotificationCount >
-                        0
-                    ? Container(
-                        padding: const EdgeInsets.all(1),
-                        decoration: BoxDecoration(
-                          color: Colors.red,
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        constraints: const BoxConstraints(
-                          minWidth: 9,
-                          minHeight: 9,
-                        ),
-                      )
-                    : const SizedBox()))
-          ],
-        ),
-        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
-        inactiveColorPrimary: ColorConsts.otherGrey,
-        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
-        inactiveColorSecondary: ColorConsts.otherGrey,
-      );
-
-  PersistentBottomNavBarItem customNavBarInboxPhotographer(int index) =>
-      PersistentBottomNavBarItem(
-        contentPadding: 0,
-        icon: Stack(
-          children: [
-            getIcon(AppIcons.chatIcon2, index, "Inbox"),
-            Obx(() => Positioned(
-                top: 0,
-                right: 0,
-                child: bottombarController
-                                .notificationController.newNotificationCount >
-                            0 ||
-                        bottombarController.chatController.newMessagesCount > 0
-                    ? Container(
-                        padding: const EdgeInsets.all(1),
-                        decoration: BoxDecoration(
-                          color: Colors.red,
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        constraints: const BoxConstraints(
-                          minWidth: 9,
-                          minHeight: 9,
-                        ),
-                      )
-                    : const SizedBox()))
-          ],
-        ),
-        activeColorPrimary: ColorConsts.kHeadingsAndLogosColor,
-        inactiveColorPrimary: ColorConsts.otherGrey,
-        activeColorSecondary: ColorConsts.kHeadingsAndLogosColor,
-        inactiveColorSecondary: ColorConsts.otherGrey,
-      );
-
-  getIcon(String icon, int index, String title) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Image.asset(
-          icon,
-          fit: BoxFit.contain,
-          color: bottombarController.selectedIndex.value == index
-              ? ColorConsts.kHeadingsAndLogosColor
-              : ColorConsts.otherGrey,
-          colorBlendMode: BlendMode.srcATop,
-        ),
-        const SizedBox(
-          height: 5,
-        ),
-        Text(
-          title,
-          style: TextStyle(
-            color: bottombarController.selectedIndex == index
-                ? ColorConsts.kHeadingsAndLogosColor
-                : ColorConsts.otherGrey,
-            fontSize: 11.5,
-            fontWeight: FontWeight.w500,
-          ),
-        )
-      ],
+  TextStyle labelStyle(Color? color) {
+    return TextStyle(
+      color: color!,
+      fontSize: 11.5,
+      fontWeight: FontWeight.w500,
     );
+  }
+
+  MyCustomBottomNavBarItem customNavBarItem(
+      String assetName, String title, indexNo,
+      {bool anyNew = false, required String initialLocation}) {
+    return MyCustomBottomNavBarItem(
+        initialLocation: initialLocation,
+        icon: Stack(
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 6),
+              child: Image.asset(
+                assetName,
+                fit: BoxFit.contain,
+                color: bottombarController.selectedIndex.value == indexNo
+                    ? selectedColor
+                    : unselectedColor,
+                colorBlendMode: BlendMode.srcATop,
+              ),
+            ),
+            if (anyNew)
+              Positioned(
+                  top: 0,
+                  right: 0,
+                  child: Container(
+                    padding: const EdgeInsets.all(1),
+                    decoration: BoxDecoration(
+                      color: Colors.red,
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    constraints: const BoxConstraints(
+                      minWidth: 9,
+                      minHeight: 9,
+                    ),
+                  ))
+          ],
+        ),
+        label: title);
+  }
+
+  List<MyCustomBottomNavBarItem> getItem() {
+    if (Get.find<AuthController>().isLoggedIn.value == true) {
+      ChatControllerGetx chatController = Get.find();
+
+      return [
+        isPhotographer == true
+            ? customNavBarItem(
+                initialLocation: '/${AppRoutes.dashbaordScreen}',
+                AppIcons.dashboardIcon,
+                "Home",
+                0,
+              )
+            : customNavBarItem(
+                initialLocation: '/${AppRoutes.homeScreen}',
+                AppIcons.homeIcon,
+                "Home",
+                0,
+              ),
+        customNavBarItem(
+          initialLocation: '/${AppRoutes.photoshootsScreen}',
+          AppIcons.photoshootIcon,
+          "Bookings",
+          1,
+        ),
+        isPhotographer == true
+            ? customNavBarItem(
+                initialLocation: '/${AppRoutes.calenderScreen}',
+                AppIcons.calenderIconpng,
+                "Calender",
+                2,
+              )
+            : customNavBarItem(
+                initialLocation: '/${AppRoutes.inboxScreen}',
+                AppIcons.chatIcon2,
+                "Inbox",
+                2,
+                anyNew: chatController.newMessagesCount > 0 ? true : false),
+        isPhotographer == true
+            ? customNavBarItem(
+                initialLocation: '/${AppRoutes.inboxPhotographerApp}',
+                AppIcons.chatIcon2,
+                "Inbox",
+                3,
+                anyNew: chatController.newNotificationCount > 0 ||
+                        chatController.newMessagesCount > 0
+                    ? true
+                    : false)
+            : customNavBarItem(
+                initialLocation: '/${AppRoutes.notificationScreen}',
+                AppIcons.notificationsIcon,
+                "Notifications",
+                3,
+                anyNew: chatController.newNotificationCount > 0 ? true : false),
+        customNavBarItem(
+            initialLocation: '/${AppRoutes.settinScreen}',
+            AppIcons.profileIconpng,
+            "Profile",
+            4,
+            anyNew: chatController.haveNewNotificationsOnOtherSide > 0),
+      ];
+    } else {
+      return [
+        customNavBarItem(
+          initialLocation: '/${AppRoutes.homeScreen}',
+          AppIcons.homeIcon,
+          "Home",
+          0,
+        ),
+        customNavBarItem(
+          initialLocation: '/${AppRoutes.photoshootsScreen}',
+          AppIcons.photoshootIcon,
+          "Bookings",
+          1,
+        ),
+        customNavBarItem(
+            initialLocation: '/${AppRoutes.inboxScreen}',
+            AppIcons.chatIcon2,
+            "Inbox",
+            2,
+            anyNew: false),
+        customNavBarItem(
+            initialLocation: '/${AppRoutes.notificationScreen}',
+            AppIcons.notificationsIcon,
+            "Notifications",
+            3,
+            anyNew: false),
+        customNavBarItem(
+            initialLocation: '/${AppRoutes.settinScreen}',
+            AppIcons.profileIconpng,
+            "Profile",
+            4,
+            anyNew: false),
+      ];
+    }
   }
 }
 
-bool isKeyboardOpen(context) {
-  return MediaQuery.of(context).viewInsets.bottom > 0;
+class MyCustomBottomNavBarItem extends BottomNavigationBarItem {
+  final String initialLocation;
+
+  const MyCustomBottomNavBarItem(
+      {required this.initialLocation,
+      required Widget icon,
+      String? label,
+      tooltip,
+      Widget? activeIcon})
+      : super(
+            icon: icon,
+            label: label,
+            activeIcon: activeIcon ?? icon,
+            tooltip: tooltip);
 }

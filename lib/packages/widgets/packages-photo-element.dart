@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:shimmer/shimmer.dart';
@@ -36,16 +37,20 @@ class _PortfolioElementState extends State<PackagesPortfolioElement> {
       onTap: () => {
         setState(() {
           if (widget.uploadFromGallery) {
-            packagesController.imagesFromGallery.removeAt(widget.index);
+            packagesController.localImagesFromGallery.removeAt(widget.index);
+
             packagesController.localportfolioIds.remove(widget.id);
           } else {
-            if (packagesController.portfolioIds.contains(widget.id)) {
+            if (packagesController.localportfolioIds.contains(widget.id)) {
               packagesController.localportfolioIds.remove(widget.id);
             } else {
-              packagesController.localportfolioIds.add(widget.id);
+              if (packagesController.localportfolioIds.length < 30) {
+                packagesController.localportfolioIds.add(widget.id);
+              } else {
+                showSnackBar(
+                    "You can only select up to 30 images.", false, context);
+              }
             }
-            // portfolioController.portfolio[widget.index].isSelected =
-            // !portfolioController.portfolio[widget.index].isSelected!;
           }
         }),
       },

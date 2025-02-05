@@ -8,7 +8,7 @@ import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/bookings/create-booking/screens/create-booking-web.dart';
+import 'package:nyoko/bookings/create-booking/screens/create-booking-widgets.dart';
 import 'package:nyoko/bookings/create-booking/widgets/timerangepick.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/common.dart';
@@ -61,8 +61,6 @@ Widget header(BookingModel bookingModel) {
             child: createBookingController.selectedPkg!.value.catagoryId != null
                 ? RichText(
                     text: TextSpan(
-                      text: createBookingController
-                          .selectedPkg!.value.name!.capitalize,
                       style: const TextStyle(
                         fontSize: 15,
                         fontFamily: kFontFamily,
@@ -71,7 +69,7 @@ Widget header(BookingModel bookingModel) {
                       ),
                       children: [
                         const TextSpan(
-                          text: ' Photoshoot with ',
+                          text: 'Photoshoot with ',
                           style: TextStyle(
                             fontSize: 15,
                             fontFamily: kFontFamily,
@@ -143,7 +141,7 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
                   left: 20,
                 ),
                 child: Text(
-                    'Starting at ${createBookingController.profileController.photographerProfile.value.bookingItems?.last.price}',
+                    'Starting at ${createBookingController.profileController.photographerProfile.value.minPrice}',
                     style: AppStyles.mediumSemiBoldBody()),
               ),
               const SizedBox(height: 10),
@@ -172,7 +170,6 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
               )
             ]),
 
-          Text(createBookingController.error.value),
           createBookingController.error.value != ""
               ? Container(
                   padding:
@@ -221,6 +218,13 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
                             Obx(
                               () => GestureDetector(
                                 onTap: () => {
+                                  if (createBookingController
+                                      .startDateTime.value
+                                      .isBefore(DateTime.now()))
+                                    {
+                                      createBookingController
+                                          .startDateTime.value = DateTime.now()
+                                    },
                                   showDatePicker(
                                       context: context,
                                       initialDate: createBookingController
@@ -434,8 +438,12 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
                                 isExpanded: true,
                                 dropdownColor:
                                     ColorConsts.kCardsColor.withOpacity(0.9),
-                                value:
-                                    createBookingController.selectedPkg!.value,
+                                value: createBookingController
+                                            .selectedPkg!.value.id ==
+                                        null
+                                    ? null
+                                    : createBookingController
+                                        .selectedPkg!.value,
                                 decoration: const InputDecoration(
                                   border: InputBorder.none,
                                 ),
@@ -686,9 +694,9 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
             width: double.infinity,
             child: TextFormField(
                 controller: createBookingController.descriptionController.value,
-                maxLines: 10,
-                minLines: 6,
-                maxLength: 400,
+                maxLines: 12,
+                minLines: 8,
+                maxLength: 500,
                 keyboardType: TextInputType.text,
                 autofocus: false,
                 onFieldSubmitted: (value) {
@@ -811,7 +819,7 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
               ],
             ),
           ),
-
+          AlignmentConstants().bottomPaddingConst(context),
           const SizedBox(height: 40),
         ],
       ));

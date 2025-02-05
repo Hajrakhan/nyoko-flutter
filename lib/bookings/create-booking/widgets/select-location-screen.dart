@@ -59,205 +59,200 @@ class _MapScreenState extends State<MapScreen> {
       onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
       child: Scaffold(
         appBar: AppBar(),
-        body: SafeArea(
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  height: 70,
+        body: SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                height: 70,
+                width: MediaQuery.of(context).size.width,
+                child: autoCompleteTextField(),
+              ),
+              //map
+              Stack(children: [
+                Container(
+                  height: MediaQuery.of(context).size.height * 0.53,
                   width: MediaQuery.of(context).size.width,
-                  child: autoCompleteTextField(),
-                ),
-                //map
-                Stack(children: [
-                  Container(
-                    height: MediaQuery.of(context).size.height * 0.53,
-                    width: MediaQuery.of(context).size.width,
-                    color: ColorConsts.kCardsColor,
-                    child: Stack(
-                      children: <Widget>[
-                        GoogleMap(
-                          mapType: MapType.normal,
-                          liteModeEnabled: false,
-                          initialCameraPosition: CameraPosition(
-                            target: widget.myLocation!,
-                            zoom: 15,
-                          ),
-                          mapToolbarEnabled: false,
-                          myLocationEnabled: false,
-                          myLocationButtonEnabled: false,
-                          buildingsEnabled: false,
-                          scrollGesturesEnabled: kIsWeb ? false : true,
-                          zoomControlsEnabled: false,
-                          zoomGesturesEnabled: true,
-                          cameraTargetBounds: CameraTargetBounds.unbounded,
-                          onCameraMove: (position) async {
-                            FocusManager.instance.primaryFocus?.unfocus();
-                            // Make center of the map as the picked location
-                            setState(() {
-                              widget.myLocation = createBookingController
-                                      .searchController.text.isNotEmpty
-                                  ? LatLng(
-                                      position.target.latitude,
-                                      position.target.longitude,
-                                    )
-                                  : widget.myLocation;
-                            });
-                          },
-                          // onCameraMoveStarted: () {
-                          //   isMapDragged = true;
-                          // },
-                          onCameraIdle: () async {
-                            FocusManager.instance.primaryFocus?.unfocus();
-                            //user dragged map
-                            if (widget.isMapDragged!) {
-                              final GoogleMapController controller =
-                                  await _controller.future;
+                  color: ColorConsts.kCardsColor,
+                  child: Stack(
+                    children: <Widget>[
+                      GoogleMap(
+                        mapType: MapType.normal,
+                        liteModeEnabled: false,
+                        initialCameraPosition: CameraPosition(
+                          target: widget.myLocation!,
+                          zoom: 15,
+                        ),
+                        mapToolbarEnabled: false,
+                        myLocationEnabled: false,
+                        myLocationButtonEnabled: false,
+                        buildingsEnabled: false,
+                        scrollGesturesEnabled: kIsWeb ? false : true,
+                        zoomControlsEnabled: false,
+                        zoomGesturesEnabled: true,
+                        cameraTargetBounds: CameraTargetBounds.unbounded,
+                        onCameraMove: (position) async {
+                          FocusManager.instance.primaryFocus?.unfocus();
+                          // Make center of the map as the picked location
+                          setState(() {
+                            widget.myLocation = createBookingController
+                                    .searchController.text.isNotEmpty
+                                ? LatLng(
+                                    position.target.latitude,
+                                    position.target.longitude,
+                                  )
+                                : widget.myLocation;
+                          });
+                        },
+                        // onCameraMoveStarted: () {
+                        //   isMapDragged = true;
+                        // },
+                        onCameraIdle: () async {
+                          FocusManager.instance.primaryFocus?.unfocus();
+                          //user dragged map
+                          if (widget.isMapDragged!) {
+                            final GoogleMapController controller =
+                                await _controller.future;
 
-                              final LatLng latLng = await controller.getLatLng(
-                                ScreenCoordinate(
-                                  x: (Get.size.width * 0.5).floor(),
-                                  y: ((Get.size.height) * 0.70 / 2).floor(),
-                                ),
-                              );
-                              if (!kIsWeb) {
-                                final List<Placemark> placemarks =
-                                    await placemarkFromCoordinates(
-                                        latLng.latitude, latLng.longitude);
+                            final LatLng latLng = await controller.getLatLng(
+                              ScreenCoordinate(
+                                x: (Get.size.width * 0.5).floor(),
+                                y: ((Get.size.height) * 0.70 / 2).floor(),
+                              ),
+                            );
+                            if (!kIsWeb) {
+                              final List<Placemark> placemarks =
+                                  await placemarkFromCoordinates(
+                                      latLng.latitude, latLng.longitude);
 
-                                String address = '';
-                                if (placemarks.first.street != null &&
-                                    placemarks.first.street!.isNotEmpty) {
-                                  address += '${placemarks.first.street!}, ';
-                                }
-
-                                if (placemarks.first.subLocality != null &&
-                                    placemarks.first.subLocality!.isNotEmpty) {
-                                  address +=
-                                      '${placemarks.first.subLocality!}, ';
-                                }
-
-                                if (placemarks.first.locality != null &&
-                                    placemarks.first.locality!.isNotEmpty) {
-                                  address += '${placemarks.first.locality!}, ';
-                                }
-
-                                if (placemarks.first.administrativeArea !=
-                                        null &&
-                                    placemarks
-                                        .first.administrativeArea!.isNotEmpty) {
-                                  address +=
-                                      '${placemarks.first.administrativeArea!}, ';
-                                }
-
-                                if (placemarks.first.country != null) {
-                                  address += placemarks.first.country!;
-                                }
-                                // if between , two names are same, remove one
-                                List<String> addressList = address.split(', ');
-                                addressList = addressList.toSet().toList();
-                                setState(() {
-                                  // ignore: unnecessary_null_comparison
-                                  createBookingController.searchController
-                                      .text = placemarks.first !=
-                                          ""
-                                      ? '${placemarks.first.street},${placemarks.first.locality},${placemarks.first.name}'
-                                      : '';
-                                });
+                              String address = '';
+                              if (placemarks.first.street != null &&
+                                  placemarks.first.street!.isNotEmpty) {
+                                address += '${placemarks.first.street!}, ';
                               }
-                              //location changed programatically
-                              else {
-                                widget.isMapDragged = true;
+
+                              if (placemarks.first.subLocality != null &&
+                                  placemarks.first.subLocality!.isNotEmpty) {
+                                address += '${placemarks.first.subLocality!}, ';
                               }
+
+                              if (placemarks.first.locality != null &&
+                                  placemarks.first.locality!.isNotEmpty) {
+                                address += '${placemarks.first.locality!}, ';
+                              }
+
+                              if (placemarks.first.administrativeArea != null &&
+                                  placemarks
+                                      .first.administrativeArea!.isNotEmpty) {
+                                address +=
+                                    '${placemarks.first.administrativeArea!}, ';
+                              }
+
+                              if (placemarks.first.country != null) {
+                                address += placemarks.first.country!;
+                              }
+                              // if between , two names are same, remove one
+                              List<String> addressList = address.split(', ');
+                              addressList = addressList.toSet().toList();
+                              setState(() {
+                                // ignore: unnecessary_null_comparison
+                                createBookingController
+                                    .searchController.text = placemarks.first !=
+                                        ""
+                                    ? '${placemarks.first.street},${placemarks.first.locality},${placemarks.first.name}'
+                                    : '';
+                              });
                             }
-                          },
-                          onMapCreated: (GoogleMapController controller) {
-                            setState(() {
-                              createBookingController.mapController =
-                                  controller;
-                              controller.moveCamera(
-                                CameraUpdate.newCameraPosition(
-                                  CameraPosition(
-                                    target: widget.myLocation!,
-                                    zoom: 15,
-                                  ),
+                            //location changed programatically
+                          } else {
+                            print('map dreagged enabled');
+                            widget.isMapDragged = true;
+                          }
+                        },
+                        onMapCreated: (GoogleMapController controller) {
+                          setState(() {
+                            createBookingController.mapController = controller;
+                            controller.moveCamera(
+                              CameraUpdate.newCameraPosition(
+                                CameraPosition(
+                                  target: widget.myLocation!,
+                                  zoom: 15,
                                 ),
-                              );
-                            });
-                            _controller.complete(controller);
-                          },
-                        ),
+                              ),
+                            );
+                          });
+                          _controller.complete(controller);
+                        },
+                      ),
 
-                        //pick icon in center
-                        Positioned(
-                          top: MediaQuery.of(context).size.width * 0.5 - 25,
-                          left: MediaQuery.of(context).size.width * 0.5 - 25,
-                          child: Container(
-                            height: 50,
-                            width: 50,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(50),
-                              //little shadow
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.3),
-                                  spreadRadius: 0.5,
-                                  blurRadius: 10,
-                                  offset: const Offset(
-                                      0, 25), // changes position of shadow
-                                ),
-                              ],
-                            ),
-                            child: const Icon(
-                              Icons.location_on,
-                              size: 50,
-                              color: ColorConsts.kCancelButtonColor,
-                            ),
+                      //pick icon in center
+                      Positioned(
+                        top: MediaQuery.of(context).size.width * 0.5 - 25,
+                        left: MediaQuery.of(context).size.width * 0.5 - 25,
+                        child: Container(
+                          height: 50,
+                          width: 50,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(50),
+                            //little shadow
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.3),
+                                spreadRadius: 0.5,
+                                blurRadius: 10,
+                                offset: const Offset(
+                                    0, 25), // changes position of shadow
+                              ),
+                            ],
+                          ),
+                          child: const Icon(
+                            Icons.location_on,
+                            size: 50,
+                            color: ColorConsts.kCancelButtonColor,
                           ),
                         ),
-                      ],
-                    ),
-                  ),
-                ]),
-                const SizedBox(
-                  height: 20,
-                ),
-                //Confirm button
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  child: SizedBox(
-                    height: 50,
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: () {
-                        widget.onLocationSelected!(
-                          createBookingController.searchController.text,
-                          widget.myLocation!,
-                        );
-                        Navigator.of(context).pop();
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: ColorConsts.kHeadingsAndLogosColor,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
                       ),
-                      child: const Text(
-                        'Select Location',
-                        style: TextStyle(
-                          color: ColorConsts.kBackgroundColor,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 20)
-              ],
-            ),
+              ]),
+              const SizedBox(
+                height: 20,
+              ),
+              //Confirm button
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: SizedBox(
+                  height: 50,
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      widget.onLocationSelected!(
+                        createBookingController.searchController.text,
+                        widget.myLocation!,
+                      );
+                      Navigator.of(context).pop();
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: ColorConsts.kHeadingsAndLogosColor,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    child: const Text(
+                      'Select Location',
+                      style: TextStyle(
+                        color: ColorConsts.kBackgroundColor,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20)
+            ],
           ),
         ),
       ),

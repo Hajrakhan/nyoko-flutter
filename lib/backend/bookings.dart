@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
+import 'package:get/get.dart';
 import 'package:http/http.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/functions/api.dart';
@@ -8,6 +9,7 @@ import 'package:nyoko/backend/dispute.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/models/portfolio.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class Bookings {
   //call the getBookings api on init
@@ -40,8 +42,6 @@ class Bookings {
           await ApiWrapper.get('/booking/booking/$id/', isauthenticated: true);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
-        // BookingModel? bookings;
-
         BookingModel booking = BookingModel.fromMap(data);
 
         return booking;
@@ -81,10 +81,14 @@ class Bookings {
 
       final response = await ApiWrapper.put('/booking/',
           body: booking, isauthenticated: true);
-      return response.statusCode;
+      if (response.statusCode == 200) {
+        return response.statusCode;
+      } else {
+        throw Exception(response.body);
+      }
     } catch (e) {
       debugPrint(e.toString());
-      throw Exception(e);
+      rethrow;
     }
   }
 
@@ -199,21 +203,35 @@ class Bookings {
           await ApiWrapper.get('/booking/bookingItem/', isauthenticated: true);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
-        //create a list of packages
         final List<PackageModel> packages = [];
-        //loop through the data
         for (var i = 0; i < data.length; i++) {
-          //add catagory to the package
-          data[i]['catagory'] =
-              await getByCatagoryId(data[i]['booking_item']['catagory_id']);
-          //convert the data to a package and add it to the list
           packages.add(PackageModel.fromMap(data[i]));
         }
-        //return the packages
+
         return packages;
       } else {
-        //return an empty list
         return [];
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  Future<PackageModel?> getPackageById(id) async {
+    try {
+      bool isloggedIn = Get.find<AuthController>().isLoggedIn.value;
+      final response = await ApiWrapper.get('/booking/bookingItem/$id/',
+          isauthenticated: isloggedIn);
+      if (response.statusCode == 200) {
+        final data = json.decode(utf8.decode(response.bodyBytes));
+
+        final map = {
+          "booking_item": data["booking_item"][0],
+          "location": data["location"]
+        };
+        PackageModel packages = PackageModel.fromMap(map);
+
+        return packages;
       }
     } catch (e) {
       throw Exception(e);
@@ -275,9 +293,7 @@ class Bookings {
       // 2. If the response is successful, decode the JSON data and store it in a variable.
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
-        // 3. Create an empty list of type BookingItem.
         final List<BookingItem> packages = [];
-        // 4. Loop through the JSON data and add each item to the list.
         for (var i = 0; i < data.length; i++) {
           packages.add(BookingItem.fromMap(data[i]));
         }
@@ -314,28 +330,43 @@ class Bookings {
     Uint8List? bytes,
   ) async {
     try {
+      final response;
       if (kIsWeb) {
         if (bytes == null) {
-          final response = await ApiWrapper.updatePackageWithWeb(
+          response = await ApiWrapper.updatePackageWithWeb(
               '/booking/bookingItem/', null,
               body: bookingItem, isauthenticated: true);
-          return response.statusCode;
         } else {
-          final response = await ApiWrapper.updatePackageWithWeb(
+          response = await ApiWrapper.updatePackageWithWeb(
               '/booking/bookingItem/', bytes!,
               body: bookingItem, isauthenticated: true);
-          return response.statusCode;
         }
       } else {
-        final response = await ApiWrapper.updatePackageWithMultipart(
+        response = await ApiWrapper.updatePackageWithMultipart(
             '/booking/bookingItem/',
             body: bookingItem,
             isauthenticated: true);
+      }
 
+      if (response.statusCode == 200) {
         return response.statusCode;
+      } else {
+        String responseBody = await response.stream.bytesToString();
+        Map<String, dynamic> map = json.decode(responseBody);
+        if (map.containsKey('error')) {
+          throw Exception(map['error']); // Server-specific error message
+        }
+        if (map.containsKey('message')) {
+          throw Exception(map['message']); // Server-specific error message
+        } else {
+          throw Exception(
+              "An error occurred while creating the package. Please check your details and try again.");
+        }
       }
     } catch (e) {
-      throw Exception(e);
+      debugPrint("Error in createnewBookingItem: $e");
+
+      rethrow;
     }
   }
 
@@ -358,29 +389,43 @@ class Bookings {
     }
   }
 
-  //create a booking item
   Future<int> createnewBookingItem(
     CreateBookingItem bookingItem,
     Uint8List? bytes,
   ) async {
     try {
+      final response;
       if (kIsWeb) {
-        final response = await ApiWrapper.createPackageWithWeb(
-            '/booking/bookingItem/', bytes!,
-            body: bookingItem.toMap(), isauthenticated: true);
+        response = await ApiWrapper.createPackageWithWeb(
+          '/booking/bookingItem/',
+          bytes!,
+          body: bookingItem.toMap(),
+          isauthenticated: true,
+        );
+      } else {
+        response = await ApiWrapper.createPackageWithMultipart(
+          '/booking/bookingItem/',
+          body: bookingItem.toMap(),
+          isauthenticated: true,
+        );
+      }
+
+      if (response.statusCode == 201) {
         return response.statusCode;
       } else {
-        final response = await ApiWrapper.createPackageWithMultipart(
-            '/booking/bookingItem/',
-            body: bookingItem.toMap(),
-            isauthenticated: true);
-        response.stream.transform(utf8.decoder).listen((value) {});
-        debugPrint(response.reasonPhrase);
-
-        return response.statusCode;
+        String responseBody = await response.stream.bytesToString();
+        Map<String, dynamic> map = json.decode(responseBody);
+        if (map.containsKey('message')) {
+          throw Exception(map['message']); // Server-specific error message
+        } else {
+          throw Exception(
+              "An error occurred while creating the package. Please check your details and try again.");
+        }
       }
     } catch (e) {
-      throw Exception(e);
+      debugPrint("Error in createnewBookingItem: $e");
+
+      rethrow;
     }
   }
 
@@ -390,9 +435,22 @@ class Bookings {
       final response = await ApiWrapper.put('/booking/update/status/',
           body: {'id': id, 'status': status}, isauthenticated: true);
       debugPrint(utf8.decode(response.bodyBytes));
-      return response.statusCode;
+      if (response.statusCode == 200) {
+        return response.statusCode;
+      } else {
+        String responseBody = response.body;
+        Map<String, dynamic> map = json.decode(responseBody);
+        if (map.containsKey('message')) {
+          throw Exception(map['message']);
+        } else if (map.containsKey('error')) {
+          throw Exception(map['error']);
+        } else {
+          throw Exception(
+              "An error occurred while updating the booking. Please try again later.");
+        }
+      }
     } catch (e) {
-      throw Exception(e);
+      rethrow;
     }
   }
 
@@ -401,17 +459,21 @@ class Bookings {
       final response = await ApiWrapper.post('/files/external-link/',
           body: {'booking_id': bookingId, 'link': link}, isauthenticated: true);
       debugPrint(utf8.decode(response.bodyBytes));
-      return response.statusCode;
+      if (response.statusCode == 200) {
+        return response.statusCode;
+      } else {
+        Map<String, dynamic> map = json.decode(response.body);
+        if (map.containsKey('message')) {
+          throw Exception(map['message']); // Server-specific error message
+        } else {
+          throw Exception(
+              "An error occurred while adding the link. Please check your link and try again.");
+        }
+      }
     } catch (e) {
-      throw Exception(e);
+      rethrow;
     }
   }
-
-  ///booking/availability/2/2023-03-14
-  ///get availability of a photographer
-  ///booking/availability/{photographer_id}/{date}
-  ///date format yyyy-mm-dd
-  ///return a list of time
 
   Future<List<DateTime>> getAvailability(int id, String date) async {
     try {

@@ -26,28 +26,31 @@ Widget inputField(
     bool required = false}) {
   return TextFormField(
     onTapOutside: (value) {
-      if (!isWeb) FocusScope.of(context!).nextFocus();
+      if (!isWeb) FocusScope.of(context!).unfocus();
     },
-    initialValue: initialValue,
     controller: controller,
     maxLines: maxLines,
     minLines: minLines ?? 1,
     maxLength: maxLength,
     onChanged: onChanged,
     obscureText: obscureText,
+    initialValue: initialValue,
     enabled: enabled,
     keyboardType: inputType,
     validator: (value) => validator(value!),
     autofocus: false,
     enableSuggestions: false,
+    autocorrect: false,
+    autofillHints: null,
     cursorColor: ColorConsts.kHeadingsAndLogosColor,
     textInputAction: TextInputAction.next,
     style: TextStyle(
       fontSize: 15,
       fontWeight: FontWeight.w600,
       fontFamily: kFontFamily,
-      color:
-          readOnly == true ? Colors.grey : ColorConsts.kHeadingsAndLogosColor,
+      color: readOnly == true
+          ? Color(0xff5B5A5F)
+          : ColorConsts.kHeadingsAndLogosColor,
     ),
     readOnly: readOnly!,
     onEditingComplete: () {
@@ -111,6 +114,7 @@ Widget inputField(
           ),
         ),
         errorText: errorText,
+        errorMaxLines: 2,
         errorStyle: const TextStyle(
           fontSize: 11,
           height: 0.7,

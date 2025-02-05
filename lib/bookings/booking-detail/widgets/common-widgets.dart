@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/functions/image_loader.dart';
-import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 
 class BookingDetailCommonWidgets {
@@ -11,31 +9,54 @@ class BookingDetailCommonWidgets {
       required String text,
       required IconData icon,
       required bool isWeb}) {
-    return Expanded(
-      child: Container(
-        padding: isWeb
-            ? const EdgeInsets.symmetric(vertical: 20)
-            : const EdgeInsets.symmetric(vertical: 20),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(6),
-          color: ColorConsts.kCardsColor,
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              icon,
-              size: 16,
-              color: ColorConsts.kBodyTextColor,
+    return isWeb
+        ? Expanded(
+            child: Container(
+              padding: const EdgeInsets.only(left: 25),
+              height: 60,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(6),
+                color: ColorConsts.kCardsColor,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Icon(
+                    icon,
+                    size: 16,
+                    color: ColorConsts.kBodyTextColor,
+                  ),
+                  const SizedBox(width: 10),
+                  Text(text,
+                      style: AppStyles.bodySemiBold(
+                          color: ColorConsts.kHeadingsAndLogosColor)),
+                ],
+              ),
             ),
-            const SizedBox(height: 10),
-            Text(text,
-                style: AppStyles.bodySemiBold(
-                    color: ColorConsts.kHeadingsAndLogosColor)),
-          ],
-        ),
-      ),
-    );
+          )
+        : Expanded(
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 20),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(6),
+                color: ColorConsts.kCardsColor,
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    icon,
+                    size: 16,
+                    color: ColorConsts.kBodyTextColor,
+                  ),
+                  const SizedBox(height: 10),
+                  Text(text,
+                      style: AppStyles.bodySemiBold(
+                          color: ColorConsts.kHeadingsAndLogosColor)),
+                ],
+              ),
+            ),
+          );
   }
 
   static Widget headingAndText(
@@ -48,34 +69,27 @@ class BookingDetailCommonWidgets {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.only(bottom: 22),
+            padding: EdgeInsets.only(bottom: isWeb ? 10 : 22),
             child: BookingDetailCommonWidgets.smallHeading(heading),
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  if (icon != null)
-                    Padding(
-                      padding: const EdgeInsets.only(right: 10),
-                      child: icon,
-                    ),
-                  Container(
-                    width: isWeb
-                        ? MediaQuery.of(context).size.width * 0.36
-                        : MediaQuery.of(context).size.width * 0.7,
-                    child: Text(bodyText,
-                        maxLines: 4,
-                        style: const TextStyle(
-                          fontFamily: kFontFamily,
-                          fontSize: 16,
-                          color: ColorConsts.kHeadingsAndLogosColor,
-                          fontWeight: FontWeight.w400,
-                        )),
-                  ),
-                ],
+              if (icon != null)
+                Padding(
+                  padding: const EdgeInsets.only(right: 10),
+                  child: icon,
+                ),
+              Container(
+                width: MediaQuery.of(context).size.width * 0.7,
+                child: Text(bodyText,
+                    maxLines: 30,
+                    style: const TextStyle(
+                      fontFamily: kFontFamily,
+                      fontSize: 16,
+                      color: ColorConsts.kHeadingsAndLogosColor,
+                      fontWeight: FontWeight.w400,
+                    )),
               ),
             ],
           ),

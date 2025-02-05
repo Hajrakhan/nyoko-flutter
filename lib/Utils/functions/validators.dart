@@ -15,7 +15,7 @@ class Validators {
 
   static String? validateFirstName(String? value) {
     if (value!.isEmpty || value == '') {
-      return 'Please add your first name.';
+      return 'Please add your first name';
     }
     return null;
   }
@@ -67,29 +67,33 @@ class Validators {
   }
 
   static String? questionValidation(value) {
-    if (value.isEmpty) {
+    if (value.trim().isEmpty) {
       return 'Please add your question';
     }
     return null;
   }
 
   static String? titleValidation(value) {
-    if (value.isEmpty) {
+    if (value.trim().isEmpty) {
       return 'Please add a title';
     }
     return null;
   }
 
   static String? descriptionValidation(value) {
-    if (value.isEmpty) {
+    if (value.trim().isEmpty) {
       return 'Please add a description';
     }
     return null;
   }
 
-  static String? priceValidation(value) {
-    if (value.isEmpty) {
+  static String? priceValidation(String? value) {
+    if (value == null || value.isEmpty) {
       return 'Please add a price';
+    }
+    final priceRegex = RegExp(r'^[0-9]+(\.[0-9]{1,2})?$');
+    if (!priceRegex.hasMatch(value)) {
+      return 'Please enter a valid price (numbers only, with up to 2 decimal places)';
     }
     return null;
   }
@@ -108,8 +112,8 @@ class Validators {
     return null;
   }
 
-  static String? addressValidation(value) {
-    if (value.isEmpty) {
+  static String? addressValidation(String value) {
+    if (value.trim().isEmpty) {
       return 'Please add your home address';
     }
     return null;
@@ -122,12 +126,19 @@ class Validators {
     return null;
   }
 
-  static String? phoneValidation(value) => null;
+  static String? phoneValidation(value) {
+    if (double.tryParse(value) == null) {
+      return null;
+    } else if (double.tryParse(value)! <= 0) {
+      return 'Please enter a valid phone number';
+    }
+    return null;
+  }
 
   static String? languageValidation(value) => null;
 
   static String? bioValidation(value) {
-    if (value.isEmpty) {
+    if (value.trim().isEmpty) {
       return 'Please add your bio';
     }
     return null;

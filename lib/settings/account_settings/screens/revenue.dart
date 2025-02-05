@@ -242,9 +242,8 @@ class _MyWidgetState extends State<RevenueScreenWidget> {
                             );
                           },
                         ),
-
-                  //if we have no data
                 ),
+          AlignmentConstants().bottomPaddingConst(context)
         ],
       ),
     );

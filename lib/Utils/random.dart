@@ -6,11 +6,19 @@ import 'dart:ui';
 class WebFunctions {
   open(String url) {}
   downloadImagesWeb(bookingid, folderName) async {}
+  bool isMobileBrowser() {
+    return false;
+  }
+
+  bool isAndroidBrowser() {
+    return false;
+  }
 
   downloadOneImageWeb(String imageUrl) async {}
 
   Future<void> downloadOnePDFWeb(String pdfUrl) async {}
   void addSafariFocusOutListener() {}
+  Future<void> saveImageFromViewphotos(context, _url) async {}
 }
 
 class FocusOutDetector {
@@ -18,8 +26,4 @@ class FocusOutDetector {
     print('IOS function');
   }
   void dispose() {}
-}
-
-bool isMobileBrowser() {
-  return false;
 }

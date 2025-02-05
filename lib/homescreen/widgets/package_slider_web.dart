@@ -1,20 +1,27 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/app_routes_list.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/packages/widgets/packagedetail.dart';
 import 'package:shimmer/shimmer.dart';
 
 class PackagesSliderWeb extends StatefulWidget {
   PhotographerFullProfile? photographerFullProfile;
   double? width1;
   bool? isWeb;
+  int? bookingId;
+  int chatId;
   PackagesSliderWeb({
     super.key,
     this.width1,
+    required this.chatId,
     this.isWeb,
+    this.bookingId,
     this.photographerFullProfile,
   });
 
@@ -58,15 +65,45 @@ class _PackagesSliderState extends State<PackagesSliderWeb> {
                 .asMap()
                 .map((i, element) => MapEntry(i, Builder(
                       builder: (BuildContext context) {
-                        return packageCardProfile(
-                          image: element.coverImage ?? '',
-                          title: element.name!.length > 20
-                              ? '${element.name!.substring(0, 20)}...'
-                              : element.name ?? '',
-                          price: element.price ?? '',
-                          category: element.catagoryId!.name ?? '',
-                          location: element.bookingLocations![0].address ?? '',
-                          about: element.description ?? '',
+                        return GestureDetector(
+                          onTap: () {
+                            var currentPath = GoRouter.of(context)
+                                .routerDelegate
+                                .currentConfiguration
+                                .fullPath
+                                .replaceFirst(
+                                    ':photographerId',
+                                    encodeBookingId(widget
+                                        .photographerFullProfile!.id
+                                        .toString()));
+
+                            if (widget.bookingId != null) {
+                              currentPath = currentPath.replaceFirst(
+                                  ":id",
+                                  encodeBookingId(
+                                      widget.bookingId!.toString()));
+                            }
+                            if (widget.chatId! != 0) {
+                              currentPath = currentPath.replaceAll(
+                                  ":id",
+                                  encodeBookingId(widget
+                                      .photographerFullProfile!.id
+                                      .toString()));
+                              currentPath = currentPath.replaceFirst(":chatId",
+                                  encodeBookingId(widget.chatId.toString()));
+                            }
+                            GoRouter.of(context).go(
+                                '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(widget.photographerFullProfile!.bookingItems![i].id!.toString())}');
+                          },
+                          child: packageCardProfile(
+                            image: element.coverImage ?? '',
+                            title: element.name!.length > 20
+                                ? '${element.name!.substring(0, 20)}...'
+                                : element.name ?? '',
+                            price: element.price ?? '',
+                            category: element.catagoryId!.name ?? '',
+                            about: element.description ?? '',
+                          ),
                         );
                       },
                     )))
@@ -99,7 +136,6 @@ Widget packageCardProfile({
   required String price,
   required String image,
   required String about,
-  required String location,
 }) {
   return Container(
     margin: const EdgeInsets.symmetric(vertical: 10),
@@ -167,11 +203,12 @@ Widget packageCardProfile({
             ],
           ),
         ),
+
         const Divider(
           color: ColorConsts.kCardsColor,
           thickness: 2,
         ),
-        //details text 3 line with ellipsis
+        // details text 3 line with ellipsis
         Padding(
           padding: const EdgeInsets.all(10),
           child: Text(

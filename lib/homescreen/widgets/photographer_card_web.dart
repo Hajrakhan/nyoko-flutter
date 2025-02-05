@@ -4,6 +4,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
 
 class PhotographerCardWeb extends StatelessWidget {
@@ -24,13 +25,11 @@ class PhotographerCardWeb extends StatelessWidget {
           Positioned.fill(
             bottom: 48,
             child: ClipRRect(
-              borderRadius:
-                  BorderRadius.circular(AlignmentConstants.borderRadius),
-              child: Image.network(
-                user!.photographer!.coverPhoto!,
-                fit: BoxFit.cover,
-              ),
-            ),
+                borderRadius:
+                    BorderRadius.circular(AlignmentConstants.borderRadius),
+                child: user!.photographer!.coverPhoto == null
+                    ? const SizedBox()
+                    : imageLoader(user!.photographer!.coverPhoto!)),
           ),
           // Circular Photographer Image
           Positioned(

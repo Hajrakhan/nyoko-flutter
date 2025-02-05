@@ -1,35 +1,23 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:localstorage/localstorage.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/text_consts/notification_types.dart';
 import 'package:nyoko/backend/announcements.dart';
 import 'package:nyoko/backend/notifications.dart';
-import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
-import 'package:nyoko/bookings/booking-detail/screens/booking-detail-web.dart';
-import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
-import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/models/announcement.dart';
 import 'package:nyoko/models/notification.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 class NotificationController extends GetxController {
-  PhotoshootController photoshootController = Get.find();
   RxList<NotificationModel> notificationsList = <NotificationModel>[].obs;
   RxList<AnnouncementModel> announcements = <AnnouncementModel>[].obs;
-  RxBool announcementsLoading = false.obs;
+  RxBool isLoading = false.obs;
   ChatControllerGetx chatControllerGetx = Get.find();
-  oninit() {}
-  @override
-  void onInit() {
-    fetchAllNotifications();
-
-    super.onInit();
-  }
 
   fetchAllNotifications() async {
     getNotifications();
@@ -38,8 +26,10 @@ class NotificationController extends GetxController {
 
   //NOTIFICATIONS
   Future<void> getNotifications() async {
+    isLoading.value = true;
     notificationsList.value = await Notifications().getNotifications();
     notificationsList.refresh();
+    isLoading.value = false;
   }
 
   List<NotificationModel> get notifications {
@@ -152,6 +142,7 @@ class NotificationController extends GetxController {
       notificationsList[i].read = true;
     }
     notificationsList.refresh();
+    chatControllerGetx.getUnreadMessagesCount();
 
     await Notifications().markAllAsRead();
   }
@@ -180,55 +171,27 @@ class NotificationController extends GetxController {
     print(notification.url);
 
     String url = notification.url!.replaceFirst('https://nyoko.com', "");
+    url = url.replaceFirst('https://api.nyoko.com', "");
+
 
     if (url.isNotEmpty) {
-      RegExp regex = RegExp(r'^\/photoshoot-details\/\d+$');
-      double screenWidth = MediaQuery.of(context).size.width;
-
-      if (regex.hasMatch(url) && screenWidth > 600) {
-        final bookingId = url.split('/').last;
-        Get.delete<BookingDetailController>();
-        BookingDetailController photoshootController =
-            Get.put(BookingDetailController());
-        photoshootController.selectedBooking == null;
-        await photoshootController.getBookingByIdBe(bookingId);
-        if (photoshootController.selectedBooking == null) {
-          showSnackBar("Booking not found", false, context);
-        } else {
-          BookingDetailWeb.show(context: context);
-        }
-      } else {
-        GoRouter.of(context).push(url, extra: {"app": true});
-        await getNotifications();
-      }
+      final currentPath =
+          GoRouter.of(context).routerDelegate.currentConfiguration.fullPath;
+      GoRouter.of(context).go(currentPath + url, extra: {"app": true});
     }
   }
 
   Future<void> fetchAnnouncements(
       {required int offset, required int limit}) async {
-    announcementsLoading.value = true;
+    isLoading.value = true;
     announcements.value =
         await AnnouncementsData.getAnnouncements(offset: offset, limit: limit);
-    announcementsLoading.value = false;
-  }
-
-  NotificationModel? get haveNewNotificationsOnOtherSide {
-    if (AuthController().isVerifiedPhotographer) {
-      return notificationsList.firstWhereOrNull((notification) =>
-          notification.forRole == 'user' && notification.read == false);
-    } else {
-      return notificationsList.firstWhereOrNull((notification) =>
-          notification.forRole == 'photographer' && notification.read == false);
-    }
-  }
-
-  int get newNotificationCount {
-    int notificationcount =
-        notifications.where((element) => element.read == false).toList().length;
-    return notificationcount;
+    isLoading.value = false;
   }
 
   notificationRecieved(NotificationModel notification) {
+    PhotoshootController photoshootController = Get.find();
+
     addNotification(notification);
     if ((notification.forRole == "photographer" &&
             AuthController().isVerifiedPhotographer) ||
@@ -236,7 +199,7 @@ class NotificationController extends GetxController {
             !AuthController().isVerifiedPhotographer)) {
       //check for notification type and refresh data
       if (notification.type == 'new_chat') {
-        chatControllerGetx.getChats();
+        chatControllerGetx.getUnreadMessagesCount();
       } else if (notification.type == 'booking_request_sent') {
         photoshootController.getBookingsBe();
       } else if (notification.type == 'new_booking_request') {

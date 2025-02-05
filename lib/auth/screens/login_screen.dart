@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -15,6 +14,7 @@ import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import '../../Utils/functions/validators.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -58,6 +58,67 @@ class LoginScreen extends StatelessWidget {
                       const SizedBox(
                         height: 20,
                       ),
+                      if (Get.find<AuthController>().redirectAfterLogin != "")
+                        Container(
+                          width: MediaQuery.of(context).size.width,
+                          padding: const EdgeInsets.symmetric(
+                              vertical: 8, horizontal: 10),
+                          decoration: BoxDecoration(
+                            color: Color(0xffFF9500).withOpacity(0.22),
+
+                            borderRadius: BorderRadius.circular(7),
+                            //red colour border
+                            border: Border.all(
+                              color: Color(0xffFF9500),
+                              width: 1.5,
+                            ),
+                          ),
+                          child: Center(
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Container(
+                                  width: 18,
+                                  height: 18,
+                                  decoration: BoxDecoration(
+                                    color: Color(0xffFF9500).withOpacity(0.22),
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: const Color(0xffFF9500),
+                                      width: 1.5,
+                                    ),
+                                  ),
+                                  child: const Center(
+                                      child: Text(
+                                    'i',
+                                    style: TextStyle(
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.bold),
+                                  )),
+                                ),
+                                const SizedBox(
+                                  width: 9,
+                                ),
+                                const Flexible(
+                                  child: Text(
+                                    "This page requires you to be signed in",
+                                    style: TextStyle(
+                                      fontFamily: kFontFamily,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                      color: Color.fromARGB(255, 238, 238, 238),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      const SizedBox(
+                        height: 15,
+                      ),
                       controller.getError != ""
                           ? InfoWidget(
                               content: MessageText.invalidEmailPassword,
@@ -65,7 +126,7 @@ class LoginScreen extends StatelessWidget {
                             )
                           : const SizedBox.shrink(),
                       const SizedBox(
-                        height: 20,
+                        height: 15,
                       ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.start,
@@ -97,10 +158,6 @@ class LoginScreen extends StatelessWidget {
                           obscureText: false,
                           inputType: TextInputType.emailAddress,
                           validator: Validators.validateEmail),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      Text(TextFieldHint.emailNote, style: AppStyles.h10()),
                       const SizedBox(
                         height: 20,
                       ),
@@ -170,7 +227,7 @@ class LoginScreen extends StatelessWidget {
               top: 30,
               left: 20,
               right: 20,
-              bottom: MediaQuery.of(context).viewInsets.bottom + 20,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
             ),
             child: SingleChildScrollView(
               child: Form(
@@ -181,7 +238,68 @@ class LoginScreen extends StatelessWidget {
                   children: [
                     Text(AppString.appName, style: AppStyles.H1Bold()),
                     const SizedBox(
-                      height: 50,
+                      height: 25,
+                    ),
+                    if (Get.find<AuthController>().redirectAfterLogin != "")
+                      Container(
+                        width: MediaQuery.of(context).size.width,
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 8, horizontal: 10),
+                        decoration: BoxDecoration(
+                          color: Color(0xffFF9500).withOpacity(0.22),
+
+                          borderRadius: BorderRadius.circular(7),
+                          //red colour border
+                          border: Border.all(
+                            color: Color(0xffFF9500),
+                            width: 1.5,
+                          ),
+                        ),
+                        child: Center(
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                width: 18,
+                                height: 18,
+                                decoration: BoxDecoration(
+                                  color: Color(0xffFF9500).withOpacity(0.22),
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                    color: const Color(0xffFF9500),
+                                    width: 1.5,
+                                  ),
+                                ),
+                                child: const Center(
+                                    child: Text(
+                                  'i',
+                                  style: TextStyle(
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.bold),
+                                )),
+                              ),
+                              const SizedBox(
+                                width: 9,
+                              ),
+                              Flexible(
+                                child: Text(
+                                  "This page requires you to be signed in",
+                                  style: const TextStyle(
+                                    fontFamily: kFontFamily,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color.fromARGB(255, 238, 238, 238),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    SizedBox(
+                      height: 25,
                     ),
                     controller.getError != ""
                         ? InfoWidget(

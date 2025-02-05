@@ -5,27 +5,26 @@
 import 'dart:convert';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/portfolio.dart';
+import 'package:nyoko/models/user.dart';
 
 class PackageModel {
   PackageModel({
     this.bookingItem,
     this.location,
-    this.catagory,
   });
 
   BookingItem? bookingItem;
   List<Location>? location;
-  BookingCatagory? catagory;
   factory PackageModel.fromJson(String str) =>
       PackageModel.fromMap(json.decode(str));
 
   String toJson() => json.encode(toMap());
 
   factory PackageModel.fromMap(Map<String, dynamic> json) => PackageModel(
-      bookingItem: BookingItem.fromMap(json["booking_item"]),
-      location:
-          List<Location>.from(json["location"].map((x) => Location.fromMap(x))),
-      catagory: json["catagory"]);
+        bookingItem: BookingItem.fromMap(json["booking_item"]),
+        location: List<Location>.from(
+            json["location"].map((x) => Location.fromMap(x))),
+      );
 
   Map<String, dynamic> toMap() => {
         "booking_item": bookingItem?.toMap(),
@@ -39,24 +38,27 @@ class BookingItem {
       this.name,
       this.catagoryId,
       this.photographerId,
-      this.price,
       this.time,
       this.priceindigit,
       this.photos,
       this.description,
+      this.price,
       this.coverImage,
+      this.catagory,
       this.portfolioImages});
 
   int? id;
   String? name;
   int? catagoryId;
-  int? photographerId;
+  UserModel? photographerId;
   String? price;
   int? time;
   String? priceindigit;
   String? photos;
   String? description;
   String? coverImage;
+  BookingCatagory? catagory;
+
   List<PortfolioModel>? portfolioImages;
 
   factory BookingItem.fromJson(String str) =>
@@ -68,10 +70,13 @@ class BookingItem {
       id: json["id"],
       name: json["name"],
       catagoryId: json["catagory_id"],
-      photographerId: json["photographer_id"],
+      catagory: BookingCatagory.fromMap(json['catagory']),
       price: json["price"],
       time: json["time"],
       priceindigit: json["priceindigit"].toString(),
+      photographerId: json["photographer"] == null
+          ? null
+          : UserModel.fromMap(json["photographer"]),
       photos: json["photos"],
       description: json["description"],
       coverImage: json["cover_image"],

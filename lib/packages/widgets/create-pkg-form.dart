@@ -164,16 +164,15 @@ class CreatePkgForm extends StatelessWidget {
                         ),
                         Padding(
                             padding: const EdgeInsets.only(right: 20),
-                            child:
-                                packagesController.portfolioIds.value.isNotEmpty
-                                    ? const Icon(
-                                        Icons.done,
-                                        color: ColorConsts.kAcceptButtonColor,
-                                      )
-                                    : const Icon(
-                                        Icons.link,
-                                        color: ColorConsts.kBodyTextColor,
-                                      ))
+                            child: packagesController.portfolioIds.length >= 4
+                                ? const Icon(
+                                    Icons.done,
+                                    color: ColorConsts.kAcceptButtonColor,
+                                  )
+                                : const Icon(
+                                    Icons.link,
+                                    color: ColorConsts.kBodyTextColor,
+                                  ))
                       ],
                     ),
                   )),
@@ -344,7 +343,7 @@ class CreatePkgForm extends StatelessWidget {
                       padding: const EdgeInsets.only(bottom: 20),
                       child: inputField(
                           context: context,
-                          title: 'Search Location',
+                          title: 'Shoot Location',
                           required: true,
                           controller:
                               packagesController.locationController.value,
@@ -355,10 +354,12 @@ class CreatePkgForm extends StatelessWidget {
                                   ? false
                                   : true,
                           onChanged: (value) async {
+                            // if (value.length > 5) {
                             packagesController.predictions.value =
                                 await places.findAutocompletePredictions(
                               value,
                             );
+                            // }
                           },
                           validator: Validators.locationValidation),
                     )
@@ -392,16 +393,25 @@ class CreatePkgForm extends StatelessWidget {
                   backgroundColor: ColorConsts.kBackgroundColor,
                   shape: RoundedRectangleBorder(
                     side: const BorderSide(
-                        color: ColorConsts.kHeadingsAndLogosColor),
+                      color: ColorConsts.kHeadingsAndLogosColor,
+                    ),
                     borderRadius:
                         BorderRadius.circular(AlignmentConstants.borderRadius),
                   ),
-                  label: Text(
-                    '${packagesController.location.value.address}',
-                    style: const TextStyle(
+                  label: ConstrainedBox(
+                    constraints: BoxConstraints(
+                        maxWidth: MediaQuery.of(context).size.width *
+                            0.8), // Adjust width as needed
+                    child: Text(
+                      '${packagesController.location.value.address}',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
                         color: ColorConsts.kHeadingsAndLogosColor,
                         fontSize: 14,
-                        fontWeight: FontWeight.w600),
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                   ),
                   deleteIcon: const Icon(
                     Icons.cancel_outlined,
@@ -413,6 +423,33 @@ class CreatePkgForm extends StatelessWidget {
                         .deleteLocation(packagesController.location.value);
                   },
                 ),
+
+              // Chip(
+              //   backgroundColor: ColorConsts.kBackgroundColor,
+              //   shape: RoundedRectangleBorder(
+              //     side: const BorderSide(
+              //         color: ColorConsts.kHeadingsAndLogosColor),
+              //     borderRadius:
+              //         BorderRadius.circular(AlignmentConstants.borderRadius),
+              //   ),
+              //   label: Text(
+              //     '${packagesController.location.value.address}',
+              //     maxLines: 2,
+              //     style: const TextStyle(
+              //         color: ColorConsts.kHeadingsAndLogosColor,
+              //         fontSize: 14,
+              //         fontWeight: FontWeight.w600),
+              //   ),
+              //   deleteIcon: const Icon(
+              //     Icons.cancel_outlined,
+              //     size: 16,
+              //     color: ColorConsts.kHeadingsAndLogosColor,
+              //   ),
+              //   onDeleted: () {
+              //     packagesController
+              //         .deleteLocation(packagesController.location.value);
+              //   },
+              // ),
 
               const SizedBox(height: 30),
               //button to  submit the form

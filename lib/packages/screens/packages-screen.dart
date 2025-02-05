@@ -2,19 +2,19 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/packages/packages-controller.dart';
-import 'package:nyoko/packages/screens/view-package.dart';
-import 'package:nyoko/packages/screens/view-web.dart';
 import 'package:nyoko/packages/widgets/reused-widgets.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
-import 'package:nyoko/persistent-tab-view/persistent_bottom_nav_bar.dart';
 
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:shimmer/shimmer.dart';
@@ -24,10 +24,14 @@ import 'create-package.dart';
 class PackagesScreen extends StatelessWidget {
   final RefreshController _refreshController =
       RefreshController(initialRefresh: false);
-  PackagesController packagesController = Get.put(PackagesController());
+
+  int packagesLimit = 10;
 
   @override
   Widget build(BuildContext context) {
+    PackagesController packagesController = Get.put(PackagesController());
+    packagesController.getPackages();
+
     return LayoutBuilder(builder: (context, constraints) {
       if (constraints.maxWidth > 600) {
         return web(context);
@@ -38,6 +42,7 @@ class PackagesScreen extends StatelessWidget {
   }
 
   Widget web(context) {
+    PackagesController packagesController = Get.find();
     var size = MediaQuery.of(context).size;
     final yourScrollController = ScrollController();
 
@@ -67,134 +72,163 @@ class PackagesScreen extends StatelessWidget {
                     const SizedBox(
                       height: 30,
                     ),
-                    Obx(
-                      () => packagesController.isLoading.value == true
-                          ? Shimmer.fromColors(
-                              baseColor: ColorConsts.kCardsColor,
-                              highlightColor: Colors.grey[100]!,
-                              child: Container(
-                                margin: const EdgeInsets.only(bottom: 20),
-                                width: MediaQuery.of(context).size.width * 0.8,
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Expanded(
-                                      child: Container(
-                                          height: 300,
-                                          child: shimmerPackageCard(context)),
-                                    ),
-                                    const SizedBox(
-                                      width: 20,
-                                    ),
-                                    Expanded(
-                                      child: Container(
-                                          height: 300,
-                                          child: shimmerPackageCard(context)),
-                                    ),
-                                    const SizedBox(
-                                      width: 20,
-                                    ),
-                                    Expanded(
-                                      child: Container(
-                                          height: 300,
-                                          child: shimmerPackageCard(context)),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            )
-                          : GridView.builder(
-                              shrinkWrap: true,
-                              gridDelegate:
-                                  SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: MediaQuery.of(context)
-                                            .size
-                                            .width >
-                                        900
-                                    ? 3
-                                    : 2, // Adjust the number of items per row
-                                mainAxisSpacing: 40.0,
-                                crossAxisSpacing: 40.0,
-                                childAspectRatio: (itemWidth / itemHeight),
-                              ),
-                              itemCount: packagesController.packages.length >= 4
-                                  ? packagesController.packages.length
-                                  : packagesController.packages.length + 1,
-                              padding: EdgeInsets.zero,
-                              itemBuilder: (context, index) {
-                                if (index == 0) {
-                                  if (packagesController.packages.length < 4) {
-                                    return GestureDetector(
-                                      onTap: () {
-                                        PortfolioController
-                                            portfolioController = Get.find();
-                                        portfolioController.getPortfolioBe();
-                                        packagesController.resetControllers();
-                                        createPkgWeb(context);
-                                      },
-                                      child: Container(
-                                        decoration: BoxDecoration(
-                                          color: ColorConsts.kCardsColor,
-                                          borderRadius: BorderRadius.circular(
-                                              AlignmentConstants.borderRadius),
-                                        ),
-                                        child: Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            SvgPicture.asset(
-                                              'assets/icons/addicon.svg',
-                                              height: 50,
-                                            ),
-                                            const SizedBox(
-                                              height: 20,
-                                            ),
-                                            Center(
-                                              child: Text('Add Package',
-                                                  textAlign: TextAlign.center,
-                                                  style: WebStyles.h5(
-                                                      color: ColorConsts
-                                                          .kHeadingsAndLogosColor)),
-                                            ),
-                                          ],
-                                        ),
+                    FutureBuilder(
+                        future: packagesController.getPackages(),
+                        builder: (context, snapshot) {
+                          return Obx(
+                            () => packagesController.isLoading.value == true
+                                ? Shimmer.fromColors(
+                                    baseColor: ColorConsts.kCardsColor,
+                                    highlightColor: Colors.grey[100]!,
+                                    child: Container(
+                                      margin: const EdgeInsets.only(bottom: 20),
+                                      width: MediaQuery.of(context).size.width *
+                                          0.8,
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Expanded(
+                                            child: Container(
+                                                height: 300,
+                                                child: shimmerPackageCard(
+                                                    context)),
+                                          ),
+                                          const SizedBox(
+                                            width: 20,
+                                          ),
+                                          Expanded(
+                                            child: Container(
+                                                height: 300,
+                                                child: shimmerPackageCard(
+                                                    context)),
+                                          ),
+                                          const SizedBox(
+                                            width: 20,
+                                          ),
+                                          Expanded(
+                                            child: Container(
+                                                height: 300,
+                                                child: shimmerPackageCard(
+                                                    context)),
+                                          ),
+                                        ],
                                       ),
-                                    );
-                                  } else {}
-                                }
-                                return packageCard(
-                                  isWeb: true,
-                                  id: packagesController
-                                      .packages[
-                                          packagesController.packages.length >=
-                                                  4
-                                              ? index
-                                              : index - 1]
-                                      .bookingItem!
-                                      .id!,
-                                  title:
-                                      '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].bookingItem!.name}',
-                                  price:
-                                      ' ${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].bookingItem!.price}',
-                                  image:
-                                      '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].bookingItem!.coverImage}',
-                                  location:
-                                      '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].location?.first.address}',
-                                  category:
-                                      '${packagesController.packages[packagesController.packages.length >= 4 ? index : index - 1].catagory?.name}',
-                                  onPressed: () async {
-                                    ViewPackageWeb(
-                                        context,
-                                        packagesController.packages.length >= 4
-                                            ? index
-                                            : index - 1);
-                                  },
-                                );
-                              },
-                            ),
-                    )
+                                    ),
+                                  )
+                                : GridView.builder(
+                                    shrinkWrap: true,
+                                    gridDelegate:
+                                        SliverGridDelegateWithFixedCrossAxisCount(
+                                      crossAxisCount: MediaQuery.of(context)
+                                                  .size
+                                                  .width >
+                                              900
+                                          ? 3
+                                          : 2, // Adjust the number of items per row
+                                      mainAxisSpacing: 40.0,
+                                      crossAxisSpacing: 40.0,
+                                      childAspectRatio:
+                                          (itemWidth / itemHeight),
+                                    ),
+                                    itemCount: packagesController
+                                                .packages.length >=
+                                            packagesLimit
+                                        ? packagesController.packages.length
+                                        : packagesController.packages.length +
+                                            1,
+                                    padding: EdgeInsets.zero,
+                                    itemBuilder: (context, index) {
+                                      if (index == 0 &&
+                                          packagesController.packages.length <
+                                              packagesLimit) {
+                                        return GestureDetector(
+                                          onTap: () {
+                                            PortfolioController
+                                                portfolioController =
+                                                Get.find();
+                                            portfolioController
+                                                .getPortfolioBe();
+                                            packagesController
+                                                .resetControllers();
+                                            createPkgWeb(context);
+                                          },
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                              color: ColorConsts.kCardsColor,
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                      AlignmentConstants
+                                                          .borderRadius),
+                                            ),
+                                            child: Column(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                SvgPicture.asset(
+                                                  'assets/icons/addicon.svg',
+                                                  height: 50,
+                                                ),
+                                                const SizedBox(
+                                                  height: 20,
+                                                ),
+                                                Center(
+                                                  child: Text('Add Package',
+                                                      textAlign:
+                                                          TextAlign.center,
+                                                      style: WebStyles.h5(
+                                                          color: ColorConsts
+                                                              .kHeadingsAndLogosColor)),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        );
+                                      }
+
+                                      int i;
+                                      if (packagesController.packages.length >=
+                                          packagesLimit) {
+                                        i = index;
+                                      } else {
+                                        i = index - 1;
+                                      }
+
+                                      return packageCard(
+                                        context: context,
+                                        isWeb: true,
+                                        id: packagesController
+                                            .packages[i].bookingItem!.id!,
+                                        title:
+                                            '${packagesController.packages[i].bookingItem!.name}',
+                                        price:
+                                            ' ${packagesController.packages[i].bookingItem!.price}',
+                                        image:
+                                            '${packagesController.packages[i].bookingItem!.coverImage}',
+                                        location:
+                                            '${packagesController.packages[i].location?.first.address}',
+                                        category:
+                                            '${packagesController.packages[i].bookingItem!.catagory?.name}',
+                                        onPressed: () async {
+                                          final currentPath =
+                                              GoRouter.of(context)
+                                                  .routerDelegate
+                                                  .currentConfiguration
+                                                  .fullPath;
+                                          packagesController
+                                                  .selectedPackage.value =
+                                              packagesController.packages[i];
+                                          GoRouter.of(context).go(
+                                            '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(packagesController.packages[i].bookingItem!.id.toString())}',
+                                          );
+                                        },
+                                      );
+                                    },
+                                  ),
+                          );
+                        })
                   ],
                 ),
               ),
@@ -202,10 +236,12 @@ class PackagesScreen extends StatelessWidget {
   }
 
   Widget app(context) {
+    PackagesController packagesController = Get.find();
+
     return Scaffold(
       body: Padding(
         padding: const EdgeInsets.only(
-            top: 30,
+            top: AlignmentConstants.topPadding,
             left: AlignmentConstants.horizontalPadding,
             right: AlignmentConstants.horizontalPadding),
         child: Column(
@@ -260,24 +296,29 @@ class PackagesScreen extends StatelessWidget {
                               padding: EdgeInsets.zero,
                               itemBuilder: (context, index) {
                                 if (index == 0) {
-                                  if (packagesController.packages.length >= 4) {
+                                  if (packagesController.packages.length >=
+                                      packagesLimit) {
                                     return Container();
                                   } else if (packagesController
                                           .packages.length <
-                                      4) {
+                                      packagesLimit) {
                                     return PackagesWidgets()
                                         .createpkgButton(context, () {
                                       PortfolioController portfolioController =
                                           Get.find();
                                       portfolioController.getPortfolioBe();
                                       packagesController.resetControllers();
-                                      PersistentNavBarNavigator.pushNewScreen(
-                                          context,
-                                          screen: CreatePackage());
+                                      final currentPath = GoRouter.of(context)
+                                          .routerDelegate
+                                          .currentConfiguration
+                                          .fullPath;
+                                      GoRouter.of(context).go(
+                                          '$currentPath/${AppRoutes.createPackageScreen}');
                                     });
                                   }
                                 }
                                 return packageCard(
+                                  context: context,
                                   isWeb: false,
                                   id: packagesController
                                       .packages[index - 1].bookingItem!.id!,
@@ -292,16 +333,24 @@ class PackagesScreen extends StatelessWidget {
                                       ? ""
                                       : '${packagesController.packages[index - 1].location?.first.address}',
                                   category:
-                                      '${packagesController.packages[index - 1].catagory?.name}',
+                                      '${packagesController.packages[index - 1].bookingItem!.catagory?.name}',
                                   onPressed: () async {
-                                    PersistentNavBarNavigator.pushNewScreen(
-                                        context,
-                                        screen: ViewPackage(index: index - 1));
+                                    final currentPath = GoRouter.of(context)
+                                        .routerDelegate
+                                        .currentConfiguration
+                                        .fullPath;
+                                    packagesController.selectedPackage.value =
+                                        packagesController.packages[index - 1];
+                                    GoRouter.of(context).go(
+                                        '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(packagesController.packages[index - 1].bookingItem!.id.toString())}',
+                                        extra: packagesController
+                                            .packages[index - 1]);
                                   },
                                 );
                               },
                             ))),
                 )),
+            AlignmentConstants().bottomPaddingConst(context)
           ],
         ),
       ),
@@ -383,6 +432,7 @@ class PackagesScreen extends StatelessWidget {
       required String image,
       required String location,
       required Function() onPressed,
+      context,
       required int id}) {
     return GestureDetector(
         onTap: onPressed,
@@ -435,10 +485,8 @@ class PackagesScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    flex: 3,
-                    child: Padding(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: isWeb ? 10 : 20),
+                    child: Container(
+                      padding: const EdgeInsets.only(left: 10),
                       child: Text(title.capitalize!,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -446,36 +494,37 @@ class PackagesScreen extends StatelessWidget {
                               isWeb ? WebStyles.h6Bold() : WebStyles.h7bold()),
                     ),
                   ),
+                  const SizedBox(
+                    width: 12,
+                  ),
                   Expanded(
-                    flex: 2,
                     child: Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: isWeb ? 10 : 19),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          const Icon(
-                            Icons.location_on_outlined,
-                            size: 17,
-                            color: ColorConsts.kCancelButtonColor,
-                          ),
-                          const SizedBox(width: 3),
-                          Text(
-                            isWeb
-                                ? location.length > 12
-                                    ? '${location.substring(0, 12)}...'
-                                    : location
-                                : location.length > 10
-                                    ? '${location.substring(0, 10)}...'
-                                    : location,
-                            style: isWeb
-                                ? AppStyles.smallBody(
-                                    ColorConsts.kBodyTextColor)
-                                : AppStyles.smallBodySemiBold(
-                                    ColorConsts.kBodyTextColor),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ],
+                      padding: const EdgeInsets.only(right: 10),
+                      child: Container(
+                        alignment: Alignment.centerRight,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            const Icon(
+                              Icons.location_on_outlined,
+                              size: 17,
+                              color: ColorConsts.kCancelButtonColor,
+                            ),
+                            const SizedBox(width: 3),
+                            Flexible(
+                              child: Text(
+                                location,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: isWeb
+                                    ? AppStyles.smallBody(
+                                        ColorConsts.kBodyTextColor)
+                                    : AppStyles.smallBodySemiBold(
+                                        ColorConsts.kBodyTextColor),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   )
@@ -483,9 +532,7 @@ class PackagesScreen extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               Padding(
-                padding: isWeb
-                    ? const EdgeInsets.symmetric(horizontal: 10)
-                    : const EdgeInsets.symmetric(horizontal: 20),
+                padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   mainAxisSize: MainAxisSize.max,

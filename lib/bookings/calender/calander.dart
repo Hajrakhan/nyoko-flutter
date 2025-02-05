@@ -21,6 +21,8 @@ class CalenderScreen extends StatefulWidget {
 }
 
 class _CalenderScreenState extends State<CalenderScreen> {
+  PhotoshootController photoshootController = Get.put(PhotoshootController());
+
   DateTime? start = DateTime.now();
   DateTime? end = DateTime.now();
   bool selectionMode = false;
@@ -28,11 +30,12 @@ class _CalenderScreenState extends State<CalenderScreen> {
   DateTime _rangeStart = DateTime.now();
   DateTime _rangeEnd = DateTime.now();
   final CalendarFormat _calendarFormat = CalendarFormat.month;
-  PhotoshootController photoshootController = Get.find();
   final yourScrollController = ScrollController();
 
   @override
   void initState() {
+    photoshootController.getBookingsBe();
+
     setState(() {
       _date = DateTime.now();
       _rangeStart = DateTime.now();
@@ -102,19 +105,18 @@ class _CalenderScreenState extends State<CalenderScreen> {
 
   Widget app(context) {
     return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 10),
-                calender(),
-                const SizedBox(height: 20),
-                bookingsSection(false)
-              ],
-            ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 10),
+              calender(),
+              const SizedBox(height: 20),
+              bookingsSection(false),
+              AlignmentConstants().bottomPaddingConst(context)
+            ],
           ),
         ),
       ),
@@ -381,7 +383,6 @@ class _CalenderScreenState extends State<CalenderScreen> {
   }
 
   Widget getBookingsList(isWeb) {
-    PhotoshootController photoshootController = Get.find();
     // Consumer<BookingP>(
     //   builder: (context, BookingP bookingP, child) {
     List<BookingModel> bookings = photoshootController.pendingBookings;

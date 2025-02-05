@@ -6,8 +6,8 @@ on:
       - stage
 
 jobs:
-  build:
-    name: Build
+  build-and-deploy:
+    name: Build and Deploy to Digital Ocean
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -35,37 +35,11 @@ jobs:
         run: flutter pub get
 
       - name: Build Release Web
-        run: flutter build web --release --dart-define-from-file=env --web-renderer html
 
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: web-stage
-          path: ./build/web
+        run: flutter build web --release --web-renderer html --dart-define-from-file=env
 
-  deploy:
-    name: Deploy to Digital Ocean
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: web-stage
-          path: ./build/web
 
       - name: Deploy to Digital Ocean
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.SSH_HOST_STAGE }}
-          username: ${{ secrets.SSH_USERNAME_STAGE }}
-          password: ${{ secrets.SSH_PASSWORD_STAGE }}
-          port: 22
-          script: |
-            rm -rf /var/www/nyoko/*
-            mkdir -p /var/www/nyoko
-
-      - name: Copy files to server
         uses: appleboy/scp-action@master
         with:
           host: ${{ secrets.SSH_HOST_STAGE }}
@@ -100,7 +74,13 @@ jobs:
 
                 server_name ${{ secrets.SERVER_NAME_STAGE }};
 
-                return 301 https://$server_name$request_uri;
+                location /.well-known/acme-challenge/ {
+                    root /var/www/certbot;
+                }
+
+                location / {
+                    return 301 https://$server_name$request_uri;
+                }
             }
             server {
                 client_max_body_size 20M;

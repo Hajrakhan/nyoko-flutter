@@ -174,7 +174,7 @@ class EditProfileWeb extends StatelessWidget {
                                       ],
                                     ),
                                     const SizedBox(
-                                      height: 5,
+                                      height: 10,
                                     ),
                                     Row(
                                       children: [
@@ -199,6 +199,8 @@ class EditProfileWeb extends StatelessWidget {
                                                 initialEntryMode:
                                                     DatePickerEntryMode.input,
                                                 context: context,
+                                                errorInvalidText:
+                                                    "Age must be greater then 18",
                                                 locale:
                                                     const Locale('en', 'IN'),
                                                 initialDate: profileController
@@ -346,7 +348,9 @@ class EditProfileWeb extends StatelessWidget {
                                         obscureText: false,
                                         validator: Validators.addressValidation,
                                         required: true),
-
+                                    const SizedBox(
+                                      height: 20,
+                                    ),
                                     //phone
                                     inputField(
                                         context: context,
@@ -359,6 +363,9 @@ class EditProfileWeb extends StatelessWidget {
                                         obscureText: false,
                                         validator: Validators.phoneValidation,
                                         required: false),
+                                    const SizedBox(
+                                      height: 20,
+                                    ),
 
                                     inputField(
                                         context: context,

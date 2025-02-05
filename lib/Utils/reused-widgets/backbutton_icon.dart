@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 Widget backButton(context, {Function()? onPressed}) => Padding(
       padding: const EdgeInsets.only(left: 10),
@@ -8,6 +9,6 @@ Widget backButton(context, {Function()? onPressed}) => Padding(
           color: const Color.fromRGBO(213, 211, 212, 1),
           onPressed: onPressed ??
               () {
-                Navigator.of(context).pop();
+                GoRouter.of(context).pop();
               }),
     );

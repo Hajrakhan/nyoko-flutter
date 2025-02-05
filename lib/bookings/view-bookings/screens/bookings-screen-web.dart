@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
-import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
@@ -14,18 +13,31 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/not_found.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/request_card_web.dart';
-import 'package:nyoko/notifications/widgets/nothing-found.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-class PhotoshootScreenWeb extends StatelessWidget {
+class PhotoshootScreenWeb extends StatefulWidget {
+  PhotoshootScreenWeb({super.key});
+
+  @override
+  State<PhotoshootScreenWeb> createState() => _PhotoshootScreenWebState();
+}
+
+class _PhotoshootScreenWebState extends State<PhotoshootScreenWeb> {
   RefreshController chatRefreshController =
       RefreshController(initialRefresh: false);
-  PhotoshootScreenWeb({super.key});
-  PhotoshootController controller = Get.find();
+
   final yourScrollController = ScrollController();
 
   @override
   Widget build(BuildContext context) {
+    PhotoshootController photoshootController = Get.put(PhotoshootController());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (ModalRoute.of(context)?.isCurrent ?? false) {
+        photoshootController.getBookingsBe();
+      }
+    });
+
     chatRefreshController = RefreshController(initialRefresh: false);
     double width1 = MediaQuery.of(context).size.width * 0.12;
 
@@ -33,107 +45,103 @@ class PhotoshootScreenWeb extends StatelessWidget {
         resizeToAvoidBottomInset: false,
         extendBodyBehindAppBar: true,
         extendBody: true,
-        body: LayoutBuilder(builder: (context, constraints) {
-          if (constraints.maxWidth > 600) {
-            return Scaffold(
-              appBar: MyAppBar(),
-              body: RawScrollbar(
-                thumbColor: ColorConsts.kCardsColor,
-                radius: const Radius.circular(20),
-                controller: yourScrollController,
-                thumbVisibility: true,
-                thickness: 10,
-                trackVisibility: true,
-                child: SingleChildScrollView(
-                  controller: yourScrollController,
-                  child: Container(
-                    padding: EdgeInsets.only(
-                      top: 50,
-                      left: AlignmentConstants.getHorizontalPaddingWeb(context),
-                      right:
-                          AlignmentConstants.getHorizontalPaddingWeb(context),
-                    ),
-                    child: Obx(() {
-                      return Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SizedBox(
-                            width: width1,
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                WebReusedWidgets.headingWidget("Bookings"),
-                                Container(
-                                    padding: const EdgeInsets.only(top: 45),
-                                    height: MediaQuery.of(context).size.height *
-                                        0.4,
-                                    child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          inActiveTab('Active Bookings', 0),
-                                          inActiveTab('Past Bookings', 1),
-                                          inActiveTab('Cancelled Bookings', 2),
-                                        ])),
-                              ],
-                            ),
-                          ),
-                          SizedBox(
-                            width: AlignmentConstants.getHorizontalPaddingWeb(
-                                context),
-                          ),
-                          controller.isLoading.value == true
-                              ? loading(context)
-                              : controller.selectedIndex.value == 0
-                                  ? controller.pendingBookings.isEmpty
+        body: Scaffold(
+          appBar: MyAppBar(),
+          body: RawScrollbar(
+            thumbColor: ColorConsts.kCardsColor,
+            radius: const Radius.circular(20),
+            controller: yourScrollController,
+            thumbVisibility: true,
+            thickness: 10,
+            trackVisibility: true,
+            child: SingleChildScrollView(
+              controller: yourScrollController,
+              child: Container(
+                padding: EdgeInsets.only(
+                  top: 50,
+                  left: AlignmentConstants.getHorizontalPaddingWeb(context),
+                  right: AlignmentConstants.getHorizontalPaddingWeb(context),
+                ),
+                child: Obx(() {
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: width1,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            WebReusedWidgets.headingWidget("Bookings"),
+                            Container(
+                                padding: const EdgeInsets.only(top: 45),
+                                height:
+                                    MediaQuery.of(context).size.height * 0.4,
+                                child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      inActiveTab('Active Bookings', 0),
+                                      inActiveTab('Past Bookings', 1),
+                                      inActiveTab('Cancelled Bookings', 2),
+                                    ])),
+                          ],
+                        ),
+                      ),
+                      SizedBox(
+                        width:
+                            AlignmentConstants.getHorizontalPaddingWeb(context),
+                      ),
+                      photoshootController.isLoading.value == true
+                          ? loading(context)
+                          : photoshootController.selectedIndex.value == 0
+                              ? photoshootController.pendingBookings.isEmpty
+                                  ? NoPhotoshoot(
+                                      index: 1,
+                                      isWeb: true,
+                                    )
+                                  : Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        itemGrid(
+                                            context,
+                                            AppString.photoshootHeading1,
+                                            photoshootController
+                                                .pendingBookings),
+                                        const SizedBox(
+                                          height: 20,
+                                        )
+                                      ],
+                                    )
+                              : photoshootController.selectedIndex.value == 1
+                                  ? photoshootController.pastBookings.isEmpty
                                       ? NoPhotoshoot(
-                                          index: 1,
+                                          index: 2,
                                           isWeb: true,
                                         )
-                                      : Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            itemGrid(
-                                                context,
-                                                AppString.photoshootHeading1,
-                                                controller.pendingBookings),
-                                            const SizedBox(
-                                              height: 20,
-                                            )
-                                          ],
+                                      : itemGrid(
+                                          context,
+                                          AppString.photoshootHeading2,
+                                          photoshootController.pastBookings)
+                                  : photoshootController
+                                          .cancelledBookings.isEmpty
+                                      ? NoPhotoshoot(
+                                          index: 3,
+                                          isWeb: true,
                                         )
-                                  : controller.selectedIndex.value == 1
-                                      ? controller.pastBookings.isEmpty
-                                          ? NoPhotoshoot(
-                                              index: 2,
-                                              isWeb: true,
-                                            )
-                                          : itemGrid(
-                                              context,
-                                              AppString.photoshootHeading2,
-                                              controller.pastBookings)
-                                      : controller.cancelledBookings.isEmpty
-                                          ? NoPhotoshoot(
-                                              index: 3,
-                                              isWeb: true,
-                                            )
-                                          : itemGrid(
-                                              context,
-                                              AppString.photoshootHeading3,
-                                              controller.cancelledBookings)
-                        ],
-                      );
-                    }),
-                  ),
-                ),
+                                      : itemGrid(
+                                          context,
+                                          AppString.photoshootHeading3,
+                                          photoshootController
+                                              .cancelledBookings)
+                    ],
+                  );
+                }),
               ),
-            );
-          } else {
-            return BottomBarNew();
-          }
-        }));
+            ),
+          ),
+        ));
   }
 
   Widget loading(BuildContext context) {
@@ -163,6 +171,7 @@ class PhotoshootScreenWeb extends StatelessWidget {
 
   Widget itemGrid(context, String? title, List<BookingModel> bookings) {
     int count = bookings.length;
+    PhotoshootController photoshootController = Get.find();
 
     var size = MediaQuery.of(context).size;
     double itemHeight = 243;
@@ -204,11 +213,11 @@ class PhotoshootScreenWeb extends StatelessWidget {
                       return RequestCardWeb(
                         booking: bookings[index],
                         key: ValueKey(bookings[index].id),
-                        name: controller.isPhotographer
+                        name: photoshootController.isPhotographer
                             ? '${bookings[index].user?.firstName}  ${bookings[index].user?.lastName}'
                             : '${bookings[index].photographer?.firstName}  ${bookings[index].photographer?.lastName}',
                         location: '${bookings[index].bookingLocation}',
-                        avatar: controller.isPhotographer
+                        avatar: photoshootController.isPhotographer
                             ? '${bookings[index].user?.profilePhoto}'
                             : '${bookings[index].photographer?.profilePhoto}',
                         time: CommonFunctions.formatTime(
@@ -217,7 +226,7 @@ class PhotoshootScreenWeb extends StatelessWidget {
                         date: DateFormat('dd-MM-yyyy')
                             .format(bookings[index].startDate!),
                         message: bookings[index].about!,
-                        isPhotographer: controller.isPhotographer,
+                        isPhotographer: photoshootController.isPhotographer,
                         price: '${bookings[index].price}',
                         totalPrices: '${bookings[index].priceindigit}',
                         status: bookings[index].bookingStatus?.name,
@@ -235,15 +244,17 @@ class PhotoshootScreenWeb extends StatelessWidget {
   }
 
   Widget inActiveTab(String? text, int index) {
+    PhotoshootController photoshootController = Get.find();
+
     return InkWell(
       onTap: () {
-        controller.selectedIndex.value = index;
+        photoshootController.selectedIndex.value = index;
       },
       child: Container(
           padding: const EdgeInsets.only(
             bottom: 3,
           ),
-          decoration: controller.selectedIndex.value == index
+          decoration: photoshootController.selectedIndex.value == index
               ? const BoxDecoration(
                   border: Border(
                       bottom: BorderSide(
@@ -254,7 +265,7 @@ class PhotoshootScreenWeb extends StatelessWidget {
           margin: const EdgeInsets.symmetric(vertical: 10),
           child: Text(text!,
               style: WebStyles.h6Bold(
-                  color: controller.selectedIndex.value == index
+                  color: photoshootController.selectedIndex.value == index
                       ? ColorConsts.kHeadingsAndLogosColor
                       : ColorConsts.kBodyTextColor))),
     );

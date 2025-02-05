@@ -28,10 +28,8 @@ class EditPackageForm extends StatelessWidget {
   EditPackageForm({
     super.key,
     required this.isWeb,
-    required this.index,
   });
   bool isWeb;
-  int index;
   PackagesController packagesController = Get.find();
   ProfileController profileController = Get.put(ProfileController());
   final RegExp urlRegex = RegExp(r'^(?:[a-z]+:)?//', caseSensitive: false);
@@ -215,8 +213,8 @@ class EditPackageForm extends StatelessWidget {
                             ),
                             Padding(
                                 padding: const EdgeInsets.only(right: 20),
-                                child: packagesController
-                                        .portfolioIds.isNotEmpty
+                                child: packagesController.portfolioIds.length >=
+                                        4
                                     ? const Icon(
                                         Icons.done,
                                         color: ColorConsts.kAcceptButtonColor,
@@ -404,7 +402,7 @@ class EditPackageForm extends StatelessWidget {
                           padding: const EdgeInsets.only(bottom: 20),
                           child: inputField(
                               context: context,
-                              title: 'Search Location',
+                              title: 'Shoot Location',
                               required: true,
                               controller:
                                   packagesController.locationController.value,
@@ -443,7 +441,7 @@ class EditPackageForm extends StatelessWidget {
                                       fontFamily: kFontFamily,
                                     )),
                                 onTap: () => packagesController
-                                    .onLocationUpdated(index, index1));
+                                    .onLocationUpdated(index1));
                           },
                         )
                       : const SizedBox(),
@@ -479,14 +477,15 @@ class EditPackageForm extends StatelessWidget {
                   buttonCustom(
                       context: context,
                       title: 'Submit',
-                      onPressed: () =>
-                          packagesController.updatePackage(context, index)),
+                      onPressed: () => packagesController.updatePackage(context,
+                          pop: false)),
                   const SizedBox(
                     height: AlignmentConstants.bottomPadding,
                   )
                 ],
               ),
             ),
+            AlignmentConstants().bottomPaddingConst(context)
           ],
         ),
       ),

@@ -9,6 +9,7 @@ import 'package:nyoko/Utils/text_consts/loading_message.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/auth/message.dart';
+import 'package:nyoko/auth/screens/reset_password_screen.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/backend/user.dart';
@@ -40,12 +41,13 @@ class ResetPasswordController extends GetxController {
   Future<void> resetPassword(context) async {
     try {
       iserr.value = false;
-      if (formKey.currentState!.validate()) {
-        if (passController.value.text.isEmpty ||
-            npassController.value.text.isEmpty) {
-          iserr.value = true;
-          error.value = MessageText.pleaseFillAllFields;
-        } else if (passController.value.text != npassController.value.text) {
+      if (passController.value.text.isEmpty ||
+          npassController.value.text.isEmpty ||
+          codeController.value.text.isEmpty) {
+        iserr.value = true;
+        error.value = MessageText.pleaseFillAllFields;
+      } else if (formKey.currentState!.validate()) {
+        if (passController.value.text != npassController.value.text) {
           iserr.value = true;
           error.value = MessageText.passwordsDoNotMatch;
         } else {
@@ -80,53 +82,39 @@ class ResetPasswordController extends GetxController {
   }
 
   Future<void> forgetPassword(context, isWeb) async {
-    if (emailController.value.text.isEmpty) {
-      iserr.value = true;
-      error.value = MessageText.pleaseFillAllFields;
-      return;
-    }
-    if (!emailController.value.text.contains('@')) {
-      iserr.value = true;
-      error.value = MessageText.invalidEmail;
-      return;
-    }
+    try {
+      // Check if the entered email is valid using a regular expression
 
-    EasyLoading.show(status: LoadingMessage.inProgress);
-    FocusScope.of(context).unfocus();
-    ScreenArguments args = ScreenArguments(
-      onBack: () {
-        GoRouter.of(context).go(AppRoutes.initialRoute);
-      },
-      title: MessageText.resetPasswordLinkSent,
-      message: MessageText.resetPasswordLinkSentBody,
-      message2: null,
-      button: null,
-    );
-    Auth.forgotPassword(emailController.value.text).then((value) => {
-          iserr.value = false,
-          error.value = "",
-          EasyLoading.dismiss(),
-          if (value == 200)
-            {
-              if (isWeb)
-                {
-                  args.button = "Go to Login Page",
-                  args.onPressed = () {
-                    GoRouter.of(context).go(AppRoutes.initialRoute);
-                  },
-                  WebReusedWidgets().successMessageBox(context, args)
-                }
-              else
-                {
-                  Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) =>
-                              SuccessMessageScreen(args: args)))
-                }
-            }
-          else
-            {iserr.value = true, error.value = MessageText.emailNotFound}
-        });
+      if (emailController.value.text.isEmpty) {
+        iserr.value = true;
+        error.value = MessageText.emptyEmailField;
+        return;
+      }
+      if (!RegExp(r'^[\w-]+(\.[\w-]+)*@[\w-]+(\.[\w-]+)+$')
+          .hasMatch((emailController.value.text))) {
+        iserr.value = true;
+        error.value = MessageText.invalidEmail;
+        return;
+      }
+
+      EasyLoading.show(status: LoadingMessage.inProgress);
+      FocusScope.of(context).unfocus();
+
+      Auth.forgotPassword(emailController.value.text).then((value) => {
+            iserr.value = false,
+            error.value = "",
+            EasyLoading.dismiss(),
+            if (value == 200)
+              {
+                Navigator.push(context,
+                    MaterialPageRoute(builder: (context) => ResetPassScreen()))
+              }
+            else
+              {iserr.value = true, error.value = MessageText.emailNotFound}
+          });
+    } catch (e) {
+    } finally {
+      EasyLoading.dismiss();
+    }
   }
 }

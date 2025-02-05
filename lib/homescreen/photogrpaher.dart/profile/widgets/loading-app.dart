@@ -3,6 +3,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:shimmer/shimmer.dart';
 
 Widget shimmerEffect(context) => Scaffold(
+      backgroundColor: ColorConsts.kBackgroundColor,
       appBar: AppBar(),
       body: SingleChildScrollView(
         child: Container(
