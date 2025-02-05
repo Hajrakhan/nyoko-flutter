@@ -30,6 +30,7 @@ import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:upgrader/upgrader.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:zipy_flutter/zipy_flutter.dart';
 
 const DarwinInitializationSettings initializationSettingsDarwin =
     DarwinInitializationSettings(notificationCategories: [
@@ -223,7 +224,8 @@ class _MyAppState extends State<MyApp> {
       )
       ..dismissOnTap = false;
 
-    return MultiProvider(
+    return ZipyWrapper(
+        child: MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => ProfileP()),
       ],
@@ -231,7 +233,7 @@ class _MyAppState extends State<MyApp> {
         key: Get.key,
         initialBinding: InitialBindings(),
         debugShowCheckedModeBanner: false,
-        navigatorObservers: [NavigatorObserver()],
+        navigatorObservers: [NavigatorObserver(), ZipyNavigationObserver()],
         themeMode: ThemeMode.dark,
         title: 'NYOKO',
         localizationsDelegates: const [
@@ -375,6 +377,6 @@ class _MyAppState extends State<MyApp> {
                   child: child!,
                 )),
       ),
-    );
+    ));
   }
 }

@@ -7,10 +7,12 @@ import 'package:nyoko/Utils/consts/env_file.dart';
 import 'package:web_socket_channel/status.dart' as status;
 import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:http_parser/http_parser.dart';
+import 'package:zipy_flutter/zipy_flutter.dart';
 
 class ApiWrapper {
   static final String? _baseUrl = envConsts().BASE_URL;
   static final String? _version = envConsts().API_VERSION;
+  static final client = ZipyHttpClient();
 
   static Future<http.Response> get(String path,
       {Map<String, String>? headers,
@@ -35,7 +37,7 @@ class ApiWrapper {
         'Content-Type': 'application/json',
       };
     }
-    return await http.get(Uri.parse(baseUrl! + version! + path),
+    return await client.get(Uri.parse(baseUrl! + version! + path),
         headers: headers);
   }
 
@@ -55,7 +57,7 @@ class ApiWrapper {
         'Content-Type': 'application/json',
       };
     }
-    return await http.post(Uri.parse(_baseUrl! + _version! + path),
+    return await client.post(Uri.parse(_baseUrl! + _version! + path),
         headers: headers, body: jsonEncode(body));
   }
 
@@ -95,7 +97,7 @@ class ApiWrapper {
     }
 
     request.headers.addAll(headers);
-    return await request.send();
+    return await client.send(request);
   }
 
   static Future<http.Response> put(String path,
@@ -114,7 +116,7 @@ class ApiWrapper {
         'Content-Type': 'application/json',
       };
     }
-    return await http.put(Uri.parse(_baseUrl! + _version! + path),
+    return await client.put(Uri.parse(_baseUrl! + _version! + path),
         headers: headers, body: jsonEncode(body));
   }
 
@@ -136,10 +138,10 @@ class ApiWrapper {
       };
     }
     if (body != null) {
-      return await http.delete(Uri.parse(_baseUrl! + _version! + path),
+      return await client.delete(Uri.parse(_baseUrl! + _version! + path),
           body: jsonEncode(body), headers: headers);
     } else {
-      return await http.delete(Uri.parse(_baseUrl! + _version! + path),
+      return await client.delete(Uri.parse(_baseUrl! + _version! + path),
           headers: headers);
     }
   }
@@ -178,7 +180,7 @@ class ApiWrapper {
     var bodyMap = Map<String, String>.from(body);
     request.fields.addAll(bodyMap);
     request.headers.addAll(headers);
-    return await request.send();
+    return await client.send(request);
   }
 
   static Future<http.StreamedResponse> updatePackageWithWeb(
@@ -223,7 +225,7 @@ class ApiWrapper {
     var bodyMap = Map<String, String>.from(body);
     request.fields.addAll(bodyMap);
     request.headers.addAll(headers);
-    return await request.send();
+    return await client.send(request);
   }
 
   static Future<http.StreamedResponse> createPackageWithMultipart(String path,
@@ -263,7 +265,7 @@ class ApiWrapper {
     var bodyMap = Map<String, String>.from(body);
     request.fields.addAll(bodyMap);
     request.headers.addAll(headers);
-    return await request.send();
+    return await client.send(request);
   }
 
 //package create with multipart
@@ -308,7 +310,7 @@ class ApiWrapper {
     var bodyMap = Map<String, String>.from(body);
     request.fields.addAll(bodyMap);
     request.headers.addAll(headers);
-    return await request.send();
+    return await client.send(request);
   }
 
   static Future<http.StreamedResponse> becomeaPhotographer(
@@ -351,7 +353,7 @@ class ApiWrapper {
     //_InternalLinkedHashMap<String, dynamic> convert body to it
     print(body);
     request.headers.addAll(headers);
-    return await request.send();
+    return await client.send(request);
   }
 
   //upload files to dropbox
@@ -382,7 +384,7 @@ class ApiWrapper {
     var bodyMap = Map<String, String>.from(body);
     request.fields.addAll(bodyMap);
     request.headers.addAll(headers);
-    return await request.send();
+    return await client.send(request);
   }
 
   static Future<http.StreamedResponse> uploadImageByUint8(
@@ -425,25 +427,12 @@ class ApiWrapper {
       request.fields.addAll(bodyMap);
     }
     request.headers.addAll(headers);
-    return await request.send();
+    return await client.send(request);
   }
 }
 
 class WebSocketWrapper {
-  // static final String? _baseUrl = dotenv.env['WSS_URL'];
   static final String? _baseUrl = envConsts().WSS_URL;
-  // static Future<WebSocketChannel> connect(String path) async {
-  //   final LocalStorage storage = LocalStorage('nyoko');
-  //   final token = storage.getItem('token');
-  //   //add token to query params
-  //   final queryParams = {'token': token};
-  //   final uri = Uri.parse(_baseUrl! + path + '?token=$token');
-
-  //   final uriWithQueryParams = uri.replace(queryParameters: queryParams);
-  //   print(uriWithQueryParams);
-  //   //dont connect if already connected
-  //   return WebSocketChannel.connect(uriWithQueryParams);
-  // }
 
   static Future<WebSocketChannel> connect(String path) async {
     final LocalStorage storage = LocalStorage('nyoko');
@@ -453,11 +442,10 @@ class WebSocketWrapper {
     final uri = Uri.parse(_baseUrl! + path);
     final uriWithQueryParams = uri.replace(queryParameters: queryParams);
 
-    //dont connect if already connected
     return WebSocketChannel.connect(uriWithQueryParams);
   }
 
   static Future<void> close(WebSocketChannel channel) async {
-    await channel.sink.close(status.goingAway);
+    await channel.sink.close();
   }
 }

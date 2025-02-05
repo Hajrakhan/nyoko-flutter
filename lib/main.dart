@@ -42,7 +42,7 @@ Future<void> main() async {
   final LocalStorage storage = LocalStorage('nyoko');
   runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized();
-    // Zipy.init(key: 'ba06908f');
+    Zipy.init(key: '3a58b452');
     await storage.ready;
     AuthController authController = Get.put(AuthController());
     try {
@@ -78,11 +78,15 @@ Future<void> main() async {
     );
     setPathUrlStrategy();
     runApp(const RestartWidget(child: MyApp()));
-  }, (error, stackTrace) {
+  }, (error, stackTrace) async {
     print('Error captured in web logs: $error, Stack Trace: $stackTrace');
     Sentry.captureException(
       error,
       stackTrace: stackTrace,
+    );
+    await Zipy.logException(
+      exceptionObj: error,
+      message: stackTrace.toString(),
     );
   });
 }

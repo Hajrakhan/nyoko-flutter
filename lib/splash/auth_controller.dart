@@ -15,6 +15,7 @@ import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/setting-controller.dart';
+import 'package:zipy_flutter/zipy_flutter.dart';
 
 import '../backend/auth.dart';
 
@@ -71,6 +72,8 @@ class AuthController extends GetxController {
             );
             await storage.setItem('device_token', deviceToken);
           }
+          var email = await storage.getItem('email');
+          Zipy.identify(email.toString(), {});
         } catch (e) {
           debugPrint(e.toString());
         }
@@ -80,7 +83,45 @@ class AuthController extends GetxController {
       int response = await Auth.refreshToken();
       if (response == 200) {
         isLoggedIn.value = true;
-
+        if (kIsWeb) {
+          try {
+            FirebaseMessaging.instance.requestPermission();
+            final webKey = await FirebaseMessaging.instance.getToken(
+                    vapidKey:
+                        "BG8fd2MtMrDgeOesBm1De0g5bJRpMzvmQnf1lSPzddDhF8PHHojkMpNspX1e3_QmtaGl-KBg-YVdXBHrcGZceAI") ??
+                '';
+            if (webKey.isNotEmpty) {
+              await ApiWrapper.post(
+                '/user/add/device/token/',
+                body: {
+                  'device_token': webKey,
+                },
+                isauthenticated: true,
+              );
+            }
+          } catch (e) {
+            debugPrint(e.toString());
+          }
+        } else {
+          try {
+            String deviceToken =
+                await FirebaseMessaging.instance.getToken() ?? '';
+            if (deviceToken.isNotEmpty) {
+              await ApiWrapper.post(
+                '/user/add/device/token/',
+                body: {
+                  'device_token': deviceToken,
+                },
+                isauthenticated: true,
+              );
+              await storage.setItem('device_token', deviceToken);
+            }
+          } catch (e) {
+            debugPrint(e.toString());
+          }
+        }
+        var email = await storage.getItem('email');
+        Zipy.identify(email.toString(), {});
         return true;
       } else {
         isLoggedIn.value = false;
