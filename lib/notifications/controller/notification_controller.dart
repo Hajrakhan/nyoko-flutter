@@ -173,6 +173,7 @@ class NotificationController extends GetxController {
     String url = notification.url!.replaceFirst('https://nyoko.com', "");
     url = url.replaceFirst('https://api.nyoko.com', "");
 
+
     if (url.isNotEmpty) {
       final currentPath =
           GoRouter.of(context).routerDelegate.currentConfiguration.fullPath;
