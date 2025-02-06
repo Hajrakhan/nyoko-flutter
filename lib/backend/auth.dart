@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/functions/api.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/auth/models/login.dart';
 import 'package:nyoko/auth/models/signup.dart';
 
@@ -212,7 +213,7 @@ class Auth {
         if (decodedJson.containsKey("error")) {
           throw Exception(decodedJson["error"]);
         } else {
-          throw Exception(MessageText.otpVerificationFailed);
+          throw Exception(SystemErrorMessages.otpVerificationFailed);
         }
       }
     } catch (e) {

@@ -16,6 +16,8 @@ import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/text_consts/photoshoot_detail_action_text.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
@@ -471,12 +473,10 @@ class BookingDetailWidgets {
                                     .pop();
                                 Future.delayed(const Duration(seconds: 1), () {
                                   if (bookingStatus == "Confirmed") {
-                                    showSnackBar(
-                                        "Link successfully attached, now you can deliver the booking",
-                                        true,
-                                        context);
+                                    showSnackBar(SuccessMessage.linkAttached,
+                                        true, context);
                                   } else {
-                                    showSnackBar("Link successfully updated",
+                                    showSnackBar(SuccessMessage.linkUpdated,
                                         true, context);
                                   }
                                 });
@@ -484,7 +484,7 @@ class BookingDetailWidgets {
                                 Navigator.of(context, rootNavigator: true)
                                     .pop();
                                 showSnackBar(
-                                    "Failed to attach Link. Try again later",
+                                    SystemErrorMessages.failedAttachLink,
                                     false,
                                     context);
                               }
@@ -574,12 +574,10 @@ class BookingDetailWidgets {
                                 ).pop();
                                 Future.delayed(const Duration(seconds: 1), () {
                                   if (bookingStatus == "Confirmed") {
-                                    showSnackBar(
-                                        "Link successfully attached, now you can deliver the booking",
-                                        true,
-                                        context);
+                                    showSnackBar(SuccessMessage.linkAttached,
+                                        true, context);
                                   } else {
-                                    showSnackBar("Link successfully updated",
+                                    showSnackBar(SuccessMessage.linkUpdated,
                                         true, context);
                                   }
                                 });
@@ -588,7 +586,7 @@ class BookingDetailWidgets {
                                   context,
                                 ).pop();
                                 showSnackBar(
-                                    "Failed to attach Link. Try again later",
+                                    SystemErrorMessages.failedAttachLink,
                                     false,
                                     context);
                               }

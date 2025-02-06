@@ -21,6 +21,7 @@ import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/models/chat_model.dart';
@@ -439,15 +440,13 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
         if (result.files.first.name.endsWith('.pdf')) {
           if (_sizeKbs > maxSizeKbs) {
             showSnackBar(
-                "Unable to send file as the file size is greater than 16mb.",
-                false,
-                context);
+                SystemErrorMessages.fileSizeExceedsLimit, false, context);
           } else {
             filePicked = result;
             _showPDFPreview(context, result);
           }
         } else {
-          showSnackBar("Please select a valid PDF file.", false, context);
+          showSnackBar(ValidationErrors.invalidPDFFile, false, context);
         }
       }
     }

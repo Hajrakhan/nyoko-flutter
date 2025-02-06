@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/backend/common.dart';
@@ -57,7 +58,7 @@ class SettingController extends GetxController {
     if (questionController.text.trim().isEmpty ||
         detailsController.text.trim().isEmpty) {
       isError.value = true;
-      error.value = 'Please fill out all required fields';
+      error.value = ValidationErrors.pleaseFillAllFields;
     } else {
       if (formKey.currentState!.validate()) {
         EasyLoading.show(status: 'Submitting...');
@@ -104,8 +105,7 @@ class SettingController extends GetxController {
         } else {
           EasyLoading.dismiss();
           isError.value = true;
-          error.value =
-              'We are not able to share your feedback at the moment. Please try again later';
+          error.value = SystemErrorMessages.failedToAddFeedback;
         }
       }
     }
@@ -203,7 +203,7 @@ class SettingController extends GetxController {
       }
     } else {
       isError.value = true;
-      error.value = 'Please fill out all required fields';
+      error.value = ValidationErrors.pleaseFillAllFields;
     }
   }
 

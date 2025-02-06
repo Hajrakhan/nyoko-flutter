@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/dispute.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
@@ -22,7 +23,7 @@ class DisputeController extends GetxController {
   Future<bool?> startDispute(context, bookingId) async {
     if (detailsController.text == "") {
       isError.value = true;
-      error.value = "Please fill the details";
+      error.value = ValidationErrors.fillAllDetails;
       return null;
     } else {
       int? status = await Bookings()

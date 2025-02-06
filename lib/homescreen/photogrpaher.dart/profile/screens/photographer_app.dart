@@ -14,6 +14,8 @@ import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
@@ -980,7 +982,7 @@ class PhotographerScreenApp extends StatelessWidget {
                           Navigator.of(context).pop();
                           Navigator.of(context).pop();
                           showSnackBar(
-                              "The user has been blocked", true, context1);
+                              SuccessMessage.userBlocked, true, context1);
                           await Future.delayed(Duration(seconds: 1));
 
                           BottombarController bottombarController = Get.find();
@@ -997,7 +999,7 @@ class PhotographerScreenApp extends StatelessWidget {
                           Navigator.of(context).pop();
                           Navigator.of(context).pop();
                           showSnackBar(
-                              "You can't block a user with active bookings. Please resolve your bookings before blocking them",
+                              SystemErrorMessages.userWithActiveBookingBlocked,
                               false,
                               context);
                         }
@@ -1161,12 +1163,13 @@ class PhotographerScreenApp extends StatelessWidget {
                                     .replace('/${AppRoutes.homeScreen}');
 
                                 showSnackBar(
-                                    "The user has been blocked", true, context);
+                                    SuccessMessage.userBlocked, true, context);
                               } else {
                                 Navigator.of(context).pop();
                                 Navigator.of(context).pop();
                                 showSnackBar(
-                                    "You can't block a user with active bookings. Please resolve your bookings before blocking them",
+                                    SystemErrorMessages
+                                        .userWithActiveBookingBlocked,
                                     false,
                                     context);
                               }

@@ -7,6 +7,8 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/functions/parse_error.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/locations.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
@@ -194,16 +196,15 @@ class PackagesController extends GetxController {
   updatePackage(context, {bool pop = true}) async {
     try {
       if (selectedImagePath.value == "") {
-        throw Exception("Please select a cover image");
+        throw Exception(ValidationErrors.emptyCover);
       } else if (portfolioIds.length < 4) {
-        throw Exception("Please attach at least 4 portfolio images");
+        throw Exception(ValidationErrors.portfolioImagesGreaterthan4);
       } else if (selectedCategory == null) {
-        throw Exception("Please select a category");
+        throw Exception(ValidationErrors.emptyCategory);
       } else if (locationIds.value == -1) {
-        throw Exception("Please add a location");
+        throw Exception(ValidationErrors.emptyLocation);
       } else if (!formKey.currentState!.validate()) {
-        throw Exception(
-            "Please ensure you fill in all mandatory details correctly and try again");
+        throw Exception(ValidationErrors.pleaseFillAllFields);
       } else {
         error.value = "";
         isError.value = false;
@@ -243,7 +244,7 @@ class PackagesController extends GetxController {
           getPackageById(selectedPackage.value.bookingItem!.id!);
 
           isError.value = false;
-          error.value = 'Package updated successfully';
+          error.value = SuccessMessage.packageUpdated;
           Future.delayed(const Duration(seconds: 3), () {
             error.value = "";
             isError.value = false;
@@ -353,18 +354,15 @@ class PackagesController extends GetxController {
     try {
       // Input validation
       if (selectedImagePath.value == "") {
-        throw Exception("Please select a cover image.");
-      } else if (portfolioIds.isEmpty) {
-        throw Exception("Please attach portfolio images.");
+        throw Exception(ValidationErrors.emptyCover);
       } else if (portfolioIds.length < 4) {
-        throw Exception("Please attach at least 4 portfolio images");
+        throw Exception(ValidationErrors.portfolioImagesGreaterthan4);
       } else if (selectedCategory == null) {
-        throw Exception("Please select a category.");
+        throw Exception(ValidationErrors.emptyCategory);
       } else if (locationIds.value == -1) {
-        throw Exception("Please add a location.");
+        throw Exception(ValidationErrors.emptyLocation);
       } else if (!formKey.currentState!.validate()) {
-        throw Exception(
-            "Please ensure you fill in all mandatory details correctly and try again.");
+        throw Exception(ValidationErrors.pleaseFillAllFields);
       } else {
         isError.value = false;
         error.value = "";
@@ -393,7 +391,7 @@ class PackagesController extends GetxController {
 
         if (status == 201) {
           getPackages();
-          error.value = 'Package created successfully';
+          error.value = SuccessMessage.packageCreated;
           isError.value = false;
           Future.delayed(const Duration(seconds: 3), () {
             error.value = "";

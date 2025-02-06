@@ -7,6 +7,7 @@ list(APPEND FLUTTER_PLUGIN_LIST
   open_file_linux
   sentry_flutter
   url_launcher_linux
+  zipy_flutter
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST

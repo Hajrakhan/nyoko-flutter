@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/notifications/widgets/nothing-found.dart';
 import 'package:nyoko/packages/packages-controller.dart';
@@ -62,7 +63,7 @@ attachPortfolio(
   ).then((v) {
     if (packagesController.portfolioIds.length < 4) {
       Future.delayed(Duration(seconds: 1)).then((v) => showSnackBar(
-          "Please attach at least 4 portfolio images", false, context));
+          ValidationErrors.portfolioImagesGreaterthan4, false, context));
     }
   });
 }
@@ -122,7 +123,7 @@ attachPortfolioWidget(context, isWeb) {
               packagesController.attachImagesFromGallery(context);
             } else {
               showSnackBar(
-                  "You can only select up to 30 images.", false, context);
+                  ValidationErrors.maxPortfolioImagesCheck, false, context);
             }
           },
           child: Container(

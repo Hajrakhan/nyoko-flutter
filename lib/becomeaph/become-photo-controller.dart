@@ -8,12 +8,13 @@ import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/env_file.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
-import 'package:path/path.dart';
 
 class BecomePhotographerController extends GetxController {
   ProfileController profileController = Get.find();
@@ -40,7 +41,7 @@ class BecomePhotographerController extends GetxController {
       profileController.isError.value = false;
       profileController.error.value = "";
 
-      EasyLoading.showSuccess("Your profile has been updated successfully");
+      EasyLoading.showSuccess(SuccessMessage.profileUpdated);
       await Future.delayed(const Duration(seconds: 3));
       EasyLoading.dismiss();
       return true;
@@ -90,15 +91,14 @@ class BecomePhotographerController extends GetxController {
               } else {}
             }
           } else {
-            showSnackBar("Please select a valid PDF file.", false, context);
+            showSnackBar(ValidationErrors.invalidPDFFile, false, context);
           }
         }
       }
     } catch (e) {
       EasyLoading.dismiss();
 
-      showSnackBar("There was an error uploading PDF file. Please try again",
-          false, context);
+      showSnackBar(SystemErrorMessages.pDFUploadFailed, false, context);
     }
   }
 
@@ -127,10 +127,7 @@ class BecomePhotographerController extends GetxController {
             profileController.isError.value = false;
           }
         } else {
-          showSnackBar(
-              "Unsupported file type. Please select a PNG or JPG image.",
-              false,
-              context);
+          showSnackBar(ValidationErrors.invalidImageType, false, context);
         }
       }
     });
@@ -146,7 +143,7 @@ class BecomePhotographerController extends GetxController {
       );
       if (status == true) {
         packagesController.error.value = "";
-        EasyLoading.showSuccess("Package updated successfully");
+        EasyLoading.showSuccess(SuccessMessage.packageUpdated);
         await Future.delayed(Duration(seconds: 2));
         return true;
       } else {
@@ -157,7 +154,8 @@ class BecomePhotographerController extends GetxController {
       if (status == true) {
         packagesController.error.value = "";
 
-        EasyLoading.showSuccess("Package created successfully");
+        EasyLoading.showSuccess(SuccessMessage.packageUpdated);
+
         await Future.delayed(Duration(seconds: 2));
         return true;
       } else {

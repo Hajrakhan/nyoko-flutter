@@ -17,6 +17,8 @@ import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
@@ -692,7 +694,7 @@ class PhotographerScreenWeb extends StatelessWidget {
                           HomeController homeController = Get.find();
                           Navigator.of(context).pop();
                           showSnackBar(
-                              "The user has been blocked", true, context);
+                              SuccessMessage.userBlocked, true, context);
                           if (AuthController().isVerifiedPhotographer) {
                             GoRouter.of(context)
                                 .replace('/${AppRoutes.dashbaordScreen}');
@@ -703,7 +705,7 @@ class PhotographerScreenWeb extends StatelessWidget {
                         } else {
                           Navigator.of(context).pop();
                           showSnackBar(
-                              "You can't block a user with active bookings. Please resolve your bookings before blocking them",
+                              SystemErrorMessages.userWithActiveBookingBlocked,
                               false,
                               context);
                         }
@@ -823,7 +825,8 @@ class PhotographerScreenWeb extends StatelessWidget {
                                 } else {
                                   Navigator.of(context).pop();
                                   showSnackBar(
-                                      "You can't block a user with active bookings. Please resolve your bookings before blocking them",
+                                      SystemErrorMessages
+                                          .userWithActiveBookingBlocked,
                                       false,
                                       context);
                                 }

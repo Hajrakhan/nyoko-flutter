@@ -19,6 +19,8 @@ import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/becomeaph/become-photo-controller.dart';
 import 'package:nyoko/becomeaph/widgets/add-idcard.dart';
@@ -316,7 +318,7 @@ class _BecomePhotographerScreenState
                         }
                       } else {
                         profileController.error.value =
-                            "Please finish all required steps in the checklist to proceed";
+                            ValidationErrors.completeAllSteps;
                         profileController.isError.value = true;
                       }
                     },
@@ -640,7 +642,7 @@ class _BecomePhotographerScreenState
                                     profileController.error.value = "";
 
                                     EasyLoading.showSuccess(
-                                        "Your profile has been updated successfully");
+                                        SuccessMessage.profileUpdated);
                                     await Future.delayed(
                                         const Duration(seconds: 3));
                                     EasyLoading.dismiss();
@@ -1007,7 +1009,7 @@ class _BecomePhotographerScreenState
               becomephotographerController
                       .profileController.profile.value.idCard !=
                   null) {
-            EasyLoading.showSuccess("ID Card has been uploaded successfully");
+            EasyLoading.showSuccess(SuccessMessage.idCardUploaded);
             await Future.delayed(Duration(seconds: 2));
             EasyLoading.dismiss();
             if (becomephotographerController

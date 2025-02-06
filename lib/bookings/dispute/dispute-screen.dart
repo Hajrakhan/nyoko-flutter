@@ -13,6 +13,7 @@ import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/dispute/dispute-controller.dart';
 import 'package:nyoko/bookings/dispute/dispute-widgets.dart';
@@ -270,10 +271,7 @@ class Dispute extends StatelessWidget {
     } else if (status == false) {
       Navigator.of(context).pop();
 
-      showSnackBar(
-          "You can't create a dispute on this booking. Try again later",
-          false,
-          context);
+      showSnackBar(SystemErrorMessages.failedToCreateDispute, false, context);
     }
   }
 
