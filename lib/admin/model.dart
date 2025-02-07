@@ -12,7 +12,6 @@ class AprovalRequests {
   AprovalRequests({this.count, this.results});
 
   factory AprovalRequests.fromJson(Map<String, dynamic> json) {
-    print(json);
     return AprovalRequests(
       count: json['count'],
       results: List<Data>.from(json["results"]!.map((x) => Data.fromJson(x))),

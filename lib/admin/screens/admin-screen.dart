@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nyoko/admin/screens/home-screen-web.dart';
-import 'package:nyoko/admin/screens/homescreen-app.dart';
+import 'package:nyoko/admin/screens/aproval-request-app.dart';
 
 class AdminHomeScreen extends StatefulWidget {
   AdminHomeScreen({super.key});
@@ -14,9 +14,9 @@ class _HomeScreenState extends State<AdminHomeScreen> {
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, constraints) {
       if (constraints.maxWidth > 600) {
-        return AdminHomeScreenWeb();
+        return AdmingHomeWebScreen();
       } else {
-        return AdminHomeScreenApp();
+        return AdmingHomeAppScreen();
       }
     });
   }
