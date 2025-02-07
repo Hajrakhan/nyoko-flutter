@@ -127,13 +127,28 @@ class DisputeReusedWidgets {
 
   alertBox(context, Widget widget) {
     double width = MediaQuery.of(context).size.width * 0.33;
+    final yourScrollController = ScrollController();
+
     return showDialog(
         context: context,
         builder: (
           context,
         ) {
           return CustomDialog(
-            widget: widget,
+            widget: Padding(
+                padding: const EdgeInsets.only(top: 40.0),
+                child: RawScrollbar(
+                    thumbColor: ColorConsts.kCardsColor,
+                    radius: const Radius.circular(20),
+                    thumbVisibility: true,
+                    controller: yourScrollController,
+                    thickness: 10,
+                    trackVisibility: true,
+                    child: SingleChildScrollView(
+                        controller: yourScrollController,
+                        child: Padding(
+                            padding: EdgeInsets.only(left: 15, right: 15),
+                            child: widget)))),
             width: width,
           );
         });

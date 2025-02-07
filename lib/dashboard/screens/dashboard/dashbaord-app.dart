@@ -6,10 +6,12 @@ import 'package:nyoko/bookings/view-bookings/widgets/loading_card.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/dashboard/reused-widgets.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/not_found.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/request_card.dart';
 import 'package:nyoko/splash/auth_controller.dart';
+import 'package:shimmer/shimmer.dart';
 
 class DashboardScreenApp extends StatelessWidget {
   DashboardScreenApp({super.key});
@@ -17,6 +19,7 @@ class DashboardScreenApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     PhotoshootController photoshootController = Get.find();
+    DashboardController dashboardController = Get.find();
     return Scaffold(
         body: SingleChildScrollView(
             child: Obx(() => Container(
@@ -25,8 +28,36 @@ class DashboardScreenApp extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(
                     horizontal: AlignmentConstants.horizontalPadding),
                 child: Column(children: [
-                  DashboardReusedWidgets().topGridApp(context),
-                  DashboardReusedWidgets().listDashboardDesktop2(),
+                  dashboardController.isLoading.value == true
+                      ? Row(
+                          children: [
+                            DashboardReusedWidgets().shimmerLoaderTopGrid(),
+                            DashboardReusedWidgets().shimmerLoaderTopGrid(),
+                            DashboardReusedWidgets().shimmerLoaderTopGrid()
+                          ],
+                        )
+                      : DashboardReusedWidgets().topGridApp(context),
+                  dashboardController.isLoading.value == true
+                      ? Shimmer.fromColors(
+                          direction: ShimmerDirection.ltr,
+                          baseColor: Colors.black38,
+                          highlightColor: Colors.white38,
+                          child: Container(
+                            margin: EdgeInsets.symmetric(horizontal: 5),
+                            height: 140,
+                            decoration: BoxDecoration(
+                              color: ColorConsts.kCardsColor,
+                              borderRadius: const BorderRadius.all(
+                                Radius.circular(6),
+                              ),
+                              border: Border.all(
+                                color: ColorConsts.kCardsColor,
+                                width: 0,
+                              ),
+                            ),
+                          ),
+                        )
+                      : DashboardReusedWidgets().listDashboardDesktop2(),
                   Container(
                     height: 1,
                     width: double.infinity,

@@ -6,6 +6,13 @@ import 'dart:ui';
 class WebFunctions {
   open(String url) {}
   downloadImagesWeb(bookingid, folderName) async {}
+  bool isMobileBrowser() {
+    return false;
+  }
+
+  bool isAndroidBrowser() {
+    return false;
+  }
 
   downloadOneImageWeb(String imageUrl) async {}
 
@@ -19,8 +26,4 @@ class FocusOutDetector {
     print('IOS function');
   }
   void dispose() {}
-}
-
-bool isMobileBrowser() {
-  return false;
 }

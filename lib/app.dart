@@ -28,6 +28,7 @@ import 'package:nyoko/splash/lifecycle-controller.dart';
 import 'package:open_file_manager/open_file_manager.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
+import 'package:upgrader/upgrader.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 const DarwinInitializationSettings initializationSettingsDarwin =
@@ -99,7 +100,7 @@ class _MyAppState extends State<MyApp> {
           launchUrl(Uri.parse(url0));
         } else if (isAppLink(notificationResponse.payload!)) {
           String url = notificationResponse.payload!
-              .replaceFirst('https://api.nyoko.com', "");
+              .replaceFirst('https://nyoko.com', "");
 
           GoRouter.of(navigatorKey.currentContext!).push(url);
         }
@@ -164,7 +165,7 @@ class _MyAppState extends State<MyApp> {
       if (message.data['uri'] != null) {
         if (isAppLink(message.data['uri'])) {
           String url =
-              message.data['uri'].replaceFirst('https://api.nyoko.com', "");
+              message.data['uri'].replaceFirst('https://nyoko.com', "");
           GoRouter.of(navigatorKey.currentContext!).push(url);
         } else {
           openFileManager(
@@ -370,8 +371,9 @@ class _MyAppState extends State<MyApp> {
         routerDelegate: appRoutes.routerDelegate,
         routeInformationProvider: appRoutes.routeInformationProvider,
         builder: EasyLoading.init(
-          builder: (context, child) => child!,
-        ),
+            builder: (context, child) => UpgradeAlert(
+                  child: child!,
+                )),
       ),
     );
   }

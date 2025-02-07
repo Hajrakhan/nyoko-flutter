@@ -6,6 +6,8 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/becomeaph/become-photo-controller.dart';
 import 'package:nyoko/becomeaph/widgets/become-photo-widgets.dart';
 import 'package:nyoko/becomeaph/widgets/Update-profile.dart';
@@ -29,6 +31,7 @@ class _BecomePhotographerScreenState
     extends State<BecomePhotographerScreenWeb> {
   BecomePhotographerController becomePhotographerController =
       Get.put(BecomePhotographerController());
+  final yourScrollController = ScrollController();
 
   @override
   void initState() {
@@ -193,10 +196,15 @@ class _BecomePhotographerScreenState
                                                         .size
                                                         .width *
                                                     0.4,
-                                                widget:
-                                                    MessageBecomePhotographer()
-                                                        .sumbitProfileMessage(
-                                                            context, true));
+                                                widget: Padding(
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                            top: 40.0),
+                                                    child:
+                                                        MessageBecomePhotographer()
+                                                            .sumbitProfileMessage(
+                                                                context,
+                                                                true)));
                                           });
                                     } else {
                                       becomePhotographerController.error.value =
@@ -206,7 +214,7 @@ class _BecomePhotographerScreenState
                                     }
                                   } else {
                                     becomePhotographerController.error.value =
-                                        "Please finish all required steps in the checklist to proceed";
+                                        ValidationErrors.completeAllSteps;
                                     becomePhotographerController.isError.value =
                                         true;
                                   }
@@ -216,8 +224,11 @@ class _BecomePhotographerScreenState
                     ),
                     Container(
                       alignment: Alignment.centerRight,
-                      width: MediaQuery.of(context).size.width * 0.4,
-                      child: BecomePhotographerReusedWidgets().getImage(250),
+                      width: MediaQuery.of(context).size.width * 0.32,
+                      child: BecomePhotographerReusedWidgets().getImage(
+                          MediaQuery.of(context).size.height * 0.43,
+                          width: MediaQuery.of(context).size.width * 0.32,
+                          true),
                     )
                   ],
                 )
@@ -231,52 +242,87 @@ class _BecomePhotographerScreenState
       context: context,
       builder: (context) {
         return CustomDialog(
-            width: MediaQuery.of(context).size.width * 0.5,
-            widget: UpdateProfile().view(
-                context: context,
-                onPressed: () async {
-                  bool status =
-                      await becomePhotographerController.updateProfile(context);
-                  if (status == true) {
-                    Navigator.of(context).pop();
-                    addPortfolio();
-                  }
-                },
-                uploadPortfolioPDF: () {
-                  becomePhotographerController.uploadPortfolioPdf(context);
-                },
-                isWeb: true));
+          width: MediaQuery.of(context).size.width * 0.5,
+          widget: Padding(
+            padding: const EdgeInsets.only(top: 40.0),
+            child: RawScrollbar(
+                thumbColor: ColorConsts.kCardsColor,
+                radius: const Radius.circular(20),
+                thumbVisibility: true,
+                controller: yourScrollController,
+                thickness: 10,
+                trackVisibility: true,
+                child: SingleChildScrollView(
+                  controller: yourScrollController,
+                  child: Padding(
+                      padding: EdgeInsets.only(left: 15, right: 15),
+                      child: UpdateProfile().view(
+                          context: context,
+                          onPressed: () async {
+                            bool status = await becomePhotographerController
+                                .updateProfile(context);
+                            if (status == true) {
+                              Navigator.of(context).pop();
+                              addPortfolio();
+                            }
+                          },
+                          uploadPortfolioPDF: () {
+                            becomePhotographerController
+                                .uploadPortfolioPdf(context);
+                          },
+                          isWeb: true)),
+                )),
+          ),
+        );
       });
 
   addPortfolio() => showDialog(
       context: context,
       builder: (context) {
         return CustomDialog(
-            width: becomePhotographerController.isPortfolioComplete
+            width: becomePhotographerController
+                    .profileController.portfolioController.portfolio.isNotEmpty
                 ? MediaQuery.of(context).size.width * 0.6
                 : MediaQuery.of(context).size.width * 0.4,
-            widget: PortfolioUpload().view(context, () {
-              if (becomePhotographerController
-                  .profileController.portfolioController.portfolio.isNotEmpty) {
-                Navigator.of(context).pop();
-                if (becomePhotographerController
-                    .packagesController.packages.isNotEmpty) {
-                  becomePhotographerController
-                          .packagesController.selectedPackage.value =
-                      becomePhotographerController
-                          .packagesController.packages[0];
-                  becomePhotographerController.packagesController
-                      .initializeEditPackage();
-                }
-                addPackage();
-              } else {
-                becomePhotographerController
-                        .profileController.portfolioController.error.value =
-                    "Please upload at least 10 photos to your portfolio and try again";
-                becomePhotographerController
-                    .profileController.portfolioController.isError.value = true;
-              }
-            }, true));
+            widget: Padding(
+                padding: const EdgeInsets.only(top: 40.0),
+                child: RawScrollbar(
+                    thumbColor: ColorConsts.kCardsColor,
+                    radius: const Radius.circular(20),
+                    thumbVisibility: true,
+                    controller: yourScrollController,
+                    thickness: 10,
+                    trackVisibility: true,
+                    child: SingleChildScrollView(
+                        controller: yourScrollController,
+                        child: Padding(
+                            padding: EdgeInsets.only(left: 15, right: 15),
+                            child: PortfolioUpload().view(context, () {
+                              if (becomePhotographerController.profileController
+                                      .portfolioController.portfolio.length >=
+                                  10) {
+                                Navigator.of(context).pop();
+                                if (becomePhotographerController
+                                    .packagesController.packages.isNotEmpty) {
+                                  becomePhotographerController
+                                          .packagesController
+                                          .selectedPackage
+                                          .value =
+                                      becomePhotographerController
+                                          .packagesController.packages[0];
+                                  becomePhotographerController
+                                      .packagesController
+                                      .initializeEditPackage();
+                                }
+                                addPackage();
+                              } else {
+                                becomePhotographerController.profileController
+                                        .portfolioController.error.value =
+                                    ValidationErrors.portfolioImagesCheck;
+                                becomePhotographerController.profileController
+                                    .portfolioController.isError.value = true;
+                              }
+                            }, true))))));
       });
 
   addPackage() {
@@ -285,14 +331,27 @@ class _BecomePhotographerScreenState
         builder: (context) {
           return CustomDialog(
               width: MediaQuery.of(context).size.width * 0.45,
-              widget: AddPackage().view(context, () async {
-                bool status =
-                    await becomePhotographerController.updatePackage(context);
-                if (status == true) {
-                  Navigator.of(context).pop();
-                  addIdCard();
-                }
-              }, true));
+              widget: Padding(
+                  padding: const EdgeInsets.only(top: 40.0),
+                  child: RawScrollbar(
+                      thumbColor: ColorConsts.kCardsColor,
+                      radius: const Radius.circular(20),
+                      thumbVisibility: true,
+                      controller: yourScrollController,
+                      thickness: 10,
+                      trackVisibility: true,
+                      child: SingleChildScrollView(
+                          controller: yourScrollController,
+                          child: Padding(
+                              padding: EdgeInsets.only(left: 15, right: 15),
+                              child: AddPackage().view(context, () async {
+                                bool status = await becomePhotographerController
+                                    .updatePackage(context);
+                                if (status == true) {
+                                  Navigator.of(context).pop();
+                                  addIdCard();
+                                }
+                              }, true))))));
         });
   }
 
@@ -301,19 +360,36 @@ class _BecomePhotographerScreenState
       builder: (context) {
         return CustomDialog(
             width: MediaQuery.of(context).size.width * 0.45,
-            widget: AddIdCard().view(context, true, () {
-              if (becomePhotographerController.nationalId.value != "" ||
-                  becomePhotographerController
-                          .profileController.profile.value.idCard !=
-                      null) {
-                EasyLoading.showSuccess(
-                    "ID Card has been uploaded successfully");
-                Navigator.of(context).pop();
-              } else {
-                becomePhotographerController.uploadIdCardWeb(context);
-              }
-            }, () {
-              becomePhotographerController.uploadIdCardWeb(context);
-            }));
+            widget: Padding(
+                padding: const EdgeInsets.only(top: 40.0),
+                child: RawScrollbar(
+                    thumbColor: ColorConsts.kCardsColor,
+                    radius: const Radius.circular(20),
+                    thumbVisibility: true,
+                    controller: yourScrollController,
+                    thickness: 10,
+                    trackVisibility: true,
+                    child: SingleChildScrollView(
+                        controller: yourScrollController,
+                        child: Padding(
+                            padding: EdgeInsets.only(left: 15, right: 15),
+                            child: AddIdCard().view(context, true, () {
+                              if (becomePhotographerController
+                                          .nationalId.value !=
+                                      "" ||
+                                  becomePhotographerController.profileController
+                                          .profile.value.idCard !=
+                                      null) {
+                                EasyLoading.showSuccess(
+                                    SuccessMessage.idCardUploaded);
+                                Navigator.of(context).pop();
+                              } else {
+                                becomePhotographerController
+                                    .uploadIdCardWeb(context);
+                              }
+                            }, () {
+                              becomePhotographerController
+                                  .uploadIdCardWeb(context);
+                            }))))));
       });
 }

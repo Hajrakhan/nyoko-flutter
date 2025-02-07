@@ -1,7 +1,10 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/backend/notifications.dart';
@@ -19,7 +22,9 @@ class AuthController extends GetxController {
   int? userId;
   RxBool isLoggedIn = false.obs;
   String? redirectAfterLogin = "";
+  int? Uid = 0;
   String? showText;
+  LocalStorage storage = LocalStorage('nyoko');
   //try auto login
 
   @override
@@ -30,10 +35,46 @@ class AuthController extends GetxController {
 
   Future<bool> tryAutoLogin() async {
     int status = await Auth.verifyToken();
-    print("is  try login ");
 
     if (status == 200) {
       isLoggedIn.value = true;
+      if (kIsWeb) {
+        try {
+          FirebaseMessaging.instance.requestPermission();
+          final webKey = await FirebaseMessaging.instance.getToken(
+                  vapidKey:
+                      "BG8fd2MtMrDgeOesBm1De0g5bJRpMzvmQnf1lSPzddDhF8PHHojkMpNspX1e3_QmtaGl-KBg-YVdXBHrcGZceAI") ??
+              '';
+          if (webKey.isNotEmpty) {
+            await ApiWrapper.post(
+              '/user/add/device/token/',
+              body: {
+                'device_token': webKey,
+              },
+              isauthenticated: true,
+            );
+          }
+        } catch (e) {
+          debugPrint(e.toString());
+        }
+      } else {
+        try {
+          String deviceToken =
+              await FirebaseMessaging.instance.getToken() ?? '';
+          if (deviceToken.isNotEmpty) {
+            await ApiWrapper.post(
+              '/user/add/device/token/',
+              body: {
+                'device_token': deviceToken,
+              },
+              isauthenticated: true,
+            );
+            await storage.setItem('device_token', deviceToken);
+          }
+        } catch (e) {
+          debugPrint(e.toString());
+        }
+      }
       return true;
     } else {
       int response = await Auth.refreshToken();
@@ -62,8 +103,27 @@ class AuthController extends GetxController {
     Get.delete<ChatControllerGetx>();
     Get.delete<MessagingController>();
     Get.find<BottombarController>().onUpdated(0);
-    Get.find<SettingController>().isSelected.value = 0;
     GoRouter.of(context).go('/${AppRoutes.homeScreen}?logout');
+  }
+
+  getMyId() {
+    LocalStorage storage = LocalStorage('nyoko');
+    return storage.getItem('id');
+  }
+
+  bool isMe(int? id, {String? username}) {
+    LocalStorage storage = LocalStorage('nyoko');
+    if (id != null) {
+      if (storage.getItem('id') == id) {
+        return true;
+      }
+    }
+    if (username != null) {
+      if (storage.getItem('username') == username) {
+        return true;
+      }
+    }
+    return false;
   }
 
   int get getUserId {

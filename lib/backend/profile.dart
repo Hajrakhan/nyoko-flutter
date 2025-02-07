@@ -136,15 +136,17 @@ class Profile {
         var decodedJson = json.decode(response.body);
 
         if (decodedJson.containsKey('new_email')) {
-          return MessageText.emailAlreadyExist;
+          throw Exception(decodedJson['new_email']);
         } else if (decodedJson.containsKey('current_password')) {
-          return MessageText.invalidPassword;
+          throw Exception("Incorrect password. Please try again");
         } else {
-          return "fail";
+          print(decodedJson);
+          throw Exception(
+              "An error occurred while changing the email. Please try again.");
         }
       }
     } catch (e) {
-      throw Exception(e);
+      rethrow;
     }
   }
 
@@ -177,13 +179,18 @@ class Profile {
         var decodedJson = json.decode(response.body);
 
         if (decodedJson.containsKey('current_password')) {
-          return "Incorrect current password. Please try again";
+          throw Exception("Incorrect current password. Please try again");
+        } else if (decodedJson.containsKey('current_password')) {
+          throw Exception("Incorrect current password. Please try again");
+        } else if (decodedJson.containsKey("new_password")) {
+          throw Exception(decodedJson["new_password"]);
         } else {
-          return "Please try again";
+          throw Exception(
+              "An error occurred while changing the password. Please check your password and try again.");
         }
       }
     } catch (e) {
-      throw Exception(e);
+      rethrow;
     }
   }
 

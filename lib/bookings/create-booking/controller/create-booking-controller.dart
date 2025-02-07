@@ -8,6 +8,7 @@ import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/parse_error.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
@@ -49,13 +50,15 @@ class CreateBookingController extends GetxController {
   initialize(BookingModel bookingModel) async {
     isError.value = false;
     error.value = "";
-    await profileController
-        .getPhotographerProfileById(bookingModel.photographer!.id);
     startDateTime.value = bookingModel.startDate!;
     endDateTime.value = bookingModel.endDate!;
 
     location.value = bookingModel.bookingLocation!;
     descriptionController.value.text = bookingModel.about!;
+    await profileController.getPhotographerProfileById(
+        bookingModel.photographer!.id,
+        packageDetailId: bookingModel.bookingItemId!.id);
+
     if (profileController.loading.value == false) {
       selectedPkg!.value = profileController
           .photographerProfile.value.bookingItems!
@@ -120,11 +123,11 @@ class CreateBookingController extends GetxController {
     //check if the package is selected
     try {
       if (selectedPkg!.value.id == null) {
-        throw Exception('Please select a package');
+        throw Exception(ValidationErrors.emptyPackage);
       } else if (location.value.trim().isEmpty) {
-        throw Exception('Please select a location');
+        throw Exception(ValidationErrors.emptyLocation);
       } else if (descriptionController.value.text.trim().isEmpty) {
-        throw Exception("Please add a description");
+        throw Exception(ValidationErrors.emptyDescription);
       } else {
         isError.value = false;
         error.value = "";
@@ -148,20 +151,17 @@ class CreateBookingController extends GetxController {
 
         if (status == "success") {
           ScreenArguments args = ScreenArguments(
-            onBack: () {
-              Navigator.pop(context);
-              Navigator.pop(context);
-              Navigator.pop(context);
-            },
-            title: MessageText.requestSent,
-            message: MessageText.requestSentMessage1,
-            message2: MessageText.requestSentMessage2,
-            button: MessageText.requestSentButton,
-          );
+              onBack: () {
+                Navigator.pop(context);
+                Navigator.pop(context);
+                Navigator.pop(context);
+              },
+              title: MessageText.requestSent,
+              message: MessageText.requestSentMessage1,
+              message2: MessageText.requestSentMessage2,
+              button: 'Go to Photoshoots');
           if (isWeb) {
             args.onPressed = () {
-              Navigator.pop(context);
-              Navigator.pop(context);
               Get.find<SettingController>().isSelected.value = 1;
               GoRouter.of(context).go('/${AppRoutes.photoshootsScreen}');
             };
@@ -202,7 +202,7 @@ class CreateBookingController extends GetxController {
             "revision_rejected";
         chatController.messagesPagingController.refresh();
 
-        showSnackBar("Revision request cancelled", true, context);
+        showSnackBar(SuccessMessage.revisionReuqestCancelled, true, context);
       }
     } catch (e) {
       EasyLoading.dismiss();
@@ -225,7 +225,7 @@ class CreateBookingController extends GetxController {
       if (status == 200) {
         int status =
             await Bookings().updateRevisionStatus(messageId, "accepted");
-        showSnackBar("Booking revision accepted", true, context);
+        showSnackBar(SuccessMessage.revisionReuqestAccepted, true, context);
       }
     } catch (e) {
       EasyLoading.dismiss();
@@ -254,10 +254,10 @@ class CreateBookingController extends GetxController {
         'package_id': selectedPkg!.value.id ?? 0,
         'location': location.value,
       });
-      showSnackBar("Booking revision request sent", true, context);
+      showSnackBar(SuccessMessage.revisionRequestSent, true, context);
     } else {
       isError.value = true;
-      error.value = "This slot is not available";
+      error.value = SystemErrorMessages.slotNotAvailable;
     }
   }
 
@@ -266,16 +266,16 @@ class CreateBookingController extends GetxController {
     try {
       if (selectedPkg == null) {
         isError.value = true;
-        error.value = 'Please select a package';
+        error.value = ValidationErrors.emptyPackage;
         return;
       } else if (location.value.trim() == "") {
         isError.value = true;
-        error.value = 'Please select a location';
+        error.value = ValidationErrors.emptyLocation;
         return;
         // ignore: unnecessary_null_comparison
       } else if (descriptionController.value.text.trim() == "") {
         isError.value = true;
-        error.value = "Please add a description";
+        error.value = ValidationErrors.emptyDescription;
       } else {
         isError.value = false;
         error.value = "";
@@ -313,11 +313,10 @@ class CreateBookingController extends GetxController {
               'location': location.value,
             });
             ScreenArguments args = ScreenArguments(
-                title: 'Booking Request Revised',
-                message:
-                    'Your booking request has been revised successfully. We will notify you once the photgrapher responds to your request.',
+                title: MessageText.requestRevised,
+                message: MessageText.requestRevisedMessage1,
                 message2: MessageText.requestSentMessage2,
-                button: MessageText.requestSentButton,
+                button: 'Go to Photoshoots',
                 onPressed: () {
                   BottombarController bottombarController = Get.find();
                   Navigator.pop(context);
@@ -346,7 +345,7 @@ class CreateBookingController extends GetxController {
             }
           } else {
             isError.value = true;
-            error.value = "This Slot is not available";
+            error.value = SystemErrorMessages.slotNotAvailable;
           }
         } else {
           await requestARevision(

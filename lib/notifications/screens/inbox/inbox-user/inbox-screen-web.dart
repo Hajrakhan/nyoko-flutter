@@ -203,6 +203,10 @@ class _InboxScreenWebState extends State<InboxScreenWeb> {
                       width: width2,
                       height: screenHeight * 0.9,
                       child: MessagingWebWidget(
+                          onPressed: () {
+                            pagingController.refresh();
+                            print("cfgvhjiko");
+                          },
                           inInbox: true,
                           id: id,
                           chatId: selectedItem!.id,

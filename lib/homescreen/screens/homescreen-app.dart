@@ -102,14 +102,19 @@ class _HomeScreenAppState extends State<HomeScreenApp> {
                               },
                           child: PhotographerCardApp(
                             onBookmark: () async {
-                              bool? isBookmarked = await controller
-                                  .bookmarkUser(pagingController1
-                                      .value.itemList![index].photographer!.id);
-                              if (isBookmarked == true) {
-                                setState(() {
-                                  pagingController1.value.itemList![index]
-                                      .isBookmarked = !searched.isBookmarked!;
-                                });
+                              if (Get.find<AuthController>().isLoggedIn.value) {
+                                bool? isBookmarked = await controller
+                                    .bookmarkUser(pagingController1.value
+                                        .itemList![index].photographer!.id);
+                                if (isBookmarked == true) {
+                                  setState(() {
+                                    pagingController1.value.itemList![index]
+                                        .isBookmarked = !searched.isBookmarked!;
+                                  });
+                                }
+                              } else {
+                                GoRouter.of(context)
+                                    .go('/${AppRoutes.loginScreen}');
                               }
                             },
                             user: pagingController1.itemList![index],

@@ -46,5 +46,5 @@ Future<bool> isFilePath(String path) async {
 }
 
 bool isAppLink(String url) {
-  return url.startsWith('https://api.nyoko.com');
+  return url.startsWith('https://nyoko.com');
 }

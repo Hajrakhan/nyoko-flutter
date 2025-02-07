@@ -48,7 +48,6 @@ class ProfileScreenApp extends StatelessWidget {
                 EasyLoading.dismiss();
 
                 return ContainedTabBarView(
-                  // key: _key,
                   tabs: [
                     SizedBox(
                       width: isVefiedPhotographer

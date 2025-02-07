@@ -101,7 +101,7 @@ class BookingDetailApp extends StatelessWidget {
             height: 10,
           ),
           Text(
-              "This user’s account may have been deleted or disabled. Please contact support for further queries.",
+              "This booking may have been deleted or cancelled. Please contact support for further queries.",
               textAlign: TextAlign.center,
               style: AppStyles.smallBody(ColorConsts.kBodyTextColor)),
         ],

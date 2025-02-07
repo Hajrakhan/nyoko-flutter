@@ -16,11 +16,13 @@ import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/text_consts/photoshoot_detail_action_text.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
-import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
+import 'package:nyoko/Utils/eliminated-functionality/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/action_widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/create-booking/widgets/location-view-screen.dart';
@@ -174,6 +176,7 @@ class BookingDetailWidgets {
 
   static Widget locationWidget(context, isWeb) {
     BookingDetailController bookingDetailController = Get.find();
+    final yourScrollController = ScrollController();
 
     return InkWell(
       onTap: () {
@@ -182,15 +185,32 @@ class BookingDetailWidgets {
               context: context,
               builder: (context) {
                 return CustomDialog(
-                    widget: MapViewWidget(
-                      height: MediaQuery.of(context).size.height * 0.5,
-                      width: MediaQuery.of(context).size.width * 0.4,
-                      myLocation: LatLng(
-                          double.parse(bookingDetailController
-                              .selectedBooking!.value.lat!),
-                          double.parse(bookingDetailController
-                              .selectedBooking!.value.lng!)),
-                    ),
+                    widget: Padding(
+                        padding: const EdgeInsets.only(top: 40.0),
+                        child: RawScrollbar(
+                            thumbColor: ColorConsts.kCardsColor,
+                            radius: const Radius.circular(20),
+                            thumbVisibility: true,
+                            controller: yourScrollController,
+                            thickness: 10,
+                            trackVisibility: true,
+                            child: SingleChildScrollView(
+                                controller: yourScrollController,
+                                child: Padding(
+                                    padding:
+                                        EdgeInsets.only(left: 15, right: 15),
+                                    child: MapViewWidget(
+                                      height:
+                                          MediaQuery.of(context).size.height *
+                                              0.5,
+                                      width: MediaQuery.of(context).size.width *
+                                          0.4,
+                                      myLocation: LatLng(
+                                          double.parse(bookingDetailController
+                                              .selectedBooking!.value.lat!),
+                                          double.parse(bookingDetailController
+                                              .selectedBooking!.value.lng!)),
+                                    ))))),
                     width: MediaQuery.of(context).size.width * 0.4);
               });
         } else {
@@ -387,107 +407,209 @@ class BookingDetailWidgets {
   }
 
   static Widget attachALinkWidget(context, bookingId, bookingStatus, isWeb) {
-    PhotovaultController photovaultController = Get.find();
-
-    return Form(
-        key: photovaultController.formKey,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Container(
-                padding: EdgeInsets.only(top: isWeb ? 0 : 20, bottom: 5),
-                child: Text('Attach a link',
-                    style: isWeb
-                        ? WebStyles.h6Bold(
-                            color: ColorConsts.kHeadingsAndLogosColor)
-                        : AppStyles.bodyBold(
-                            color: ColorConsts.kHeadingsAndLogosColor))),
-            Text("Attach a link to photos here",
-                style: isWeb == true
-                    ? WebStyles.h9(ColorConsts.kBodyTextColor,
-                        letterspacing: 0.5)
-                    : AppStyles.h10(color: ColorConsts.kBodyTextColor)),
-            const SizedBox(
-              height: 15,
-            ),
-            inputField(
-              context: context,
-              isWeb: isWeb,
-              title: 'Add a link here',
-              controller: photovaultController.linkController.value,
-              inputType: TextInputType.text,
-              obscureText: false,
-              maxLines: 1,
-              validator: Validators.attachALinkValidation,
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Expanded(
-                  child: SettingButtons.cancelBtnCommon(
-                      isWeb: isWeb,
-                      text: AppString.accountSettingCancelButton,
-                      onPressed: () {
-                        Navigator.of(context).pop();
-                      }),
-                ),
-                SizedBox(
-                  width: isWeb ? 30 : 20,
-                ),
-                Expanded(
-                  child: SettingButtons.submitBtnCommon(
-                      isWeb: isWeb,
-                      text: AppString.accountSettingSubmitButton,
-                      onPressed: () async {
-                        if (photovaultController.formKey.currentState!
-                            .validate()) {
-                          EasyLoading.show(status: 'Adding link');
-                          try {
-                            int status = await Bookings().attachALink(bookingId,
-                                photovaultController.linkController.value.text);
-                            EasyLoading.dismiss();
-                            if (status == 200) {
-                              Navigator.of(context).pop();
-                              if (bookingStatus == "Confirmed") {
-                                showSnackBar(
-                                    "Link successfully attached, now you can deliver the booking",
-                                    true,
-                                    context);
+    BookingDetailController bookingDetailController = Get.find();
+    if (isWeb) {
+      return Form(
+          key: bookingDetailController.formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Container(
+                  padding: EdgeInsets.only(bottom: 5),
+                  child: Text('Attach a link',
+                      style: WebStyles.h6Bold(
+                          color: ColorConsts.kHeadingsAndLogosColor))),
+              Text("Attach a link to photos here",
+                  style: WebStyles.h9(ColorConsts.kBodyTextColor,
+                      letterspacing: 0.5)),
+              const SizedBox(
+                height: 15,
+              ),
+              inputField(
+                context: context,
+                isWeb: true,
+                title: 'Add a link here',
+                controller: bookingDetailController.linkController.value,
+                inputType: TextInputType.text,
+                obscureText: false,
+                maxLines: 1,
+                validator: Validators.attachALinkValidation,
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Expanded(
+                      child: SettingButtons.cancelBtnCommon(
+                          isWeb: true,
+                          text: AppString.accountSettingCancelButton,
+                          onPressed: () {
+                            bookingDetailController.linkController.value.text =
+                                bookingDetailController
+                                    .folderName!.externalLink!;
+                            Navigator.of(context, rootNavigator: true).pop();
+                          })),
+                  SizedBox(width: 30),
+                  Expanded(
+                    child: SettingButtons.submitBtnCommon(
+                        isWeb: true,
+                        text: AppString.accountSettingSubmitButton,
+                        onPressed: () async {
+                          if (bookingDetailController.formKey.currentState!
+                              .validate()) {
+                            EasyLoading.show(status: 'Adding link');
+                            try {
+                              int status = await Bookings().attachALink(
+                                  bookingId,
+                                  bookingDetailController
+                                      .linkController.value.text);
+                              EasyLoading.dismiss();
+                              if (status == 200) {
+                                Navigator.of(context, rootNavigator: true)
+                                    .pop();
+                                Future.delayed(const Duration(seconds: 1), () {
+                                  if (bookingStatus == "Confirmed") {
+                                    showSnackBar(SuccessMessage.linkAttached,
+                                        true, context);
+                                  } else {
+                                    showSnackBar(SuccessMessage.linkUpdated,
+                                        true, context);
+                                  }
+                                });
                               } else {
+                                Navigator.of(context, rootNavigator: true)
+                                    .pop();
                                 showSnackBar(
-                                    "Link successfully updated", true, context);
+                                    SystemErrorMessages.failedAttachLink,
+                                    false,
+                                    context);
                               }
-                            } else {
-                              if (isWeb) {
-                                Navigator.of(context).pop();
-                              }
-                              showSnackBar(
-                                  "Failed to attach Link. Try again later",
-                                  false,
-                                  context);
+                            } catch (e) {
+                              EasyLoading.dismiss();
+                              String errorMessage = parseError(e);
+                              showSnackBar(errorMessage, true, context);
+                              debugPrint(
+                                  "Error in createPackage: $errorMessage");
+                            } finally {
+                              EasyLoading.dismiss();
                             }
-                          } catch (e) {
-                            // Handle errors gracefully
-                            EasyLoading.dismiss();
-                            String errorMessage = parseError(e);
-                            showSnackBar(errorMessage, true, context);
-                            debugPrint("Error in createPackage: $errorMessage");
-                          } finally {
-                            EasyLoading.dismiss();
                           }
-                        }
-                      }),
-                ),
-              ],
-            ),
-            SizedBox(
-              height: isWeb ? 0 : 40,
-            ),
-          ],
-        ));
+                        }),
+                  ),
+                ],
+              ),
+              SizedBox(
+                height: isWeb ? 0 : 40,
+              ),
+            ],
+          ));
+    } else {
+      return Form(
+          key: bookingDetailController.formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Container(
+                  padding: EdgeInsets.only(top: 20, bottom: 5),
+                  child: Text('Attach a link',
+                      style: AppStyles.bodyBold(
+                          color: ColorConsts.kHeadingsAndLogosColor))),
+              Text("Attach a link to photos here",
+                  style: AppStyles.h10(color: ColorConsts.kBodyTextColor)),
+              const SizedBox(
+                height: 15,
+              ),
+              inputField(
+                context: context,
+                isWeb: false,
+                title: 'Add a link here',
+                controller: bookingDetailController.linkController.value,
+                inputType: TextInputType.text,
+                obscureText: false,
+                maxLines: 1,
+                validator: Validators.attachALinkValidation,
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Expanded(
+                    child: SettingButtons.cancelBtnCommon(
+                        isWeb: false,
+                        text: AppString.accountSettingCancelButton,
+                        onPressed: () {
+                          Navigator.of(
+                            context,
+                          ).pop();
+                        }),
+                  ),
+                  SizedBox(
+                    width: 20,
+                  ),
+                  Expanded(
+                    child: SettingButtons.submitBtnCommon(
+                        isWeb: false,
+                        text: AppString.accountSettingSubmitButton,
+                        onPressed: () async {
+                          if (bookingDetailController.formKey.currentState!
+                              .validate()) {
+                            EasyLoading.show(status: 'Adding link');
+                            try {
+                              int status = await Bookings().attachALink(
+                                  bookingId,
+                                  bookingDetailController
+                                      .linkController.value.text);
+                              EasyLoading.dismiss();
+                              if (status == 200) {
+                                Navigator.of(
+                                  context,
+                                ).pop();
+                                Future.delayed(const Duration(seconds: 1), () {
+                                  if (bookingStatus == "Confirmed") {
+                                    showSnackBar(SuccessMessage.linkAttached,
+                                        true, context);
+                                  } else {
+                                    showSnackBar(SuccessMessage.linkUpdated,
+                                        true, context);
+                                  }
+                                });
+                              } else {
+                                Navigator.of(
+                                  context,
+                                ).pop();
+                                showSnackBar(
+                                    SystemErrorMessages.failedAttachLink,
+                                    false,
+                                    context);
+                              }
+                            } catch (e) {
+                              // Handle errors gracefully
+                              EasyLoading.dismiss();
+                              String errorMessage = parseError(e);
+                              showSnackBar(errorMessage, true, context);
+                              debugPrint(
+                                  "Error in createPackage: $errorMessage");
+                            } finally {
+                              EasyLoading.dismiss();
+                            }
+                          }
+                        }),
+                  ),
+                ],
+              ),
+              SizedBox(
+                height: 40,
+              ),
+            ],
+          ));
+    }
   }
 }

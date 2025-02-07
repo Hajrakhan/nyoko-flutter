@@ -139,7 +139,8 @@ GoRouter appRoutes = GoRouter(
                 },
                 routes: [
                   AppRouteList().messageDetailScreen(_shellNavigatorKey),
-                  AppRouteList().photoshootDetailScreen(_shellNavigatorKey)
+                  AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
+                  AppRouteList().feedbackScreen(_shellNavigatorKey),
                 ]),
             GoRoute(
                 parentNavigatorKey: _shellNavigatorKey,
@@ -198,6 +199,8 @@ GoRouter appRoutes = GoRouter(
                   return NoTransitionPage(child: NotificationsScreen());
                 },
                 routes: [
+                  AppRouteList().messageDetailScreen(_shellNavigatorKey),
+                  AppRouteList().feedbackScreen(_shellNavigatorKey),
                   AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
                 ]),
             GoRoute(
@@ -234,9 +237,14 @@ String? redirectToLogin(GoRouterState state) {
     return null;
   }
 
-  final targetRoute = state.fullPath;
+  var targetRoute = state.fullPath;
+  if (state.pathParameters["photographerId"] != null) {
+    targetRoute = targetRoute!
+        .replaceAll(":photographerId", state.pathParameters["photographerId"]!);
+  }
   Get.find<AuthController>().redirectAfterLogin = targetRoute!;
   Get.delete<LoginController>();
+
   return "/${AppRoutes.loginScreen}";
 }
 
@@ -244,5 +252,4 @@ String? redirect(BuildContext context) {
   bool? isLoggedIn = Get.find<AuthController>().isLoggedIn.value;
 
   return isLoggedIn == true ? null : AppRoutes.initialRoute;
-  return null;
 }

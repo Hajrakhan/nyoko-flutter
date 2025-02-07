@@ -45,10 +45,9 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                       if (isLoggedIn == true) {
                         if (AuthController().isVerifiedPhotographer) {
                           GoRouter.of(context)
-                              .pushReplacement('/${AppRoutes.dashbaordScreen}');
+                              .go('/${AppRoutes.dashbaordScreen}');
                         } else {
-                          GoRouter.of(context)
-                              .pushReplacement('/${AppRoutes.homeScreen}');
+                          GoRouter.of(context).go('/${AppRoutes.homeScreen}');
                         }
                       } else {
                         GoRouter.of(context)
@@ -77,10 +76,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                       GoRouter.of(context).go('/${AppRoutes.inboxScreen}');
                     }, 3),
                     !Get.find<AuthController>().isLoggedIn.value
-                        ? actionButton('Login/Signup', () {
-                            GoRouter.of(context)
-                                .go('/${AppRoutes.loginScreen}');
-                          }, 4)
+                        ? loginSignup(context)
                         : Theme(
                             data: Theme.of(context).copyWith(
                               dividerTheme: const DividerThemeData(
@@ -197,6 +193,10 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                         text: 'Logout',
                                         iconPath: AppIcons.logoutIcon,
                                         onPressed: () async {
+                                          Get.find<AuthController>()
+                                              .isLoggedIn
+                                              .value = false;
+
                                           await AuthController()
                                               .logout(context);
                                         }),
@@ -249,11 +249,13 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                         builder: (context) {
                           return CustomDialog(
                               width: MediaQuery.of(context).size.width * 0.4,
-                              widget:
-                                  MessageBecomePhotographer().profileInReview(
-                                context,
-                                true,
-                              ));
+                              widget: Padding(
+                                  padding: const EdgeInsets.only(top: 40.0),
+                                  child: MessageBecomePhotographer()
+                                      .profileInReview(
+                                    context,
+                                    true,
+                                  )));
                         });
                   } else {
                     GoRouter.of(context).go(
@@ -403,6 +405,22 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
           style: settingController.isSelected.value == index
               ? WebStyles.h6Bold(color: ColorConsts.kHeadingsAndLogosColor)
               : WebStyles.h6(color: ColorConsts.kBodyTextColor)),
+    );
+  }
+
+  Widget loginSignup(context) {
+    return TextButton(
+      style: TextButton.styleFrom(
+          padding: EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          alignment: Alignment.centerLeft),
+      onPressed: () {
+        Get.find<SettingController>().isSelected.value = 0;
+
+        GoRouter.of(context).go('/${AppRoutes.loginScreen}');
+      },
+      child: Text("Login/Signup",
+          style: WebStyles.h6(color: ColorConsts.kBodyTextColor)),
     );
   }
 

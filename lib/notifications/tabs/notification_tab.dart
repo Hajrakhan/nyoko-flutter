@@ -9,7 +9,6 @@ import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/notification.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
-import 'package:nyoko/notifications/screens/messages/Widgets/chat_loading.dart';
 import 'package:nyoko/notifications/widgets/nothing-found.dart';
 import 'package:nyoko/notifications/widgets/notification_loading.dart';
 import 'package:nyoko/settings/setting-controller.dart';
@@ -135,11 +134,15 @@ class NotificationTab extends StatelessWidget {
           child: Column(
             children: notifications.map((notification) {
               return notificationTile(notification, context, () {
-                notificationController.onTapNotification(notification, context);
-                notification.read = true;
-                notificationController.notificationsList.refresh();
+                if (notification.type == 'approval_request_approved') {
+                  settingController.switchProfile(context, true);
+                } else {
+                  notificationController.onTapNotification(
+                      notification, context);
+                  notification.read = true;
+                  notificationController.notificationsList.refresh();
+                }
               }, true);
-              // return
             }).toList(),
           ),
         )
@@ -182,8 +185,7 @@ class NotificationTab extends StatelessWidget {
                           if (notificationController
                                   .notifications[index].type ==
                               'approval_request_approved') {
-                            settingController.switchProfile(
-                                context, isWeb ?? false);
+                            settingController.switchProfile(context, true);
                           }
                           notificationController.onTapNotification(
                               notificationController.notifications[index],

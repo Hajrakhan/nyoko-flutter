@@ -19,7 +19,6 @@ class UpdateProfile {
       required Function uploadPortfolioPDF,
       required bool isWeb}) {
     BecomePhotographerController controller = Get.find();
-
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: isWeb ? 0 : 20),
       child: GestureDetector(

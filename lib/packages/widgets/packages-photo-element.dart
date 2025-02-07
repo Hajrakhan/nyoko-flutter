@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
@@ -48,7 +49,7 @@ class _PortfolioElementState extends State<PackagesPortfolioElement> {
                 packagesController.localportfolioIds.add(widget.id);
               } else {
                 showSnackBar(
-                    "You can only select up to 30 images.", false, context);
+                    ValidationErrors.maxPortfolioImagesCheck, false, context);
               }
             }
           }

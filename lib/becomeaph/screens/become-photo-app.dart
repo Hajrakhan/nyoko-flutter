@@ -19,6 +19,8 @@ import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/becomeaph/become-photo-controller.dart';
 import 'package:nyoko/becomeaph/widgets/add-idcard.dart';
@@ -236,9 +238,11 @@ class _BecomePhotographerScreenState
                     ? loadin()
                     : getFields(
                         "Upload at least 10 portfolio images",
-                        profileController.portfolioController.portfolio.isEmpty
-                            ? false
-                            : true, () {
+                        profileController
+                                    .portfolioController.portfolio.length >=
+                                10
+                            ? true
+                            : false, () {
                         setState(() {
                           currentIndex = 2;
                         });
@@ -248,7 +252,7 @@ class _BecomePhotographerScreenState
                     : getFields("Add a Package",
                         packagesController.packages.isNotEmpty ? true : false,
                         () {
-                        if (packagesController.packages.value.isNotEmpty) {
+                        if (packagesController.packages.isNotEmpty) {
                           packagesController.selectedPackage.value =
                               packagesController.packages[0];
                           packagesController.initializeEditPackage();
@@ -296,7 +300,8 @@ class _BecomePhotographerScreenState
                           profileController.profile.value.homeLocation != "" &&
                           profileController.profile.value.about != "" &&
                           profileController
-                              .portfolioController.portfolio.isNotEmpty &&
+                                  .portfolioController.portfolio.length >=
+                              10 &&
                           packagesController.packages.isNotEmpty &&
                           profileController.profile.value.cardAttached!) {
                         String status =
@@ -313,7 +318,7 @@ class _BecomePhotographerScreenState
                         }
                       } else {
                         profileController.error.value =
-                            "Please finish all required steps in the checklist to proceed";
+                            ValidationErrors.completeAllSteps;
                         profileController.isError.value = true;
                       }
                     },
@@ -637,7 +642,7 @@ class _BecomePhotographerScreenState
                                     profileController.error.value = "";
 
                                     EasyLoading.showSuccess(
-                                        "Your profile has been updated successfully");
+                                        SuccessMessage.profileUpdated);
                                     await Future.delayed(
                                         const Duration(seconds: 3));
                                     EasyLoading.dismiss();
@@ -1004,7 +1009,7 @@ class _BecomePhotographerScreenState
               becomephotographerController
                       .profileController.profile.value.idCard !=
                   null) {
-            EasyLoading.showSuccess("ID Card has been uploaded successfully");
+            EasyLoading.showSuccess(SuccessMessage.idCardUploaded);
             await Future.delayed(Duration(seconds: 2));
             EasyLoading.dismiss();
             if (becomephotographerController

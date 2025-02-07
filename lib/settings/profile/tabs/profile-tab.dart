@@ -26,11 +26,11 @@ class ProfileShow extends StatelessWidget {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
         child: AuthController().isVerifiedPhotographer == true
-            ? photographerProfile()
-            : userProfile());
+            ? photographerProfile(context)
+            : userProfile(context));
   }
 
-  Widget photographerProfile() {
+  Widget photographerProfile(context) {
     return Obx(() => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -97,6 +97,7 @@ class ProfileShow extends StatelessWidget {
                   profileController
                           .photographerProfile.value.bookingItems!.isNotEmpty
                       ? PackagesSlider(
+                          chatId: 0,
                           photographerFullProfile:
                               profileController.photographerProfile.value)
                       : const Column(
@@ -124,19 +125,20 @@ class ProfileShow extends StatelessWidget {
                   )
                 ],
               )
-            ])
+            ]),
+            AlignmentConstants().bottomPaddingConst(context)
           ],
         ));
   }
 
-  Widget userProfile() {
+  Widget userProfile(context) {
     ProfileController profileController = Get.find();
     return Obx(() => Column(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(
-              height: 20,
+              height: 10,
             ),
             profileController.error.value != ""
                 ? Container(
@@ -151,8 +153,8 @@ class ProfileShow extends StatelessWidget {
                 : const SizedBox.shrink(),
             Center(
               child: Container(
-                height: 200,
-                padding: const EdgeInsets.only(top: 20, bottom: 20),
+                height: 230,
+                padding: const EdgeInsets.only(top: 10, bottom: 20),
                 decoration: BoxDecoration(
                   borderRadius:
                       BorderRadius.circular(AlignmentConstants.borderRadius),
@@ -195,6 +197,7 @@ class ProfileShow extends StatelessWidget {
               const SizedBox(
                 height: 20,
               ),
+              AlignmentConstants().bottomPaddingConst(context)
             ]),
           ],
         ));

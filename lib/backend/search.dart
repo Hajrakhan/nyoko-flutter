@@ -45,9 +45,10 @@ class SearchData {
 
   Future<List<UserModel>> searchPhotographerUsername(String search) async {
     try {
+      bool isLoggedin = Get.find<AuthController>().isLoggedIn.value;
       final response = await ApiWrapper.get(
           '/search/photographer/searched/$search?name=$search',
-          isauthenticated: true);
+          isauthenticated: isLoggedin);
 
       if (response.statusCode == 200) {
         final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));
@@ -69,9 +70,10 @@ class SearchData {
   ///return PhotographerFullProfile
   Future<PhotographerFullProfile> getPhotographerProfileById(int id) async {
     try {
+      bool isLoggedIN = Get.find<AuthController>().isLoggedIn.value;
       final response = await ApiWrapper.get(
           '/user/photographer/$id/?format=json',
-          isauthenticated: Get.find<AuthController>().isLoggedIn.value);
+          isauthenticated: isLoggedIN);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
         //remove busy_hours

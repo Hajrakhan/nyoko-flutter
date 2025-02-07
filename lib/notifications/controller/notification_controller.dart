@@ -1,15 +1,12 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:localstorage/localstorage.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/text_consts/notification_types.dart';
 import 'package:nyoko/backend/announcements.dart';
 import 'package:nyoko/backend/notifications.dart';
-import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
-import 'package:nyoko/bookings/booking-detail/screens/booking-detail-web.dart';
-import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/models/announcement.dart';
 import 'package:nyoko/models/notification.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
@@ -176,23 +173,11 @@ class NotificationController extends GetxController {
     String url = notification.url!.replaceFirst('https://nyoko.com', "");
     url = url.replaceFirst('https://api.nyoko.com', "");
 
-    if (url.isNotEmpty) {
-      RegExp regex = RegExp(r'^\/photoshoot-details\/\d+$');
 
-      if (regex.hasMatch(url)) {
-        final bookingId = url.split('/').last;
-        final link = '/photoshoot-details/';
-        final currentPath =
-            GoRouter.of(context).routerDelegate.currentConfiguration.fullPath;
-        GoRouter.of(context).go(
-            currentPath + link + '${encodeBookingId(bookingId)}',
-            extra: {"app": true});
-      } else {
-        final currentPath =
-            GoRouter.of(context).routerDelegate.currentConfiguration.fullPath;
-        GoRouter.of(context).go(currentPath + url, extra: {"app": true});
-      }
-      // }
+    if (url.isNotEmpty) {
+      final currentPath =
+          GoRouter.of(context).routerDelegate.currentConfiguration.fullPath;
+      GoRouter.of(context).go(currentPath + url, extra: {"app": true});
     }
   }
 

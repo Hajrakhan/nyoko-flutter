@@ -1,24 +1,20 @@
-import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/app_routes.dart';
+import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/auth/screens/forgot-password/forget_password_screen.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
 import 'package:nyoko/auth/screens/otp_verification_screen.dart';
 import 'package:nyoko/auth/screens/reset_password_screen.dart';
 import 'package:nyoko/becomeaph/onboarding.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
-import 'package:nyoko/bookings/booking-detail/controller/photovault-controller.dart';
 import 'package:nyoko/bookings/create-booking/screens/create-booking-screen.dart';
-import 'package:nyoko/bookings/photovault/screens/upload.dart';
-import 'package:nyoko/bookings/photovault/screens/viewPhotos.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
 import 'package:nyoko/dashboard/screens/checklist/checklist.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
 import 'package:nyoko/models/packages.dart';
-import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/packages/screens/portfolio-view-screen.dart';
 import 'package:nyoko/packages/screens/package-detail/view-package.dart';
@@ -43,6 +39,7 @@ import 'package:nyoko/settings/screens/feedback.dart';
 import 'package:nyoko/settings/screens/invite.dart';
 import 'package:nyoko/settings/screens/privacypolicy.dart';
 import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 import '../auth/screens/signup_screen.dart';
 
@@ -56,9 +53,7 @@ class AppRouteList {
   resetPasswordScreen(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.resetPasswordScreen,
       parentNavigatorKey: _shellNavigatorKey,
-      builder: (context, __) => ResetPassScreen(
-            code: __.pathParameters['code']!,
-          ));
+      builder: (context, __) => ResetPassScreen());
   otpScreen(_shellNavigatorKey) => GoRoute(
         path: AppRoutes.otpScreen,
         parentNavigatorKey: _shellNavigatorKey,
@@ -97,18 +92,29 @@ class AppRouteList {
           path: '${AppRoutes.photographerProfileScreen}/:photographerId',
           // redirect: (context, state) => redirect(context),
           builder: (context, __) {
+            int? bookingId;
+            int chatId = 0;
             int id = int.parse(
                 decodeBookingId(__.pathParameters['photographerId']!));
+            if (__.pathParameters['chatId'] != null) {
+              chatId = int.parse(decodeBookingId(__.pathParameters['chatId']!));
+            }
+
+            if (__.pathParameters['id'] != null) {
+              bookingId = int.parse(decodeBookingId(__.pathParameters['id']!));
+            }
             if (__.extra != null) {
               Map map = __.extra as Map;
               return PhotographerScreen(
-                fromChat: map["fromChat"],
+                chatId: chatId,
                 id: id,
+                bookingId: bookingId,
               );
             } else {
               return PhotographerScreen(
-                fromChat: false,
+                chatId: chatId,
                 id: id,
+                bookingId: bookingId,
               );
             }
           },
@@ -121,15 +127,43 @@ class AppRouteList {
     return GoRoute(
         path: AppRoutes.createBooking,
         parentNavigatorKey: _shellNavigatorKey,
-        redirect: (context, state) => redirect(context),
-        builder: (_, __) {
-          PhotographerFullProfile? snapshot;
-          if (__.extra != null) {
-            Map map = __.extra as Map;
-            snapshot = map["photographerprofile"];
+        redirect: (context, state) {
+          bool? isLoggedIn = Get.find<AuthController>().isLoggedIn.value;
+          int id = int.parse(
+              decodeBookingId(state.pathParameters['photographerId']!));
+          if (isLoggedIn == true) {
+            if (AuthController().isMe(id)) {
+              return "/home/${AppRoutes.photographerProfileScreen}/${state.pathParameters["photographerId"]}";
+            } else {
+              return null;
+            }
+          } else {
+            var targetRoute = state.fullPath!.replaceAll(
+                ":photographerId", state.pathParameters["photographerId"]!);
+            Get.find<AuthController>().Uid = int.parse(
+                decodeBookingId(state.pathParameters["photographerId"]!));
+            if (state.pathParameters["packageDetailId"] != null) {
+              targetRoute = targetRoute!.replaceAll(
+                  ":packageDetailId", state.pathParameters["packageDetailId"]!);
+            }
+            Get.find<AuthController>().redirectAfterLogin = targetRoute!;
+            Get.delete<LoginController>();
+            return "/${AppRoutes.loginScreen}";
           }
+        },
+        builder: (context, state) {
+          int id = int.parse(
+              decodeBookingId(state.pathParameters['photographerId']!));
+          int? packageDetailId;
+          if (state.pathParameters['packageDetailId'] != null) {
+            packageDetailId = int.parse(
+                decodeBookingId(state.pathParameters['packageDetailId']!));
+          }
+          print("knbhgvcfdfvgyhujikokijnbhgvfcdxcfrtgyhujiokijnbhgvhyu");
+          print(packageDetailId);
           return CreateBookingScreen(
-            profile: snapshot,
+            packageDetailId: packageDetailId,
+            id: id,
           );
         });
   }
@@ -162,15 +196,15 @@ class AppRouteList {
 
   sendAMessage(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
-      path: '${AppRoutes.sendamessage}/:id/:chatId',
-      redirect: (context, state) => redirect(context),
+      path: '${AppRoutes.sendamessage}/:chatId',
+      redirect: (context, state) => redirectToLogin(state),
       builder: (_, __) {
         int? id;
         int? chatId;
         String? name;
         String? avatar;
 
-        id = int.parse(decodeBookingId(__.pathParameters['id']!));
+        id = int.parse(decodeBookingId(__.pathParameters['photographerId']!));
         chatId = int.parse(decodeBookingId(__.pathParameters['chatId']!));
         if (__.extra != null) {
           Map map = __.extra as Map;
@@ -212,31 +246,9 @@ class AppRouteList {
             AppRouteList().photographerProfileScreen(_shellNavigatorKey),
             AppRouteList().bookingsHistory(_shellNavigatorKey),
             AppRouteList().feedbackScreen(_shellNavigatorKey),
-            AppRouteList().uploadPhotosScreen(_shellNavigatorKey),
-            AppRouteList().viewPhotosScreen(_shellNavigatorKey)
+            AppRouteList().photoshootHistoryDetailScreen(_shellNavigatorKey)
           ]);
-  viewPhotosScreen(_shellNavigatorKey) => GoRoute(
-      path: '${AppRoutes.viewPhotosScreen}/:id',
-      redirect: (context, state) => redirect(context),
-      builder: (_, __) {
-        int bookingId = int.parse(decodeBookingId(__.pathParameters['id']!));
-        return ViewPhotosScreen(
-          bookingId: bookingId,
-        );
-      });
-  uploadPhotosScreen(_shellNavigatorKey) => GoRoute(
-        parentNavigatorKey: _shellNavigatorKey,
-        path: '${AppRoutes.uploadPhotosScreen}/:bookingId/:bookingStatus',
-        redirect: (context, state) => redirect(context),
-        builder: (_, __) {
-          Map map = __.pathParameters as Map;
-          Get.lazyPut(() => PhotovaultController());
 
-          return UploadManagerScreen(
-              bookingStatus: decodeBookingId(map['bookingStatus']),
-              bookingId: int.parse(decodeBookingId(map['bookingId'])));
-        },
-      );
   photoshootHistoryDetailScreen(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
       path: '${AppRoutes.photoshootDetailHistoryScreen}/:id',
@@ -338,27 +350,29 @@ class AppRouteList {
             AppRouteList().packagesDetailScreen(_shellNavigatorKey),
           ]);
   packagesDetailScreen(_shellNavigatorKey) => GoRoute(
-      parentNavigatorKey: _shellNavigatorKey,
-      path: '${AppRoutes.packagesDetailScreen}/:id',
-      redirect: (context, state) => redirect(context),
-      builder: (_, __) {
-        PackageModel? packageModel;
-        if (__.extra != null) {
-          packageModel = __.extra as PackageModel;
-        }
+          parentNavigatorKey: _shellNavigatorKey,
+          path: '${AppRoutes.packagesDetailScreen}/:packageDetailId',
+          builder: (_, __) {
+            PackageModel? packageModel;
+            if (__.extra != null) {
+              packageModel = __.extra as PackageModel;
+            }
 
-        int id = int.parse(decodeBookingId(__.pathParameters['id']!));
+            int id = int.parse(
+                decodeBookingId(__.pathParameters['packageDetailId']!));
 
-        return PackageDetailScreen(
-          packageId: id,
-        );
-      },
-      routes: [AppRouteList().packagesPortfolioScreen(_shellNavigatorKey)]);
+            return PackageDetailScreen(
+              packageId: id,
+            );
+          },
+          routes: [
+            AppRouteList().packagesPortfolioScreen(_shellNavigatorKey),
+            AppRouteList().createabooking(_shellNavigatorKey),
+          ]);
 
   packagesPortfolioScreen(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
       path: AppRoutes.packagesPortfolioScreen,
-      redirect: (context, state) => redirect(context),
       builder: (_, __) {
         return PackagePortfolio();
       });

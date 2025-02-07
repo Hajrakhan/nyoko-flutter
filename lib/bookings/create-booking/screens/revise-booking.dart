@@ -8,7 +8,7 @@ import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/bookings/create-booking/screens/create-booking-web.dart';
+import 'package:nyoko/bookings/create-booking/screens/create-booking-widgets.dart';
 import 'package:nyoko/bookings/create-booking/widgets/timerangepick.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/common.dart';
@@ -438,8 +438,12 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
                                 isExpanded: true,
                                 dropdownColor:
                                     ColorConsts.kCardsColor.withOpacity(0.9),
-                                value:
-                                    createBookingController.selectedPkg!.value,
+                                value: createBookingController
+                                            .selectedPkg!.value.id ==
+                                        null
+                                    ? null
+                                    : createBookingController
+                                        .selectedPkg!.value,
                                 decoration: const InputDecoration(
                                   border: InputBorder.none,
                                 ),

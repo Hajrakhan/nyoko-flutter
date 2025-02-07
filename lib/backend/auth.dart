@@ -7,8 +7,11 @@ import 'package:http/http.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/api.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/auth/models/login.dart';
 import 'package:nyoko/auth/models/signup.dart';
+
+import '../Utils/text_consts/message_texts.dart';
 
 class Auth {
   static final LocalStorage storage = LocalStorage('nyoko');
@@ -33,43 +36,6 @@ class Auth {
         storage.setItem('token', login.token);
         storage.setItem("is_staff", payload.isStaff);
         storage.setItem('refresh', login.refreshToken);
-        if (kIsWeb) {
-          try {
-            FirebaseMessaging.instance.requestPermission();
-            final webKey = await FirebaseMessaging.instance.getToken(
-                    vapidKey:
-                        "BG8fd2MtMrDgeOesBm1De0g5bJRpMzvmQnf1lSPzddDhF8PHHojkMpNspX1e3_QmtaGl-KBg-YVdXBHrcGZceAI") ??
-                '';
-            if (webKey.isNotEmpty) {
-              await ApiWrapper.post(
-                '/user/add/device/token/',
-                body: {
-                  'device_token': webKey,
-                },
-                isauthenticated: true,
-              );
-            }
-          } catch (e) {
-            print(e);
-          }
-        } else {
-          try {
-            String deviceToken =
-                await FirebaseMessaging.instance.getToken() ?? '';
-            if (deviceToken.isNotEmpty) {
-              await ApiWrapper.post(
-                '/user/add/device/token/',
-                body: {
-                  'device_token': deviceToken,
-                },
-                isauthenticated: true,
-              );
-              await storage.setItem('device_token', deviceToken);
-            }
-          } catch (e) {
-            print(e);
-          }
-        }
 
         if (payload.isStaff == true) {
           EasyLoading.dismiss();
@@ -80,6 +46,22 @@ class Auth {
         }
       } else {
         return response.statusCode;
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  static Future<bool?> checkBlocked(int userId, int photographerId) async {
+    try {
+      final response = await ApiWrapper.post('/user/check/blocked/',
+          body: {"user_id": userId, "photographer_id": photographerId});
+      if (response.statusCode == 200) {
+        final data = json.decode(utf8.decode(response.bodyBytes));
+        print(data);
+        return data["is_blocked"];
+      } else {
+        return false;
       }
     } catch (e) {
       throw Exception(e);
@@ -230,7 +212,7 @@ class Auth {
 
   //verify email
   // TODO: Not Tested in Integration Tests
-  static Future<int> verifyEmail(String email, String otp) async {
+  static Future<String?> verifyEmail(String email, String otp) async {
     try {
       final response = await ApiWrapper.post(
         '/user/verify/otp/',
@@ -239,9 +221,20 @@ class Auth {
           'otp': otp,
         },
       );
-      return response.statusCode;
+      if (response.statusCode == 200) {
+        return "success";
+      } else {
+        var decodedJson = json.decode(response.body);
+        print(decodedJson);
+        if (decodedJson.containsKey("error")) {
+          throw Exception(decodedJson["error"]);
+        } else {
+          throw Exception(SystemErrorMessages.otpVerificationFailed);
+        }
+      }
     } catch (e) {
-      throw Exception(e);
+      print(e);
+      rethrow;
     }
   }
 

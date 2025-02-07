@@ -15,7 +15,7 @@ import 'package:shimmer/shimmer.dart';
 
 class BecomePhotographerReusedWidgets {
   String checklistString = 'Complete these steps to become a photographer';
-  Widget getImage(double height) {
+  Widget getImage(double height, bool isWeb, {double width = 243}) {
     ProfileController profileController = Get.find();
     PackagesController packagesController = Get.find();
 
@@ -42,51 +42,25 @@ class BecomePhotographerReusedWidgets {
       if (packagesNotEmpty) trueConditions++;
 
       if (trueConditions == 4) {
-        s = 'assets/charts/checklist_100.png';
+        s = 'assets/charts/g_100.png';
       } else if (trueConditions == 3) {
-        s = 'assets/charts/checklist_75.png';
+        s = 'assets/charts/g_75.png';
       } else if (trueConditions == 2) {
-        s = 'assets/charts/checklist_50.png';
+        s = 'assets/charts/g_50.png';
       } else if (trueConditions == 1) {
-        s = 'assets/charts/checklist_25.png';
+        s = 'assets/charts/g_25.png';
       } else if (trueConditions == 0) {
-        s = 'assets/charts/checklist_0.png';
+        s = 'assets/charts/g_0.png';
       }
 
-      return Column(
-        children: [
-          Container(
-            height: height,
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage(s),
-                fit: BoxFit.fitHeight,
-              ),
-            ),
+      return Container(
+        height: height,
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage(s),
+            fit: isWeb ? BoxFit.fitWidth : BoxFit.fitHeight,
           ),
-          SizedBox(
-            width: 243,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 5),
-                  child: Text('0',
-                      style: AppStyles.h10(
-                          color: ColorConsts.kHeadingsAndLogosColor)),
-                ),
-                Text(
-                  'Complete',
-                  style:
-                      AppStyles.h10SemiBold(color: ColorConsts.kBodyTextColor),
-                ),
-                Text('100',
-                    style: AppStyles.h10(
-                        color: ColorConsts.kHeadingsAndLogosColor)),
-              ],
-            ),
-          ),
-        ],
+        ),
       );
     });
   }

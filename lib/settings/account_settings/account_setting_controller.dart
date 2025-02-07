@@ -3,14 +3,19 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:localstorage/localstorage.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/parse_error.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/Utils/text_consts/loading_message.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/settings/account_settings/blocked_model.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/user.dart';
-import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
+import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 class AccountController extends GetxController {
@@ -58,90 +63,86 @@ class AccountController extends GetxController {
     showPassword2.value = !showPassword2.value;
   }
 
-  onChangeEmail(context, isWeb) {
-    error.value = "";
-    if (!isWeb) FocusScope.of(context).unfocus();
+  onChangeEmail(context, isWeb) async {
+    try {
+      error.value = "";
+      if (!isWeb) FocusScope.of(context).unfocus();
 
-    if (passwordController.text.isNotEmpty &&
-        newEmailController.text.isNotEmpty &&
-        repatEmailController.text.isNotEmpty) {
-      if (newEmailController.text == repatEmailController.text) {
-        repatEmailController.text = repatEmailController.text.trim();
-        if (!RegExp(r'^[\w-]+(\.[\w-]+)*@[\w-]+(\.[\w-]+)+$')
-            .hasMatch(newEmailController.text)) {
-          error.value = MessageText.invalidEmail;
-          isError.value = true;
-        } else {
-          UpdateEmailModel updateEmailModel = UpdateEmailModel(
-              newEmail: newEmailController.text,
-              currentPassword: passwordController.text);
-          // EasyLoading.show(status: LoadingMessage.updatingEmail);
-          Profile.setEmail(updateEmailModel).then((value) async {
+      if (passwordController.text.isNotEmpty &&
+          newEmailController.text.isNotEmpty &&
+          repatEmailController.text.isNotEmpty) {
+        if (newEmailController.text == repatEmailController.text) {
+          repatEmailController.text = repatEmailController.text.trim();
+          if (!RegExp(r'^[\w-]+(\.[\w-]+)*@[\w-]+(\.[\w-]+)+$')
+              .hasMatch(newEmailController.text)) {
+            throw Exception(ValidationErrors.invalidEmail);
+          } else {
+            UpdateEmailModel updateEmailModel = UpdateEmailModel(
+                newEmail: newEmailController.text,
+                currentPassword: passwordController.text);
+            // EasyLoading.show(status: LoadingMessage.updatingEmail);
+            String value = await Profile.setEmail(updateEmailModel);
             EasyLoading.dismiss();
             if (value == "success") {
               isError.value = false;
-              error.value = MessageText.emailUpdatedSuccessfully;
+              error.value = SuccessMessage.emailUpdatedSuccessfully;
               await Future.delayed(const Duration(seconds: 3));
               error.value = "";
-            } else {
-              error.value = value;
-              isError.value = true;
             }
-          });
+          }
+        } else {
+          throw Exception(ValidationErrors.emailDoNotMatch);
         }
       } else {
-        error.value = MessageText.emailDoNotMatch;
-        isError.value = true;
+        throw Exception(ValidationErrors.pleaseFillAllFields);
       }
-    } else {
-      error.value = MessageText.pleaseFillAllFields;
+    } catch (e) {
+      String errorMessage = parseError(e);
+      error.value = errorMessage;
       isError.value = true;
+      EasyLoading.dismiss();
+    } finally {
+      EasyLoading.dismiss();
     }
   }
 
-  onChangePassword(context, isWeb) {
+  onChangePassword(context, isWeb) async {
     if (!isWeb) FocusScope.of(context).unfocus();
+    try {
+      error.value = "";
+      if (newPasswordController.text.isNotEmpty &&
+          confirmPasswordController.text.isNotEmpty) {
+        if (newPasswordController.text != confirmPasswordController.text) {
+          throw Exception(ValidationErrors.passwordsDoNotMatch);
+        } else if (newPasswordController.text.length < 8) {
+          throw Exception(ValidationErrors.passwordmustbe8Chars);
+        } else {
+          UpdatePasswordModel updatePasswordModel = UpdatePasswordModel(
+              currentPassword: passwordController.text,
+              newPassword: newPasswordController.text,
+              reNewPassword: confirmPasswordController.text);
 
-    error.value = "";
-    if (newPasswordController.text.isNotEmpty &&
-        confirmPasswordController.text.isNotEmpty) {
-      if (newPasswordController.text != confirmPasswordController.text) {
-        error.value = 'Passwords do not match';
-        isError.value = true;
-      } else if (newPasswordController.text.length < 8) {
-        error.value = 'Password must be at least 8 characters';
-        isError.value = true;
-      } else {
-        UpdatePasswordModel updatePasswordModel = UpdatePasswordModel(
-            currentPassword: passwordController.text,
-            newPassword: newPasswordController.text,
-            reNewPassword: confirmPasswordController.text);
-
-        EasyLoading.show(status: 'Changing password...');
-        Profile.setPassword(updatePasswordModel).then((value) async {
+          EasyLoading.show(status: LoadingMessage.changingPassword);
+          String value = await Profile.setPassword(updatePasswordModel);
           EasyLoading.dismiss();
 
           if (value == "success") {
             isError.value = false;
-
-            error.value = 'Password updated successfully';
+            error.value = SuccessMessage.passwordUpdated;
             await Future.delayed(const Duration(seconds: 3));
             error.value = "";
-          } else if (value == "exists") {
-            isError.value = true;
-            error.value = MessageText.emailAlreadyExist;
-          } else if (value == "incorrect") {
-            isError.value = true;
-            error.value = MessageText.invalidPassword;
-          } else {
-            error.value = value;
-            isError.value = true;
           }
-        });
+        }
+      } else {
+        throw Exception(ValidationErrors.pleaseFillAllFields);
       }
-    } else {
-      error.value = 'Please fill all the fields';
+    } catch (e) {
+      EasyLoading.dismiss();
+      String errorMessage = parseError(e);
+      error.value = errorMessage;
       isError.value = true;
+    } finally {
+      EasyLoading.dismiss();
     }
   }
 
@@ -151,17 +152,17 @@ class AccountController extends GetxController {
     //validate the form
     if (usernameController.text.isEmpty) {
       isError.value = true;
-      error.value = 'Please add your username';
+      error.value = ValidationErrors.emptyUsername;
     } else if (passwordController.text.isEmpty) {
       isError.value = true;
-      error.value = 'Please add your password';
+      error.value = ValidationErrors.emptyPassword;
     } else if (!usernameRegex.hasMatch(usernameController.text)) {
-      error.value = 'Please enter a valid username';
+      error.value = ValidationErrors.invalidUsername;
       isError.value = true;
     } else {
       FocusScope.of(context).unfocus();
 
-      EasyLoading.show(status: 'Loading...');
+      EasyLoading.show(status: LoadingMessage.loading);
       LocalStorage storage;
       Profile.updateUsername(
         usernameController.text,
@@ -172,7 +173,7 @@ class AccountController extends GetxController {
           storage = LocalStorage('nyoko');
           storage.setItem('username', usernameController.text);
           isError.value = false;
-          error.value = 'Username updated successfully';
+          error.value = SuccessMessage.usernameUpdated;
           await Future.delayed(const Duration(seconds: 3));
           error.value = "";
         } else {
@@ -197,8 +198,16 @@ class AccountController extends GetxController {
     if (!isWeb) {
       emptyAllFields();
       FocusScope.of(context).unfocus();
+
+      Navigator.of(context).pop();
+    } else {
+      Get.find<SettingController>().isSelected.value = 0;
+      if (AuthController().isVerifiedPhotographer == true) {
+        GoRouter.of(context).go('/${AppRoutes.dashbaordScreen}');
+      } else {
+        GoRouter.of(context).go('/${AppRoutes.homeScreen}');
+      }
     }
-    Navigator.of(context).pop();
   }
 
   emptyAllFields() {
@@ -247,7 +256,7 @@ class AccountController extends GetxController {
       } else {
         EasyLoading.dismiss();
 
-        error.value = "Failed to unblock user. Try again later";
+        error.value = SystemErrorMessages.failedToUnblockUser;
       }
     });
   }

@@ -9,7 +9,9 @@ class ChecklistScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, constraints) {
       if (constraints.maxWidth > 600) {
-        return ChecklistScreenWeb();
+        return ChecklistScreenWeb(
+          isWeb: true,
+        );
       } else {
         return ChecklistScreenApp();
       }

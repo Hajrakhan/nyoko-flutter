@@ -22,136 +22,133 @@ class ChatTile {
       required bool isSeen,
       required Function onTap,
       context}) {
-    ChatControllerGetx chatControllerGetx = Get.find();
-    return Obx(() => GestureDetector(
-          onTap: () => onTap(),
-          child: Container(
-            margin: const EdgeInsets.only(bottom: 10, top: 10, right: 20),
-            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
-            decoration: BoxDecoration(
-              color: selectedChat == index
-                  ? ColorConsts.kCardsColor
-                  : isSeen == false
-                      ? ColorConsts.kCardsColor.withOpacity(0.5)
-                      : Colors.transparent,
-              borderRadius: BorderRadius.circular(3),
-              border: Border.all(
-                color: selectedChat == index
-                    ? ColorConsts.kCardsColor
-                    : ColorConsts.kBodyTextColor,
-                width: 0.1,
-              ),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                // Image or placeholder
-                image == '' || image == null
-                    ? const CircleAvatar(
-                        radius: 30,
-                        backgroundColor: ColorConsts.kCardsColor,
-                        child: Icon(
-                          Icons.person,
-                          color: Colors.black,
-                          size: 30,
-                        ),
-                      )
-                    : Container(
-                        decoration: const BoxDecoration(
-                          color: Colors.red,
-                          shape: BoxShape.circle,
-                        ),
-                        clipBehavior: Clip.antiAlias,
-                        child: CachedNetworkImage(
-                          imageUrl: image,
-                          fit: BoxFit.cover,
-                          width: 68, // Increased width
-                          height: 68, // Increased height
-                          placeholder: (context, url) => Shimmer.fromColors(
-                            baseColor: Colors.grey[300]!,
-                            highlightColor: Colors.grey[100]!,
-                            child: Container(
-                              color: Colors.grey,
-                              width: 68,
-                              height: 68,
-                            ),
-                          ),
-                          errorWidget: (context, url, error) =>
-                              const Icon(Icons.error),
+    return GestureDetector(
+      onTap: () => onTap(),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 10, top: 10, right: 20),
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+        decoration: BoxDecoration(
+          color: selectedChat == index
+              ? ColorConsts.kCardsColor
+              : isSeen == false
+                  ? ColorConsts.kCardsColor.withOpacity(0.5)
+                  : Colors.transparent,
+          borderRadius: BorderRadius.circular(3),
+          border: Border.all(
+            color: selectedChat == index
+                ? ColorConsts.kCardsColor
+                : ColorConsts.kBodyTextColor,
+            width: 0.1,
+          ),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            // Image or placeholder
+            image == '' || image == null
+                ? const CircleAvatar(
+                    radius: 30,
+                    backgroundColor: ColorConsts.kCardsColor,
+                    child: Icon(
+                      Icons.person,
+                      color: Colors.black,
+                      size: 30,
+                    ),
+                  )
+                : Container(
+                    decoration: const BoxDecoration(
+                      color: Colors.red,
+                      shape: BoxShape.circle,
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    child: CachedNetworkImage(
+                      imageUrl: image,
+                      fit: BoxFit.cover,
+                      width: 68, // Increased width
+                      height: 68, // Increased height
+                      placeholder: (context, url) => Shimmer.fromColors(
+                        baseColor: Colors.grey[300]!,
+                        highlightColor: Colors.grey[100]!,
+                        child: Container(
+                          color: Colors.grey,
+                          width: 68,
+                          height: 68,
                         ),
                       ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                      errorWidget: (context, url, error) =>
+                          const Icon(Icons.error),
+                    ),
+                  ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Flexible(
-                            fit: FlexFit.loose,
-                            child: Text(
-                              '${title}'.capitalize ?? '',
-                              style: WebStyles.h7bold(),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Text(time ?? '', style: AppStyles.h10()),
-                        ],
+                      Flexible(
+                        fit: FlexFit.loose,
+                        child: Text(
+                          '${title}'.capitalize ?? '',
+                          style: WebStyles.h7bold(),
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
-                      const SizedBox(height: 5),
-                      // Subtitle with icons
-                      Row(
-                        children: [
-                          if (subtitle == "Photo")
-                            const Padding(
-                              padding: EdgeInsets.only(right: 5),
-                              child: Icon(
-                                Icons.image,
-                                color: ColorConsts.kBodyTextColor,
-                                size: 15,
-                              ),
-                            ),
-                          if (subtitle == "File")
-                            const Padding(
-                              padding: EdgeInsets.only(right: 5),
-                              child: Icon(
-                                Icons.insert_drive_file,
-                                color: ColorConsts.kBodyTextColor,
-                                size: 15,
-                              ),
-                            ),
-                          if (subtitle == "Location")
-                            const Padding(
-                              padding: EdgeInsets.only(right: 5),
-                              child: Icon(
-                                Icons.location_on,
-                                color: ColorConsts.kCancelButtonColor,
-                                size: 15,
-                              ),
-                            ),
-                          // Subtitle text
-                          SizedBox(
-                            width: MediaQuery.of(context).size.width * 0.15,
-                            child: Text(
-                              subtitle ?? "",
-                              softWrap: true,
-                              style: isSeen
-                                  ? AppStyles.h10()
-                                  : AppStyles.h10Bold(),
-                              overflow: TextOverflow.ellipsis,
-                            ),
+                      const SizedBox(width: 10),
+                      Text(time ?? '', style: AppStyles.h10()),
+                    ],
+                  ),
+                  const SizedBox(height: 5),
+                  // Subtitle with icons
+                  Row(
+                    children: [
+                      if (subtitle == "Photo")
+                        const Padding(
+                          padding: EdgeInsets.only(right: 5),
+                          child: Icon(
+                            Icons.image,
+                            color: ColorConsts.kBodyTextColor,
+                            size: 15,
                           ),
-                        ],
+                        ),
+                      if (subtitle == "File")
+                        const Padding(
+                          padding: EdgeInsets.only(right: 5),
+                          child: Icon(
+                            Icons.insert_drive_file,
+                            color: ColorConsts.kBodyTextColor,
+                            size: 15,
+                          ),
+                        ),
+                      if (subtitle == "Location")
+                        const Padding(
+                          padding: EdgeInsets.only(right: 5),
+                          child: Icon(
+                            Icons.location_on,
+                            color: ColorConsts.kCancelButtonColor,
+                            size: 15,
+                          ),
+                        ),
+                      // Subtitle text
+                      SizedBox(
+                        width: MediaQuery.of(context).size.width * 0.15,
+                        child: Text(
+                          subtitle ?? "",
+                          softWrap: true,
+                          style: isSeen ? AppStyles.h10() : AppStyles.h10Bold(),
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ],
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ));
+          ],
+        ),
+      ),
+    );
   }
 
   Widget app(
@@ -165,7 +162,9 @@ class ChatTile {
     return GestureDetector(
       onTap: () => onTap(),
       child: Container(
-        margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+        margin: const EdgeInsets.symmetric(
+          vertical: 10,
+        ),
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
         decoration: BoxDecoration(
           color: !isSeen ? ColorConsts.kCardsColor : Colors.transparent,

@@ -16,11 +16,14 @@ class DashboardController extends GetxController {
 
   getDashboardData() async {
     isLoading.value = true;
+    print("isloadin2222222g: ${isLoading.value}");
 
     Profile.getDashboardData().then((vlue) {
       dashbaordData.value = vlue;
       isLoading.value = false;
+      print("isloading1212: ${isLoading.value}");
     });
+    print("isloading: ${isLoading.value}");
   }
 
   Future<void> getTop10() async {

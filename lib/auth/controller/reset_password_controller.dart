@@ -5,11 +5,11 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/Utils/text_consts/loading_message.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
-import 'package:nyoko/auth/message.dart';
-import 'package:nyoko/auth/widgets/web-resued-widget.dart';
+import 'package:nyoko/auth/screens/reset_password_screen.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
@@ -40,14 +40,15 @@ class ResetPasswordController extends GetxController {
   Future<void> resetPassword(context) async {
     try {
       iserr.value = false;
-      if (formKey.currentState!.validate()) {
-        if (passController.value.text.isEmpty ||
-            npassController.value.text.isEmpty) {
+      if (passController.value.text.isEmpty ||
+          npassController.value.text.isEmpty ||
+          codeController.value.text.isEmpty) {
+        iserr.value = true;
+        error.value = ValidationErrors.pleaseFillAllFields;
+      } else if (formKey.currentState!.validate()) {
+        if (passController.value.text != npassController.value.text) {
           iserr.value = true;
-          error.value = MessageText.pleaseFillAllFields;
-        } else if (passController.value.text != npassController.value.text) {
-          iserr.value = true;
-          error.value = MessageText.passwordsDoNotMatch;
+          error.value = ValidationErrors.passwordsDoNotMatch;
         } else {
           FocusScope.of(context).unfocus();
 
@@ -59,12 +60,12 @@ class ResetPasswordController extends GetxController {
           EasyLoading.dismiss();
 
           if (value == "success") {
-            showSnackBar("Password reset successfully", true, context);
+            showSnackBar(SuccessMessage.passwordReset, true, context);
             Get.delete<LoginController>();
             GoRouter.of(context).replace('/${AppRoutes.loginScreen}');
           } else {
             iserr.value = true;
-            error.value = value ?? 'Unknown error please contact support';
+            error.value = value ?? SystemErrorMessages.unknownErrorMessage;
           }
         }
       }
@@ -80,53 +81,42 @@ class ResetPasswordController extends GetxController {
   }
 
   Future<void> forgetPassword(context, isWeb) async {
-    if (emailController.value.text.isEmpty) {
-      iserr.value = true;
-      error.value = MessageText.pleaseFillAllFields;
-      return;
-    }
-    if (!emailController.value.text.contains('@')) {
-      iserr.value = true;
-      error.value = MessageText.invalidEmail;
-      return;
-    }
+    try {
+      // Check if the entered email is valid using a regular expression
 
-    EasyLoading.show(status: LoadingMessage.inProgress);
-    FocusScope.of(context).unfocus();
-    ScreenArguments args = ScreenArguments(
-      onBack: () {
-        GoRouter.of(context).go('/${AppRoutes.loginScreen}');
-      },
-      title: MessageText.resetPasswordLinkSent,
-      message: MessageText.resetPasswordLinkSentBody,
-      message2: null,
-      button: null,
-    );
-    Auth.forgotPassword(emailController.value.text).then((value) => {
-          iserr.value = false,
-          error.value = "",
-          EasyLoading.dismiss(),
-          if (value == 200)
-            {
-              if (isWeb)
-                {
-                  args.button = "Go to Login Page",
-                  args.onPressed = () {
-                    GoRouter.of(context).push(AppRoutes.initialRoute);
-                  },
-                  WebReusedWidgets().successMessageBox(context, args)
-                }
-              else
-                {
-                  Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) =>
-                              SuccessMessageScreen(args: args)))
-                }
-            }
-          else
-            {iserr.value = true, error.value = MessageText.emailNotFound}
-        });
+      if (emailController.value.text.isEmpty) {
+        iserr.value = true;
+        error.value = ValidationErrors.emptyEmailField;
+        return;
+      }
+      if (!RegExp(r'^[\w-]+(\.[\w-]+)*@[\w-]+(\.[\w-]+)+$')
+          .hasMatch((emailController.value.text))) {
+        iserr.value = true;
+        error.value = ValidationErrors.invalidEmail;
+        return;
+      }
+
+      EasyLoading.show(status: LoadingMessage.inProgress);
+      FocusScope.of(context).unfocus();
+
+      Auth.forgotPassword(emailController.value.text).then((value) => {
+            iserr.value = false,
+            error.value = "",
+            EasyLoading.dismiss(),
+            if (value == 200)
+              {
+                Navigator.push(context,
+                    MaterialPageRoute(builder: (context) => ResetPassScreen()))
+              }
+            else
+              {
+                iserr.value = true,
+                error.value = SystemErrorMessages.emailNotFound
+              }
+          });
+    } catch (e) {
+    } finally {
+      EasyLoading.dismiss();
+    }
   }
 }

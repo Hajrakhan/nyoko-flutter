@@ -10,6 +10,7 @@ import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/backend/profile.dart';
@@ -50,8 +51,8 @@ class _DeleteAccountState extends State<DeleteAccount> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(leading: backButton(context)),
-        body: SizedBox(
-          width: AlignmentConstants.formWidth,
+        body: Container(
+          width: MediaQuery.of(context).size.width,
           child: SingleChildScrollView(
               padding: const EdgeInsets.only(
                   left: AlignmentConstants.horizontalPadding,
@@ -73,6 +74,8 @@ class DeleteAccountWidget extends StatefulWidget {
 
 class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
   AuthController authController = Get.find();
+  final yourScrollController = ScrollController();
+
   bool? isError1;
   final TextEditingController _passController = TextEditingController();
 
@@ -270,9 +273,23 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                         context: context,
                         builder: (context) {
                           return CustomDialog(
-                            width: MediaQuery.of(context).size.width * 0.4,
-                            widget: onOptionSelect(widget.isWeb),
-                          );
+                              width: MediaQuery.of(context).size.width * 0.4,
+                              widget: Padding(
+                                  padding: const EdgeInsets.only(top: 40.0),
+                                  child: RawScrollbar(
+                                      thumbColor: ColorConsts.kCardsColor,
+                                      radius: const Radius.circular(20),
+                                      thumbVisibility: true,
+                                      controller: yourScrollController,
+                                      thickness: 10,
+                                      trackVisibility: true,
+                                      child: SingleChildScrollView(
+                                          controller: yourScrollController,
+                                          child: Padding(
+                                            padding: EdgeInsets.only(
+                                                left: 15, right: 15),
+                                            child: onOptionSelect(widget.isWeb),
+                                          )))));
                         });
                   } else {
                     return showModalBottomSheet(
@@ -420,6 +437,8 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                             if (value == 200) {
                               Navigator.of(context).pop();
                               Navigator.of(context).pop();
+                              Get.find<AuthController>().isLoggedIn.value =
+                                  false;
                               AuthController().logout(context).then((value) => {
                                     if (AuthController()
                                             .isVerifiedPhotographer ==
@@ -433,13 +452,13 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                                 Navigator.of(context).pop();
 
                                 showSnackBar(
-                                    "This action cannot be performed as you have an active booking. Please go to bookings for more details",
+                                    SystemErrorMessages.activeBookingBlockError,
                                     false,
                                     context);
                               } else {
                                 setState(() {
-                                  error =
-                                      "This action cannot be performed as you have an active booking. Please go to bookings for more details";
+                                  error = SystemErrorMessages
+                                      .activeBookingBlockError;
                                   isError = true;
                                 });
                                 Navigator.of(context).pop();
@@ -447,7 +466,7 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                             } else if (value == 400) {
                               // Navigator.of(context).pop();
                               setState(() {
-                                error1 = "Incorrect password please try again";
+                                error1 = ValidationErrors.wrongPassword;
                                 isError1 = true;
                               });
                             }

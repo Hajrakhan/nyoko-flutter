@@ -21,10 +21,9 @@ import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/homescreen/controller/home_controller.dart';
-import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/models/prediction.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
@@ -229,32 +228,30 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
                       child: showMessages(widget.chatId, messagingController,
                           widget.name ?? '', false, ScrollController()),
                     ),
-                    Container(
-                      decoration: const BoxDecoration(
-                        color: ColorConsts.kCardsColor,
-                      ),
-                      child: Row(
-                        children: [
-                          SizedBox(
-                            width: MediaQuery.of(context).size.width * 0.1,
-                            child: InkWell(
-                                child:
-                                    const Icon(Icons.add, color: Colors.white),
-                                onTap: () => {
-                                      FocusScope.of(context).unfocus(),
-                                      setState(() {
-                                        bottomsheets = true;
-                                      })
-                                      // showBottombar()
-                                    }),
-                          ),
-                          textField(),
-                          sendButton("text")
-                        ],
-                      ),
+                    Row(
+                      children: [
+                        SizedBox(
+                          width: MediaQuery.of(context).size.width * 0.1,
+                          child: InkWell(
+                              child: const Icon(Icons.add, color: Colors.white),
+                              onTap: () => {
+                                    FocusScope.of(context).unfocus(),
+                                    setState(() {
+                                      bottomsheets = true;
+                                    })
+                                    // showBottombar()
+                                  }),
+                        ),
+                        textField(),
+                        sendButton("text")
+                      ],
                     ),
                     if (bottomsheets == true) showBottombar(),
-                    AlignmentConstants().bottomPaddingConst(context)
+                    SizedBox(
+                      height: MediaQuery.of(context).viewInsets.bottom > 0
+                          ? 0
+                          : MediaQuery.of(context).size.height * 0.1,
+                    )
                   ],
                 ),
               ),
@@ -309,7 +306,7 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
         child: const Icon(Icons.send, color: Colors.white),
         onTap: () async {
           if (_messageController.text.isNotEmpty) {
-            final message = Message(
+            final message = MessageModel(
                 message: _messageController.text,
                 seen: false,
                 chatId: widget.chatId,
@@ -443,15 +440,13 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
         if (result.files.first.name.endsWith('.pdf')) {
           if (_sizeKbs > maxSizeKbs) {
             showSnackBar(
-                "Unable to send file as the file size is greater than 16mb.",
-                false,
-                context);
+                SystemErrorMessages.fileSizeExceedsLimit, false, context);
           } else {
             filePicked = result;
             _showPDFPreview(context, result);
           }
         } else {
-          showSnackBar("Please select a valid PDF file.", false, context);
+          showSnackBar(ValidationErrors.invalidPDFFile, false, context);
         }
       }
     }
@@ -1362,7 +1357,7 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
           await messagingController.sendFile(
               filePicked!, widget.chatId, context);
         } else if (type == "location") {
-          final message = Message(
+          final message = MessageModel(
             message: "${myLocation!.latitude},${myLocation!.longitude}",
             seen: false,
             type: "location",

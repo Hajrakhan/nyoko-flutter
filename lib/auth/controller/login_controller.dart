@@ -5,7 +5,9 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/auth/controller/reset_password_controller.dart';
@@ -75,12 +77,45 @@ class LoginController extends GetxController {
           );
         }
         Get.find<AuthController>().isLoggedIn.value = true;
+        String redirect = Get.find<AuthController>().redirectAfterLogin!;
 
-        if (Get.find<AuthController>().redirectAfterLogin != "") {
-          GoRouter.of(context)
-              .go('${Get.find<AuthController>().redirectAfterLogin}');
+        if (redirect != "") {
+          try {
+            if (redirect.contains(AppRoutes.sendamessage) ||
+                redirect.contains(AppRoutes.createBooking)) {
+              int photographerId = Get.find<AuthController>().Uid!;
 
-          Get.find<AuthController>().redirectAfterLogin = "";
+              if (!AuthController().isMe(photographerId)) {
+//check for blocked
+                bool? isBlocked = await Auth.checkBlocked(
+                    Get.find<AuthController>().getMyId(), photographerId);
+                if (isBlocked == true) {
+                  GoRouter.of(context).go('/home');
+                } else {
+                  if (redirect.contains(AppRoutes.sendamessage)) {
+                    Get.find<ChatControllerGetx>()
+                        .createChat(photographerId, 0)
+                        .then((value) => {
+                              EasyLoading.dismiss(),
+                              GoRouter.of(context).go(
+                                '$redirect/${encodeBookingId(value.chat!.id.toString())}',
+                              )
+                            });
+                  } else {
+                    GoRouter.of(context).go('$redirect');
+                  }
+                }
+              } else {
+                GoRouter.of(context).go(
+                    '/home/${AppRoutes.photographerProfileScreen}/${encodeBookingId(photographerId.toString())}');
+              }
+            } else {
+              GoRouter.of(context).go('$redirect');
+            }
+            Get.find<AuthController>().redirectAfterLogin = "";
+          } catch (e) {
+            GoRouter.of(context).go('/home');
+          }
         } else {
           if (AuthController().isVerifiedPhotographer) {
             EasyLoading.dismiss();
@@ -96,11 +131,11 @@ class LoginController extends GetxController {
       }
       if (status == 401) {
         EasyLoading.dismiss();
-        error.value = MessageText.invalidPassword;
+        error.value = ValidationErrors.invalidPassword;
         return 401;
       }
       if (status == 500) {
-        EasyLoading.showError(MessageText.internalServerError);
+        EasyLoading.showError(SystemErrorMessages.serverError);
         return 500;
       }
       return 401;

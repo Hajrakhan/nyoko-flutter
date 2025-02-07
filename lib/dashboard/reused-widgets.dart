@@ -19,103 +19,91 @@ class DashboardReusedWidgets {
   Widget topGridApp(context, {bool isWeb = false}) {
     DashboardController dashboardCOntroller = Get.find();
 
-    return Obx(() => dashboardCOntroller.isLoading.value == true
-        ? Row(
+    return Container(
+      padding: const EdgeInsets.symmetric(
+          vertical: AlignmentConstants.spaceBetweenCards),
+      child: Column(
+        children: [
+          Row(
             children: [
-              shimmerLoaderTopGrid(),
-              shimmerLoaderTopGrid(),
-              shimmerLoaderTopGrid()
-            ],
-          )
-        : Container(
-            padding: const EdgeInsets.symmetric(
-                vertical: AlignmentConstants.spaceBetweenCards),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                        flex: isWeb ? 15 : 20,
-                        child: cardContainer(
-                          isWeb: isWeb,
-                          title: 'Profile',
-                          svgIcon: dashboardCOntroller.dashbaordData.value!
-                                      .profileCompletion! ==
-                                  100
-                              ? dashboardCOntroller.dashbaordData.value!.user!
-                                          .published ==
-                                      true
-                                  ? AppIcons.dashboardComplete
-                                  : AppIcons.dashboardInComplete
-                              : AppIcons.dashboardInComplete,
-                          text: dashboardCOntroller.dashbaordData.value!
-                                      .profileCompletion! ==
-                                  100
-                              ? dashboardCOntroller.dashbaordData.value!.user!
-                                          .published ==
-                                      true
-                                  ? "Published"
-                                  : "Unpublished"
-                              : "Unpublished",
-                          onTap: () async {
-                            GoRouter.of(context).go(
-                                '/${AppRoutes.dashbaordScreen}/${AppRoutes.checklistScreen}');
-                          },
-                        )),
-                    Expanded(
-                      flex: isWeb ? 2 : 1,
-                      child: SizedBox(),
-                    ),
-                    Expanded(
-                      flex: isWeb ? 15 : 20,
-                      child: cardContainer(
-                        isWeb: isWeb,
-                        title: 'Rank',
-                        svgIcon: 'assets/icons/dashboard_rank.svg',
-                        text: dashboardCOntroller
-                                    .dashbaordData.value!.ranking !=
-                                null
-                            ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
-                            : '0',
-                        onTap: () async {
-                          GoRouter.of(context).go(
-                              '/${AppRoutes.dashbaordScreen}/${AppRoutes.leaderBoardScreen}');
+              Expanded(
+                  flex: isWeb ? 15 : 20,
+                  child: cardContainer(
+                    isWeb: isWeb,
+                    title: 'Profile',
+                    svgIcon: dashboardCOntroller
+                                .dashbaordData.value!.profileCompletion! ==
+                            100
+                        ? dashboardCOntroller
+                                    .dashbaordData.value!.user!.published ==
+                                true
+                            ? AppIcons.dashboardComplete
+                            : AppIcons.dashboardInComplete
+                        : AppIcons.dashboardInComplete,
+                    text: dashboardCOntroller
+                                .dashbaordData.value!.profileCompletion! ==
+                            100
+                        ? dashboardCOntroller
+                                    .dashbaordData.value!.user!.published ==
+                                true
+                            ? "Published"
+                            : "Unpublished"
+                        : "Unpublished",
+                    onTap: () async {
+                      GoRouter.of(context).go(
+                          '/${AppRoutes.dashbaordScreen}/${AppRoutes.checklistScreen}');
+                    },
+                  )),
+              Expanded(
+                flex: isWeb ? 2 : 1,
+                child: SizedBox(),
+              ),
+              Expanded(
+                flex: isWeb ? 15 : 20,
+                child: cardContainer(
+                  isWeb: isWeb,
+                  title: 'Rank',
+                  svgIcon: 'assets/icons/dashboard_rank.svg',
+                  text: dashboardCOntroller.dashbaordData.value!.ranking != null
+                      ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
+                      : '0',
+                  onTap: () async {
+                    GoRouter.of(context).go(
+                        '/${AppRoutes.dashbaordScreen}/${AppRoutes.leaderBoardScreen}');
 
-                          // Navigator.of(context, rootNavigator: true).push(
-                          //     MaterialPageRoute(
-                          //         builder: (context) => LeaderBoardScreen()));
-                        },
-                      ),
-                    ),
-                    Expanded(
-                      flex: isWeb ? 2 : 1,
-                      child: SizedBox(),
-                    ),
-                    Expanded(
-                        flex: isWeb ? 15 : 20,
-                        child: cardContainer(
-                          isWeb: isWeb,
-                          title: 'Packages',
-                          svgIcon: 'assets/icons/dashboard_box.svg',
-                          text: dashboardCOntroller
-                                      .dashbaordData.value!.packages !=
-                                  null
-                              ? dashboardCOntroller
-                                  .dashbaordData.value!.packages!
-                                  .toString()
-                              : "",
-                          onTap: () async {
-                            Get.delete<PackagesController>();
-                            GoRouter.of(context).go(
-                                '/${AppRoutes.dashbaordScreen}/${AppRoutes.packagesScreen}');
-                            dashboardCOntroller.getDashboardData();
-                          },
-                        ))
-                  ],
+                    // Navigator.of(context, rootNavigator: true).push(
+                    //     MaterialPageRoute(
+                    //         builder: (context) => LeaderBoardScreen()));
+                  },
                 ),
-              ],
-            ),
-          ));
+              ),
+              Expanded(
+                flex: isWeb ? 2 : 1,
+                child: SizedBox(),
+              ),
+              Expanded(
+                  flex: isWeb ? 15 : 20,
+                  child: cardContainer(
+                    isWeb: isWeb,
+                    title: 'Packages',
+                    svgIcon: 'assets/icons/dashboard_box.svg',
+                    text: dashboardCOntroller.dashbaordData.value!.packages !=
+                            null
+                        ? dashboardCOntroller.dashbaordData.value!.packages!
+                            .toString()
+                        : "",
+                    onTap: () async {
+                      Get.delete<PackagesController>();
+                      GoRouter.of(context).go(
+                          '/${AppRoutes.dashbaordScreen}/${AppRoutes.packagesScreen}');
+                      dashboardCOntroller.getDashboardData();
+                    },
+                  ))
+            ],
+          ),
+        ],
+      ),
+    );
   }
 
   Widget topGridWeb(context, {bool isWeb = false}) {
@@ -142,14 +130,22 @@ class DashboardReusedWidgets {
                     isWeb: true,
                     title: 'Profile',
                     svgIcon: dashboardCOntroller
-                                .dashbaordData.value!.user!.published ==
-                            true
-                        ? AppIcons.dashboardComplete
+                                .dashbaordData.value!.profileCompletion! ==
+                            100
+                        ? dashboardCOntroller
+                                    .dashbaordData.value!.user!.published ==
+                                true
+                            ? AppIcons.dashboardComplete
+                            : AppIcons.dashboardInComplete
                         : AppIcons.dashboardInComplete,
                     text: dashboardCOntroller
-                                .dashbaordData.value!.user!.published ==
-                            true
-                        ? "Published"
+                                .dashbaordData.value!.profileCompletion! ==
+                            100
+                        ? dashboardCOntroller
+                                    .dashbaordData.value!.user!.published ==
+                                true
+                            ? "Published"
+                            : "Unpublished"
                         : "Unpublished",
                     onTap: () async {
                       EasyLoading.show(status: "Loading");
@@ -393,103 +389,84 @@ class DashboardReusedWidgets {
     return Container(
         padding: EdgeInsets.symmetric(
             vertical: isWeb ? 0 : AlignmentConstants.spaceBetweenCards),
-        child: dashboardCOntroller.isLoading.value == true
-            ? Shimmer.fromColors(
-                direction: ShimmerDirection.ltr,
-                baseColor: Colors.black38,
-                highlightColor: Colors.white38,
-                child: Container(
-                  margin: EdgeInsets.symmetric(horizontal: 5),
-                  height: 140,
-                  decoration: BoxDecoration(
-                    color: ColorConsts.kCardsColor,
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(6),
-                    ),
-                    border: Border.all(
-                      color: ColorConsts.kCardsColor,
-                      width: 0,
-                    ),
-                  ),
+        child: Card(
+          shape: RoundedRectangleBorder(
+            borderRadius:
+                BorderRadius.circular(AlignmentConstants.borderRadius),
+          ),
+          elevation: 0.0,
+          margin: const EdgeInsets.all(0),
+          color: ColorConsts.kCardsColor,
+          child: ListTileTheme(
+            contentPadding: const EdgeInsets.all(0),
+            minVerticalPadding: 0,
+            horizontalTitleGap: 0.0,
+            minLeadingWidth: 0,
+            dense: true,
+            child: ExpansionTile(
+              collapsedIconColor: ColorConsts.kBodyTextColor,
+              iconColor: ColorConsts.kBodyTextColor,
+              // dense: true,
+              initiallyExpanded: true,
+              tilePadding:
+                  const EdgeInsets.symmetric(vertical: 0, horizontal: 10),
+              childrenPadding:
+                  const EdgeInsets.symmetric(vertical: 0, horizontal: 10),
+              title: Text('Statistics', style: AppStyles.mediumSemiBoldBody()),
+              maintainState: true,
+              expandedCrossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('Photoshoots', style: AppStyles.mediumBody()),
+                    Text(
+                        dashboardCOntroller
+                            .dashbaordData.value!.completedBookings
+                            .toString(),
+                        style: AppStyles.smallBody(
+                          ColorConsts.kPendingButtonColor,
+                        )),
+                  ],
                 ),
-              )
-            : Card(
-                shape: RoundedRectangleBorder(
-                  borderRadius:
-                      BorderRadius.circular(AlignmentConstants.borderRadius),
+                const SizedBox(
+                  height: 10,
                 ),
-                elevation: 0.0,
-                margin: const EdgeInsets.all(0),
-                color: ColorConsts.kCardsColor,
-                child: ListTileTheme(
-                  contentPadding: const EdgeInsets.all(0),
-                  minVerticalPadding: 0,
-                  horizontalTitleGap: 0.0,
-                  minLeadingWidth: 0,
-                  dense: true,
-                  child: ExpansionTile(
-                    collapsedIconColor: ColorConsts.kBodyTextColor,
-                    iconColor: ColorConsts.kBodyTextColor,
-                    // dense: true,
-                    initiallyExpanded: true,
-                    tilePadding:
-                        const EdgeInsets.symmetric(vertical: 0, horizontal: 10),
-                    childrenPadding:
-                        const EdgeInsets.symmetric(vertical: 0, horizontal: 10),
-                    title: Text('Statistics',
-                        style: AppStyles.mediumSemiBoldBody()),
-                    maintainState: true,
-                    expandedCrossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text('Photoshoots', style: AppStyles.mediumBody()),
-                          Text(
-                              dashboardCOntroller
-                                  .dashbaordData.value!.completedBookings
-                                  .toString(),
-                              style: AppStyles.smallBody(
-                                ColorConsts.kPendingButtonColor,
-                              )),
-                        ],
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text('Rating', style: AppStyles.mediumBody()),
-                          Text(
-                              '${dashboardCOntroller.dashbaordData.value!.rating!.toStringAsFixed(1)} ',
-                              style: AppStyles.smallBody(
-                                ColorConsts.kPendingButtonColor,
-                              ))
-                        ],
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text('Revenue', style: AppStyles.mediumBody()),
-                          Text(
-                            '${dashboardCOntroller.dashbaordData.value!.currency} ${dashboardCOntroller.dashbaordData.value!.totalEarning ?? 0}',
-                            style: AppStyles.smallBody(
-                              ColorConsts.kPendingButtonColor,
-                            ),
-                          )
-                        ],
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                    ],
-                  ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('Rating', style: AppStyles.mediumBody()),
+                    Text(
+                        dashboardCOntroller.dashbaordData.value!.rating == null
+                            ? ""
+                            : '${dashboardCOntroller.dashbaordData.value!.rating!.toStringAsFixed(1)} ',
+                        style: AppStyles.smallBody(
+                          ColorConsts.kPendingButtonColor,
+                        ))
+                  ],
                 ),
-              ));
+                const SizedBox(
+                  height: 10,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('Revenue', style: AppStyles.mediumBody()),
+                    Text(
+                      '${dashboardCOntroller.dashbaordData.value!.currency} ${dashboardCOntroller.dashbaordData.value!.totalEarning ?? 0}',
+                      style: AppStyles.smallBody(
+                        ColorConsts.kPendingButtonColor,
+                      ),
+                    )
+                  ],
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+              ],
+            ),
+          ),
+        ));
   }
 
   Widget pendinReqBarDesktop(BuildContext context, int count, isWeb) {
@@ -518,13 +495,9 @@ class DashboardReusedWidgets {
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                   onPressed: () {
-                    if (isWeb) {
-                      GoRouter.of(context)
-                          .go('/${AppRoutes.photoshootsScreen}');
-                    } else {
-                      BottombarController bottombarController = Get.find();
-                      bottombarController.onUpdated(1);
-                    }
+                    BottombarController bottombarController = Get.find();
+                    bottombarController.onUpdated(1);
+                    GoRouter.of(context).go('/${AppRoutes.photoshootsScreen}');
                   },
                   child: Text('View All',
                       style: AppStyles.h8SemiBoldUnderlined(

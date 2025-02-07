@@ -8,5 +8,5 @@ class envConsts {
   String WSS_URL = "wss://stage.nyoko.com";
   String API_VERSION = "v1";
   String GOOGLE_MAP_API_KEY = "AIzaSyBPeksKlYPwV5r7Xp84EifVReCnqvG6VAE";
-  String UX_CAM_APP_KEY = "9b4kalqmdtbvsc5";
+  String UX_CAM_APP_KEY = "4t9g1rl7mcoryff";
 }

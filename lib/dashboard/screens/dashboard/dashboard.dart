@@ -5,16 +5,37 @@ import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/dashboard/screens/dashboard/dashboard-web.dart';
 import 'package:nyoko/dashboard/screens/dashboard/dashbaord-app.dart';
 
-class DashboardScreen extends StatelessWidget {
+class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    DashboardController dashboardCOntroller = Get.put(DashboardController());
-    PhotoshootController photoshootController = Get.put(PhotoshootController());
+  State<DashboardScreen> createState() => _DashboardScreenState();
+}
+
+class _DashboardScreenState extends State<DashboardScreen> {
+  DashboardController dashboardCOntroller = Get.put(DashboardController());
+  PhotoshootController photoshootController = Get.put(PhotoshootController());
+
+  @override
+  void initState() {
     dashboardCOntroller.getDashboardData();
     photoshootController.getBookingsBe();
+    super.initState();
+  }
 
+  @override
+  void didChangeDependencies() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (ModalRoute.of(context)?.isCurrent ?? false) {
+        dashboardCOntroller.getDashboardData();
+        photoshootController.getBookingsBe();
+      }
+    });
+    super.didChangeDependencies();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, constraints) {
       if (constraints.maxWidth > 600) {
         return DashboardWebScreen();

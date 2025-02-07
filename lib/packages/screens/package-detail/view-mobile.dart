@@ -2,14 +2,16 @@ import 'dart:ui';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider_plus/carousel_slider_plus.dart';
-import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
@@ -18,10 +20,9 @@ import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
 import 'package:nyoko/packages/screens/package-detail/portfolio-view-mobile.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-
-import '../../../bookings/create-booking/screens/create-booking-screen.dart';
 
 class PackageDetailMobile extends StatelessWidget {
   PackageDetailMobile({
@@ -253,27 +254,38 @@ class PackageDetailMobile extends StatelessWidget {
                                     // FirebaseAnalytics.instance.logEvent(
                                     //     name: 'RequestBooking',
                                     //     parameters: {'photographerId': snapshot.id ?? 0});
-                                    Get.delete<CreateBookingController>();
-                                    CreateBookingController
-                                        createBookingControlelr =
-                                        Get.put(CreateBookingController());
 
-                                    createBookingControlelr.selectedPkg!.value =
-                                        snapshot1.data!.bookingItems!
-                                            .where((element) =>
-                                                element.id ==
-                                                packagesController
-                                                    .selectedPackage
-                                                    .value
-                                                    .bookingItem!
-                                                    .id)
-                                            .first;
+                                    var currentPath = GoRouter.of(context)
+                                        .routerDelegate
+                                        .currentConfiguration
+                                        .fullPath
+                                        .replaceFirst(
+                                            ':photographerId',
+                                            encodeBookingId(
+                                                snapshot1.data!.id.toString()));
+                                    currentPath = currentPath.replaceFirst(
+                                        ":packageDetailId",
+                                        encodeBookingId(packagesController
+                                            .selectedPackage
+                                            .value
+                                            .bookingItem!
+                                            .id!
+                                            .toString()));
 
-                                    Navigator.of(context).push(
-                                        MaterialPageRoute(
-                                            builder: (context) =>
-                                                CreateBookingScreen(
-                                                    profile: snapshot1.data!)));
+                                    if (Get.find<AuthController>()
+                                        .isLoggedIn
+                                        .value) {
+                                      Get.delete<CreateBookingController>();
+
+                                      GoRouter.of(context).go(
+                                        '$currentPath/${AppRoutes.createBooking}',
+                                      );
+                                    } else {
+                                      print(currentPath);
+                                      GoRouter.of(context).go(
+                                        '$currentPath/${AppRoutes.createBooking}',
+                                      );
+                                    }
                                   },
                                   style: ButtonStyle(
                                     backgroundColor: WidgetStateProperty.all(

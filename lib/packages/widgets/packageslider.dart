@@ -10,9 +10,12 @@ import 'package:nyoko/models/photogapherProfile.dart';
 
 class PackagesSlider extends StatefulWidget {
   final PhotographerFullProfile? photographerFullProfile;
-
-  const PackagesSlider({
+  int? bookingId;
+  int chatId;
+  PackagesSlider({
     super.key,
+    required this.chatId,
+    this.bookingId,
     this.photographerFullProfile,
   });
 
@@ -51,7 +54,7 @@ class _PackagesSliderState extends State<PackagesSlider> {
                           }
                           return GestureDetector(
                             onTap: () {
-                              final currentPath = GoRouter.of(context)
+                              var currentPath = GoRouter.of(context)
                                   .routerDelegate
                                   .currentConfiguration
                                   .fullPath
@@ -59,7 +62,22 @@ class _PackagesSliderState extends State<PackagesSlider> {
                                       ":photographerId",
                                       encodeBookingId(
                                           element.photographerId!.toString()));
-
+                              if (widget.bookingId != null) {
+                                currentPath = currentPath.replaceAll(
+                                    ":id",
+                                    encodeBookingId(
+                                        widget.bookingId!.toString()));
+                              }
+                              if (widget.chatId! != 0) {
+                                currentPath = currentPath.replaceAll(
+                                    ":id",
+                                    encodeBookingId(widget
+                                        .photographerFullProfile!.id
+                                        .toString()));
+                                currentPath = currentPath.replaceFirst(
+                                    ":chatId",
+                                    encodeBookingId(widget.chatId.toString()));
+                              }
                               GoRouter.of(context).go(
                                 '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(element.id!.toString())}',
                               );

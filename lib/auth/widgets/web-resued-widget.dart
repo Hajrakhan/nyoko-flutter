@@ -51,16 +51,13 @@ class WebReusedWidgets {
                   child: ListView.builder(
                       shrinkWrap: true,
                       itemCount: 1,
-                      itemBuilder: (context, index) {
+                      itemBuilder: (context1, index) {
                         return Container(
                           width: MediaQuery.of(context).size.width,
-                          //background image
-
                           padding: const EdgeInsets.only(
                             left: 30,
                             right: 30,
                           ),
-
                           child: SingleChildScrollView(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.center,
@@ -101,7 +98,10 @@ class WebReusedWidgets {
                                     ? WebbuttonCustom(
                                         context: context,
                                         title: args.button!,
-                                        onPressed: args.onPressed)
+                                        onPressed: () {
+                                          Navigator.pop(context1);
+                                          args.onPressed!();
+                                        })
                                     : const SizedBox(),
                                 const SizedBox(
                                   height: 20,
