@@ -57,7 +57,8 @@ class LoginController extends GetxController {
         email: email ?? emailController.value.text,
         password: password ?? passwordController.value.text,
       );
-      int status = await Auth.login(loginModel.email, loginModel.password);
+      int status =
+          await Auth.login(loginModel.email, loginModel.password, context);
       await Auth.me();
 
       if (status == 200) {

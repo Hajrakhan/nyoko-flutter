@@ -1,15 +1,18 @@
 import 'dart:convert';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:go_router/go_router.dart';
 import 'package:http/http.dart';
 import 'package:localstorage/localstorage.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/auth/models/login.dart';
 import 'package:nyoko/auth/models/signup.dart';
 
 class Auth {
   static final LocalStorage storage = LocalStorage('nyoko');
-  static Future<int> login(String email, String password) async {
+  static Future<int> login(String email, String password, context) async {
     try {
       final response = await ApiWrapper.post(
         '/auth/jwt/create',
@@ -21,7 +24,14 @@ class Auth {
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
         final login = LoginModel.fromJson(data);
+        final encodedPayload = login.token.split('.')[1];
+        final payloadData =
+            utf8.fuse(base64).decode(base64.normalize(encodedPayload));
+        print(
+            payloadData); // {"sub":"1234567890","name":"John Doe","iat":1516239022}
+        final payload = TokenData.fromJson(jsonDecode(payloadData));
         storage.setItem('token', login.token);
+        storage.setItem("is_staff", payload.isStaff);
         storage.setItem('refresh', login.refreshToken);
         if (kIsWeb) {
           try {
@@ -61,7 +71,13 @@ class Auth {
           }
         }
 
-        return response.statusCode;
+        if (payload.isStaff == true) {
+          EasyLoading.dismiss();
+          GoRouter.of(context).go('/${AppRoutes.adminHome}');
+          return 0;
+        } else {
+          return response.statusCode;
+        }
       } else {
         return response.statusCode;
       }

@@ -97,4 +97,17 @@ class AuthController extends GetxController {
     }
     return false;
   }
+
+  bool get isAdmin {
+    LocalStorage storage = LocalStorage('nyoko');
+    if (storage.getItem('is_staff') != null) {
+      if (storage.getItem('is_staff') == true) {
+        return true;
+      } else {
+        return false;
+      }
+    } else {
+      return false;
+    }
+  }
 }

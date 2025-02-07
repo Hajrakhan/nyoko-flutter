@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/app_routes_list.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+import 'package:nyoko/admin/screens/admin-screen.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings_screen-app.dart';
 import 'package:nyoko/dashboard/screens/dashboard/dashboard.dart';
@@ -51,10 +52,10 @@ GoRouter appRoutes = GoRouter(
       pageBuilder: (context, GoRouterState state) =>
           MaterialPage<void>(key: state.pageKey, child: SplashScreen()),
       routes: [
-        // GoRoute(
-        //     parentNavigatorKey: _rootNavigatorKey,
-        //     path: AppRoutes.loginScreen,
-        //     builder: (_, __) => LoginScreen()),
+        GoRoute(
+            parentNavigatorKey: _rootNavigatorKey,
+            path: AppRoutes.adminHome,
+            builder: (_, __) => AdminHomeScreen()),
         // GoRoute(
         //     path: AppRoutes.resetPasswordScreen,
         //     builder: (context, __) => ResetPassScreen(
