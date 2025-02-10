@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
@@ -24,10 +25,17 @@ class ApprovalRequestReusedWidget {
       double horizontalPadding = 0,
       required Function onPressed}) {
     return Container(
-      decoration: const BoxDecoration(
-        // color: Colors.black.withOpacity(0.9),
+      decoration: BoxDecoration(
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.2), // Shadow color
+            blurRadius: 6, // Spread of shadow
+            offset: const Offset(2, 4), // Position of shadow
+          ),
+        ],
+        color: ColorConsts.kBackgroundColor,
         borderRadius: BorderRadius.all(
-          Radius.circular(10),
+          Radius.circular(AlignmentConstants.borderRadius),
         ),
       ),
       child: ElevatedButton.icon(
@@ -37,15 +45,17 @@ class ApprovalRequestReusedWidget {
             fit: BoxFit.fitWidth,
             child: Text(title, style: AppStyles.mediumSemiBoldBody())),
         style: ElevatedButton.styleFrom(
-          backgroundColor: color,
+          backgroundColor: color.withOpacity(0.3),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(7),
+            borderRadius:
+                BorderRadius.circular(AlignmentConstants.borderRadius),
             side: BorderSide(
               color: color,
             ),
           ),
+          elevation: 6,
           padding: EdgeInsets.symmetric(
-              horizontal: horizontalPadding, vertical: isWeb == true ? 20 : 15),
+              horizontal: 0, vertical: isWeb == true ? 20 : 15),
         ),
       ),
     );

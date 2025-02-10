@@ -205,8 +205,8 @@ class PhotographerProfileAdminWeb extends StatelessWidget {
                   )),
             ),
             Positioned(
-              bottom: 20,
-              right: 20,
+              bottom: 10,
+              right: 0,
               child: Padding(
                   padding: EdgeInsets.only(
                     right: AlignmentConstants.getHorizontalPaddingWeb(context),
@@ -229,7 +229,7 @@ class PhotographerProfileAdminWeb extends StatelessWidget {
                 isWeb: true,
                 title: 'Approve',
                 icon: const Icon(Icons.check_circle_outline,
-                    color: ColorConsts.kHeadingsAndLogosColor),
+                    color: ColorConsts.kAcceptButtonColor),
                 color: ColorConsts.kAcceptButtonColor,
                 onPressed: () async {}),
           ),
@@ -241,7 +241,7 @@ class PhotographerProfileAdminWeb extends StatelessWidget {
                 isWeb: true,
                 title: 'Reject',
                 icon: const Icon(Icons.cancel_outlined,
-                    color: ColorConsts.kHeadingsAndLogosColor),
+                    color: ColorConsts.kCancelButtonColor),
                 color: ColorConsts.kCancelButtonColor,
                 onPressed: () async {}),
           ),
