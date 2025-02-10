@@ -1,52 +1,48 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nyoko/Utils/admin-app-bar.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/admin/admin-controlller.dart';
+import 'package:nyoko/admin/screens/aproval-request/reused-widgets.dart';
 import 'package:nyoko/models/user.dart';
-import 'package:nyoko/settings/widgets/reused-widgets.dart';
-import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:shimmer/shimmer.dart';
 
-class AdmingHomeAppScreen extends StatelessWidget {
-  AdminControlller adminControlller = Get.put(AdminControlller());
-
-  AdmingHomeAppScreen({super.key});
+class AdminApprovalRequestScreenApp extends StatelessWidget {
+  AdminApprovalRequestScreenApp({super.key});
   final yourScrollController = ScrollController();
 
   Widget build(BuildContext context) {
-    adminControlller.getApprovalRequest();
+    AdminControlller adminControlller = Get.find();
+
     return Scaffold(
         resizeToAvoidBottomInset: false,
         extendBody: true,
-        appBar: AppBar(
-          leading: backButton((context)),
+        appBar: AdminMyAppBar(
+          isWeb: false,
+          title: ApprovalRequestReusedWidget().heading,
         ),
         body: Container(
-            padding:
-                const EdgeInsets.only(right: 20, left: 20, top: 10, bottom: 0),
+            padding: const EdgeInsets.only(right: 20, left: 20, bottom: 0),
             child: SingleChildScrollView(
                 child: Obx(() => Column(
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SettingsReusedWidgets.headingCommon(
-                              'Saved Photographers'),
-                          const SizedBox(height: 20),
                           adminControlller.isLoading.value == true
                               ? Center(
                                   child: Shimmer.fromColors(
-                                    baseColor: Colors.grey,
-                                    highlightColor: Colors.white,
+                                    baseColor: ColorConsts.kBackgroundColor,
+                                    highlightColor: ColorConsts.kCardsColor,
                                     child: Column(
                                       children: [
                                         Container(
                                           height: 200,
                                           decoration: const BoxDecoration(
-                                            color: Colors.grey,
+                                            color: Colors.black,
                                             borderRadius: BorderRadius.all(
                                               Radius.circular(10),
                                             ),
@@ -56,7 +52,7 @@ class AdmingHomeAppScreen extends StatelessWidget {
                                         Container(
                                           height: 200,
                                           decoration: const BoxDecoration(
-                                            color: Colors.grey,
+                                            color: Colors.black,
                                             borderRadius: BorderRadius.all(
                                               Radius.circular(10),
                                             ),
@@ -84,8 +80,12 @@ class AdmingHomeAppScreen extends StatelessWidget {
                                             .value
                                             .results![index]
                                             .user!;
+
                                         return GestureDetector(
-                                          onTap: () {},
+                                          onTap: () =>
+                                              ApprovalRequestReusedWidget()
+                                                  .onProfileTap(
+                                                      context, user.id!),
                                           child: Container(
                                             height: 290,
                                             color: ColorConsts.kBackgroundColor,
@@ -105,31 +105,8 @@ class AdmingHomeAppScreen extends StatelessWidget {
                                                           ? const SizedBox()
                                                           : imageLoader(user
                                                               .coverPhoto!)),
-                                                  // Positioned(
-                                                  //   left: 0,
-                                                  //   top: 0,
-                                                  //   child: Container(
-                                                  //       height: 228,
-                                                  //       margin: const EdgeInsets.only(bottom: 20),
-                                                  //       width: MediaQuery.of(context).size.width * 0.9,
-                                                  //       decoration: BoxDecoration(
-                                                  //         borderRadius:
-                                                  //             BorderRadius.circular(AlignmentConstants.borderRadius),
-                                                  //         gradient: LinearGradient(
-                                                  //           begin: Alignment.bottomRight,
-                                                  //           colors: [
-                                                  //             Colors.black.withOpacity(.8),
-                                                  //             Colors.black.withOpacity(.2),
-                                                  //           ],
-                                                  //         ),
-                                                  //       ),
-                                                  //       child: user!.photographer!.coverPhoto == null
-                                                  //           ? const SizedBox()
-                                                  //           : imageLoader(user!.photographer!.coverPhoto!)),
                                                 ),
-                                                //bookmark sign
 
-                                                //profile picture
                                                 Positioned(
                                                   bottom: 5,
                                                   left: 0,
