@@ -97,6 +97,7 @@ class ProfileShow extends StatelessWidget {
                   profileController
                           .photographerProfile.value.bookingItems!.isNotEmpty
                       ? PackagesSlider(
+                          photoshootDetailId: null,
                           chatId: 0,
                           photographerFullProfile:
                               profileController.photographerProfile.value)

@@ -5,10 +5,8 @@ import 'package:nyoko/Utils/admin-app-bar.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/admin/admin-controlller.dart';
-import 'package:nyoko/admin/screens/aproval-request/aproval-request-web.dart';
 import 'package:nyoko/admin/screens/aproval-request/reused-widgets.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/widgets/loading-app.dart';
 import 'package:nyoko/homescreen/widgets/slider.dart';
@@ -141,7 +139,8 @@ class PhotographerProfileAdminApp extends StatelessWidget {
                                                   .horizontalPadding -
                                               5),
                                       child: PackagesSlider(
-                                        chatId: 0!,
+                                        chatId: 0,
+                                        photoshootDetailId: null,
                                         photographerFullProfile: adminController
                                             .photographerProfile.value,
                                       ),

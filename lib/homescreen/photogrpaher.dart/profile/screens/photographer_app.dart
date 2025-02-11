@@ -195,6 +195,7 @@ class PhotographerScreenApp extends StatelessWidget {
                                                     .horizontalPadding -
                                                 5),
                                         child: PackagesSlider(
+                                          photoshootDetailId: bookingId,
                                           chatId: chatId!,
                                           photographerFullProfile:
                                               profileController
