@@ -33,21 +33,6 @@ class CreateWebReusedWidget {
         child: widget);
   }
 
-  firstWidget(profile) => Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          CreateReusedWidget.header(
-              isWeb: true,
-              profilePhoto: profile!.profilePhoto,
-              name: '${profile!.firstName ?? ''} ${profile!.lastName ?? ''}'),
-          CreateWebReusedWidget.ratingAndPriceWeb(
-              price:
-                  '${profile!.bookingItems!.first.price!.split(" ").first} ${profile!.minPrice!}',
-              totalRating: profile!.totalRating!,
-              totalReview: profile!.totalReviews!),
-        ],
-      );
-
   static ratingAndPriceWeb({
     required String price,
     double? totalRating,

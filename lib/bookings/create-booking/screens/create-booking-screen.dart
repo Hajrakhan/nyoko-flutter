@@ -96,12 +96,15 @@ class _CreateBookingScreenState extends State<CreateBookingScreen> {
                         : Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              CreateReusedWidget.header(
-                                  isWeb: true,
-                                  profilePhoto: photographerController
-                                      .photographerProfile.value.profilePhoto,
-                                  name:
-                                      '${photographerController.photographerProfile.value.firstName ?? ''} ${photographerController.photographerProfile.value.lastName ?? ''}'),
+                              SizedBox(
+                                width: MediaQuery.of(context).size.width * 0.5,
+                                child: CreateReusedWidget.header(
+                                    isWeb: true,
+                                    profilePhoto: photographerController
+                                        .photographerProfile.value.profilePhoto,
+                                    name:
+                                        '${photographerController.photographerProfile.value.firstName ?? ''} ${photographerController.photographerProfile.value.lastName ?? ''}'),
+                              ),
                               CreateWebReusedWidget.ratingAndPriceWeb(
                                   price:
                                       '${photographerController.photographerProfile.value.bookingItems!.first.price!.split(" ").first} ${photographerController.photographerProfile.value!.minPrice!}',

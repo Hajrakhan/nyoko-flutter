@@ -183,8 +183,6 @@ class AppRouteList {
             packageDetailId = int.parse(
                 decodeBookingId(state.pathParameters['packageDetailId']!));
           }
-          print("knbhgvcfdfvgyhujikokijnbhgvfcdxcfrtgyhujiokijnbhgvhyu");
-          print(packageDetailId);
           return CreateBookingScreen(
             packageDetailId: packageDetailId,
             id: id,
