@@ -41,194 +41,170 @@ class PhotographerScreenApp extends StatelessWidget {
   int? chatId;
   int? bookingId;
   final TextEditingController _detailsController = TextEditingController();
-  PhotographerController photographerController =
-      Get.put(PhotographerController());
+  PhotographerController profileController = Get.find();
+
   PhotographerScreenApp(
       {Key? key, required this.chatId, required this.id, this.bookingId})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    PhotographerController profileController =
-        Get.put(PhotographerController());
-    return FutureBuilder(
-        future: profileController.getPhotographerProfileById(id),
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return shimmerEffect(context);
-          } else {
-            return Obx(() {
-              if (profileController.loading.value == true) {
-                return shimmerEffect(context);
-              } else if (profileController.photographerProfile.value.id ==
-                  null) {
-                return Scaffold(
-                  backgroundColor: ColorConsts.kBackgroundColor,
-                  appBar: AppBar(),
-                  body: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal:
-                          AlignmentConstants.getHorizontalPaddingWeb(context),
-                    ),
-                    child: SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.8,
-                      height: MediaQuery.of(context).size.height * 0.8,
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Text("User Not Found",
-                              style: AppStyles.bodySemiBold(
-                                color: ColorConsts.kHeadingsAndLogosColor,
-                              )),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          Text(
-                              "This user’s account may have been deleted or disabled. Please contact support for further queries.",
-                              textAlign: TextAlign.center,
-                              style: AppStyles.smallBody(
-                                  ColorConsts.kBodyTextColor)),
-                        ],
-                      ),
-                    ),
+    return Obx(() {
+      if (profileController.loading.value == true) {
+        return shimmerEffect(context);
+      } else if (profileController.photographerProfile.value.id == null) {
+        return Scaffold(
+          backgroundColor: ColorConsts.kBackgroundColor,
+          appBar: AppBar(),
+          body: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: AlignmentConstants.getHorizontalPaddingWeb(context),
+            ),
+            child: SizedBox(
+              width: MediaQuery.of(context).size.width * 0.8,
+              height: MediaQuery.of(context).size.height * 0.8,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text("User Not Found",
+                      style: AppStyles.bodySemiBold(
+                        color: ColorConsts.kHeadingsAndLogosColor,
+                      )),
+                  const SizedBox(
+                    height: 10,
                   ),
-                );
-              } else {
-                return Scaffold(
-                    backgroundColor: ColorConsts.kBackgroundColor,
-                    appBar: AppBar(
-                      automaticallyImplyLeading: false,
-                      backgroundColor: Colors.transparent,
-                      elevation: 20,
-                      actions: [
-                        if (!profileController.isMe(id) &&
-                            Get.find<AuthController>().isLoggedIn.value)
-                          IconButton(
-                              onPressed: () => {
-                                    _showBottomSheet(
-                                        profileController
-                                            .photographerProfile.value,
-                                        context)
-                                  },
-                              icon: const Icon(Icons.more_vert)),
-                      ],
-                      leading: IconButton(
-                        icon: const Icon(Icons.arrow_back_ios_new),
-                        onPressed: () {
-                          Navigator.pop(context);
-                        },
-                      ),
-                    ),
-                    body: SingleChildScrollView(
-                        child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                          profileController.loading.value == true
-                              ? Shimmer.fromColors(
-                                  baseColor: Colors.grey,
-                                  highlightColor: Colors.white,
-                                  child: Container(
-                                    height: 330,
-                                    width:
-                                        MediaQuery.of(context).size.width * 0.9,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(12),
-                                      color: ColorConsts.kCardsColor,
-                                    ),
-                                  ),
-                                )
-                              : ImagesSlider(
-                                  portfolio: profileController
-                                      .photographerProfile.value),
-                          const SizedBox(
-                            height: 40,
-                          ),
-                          Padding(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal:
-                                      AlignmentConstants.horizontalPadding),
-                              child: header(
-                                  profileController.photographerProfile.value,
-                                  context)),
-                          profileController.photographerProfile.value.about ==
-                                  null
-                              ? const SizedBox()
-                              : Padding(
-                                  padding: const EdgeInsets.only(
-                                      left:
-                                          AlignmentConstants.horizontalPadding,
-                                      right:
-                                          AlignmentConstants.horizontalPadding,
-                                      top: 20),
-                                  child: ProfileWidgets.about(profileController
-                                      .photographerProfile.value.about!)),
-                          const SizedBox(height: 20),
-                          if (profileController
-                                      .photographerProfile.value.dataVerified ==
-                                  true &&
-                              profileController.photographerProfile.value
-                                  .bookingItems!.isNotEmpty)
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: AlignmentConstants
-                                            .horizontalPadding),
-                                    child: requestABooking(
-                                        profileController
-                                            .photographerProfile.value,
-                                        context)),
-                                const SizedBox(height: 20),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal:
-                                          AlignmentConstants.horizontalPadding),
-                                  child: ProfileHeading.app('Packages'),
-                                ),
-                                profileController.photographerProfile.value
-                                        .bookingItems!.isNotEmpty
-                                    ? Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: AlignmentConstants
-                                                    .horizontalPadding -
-                                                5),
-                                        child: PackagesSlider(
-                                          photoshootDetailId: bookingId,
-                                          chatId: chatId!,
-                                          photographerFullProfile:
-                                              profileController
-                                                  .photographerProfile.value,
-                                        ),
-                                      )
-                                    : const Center(
-                                        child: Text(
-                                          'This photographer has no packages',
-                                          style: TextStyle(
-                                            fontSize: 15,
-                                            color: ColorConsts.kBodyTextColor,
-                                            fontFamily: kFontFamily,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                      ),
-                              ],
+                  Text(
+                      "This user’s account may have been deleted or disabled. Please contact support for further queries.",
+                      textAlign: TextAlign.center,
+                      style: AppStyles.smallBody(ColorConsts.kBodyTextColor)),
+                ],
+              ),
+            ),
+          ),
+        );
+      } else {
+        return Scaffold(
+            backgroundColor: ColorConsts.kBackgroundColor,
+            appBar: AppBar(
+              automaticallyImplyLeading: false,
+              backgroundColor: Colors.transparent,
+              elevation: 20,
+              actions: [
+                if (!profileController.isMe(id) &&
+                    Get.find<AuthController>().isLoggedIn.value)
+                  IconButton(
+                      onPressed: () => {
+                            _showBottomSheet(
+                                profileController.photographerProfile.value,
+                                context)
+                          },
+                      icon: const Icon(Icons.more_vert)),
+              ],
+              leading: IconButton(
+                icon: const Icon(Icons.arrow_back_ios_new),
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+              ),
+            ),
+            body: SingleChildScrollView(
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                  profileController.loading.value == true
+                      ? Shimmer.fromColors(
+                          baseColor: Colors.grey,
+                          highlightColor: Colors.white,
+                          child: Container(
+                            height: 330,
+                            width: MediaQuery.of(context).size.width * 0.9,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(12),
+                              color: ColorConsts.kCardsColor,
                             ),
-                          Padding(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal:
-                                      AlignmentConstants.horizontalPadding),
-                              child: ReviewSectionWidget(
-                                  photographerProfile: profileController
-                                      .photographerProfile.value)),
-                          const SizedBox(height: 20),
-                          AlignmentConstants().bottomPaddingConst(context)
-                        ])));
-              }
-            });
-          }
-        });
+                          ),
+                        )
+                      : ImagesSlider(
+                          portfolio:
+                              profileController.photographerProfile.value),
+                  const SizedBox(
+                    height: 40,
+                  ),
+                  Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: AlignmentConstants.horizontalPadding),
+                      child: header(profileController.photographerProfile.value,
+                          context)),
+                  profileController.photographerProfile.value.about == null
+                      ? const SizedBox()
+                      : Padding(
+                          padding: const EdgeInsets.only(
+                              left: AlignmentConstants.horizontalPadding,
+                              right: AlignmentConstants.horizontalPadding,
+                              top: 20),
+                          child: ProfileWidgets.about(profileController
+                              .photographerProfile.value.about!)),
+                  const SizedBox(height: 20),
+                  if (profileController
+                              .photographerProfile.value.dataVerified ==
+                          true &&
+                      profileController
+                          .photographerProfile.value.bookingItems!.isNotEmpty)
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal:
+                                    AlignmentConstants.horizontalPadding),
+                            child: requestABooking(
+                                profileController.photographerProfile.value,
+                                context)),
+                        const SizedBox(height: 20),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: AlignmentConstants.horizontalPadding),
+                          child: ProfileHeading.app('Packages'),
+                        ),
+                        profileController.photographerProfile.value
+                                .bookingItems!.isNotEmpty
+                            ? Padding(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal:
+                                        AlignmentConstants.horizontalPadding -
+                                            5),
+                                child: PackagesSlider(
+                                  photoshootDetailId: bookingId,
+                                  chatId: chatId!,
+                                  photographerFullProfile: profileController
+                                      .photographerProfile.value,
+                                ),
+                              )
+                            : const Center(
+                                child: Text(
+                                  'This photographer has no packages',
+                                  style: TextStyle(
+                                    fontSize: 15,
+                                    color: ColorConsts.kBodyTextColor,
+                                    fontFamily: kFontFamily,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                      ],
+                    ),
+                  Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: AlignmentConstants.horizontalPadding),
+                      child: ReviewSectionWidget(
+                          photographerProfile:
+                              profileController.photographerProfile.value)),
+                  const SizedBox(height: 20),
+                  AlignmentConstants().bottomPaddingConst(context)
+                ])));
+      }
+    });
   }
 
   Widget header(PhotographerFullProfile profile, context) => Row(
@@ -242,7 +218,7 @@ class PhotographerScreenApp extends StatelessWidget {
                       height: 100,
                       width: 100,
                       child: CachedNetworkImage(
-                        imageUrl: photographerController.profilePhoto!,
+                        imageUrl: profileController.profilePhoto!,
                         imageBuilder: (context, imageProvider) => Container(
                           decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(12),
@@ -272,7 +248,7 @@ class PhotographerScreenApp extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  photographerController.fullName,
+                  profileController.fullName,
                   style: const TextStyle(
                     fontSize: 22,
                     fontFamily: kFontFamily,
@@ -316,7 +292,7 @@ class PhotographerScreenApp extends StatelessWidget {
                     ),
                     const SizedBox(width: 5),
                     Text(
-                      photographerController.getRating,
+                      profileController.getRating,
                       style: const TextStyle(
                         fontSize: 15,
                         fontFamily: kFontFamily,

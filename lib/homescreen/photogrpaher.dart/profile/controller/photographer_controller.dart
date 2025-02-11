@@ -16,6 +16,7 @@ class PhotographerController extends GetxController {
   Future<void> getPhotographerProfileById(id, {int? packageDetailId}) async {
     loading.value = true;
     SearchData().getPhotographerProfileById(id).then((value) => {
+          print("lkjbhvghbjnklds"),
           photographerProfile.value = value,
           if (packageDetailId != null)
             {
