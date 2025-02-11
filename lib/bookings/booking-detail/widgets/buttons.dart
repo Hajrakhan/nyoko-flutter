@@ -19,7 +19,7 @@ import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/photovault/screens/external-linkk-screen.dart';
 import 'package:path/path.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:nyoko/Utils/web-functions.dart'
+import 'package:nyoko/Utils/functions/web-functions.dart'
     if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
 
 class BookingButtons {

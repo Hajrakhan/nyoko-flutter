@@ -35,4 +35,56 @@ class AdminApis {
       rethrow;
     }
   }
+
+  Future<int> approvePhotographer(int id) async {
+    try {
+      var response = await ApiWrapper.post('/staff/photographer/approve/',
+          isauthenticated: true,
+          body: {
+            "photographer_id": id,
+          });
+      if (response.statusCode == 200) {
+        return response.statusCode;
+      } else {
+        String responseBody = response.body;
+        Map<String, dynamic> map = json.decode(responseBody);
+        if (map.containsKey('error')) {
+          throw Exception(map['error']); // Server-specific error message
+        } else if (map.containsKey('error')) {
+          throw Exception(map['error']); // Server-specific error message
+        } else {
+          throw Exception(
+              "An error occurred while approving the photographer. Please try again.");
+        }
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<int> rejectPhotographer(int id) async {
+    try {
+      var response = await ApiWrapper.post('/staff/photographer/reject/',
+          isauthenticated: true,
+          body: {
+            "photographer_id": id,
+          });
+      if (response.statusCode == 200) {
+        return response.statusCode;
+      } else {
+        String responseBody = response.body;
+        Map<String, dynamic> map = json.decode(responseBody);
+        if (map.containsKey('error')) {
+          throw Exception(map['error']); // Server-specific error message
+        } else if (map.containsKey('error')) {
+          throw Exception(map['error']); // Server-specific error message
+        } else {
+          throw Exception(
+              "An error occurred while approving the photographer. Please try again.");
+        }
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

@@ -24,6 +24,17 @@ class AdminControlller {
         });
   }
 
+  List<PortfolioImage> get getPortfolioImages {
+    PortfolioImage portfolioImage =
+        PortfolioImage(id: 1, file: photographerProfile.value.coverPhoto);
+
+    List<PortfolioImage> portfolioImages = [
+      portfolioImage,
+      ...photographerProfile.value.portfolioImages!
+    ];
+    return portfolioImages;
+  }
+
   String? get idCard => photographerProfile.value.userSettings!.idCard ?? null;
   String? get pdfPortfolio =>
       photographerProfile.value.userSettings!.portfolioPDF ?? null;

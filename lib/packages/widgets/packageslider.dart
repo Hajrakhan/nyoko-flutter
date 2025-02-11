@@ -117,29 +117,30 @@ class _PackagesSliderState extends State<PackagesSlider> {
                   .values
                   .toList()),
         ),
-        Container(
-            padding: const EdgeInsets.only(top: 0),
-            color: Colors.black54,
-            child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: List<Widget>.generate(
-                    widget.photographerFullProfile!.bookingItems!.length,
-                    (index) => Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 5),
-                          child: InkWell(
-                            onTap: () {
-                              controller.animateToPage(index,
-                                  duration: const Duration(milliseconds: 300),
-                                  curve: Curves.easeIn);
-                            },
-                            child: CircleAvatar(
-                              radius: _activePage == index ? 4 : 2,
-                              backgroundColor: _activePage == index
-                                  ? ColorConsts.kTextColor
-                                  : Colors.grey,
+        if (widget.photographerFullProfile!.bookingItems!.length > 1)
+          Container(
+              padding: const EdgeInsets.only(top: 0),
+              color: Colors.black54,
+              child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List<Widget>.generate(
+                      widget.photographerFullProfile!.bookingItems!.length,
+                      (index) => Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 5),
+                            child: InkWell(
+                              onTap: () {
+                                controller.animateToPage(index,
+                                    duration: const Duration(milliseconds: 300),
+                                    curve: Curves.easeIn);
+                              },
+                              child: CircleAvatar(
+                                radius: _activePage == index ? 4 : 2,
+                                backgroundColor: _activePage == index
+                                    ? ColorConsts.kTextColor
+                                    : Colors.grey,
+                              ),
                             ),
-                          ),
-                        )))),
+                          )))),
       ],
     );
   }

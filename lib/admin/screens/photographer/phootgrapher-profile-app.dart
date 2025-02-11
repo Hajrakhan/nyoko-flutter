@@ -5,14 +5,20 @@ import 'package:nyoko/Utils/admin-app-bar.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/admin/admin-controlller.dart';
+import 'package:nyoko/admin/screens/aproval-request/aproval-request-web.dart';
+import 'package:nyoko/admin/screens/aproval-request/reused-widgets.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/widgets/loading-app.dart';
 import 'package:nyoko/homescreen/widgets/slider.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/packages/widgets/packageslider.dart';
 import 'package:nyoko/settings/profile/widgets/about-section.dart';
 import 'package:shimmer/shimmer.dart';
+
+import 'package:nyoko/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
 
 class PhotographerProfileAdminApp extends StatelessWidget {
   PhotographerProfileAdminApp({super.key, required this.id});
@@ -66,91 +72,116 @@ class PhotographerProfileAdminApp extends StatelessWidget {
             backgroundColor: ColorConsts.kBackgroundColor,
             appBar: AdminMyAppBar(
               isWeb: false,
+              title: "",
             ),
-            body: SingleChildScrollView(
-                child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                  adminController.isLoading.value == true
-                      ? Shimmer.fromColors(
-                          baseColor: Colors.grey,
-                          highlightColor: Colors.white,
-                          child: Container(
-                            height: 330,
-                            width: MediaQuery.of(context).size.width * 0.9,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12),
-                              color: ColorConsts.kCardsColor,
-                            ),
-                          ),
-                        )
-                      : ImagesSlider(
-                          portfolio: adminController.photographerProfile.value),
-                  const SizedBox(
-                    height: 40,
-                  ),
-                  Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: AlignmentConstants.horizontalPadding),
-                      child: header(
-                          adminController.photographerProfile.value, context)),
-                  adminController.photographerProfile.value.about == null
-                      ? const SizedBox()
-                      : Padding(
-                          padding: const EdgeInsets.only(
-                              left: AlignmentConstants.horizontalPadding,
-                              right: AlignmentConstants.horizontalPadding,
-                              top: 20),
-                          child: ProfileWidgets.about(adminController
-                              .photographerProfile.value.about!)),
-                  const SizedBox(height: 20),
-                  if (adminController.photographerProfile.value.dataVerified ==
-                          true &&
-                      adminController
-                          .photographerProfile.value.bookingItems!.isNotEmpty)
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal:
-                                    AlignmentConstants.horizontalPadding),
-                            child: Text("nbh")),
-                        const SizedBox(height: 20),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: AlignmentConstants.horizontalPadding),
-                          child: ProfileHeading.app('Packages'),
-                        ),
-                        adminController.photographerProfile.value.bookingItems!
-                                .isNotEmpty
-                            ? Padding(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal:
-                                        AlignmentConstants.horizontalPadding -
-                                            5),
-                                child: PackagesSlider(
-                                  chatId: 0!,
-                                  photographerFullProfile:
-                                      adminController.photographerProfile.value,
-                                ),
-                              )
-                            : const Center(
-                                child: Text(
-                                  'This photographer has no packages',
-                                  style: TextStyle(
-                                    fontSize: 15,
-                                    color: ColorConsts.kBodyTextColor,
-                                    fontFamily: kFontFamily,
-                                    fontWeight: FontWeight.w600,
+            body: Stack(
+              children: [
+                Container(
+                  child: SingleChildScrollView(
+                      child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                        adminController.isLoading.value == true
+                            ? Shimmer.fromColors(
+                                baseColor: Colors.grey,
+                                highlightColor: Colors.white,
+                                child: Container(
+                                  height: 330,
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.9,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(12),
+                                    color: ColorConsts.kCardsColor,
                                   ),
                                 ),
+                              )
+                            : ImagesSlider(
+                                portfolio:
+                                    adminController.photographerProfile.value),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        Padding(
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 20,
+                                horizontal:
+                                    AlignmentConstants.horizontalPadding),
+                            child: header(
+                                adminController.photographerProfile.value,
+                                context)),
+                        if (adminController.photographerProfile.value
+                                .userSettings?.portfolioPDF !=
+                            null)
+                          pdfPortfolio(context),
+                        adminController.photographerProfile.value.about == null
+                            ? const SizedBox()
+                            : Padding(
+                                padding: const EdgeInsets.only(
+                                  left: AlignmentConstants.horizontalPadding,
+                                  right: AlignmentConstants.horizontalPadding,
+                                ),
+                                child: ProfileWidgets.about(adminController
+                                    .photographerProfile.value.about!)),
+                        if (adminController
+                            .photographerProfile.value.bookingItems!.isNotEmpty)
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal:
+                                        AlignmentConstants.horizontalPadding),
+                                child: ProfileHeading.app('Packages'),
                               ),
-                      ],
-                    ),
-                  const SizedBox(height: 20),
-                  AlignmentConstants().bottomPaddingConst(context)
-                ])));
+                              adminController.photographerProfile.value
+                                      .bookingItems!.isNotEmpty
+                                  ? Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: AlignmentConstants
+                                                  .horizontalPadding -
+                                              5),
+                                      child: PackagesSlider(
+                                        chatId: 0!,
+                                        photographerFullProfile: adminController
+                                            .photographerProfile.value,
+                                      ),
+                                    )
+                                  : const Center(
+                                      child: Text(
+                                        'This photographer has no packages',
+                                        style: TextStyle(
+                                          fontSize: 15,
+                                          color: ColorConsts.kBodyTextColor,
+                                          fontFamily: kFontFamily,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ),
+                            ],
+                          ),
+                        AlignmentConstants().bottomPaddingConst(context),
+                        SizedBox(
+                          height: 60,
+                        )
+                      ])),
+                ),
+                Positioned(
+                  bottom: 0,
+                  right: 0,
+                  child: Container(
+                      color: ColorConsts.kBackgroundColor,
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 20,
+                          horizontal: AlignmentConstants.horizontalPadding),
+                      child: ApprovalRequestReusedWidget().getButtons(
+                          MediaQuery.of(context).size.width -
+                              (AlignmentConstants.horizontalPadding * 2),
+                          false,
+                          adminController.photographerProfile.value.id,
+                          context)),
+                )
+              ],
+            ));
       }
     });
   }
@@ -236,6 +267,41 @@ class PhotographerProfileAdminApp extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+
+  Widget pdfPortfolio(context) {
+    AdminControlller adminControlller = Get.find();
+    return Container(
+      padding: const EdgeInsets.symmetric(
+          horizontal: AlignmentConstants.horizontalPadding),
+      width: MediaQuery.of(context).size.width,
+      child: TextButton(
+        onPressed: () {
+          js.WebFunctions().open(adminControlller
+              .photographerProfile.value.userSettings!.portfolioPDF!);
+        },
+        style: ButtonStyle(
+          backgroundColor:
+              WidgetStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
+          shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(7),
+            ),
+          ),
+          padding: WidgetStateProperty.all(
+            const EdgeInsets.symmetric(vertical: 16, horizontal: 40),
+          ),
+        ),
+        child: const Text(
+          'View Portfolio PDF',
+          style: TextStyle(
+            color: Colors.black,
+            fontWeight: FontWeight.bold,
+            fontSize: 16,
+          ),
+        ),
+      ),
     );
   }
 }

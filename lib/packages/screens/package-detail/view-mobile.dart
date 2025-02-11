@@ -6,6 +6,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/admin-app-bar.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -37,6 +38,12 @@ class PackageDetailMobile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: Get.find<AuthController>().isAdmin
+          ? AdminMyAppBar(
+              isWeb: false,
+              title: "",
+            )
+          : null,
       body: SingleChildScrollView(
         child: FutureBuilder(
           future: packagesController.getPackageById(packageId),
@@ -62,10 +69,11 @@ class PackageDetailMobile extends StatelessWidget {
                             ),
                           ),
                           imageSlider(context),
-                          Positioned(
-                            top: 20,
-                            child: backButton(context),
-                          ),
+                          if (!Get.find<AuthController>().isAdmin)
+                            Positioned(
+                              top: 20,
+                              child: backButton(context),
+                            ),
                         ],
                       ),
                       Padding(
@@ -240,78 +248,80 @@ class PackageDetailMobile extends StatelessWidget {
                           .bookingItem!
                           .photographerId!
                           .id))
-                        FutureBuilder(
-                            future: SearchData().getPhotographerProfileById(
-                                packagesController.selectedPackage.value
-                                    .bookingItem!.photographerId!.id!),
-                            builder: (context, snapshot1) {
-                              return Container(
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 20),
-                                width: MediaQuery.of(context).size.width,
-                                child: TextButton(
-                                  onPressed: () {
-                                    // FirebaseAnalytics.instance.logEvent(
-                                    //     name: 'RequestBooking',
-                                    //     parameters: {'photographerId': snapshot.id ?? 0});
+                        if (!Get.find<AuthController>().isAdmin)
+                          FutureBuilder(
+                              future: SearchData().getPhotographerProfileById(
+                                  packagesController.selectedPackage.value
+                                      .bookingItem!.photographerId!.id!),
+                              builder: (context, snapshot1) {
+                                return Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 20),
+                                  width: MediaQuery.of(context).size.width,
+                                  child: TextButton(
+                                    onPressed: () {
+                                      // FirebaseAnalytics.instance.logEvent(
+                                      //     name: 'RequestBooking',
+                                      //     parameters: {'photographerId': snapshot.id ?? 0});
 
-                                    var currentPath = GoRouter.of(context)
-                                        .routerDelegate
-                                        .currentConfiguration
-                                        .fullPath
-                                        .replaceFirst(
-                                            ':photographerId',
-                                            encodeBookingId(
-                                                snapshot1.data!.id.toString()));
-                                    currentPath = currentPath.replaceFirst(
-                                        ":packageDetailId",
-                                        encodeBookingId(packagesController
-                                            .selectedPackage
-                                            .value
-                                            .bookingItem!
-                                            .id!
-                                            .toString()));
+                                      var currentPath = GoRouter.of(context)
+                                          .routerDelegate
+                                          .currentConfiguration
+                                          .fullPath
+                                          .replaceFirst(
+                                              ':photographerId',
+                                              encodeBookingId(snapshot1.data!.id
+                                                  .toString()));
+                                      currentPath = currentPath.replaceFirst(
+                                          ":packageDetailId",
+                                          encodeBookingId(packagesController
+                                              .selectedPackage
+                                              .value
+                                              .bookingItem!
+                                              .id!
+                                              .toString()));
 
-                                    if (Get.find<AuthController>()
-                                        .isLoggedIn
-                                        .value) {
-                                      Get.delete<CreateBookingController>();
+                                      if (Get.find<AuthController>()
+                                          .isLoggedIn
+                                          .value) {
+                                        Get.delete<CreateBookingController>();
 
-                                      GoRouter.of(context).go(
-                                        '$currentPath/${AppRoutes.createBooking}',
-                                      );
-                                    } else {
-                                      print(currentPath);
-                                      GoRouter.of(context).go(
-                                        '$currentPath/${AppRoutes.createBooking}',
-                                      );
-                                    }
-                                  },
-                                  style: ButtonStyle(
-                                    backgroundColor: WidgetStateProperty.all(
-                                        ColorConsts.kHeadingsAndLogosColor),
-                                    shape: WidgetStateProperty.all<
-                                        RoundedRectangleBorder>(
-                                      RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(7),
+                                        GoRouter.of(context).go(
+                                          '$currentPath/${AppRoutes.createBooking}',
+                                        );
+                                      } else {
+                                        print(currentPath);
+                                        GoRouter.of(context).go(
+                                          '$currentPath/${AppRoutes.createBooking}',
+                                        );
+                                      }
+                                    },
+                                    style: ButtonStyle(
+                                      backgroundColor: WidgetStateProperty.all(
+                                          ColorConsts.kHeadingsAndLogosColor),
+                                      shape: WidgetStateProperty.all<
+                                          RoundedRectangleBorder>(
+                                        RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(7),
+                                        ),
+                                      ),
+                                      padding: WidgetStateProperty.all(
+                                        const EdgeInsets.symmetric(
+                                            vertical: 13, horizontal: 40),
                                       ),
                                     ),
-                                    padding: WidgetStateProperty.all(
-                                      const EdgeInsets.symmetric(
-                                          vertical: 13, horizontal: 40),
+                                    child: const Text(
+                                      'Request a Booking',
+                                      style: TextStyle(
+                                        color: Colors.black,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 16,
+                                      ),
                                     ),
                                   ),
-                                  child: const Text(
-                                    'Request a Booking',
-                                    style: TextStyle(
-                                      color: Colors.black,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 16,
-                                    ),
-                                  ),
-                                ),
-                              );
-                            }),
+                                );
+                              }),
                       SizedBox(
                         height: 30,
                       ),

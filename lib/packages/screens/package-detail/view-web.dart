@@ -6,6 +6,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/admin-app-bar.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -45,7 +46,12 @@ class PackageDetailWeb extends StatelessWidget {
     final double imageHeight = size.height * 0.28;
 
     return Scaffold(
-        appBar: MyAppBar(),
+        appBar: Get.find<AuthController>().isAdmin == true
+            ? AdminMyAppBar(
+                isWeb: true,
+                title: "",
+              )
+            : MyAppBar() as PreferredSizeWidget,
         body: FutureBuilder(
             future: packagesController.getPackageById(packageId),
             builder: (context1, snapshot) {
@@ -486,69 +492,66 @@ class PackageDetailWeb extends StatelessWidget {
                                                                       .bookingItem!
                                                                       .photographerId!
                                                                       .id))
-                                                                Column(
-                                                                  children: [
-                                                                    const Divider(
-                                                                      color: ColorConsts
-                                                                          .kCardsColor,
-                                                                      thickness:
-                                                                          1,
-                                                                    ),
-                                                                    Row(
-                                                                      mainAxisAlignment:
-                                                                          MainAxisAlignment
-                                                                              .center,
-                                                                      children: [
-                                                                        Container(
-                                                                          padding: const EdgeInsets
-                                                                              .only(
-                                                                              bottom: 20,
-                                                                              top: 20),
-                                                                          width:
-                                                                              MediaQuery.of(context).size.width * 0.18,
-                                                                          child:
-                                                                              WebbuttonCustom(
-                                                                            title:
-                                                                                'Request a Booking',
-                                                                            context:
-                                                                                context,
-                                                                            onPressed:
-                                                                                () {
-                                                                              // FirebaseAnalytics.instance.logEvent(
-                                                                              //     name: 'RequestBooking',
-                                                                              //     parameters: {'photographerId': snapshot.id ?? 0});
+                                                                if (!Get.find<
+                                                                        AuthController>()
+                                                                    .isAdmin)
+                                                                  Column(
+                                                                    children: [
+                                                                      const Divider(
+                                                                        color: ColorConsts
+                                                                            .kCardsColor,
+                                                                        thickness:
+                                                                            1,
+                                                                      ),
+                                                                      Row(
+                                                                        mainAxisAlignment:
+                                                                            MainAxisAlignment.center,
+                                                                        children: [
+                                                                          Container(
+                                                                            padding:
+                                                                                const EdgeInsets.only(bottom: 20, top: 20),
+                                                                            width:
+                                                                                MediaQuery.of(context).size.width * 0.18,
+                                                                            child:
+                                                                                WebbuttonCustom(
+                                                                              title: 'Request a Booking',
+                                                                              context: context,
+                                                                              onPressed: () {
+                                                                                // FirebaseAnalytics.instance.logEvent(
+                                                                                //     name: 'RequestBooking',
+                                                                                //     parameters: {'photographerId': snapshot.id ?? 0});
 
-                                                                              var currentPath = GoRouter.of(context).routerDelegate.currentConfiguration.fullPath.replaceFirst(':photographerId', encodeBookingId(photographerProfile.id.toString()));
-                                                                              currentPath = currentPath.replaceFirst(":packageDetailId", encodeBookingId(packagesController.selectedPackage.value.bookingItem!.id!.toString()));
-                                                                              CreateBookingController createBookingControlelr = Get.put(CreateBookingController());
-                                                                              // createBookingControlelr.selectedPkg!.value = photographerProfile.bookingItems!.where((element) => element.id == packagesController.selectedPackage.value.bookingItem!.id).first;
-                                                                              if (Get.find<AuthController>().isLoggedIn.value) {
-                                                                                FirebaseAnalytics.instance.logEvent(name: 'RequestBooking', parameters: {
-                                                                                  'photographerId': photographerProfile.id ?? 0
-                                                                                });
-                                                                                Get.delete<CreateBookingController>();
+                                                                                var currentPath = GoRouter.of(context).routerDelegate.currentConfiguration.fullPath.replaceFirst(':photographerId', encodeBookingId(photographerProfile.id.toString()));
+                                                                                currentPath = currentPath.replaceFirst(":packageDetailId", encodeBookingId(packagesController.selectedPackage.value.bookingItem!.id!.toString()));
                                                                                 CreateBookingController createBookingControlelr = Get.put(CreateBookingController());
-                                                                                createBookingControlelr.reset();
+                                                                                // createBookingControlelr.selectedPkg!.value = photographerProfile.bookingItems!.where((element) => element.id == packagesController.selectedPackage.value.bookingItem!.id).first;
+                                                                                if (Get.find<AuthController>().isLoggedIn.value) {
+                                                                                  FirebaseAnalytics.instance.logEvent(name: 'RequestBooking', parameters: {
+                                                                                    'photographerId': photographerProfile.id ?? 0
+                                                                                  });
+                                                                                  Get.delete<CreateBookingController>();
+                                                                                  CreateBookingController createBookingControlelr = Get.put(CreateBookingController());
+                                                                                  createBookingControlelr.reset();
 
-                                                                                GoRouter.of(context).go(
-                                                                                  '$currentPath/${AppRoutes.createBooking}',
-                                                                                );
-                                                                              } else {
-                                                                                Get.find<AuthController>().redirectAfterLogin = currentPath;
+                                                                                  GoRouter.of(context).go(
+                                                                                    '$currentPath/${AppRoutes.createBooking}',
+                                                                                  );
+                                                                                } else {
+                                                                                  Get.find<AuthController>().redirectAfterLogin = currentPath;
 
-                                                                                Get.find<AuthController>().Uid = photographerProfile.id;
+                                                                                  Get.find<AuthController>().Uid = photographerProfile.id;
 
-                                                                                GoRouter.of(context).go(
-                                                                                  '$currentPath/${AppRoutes.createBooking}',
-                                                                                );
-                                                                              }
-                                                                            },
+                                                                                  GoRouter.of(context).go(
+                                                                                    '$currentPath/${AppRoutes.createBooking}',
+                                                                                  );
+                                                                                }
+                                                                              },
+                                                                            ),
                                                                           ),
-                                                                        ),
-                                                                      ],
-                                                                    ),
-                                                                  ],
-                                                                )
+                                                                        ],
+                                                                      ),
+                                                                    ],
+                                                                  )
                                                             ],
                                                           ),
                                                         )
@@ -570,6 +573,10 @@ class PackageDetailWeb extends StatelessWidget {
       double imageWidth, double width1, context, imageheight) {
     return SingleChildScrollView(
       child: Container(
+        padding: EdgeInsets.only(
+            top: 30,
+            left: AlignmentConstants.getHorizontalPaddingWeb(context),
+            right: AlignmentConstants.getHorizontalPaddingWeb(context)),
         child: Column(
           children: [
             Row(

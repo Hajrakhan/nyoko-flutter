@@ -24,7 +24,7 @@ import 'firebase_options.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:firebase_messaging/firebase_messaging.dart';
 
-import 'package:nyoko/Utils/web-functions.dart'
+import 'package:nyoko/Utils/functions/web-functions.dart'
     if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
 
 const fetchBackground = "fetchBackground";

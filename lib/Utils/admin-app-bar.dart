@@ -8,6 +8,7 @@ import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
+import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/becomeaph/widgets/message.dart';
@@ -32,19 +33,23 @@ class AdminMyAppBar extends StatelessWidget implements PreferredSizeWidget {
           padding: EdgeInsets.symmetric(
               horizontal: isWeb
                   ? AlignmentConstants.getHorizontalPaddingWeb(context)
-                  : 20),
+                  : title != ""
+                      ? 20
+                      : 0),
           child: AppBar(
               automaticallyImplyLeading: false,
+              leading: isWeb
+                  ? null
+                  : title == ""
+                      ? backButton(context)
+                      : null,
               titleSpacing: 0.0,
               centerTitle: false,
               backgroundColor: ColorConsts.kBackgroundColor,
               title: isWeb
                   ? InkWell(
                       onTap: () {
-                        settingController.isSelected.value = 0;
-
-                        GoRouter.of(context)
-                            .pushReplacement('/${AppRoutes.adminHome}');
+                        GoRouter.of(context).go('/${AppRoutes.adminHome}');
                       },
                       child: Text(AppString.appName,
                           style: WebStyles.h4BoldInter()))

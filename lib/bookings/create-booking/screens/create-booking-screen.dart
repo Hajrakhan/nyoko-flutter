@@ -13,7 +13,7 @@ import 'package:nyoko/homescreen/photogrpaher.dart/profile/widgets/loading-app.d
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/bookings/create-booking/widgets/select-location-screen.dart';
 
-import 'package:nyoko/Utils/web-functions.dart'
+import 'package:nyoko/Utils/functions/web-functions.dart'
     if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';

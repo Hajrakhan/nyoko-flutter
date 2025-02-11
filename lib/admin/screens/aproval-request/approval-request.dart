@@ -12,15 +12,19 @@ class AdminApprovalRequestScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<AdminApprovalRequestScreen> {
+  late AdminControlller adminControlller;
+
   @override
   void initState() {
-    AdminControlller adminControlller = Get.put(AdminControlller());
-
     super.initState();
     adminControlller = Get.put(AdminControlller()); // Initialize once
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      adminControlller.getApprovalRequest();
-    });
+    adminControlller.getApprovalRequest();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    adminControlller.getApprovalRequest();
   }
 
   @override

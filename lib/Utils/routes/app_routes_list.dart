@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/admin/screens/photographer/photographer-profile-web.dart';
 import 'package:nyoko/admin/screens/photographer/photographer.dart';
-import 'package:nyoko/app_routes.dart';
+import 'package:nyoko/Utils/routes/app_routes.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/auth/screens/forgot-password/forget_password_screen.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
@@ -43,18 +43,32 @@ import 'package:nyoko/settings/screens/privacypolicy.dart';
 import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
-import '../auth/screens/signup_screen.dart';
+import '../../auth/screens/signup_screen.dart';
 
 class AppRouteList {
   //admin
   // admin Photographer
-  adminPhotographer(_shellNavigatorKey) => GoRoute(
+  adminPhotographer() => GoRoute(
       path: '${AppRoutes.adminPhotoProfile}/:photographerId',
       builder: (_, __) {
         int id =
             int.parse(decodeBookingId(__.pathParameters['photographerId']!));
         return PhotographerProfileAdmin(id: id);
-      });
+      },
+      routes: [AppRouteList().packagesDetailScreen(null)]);
+  adminPackagesDetailScreen(_shellNavigatorKey) => GoRoute(
+          path: '${AppRoutes.packagesDetailScreen}/:packageDetailId',
+          builder: (_, __) {
+            int id = int.parse(
+                decodeBookingId(__.pathParameters['packageDetailId']!));
+
+            return PackageDetailScreen(
+              packageId: id,
+            );
+          },
+          routes: [
+            AppRouteList().packagesPortfolioScreen(_shellNavigatorKey),
+          ]);
   //AUTH
   loginScreen(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,

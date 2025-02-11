@@ -3,6 +3,7 @@ class AppRoutes {
 
 //adminHome
   static const String adminHome = "admin/home";
+
   static const String adminPhotoProfile = "photographer-profile";
 
   static const String becomePhotographerScreen = 'become-photographer';

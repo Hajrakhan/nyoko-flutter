@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/app_routes_list.dart';
+import 'package:nyoko/Utils/routes/app_routes_list.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/admin/model.dart';
 import 'package:nyoko/admin/screens/aproval-request/approval-request.dart';
@@ -57,7 +57,9 @@ GoRouter appRoutes = GoRouter(
             parentNavigatorKey: _rootNavigatorKey,
             path: AppRoutes.adminHome,
             builder: (_, __) => AdminApprovalRequestScreen(),
-            routes: [AppRouteList().adminPhotographer(_shellNavigatorKey)]),
+            routes: [
+              AppRouteList().adminPhotographer(),
+            ]),
         ShellRoute(
           navigatorKey: _shellNavigatorKey,
           pageBuilder: (context, state, child) {

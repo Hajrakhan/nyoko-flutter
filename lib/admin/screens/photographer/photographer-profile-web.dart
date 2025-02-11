@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/admin-app-bar.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -10,17 +11,22 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
+import 'package:nyoko/Utils/widgets/images.dart';
 import 'package:nyoko/admin/admin-controlller.dart';
 import 'package:nyoko/admin/screens/aproval-request/reused-widgets.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/homescreen/widgets/package_slider_web.dart';
+import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/settings/profile/widgets/about-section.dart';
+import 'package:photo_view/photo_view.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
-import 'package:nyoko/Utils/web-functions.dart'
+import 'package:nyoko/Utils/functions/web-functions.dart'
     if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
+
+import '../../../Utils/widgets/show-images.dart';
 
 class PhotographerProfileAdminWeb extends StatelessWidget {
   PhotographerProfileAdminWeb({super.key, required this.id});
@@ -179,24 +185,34 @@ class PhotographerProfileAdminWeb extends StatelessWidget {
                                               .coverPhoto ==
                                           null
                                       ? const SizedBox()
-                                      : SizedBox(
-                                          width: width2,
-                                          height: MediaQuery.of(context)
-                                                  .size
-                                                  .height *
-                                              0.6,
-                                          child: ClipRRect(
-                                            child: CachedNetworkImage(
-                                              imageUrl: adminController
-                                                  .photographerProfile
-                                                  .value
-                                                  .coverPhoto!,
-                                              fit: BoxFit.cover,
-                                            ),
-                                          ),
-                                        ),
-                                  const SizedBox(height: 15),
-                                  itemGrid(width2),
+                                      : GestureDetector(
+                                          onTap: () {
+                                            showImages(
+                                                context,
+                                                0,
+                                                adminController
+                                                    .getPortfolioImages);
+                                          },
+                                          child: SizedBox(
+                                            width: width2,
+                                            height: MediaQuery.of(context)
+                                                    .size
+                                                    .height *
+                                                0.6,
+                                            child: ClipRRect(
+                                                child: getCachedImage(
+                                                    adminController
+                                                        .photographerProfile
+                                                        .value
+                                                        .coverPhoto!)),
+                                          )),
+                                  const SizedBox(height: 10),
+                                  if (adminController.photographerProfile.value
+                                      .portfolioImages!.isNotEmpty)
+                                    itemGrid(width2),
+                                  const SizedBox(
+                                    height: 80,
+                                  )
                                 ],
                               ),
                             ),
@@ -211,42 +227,15 @@ class PhotographerProfileAdminWeb extends StatelessWidget {
                   padding: EdgeInsets.only(
                     right: AlignmentConstants.getHorizontalPaddingWeb(context),
                   ),
-                  child: getButtons(MediaQuery.of(context).size.width * 0.3)),
+                  child: ApprovalRequestReusedWidget().getButtons(
+                      MediaQuery.of(context).size.width * 0.3,
+                      true,
+                      adminController.photographerProfile.value.id,
+                      context)),
             )
           ]);
         }
       }),
-    );
-  }
-
-  getButtons(width) {
-    return Container(
-      width: width,
-      child: Row(
-        children: [
-          Expanded(
-            child: ApprovalRequestReusedWidget.actionButton(
-                isWeb: true,
-                title: 'Approve',
-                icon: const Icon(Icons.check_circle_outline,
-                    color: ColorConsts.kAcceptButtonColor),
-                color: ColorConsts.kAcceptButtonColor,
-                onPressed: () async {}),
-          ),
-          const SizedBox(
-            width: 10,
-          ),
-          Expanded(
-            child: ApprovalRequestReusedWidget.actionButton(
-                isWeb: true,
-                title: 'Reject',
-                icon: const Icon(Icons.cancel_outlined,
-                    color: ColorConsts.kCancelButtonColor),
-                color: ColorConsts.kCancelButtonColor,
-                onPressed: () async {}),
-          ),
-        ],
-      ),
     );
   }
 
@@ -427,36 +416,27 @@ class PhotographerProfileAdminWeb extends StatelessWidget {
   Widget itemGrid(double width) {
     AdminControlller adminController = Get.find();
 
-    int count =
-        adminController.photographerProfile.value.portfolioImages!.length;
-    const int itemsPerRow = 2;
-    const double ratio = 1 / 1;
-    const double horizontalPadding = 0;
-    final double calcHeight = ((width / itemsPerRow) - (horizontalPadding)) *
-        (count / itemsPerRow).ceil() *
-        (1 / ratio);
-    return SizedBox(
+    int count = adminController.getPortfolioImages.length - 1;
+
+    return Container(
       width: width,
-      height: calcHeight,
-      child: GridView.builder(
+      child: MasonryGridView.builder(
+        gridDelegate: const SliverSimpleGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2, // Number of columns
+        ),
         itemCount: count,
-        // controller: yourScrollController,
-        physics: const NeverScrollableScrollPhysics(),
-        shrinkWrap: true,
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            mainAxisSpacing: 15,
-            crossAxisSpacing: 15,
-            crossAxisCount: itemsPerRow,
-            childAspectRatio: ratio),
+        shrinkWrap: true, physics: NeverScrollableScrollPhysics(),
+        mainAxisSpacing: 10, // Vertical spacing
+        crossAxisSpacing: 10, // Horizontal spacing
         itemBuilder: (context, index) {
-          return Container(
-              height: 200,
-              width: 200,
-              child: ClipRRect(
-                child: CachedNetworkImage(
-                    imageUrl: adminController.photographerProfile.value
-                        .portfolioImages![index].file!,
-                    fit: BoxFit.cover),
+          int actualIndex = index + 1;
+          return GestureDetector(
+              onTap: () {
+                showImages(
+                    context, actualIndex, adminController.getPortfolioImages);
+              },
+              child: getCachedImage(
+                adminController.getPortfolioImages[actualIndex].file!,
               ));
         },
       ),
@@ -500,43 +480,5 @@ class PhotographerProfileAdminWeb extends StatelessWidget {
               //         .photographerProfile.value.userSettings!.portfolioPDF);
             },
             context: context));
-  }
-
-  void _showPDFPreview(BuildContext context, url) {
-    Timer(const Duration(seconds: 1), () {});
-    final GlobalKey<SfPdfViewerState> _pdfViewerKey = GlobalKey();
-
-    showDialog<void>(
-        context: context,
-        builder: (context) => CustomDialog(
-            width: MediaQuery.of(context).size.width * 0.5,
-            widget: Padding(
-                padding: const EdgeInsets.only(top: 40.0),
-                child: RawScrollbar(
-                    thumbColor: ColorConsts.kCardsColor,
-                    radius: const Radius.circular(20),
-                    thumbVisibility: true,
-                    controller: yourScrollController,
-                    thickness: 10,
-                    trackVisibility: true,
-                    child: SingleChildScrollView(
-                        controller: yourScrollController,
-                        child: Padding(
-                            padding: EdgeInsets.only(left: 15, right: 15),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: <Widget>[
-                                Container(
-                                    height: MediaQuery.of(context).size.height *
-                                        0.65,
-                                    child: SfPdfViewer.network(
-                                      url!,
-                                      key: _pdfViewerKey,
-                                    )),
-                                const SizedBox(
-                                  height: 10,
-                                ),
-                              ],
-                            )))))));
   }
 }
