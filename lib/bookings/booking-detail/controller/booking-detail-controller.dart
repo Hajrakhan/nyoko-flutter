@@ -44,7 +44,9 @@ class BookingDetailController extends GetxController {
     PhotovaultBackend photovaultBackend = PhotovaultBackend();
 
     folderName = await photovaultBackend.getFolder(bookingId);
-    linkController.value.text = folderName!.externalLink!;
+     if (folderName!.externalLink != null) {
+      linkController.value.text = folderName!.externalLink!;
+    }
     isLinkLoading.value = false;
   }
 

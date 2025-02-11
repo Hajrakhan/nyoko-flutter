@@ -325,7 +325,7 @@ class BookingDetailWidgets {
           ),
         ),
         padding: EdgeInsets.symmetric(
-            horizontal: horizontalPadding, vertical: isWeb == true ? 20 : 15),
+            horizontal: horizontalPadding, vertical: isWeb == true ? 20 : 10),
       ),
     );
   }

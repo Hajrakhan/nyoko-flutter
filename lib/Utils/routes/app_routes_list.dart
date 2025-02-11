@@ -255,13 +255,9 @@ class AppRouteList {
           builder: (context, state) {
             int bookingId =
                 int.parse(decodeBookingId(state.pathParameters['id']!)!);
-            final bookingModel = state.extra is Map
-                ? (state.extra as Map)["booking"] as BookingModel?
-                : null;
 
             return ViewBookingDetailScreen(
               bookingId: bookingId,
-              bookingModel: bookingModel,
             );
           },
           routes: [
@@ -279,12 +275,9 @@ class AppRouteList {
         Get.delete<BookingDetailController>();
         int bookingId =
             int.parse(decodeBookingId(state.pathParameters['id']!)!);
-        final bookingModel = state.extra is Map
-            ? (state.extra as Map)["booking"] as BookingModel?
-            : null;
+
         return ViewBookingDetailScreen(
           bookingId: bookingId,
-          bookingModel: bookingModel,
         );
       },
       routes: []);

@@ -109,9 +109,9 @@ class ActionButtons {
                   ],
                 ),
               ),
-              SizedBox(height: 20),
               if (bookingStatus == 'Confirmed')
                 Container(
+                  padding: EdgeInsets.only(top: 10),
                   width: isWeb ? getButtonWidth(context) : double.infinity,
                   child: BookingButtons().deliverPhotos(
                       bookingDetailController.bookingId, context, isWeb),
