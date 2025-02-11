@@ -61,8 +61,7 @@ class PackageDetailMobile extends StatelessWidget {
                             width: 20,
                             child: PageView.builder(
                               controller: controller,
-                              itemCount:
-                                  packagesController.getAllImages().length,
+                              itemCount: packagesController.getAllImages.length,
                               itemBuilder: (x, c) {
                                 return const SizedBox();
                               },
@@ -205,40 +204,44 @@ class PackageDetailMobile extends StatelessWidget {
                         context,
                       ),
                       divider(),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 20),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Container(
-                                width: MediaQuery.of(context).size.width * 0.2,
-                                child: Text("Location",
-                                    maxLines: 2, style: WebStyles.h6Bold())),
-                            Container(
-                                alignment: Alignment.centerRight,
-                                width: MediaQuery.of(context).size.width * 0.55,
-                                child: Chip(
-                                  padding: EdgeInsets.zero,
-                                  shape: const RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.all(
-                                          Radius.circular(AlignmentConstants
-                                              .borderRadius))),
-                                  backgroundColor: ColorConsts.other,
-                                  label: Text(
-                                    packagesController.selectedPackage.value!
-                                            .location![0].address ??
-                                        "",
-                                    maxLines: 4,
-                                    style: const TextStyle(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.w400,
-                                        color:
-                                            ColorConsts.kHeadingsAndLogosColor),
-                                  ),
-                                )),
-                          ],
+                      if (packagesController
+                          .selectedPackage.value!.location!.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Container(
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.2,
+                                  child: Text("Location",
+                                      maxLines: 2, style: WebStyles.h6Bold())),
+                              Container(
+                                  alignment: Alignment.centerRight,
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.55,
+                                  child: Chip(
+                                    padding: EdgeInsets.zero,
+                                    shape: const RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.all(
+                                            Radius.circular(AlignmentConstants
+                                                .borderRadius))),
+                                    backgroundColor: ColorConsts.other,
+                                    label: Text(
+                                      packagesController.selectedPackage.value
+                                              .location![0].address ??
+                                          "",
+                                      maxLines: 4,
+                                      style: const TextStyle(
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.w400,
+                                          color: ColorConsts
+                                              .kHeadingsAndLogosColor),
+                                    ),
+                                  )),
+                            ],
+                          ),
                         ),
-                      ),
                       SizedBox(
                         height: 20,
                       ),
@@ -370,7 +373,7 @@ class PackageDetailMobile extends StatelessWidget {
   }
 
   Widget imageSlider(context) {
-    List images = packagesController.getAllImages();
+    List images = packagesController.getAllImages;
     return Column(
       children: [
         CarouselSlider(
@@ -437,7 +440,7 @@ class PackageDetailMobile extends StatelessWidget {
           ),
           child: SmoothPageIndicator(
               controller: controller,
-              count: packagesController.getAllImages().length,
+              count: packagesController.getAllImages.length,
               axisDirection: Axis.horizontal,
               effect: const ScrollingDotsEffect(
                 activeDotColor: ColorConsts.kHeadingsAndLogosColor,

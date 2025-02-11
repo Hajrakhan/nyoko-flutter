@@ -3,20 +3,20 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 // ignore: implementation_imports
 import 'package:http/src/streamed_response.dart';
-import 'package:nyoko/models/portfolio.dart';
 import 'package:nyoko/Utils/functions/api.dart';
+import 'package:nyoko/models/portfolio-images.dart';
 
 class Portfolio {
   //get the portfolio
-  static Future<List<PortfolioModel>> getPortfolio() async {
+  static Future<List<PortfolioImage>> getPortfolio() async {
     try {
       final response =
           await ApiWrapper.get('/user/portfolio/', isauthenticated: true);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
-        final List<PortfolioModel> portfolio = [];
+        final List<PortfolioImage> portfolio = [];
         for (var i = 0; i < data.length; i++) {
-          portfolio.add(PortfolioModel.fromMap(data[i]));
+          portfolio.add(PortfolioImage.fromMap(data[i]));
         }
         return portfolio;
       }

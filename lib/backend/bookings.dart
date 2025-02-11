@@ -8,7 +8,7 @@ import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/backend/dispute.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
-import 'package:nyoko/models/portfolio.dart';
+import 'package:nyoko/models/portfolio-images.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 class Bookings {
@@ -370,7 +370,7 @@ class Bookings {
     }
   }
 
-  Future<PortfolioModel> addPackageImages(XFile file) async {
+  Future<PortfolioImage> addPackageImages(XFile file) async {
     try {
       Uint8List imageBytes = await file.readAsBytes();
       final response = await ApiWrapper.uploadImageByUint8(
@@ -382,7 +382,7 @@ class Bookings {
           imageName: 'image_${DateTime.now().millisecondsSinceEpoch}.png');
       // response.stream.transform(utf8.decoder).listen((value) {});
       String m = await response.stream.bytesToString();
-      final message = PortfolioModel.fromJson(m);
+      final message = PortfolioImage.fromJson(m);
       return message;
     } catch (e, s) {
       throw Exception(e);

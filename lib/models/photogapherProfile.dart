@@ -4,7 +4,7 @@
 
 import 'dart:convert';
 
-import 'package:nyoko/models/portfolio.dart';
+import 'package:nyoko/models/portfolio-images.dart';
 
 ReviewByUserId reviewByUserIdFromJson(String str) =>
     ReviewByUserId.fromJson(json.decode(str));
@@ -308,7 +308,7 @@ class BookingItem {
   String? description;
   String? coverImage;
   List<BookingLocation>? bookingLocations;
-  List<PortfolioModel>? portfolioImages;
+  List<PortfolioImage>? portfolioImages;
 
   factory BookingItem.fromJson(String str) =>
       BookingItem.fromMap(json.decode(str));
@@ -328,8 +328,8 @@ class BookingItem {
         photos: json["photos"],
         description: json["description"],
         coverImage: json["cover_image"],
-        portfolioImages: List<PortfolioModel>.from(
-            json["related_images"].map((item) => PortfolioModel.fromMap(item))),
+        portfolioImages: List<PortfolioImage>.from(
+            json["related_images"].map((item) => PortfolioImage.fromMap(item))),
         bookingLocations: json["booking_locations"] == null
             ? []
             : List<BookingLocation>.from(json["booking_locations"]!
@@ -517,55 +517,6 @@ class CatagoryId {
         "id": id,
         "name": name,
         "description": description,
-      };
-}
-
-class PortfolioImage {
-  PortfolioImage({
-    this.id,
-    this.user,
-    this.type,
-    this.file,
-    this.thumbnail,
-    this.details,
-    this.featured,
-    this.tags,
-  });
-
-  int? id;
-  int? user;
-  String? type;
-  String? file;
-  dynamic thumbnail;
-  String? details;
-  bool? featured;
-  String? tags;
-
-  factory PortfolioImage.fromJson(String str) =>
-      PortfolioImage.fromMap(json.decode(str));
-
-  String toJson() => json.encode(toMap());
-
-  factory PortfolioImage.fromMap(Map<String, dynamic> json) => PortfolioImage(
-        id: json["id"],
-        user: json["user"],
-        type: json["type"],
-        file: json["file"],
-        thumbnail: json["thumbnail"],
-        details: json["details"],
-        featured: json["featured"],
-        tags: json["tags"],
-      );
-
-  Map<String, dynamic> toMap() => {
-        "id": id,
-        "user": user,
-        "type": type,
-        "file": file,
-        "thumbnail": thumbnail,
-        "details": details,
-        "featured": featured,
-        "tags": tags,
       };
 }
 

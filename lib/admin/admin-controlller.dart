@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:nyoko/admin/api-calls.dart';
 import 'package:nyoko/admin/model.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
+import 'package:nyoko/models/portfolio-images.dart';
 
 class AdminControlller {
   Rx<AprovalRequests> aprovalRequests = AprovalRequests().obs;

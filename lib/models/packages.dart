@@ -4,7 +4,7 @@
 
 import 'dart:convert';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
-import 'package:nyoko/models/portfolio.dart';
+import 'package:nyoko/models/portfolio-images.dart';
 import 'package:nyoko/models/user.dart';
 
 class PackageModel {
@@ -59,7 +59,7 @@ class BookingItem {
   String? coverImage;
   BookingCatagory? catagory;
 
-  List<PortfolioModel>? portfolioImages;
+  List<PortfolioImage>? portfolioImages;
 
   factory BookingItem.fromJson(String str) =>
       BookingItem.fromMap(json.decode(str));
@@ -80,8 +80,8 @@ class BookingItem {
       photos: json["photos"],
       description: json["description"],
       coverImage: json["cover_image"],
-      portfolioImages: List<PortfolioModel>.from(
-          json["related_images"].map((item) => PortfolioModel.fromMap(item))));
+      portfolioImages: List<PortfolioImage>.from(
+          json["related_images"].map((item) => PortfolioImage.fromMap(item))));
 
   Map<String, dynamic> toMap() => {
         "id": id,

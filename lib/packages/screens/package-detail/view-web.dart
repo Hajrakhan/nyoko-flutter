@@ -16,14 +16,13 @@ import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
+import 'package:nyoko/Utils/widgets/show-images.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/bookings/create-booking/screens/create-booking-widgets.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/rating-widget.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
-import 'package:nyoko/packages/screens/portfolio-view-screen.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:shimmer/shimmer.dart';
@@ -212,39 +211,52 @@ class PackageDetailWeb extends StatelessWidget {
                                                     ),
                                                     Row(
                                                       children: [
-                                                        ClipRRect(
-                                                          borderRadius:
-                                                              BorderRadius.circular(
-                                                                  AlignmentConstants
-                                                                      .borderRadius),
-                                                          child:
-                                                              CachedNetworkImage(
-                                                            fit: BoxFit.cover,
-                                                            imageUrl: packagesController
-                                                                .selectedPackage
-                                                                .value
-                                                                .bookingItem!
-                                                                .coverImage!,
-                                                            height: itemHeight,
-                                                            width: width1,
-                                                            placeholder:
-                                                                (context,
-                                                                        url) =>
-                                                                    Center(
-                                                              child: Shimmer
-                                                                  .fromColors(
-                                                                baseColor:
-                                                                    Colors
-                                                                        .black,
-                                                                highlightColor:
-                                                                    Colors.grey,
-                                                                child: SizedBox(
-                                                                  height:
-                                                                      itemHeight,
+                                                        GestureDetector(
+                                                          onTap: () {
+                                                            showImages(
+                                                                context,
+                                                                0,
+                                                                packagesController
+                                                                    .getAllImages);
+                                                          },
+                                                          child: ClipRRect(
+                                                            borderRadius:
+                                                                BorderRadius.circular(
+                                                                    AlignmentConstants
+                                                                        .borderRadius),
+                                                            child:
+                                                                CachedNetworkImage(
+                                                              fit: BoxFit.cover,
+                                                              imageUrl: packagesController
+                                                                  .selectedPackage
+                                                                  .value
+                                                                  .bookingItem!
+                                                                  .coverImage!,
+                                                              height:
+                                                                  itemHeight,
+                                                              width: width1,
+                                                              placeholder:
+                                                                  (context,
+                                                                          url) =>
+                                                                      Center(
+                                                                child: Shimmer
+                                                                    .fromColors(
+                                                                  baseColor:
+                                                                      Colors
+                                                                          .black,
+                                                                  highlightColor:
+                                                                      Colors
+                                                                          .grey,
                                                                   child:
-                                                                      const Icon(
-                                                                    Icons.image,
-                                                                    size: 50,
+                                                                      SizedBox(
+                                                                    height:
+                                                                        itemHeight,
+                                                                    child:
+                                                                        const Icon(
+                                                                      Icons
+                                                                          .image,
+                                                                      size: 50,
+                                                                    ),
                                                                   ),
                                                                 ),
                                                               ),
@@ -272,32 +284,27 @@ class PackageDetailWeb extends StatelessWidget {
                                                               childAspectRatio:
                                                                   1.23,
                                                             ),
-                                                            itemCount: packagesController
-                                                                        .selectedPackage
-                                                                        .value
-                                                                        .bookingItem!
-                                                                        .portfolioImages!
-                                                                        .length >
+                                                            itemCount: (packagesController
+                                                                            .getAllImages
+                                                                            .length -
+                                                                        1) >
                                                                     4
                                                                 ? 4
                                                                 : packagesController
-                                                                    .selectedPackage
-                                                                    .value
-                                                                    .bookingItem!
-                                                                    .portfolioImages!
-                                                                    .length,
+                                                                        .getAllImages
+                                                                        .length -
+                                                                    1,
                                                             itemBuilder:
                                                                 (context,
                                                                     index1) {
                                                               final isLastImage = index1 ==
                                                                       3 &&
                                                                   packagesController
-                                                                          .selectedPackage
-                                                                          .value
-                                                                          .bookingItem!
-                                                                          .portfolioImages!
+                                                                          .getAllImages
                                                                           .length >
                                                                       4;
+                                                              int actualIndex =
+                                                                  index1 + 1;
 
                                                               return SizedBox(
                                                                 height:
@@ -315,18 +322,16 @@ class PackageDetailWeb extends StatelessWidget {
                                                                             () {
                                                                           showImages(
                                                                               context,
-                                                                              index1);
+                                                                              actualIndex,
+                                                                              packagesController.getAllImages);
                                                                         },
                                                                         child:
                                                                             CachedNetworkImage(
                                                                           fit: BoxFit
                                                                               .cover,
                                                                           imageUrl: packagesController
-                                                                              .selectedPackage
-                                                                              .value
-                                                                              .bookingItem!
-                                                                              .portfolioImages![index1]
-                                                                              .file,
+                                                                              .getAllImages[actualIndex]
+                                                                              .file!,
                                                                           height:
                                                                               imageHeight,
                                                                           width:

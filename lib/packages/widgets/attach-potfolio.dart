@@ -169,7 +169,7 @@ attachPortfolioWidget(context, isWeb) {
           itemBuilder: (context, index) {
             return PackagesPortfolioElement(
               index: index,
-              url: packagesController.localImagesFromGallery[index].file,
+              url: packagesController.localImagesFromGallery[index].file!,
               uploadFromGallery: true,
               thumbnail: '',
               id: packagesController.localImagesFromGallery[index].id!,
@@ -201,7 +201,7 @@ attachPortfolioWidget(context, isWeb) {
                 itemBuilder: (context, index) {
                   return PackagesPortfolioElement(
                     index: index,
-                    url: portfolioController.portfolio[index].file,
+                    url: portfolioController.portfolio[index].file!,
                     uploadFromGallery: false,
                     thumbnail:
                         portfolioController.portfolio[index].thumbnail ?? '',

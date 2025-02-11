@@ -4,6 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
@@ -19,6 +20,8 @@ import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
+import 'package:nyoko/Utils/widgets/images.dart';
+import 'package:nyoko/Utils/widgets/show-images.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
@@ -253,29 +256,32 @@ class PhotographerScreenWeb extends StatelessWidget {
                                           Container(
                                             width: width2,
                                             child: Column(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.start,
                                               children: [
                                                 profileController.coverPhoto ==
                                                         null
                                                     ? SizedBox()
-                                                    : Container(
-                                                        width: width2,
-                                                        height: MediaQuery.of(
-                                                                    context)
-                                                                .size
-                                                                .height *
-                                                            0.6,
-                                                        child: ClipRRect(
-                                                          child:
-                                                              CachedNetworkImage(
-                                                            imageUrl:
-                                                                profileController
-                                                                    .coverPhoto!,
-                                                            fit: BoxFit.cover,
-                                                          ),
-                                                        ),
+                                                    : GestureDetector(
+                                                        onTap: () {
+                                                          showImages(
+                                                              context,
+                                                              0,
+                                                              profileController
+                                                                  .getAllImages);
+                                                        },
+                                                        child: SizedBox(
+                                                            width: width2,
+                                                            child:
+                                                                getCachedImage(
+                                                              profileController
+                                                                  .coverPhoto!,
+                                                            )),
                                                       ),
-                                                const SizedBox(height: 15),
                                                 itemGrid(width2),
+                                                const SizedBox(
+                                                  height: 50,
+                                                )
                                               ],
                                             ),
                                           ),
@@ -506,42 +512,29 @@ class PhotographerScreenWeb extends StatelessWidget {
   }
 
   Widget itemGrid(double width) {
-    int count =
-        profileController.photographerProfile.value.portfolioImages!.length;
-    const int itemsPerRow = 2;
-    const double ratio = 1 / 1;
-    const double horizontalPadding = 0;
-    final double calcHeight = ((width / itemsPerRow) - (horizontalPadding)) *
-        (count / itemsPerRow).ceil() *
-        (1 / ratio);
+    int count = profileController.getAllImages.length - 1;
     return SizedBox(
       width: width,
-      height: calcHeight,
-      child: GridView.builder(
+      child: MasonryGridView.builder(
+        padding: EdgeInsets.only(top: 20),
+        gridDelegate: const SliverSimpleGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2, // Number of columns
+        ),
         itemCount: count,
-        // controller: yourScrollController,
-        physics: const NeverScrollableScrollPhysics(),
         shrinkWrap: true,
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            mainAxisSpacing: 15,
-            crossAxisSpacing: 15,
-            crossAxisCount: itemsPerRow,
-            childAspectRatio: ratio),
+        physics: const NeverScrollableScrollPhysics(),
+        mainAxisSpacing: 10,
+        crossAxisSpacing: 10,
         itemBuilder: (context, index) {
+          int actualIndex = index + 1;
           return GestureDetector(
-            onTap: () {
-              showImages(context, index);
-            },
-            child: Container(
-                height: 200,
-                width: 200,
-                child: ClipRRect(
-                  child: CachedNetworkImage(
-                      imageUrl: profileController.photographerProfile.value
-                          .portfolioImages![index].file!,
-                      fit: BoxFit.cover),
-                )),
-          );
+              onTap: () {
+                showImages(
+                    context, actualIndex, profileController.getAllImages);
+              },
+              child: getCachedImage(
+                profileController.getAllImages[actualIndex].file!,
+              ));
         },
       ),
     );
@@ -697,7 +690,6 @@ class PhotographerScreenWeb extends StatelessWidget {
                       await UserData().blockUser(snapshot.id!).then((value) {
                         EasyLoading.dismiss();
                         if (value == 201) {
-                          HomeController homeController = Get.find();
                           Navigator.of(context).pop();
                           showSnackBar(
                               SuccessMessage.userBlocked, true, context);
@@ -1091,131 +1083,4 @@ class PhotographerScreenWeb extends StatelessWidget {
                 },
               ),
             );
-
-  showImages(context, currentIndex) {
-    PageController pageController = PageController(initialPage: currentIndex!);
-    final yourScrollController = ScrollController();
-    PhotographerController photographerController = Get.find();
-
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return CustomDialog(
-            color: ColorConsts.kBackgroundColor,
-            width: MediaQuery.of(context).size.width * 0.9,
-            showCrossButton: true,
-            widget: Padding(
-                padding: const EdgeInsets.only(top: 40.0),
-                child: RawScrollbar(
-                    thumbColor: ColorConsts.kCardsColor,
-                    radius: const Radius.circular(20),
-                    thumbVisibility: true,
-                    controller: yourScrollController,
-                    thickness: 10,
-                    trackVisibility: true,
-                    child: SingleChildScrollView(
-                        controller: yourScrollController,
-                        child: Padding(
-                            padding: EdgeInsets.only(left: 15, right: 15),
-                            child:
-                                StatefulBuilder(builder: (context, setState) {
-                              return Container(
-                                height:
-                                    MediaQuery.of(context).size.height * 0.8,
-                                width: MediaQuery.of(context).size.width * 0.9,
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    IconButton(
-                                      icon: Icon(Icons.arrow_back_ios,
-                                          color: currentIndex == 0
-                                              ? ColorConsts.kBodyTextColor
-                                              : Colors.white),
-                                      onPressed: () {
-                                        if (currentIndex > 0) {
-                                          pageController.previousPage(
-                                              duration:
-                                                  Duration(milliseconds: 300),
-                                              curve: Curves.easeIn);
-                                        }
-                                      },
-                                    ),
-                                    Container(
-                                      height:
-                                          MediaQuery.of(context).size.height *
-                                              0.8,
-                                      width: MediaQuery.of(context).size.width *
-                                          0.8,
-                                      color: Colors.black.withOpacity(0.8),
-                                      padding: const EdgeInsets.only(
-                                          bottom: 10,
-                                          top:
-                                              40), // Adjust for preview at the bottom
-                                      child: PageView.builder(
-                                        controller: pageController,
-                                        itemCount: photographerController
-                                            .photographerProfile
-                                            .value
-                                            .portfolioImages!
-                                            .length,
-                                        onPageChanged: (index) {
-                                          setState(() {
-                                            currentIndex = index;
-                                          });
-                                        },
-                                        itemBuilder: (context, index) {
-                                          return PhotoView(
-                                            imageProvider:
-                                                CachedNetworkImageProvider(
-                                                    photographerController
-                                                        .photographerProfile
-                                                        .value
-                                                        .portfolioImages![
-                                                            currentIndex]
-                                                        .file!),
-                                            minScale: PhotoViewComputedScale
-                                                    .contained *
-                                                0.9,
-                                            maxScale:
-                                                PhotoViewComputedScale.covered *
-                                                    2,
-                                            enableRotation: true,
-                                          );
-                                        },
-                                      ),
-                                    ),
-                                    IconButton(
-                                      icon: Icon(Icons.arrow_forward_ios,
-                                          color: photographerController
-                                                          .photographerProfile
-                                                          .value
-                                                          .portfolioImages!
-                                                          .length -
-                                                      1 ==
-                                                  currentIndex
-                                              ? ColorConsts.kBodyTextColor
-                                              : Colors.white),
-                                      onPressed: () {
-                                        if (currentIndex <
-                                            photographerController
-                                                    .photographerProfile
-                                                    .value
-                                                    .portfolioImages!
-                                                    .length -
-                                                1) {
-                                          pageController.nextPage(
-                                              duration:
-                                                  Duration(milliseconds: 300),
-                                              curve: Curves.easeIn);
-                                        }
-                                      },
-                                    ),
-                                  ],
-                                ),
-                              );
-                            }))))));
-      },
-    );
-  }
 }

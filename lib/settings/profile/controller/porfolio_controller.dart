@@ -8,11 +8,11 @@ import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/backend/portfolio.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/models/portfolio.dart';
+import 'package:nyoko/models/portfolio-images.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 
 class PortfolioController extends GetxController {
-  RxList<PortfolioModel> portfolio = <PortfolioModel>[].obs;
+  RxList<PortfolioImage> portfolio = <PortfolioImage>[].obs;
   RxInt currentPage = 0.obs;
   RxString error = "".obs;
   RxBool isError = false.obs;

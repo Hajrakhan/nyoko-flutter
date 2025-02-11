@@ -17,12 +17,12 @@ void main() {
     });
 
     test("Get Portfolio", () async {
-      List<PortfolioModel> portfolio = await Portfolio.getPortfolio();
-      expect(portfolio, isA<List<PortfolioModel>>(), reason: "Valid Portfolio");
+      List<PortfolioImage> portfolio = await Portfolio.getPortfolio();
+      expect(portfolio, isA<List<PortfolioImage>>(), reason: "Valid Portfolio");
     });
 
     test("Add Portfolio", () async {
-      List<PortfolioModel> portfolio = await Portfolio.getPortfolio();
+      List<PortfolioImage> portfolio = await Portfolio.getPortfolio();
       if (portfolio.length < 9) {
         await Portfolio.deletePortfolio(portfolio[0].id);
       }

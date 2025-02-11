@@ -18,8 +18,6 @@ class CustomDialog extends StatelessWidget {
   Widget? leftIcon;
   @override
   Widget build(BuildContext context) {
-    final yourScrollController = ScrollController();
-
     return AlertDialog(
         backgroundColor: color,
         content: StatefulBuilder(builder: (context, setState) {

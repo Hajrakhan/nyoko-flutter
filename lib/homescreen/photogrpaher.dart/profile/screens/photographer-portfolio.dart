@@ -2,13 +2,9 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
-import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/models/portfolio.dart';
-import 'package:nyoko/packages/packages-controller.dart';
+import 'package:nyoko/models/portfolio-images.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
