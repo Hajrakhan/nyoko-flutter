@@ -11,7 +11,7 @@ import 'package:nyoko/Utils/functions/parse_error.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 
 import 'package:nyoko/Utils/functions/web-functions.dart'
-    if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
+    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
 import 'package:nyoko/admin/admin-controlller.dart';
 import 'package:nyoko/admin/api-calls.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';

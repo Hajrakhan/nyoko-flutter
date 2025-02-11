@@ -24,7 +24,7 @@ import 'package:shimmer/shimmer.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 import 'package:nyoko/Utils/functions/web-functions.dart'
-    if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
+    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
 
 import '../../../Utils/widgets/show-images.dart';
 

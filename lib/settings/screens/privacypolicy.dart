@@ -11,7 +11,7 @@ import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/functions/web-functions.dart'
-    if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
+    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
 
 class PrivacyPolicy extends StatelessWidget {
   PrivacyPolicy({super.key});
