@@ -24,7 +24,6 @@ class ReviseBookingScreen extends StatelessWidget {
   ReviseBookingScreen(
       {super.key, required this.bookingModel, required this.chatId});
   final BookingModel bookingModel;
-  PhotoshootController photoshootController = Get.find();
   int? chatId;
   CreateBookingController createBookingController =
       Get.put(CreateBookingController());
