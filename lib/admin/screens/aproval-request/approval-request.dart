@@ -16,15 +16,19 @@ class _HomeScreenState extends State<AdminApprovalRequestScreen> {
 
   @override
   void initState() {
-    super.initState();
-    adminControlller = Get.put(AdminControlller()); // Initialize once
+    adminControlller = Get.put(AdminControlller());
     adminControlller.getApprovalRequest();
+    super.initState();
   }
 
   @override
   void didChangeDependencies() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (ModalRoute.of(context)?.isCurrent ?? false) {
+        adminControlller.getApprovalRequest();
+      }
+    });
     super.didChangeDependencies();
-    adminControlller.getApprovalRequest();
   }
 
   @override

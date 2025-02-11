@@ -10,6 +10,8 @@ class AdminApis {
       final response = await ApiWrapper.get(url, isauthenticated: true);
       if (response.statusCode == 200) {
         AprovalRequests aprovalRequests = aprovalRequestFromJson(response.body);
+        aprovalRequests.results =
+            aprovalRequests.results!.where((e) => e.approved != true).toList();
         return aprovalRequests;
       } else {
         throw Exception('Failed to load data');
