@@ -37,6 +37,7 @@ import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/settings/widgets/settingTile.dart';
 import 'package:nyoko/splash/auth_controller.dart';
+import 'package:photo_view/photo_view.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:transparent_image/transparent_image.dart';
 
@@ -527,15 +528,20 @@ class PhotographerScreenWeb extends StatelessWidget {
             crossAxisCount: itemsPerRow,
             childAspectRatio: ratio),
         itemBuilder: (context, index) {
-          return Container(
-              height: 200,
-              width: 200,
-              child: ClipRRect(
-                child: CachedNetworkImage(
-                    imageUrl: profileController.photographerProfile.value
-                        .portfolioImages![index].file!,
-                    fit: BoxFit.cover),
-              ));
+          return GestureDetector(
+            onTap: () {
+              showImages(context, index);
+            },
+            child: Container(
+                height: 200,
+                width: 200,
+                child: ClipRRect(
+                  child: CachedNetworkImage(
+                      imageUrl: profileController.photographerProfile.value
+                          .portfolioImages![index].file!,
+                      fit: BoxFit.cover),
+                )),
+          );
         },
       ),
     );
@@ -1085,4 +1091,131 @@ class PhotographerScreenWeb extends StatelessWidget {
                 },
               ),
             );
+
+  showImages(context, currentIndex) {
+    PageController pageController = PageController(initialPage: currentIndex!);
+    final yourScrollController = ScrollController();
+    PhotographerController photographerController = Get.find();
+
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return CustomDialog(
+            color: ColorConsts.kBackgroundColor,
+            width: MediaQuery.of(context).size.width * 0.9,
+            showCrossButton: true,
+            widget: Padding(
+                padding: const EdgeInsets.only(top: 40.0),
+                child: RawScrollbar(
+                    thumbColor: ColorConsts.kCardsColor,
+                    radius: const Radius.circular(20),
+                    thumbVisibility: true,
+                    controller: yourScrollController,
+                    thickness: 10,
+                    trackVisibility: true,
+                    child: SingleChildScrollView(
+                        controller: yourScrollController,
+                        child: Padding(
+                            padding: EdgeInsets.only(left: 15, right: 15),
+                            child:
+                                StatefulBuilder(builder: (context, setState) {
+                              return Container(
+                                height:
+                                    MediaQuery.of(context).size.height * 0.8,
+                                width: MediaQuery.of(context).size.width * 0.9,
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    IconButton(
+                                      icon: Icon(Icons.arrow_back_ios,
+                                          color: currentIndex == 0
+                                              ? ColorConsts.kBodyTextColor
+                                              : Colors.white),
+                                      onPressed: () {
+                                        if (currentIndex > 0) {
+                                          pageController.previousPage(
+                                              duration:
+                                                  Duration(milliseconds: 300),
+                                              curve: Curves.easeIn);
+                                        }
+                                      },
+                                    ),
+                                    Container(
+                                      height:
+                                          MediaQuery.of(context).size.height *
+                                              0.8,
+                                      width: MediaQuery.of(context).size.width *
+                                          0.8,
+                                      color: Colors.black.withOpacity(0.8),
+                                      padding: const EdgeInsets.only(
+                                          bottom: 10,
+                                          top:
+                                              40), // Adjust for preview at the bottom
+                                      child: PageView.builder(
+                                        controller: pageController,
+                                        itemCount: photographerController
+                                            .photographerProfile
+                                            .value
+                                            .portfolioImages!
+                                            .length,
+                                        onPageChanged: (index) {
+                                          setState(() {
+                                            currentIndex = index;
+                                          });
+                                        },
+                                        itemBuilder: (context, index) {
+                                          return PhotoView(
+                                            imageProvider:
+                                                CachedNetworkImageProvider(
+                                                    photographerController
+                                                        .photographerProfile
+                                                        .value
+                                                        .portfolioImages![
+                                                            currentIndex]
+                                                        .file!),
+                                            minScale: PhotoViewComputedScale
+                                                    .contained *
+                                                0.9,
+                                            maxScale:
+                                                PhotoViewComputedScale.covered *
+                                                    2,
+                                            enableRotation: true,
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                    IconButton(
+                                      icon: Icon(Icons.arrow_forward_ios,
+                                          color: photographerController
+                                                          .photographerProfile
+                                                          .value
+                                                          .portfolioImages!
+                                                          .length -
+                                                      1 ==
+                                                  currentIndex
+                                              ? ColorConsts.kBodyTextColor
+                                              : Colors.white),
+                                      onPressed: () {
+                                        if (currentIndex <
+                                            photographerController
+                                                    .photographerProfile
+                                                    .value
+                                                    .portfolioImages!
+                                                    .length -
+                                                1) {
+                                          pageController.nextPage(
+                                              duration:
+                                                  Duration(milliseconds: 300),
+                                              curve: Curves.easeIn);
+                                        }
+                                      },
+                                    ),
+                                  ],
+                                ),
+                              );
+                            }))))));
+      },
+    );
+  }
 }
