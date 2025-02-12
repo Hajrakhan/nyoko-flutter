@@ -250,7 +250,7 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
                     SizedBox(
                       height: MediaQuery.of(context).viewInsets.bottom > 0
                           ? 0
-                          : MediaQuery.of(context).size.height * 0.1,
+                          : MediaQuery.of(context).size.height * 0.11,
                     )
                   ],
                 ),

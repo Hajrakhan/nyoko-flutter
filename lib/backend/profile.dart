@@ -140,7 +140,6 @@ class Profile {
         } else if (decodedJson.containsKey('current_password')) {
           throw Exception("Incorrect password. Please try again");
         } else {
-          print(decodedJson);
           throw Exception(
               "An error occurred while changing the email. Please try again.");
         }

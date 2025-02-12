@@ -672,13 +672,13 @@ class _BecomePhotographerScreenState
                               ),
                             ),
                             const SizedBox(
-                              height: 50,
+                              height: 60,
                             )
                           ],
                         ),
                       ),
                     ),
-                    AlignmentConstants().bottomPaddingConst(context)
+                    AlignmentConstants().bottomPaddingConst(context),
                   ],
                 )),
           )),
@@ -845,7 +845,10 @@ class _BecomePhotographerScreenState
                 ],
               ),
             ),
-            AlignmentConstants().bottomPaddingConst(context)
+            AlignmentConstants().bottomPaddingConst(context),
+            SizedBox(
+              height: 60,
+            )
           ],
         ),
       ),

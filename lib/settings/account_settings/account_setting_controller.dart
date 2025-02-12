@@ -82,7 +82,6 @@ class AccountController extends GetxController {
                 currentPassword: passwordController.text);
             // EasyLoading.show(status: LoadingMessage.updatingEmail);
             String value = await Profile.setEmail(updateEmailModel);
-            EasyLoading.dismiss();
             if (value == "success") {
               isError.value = false;
               error.value = SuccessMessage.emailUpdatedSuccessfully;
@@ -100,7 +99,6 @@ class AccountController extends GetxController {
       String errorMessage = parseError(e);
       error.value = errorMessage;
       isError.value = true;
-      EasyLoading.dismiss();
     } finally {
       EasyLoading.dismiss();
     }
