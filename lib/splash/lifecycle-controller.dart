@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class LifecycleController extends GetxController with WidgetsBindingObserver {
   @override
@@ -20,8 +21,10 @@ class LifecycleController extends GetxController with WidgetsBindingObserver {
   }
 
   void refreshControllers() {
-    final chatControllerGetx = Get.find<ChatControllerGetx>();
-    chatControllerGetx.getUnreadMessagesCount();
+    if (Get.find<AuthController>().isLoggedIn.value == true) {
+      final chatControllerGetx = Get.find<ChatControllerGetx>();
+      chatControllerGetx.getUnreadMessagesCount();
+    }
   }
 
   @override

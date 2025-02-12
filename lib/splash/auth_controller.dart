@@ -9,12 +9,10 @@ import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/settings/setting-controller.dart';
 
 import '../backend/auth.dart';
 

@@ -1,23 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/env_file.dart';
 import 'package:nyoko/Utils/functions/autocompletetextfieldplaces.dart';
-import 'package:nyoko/Utils/functions/image_loader.dart';
-import 'package:nyoko/Utils/text_consts/app_strings.dart';
-import 'package:nyoko/Utils/text_consts/loading_message.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:http/http.dart' as http;
 import 'package:nyoko/models/prediction.dart';
-import 'package:shimmer/shimmer.dart';
 
 autoCompleteTextFieldWeb(bool isMapDragged, {bool isWeb = false}) {
   CreateBookingController createBookingController = Get.find();
-  final TextEditingController _typeAheadController = TextEditingController();
 
   return GooglePlaceAutoCompleteTextField(
     textEditingController: createBookingController.searchController,

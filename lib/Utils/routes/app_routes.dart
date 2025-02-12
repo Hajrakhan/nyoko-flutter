@@ -207,7 +207,7 @@ GoRouter appRoutes = GoRouter(
 String? redirectToLogin(GoRouterState state) {
   final isLoggedIn = Get.find<AuthController>().isLoggedIn;
 
-  if (isLoggedIn == true) {
+  if (isLoggedIn.value == true) {
     return null;
   }
 
