@@ -25,21 +25,25 @@ import 'package:nyoko/Utils/functions/web-functions.dart'
 class BookingButtons {
   attachLink(bookingStatus, bookingId, context, isWeb) {
     BookingDetailController bookingDetailController = Get.find();
-    return Obx(() => Expanded(
-            child: BookingDetailWidgets.actionButton(
-          icon: const Icon(Icons.visibility_outlined,
-              color: ColorConsts.kAcceptButtonColor, size: 20),
-          isWeb: isWeb,
-          fill: bookingDetailController.linkController.value.text == ""
-              ? true
-              : false,
-          title: bookingDetailController.linkController.value.text == ''
-              ? 'Attach Link'
-              : 'Link Attached',
-          color: Colors.green.withOpacity(0.8),
-          onPressed: () => BookingDetailWidgets.attachALinkPopup(
-              isWeb, context, bookingId, bookingStatus),
-        )));
+    if (bookingDetailController.isLinkLoading.value == true) {
+      return BookingButtons().buttonShimmer(context);
+    } else {
+      return Obx(() => Expanded(
+              child: BookingDetailWidgets.actionButton(
+            icon: const Icon(Icons.visibility_outlined,
+                color: ColorConsts.kAcceptButtonColor, size: 20),
+            isWeb: isWeb,
+            fill: bookingDetailController.linkController.value.text == ""
+                ? true
+                : false,
+            title: bookingDetailController.linkController.value.text == ''
+                ? 'Attach Link'
+                : 'Link Attached',
+            color: Colors.green.withOpacity(0.8),
+            onPressed: () => BookingDetailWidgets.attachALinkPopup(
+                isWeb, context, bookingId, bookingStatus),
+          )));
+    }
   }
 
   Widget seeLinkedPhotosButton(context, isWeb) {

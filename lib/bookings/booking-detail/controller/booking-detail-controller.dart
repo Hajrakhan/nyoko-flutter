@@ -39,18 +39,9 @@ class BookingDetailController extends GetxController {
   Rx<TextEditingController> linkController = TextEditingController().obs;
   final formKey = GlobalKey<FormState>();
 
-  Future getDeliverables(bookingId) async {
-    isLinkLoading.value = true;
-    PhotovaultBackend photovaultBackend = PhotovaultBackend();
-
-    folderName = await photovaultBackend.getFolder(bookingId);
-     if (folderName!.externalLink != null) {
-      linkController.value.text = folderName!.externalLink!;
-    }
-    isLinkLoading.value = false;
-  }
-
   reset() {
+    folderName = null;
+    linkController.value.text = "";
     reviewController.text = "";
     isError.value = false;
     error.value = "";
@@ -62,9 +53,18 @@ class BookingDetailController extends GetxController {
     selectedBooking = booking.obs;
     List statuses = ['Delivered', 'Completed', 'Confirmed'];
     if (statuses.contains(bookingStatus)) {
-      try {} catch (e) {}
       getDeliverables(booking.id);
     }
+  }
+
+  getDeliverables(id) async {
+    isLinkLoading.value = true;
+    PhotovaultBackend photovaultBackend = PhotovaultBackend();
+    folderName = await photovaultBackend.getFolder(bookingId);
+    if (folderName!.externalLink != null) {
+      linkController.value.text = folderName!.externalLink!;
+    }
+    isLinkLoading.value = false;
   }
 
   String get bookingStatus => selectedBooking!.value.bookingStatus!.name;
@@ -157,18 +157,12 @@ class BookingDetailController extends GetxController {
       int response =
           await Bookings().updateStatus(selectedBooking!.value.id!, status);
 
-      EasyLoading.dismiss();
-
       if (response == 200) {
-        if (status == 'Confirmed') {
-          getDeliverables(selectedBooking!.value.id);
-        }
         selectedBooking!.value.bookingStatus!.name = status;
         selectedBooking!.refresh();
       }
       return response;
     } catch (e) {
-      EasyLoading.dismiss();
       String errorMessage = parseError(e);
       showSnackBar(errorMessage, false, context);
     } finally {

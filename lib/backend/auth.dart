@@ -1,6 +1,4 @@
 import 'dart:convert';
-import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:go_router/go_router.dart';
 import 'package:http/http.dart';
@@ -10,8 +8,6 @@ import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/auth/models/login.dart';
 import 'package:nyoko/auth/models/signup.dart';
-
-import '../Utils/text_consts/message_texts.dart';
 
 class Auth {
   static final LocalStorage storage = LocalStorage('nyoko');

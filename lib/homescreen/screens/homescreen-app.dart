@@ -87,7 +87,6 @@ class _HomeScreenAppState extends State<HomeScreenApp> {
                     builderDelegate:
                         PagedChildBuilderDelegate<SearchedUserModel>(
                             noItemsFoundIndicatorBuilder: (context) {
-                      pagingController1.refresh();
                       return UserCardLazyLoading.app();
                     }, firstPageProgressIndicatorBuilder: (context) {
                       return UserCardLazyLoading.app();

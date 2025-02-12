@@ -364,7 +364,7 @@ class BookingDetailWidgets {
               top: Radius.circular(20),
             ),
           ),
-          builder: (context) {
+          builder: (context1) {
             return Container(
                 decoration: const BoxDecoration(
                   color: ColorConsts.kCardsColor,
@@ -389,8 +389,9 @@ class BookingDetailWidgets {
                             thickness: 5, color: ColorConsts.other),
                       ),
                     ),
-                    attachALinkWidget(context, bookingId, bookingStatus, isWeb),
-                    AlignmentConstants().bottomPaddingConst(context)
+                    attachALinkWidget(
+                        context, bookingId, bookingStatus, isWeb, context),
+                    AlignmentConstants().bottomPaddingConst(context1)
                   ],
                 ));
           });
@@ -401,12 +402,13 @@ class BookingDetailWidgets {
             return CustomDialog(
                 width: MediaQuery.of(context).size.width * 0.3,
                 widget: attachALinkWidget(
-                    context, bookingId, bookingStatus, isWeb));
+                    contexte, bookingId, bookingStatus, isWeb, context));
           });
     }
   }
 
-  static Widget attachALinkWidget(context, bookingId, bookingStatus, isWeb) {
+  static Widget attachALinkWidget(
+      context, bookingId, bookingStatus, isWeb, screenContext) {
     BookingDetailController bookingDetailController = Get.find();
     if (isWeb) {
       return Form(
@@ -469,16 +471,20 @@ class BookingDetailWidgets {
                                       .linkController.value.text);
                               EasyLoading.dismiss();
                               if (status == 200) {
-                                Navigator.of(context, rootNavigator: true)
-                                    .pop();
+                                bookingDetailController
+                                    .getDeliverables(bookingId);
+
+                                if (bookingStatus == "Confirmed") {
+                                  showSnackBar(SuccessMessage.linkAttached,
+                                      true, context);
+                                } else {
+                                  showSnackBar(SuccessMessage.linkUpdated, true,
+                                      context);
+                                }
+
                                 Future.delayed(const Duration(seconds: 1), () {
-                                  if (bookingStatus == "Confirmed") {
-                                    showSnackBar(SuccessMessage.linkAttached,
-                                        true, context);
-                                  } else {
-                                    showSnackBar(SuccessMessage.linkUpdated,
-                                        true, context);
-                                  }
+                                  Navigator.of(context, rootNavigator: true)
+                                      .pop();
                                 });
                               } else {
                                 Navigator.of(context, rootNavigator: true)
@@ -569,9 +575,12 @@ class BookingDetailWidgets {
                                       .linkController.value.text);
                               EasyLoading.dismiss();
                               if (status == 200) {
+                                bookingDetailController
+                                    .getDeliverables(bookingId);
                                 Navigator.of(
                                   context,
                                 ).pop();
+
                                 Future.delayed(const Duration(seconds: 1), () {
                                   if (bookingStatus == "Confirmed") {
                                     showSnackBar(SuccessMessage.linkAttached,
