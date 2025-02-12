@@ -2,7 +2,7 @@ import 'package:badges/badges.dart' as badges;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/app_routes_list.dart';
+import 'package:nyoko/Utils/routes/app_routes_list.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -107,15 +107,15 @@ class RequestCard {
                         .replaceFirst(':id', encryptedBookingId);
                     if (isHistory) {
                       GoRouter.of(context).go(
-                          '$currentPath/${AppRoutes.photoshootDetailHistoryScreen}/$encryptedBookingId',
-                          extra: {"booking": booking});
+                        '$currentPath/${AppRoutes.photoshootDetailHistoryScreen}/$encryptedBookingId',
+                      );
                     } else {
                       if (currentPath == '/') {
                         currentPath = '/${AppRoutes.dashbaordScreen}';
                       }
                       GoRouter.of(context).go(
-                          '$currentPath/${AppRoutes.photoshootDetailScreen}/$encryptedBookingId',
-                          extra: {"booking": booking});
+                        '$currentPath/${AppRoutes.photoshootDetailScreen}/$encryptedBookingId',
+                      );
                     }
                   },
                   child: Padding(

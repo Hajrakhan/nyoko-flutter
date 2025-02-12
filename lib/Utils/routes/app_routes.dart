@@ -2,8 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/app_routes_list.dart';
+import 'package:nyoko/Utils/routes/app_routes_list.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+import 'package:nyoko/admin/model.dart';
+import 'package:nyoko/admin/screens/aproval-request/approval-request.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings_screen-app.dart';
 import 'package:nyoko/dashboard/screens/dashboard/dashboard.dart';
@@ -51,40 +53,13 @@ GoRouter appRoutes = GoRouter(
       pageBuilder: (context, GoRouterState state) =>
           MaterialPage<void>(key: state.pageKey, child: SplashScreen()),
       routes: [
-        // GoRoute(
-        //     parentNavigatorKey: _rootNavigatorKey,
-        //     path: AppRoutes.loginScreen,
-        //     builder: (_, __) => LoginScreen()),
-        // GoRoute(
-        //     path: AppRoutes.resetPasswordScreen,
-        //     builder: (context, __) => ResetPassScreen(
-        //           code: __.pathParameters['code']!,
-        //         )),
-        // GoRoute(
-        //   path: AppRoutes.otpScreen,
-        //   redirect: (context, state) {
-        //     if (state.extra == null) {
-        //       return '/${AppRoutes.signupScreen}';
-        //     }
-        //     return null;
-        //   },
-        //   builder: (_, state) {
-        //     final Map map = state.extra as Map;
-        //     final String email = map["email"];
-        //     return OtpVerificationScreen(email: email);
-        //   },
-        // ),
-        // GoRoute(
-        //     path: AppRoutes.signupScreen, builder: (_, __) => SignupScreen()),
-        // GoRoute(
-        //     path: AppRoutes.forgotPassword,
-        //     builder: (_, __) => ForgotPasswordScreen()),
-        // GoRoute(
-        //     path: AppRoutes.termsAndConditions,
-        //     builder: (_, __) => TermsAndConditions()),
-        // GoRoute(
-        //     path: AppRoutes.privacyPolicyScreen,
-        //     builder: (_, __) => PrivacyPolicy()),
+        GoRoute(
+            parentNavigatorKey: _rootNavigatorKey,
+            path: AppRoutes.adminHome,
+            builder: (_, __) => AdminApprovalRequestScreen(),
+            routes: [
+              AppRouteList().adminPhotographer(),
+            ]),
         ShellRoute(
           navigatorKey: _shellNavigatorKey,
           pageBuilder: (context, state, child) {

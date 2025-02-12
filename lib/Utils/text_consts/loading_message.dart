@@ -13,7 +13,9 @@ class LoadingMessage {
   static String alreadyAMember = 'Already a member? ';
   static String termsAndConditions = "Terms and Conditions";
   static String privacyPolicy = 'Privacy Policy';
+  static String updating = 'Updating...';
 
   static String loading = 'Loading...';
   static String updatingEmail = 'Changing email';
+  static String changingPassword = 'Changing password...';
 }

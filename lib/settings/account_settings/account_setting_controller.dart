@@ -7,11 +7,12 @@ import 'package:go_router/go_router.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/parse_error.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/Utils/text_consts/loading_message.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/settings/account_settings/blocked_model.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/user.dart';
-import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
 import 'package:nyoko/settings/setting-controller.dart';
@@ -74,7 +75,7 @@ class AccountController extends GetxController {
           repatEmailController.text = repatEmailController.text.trim();
           if (!RegExp(r'^[\w-]+(\.[\w-]+)*@[\w-]+(\.[\w-]+)+$')
               .hasMatch(newEmailController.text)) {
-            throw Exception(MessageText.invalidEmail);
+            throw Exception(ValidationErrors.invalidEmail);
           } else {
             UpdateEmailModel updateEmailModel = UpdateEmailModel(
                 newEmail: newEmailController.text,
@@ -84,16 +85,16 @@ class AccountController extends GetxController {
             EasyLoading.dismiss();
             if (value == "success") {
               isError.value = false;
-              error.value = MessageText.emailUpdatedSuccessfully;
+              error.value = SuccessMessage.emailUpdatedSuccessfully;
               await Future.delayed(const Duration(seconds: 3));
               error.value = "";
             }
           }
         } else {
-          throw Exception(MessageText.emailDoNotMatch);
+          throw Exception(ValidationErrors.emailDoNotMatch);
         }
       } else {
-        throw Exception(MessageText.pleaseFillAllFields);
+        throw Exception(ValidationErrors.pleaseFillAllFields);
       }
     } catch (e) {
       String errorMessage = parseError(e);
@@ -112,28 +113,28 @@ class AccountController extends GetxController {
       if (newPasswordController.text.isNotEmpty &&
           confirmPasswordController.text.isNotEmpty) {
         if (newPasswordController.text != confirmPasswordController.text) {
-          throw Exception('Passwords do not match');
+          throw Exception(ValidationErrors.passwordsDoNotMatch);
         } else if (newPasswordController.text.length < 8) {
-          throw Exception('Password must be at least 8 characters');
+          throw Exception(ValidationErrors.passwordmustbe8Chars);
         } else {
           UpdatePasswordModel updatePasswordModel = UpdatePasswordModel(
               currentPassword: passwordController.text,
               newPassword: newPasswordController.text,
               reNewPassword: confirmPasswordController.text);
 
-          EasyLoading.show(status: 'Changing password...');
+          EasyLoading.show(status: LoadingMessage.changingPassword);
           String value = await Profile.setPassword(updatePasswordModel);
           EasyLoading.dismiss();
 
           if (value == "success") {
             isError.value = false;
-            error.value = 'Password updated successfully';
+            error.value = SuccessMessage.passwordUpdated;
             await Future.delayed(const Duration(seconds: 3));
             error.value = "";
           }
         }
       } else {
-        throw Exception('Please fill all the fields');
+        throw Exception(ValidationErrors.pleaseFillAllFields);
       }
     } catch (e) {
       EasyLoading.dismiss();
@@ -151,17 +152,17 @@ class AccountController extends GetxController {
     //validate the form
     if (usernameController.text.isEmpty) {
       isError.value = true;
-      error.value = 'Please add your username';
+      error.value = ValidationErrors.emptyUsername;
     } else if (passwordController.text.isEmpty) {
       isError.value = true;
-      error.value = 'Please add your password';
+      error.value = ValidationErrors.emptyPassword;
     } else if (!usernameRegex.hasMatch(usernameController.text)) {
-      error.value = 'Please enter a valid username';
+      error.value = ValidationErrors.invalidUsername;
       isError.value = true;
     } else {
       FocusScope.of(context).unfocus();
 
-      EasyLoading.show(status: 'Loading...');
+      EasyLoading.show(status: LoadingMessage.loading);
       LocalStorage storage;
       Profile.updateUsername(
         usernameController.text,
@@ -172,7 +173,7 @@ class AccountController extends GetxController {
           storage = LocalStorage('nyoko');
           storage.setItem('username', usernameController.text);
           isError.value = false;
-          error.value = 'Username updated successfully';
+          error.value = SuccessMessage.usernameUpdated;
           await Future.delayed(const Duration(seconds: 3));
           error.value = "";
         } else {
@@ -255,7 +256,7 @@ class AccountController extends GetxController {
       } else {
         EasyLoading.dismiss();
 
-        error.value = "Failed to unblock user. Try again later";
+        error.value = SystemErrorMessages.failedToUnblockUser;
       }
     });
   }

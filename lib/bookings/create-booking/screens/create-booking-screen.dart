@@ -13,8 +13,8 @@ import 'package:nyoko/homescreen/photogrpaher.dart/profile/widgets/loading-app.d
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/bookings/create-booking/widgets/select-location-screen.dart';
 
-import 'package:nyoko/Utils/web-functions.dart'
-    if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
+import 'package:nyoko/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:shimmer/shimmer.dart';
@@ -96,12 +96,15 @@ class _CreateBookingScreenState extends State<CreateBookingScreen> {
                         : Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              CreateReusedWidget.header(
-                                  isWeb: true,
-                                  profilePhoto: photographerController
-                                      .photographerProfile.value.profilePhoto,
-                                  name:
-                                      '${photographerController.photographerProfile.value.firstName ?? ''} ${photographerController.photographerProfile.value.lastName ?? ''}'),
+                              SizedBox(
+                                width: MediaQuery.of(context).size.width * 0.5,
+                                child: CreateReusedWidget.header(
+                                    isWeb: true,
+                                    profilePhoto: photographerController
+                                        .photographerProfile.value.profilePhoto,
+                                    name:
+                                        '${photographerController.photographerProfile.value.firstName ?? ''} ${photographerController.photographerProfile.value.lastName ?? ''}'),
+                              ),
                               CreateWebReusedWidget.ratingAndPriceWeb(
                                   price:
                                       '${photographerController.photographerProfile.value.bookingItems!.first.price!.split(" ").first} ${photographerController.photographerProfile.value!.minPrice!}',

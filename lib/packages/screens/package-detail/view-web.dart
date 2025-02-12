@@ -6,6 +6,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/admin-app-bar.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -15,14 +16,13 @@ import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
+import 'package:nyoko/Utils/widgets/show-images.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/bookings/create-booking/screens/create-booking-widgets.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/rating-widget.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
-import 'package:nyoko/packages/screens/portfolio-view-screen.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:shimmer/shimmer.dart';
@@ -45,7 +45,12 @@ class PackageDetailWeb extends StatelessWidget {
     final double imageHeight = size.height * 0.28;
 
     return Scaffold(
-        appBar: MyAppBar(),
+        appBar: Get.find<AuthController>().isAdmin == true
+            ? AdminMyAppBar(
+                isWeb: true,
+                title: "",
+              )
+            : MyAppBar() as PreferredSizeWidget,
         body: FutureBuilder(
             future: packagesController.getPackageById(packageId),
             builder: (context1, snapshot) {
@@ -206,39 +211,52 @@ class PackageDetailWeb extends StatelessWidget {
                                                     ),
                                                     Row(
                                                       children: [
-                                                        ClipRRect(
-                                                          borderRadius:
-                                                              BorderRadius.circular(
-                                                                  AlignmentConstants
-                                                                      .borderRadius),
-                                                          child:
-                                                              CachedNetworkImage(
-                                                            fit: BoxFit.cover,
-                                                            imageUrl: packagesController
-                                                                .selectedPackage
-                                                                .value
-                                                                .bookingItem!
-                                                                .coverImage!,
-                                                            height: itemHeight,
-                                                            width: width1,
-                                                            placeholder:
-                                                                (context,
-                                                                        url) =>
-                                                                    Center(
-                                                              child: Shimmer
-                                                                  .fromColors(
-                                                                baseColor:
-                                                                    Colors
-                                                                        .black,
-                                                                highlightColor:
-                                                                    Colors.grey,
-                                                                child: SizedBox(
-                                                                  height:
-                                                                      itemHeight,
+                                                        GestureDetector(
+                                                          onTap: () {
+                                                            showImages(
+                                                                context,
+                                                                0,
+                                                                packagesController
+                                                                    .getAllImages);
+                                                          },
+                                                          child: ClipRRect(
+                                                            borderRadius:
+                                                                BorderRadius.circular(
+                                                                    AlignmentConstants
+                                                                        .borderRadius),
+                                                            child:
+                                                                CachedNetworkImage(
+                                                              fit: BoxFit.cover,
+                                                              imageUrl: packagesController
+                                                                  .selectedPackage
+                                                                  .value
+                                                                  .bookingItem!
+                                                                  .coverImage!,
+                                                              height:
+                                                                  itemHeight,
+                                                              width: width1,
+                                                              placeholder:
+                                                                  (context,
+                                                                          url) =>
+                                                                      Center(
+                                                                child: Shimmer
+                                                                    .fromColors(
+                                                                  baseColor:
+                                                                      Colors
+                                                                          .black,
+                                                                  highlightColor:
+                                                                      Colors
+                                                                          .grey,
                                                                   child:
-                                                                      const Icon(
-                                                                    Icons.image,
-                                                                    size: 50,
+                                                                      SizedBox(
+                                                                    height:
+                                                                        itemHeight,
+                                                                    child:
+                                                                        const Icon(
+                                                                      Icons
+                                                                          .image,
+                                                                      size: 50,
+                                                                    ),
                                                                   ),
                                                                 ),
                                                               ),
@@ -266,32 +284,27 @@ class PackageDetailWeb extends StatelessWidget {
                                                               childAspectRatio:
                                                                   1.23,
                                                             ),
-                                                            itemCount: packagesController
-                                                                        .selectedPackage
-                                                                        .value
-                                                                        .bookingItem!
-                                                                        .portfolioImages!
-                                                                        .length >
+                                                            itemCount: (packagesController
+                                                                            .getAllImages
+                                                                            .length -
+                                                                        1) >
                                                                     4
                                                                 ? 4
                                                                 : packagesController
-                                                                    .selectedPackage
-                                                                    .value
-                                                                    .bookingItem!
-                                                                    .portfolioImages!
-                                                                    .length,
+                                                                        .getAllImages
+                                                                        .length -
+                                                                    1,
                                                             itemBuilder:
                                                                 (context,
                                                                     index1) {
                                                               final isLastImage = index1 ==
                                                                       3 &&
                                                                   packagesController
-                                                                          .selectedPackage
-                                                                          .value
-                                                                          .bookingItem!
-                                                                          .portfolioImages!
+                                                                          .getAllImages
                                                                           .length >
                                                                       4;
+                                                              int actualIndex =
+                                                                  index1 + 1;
 
                                                               return SizedBox(
                                                                 height:
@@ -309,18 +322,16 @@ class PackageDetailWeb extends StatelessWidget {
                                                                             () {
                                                                           showImages(
                                                                               context,
-                                                                              index1);
+                                                                              actualIndex,
+                                                                              packagesController.getAllImages);
                                                                         },
                                                                         child:
                                                                             CachedNetworkImage(
                                                                           fit: BoxFit
                                                                               .cover,
                                                                           imageUrl: packagesController
-                                                                              .selectedPackage
-                                                                              .value
-                                                                              .bookingItem!
-                                                                              .portfolioImages![index1]
-                                                                              .file,
+                                                                              .getAllImages[actualIndex]
+                                                                              .file!,
                                                                           height:
                                                                               imageHeight,
                                                                           width:
@@ -486,69 +497,66 @@ class PackageDetailWeb extends StatelessWidget {
                                                                       .bookingItem!
                                                                       .photographerId!
                                                                       .id))
-                                                                Column(
-                                                                  children: [
-                                                                    const Divider(
-                                                                      color: ColorConsts
-                                                                          .kCardsColor,
-                                                                      thickness:
-                                                                          1,
-                                                                    ),
-                                                                    Row(
-                                                                      mainAxisAlignment:
-                                                                          MainAxisAlignment
-                                                                              .center,
-                                                                      children: [
-                                                                        Container(
-                                                                          padding: const EdgeInsets
-                                                                              .only(
-                                                                              bottom: 20,
-                                                                              top: 20),
-                                                                          width:
-                                                                              MediaQuery.of(context).size.width * 0.18,
-                                                                          child:
-                                                                              WebbuttonCustom(
-                                                                            title:
-                                                                                'Request a Booking',
-                                                                            context:
-                                                                                context,
-                                                                            onPressed:
-                                                                                () {
-                                                                              // FirebaseAnalytics.instance.logEvent(
-                                                                              //     name: 'RequestBooking',
-                                                                              //     parameters: {'photographerId': snapshot.id ?? 0});
+                                                                if (!Get.find<
+                                                                        AuthController>()
+                                                                    .isAdmin)
+                                                                  Column(
+                                                                    children: [
+                                                                      const Divider(
+                                                                        color: ColorConsts
+                                                                            .kCardsColor,
+                                                                        thickness:
+                                                                            1,
+                                                                      ),
+                                                                      Row(
+                                                                        mainAxisAlignment:
+                                                                            MainAxisAlignment.center,
+                                                                        children: [
+                                                                          Container(
+                                                                            padding:
+                                                                                const EdgeInsets.only(bottom: 20, top: 20),
+                                                                            width:
+                                                                                MediaQuery.of(context).size.width * 0.18,
+                                                                            child:
+                                                                                WebbuttonCustom(
+                                                                              title: 'Request a Booking',
+                                                                              context: context,
+                                                                              onPressed: () {
+                                                                                // FirebaseAnalytics.instance.logEvent(
+                                                                                //     name: 'RequestBooking',
+                                                                                //     parameters: {'photographerId': snapshot.id ?? 0});
 
-                                                                              var currentPath = GoRouter.of(context).routerDelegate.currentConfiguration.fullPath.replaceFirst(':photographerId', encodeBookingId(photographerProfile.id.toString()));
-                                                                              currentPath = currentPath.replaceFirst(":packageDetailId", encodeBookingId(packagesController.selectedPackage.value.bookingItem!.id!.toString()));
-                                                                              CreateBookingController createBookingControlelr = Get.put(CreateBookingController());
-                                                                              // createBookingControlelr.selectedPkg!.value = photographerProfile.bookingItems!.where((element) => element.id == packagesController.selectedPackage.value.bookingItem!.id).first;
-                                                                              if (Get.find<AuthController>().isLoggedIn.value) {
-                                                                                FirebaseAnalytics.instance.logEvent(name: 'RequestBooking', parameters: {
-                                                                                  'photographerId': photographerProfile.id ?? 0
-                                                                                });
-                                                                                Get.delete<CreateBookingController>();
+                                                                                var currentPath = GoRouter.of(context).routerDelegate.currentConfiguration.fullPath.replaceFirst(':photographerId', encodeBookingId(photographerProfile.id.toString()));
+                                                                                currentPath = currentPath.replaceFirst(":packageDetailId", encodeBookingId(packagesController.selectedPackage.value.bookingItem!.id!.toString()));
                                                                                 CreateBookingController createBookingControlelr = Get.put(CreateBookingController());
-                                                                                createBookingControlelr.reset();
+                                                                                // createBookingControlelr.selectedPkg!.value = photographerProfile.bookingItems!.where((element) => element.id == packagesController.selectedPackage.value.bookingItem!.id).first;
+                                                                                if (Get.find<AuthController>().isLoggedIn.value) {
+                                                                                  FirebaseAnalytics.instance.logEvent(name: 'RequestBooking', parameters: {
+                                                                                    'photographerId': photographerProfile.id ?? 0
+                                                                                  });
+                                                                                  Get.delete<CreateBookingController>();
+                                                                                  CreateBookingController createBookingControlelr = Get.put(CreateBookingController());
+                                                                                  createBookingControlelr.reset();
 
-                                                                                GoRouter.of(context).go(
-                                                                                  '$currentPath/${AppRoutes.createBooking}',
-                                                                                );
-                                                                              } else {
-                                                                                Get.find<AuthController>().redirectAfterLogin = currentPath;
+                                                                                  GoRouter.of(context).go(
+                                                                                    '$currentPath/${AppRoutes.createBooking}',
+                                                                                  );
+                                                                                } else {
+                                                                                  Get.find<AuthController>().redirectAfterLogin = currentPath;
 
-                                                                                Get.find<AuthController>().Uid = photographerProfile.id;
+                                                                                  Get.find<AuthController>().Uid = photographerProfile.id;
 
-                                                                                GoRouter.of(context).go(
-                                                                                  '$currentPath/${AppRoutes.createBooking}',
-                                                                                );
-                                                                              }
-                                                                            },
+                                                                                  GoRouter.of(context).go(
+                                                                                    '$currentPath/${AppRoutes.createBooking}',
+                                                                                  );
+                                                                                }
+                                                                              },
+                                                                            ),
                                                                           ),
-                                                                        ),
-                                                                      ],
-                                                                    ),
-                                                                  ],
-                                                                )
+                                                                        ],
+                                                                      ),
+                                                                    ],
+                                                                  )
                                                             ],
                                                           ),
                                                         )
@@ -570,6 +578,10 @@ class PackageDetailWeb extends StatelessWidget {
       double imageWidth, double width1, context, imageheight) {
     return SingleChildScrollView(
       child: Container(
+        padding: EdgeInsets.only(
+            top: 30,
+            left: AlignmentConstants.getHorizontalPaddingWeb(context),
+            right: AlignmentConstants.getHorizontalPaddingWeb(context)),
         child: Column(
           children: [
             Row(

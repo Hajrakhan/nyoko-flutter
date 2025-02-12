@@ -6,6 +6,8 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/becomeaph/become-photo-controller.dart';
 import 'package:nyoko/becomeaph/widgets/become-photo-widgets.dart';
 import 'package:nyoko/becomeaph/widgets/Update-profile.dart';
@@ -212,7 +214,7 @@ class _BecomePhotographerScreenState
                                     }
                                   } else {
                                     becomePhotographerController.error.value =
-                                        "Please finish all required steps in the checklist to proceed";
+                                        ValidationErrors.completeAllSteps;
                                     becomePhotographerController.isError.value =
                                         true;
                                   }
@@ -316,7 +318,7 @@ class _BecomePhotographerScreenState
                               } else {
                                 becomePhotographerController.profileController
                                         .portfolioController.error.value =
-                                    "Please upload at least 10 photos to your portfolio and try again";
+                                    ValidationErrors.portfolioImagesCheck;
                                 becomePhotographerController.profileController
                                     .portfolioController.isError.value = true;
                               }
@@ -379,7 +381,7 @@ class _BecomePhotographerScreenState
                                           .profile.value.idCard !=
                                       null) {
                                 EasyLoading.showSuccess(
-                                    "ID Card has been uploaded successfully");
+                                    SuccessMessage.idCardUploaded);
                                 Navigator.of(context).pop();
                               } else {
                                 becomePhotographerController

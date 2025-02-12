@@ -24,8 +24,7 @@ class PackagePortfolioMobile extends StatelessWidget {
             gridDelegate: const SliverSimpleGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2, // Number of columns
             ),
-            itemCount: packagesController
-                .selectedPackage.value.bookingItem!.portfolioImages!.length,
+            itemCount: packagesController.getAllImages.length,
             mainAxisSpacing: 10, // Vertical spacing
             crossAxisSpacing: 10, // Horizontal spacing
             itemBuilder: (context, index) {
@@ -40,8 +39,7 @@ class PackagePortfolioMobile extends StatelessWidget {
                   borderRadius:
                       BorderRadius.circular(AlignmentConstants.borderRadius),
                   child: Image.network(
-                    packagesController.selectedPackage.value.bookingItem!
-                        .portfolioImages![index].file,
+                    packagesController.getAllImages[index].file!,
                     fit: BoxFit.contain, // Maintain original dimensions
                   ),
                 ),
@@ -61,7 +59,6 @@ class PackagePortfolioImageView extends StatelessWidget {
   Widget build(BuildContext context) {
     PageController pageController = PageController(initialPage: currentIndex!);
 
-    print("currentIndex is $currentIndex");
     PackagesController packagesController = Get.find();
     return Scaffold(
       appBar: AppBar(),
@@ -74,20 +71,14 @@ class PackagePortfolioImageView extends StatelessWidget {
               height: MediaQuery.of(context).size.height * 0.7,
               child: PageView.builder(
                 controller: pageController,
-                itemCount: packagesController
-                    .selectedPackage.value.bookingItem!.portfolioImages!.length,
+                itemCount: packagesController.getAllImages.length,
                 onPageChanged: (index) {
-                  print('index is $index');
                   currentIndex = index;
                 },
                 itemBuilder: (context, index) {
                   return PhotoView(
-                    imageProvider: CachedNetworkImageProvider(packagesController
-                        .selectedPackage
-                        .value
-                        .bookingItem!
-                        .portfolioImages![index]
-                        .file),
+                    imageProvider: CachedNetworkImageProvider(
+                        packagesController.getAllImages[index].file!),
                     minScale: PhotoViewComputedScale.contained * 0.9,
                     maxScale: PhotoViewComputedScale.covered * 2,
                     enableRotation: true,
@@ -101,7 +92,7 @@ class PackagePortfolioImageView extends StatelessWidget {
               ),
               child: SmoothPageIndicator(
                   controller: pageController,
-                  count: packagesController.getAllImages().length,
+                  count: packagesController.getAllImages.length,
                   axisDirection: Axis.horizontal,
                   effect: const ScrollingDotsEffect(
                     activeDotColor: ColorConsts.kHeadingsAndLogosColor,

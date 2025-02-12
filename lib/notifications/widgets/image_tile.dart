@@ -10,8 +10,9 @@ import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
 import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/notifications/widgets/pdf_view_screen.dart';
 
-import 'package:nyoko/Utils/web-functions.dart'
-    if (dart.library.io) 'package:nyoko/Utils/random.dart' as functions;
+import 'package:nyoko/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart'
+    as functions;
 
 class ImageTile extends StatelessWidget {
   final bool isMe;

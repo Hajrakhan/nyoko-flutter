@@ -19,6 +19,8 @@ import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/becomeaph/become-photo-controller.dart';
 import 'package:nyoko/becomeaph/widgets/add-idcard.dart';
@@ -27,6 +29,7 @@ import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
+import 'package:nyoko/settings/profile/tabs/portfolio-tab.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/settings/profile/widgets/portfolio_element.dart';
 import 'package:nyoko/settings/profile/widgets/portfolio_upload_btton.dart';
@@ -316,7 +319,7 @@ class _BecomePhotographerScreenState
                         }
                       } else {
                         profileController.error.value =
-                            "Please finish all required steps in the checklist to proceed";
+                            ValidationErrors.completeAllSteps;
                         profileController.isError.value = true;
                       }
                     },
@@ -640,7 +643,7 @@ class _BecomePhotographerScreenState
                                     profileController.error.value = "";
 
                                     EasyLoading.showSuccess(
-                                        "Your profile has been updated successfully");
+                                        SuccessMessage.profileUpdated);
                                     await Future.delayed(
                                         const Duration(seconds: 3));
                                     EasyLoading.dismiss();
@@ -794,108 +797,14 @@ class _BecomePhotographerScreenState
                             }
                             return GestureDetector(
                               onTap: () {
-                                showDialog(
-                                    barrierColor: Colors.black.withOpacity(0.6),
-                                    context: context,
-                                    builder: (context) {
-                                      int? currentIndex = profileController
-                                          .portfolioController.portfolio
-                                          .indexWhere((element) =>
-                                              element.id ==
-                                              profileController
-                                                  .portfolioController
-                                                  .portfolio[index - 1]
-                                                  .id);
-
-                                      return StatefulBuilder(
-                                          builder: (context, setState) {
-                                        return Stack(
-                                          children: [
-                                            BackdropFilter(
-                                              filter: ImageFilter.blur(
-                                                  sigmaX: 5.0, sigmaY: 5.0),
-                                              child: AlertDialog(
-                                                insetPadding:
-                                                    const EdgeInsets.only(
-                                                        left: 21,
-                                                        right: 21,
-                                                        bottom: 120,
-                                                        top: 10),
-                                                contentPadding:
-                                                    const EdgeInsets.all(0),
-                                                content: Stack(
-                                                  alignment: Alignment.center,
-                                                  children: [
-                                                    Positioned(
-                                                      child: Container(
-                                                        width: 300,
-                                                        height: 350,
-                                                        color: ColorConsts
-                                                            .kBackgroundColor,
-                                                        child: imageLoader(
-                                                          profileController
-                                                              .portfolioController
-                                                              .portfolio[
-                                                                  currentIndex!]
-                                                              .file,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    Positioned(
-                                                      left: 0,
-                                                      child: IconButton(
-                                                        icon: const Icon(
-                                                          Icons.arrow_back_ios,
-                                                          size: 20,
-                                                          color: ColorConsts
-                                                              .kHeadingsAndLogosColor,
-                                                        ),
-                                                        onPressed: () {
-                                                          setState(() {
-                                                            currentIndex = ((currentIndex! -
-                                                                    1) %
-                                                                profileController
-                                                                    .portfolioController
-                                                                    .portfolio
-                                                                    .length);
-                                                          });
-                                                        },
-                                                      ),
-                                                    ),
-                                                    Positioned(
-                                                      right: 0,
-                                                      child: IconButton(
-                                                        icon: const Icon(
-                                                          Icons
-                                                              .arrow_forward_ios,
-                                                          size: 20,
-                                                          color: ColorConsts
-                                                              .kHeadingsAndLogosColor,
-                                                        ),
-                                                        onPressed: () {
-                                                          setState(() {
-                                                            currentIndex = ((currentIndex! +
-                                                                    1) %
-                                                                profileController
-                                                                    .portfolioController
-                                                                    .portfolio
-                                                                    .length);
-                                                          });
-                                                        },
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        );
-                                      });
-                                    });
+                                Navigator.of(context).push(MaterialPageRoute(
+                                    builder: (context) => PortfolioImageView(
+                                          currentIndex: index - 1,
+                                        )));
                               },
                               child: PortfolioElement(
                                 url: profileController.portfolioController
-                                    .portfolio[index - 1].file,
+                                    .portfolio[index - 1].file!,
                                 thumbnail: profileController.portfolioController
                                         .portfolio[index - 1].thumbnail ??
                                     '',
@@ -1007,7 +916,7 @@ class _BecomePhotographerScreenState
               becomephotographerController
                       .profileController.profile.value.idCard !=
                   null) {
-            EasyLoading.showSuccess("ID Card has been uploaded successfully");
+            EasyLoading.showSuccess(SuccessMessage.idCardUploaded);
             await Future.delayed(Duration(seconds: 2));
             EasyLoading.dismiss();
             if (becomephotographerController

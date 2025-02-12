@@ -27,7 +27,6 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
       children: [
         Padding(
           padding: EdgeInsets.only(
-            top: 5,
             bottom: 5,
             left: AlignmentConstants.getHorizontalPaddingWeb(context),
             right: AlignmentConstants.getHorizontalPaddingWeb(context),

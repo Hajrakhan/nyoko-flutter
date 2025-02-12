@@ -1,7 +1,9 @@
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/app_routes.dart';
+import 'package:nyoko/admin/screens/photographer/photographer-profile-web.dart';
+import 'package:nyoko/admin/screens/photographer/photographer.dart';
+import 'package:nyoko/Utils/routes/app_routes.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/auth/screens/forgot-password/forget_password_screen.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
@@ -41,11 +43,33 @@ import 'package:nyoko/settings/screens/privacypolicy.dart';
 import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
-import '../auth/screens/signup_screen.dart';
+import '../../auth/screens/signup_screen.dart';
 
 class AppRouteList {
-  //AUTH
+  //admin
+  // admin Photographer
+  adminPhotographer() => GoRoute(
+      path: '${AppRoutes.adminPhotoProfile}/:photographerId',
+      builder: (_, __) {
+        int id =
+            int.parse(decodeBookingId(__.pathParameters['photographerId']!));
+        return PhotographerProfileAdmin(id: id);
+      },
+      routes: [AppRouteList().packagesDetailScreen(null)]);
+  adminPackagesDetailScreen(_shellNavigatorKey) => GoRoute(
+          path: '${AppRoutes.packagesDetailScreen}/:packageDetailId',
+          builder: (_, __) {
+            int id = int.parse(
+                decodeBookingId(__.pathParameters['packageDetailId']!));
 
+            return PackageDetailScreen(
+              packageId: id,
+            );
+          },
+          routes: [
+            AppRouteList().packagesPortfolioScreen(_shellNavigatorKey),
+          ]);
+  //AUTH
   loginScreen(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
       path: AppRoutes.loginScreen,
@@ -159,8 +183,6 @@ class AppRouteList {
             packageDetailId = int.parse(
                 decodeBookingId(state.pathParameters['packageDetailId']!));
           }
-          print("knbhgvcfdfvgyhujikokijnbhgvfcdxcfrtgyhujiokijnbhgvhyu");
-          print(packageDetailId);
           return CreateBookingScreen(
             packageDetailId: packageDetailId,
             id: id,
@@ -233,13 +255,9 @@ class AppRouteList {
           builder: (context, state) {
             int bookingId =
                 int.parse(decodeBookingId(state.pathParameters['id']!)!);
-            final bookingModel = state.extra is Map
-                ? (state.extra as Map)["booking"] as BookingModel?
-                : null;
 
             return ViewBookingDetailScreen(
               bookingId: bookingId,
-              bookingModel: bookingModel,
             );
           },
           routes: [
@@ -257,12 +275,9 @@ class AppRouteList {
         Get.delete<BookingDetailController>();
         int bookingId =
             int.parse(decodeBookingId(state.pathParameters['id']!)!);
-        final bookingModel = state.extra is Map
-            ? (state.extra as Map)["booking"] as BookingModel?
-            : null;
+
         return ViewBookingDetailScreen(
           bookingId: bookingId,
-          bookingModel: bookingModel,
         );
       },
       routes: []);
