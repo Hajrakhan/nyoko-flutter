@@ -63,7 +63,9 @@ class LayoutScaffold1 extends StatelessWidget {
                     : location == '/${AppRoutes.inboxPhotographerApp}' ||
                             location == '/${AppRoutes.notificationScreen}'
                         ? 3
-                        : bottombarController.selectedIndex.value;
+                        : location == '/${AppRoutes.settinScreen}'
+                            ? 4
+                            : bottombarController.selectedIndex.value;
     return Scaffold(
         resizeToAvoidBottomInset: false,
         extendBodyBehindAppBar: true,
