@@ -16,7 +16,7 @@ class _HomeScreenState extends State<HomeScreen> {
       if (constraints.maxWidth > 600) {
         return HomeScreenWeb();
       } else {
-        return HomeScreenWeb();
+        return HomeScreenApp();
       }
     });
   }
