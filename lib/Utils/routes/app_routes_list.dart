@@ -1,7 +1,6 @@
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/admin/screens/photographer/photographer-profile-web.dart';
 import 'package:nyoko/admin/screens/photographer/photographer.dart';
 import 'package:nyoko/Utils/routes/app_routes.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
@@ -70,16 +69,16 @@ class AppRouteList {
             AppRouteList().packagesPortfolioScreen(_shellNavigatorKey),
           ]);
   //AUTH
-  loginScreen(_shellNavigatorKey) => GoRoute(
+  loginScreen(_shellNavigatorKey, String path) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
-      path: AppRoutes.loginScreen,
+      path: path,
       pageBuilder: (_, __) => NoTransitionPage(child: LoginScreen()));
-  resetPasswordScreen(_shellNavigatorKey) => GoRoute(
-      path: AppRoutes.resetPasswordScreen,
+  resetPasswordScreen(_shellNavigatorKey, String path) => GoRoute(
+      path: path,
       parentNavigatorKey: _shellNavigatorKey,
       builder: (context, __) => ResetPassScreen());
-  otpScreen(_shellNavigatorKey) => GoRoute(
-        path: AppRoutes.otpScreen,
+  otpScreen(_shellNavigatorKey, String path) => GoRoute(
+        path: path,
         parentNavigatorKey: _shellNavigatorKey,
         redirect: (context, state) {
           if (state.extra == null) {
@@ -93,22 +92,22 @@ class AppRouteList {
           return OtpVerificationScreen(email: email);
         },
       );
-  signupScreen(_shellNavigatorKey) => GoRoute(
+  signupScreen(_shellNavigatorKey, String path) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
-      path: AppRoutes.signupScreen,
+      path: path,
       builder: (_, __) => SignupScreen());
-  forgotPassword(_shellNavigatorKey) => GoRoute(
+  forgotPassword(_shellNavigatorKey, String path) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
-      path: AppRoutes.forgotPassword,
+      path: path,
       builder: (_, __) => ForgotPasswordScreen());
-  termsAndConditions1(_shellNavigatorKey) => GoRoute(
+  termsAndConditions1(_shellNavigatorKey, String path) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
-      path: AppRoutes.termsAndConditions,
+      path: path,
       builder: (_, __) => TermsAndConditions());
 
-  privacyPolicyScreen1(_shellNavigatorKey) => GoRoute(
+  privacyPolicyScreen1(_shellNavigatorKey, String path) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
-      path: AppRoutes.privacyPolicyScreen,
+      path: path,
       builder: (_, __) => PrivacyPolicy());
 
   photographerProfileScreen(_shellNavigatorKey) => GoRoute(

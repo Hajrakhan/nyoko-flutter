@@ -40,6 +40,7 @@ void retryInternetConnection(BuildContext context) async {
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 final _shellNavigatorKey = GlobalKey<NavigatorState>();
+
 GoRouter appRoutes = GoRouter(
   initialLocation: AppRoutes.initialRoute,
   navigatorKey: _rootNavigatorKey,
@@ -52,156 +53,162 @@ GoRouter appRoutes = GoRouter(
       path: AppRoutes.initialRoute,
       pageBuilder: (context, GoRouterState state) =>
           MaterialPage<void>(key: state.pageKey, child: SplashScreen()),
+    ),
+    GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/${AppRoutes.adminHome}',
+        builder: (_, __) => AdminApprovalRequestScreen(),
+        routes: [
+          AppRouteList().adminPhotographer(),
+        ]),
+    ShellRoute(
+      navigatorKey: _shellNavigatorKey,
+      pageBuilder: (context, state, child) {
+        return NoTransitionPage(
+            child: LayoutScaffold1(
+          location: state.uri.toString(),
+          child: child,
+        ));
+      },
       routes: [
         GoRoute(
-            parentNavigatorKey: _rootNavigatorKey,
-            path: AppRoutes.adminHome,
-            builder: (_, __) => AdminApprovalRequestScreen(),
-            routes: [
-              AppRouteList().adminPhotographer(),
-            ]),
-        ShellRoute(
-          navigatorKey: _shellNavigatorKey,
-          pageBuilder: (context, state, child) {
-            return NoTransitionPage(
-                child: LayoutScaffold1(
-              location: state.uri.toString(),
-              child: child,
-            ));
+          path: '/${AppRoutes.homeScreen}',
+          parentNavigatorKey: _shellNavigatorKey,
+          pageBuilder: (BuildContext context, state) {
+            return NoTransitionPage(child: HomeScreen(key: UniqueKey()));
           },
-          routes: [
-            GoRoute(
-              path: AppRoutes.homeScreen,
-              parentNavigatorKey: _shellNavigatorKey,
-              pageBuilder: (BuildContext context, state) {
-                return NoTransitionPage(child: HomeScreen(key: UniqueKey()));
-              },
-              routes: <RouteBase>[
-                AppRouteList().photographerProfileScreen(_shellNavigatorKey)
-              ],
-            ),
-            GoRoute(
-              path: AppRoutes.photoshootsScreen,
-              redirect: (context, state) => redirectToLogin(state),
-              parentNavigatorKey: _shellNavigatorKey,
-              pageBuilder: (context, state) {
-                return NoTransitionPage(child: PhotoshootScreen());
-              },
-              routes: [
-                AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
-                AppRouteList().loginScreen(_shellNavigatorKey),
-              ],
-            ),
-            GoRoute(
-                path: AppRoutes.calenderScreen,
-                parentNavigatorKey: _shellNavigatorKey,
-                pageBuilder: (context, state) {
-                  return const NoTransitionPage(child: CalenderScreen());
-                },
-                routes: [
-                  AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
-                  AppRouteList().sendAMessage(_shellNavigatorKey),
-                ]),
-            GoRoute(
-                path: AppRoutes.inboxPhotographerApp,
-                parentNavigatorKey: _shellNavigatorKey,
-                redirect: (context, state) => redirectToLogin(state),
-                pageBuilder: (context, state) {
-                  return NoTransitionPage(
-                    child: InboxPhotographerApp(),
-                  );
-                },
-                routes: [
-                  AppRouteList().messageDetailScreen(_shellNavigatorKey),
-                  AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
-                  AppRouteList().feedbackScreen(_shellNavigatorKey),
-                ]),
-            GoRoute(
-                parentNavigatorKey: _shellNavigatorKey,
-                redirect: (context, state) => redirectToLogin(state),
-                path: AppRoutes.settinScreen,
-                pageBuilder: (context, state) {
-                  return NoTransitionPage(child: SettingScreen());
-                },
-                routes: [
-                  AppRouteList().profileScreen(_shellNavigatorKey),
-                  GoRoute(
-                      parentNavigatorKey: _shellNavigatorKey,
-                      path: AppRoutes.accountScreen,
-                      // redirect: (context, state) => redirect(context),
-                      builder: (_, __) => const AccountScreen(),
-                      routes: [
-                        AppRouteList().changeCurrency(_shellNavigatorKey),
-                        AppRouteList().deleteAccount(_shellNavigatorKey),
-                        AppRouteList().blockedUsers(_shellNavigatorKey),
-                        AppRouteList().changeUsername(_shellNavigatorKey),
-                        AppRouteList().changeEmail(_shellNavigatorKey),
-                        AppRouteList().changePassword(_shellNavigatorKey),
-                        AppRouteList().revenueScreen(_shellNavigatorKey),
-                        AppRouteList().changeUsername(_shellNavigatorKey),
-                      ]),
-                  AppRouteList().bookmarkedUsers(_shellNavigatorKey),
-                  AppRouteList().becomPhotographer(_shellNavigatorKey),
-                  AppRouteList()
-                      .onBoardAsPhotographerScreen(_shellNavigatorKey),
-                  AppRouteList().packagesScreen(_shellNavigatorKey),
-                  AppRouteList().termsAndConditions(_shellNavigatorKey),
-                  AppRouteList().sendinviteScreen(_shellNavigatorKey),
-                  AppRouteList().privacyPolicyScreen(_shellNavigatorKey),
-                  AppRouteList().termsAndConditions(_shellNavigatorKey),
-                  AppRouteList().changeUsername(_shellNavigatorKey),
-                  AppRouteList().feedbackScreen(_shellNavigatorKey),
-                ]),
-            GoRoute(
-                parentNavigatorKey: _shellNavigatorKey,
-                path: AppRoutes.inboxScreen,
-                redirect: (context, state) => redirectToLogin(state),
-                pageBuilder: (context, state) {
-                  return NoTransitionPage(
-                    child: InboxScreen(),
-                  );
-                },
-                routes: [
-                  AppRouteList().messageDetailScreen(_shellNavigatorKey),
-                  AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
-                ]),
-            GoRoute(
-                parentNavigatorKey: _shellNavigatorKey,
-                redirect: (context, state) => redirectToLogin(state),
-                path: AppRoutes.notificationScreen,
-                pageBuilder: (context, state) {
-                  return NoTransitionPage(child: NotificationsScreen());
-                },
-                routes: [
-                  AppRouteList().messageDetailScreen(_shellNavigatorKey),
-                  AppRouteList().feedbackScreen(_shellNavigatorKey),
-                  AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
-                ]),
-            GoRoute(
-                path: AppRoutes.dashbaordScreen,
-                parentNavigatorKey: _shellNavigatorKey,
-                redirect: (context, state) => redirect(context),
-                pageBuilder: (_, __) =>
-                    const NoTransitionPage(child: DashboardScreen()),
-                routes: [
-                  AppRouteList().profileScreen(_shellNavigatorKey),
-                  AppRouteList().packagesScreen(_shellNavigatorKey),
-                  AppRouteList().leaderBoardScreen(_shellNavigatorKey),
-                  AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
-                  AppRouteList().checklistScreen(_shellNavigatorKey)
-                ]),
-            AppRouteList().loginScreen(_shellNavigatorKey),
-            AppRouteList().resetPasswordScreen(_shellNavigatorKey),
-            AppRouteList().otpScreen(_shellNavigatorKey),
-            AppRouteList().signupScreen(_shellNavigatorKey),
-            AppRouteList().forgotPassword(_shellNavigatorKey),
-            AppRouteList().termsAndConditions1(_shellNavigatorKey),
-            AppRouteList().privacyPolicyScreen1(_shellNavigatorKey)
+          routes: <RouteBase>[
+            AppRouteList().photographerProfileScreen(_shellNavigatorKey)
           ],
         ),
+        GoRoute(
+          path: '/${AppRoutes.photoshootsScreen}',
+          redirect: (context, state) => redirectToLogin(state),
+          parentNavigatorKey: _shellNavigatorKey,
+          pageBuilder: (context, state) {
+            return NoTransitionPage(child: PhotoshootScreen());
+          },
+          routes: [
+            AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
+            AppRouteList().loginScreen(
+              _shellNavigatorKey,
+              AppRoutes.loginScreen,
+            ),
+          ],
+        ),
+        GoRoute(
+            path: '/${AppRoutes.calenderScreen}',
+            parentNavigatorKey: _shellNavigatorKey,
+            pageBuilder: (context, state) {
+              return const NoTransitionPage(child: CalenderScreen());
+            },
+            routes: [
+              AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
+              AppRouteList().sendAMessage(_shellNavigatorKey),
+            ]),
+        GoRoute(
+            path: '/${AppRoutes.inboxPhotographerApp}',
+            parentNavigatorKey: _shellNavigatorKey,
+            redirect: (context, state) => redirectToLogin(state),
+            pageBuilder: (context, state) {
+              return NoTransitionPage(
+                child: InboxPhotographerApp(),
+              );
+            },
+            routes: [
+              AppRouteList().messageDetailScreen(_shellNavigatorKey),
+              AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
+              AppRouteList().feedbackScreen(_shellNavigatorKey),
+            ]),
+        GoRoute(
+            parentNavigatorKey: _shellNavigatorKey,
+            redirect: (context, state) => redirectToLogin(state),
+            path: '/${AppRoutes.settinScreen}',
+            pageBuilder: (context, state) {
+              return NoTransitionPage(child: SettingScreen());
+            },
+            routes: [
+              AppRouteList().profileScreen(_shellNavigatorKey),
+              GoRoute(
+                  parentNavigatorKey: _shellNavigatorKey,
+                  path: AppRoutes.accountScreen,
+                  // redirect: (context, state) => redirect(context),
+                  builder: (_, __) => const AccountScreen(),
+                  routes: [
+                    AppRouteList().changeCurrency(_shellNavigatorKey),
+                    AppRouteList().deleteAccount(_shellNavigatorKey),
+                    AppRouteList().blockedUsers(_shellNavigatorKey),
+                    AppRouteList().changeUsername(_shellNavigatorKey),
+                    AppRouteList().changeEmail(_shellNavigatorKey),
+                    AppRouteList().changePassword(_shellNavigatorKey),
+                    AppRouteList().revenueScreen(_shellNavigatorKey),
+                    AppRouteList().changeUsername(_shellNavigatorKey),
+                  ]),
+              AppRouteList().bookmarkedUsers(_shellNavigatorKey),
+              AppRouteList().becomPhotographer(_shellNavigatorKey),
+              AppRouteList().onBoardAsPhotographerScreen(_shellNavigatorKey),
+              AppRouteList().packagesScreen(_shellNavigatorKey),
+              AppRouteList().termsAndConditions(_shellNavigatorKey),
+              AppRouteList().sendinviteScreen(_shellNavigatorKey),
+              AppRouteList().privacyPolicyScreen(_shellNavigatorKey),
+              AppRouteList().changeUsername(_shellNavigatorKey),
+              AppRouteList().feedbackScreen(_shellNavigatorKey),
+            ]),
+        GoRoute(
+            parentNavigatorKey: _shellNavigatorKey,
+            path: '/${AppRoutes.inboxScreen}',
+            redirect: (context, state) => redirectToLogin(state),
+            pageBuilder: (context, state) {
+              return NoTransitionPage(
+                child: InboxScreen(),
+              );
+            },
+            routes: [
+              AppRouteList().messageDetailScreen(_shellNavigatorKey),
+              AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
+            ]),
+        GoRoute(
+            parentNavigatorKey: _shellNavigatorKey,
+            redirect: (context, state) => redirectToLogin(state),
+            path: '/${AppRoutes.notificationScreen}',
+            pageBuilder: (context, state) {
+              return NoTransitionPage(child: NotificationsScreen());
+            },
+            routes: [
+              AppRouteList().messageDetailScreen(_shellNavigatorKey),
+              AppRouteList().feedbackScreen(_shellNavigatorKey),
+              AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
+            ]),
+        GoRoute(
+            path: '/${AppRoutes.dashbaordScreen}',
+            parentNavigatorKey: _shellNavigatorKey,
+            redirect: (context, state) => redirect(context),
+            pageBuilder: (_, __) =>
+                const NoTransitionPage(child: DashboardScreen()),
+            routes: [
+              AppRouteList().profileScreen(_shellNavigatorKey),
+              AppRouteList().packagesScreen(_shellNavigatorKey),
+              AppRouteList().leaderBoardScreen(_shellNavigatorKey),
+              AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
+              AppRouteList().checklistScreen(_shellNavigatorKey)
+            ]),
+        AppRouteList()
+            .loginScreen(_shellNavigatorKey, '/${AppRoutes.loginScreen}'),
+        AppRouteList().resetPasswordScreen(
+            _shellNavigatorKey, '/${AppRoutes.resetPasswordScreen}'),
+        AppRouteList().otpScreen(_shellNavigatorKey, '/${AppRoutes.otpScreen}'),
+        AppRouteList()
+            .signupScreen(_shellNavigatorKey, '/${AppRoutes.signupScreen}'),
+        AppRouteList()
+            .forgotPassword(_shellNavigatorKey, '/${AppRoutes.forgotPassword}'),
+        AppRouteList().termsAndConditions1(
+            _shellNavigatorKey, '/${AppRoutes.termsAndConditions}'),
+        AppRouteList().privacyPolicyScreen1(
+            _shellNavigatorKey, '/${AppRoutes.privacyPolicyScreen}')
       ],
     ),
   ],
+
   // extraCodec: BookingModelCodec(),
 );
 String? redirectToLogin(GoRouterState state) {
