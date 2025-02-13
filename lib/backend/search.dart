@@ -21,17 +21,9 @@ class SearchData {
       final response = await ApiWrapper.get(url, isauthenticated: isLoggedin);
       if (response.statusCode == 200) {
         final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));
-        final List<int> savedUserIds = [];
-        // List<BookmarkedUserModel> bookmarkedusers =
-        //     await UserData().getBookmarkUser();
-        // for (BookmarkedUserModel user in bookmarkedusers) {
-        //   savedUserIds.add(user.bookmarkedUser!.id!);
-        // }
 
         return data.map((userData) {
           final searchedUser = SearchedUserModel.fromMap(userData);
-          searchedUser.isBookmarked =
-              savedUserIds.contains(searchedUser.photographer?.id);
           return searchedUser;
         }).toList();
       }

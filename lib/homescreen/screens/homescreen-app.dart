@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
@@ -87,7 +88,15 @@ class _HomeScreenAppState extends State<HomeScreenApp> {
                     builderDelegate:
                         PagedChildBuilderDelegate<SearchedUserModel>(
                             noItemsFoundIndicatorBuilder: (context) {
-                      return UserCardLazyLoading.app();
+                      return Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text("No Photographers Found!",
+                              style: AppStyles.bodySemiBold(
+                                color: ColorConsts.kHeadingsAndLogosColor,
+                              )),
+                        ],
+                      );
                     }, firstPageProgressIndicatorBuilder: (context) {
                       return UserCardLazyLoading.app();
                     }, firstPageErrorIndicatorBuilder: (context) {

@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
@@ -70,7 +71,7 @@ class _HomeScreenWebState extends State<HomeScreenWeb> {
         body: Center(
           child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Container(
                   height: MediaQuery.of(context).size.height * 0.12,
@@ -80,6 +81,7 @@ class _HomeScreenWebState extends State<HomeScreenWeb> {
                     isWeb: true,
                   ),
                 ),
+
                 photographerTab(context),
                 // Obx(() => controller.catagories.isEmpty
                 //     ? loading()
@@ -142,62 +144,76 @@ class _HomeScreenWebState extends State<HomeScreenWeb> {
             )));
   }
 
-  Widget photographerTab(context) => Obx(() => Container(
-        width: MediaQuery.of(context).size.width,
-        height: MediaQuery.of(context).size.height * 0.75,
-        child: RawScrollbar(
-          thumbColor: ColorConsts.kCardsColor,
-          radius: const Radius.circular(20),
-          thumbVisibility: true,
-          controller: yourScrollController,
-          thickness: 10,
-          trackVisibility: true,
-          child: PagedGridView<int, SearchedUserModel>(
-              pagingController: pagingController1.value,
-              scrollController: yourScrollController,
-              padding: const EdgeInsets.symmetric(
-                vertical: 10.0,
-                horizontal: 60,
-              ),
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: MediaQuery.of(context).size.width > 900
-                    ? 3
-                    : 2, // Adjust the number of items per row
-                mainAxisSpacing: 30.0,
-                crossAxisSpacing: 30.0,
-                childAspectRatio: 447 / 337, // Adjust to control the card size
-              ),
-              builderDelegate: PagedChildBuilderDelegate<SearchedUserModel>(
-                  noItemsFoundIndicatorBuilder: (context) {
-                return UserCardLazyLoading.web(context);
-              }, firstPageProgressIndicatorBuilder: (context) {
-                return UserCardLazyLoading.web(context);
-              }, firstPageErrorIndicatorBuilder: (context) {
-                return UserCardLazyLoading.web(context);
-              }, itemBuilder: (context, searched, index) {
-                return GestureDetector(
-                    onTap: () {
-                      GoRouter.of(context).go(
-                          '/${AppRoutes.homeScreen}/photographer-Profile/${encodeBookingId(searched.photographer!.id.toString())}',
-                          extra: {"fromChat": false});
-                    },
-                    child: PhotographerCardWeb(
-                      onBookmark: () async {
-                        if (Get.find<AuthController>().isLoggedIn.value) {
-                          bool? isBookmarked = await controller.bookmarkUser(
-                              pagingController1
-                                  .value.itemList![index].photographer!.id);
-                          if (isBookmarked == true) {
-                            searched.isBookmarked = !searched.isBookmarked!;
-                            pagingController1.refresh();
-                          }
-                        } else {
-                          GoRouter.of(context).go('/${AppRoutes.loginScreen}');
-                        }
+  Widget photographerTab(context) => Obx(() => Expanded(
+        child: Container(
+          width: MediaQuery.of(context).size.width,
+          child: RawScrollbar(
+            thumbColor: ColorConsts.kCardsColor,
+            radius: const Radius.circular(20),
+            thumbVisibility: true,
+            controller: yourScrollController,
+            thickness: 10,
+            trackVisibility: true,
+            child: PagedGridView<int, SearchedUserModel>(
+                pagingController: pagingController1.value,
+                scrollController: yourScrollController,
+                padding: const EdgeInsets.symmetric(
+                  vertical: 10.0,
+                  horizontal: 60,
+                ),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: MediaQuery.of(context).size.width > 900
+                      ? 3
+                      : 2, // Adjust the number of items per row
+                  mainAxisSpacing: 30.0,
+                  crossAxisSpacing: 30.0,
+                  childAspectRatio:
+                      447 / 337, // Adjust to control the card size
+                ),
+                builderDelegate: PagedChildBuilderDelegate<SearchedUserModel>(
+                    noItemsFoundIndicatorBuilder: (context) {
+                  return SizedBox(
+                    width: MediaQuery.of(context).size.width,
+                    child: Container(
+                      alignment: Alignment.center,
+                      child: Text(
+                        "No Photographers Found!",
+                        style: AppStyles.bodySemiBold(
+                          color: ColorConsts.kHeadingsAndLogosColor,
+                        ),
+                      ),
+                    ),
+                  );
+                }, firstPageProgressIndicatorBuilder: (context) {
+                  return UserCardLazyLoading.web(context);
+                }, firstPageErrorIndicatorBuilder: (context) {
+                  return UserCardLazyLoading.web(context);
+                }, itemBuilder: (context, searched, index) {
+                  return GestureDetector(
+                      onTap: () {
+                        GoRouter.of(context).go(
+                            '/${AppRoutes.homeScreen}/photographer-Profile/${encodeBookingId(searched.photographer!.id.toString())}',
+                            extra: {"fromChat": false});
                       },
-                      user: pagingController1.value.itemList![index],
-                    ));
-              })),
+                      child: PhotographerCardWeb(
+                        onBookmark: () async {
+                          if (Get.find<AuthController>().isLoggedIn.value) {
+                            bool? isBookmarked = await controller.bookmarkUser(
+                                pagingController1
+                                    .value.itemList![index].photographer!.id);
+                            if (isBookmarked == true) {
+                              searched.isBookmarked = !searched.isBookmarked!;
+                              pagingController1.refresh();
+                            }
+                          } else {
+                            GoRouter.of(context)
+                                .go('/${AppRoutes.loginScreen}');
+                          }
+                        },
+                        user: pagingController1.value.itemList![index],
+                      ));
+                })),
+          ),
         ),
       ));
 }
