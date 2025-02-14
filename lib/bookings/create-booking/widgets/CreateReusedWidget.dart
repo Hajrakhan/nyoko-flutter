@@ -37,37 +37,40 @@ class CreateReusedWidget {
             const SizedBox(
               width: 10,
             ),
-            createBookingController.selectedPkg!.value.name != null
-                ? RichText(
-                    text: TextSpan(
-                      text: createBookingController.selectedPkg!.value.name !=
-                              null
-                          ? '${createBookingController.selectedPkg!.value!.name} '
-                          : "",
-                      style: AppStyles.mediumSemiBoldBody(),
-                      children: [
-                        TextSpan(
-                            text: 'Photoshoot with ',
-                            style: AppStyles.mediumBody()),
-                        const TextSpan(
-                          text: '\n',
-                        ),
-                        TextSpan(
-                            text: name?.capitalize,
-                            style: AppStyles.mediumSemiBoldBody()),
-                      ],
+            Flexible(
+              child: createBookingController.selectedPkg!.value.name != null
+                  ? RichText(
+                      text: TextSpan(
+                        text: createBookingController.selectedPkg!.value.name !=
+                                null
+                            ? '${createBookingController.selectedPkg!.value!.name} '
+                            : "",
+                        style: AppStyles.mediumSemiBoldBody(),
+                        children: [
+                          TextSpan(
+                              text: 'Photoshoot with ',
+                              style: AppStyles.mediumBody()),
+                          const TextSpan(
+                            text: '\n',
+                          ),
+                          TextSpan(
+                              text: name?.capitalize,
+                              style: AppStyles.mediumSemiBoldBody()),
+                        ],
+                      ),
+                    )
+                  : RichText(
+                      text: TextSpan(
+                        text: 'Select a Photoshoot with ',
+                        style: AppStyles.mediumBody(),
+                        children: [
+                          TextSpan(
+                              text: name,
+                              style: AppStyles.mediumSemiBoldBody()),
+                        ],
+                      ),
                     ),
-                  )
-                : RichText(
-                    text: TextSpan(
-                      text: 'Select a Photoshoot with ',
-                      style: AppStyles.mediumBody(),
-                      children: [
-                        TextSpan(
-                            text: name, style: AppStyles.mediumSemiBoldBody()),
-                      ],
-                    ),
-                  ),
+            ),
           ],
         )));
   }

@@ -6,15 +6,13 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/functions/parse_error.dart';
-import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/text_consts/loading_message.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
-import 'package:nyoko/auth/screens/otp_verification_screen.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/auth/models/signup.dart';
-import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 
 class SignupController extends GetxController {
   //SIGN UP
@@ -69,7 +67,7 @@ class SignupController extends GetxController {
         //   'name': nameController.value.text,
         // });
         isError.value = true;
-        error.value = MessageText.emailAlreadyExist;
+        error.value = ValidationErrors.emailAlreadyExist;
         return;
       } else {
         Auth.usernameCheck(usernameController.value.text).then((value) {
@@ -79,7 +77,7 @@ class SignupController extends GetxController {
               'username': usernameController.value.text,
             });
             isError.value = true;
-            error.value = MessageText.usernameAlreadyExist;
+            error.value = ValidationErrors.usernameAlreadyExist;
             return;
           } else {
             SignupModel signupModel = SignupModel(
@@ -110,7 +108,7 @@ class SignupController extends GetxController {
                   if (value.statusCode == 500)
                     {
                       isError.value = true,
-                      error.value = MessageText.unableToSignIn,
+                      error.value = SystemErrorMessages.unableToSignIn,
                       EasyLoading.dismiss(),
                     },
                   EasyLoading.dismiss(),
@@ -127,7 +125,7 @@ class SignupController extends GetxController {
 
       if (otpController.value.text.isEmpty) {
         isError.value = true;
-        error.value = MessageText.emptyOtp;
+        error.value = ValidationErrors.emptyOtp;
         return;
       }
 
@@ -151,7 +149,7 @@ class SignupController extends GetxController {
       isError.value = true;
       String erro1r = parseError(e);
       if (erro1r == "Invalid OTP") {
-        error.value = "Verification failed. Please enter a valid code.";
+        error.value = SystemErrorMessages.invalidVerificationCode;
       } else {
         error.value = erro1r;
       }
@@ -165,7 +163,7 @@ class SignupController extends GetxController {
           if (value.statusCode == 200)
             {
               if (!fromSignup)
-                {isError.value = false, error.value = MessageText.otpSent},
+                {isError.value = false, error.value = SuccessMessage.otpSent},
               Future.delayed(const Duration(seconds: 2), () {
                 error.value = "";
                 isError.value = false;

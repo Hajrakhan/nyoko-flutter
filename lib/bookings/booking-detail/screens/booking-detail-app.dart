@@ -68,7 +68,7 @@ class BookingDetailApp extends StatelessWidget {
                                       context: context, isWeb: false),
                                   BookingDetailWidgets.reviewWidget()!,
                                   Padding(
-                                    padding: const EdgeInsets.only(bottom: 40),
+                                    padding: const EdgeInsets.only(bottom: 60),
                                     child: Dispute(
                                       isWeb: false,
                                     ),
@@ -139,7 +139,7 @@ class BookingDetailApp extends StatelessWidget {
                         .replaceFirst(
                             ':id', encodeBookingId(bookingId.toString()));
                     GoRouter.of(context)
-                        .push('$currentPath/${AppRoutes.bookingsHistory}');
+                        .go('$currentPath/${AppRoutes.bookingsHistory}');
                   },
                   child: Container(
                       height: 20,

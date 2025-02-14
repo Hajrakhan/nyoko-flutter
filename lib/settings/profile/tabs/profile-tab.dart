@@ -7,7 +7,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
-import 'package:nyoko/models/portfolio.dart';
+import 'package:nyoko/models/portfolio-images.dart';
 import 'package:nyoko/packages/widgets/packageslider.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/about-section.dart';
@@ -97,6 +97,7 @@ class ProfileShow extends StatelessWidget {
                   profileController
                           .photographerProfile.value.bookingItems!.isNotEmpty
                       ? PackagesSlider(
+                          photoshootDetailId: null,
                           chatId: 0,
                           photographerFullProfile:
                               profileController.photographerProfile.value)
@@ -310,7 +311,7 @@ Widget ratingWidget({int? totalReviews, String? rating}) {
 
 class PortfolioScroll extends StatefulWidget {
   PortfolioScroll({super.key, this.portflio});
-  List<PortfolioModel>? portflio;
+  List<PortfolioImage>? portflio;
 
   @override
   State<PortfolioScroll> createState() => _PortfolioScrollState();
@@ -339,7 +340,7 @@ class _PortfolioScrollState extends State<PortfolioScroll> {
                 ),
                 child: FadeInImage.memoryNetwork(
                   placeholder: kTransparentImage,
-                  image: widget.portflio![_currentPage].file,
+                  image: widget.portflio![_currentPage].file!,
                 ),
               );
             },

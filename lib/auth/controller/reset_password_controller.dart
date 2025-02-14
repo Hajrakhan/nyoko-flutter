@@ -5,12 +5,11 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/Utils/text_consts/loading_message.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
-import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/auth/screens/reset_password_screen.dart';
-import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
@@ -45,11 +44,11 @@ class ResetPasswordController extends GetxController {
           npassController.value.text.isEmpty ||
           codeController.value.text.isEmpty) {
         iserr.value = true;
-        error.value = MessageText.pleaseFillAllFields;
+        error.value = ValidationErrors.pleaseFillAllFields;
       } else if (formKey.currentState!.validate()) {
         if (passController.value.text != npassController.value.text) {
           iserr.value = true;
-          error.value = MessageText.passwordsDoNotMatch;
+          error.value = ValidationErrors.passwordsDoNotMatch;
         } else {
           FocusScope.of(context).unfocus();
 
@@ -61,12 +60,12 @@ class ResetPasswordController extends GetxController {
           EasyLoading.dismiss();
 
           if (value == "success") {
-            showSnackBar("Password reset successfully", true, context);
+            showSnackBar(SuccessMessage.passwordReset, true, context);
             Get.delete<LoginController>();
             GoRouter.of(context).replace('/${AppRoutes.loginScreen}');
           } else {
             iserr.value = true;
-            error.value = value ?? 'Unknown error please contact support';
+            error.value = value ?? SystemErrorMessages.unknownErrorMessage;
           }
         }
       }
@@ -87,13 +86,13 @@ class ResetPasswordController extends GetxController {
 
       if (emailController.value.text.isEmpty) {
         iserr.value = true;
-        error.value = MessageText.emptyEmailField;
+        error.value = ValidationErrors.emptyEmailField;
         return;
       }
       if (!RegExp(r'^[\w-]+(\.[\w-]+)*@[\w-]+(\.[\w-]+)+$')
           .hasMatch((emailController.value.text))) {
         iserr.value = true;
-        error.value = MessageText.invalidEmail;
+        error.value = ValidationErrors.invalidEmail;
         return;
       }
 
@@ -110,7 +109,10 @@ class ResetPasswordController extends GetxController {
                     MaterialPageRoute(builder: (context) => ResetPassScreen()))
               }
             else
-              {iserr.value = true, error.value = MessageText.emailNotFound}
+              {
+                iserr.value = true,
+                error.value = SystemErrorMessages.emailNotFound
+              }
           });
     } catch (e) {
     } finally {

@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/auth/controller/reset_password_controller.dart';
@@ -15,7 +16,6 @@ import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/auth/models/login.dart';
 import 'package:nyoko/main.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
@@ -59,7 +59,8 @@ class LoginController extends GetxController {
         email: email ?? emailController.value.text,
         password: password ?? passwordController.value.text,
       );
-      int status = await Auth.login(loginModel.email, loginModel.password);
+      int status =
+          await Auth.login(loginModel.email, loginModel.password, context);
       await Auth.me();
 
       if (status == 200) {
@@ -130,11 +131,11 @@ class LoginController extends GetxController {
       }
       if (status == 401) {
         EasyLoading.dismiss();
-        error.value = MessageText.invalidPassword;
+        error.value = ValidationErrors.invalidPassword;
         return 401;
       }
       if (status == 500) {
-        EasyLoading.showError(MessageText.internalServerError);
+        EasyLoading.showError(SystemErrorMessages.serverError);
         return 500;
       }
       return 401;

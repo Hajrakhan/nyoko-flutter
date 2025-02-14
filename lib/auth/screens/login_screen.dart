@@ -7,6 +7,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
@@ -121,7 +122,7 @@ class LoginScreen extends StatelessWidget {
                       ),
                       controller.getError != ""
                           ? InfoWidget(
-                              content: MessageText.invalidEmailPassword,
+                              content: ValidationErrors.invalidEmailPassword,
                               type: AppString.error,
                             )
                           : const SizedBox.shrink(),
@@ -303,7 +304,7 @@ class LoginScreen extends StatelessWidget {
                     ),
                     controller.getError != ""
                         ? InfoWidget(
-                            content: MessageText.invalidEmailPassword,
+                            content: ValidationErrors.invalidEmailPassword,
                             type: AppString.error,
                           )
                         : const SizedBox.shrink(),

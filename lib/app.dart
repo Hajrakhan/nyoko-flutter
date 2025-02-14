@@ -18,7 +18,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
-import 'package:nyoko/app_routes.dart';
+import 'package:nyoko/Utils/routes/app_routes.dart';
 import 'package:nyoko/backend/profile_provider.dart';
 import 'package:nyoko/main.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
@@ -30,7 +30,6 @@ import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:upgrader/upgrader.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:zipy_flutter/zipy_flutter.dart';
 
 const DarwinInitializationSettings initializationSettingsDarwin =
     DarwinInitializationSettings(notificationCategories: [
@@ -224,8 +223,7 @@ class _MyAppState extends State<MyApp> {
       )
       ..dismissOnTap = false;
 
-    return ZipyWrapper(
-        child: MultiProvider(
+    return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => ProfileP()),
       ],
@@ -233,7 +231,7 @@ class _MyAppState extends State<MyApp> {
         key: Get.key,
         initialBinding: InitialBindings(),
         debugShowCheckedModeBanner: false,
-        navigatorObservers: [NavigatorObserver(), ZipyNavigationObserver()],
+        navigatorObservers: [NavigatorObserver()],
         themeMode: ThemeMode.dark,
         title: 'NYOKO',
         localizationsDelegates: const [
@@ -377,6 +375,6 @@ class _MyAppState extends State<MyApp> {
                   child: child!,
                 )),
       ),
-    ));
+    );
   }
 }

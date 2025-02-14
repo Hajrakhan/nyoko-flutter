@@ -5,13 +5,14 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/backend/portfolio.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/models/portfolio.dart';
+import 'package:nyoko/models/portfolio-images.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 
 class PortfolioController extends GetxController {
-  RxList<PortfolioModel> portfolio = <PortfolioModel>[].obs;
+  RxList<PortfolioImage> portfolio = <PortfolioImage>[].obs;
   RxInt currentPage = 0.obs;
   RxString error = "".obs;
   RxBool isError = false.obs;
@@ -47,8 +48,7 @@ class PortfolioController extends GetxController {
               addPortfolioBe(value[i]).then((value) => {
                     EasyLoading.dismiss(),
                     isError.value = false,
-                    error.value =
-                        'Portfolio images have been added successfully'
+                    error.value = SuccessMessage.portfolioUploaded
                   });
             }
           }
@@ -69,7 +69,7 @@ class PortfolioController extends GetxController {
     await Portfolio.deletePortfolio(id).then((value) => {
           if (value == 200)
             {
-              showSnackBar("Image deleted successfully", true, context),
+              showSnackBar(SuccessMessage.imageDeleted, true, context),
               removePortfolio(id.toString())
             }
         });

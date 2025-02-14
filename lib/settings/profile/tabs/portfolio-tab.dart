@@ -6,7 +6,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
+import 'package:nyoko/Utils/widgets/show-images.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/settings/profile/widgets/portfolio_upload_btton.dart';
@@ -119,7 +119,7 @@ class _ImageViewState extends State<ImageView> {
       },
       onTap: () {
         if (widget.isWeb) {
-          showImages(context, widget.index);
+          showImages(context, widget.index - 1, portfolioController.portfolio);
         } else {
           Navigator.of(context).push(MaterialPageRoute(
               builder: (context) => PortfolioImageView(
@@ -133,7 +133,7 @@ class _ImageViewState extends State<ImageView> {
             borderRadius:
                 BorderRadius.circular(AlignmentConstants.borderRadius),
             child: Image.network(
-              portfolioController.portfolio[widget.index - 1].file,
+              portfolioController.portfolio[widget.index - 1].file!,
               fit: BoxFit.contain,
             ),
           ),
@@ -175,117 +175,6 @@ class _ImageViewState extends State<ImageView> {
   }
 }
 
-showImages(context, currentIndex) {
-  PageController pageController = PageController(initialPage: currentIndex!);
-  PortfolioController portfolioController = Get.find();
-  final yourScrollController = ScrollController();
-
-  showDialog(
-    context: context,
-    builder: (BuildContext context) {
-      return CustomDialog(
-          color: ColorConsts.kBackgroundColor,
-          width: MediaQuery.of(context).size.width * 0.9,
-          showCrossButton: true,
-          widget: StatefulBuilder(builder: (context, setState) {
-            return Padding(
-                padding: const EdgeInsets.only(top: 40.0),
-                child: RawScrollbar(
-                    thumbColor: ColorConsts.kCardsColor,
-                    radius: const Radius.circular(20),
-                    thumbVisibility: true,
-                    controller: yourScrollController,
-                    thickness: 10,
-                    trackVisibility: true,
-                    child: SingleChildScrollView(
-                        controller: yourScrollController,
-                        child: Padding(
-                            padding: EdgeInsets.only(left: 15, right: 15),
-                            child: Container(
-                              height: MediaQuery.of(context).size.height * 0.9,
-                              width: MediaQuery.of(context).size.width * 0.9,
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  IconButton(
-                                    icon: Icon(Icons.arrow_back_ios,
-                                        color: currentIndex == 0
-                                            ? ColorConsts.kBodyTextColor
-                                            : Colors.white),
-                                    onPressed: () {
-                                      if (currentIndex > 0) {
-                                        pageController.previousPage(
-                                            duration:
-                                                Duration(milliseconds: 300),
-                                            curve: Curves.easeIn);
-                                      }
-                                    },
-                                  ),
-                                  Container(
-                                    height: MediaQuery.of(context).size.height *
-                                        0.7,
-                                    width:
-                                        MediaQuery.of(context).size.width * 0.7,
-                                    color: Colors.black.withOpacity(0.8),
-                                    padding: const EdgeInsets.only(
-                                        bottom: 60,
-                                        top:
-                                            40), // Adjust for preview at the bottom
-                                    child: PageView.builder(
-                                      controller: pageController,
-                                      itemCount:
-                                          portfolioController.portfolio.length,
-                                      onPageChanged: (index) {
-                                        setState(() {
-                                          currentIndex = index;
-                                        });
-                                      },
-                                      itemBuilder: (context, index) {
-                                        return PhotoView(
-                                          imageProvider:
-                                              CachedNetworkImageProvider(
-                                                  portfolioController
-                                                      .portfolio[currentIndex]
-                                                      .file),
-                                          minScale:
-                                              PhotoViewComputedScale.contained *
-                                                  0.9,
-                                          maxScale:
-                                              PhotoViewComputedScale.covered *
-                                                  2,
-                                          enableRotation: true,
-                                        );
-                                      },
-                                    ),
-                                  ),
-                                  IconButton(
-                                    icon: Icon(Icons.arrow_forward_ios,
-                                        color: portfolioController
-                                                        .portfolio.length -
-                                                    1 ==
-                                                currentIndex
-                                            ? ColorConsts.kBodyTextColor
-                                            : Colors.white),
-                                    onPressed: () {
-                                      if (currentIndex <
-                                          portfolioController.portfolio.length -
-                                              1) {
-                                        pageController.nextPage(
-                                            duration:
-                                                Duration(milliseconds: 300),
-                                            curve: Curves.easeIn);
-                                      }
-                                    },
-                                  ),
-                                ],
-                              ),
-                            )))));
-          }));
-    },
-  );
-}
-
 class PortfolioImageView extends StatelessWidget {
   PortfolioImageView({super.key, this.currentIndex});
   PageController pageController = PageController();
@@ -314,7 +203,7 @@ class PortfolioImageView extends StatelessWidget {
                 itemBuilder: (context, index) {
                   return PhotoView(
                     imageProvider: CachedNetworkImageProvider(
-                        portfolioController.portfolio![index].file),
+                        portfolioController.portfolio![index].file!),
                     minScale: PhotoViewComputedScale.contained * 0.9,
                     maxScale: PhotoViewComputedScale.covered * 2,
                     enableRotation: true,

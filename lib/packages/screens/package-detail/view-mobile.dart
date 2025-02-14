@@ -6,6 +6,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/admin-app-bar.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -37,6 +38,12 @@ class PackageDetailMobile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: Get.find<AuthController>().isAdmin
+          ? AdminMyAppBar(
+              isWeb: false,
+              title: "",
+            )
+          : null,
       body: SingleChildScrollView(
         child: FutureBuilder(
           future: packagesController.getPackageById(packageId),
@@ -54,18 +61,18 @@ class PackageDetailMobile extends StatelessWidget {
                             width: 20,
                             child: PageView.builder(
                               controller: controller,
-                              itemCount:
-                                  packagesController.getAllImages().length,
+                              itemCount: packagesController.getAllImages.length,
                               itemBuilder: (x, c) {
                                 return const SizedBox();
                               },
                             ),
                           ),
                           imageSlider(context),
-                          Positioned(
-                            top: 20,
-                            child: backButton(context),
-                          ),
+                          if (!Get.find<AuthController>().isAdmin)
+                            Positioned(
+                              top: 20,
+                              child: backButton(context),
+                            ),
                         ],
                       ),
                       Padding(
@@ -197,40 +204,44 @@ class PackageDetailMobile extends StatelessWidget {
                         context,
                       ),
                       divider(),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 20),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Container(
-                                width: MediaQuery.of(context).size.width * 0.2,
-                                child: Text("Location",
-                                    maxLines: 2, style: WebStyles.h6Bold())),
-                            Container(
-                                alignment: Alignment.centerRight,
-                                width: MediaQuery.of(context).size.width * 0.55,
-                                child: Chip(
-                                  padding: EdgeInsets.zero,
-                                  shape: const RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.all(
-                                          Radius.circular(AlignmentConstants
-                                              .borderRadius))),
-                                  backgroundColor: ColorConsts.other,
-                                  label: Text(
-                                    packagesController.selectedPackage.value!
-                                            .location![0].address ??
-                                        "",
-                                    maxLines: 4,
-                                    style: const TextStyle(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.w400,
-                                        color:
-                                            ColorConsts.kHeadingsAndLogosColor),
-                                  ),
-                                )),
-                          ],
+                      if (packagesController
+                          .selectedPackage.value!.location!.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Container(
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.2,
+                                  child: Text("Location",
+                                      maxLines: 2, style: WebStyles.h6Bold())),
+                              Container(
+                                  alignment: Alignment.centerRight,
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.55,
+                                  child: Chip(
+                                    padding: EdgeInsets.zero,
+                                    shape: const RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.all(
+                                            Radius.circular(AlignmentConstants
+                                                .borderRadius))),
+                                    backgroundColor: ColorConsts.other,
+                                    label: Text(
+                                      packagesController.selectedPackage.value
+                                              .location![0].address ??
+                                          "",
+                                      maxLines: 4,
+                                      style: const TextStyle(
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.w400,
+                                          color: ColorConsts
+                                              .kHeadingsAndLogosColor),
+                                    ),
+                                  )),
+                            ],
+                          ),
                         ),
-                      ),
                       SizedBox(
                         height: 20,
                       ),
@@ -240,78 +251,80 @@ class PackageDetailMobile extends StatelessWidget {
                           .bookingItem!
                           .photographerId!
                           .id))
-                        FutureBuilder(
-                            future: SearchData().getPhotographerProfileById(
-                                packagesController.selectedPackage.value
-                                    .bookingItem!.photographerId!.id!),
-                            builder: (context, snapshot1) {
-                              return Container(
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 20),
-                                width: MediaQuery.of(context).size.width,
-                                child: TextButton(
-                                  onPressed: () {
-                                    // FirebaseAnalytics.instance.logEvent(
-                                    //     name: 'RequestBooking',
-                                    //     parameters: {'photographerId': snapshot.id ?? 0});
+                        if (!Get.find<AuthController>().isAdmin)
+                          FutureBuilder(
+                              future: SearchData().getPhotographerProfileById(
+                                  packagesController.selectedPackage.value
+                                      .bookingItem!.photographerId!.id!),
+                              builder: (context, snapshot1) {
+                                return Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 20),
+                                  width: MediaQuery.of(context).size.width,
+                                  child: TextButton(
+                                    onPressed: () {
+                                      // FirebaseAnalytics.instance.logEvent(
+                                      //     name: 'RequestBooking',
+                                      //     parameters: {'photographerId': snapshot.id ?? 0});
 
-                                    var currentPath = GoRouter.of(context)
-                                        .routerDelegate
-                                        .currentConfiguration
-                                        .fullPath
-                                        .replaceFirst(
-                                            ':photographerId',
-                                            encodeBookingId(
-                                                snapshot1.data!.id.toString()));
-                                    currentPath = currentPath.replaceFirst(
-                                        ":packageDetailId",
-                                        encodeBookingId(packagesController
-                                            .selectedPackage
-                                            .value
-                                            .bookingItem!
-                                            .id!
-                                            .toString()));
+                                      var currentPath = GoRouter.of(context)
+                                          .routerDelegate
+                                          .currentConfiguration
+                                          .fullPath
+                                          .replaceFirst(
+                                              ':photographerId',
+                                              encodeBookingId(snapshot1.data!.id
+                                                  .toString()));
+                                      currentPath = currentPath.replaceFirst(
+                                          ":packageDetailId",
+                                          encodeBookingId(packagesController
+                                              .selectedPackage
+                                              .value
+                                              .bookingItem!
+                                              .id!
+                                              .toString()));
 
-                                    if (Get.find<AuthController>()
-                                        .isLoggedIn
-                                        .value) {
-                                      Get.delete<CreateBookingController>();
+                                      if (Get.find<AuthController>()
+                                          .isLoggedIn
+                                          .value) {
+                                        Get.delete<CreateBookingController>();
 
-                                      GoRouter.of(context).go(
-                                        '$currentPath/${AppRoutes.createBooking}',
-                                      );
-                                    } else {
-                                      print(currentPath);
-                                      GoRouter.of(context).go(
-                                        '$currentPath/${AppRoutes.createBooking}',
-                                      );
-                                    }
-                                  },
-                                  style: ButtonStyle(
-                                    backgroundColor: WidgetStateProperty.all(
-                                        ColorConsts.kHeadingsAndLogosColor),
-                                    shape: WidgetStateProperty.all<
-                                        RoundedRectangleBorder>(
-                                      RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(7),
+                                        GoRouter.of(context).go(
+                                          '$currentPath/${AppRoutes.createBooking}',
+                                        );
+                                      } else {
+                                        print(currentPath);
+                                        GoRouter.of(context).go(
+                                          '$currentPath/${AppRoutes.createBooking}',
+                                        );
+                                      }
+                                    },
+                                    style: ButtonStyle(
+                                      backgroundColor: WidgetStateProperty.all(
+                                          ColorConsts.kHeadingsAndLogosColor),
+                                      shape: WidgetStateProperty.all<
+                                          RoundedRectangleBorder>(
+                                        RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(7),
+                                        ),
+                                      ),
+                                      padding: WidgetStateProperty.all(
+                                        const EdgeInsets.symmetric(
+                                            vertical: 13, horizontal: 40),
                                       ),
                                     ),
-                                    padding: WidgetStateProperty.all(
-                                      const EdgeInsets.symmetric(
-                                          vertical: 13, horizontal: 40),
+                                    child: const Text(
+                                      'Request a Booking',
+                                      style: TextStyle(
+                                        color: Colors.black,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 16,
+                                      ),
                                     ),
                                   ),
-                                  child: const Text(
-                                    'Request a Booking',
-                                    style: TextStyle(
-                                      color: Colors.black,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 16,
-                                    ),
-                                  ),
-                                ),
-                              );
-                            }),
+                                );
+                              }),
                       SizedBox(
                         height: 30,
                       ),
@@ -360,7 +373,7 @@ class PackageDetailMobile extends StatelessWidget {
   }
 
   Widget imageSlider(context) {
-    List images = packagesController.getAllImages();
+    List images = packagesController.getAllImages;
     return Column(
       children: [
         CarouselSlider(
@@ -427,7 +440,7 @@ class PackageDetailMobile extends StatelessWidget {
           ),
           child: SmoothPageIndicator(
               controller: controller,
-              count: packagesController.getAllImages().length,
+              count: packagesController.getAllImages.length,
               axisDirection: Axis.horizontal,
               effect: const ScrollingDotsEffect(
                 activeDotColor: ColorConsts.kHeadingsAndLogosColor,

@@ -3,6 +3,9 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/functions/parse_error.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/Utils/text_consts/loading_message.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/photovault.dart';
 import 'package:nyoko/backend/raiting.dart';
@@ -36,16 +39,9 @@ class BookingDetailController extends GetxController {
   Rx<TextEditingController> linkController = TextEditingController().obs;
   final formKey = GlobalKey<FormState>();
 
-  Future getDeliverables(bookingId) async {
-    isLinkLoading.value = true;
-    PhotovaultBackend photovaultBackend = PhotovaultBackend();
-
-    folderName = await photovaultBackend.getFolder(bookingId);
-    linkController.value.text = folderName!.externalLink!;
-    isLinkLoading.value = false;
-  }
-
   reset() {
+    folderName = null;
+    linkController.value.text = "";
     reviewController.text = "";
     isError.value = false;
     error.value = "";
@@ -57,9 +53,18 @@ class BookingDetailController extends GetxController {
     selectedBooking = booking.obs;
     List statuses = ['Delivered', 'Completed', 'Confirmed'];
     if (statuses.contains(bookingStatus)) {
-      try {} catch (e) {}
       getDeliverables(booking.id);
     }
+  }
+
+  getDeliverables(id) async {
+    isLinkLoading.value = true;
+    PhotovaultBackend photovaultBackend = PhotovaultBackend();
+    folderName = await photovaultBackend.getFolder(bookingId);
+    if (folderName!.externalLink != null) {
+      linkController.value.text = folderName!.externalLink!;
+    }
+    isLinkLoading.value = false;
   }
 
   String get bookingStatus => selectedBooking!.value.bookingStatus!.name;
@@ -78,7 +83,7 @@ class BookingDetailController extends GetxController {
 
   onRatingReply(reviewId) {
     if (ratingSelected.value == 0) {
-      error.value = "Please select a rating";
+      error.value = ValidationErrors.emptyRating;
       isError.value = true;
     } else {
       BookingReviwsData.replyToReview(
@@ -90,12 +95,13 @@ class BookingDetailController extends GetxController {
           //show a snackbar
           selectedBooking!.refresh();
 
-          error.value = 'Review added successfully';
+          error.value = SuccessMessage.reviewAdded;
           isError.value = false;
           reviewController.clear();
         } else {
           //show a snackbar
-          error.value = 'Failed to add review';
+          error.value = SystemErrorMessages.reviewFailed;
+          ;
           isError.value = true;
         }
       });
@@ -104,7 +110,7 @@ class BookingDetailController extends GetxController {
 
   onRatingSubmit() {
     if (ratingSelected.value == 0) {
-      error.value = "Please select a rating";
+      error.value = ValidationErrors.emptyRating;
       isError.value = true;
     } else {
       CreateReview review = CreateReview(
@@ -129,7 +135,7 @@ class BookingDetailController extends GetxController {
 
   Future<void> getBookingByIdBe(id) async {
     isLoading.value = true;
-    EasyLoading.show(status: 'Loading');
+    EasyLoading.show(status: LoadingMessage.loading);
     BookingModel? bookingModel = await Bookings().getBookingById(id);
     if (bookingModel != null) {
       setSelectedBooking(bookingModel);
@@ -144,25 +150,19 @@ class BookingDetailController extends GetxController {
 
   updateBookingStatus({required String status, required context}) async {
     try {
-      EasyLoading.show(status: 'Please wait...');
+      EasyLoading.show(status: LoadingMessage.updating);
 
       isError.value = false;
       error.value = "";
       int response =
           await Bookings().updateStatus(selectedBooking!.value.id!, status);
 
-      EasyLoading.dismiss();
-
       if (response == 200) {
-        if (status == 'Confirmed') {
-          getDeliverables(selectedBooking!.value.id);
-        }
         selectedBooking!.value.bookingStatus!.name = status;
         selectedBooking!.refresh();
       }
       return response;
     } catch (e) {
-      EasyLoading.dismiss();
       String errorMessage = parseError(e);
       showSnackBar(errorMessage, false, context);
     } finally {

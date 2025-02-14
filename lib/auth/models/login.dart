@@ -46,3 +46,28 @@ class LoginModel {
     return 'LoginModel(token: $token, refreshToken: $refreshToken)';
   }
 }
+
+class TokenData {
+  String? tokenType;
+  int? userId;
+  bool? isStaff;
+  int? exp;
+  String? email;
+
+  TokenData({this.exp, this.tokenType, this.userId, this.isStaff, this.email});
+
+  TokenData.fromJson(Map<String, dynamic> json) {
+    tokenType = json['token_type'];
+    userId = json['user_id'];
+    isStaff = json['is_staff'];
+    exp = json['exp'];
+
+    email = json["email"];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = {};
+
+    return data;
+  }
+}

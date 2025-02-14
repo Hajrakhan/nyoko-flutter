@@ -120,15 +120,15 @@ class RequestCardWeb extends StatelessWidget {
 
                         if (isHistory) {
                           GoRouter.of(context).go(
-                              '$currentPath/${AppRoutes.photoshootDetailHistoryScreen}/$encryptedBookingId',
-                              extra: {"booking": booking});
+                            '$currentPath/${AppRoutes.photoshootDetailHistoryScreen}/$encryptedBookingId',
+                          );
                         } else {
                           if (currentPath == '/') {
                             currentPath = '/${AppRoutes.dashbaordScreen}';
                           }
                           GoRouter.of(context).go(
-                              '$currentPath/${AppRoutes.photoshootDetailScreen}/$encryptedBookingId',
-                              extra: {"booking": booking});
+                            '$currentPath/${AppRoutes.photoshootDetailScreen}/$encryptedBookingId',
+                          );
                         }
                       },
                       child: Padding(

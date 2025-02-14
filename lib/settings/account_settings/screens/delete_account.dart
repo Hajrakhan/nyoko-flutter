@@ -10,6 +10,7 @@ import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/backend/profile.dart';
@@ -451,13 +452,13 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                                 Navigator.of(context).pop();
 
                                 showSnackBar(
-                                    "This action cannot be performed as you have an active booking. Please go to bookings for more details",
+                                    SystemErrorMessages.activeBookingBlockError,
                                     false,
                                     context);
                               } else {
                                 setState(() {
-                                  error =
-                                      "This action cannot be performed as you have an active booking. Please go to bookings for more details";
+                                  error = SystemErrorMessages
+                                      .activeBookingBlockError;
                                   isError = true;
                                 });
                                 Navigator.of(context).pop();
@@ -465,7 +466,7 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                             } else if (value == 400) {
                               // Navigator.of(context).pop();
                               setState(() {
-                                error1 = "Incorrect password please try again";
+                                error1 = ValidationErrors.wrongPassword;
                                 isError1 = true;
                               });
                             }

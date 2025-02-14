@@ -43,12 +43,12 @@ void main() {
   });
   group('Get User Portfolio tests', () {
     test(
-        'UserData.getUserPortfolio() with valid user ID should return a PortfolioModel',
+        'UserData.getUserPortfolio() with valid user ID should return a PortfolioImage',
         () async {
       const int validUserId = 76; // Example valid photographer user ID
-      final List<PortfolioModel> portfolio =
+      final List<PortfolioImage> portfolio =
           await UserData().getUserPortfolio(validUserId);
-      expect(portfolio, isA<List<PortfolioModel>>(), reason: 'Valid Portfolio');
+      expect(portfolio, isA<List<PortfolioImage>>(), reason: 'Valid Portfolio');
     });
 
     test(

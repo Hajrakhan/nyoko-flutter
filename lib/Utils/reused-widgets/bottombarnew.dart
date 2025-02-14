@@ -48,9 +48,24 @@ class LayoutScaffold1 extends StatelessWidget {
     double size = MediaQuery.of(context).size.width;
     if (Get.find<AuthController>().isLoggedIn.value == true) {
       ChatControllerGetx chatController = Get.find();
-
       chatController.getUnreadMessagesCount();
     }
+
+    bottombarController.selectedIndex.value =
+        location == '/${AppRoutes.homeScreen}' ||
+                location == '/${AppRoutes.dashbaordScreen}'
+            ? 0
+            : location == '/photoshoots'
+                ? 1
+                : location == '/${AppRoutes.calenderScreen}' ||
+                        location == '/${AppRoutes.inboxScreen}'
+                    ? 2
+                    : location == '/${AppRoutes.inboxPhotographerApp}' ||
+                            location == '/${AppRoutes.notificationScreen}'
+                        ? 3
+                        : location == '/${AppRoutes.settinScreen}'
+                            ? 4
+                            : bottombarController.selectedIndex.value;
     return Scaffold(
         resizeToAvoidBottomInset: false,
         extendBodyBehindAppBar: true,
@@ -65,6 +80,7 @@ class LayoutScaffold1 extends StatelessWidget {
                     unselectedLabelStyle: labelStyle(unselectedColor),
                     backgroundColor: ColorConsts.kBackgroundColor,
                     currentIndex: bottombarController.selectedIndex.value,
+                    // currentIndex:
                     type: BottomNavigationBarType.fixed,
                     selectedItemColor: selectedColor,
                     unselectedItemColor: unselectedColor,

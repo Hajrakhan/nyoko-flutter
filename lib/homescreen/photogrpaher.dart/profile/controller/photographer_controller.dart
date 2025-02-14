@@ -4,7 +4,7 @@ import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/models/portfolio-images.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 class PhotographerController extends GetxController {
@@ -16,8 +16,8 @@ class PhotographerController extends GetxController {
   Future<void> getPhotographerProfileById(id, {int? packageDetailId}) async {
     loading.value = true;
     SearchData().getPhotographerProfileById(id).then((value) => {
+          print("lkjbhvghbjnklds"),
           photographerProfile.value = value,
-          print(photographerProfile.value),
           if (packageDetailId != null)
             {
               Get.find<CreateBookingController>().selectedPkg!.value =
@@ -57,4 +57,9 @@ class PhotographerController extends GetxController {
   String get getRating => AuthController().isVerifiedPhotographer
       ? '${photographerProfile.value.totalRatingAsUser!.toStringAsFixed(1)} (${photographerProfile.value.totalReviewsAsUser})'
       : '${photographerProfile.value.totalRating!.toStringAsFixed(1)} (${photographerProfile.value.totalReviews})';
+  List<PortfolioImage> get getAllImages {
+    PortfolioImage portfolioImage = PortfolioImage(
+        id: null, user: null, file: photographerProfile.value.coverPhoto!);
+    return [portfolioImage, ...photographerProfile.value.portfolioImages!];
+  }
 }

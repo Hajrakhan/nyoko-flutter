@@ -6,6 +6,8 @@ import 'package:get/get.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/functions/parse_error.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/transactions.dart';
@@ -155,13 +157,12 @@ class ProfileController extends GetxController {
           int status = await Profile.updateProfile(profileModel);
           EasyLoading.dismiss();
           if (status == 200) {
-            error.value = "Your profile has been updated successfully";
+            error.value = SuccessMessage.profileUpdated;
             isError.value = false;
             getProfile();
             return true;
           } else {
-            error.value =
-                "Please ensure you fill in all mandatory details correctly and try again";
+            error.value = ValidationErrors.fillMandatoryFields;
             isError.value = true;
           }
         }
@@ -206,7 +207,7 @@ class ProfileController extends GetxController {
           LocalStorage storage = LocalStorage('nyoko');
           storage.setItem('currency', currency.value);
           isError.value = false;
-          error.value = 'Currency updated successfully';
+          error.value = SuccessMessage.currenyUpdated;
           Future.delayed(const Duration(seconds: 4), () {
             error.value = "";
             isError.value = false;
@@ -214,7 +215,7 @@ class ProfileController extends GetxController {
           EasyLoading.dismiss();
         } else {
           isError.value = false;
-          error.value = 'Something went wrong';
+          error.value = SystemErrorMessages.failedToUpdateCurrency;
         }
       });
     }
@@ -256,11 +257,11 @@ class ProfileController extends GetxController {
           if (status == 200) {
             getProfile();
             EasyLoading.dismiss();
-            error.value = "Cover photo updated successfuly";
+            error.value = SuccessMessage.coverPhotoUpdated;
             isError.value = false;
           } else {
             EasyLoading.dismiss();
-            error.value = "Failed to update cover photo. Try again";
+            error.value = SystemErrorMessages.failedToUpdateCoverPhoto;
             isError.value = true;
           }
         }
@@ -317,11 +318,11 @@ class ProfileController extends GetxController {
           if (status == 200) {
             getProfile();
             EasyLoading.dismiss();
-            error.value = "Profile photo updated successfully";
+            error.value = SuccessMessage.profilePhotoUpdated;
             isError.value = false;
           } else {
             EasyLoading.dismiss();
-            error.value = "Failed to update profile photo. Try again";
+            error.value = SystemErrorMessages.failedToUpdateProfilePhoto;
             isError.value = true;
           }
         }

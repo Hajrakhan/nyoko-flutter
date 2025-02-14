@@ -16,6 +16,8 @@ import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/text_consts/photoshoot_detail_action_text.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
@@ -323,7 +325,7 @@ class BookingDetailWidgets {
           ),
         ),
         padding: EdgeInsets.symmetric(
-            horizontal: horizontalPadding, vertical: isWeb == true ? 20 : 15),
+            horizontal: horizontalPadding, vertical: isWeb == true ? 20 : 10),
       ),
     );
   }
@@ -362,7 +364,7 @@ class BookingDetailWidgets {
               top: Radius.circular(20),
             ),
           ),
-          builder: (context) {
+          builder: (context1) {
             return Container(
                 decoration: const BoxDecoration(
                   color: ColorConsts.kCardsColor,
@@ -387,8 +389,9 @@ class BookingDetailWidgets {
                             thickness: 5, color: ColorConsts.other),
                       ),
                     ),
-                    attachALinkWidget(context, bookingId, bookingStatus, isWeb),
-                    AlignmentConstants().bottomPaddingConst(context)
+                    attachALinkWidget(
+                        context, bookingId, bookingStatus, isWeb, context),
+                    AlignmentConstants().bottomPaddingConst(context1)
                   ],
                 ));
           });
@@ -399,12 +402,13 @@ class BookingDetailWidgets {
             return CustomDialog(
                 width: MediaQuery.of(context).size.width * 0.3,
                 widget: attachALinkWidget(
-                    context, bookingId, bookingStatus, isWeb));
+                    contexte, bookingId, bookingStatus, isWeb, context));
           });
     }
   }
 
-  static Widget attachALinkWidget(context, bookingId, bookingStatus, isWeb) {
+  static Widget attachALinkWidget(
+      context, bookingId, bookingStatus, isWeb, screenContext) {
     BookingDetailController bookingDetailController = Get.find();
     if (isWeb) {
       return Form(
@@ -467,24 +471,26 @@ class BookingDetailWidgets {
                                       .linkController.value.text);
                               EasyLoading.dismiss();
                               if (status == 200) {
-                                Navigator.of(context, rootNavigator: true)
-                                    .pop();
+                                bookingDetailController
+                                    .getDeliverables(bookingId);
+
+                                if (bookingStatus == "Confirmed") {
+                                  showSnackBar(SuccessMessage.linkAttached,
+                                      true, context);
+                                } else {
+                                  showSnackBar(SuccessMessage.linkUpdated, true,
+                                      context);
+                                }
+
                                 Future.delayed(const Duration(seconds: 1), () {
-                                  if (bookingStatus == "Confirmed") {
-                                    showSnackBar(
-                                        "Link successfully attached, now you can deliver the booking",
-                                        true,
-                                        context);
-                                  } else {
-                                    showSnackBar("Link successfully updated",
-                                        true, context);
-                                  }
+                                  Navigator.of(context, rootNavigator: true)
+                                      .pop();
                                 });
                               } else {
                                 Navigator.of(context, rootNavigator: true)
                                     .pop();
                                 showSnackBar(
-                                    "Failed to attach Link. Try again later",
+                                    SystemErrorMessages.failedAttachLink,
                                     false,
                                     context);
                               }
@@ -569,17 +575,18 @@ class BookingDetailWidgets {
                                       .linkController.value.text);
                               EasyLoading.dismiss();
                               if (status == 200) {
+                                bookingDetailController
+                                    .getDeliverables(bookingId);
                                 Navigator.of(
                                   context,
                                 ).pop();
+
                                 Future.delayed(const Duration(seconds: 1), () {
                                   if (bookingStatus == "Confirmed") {
-                                    showSnackBar(
-                                        "Link successfully attached, now you can deliver the booking",
-                                        true,
-                                        context);
+                                    showSnackBar(SuccessMessage.linkAttached,
+                                        true, context);
                                   } else {
-                                    showSnackBar("Link successfully updated",
+                                    showSnackBar(SuccessMessage.linkUpdated,
                                         true, context);
                                   }
                                 });
@@ -588,7 +595,7 @@ class BookingDetailWidgets {
                                   context,
                                 ).pop();
                                 showSnackBar(
-                                    "Failed to attach Link. Try again later",
+                                    SystemErrorMessages.failedAttachLink,
                                     false,
                                     context);
                               }

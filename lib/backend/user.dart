@@ -1,7 +1,8 @@
 import 'dart:convert';
 import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/models/availibility.dart';
-import 'package:nyoko/models/portfolio.dart';
+import 'package:nyoko/models/photogapherProfile.dart';
+import 'package:nyoko/models/portfolio-images.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:nyoko/settings/account_settings/blocked_model.dart';
 import 'package:nyoko/models/bookmark.dart';
@@ -23,16 +24,16 @@ class UserData {
   }
 
   //get user portfolio by id
-  Future<List<PortfolioModel>> getUserPortfolio(int id) async {
+  Future<List<PortfolioImage>> getUserPortfolio(int id) async {
     try {
       var response = await ApiWrapper.get('/user/portfolio/$id/');
       if (response.statusCode != 200) {
         throw Exception(response.body);
       }
       final data = json.decode(utf8.decode(response.bodyBytes));
-      List<PortfolioModel> p = [];
+      List<PortfolioImage> p = [];
       for (var element in data) {
-        p.add(PortfolioModel.fromMap(element));
+        p.add(PortfolioImage.fromMap(element));
       }
       return p;
     } catch (e) {

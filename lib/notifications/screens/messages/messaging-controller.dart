@@ -10,6 +10,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:gal/gal.dart';
 import 'package:get/get.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:nyoko/backend/chat.dart';
@@ -20,6 +21,10 @@ import 'package:permission_handler/permission_handler.dart';
 
 class MessagingController extends GetxController {
   static const _pageSize = 10;
+  Rx<LatLng> myLocation = const LatLng(25.271252, 51.527233).obs;
+  RxString location = "".obs;
+  TextEditingController searchController = TextEditingController();
+
   ChatController chatController = ChatController();
   List<ChatModel> chats = [];
   List<ChatModel> paginatedChats = [];
@@ -30,6 +35,7 @@ class MessagingController extends GetxController {
   RxInt currentChatId = 0.obs;
   RxBool messagesIsLoading = true.obs;
   RxString connectionStatus = 'Connecting'.obs;
+  GoogleMapController? mapController;
 
   final ScrollController scrollController = ScrollController();
   @override

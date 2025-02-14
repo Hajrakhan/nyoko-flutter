@@ -1,5 +1,11 @@
 class AppRoutes {
   //with email and notifications
+
+//adminHome
+  static const String adminHome = "admin/home";
+
+  static const String adminPhotoProfile = "photographer-profile";
+
   static const String becomePhotographerScreen = 'become-photographer';
   static String forgotPassword = 'forgot-password';
   static const profileScreen = 'profile';

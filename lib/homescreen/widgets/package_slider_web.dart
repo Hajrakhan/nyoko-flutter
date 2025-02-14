@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/app_routes_list.dart';
+import 'package:nyoko/Utils/routes/app_routes_list.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
@@ -38,17 +38,20 @@ class _PackagesSliderState extends State<PackagesSliderWeb> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        IconButton(
-          icon: Icon(Icons.arrow_back_ios,
-              color:
-                  _activePage == 0 ? ColorConsts.kBodyTextColor : Colors.white),
-          onPressed: () {
-            if (_activePage > 0) {
-              controller.previousPage(
-                  duration: Duration(milliseconds: 300), curve: Curves.easeIn);
-            }
-          },
-        ),
+        if (widget.photographerFullProfile!.bookingItems!.length > 1)
+          IconButton(
+            icon: Icon(Icons.arrow_back_ios,
+                color: _activePage == 0
+                    ? ColorConsts.kBodyTextColor
+                    : Colors.white),
+            onPressed: () {
+              if (_activePage > 0) {
+                controller.previousPage(
+                    duration: Duration(milliseconds: 300),
+                    curve: Curves.easeIn);
+              }
+            },
+          ),
         Container(
           height: 500,
           width: widget.width1! * 0.8,
@@ -111,20 +114,23 @@ class _PackagesSliderState extends State<PackagesSliderWeb> {
                 .toList(),
           ),
         ),
-        IconButton(
-          icon: Icon(Icons.arrow_forward_ios,
-              color: widget.photographerFullProfile!.bookingItems!.length - 1 ==
-                      _activePage
-                  ? ColorConsts.kBodyTextColor
-                  : Colors.white),
-          onPressed: () {
-            if (_activePage <
-                widget.photographerFullProfile!.bookingItems!.length - 1) {
-              controller.nextPage(
-                  duration: Duration(milliseconds: 300), curve: Curves.easeIn);
-            }
-          },
-        ),
+        if (widget.photographerFullProfile!.bookingItems!.length > 1)
+          IconButton(
+            icon: Icon(Icons.arrow_forward_ios,
+                color:
+                    widget.photographerFullProfile!.bookingItems!.length - 1 ==
+                            _activePage
+                        ? ColorConsts.kBodyTextColor
+                        : Colors.white),
+            onPressed: () {
+              if (_activePage <
+                  widget.photographerFullProfile!.bookingItems!.length - 1) {
+                controller.nextPage(
+                    duration: Duration(milliseconds: 300),
+                    curve: Curves.easeIn);
+              }
+            },
+          ),
       ],
     );
   }

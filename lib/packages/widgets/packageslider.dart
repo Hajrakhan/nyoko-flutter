@@ -12,9 +12,11 @@ class PackagesSlider extends StatefulWidget {
   final PhotographerFullProfile? photographerFullProfile;
   int? bookingId;
   int chatId;
+  int? photoshootDetailId;
   PackagesSlider({
     super.key,
     required this.chatId,
+    required this.photoshootDetailId,
     this.bookingId,
     this.photographerFullProfile,
   });
@@ -68,7 +70,7 @@ class _PackagesSliderState extends State<PackagesSlider> {
                                     encodeBookingId(
                                         widget.bookingId!.toString()));
                               }
-                              if (widget.chatId! != 0) {
+                              if (widget.chatId != 0) {
                                 currentPath = currentPath.replaceAll(
                                     ":id",
                                     encodeBookingId(widget
@@ -77,6 +79,12 @@ class _PackagesSliderState extends State<PackagesSlider> {
                                 currentPath = currentPath.replaceFirst(
                                     ":chatId",
                                     encodeBookingId(widget.chatId.toString()));
+                              }
+                              if (widget.photoshootDetailId != null) {
+                                currentPath = currentPath.replaceAll(
+                                    ":id",
+                                    encodeBookingId(
+                                        widget.photoshootDetailId.toString()));
                               }
                               GoRouter.of(context).go(
                                 '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(element.id!.toString())}',
@@ -117,29 +125,30 @@ class _PackagesSliderState extends State<PackagesSlider> {
                   .values
                   .toList()),
         ),
-        Container(
-            padding: const EdgeInsets.only(top: 0),
-            color: Colors.black54,
-            child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: List<Widget>.generate(
-                    widget.photographerFullProfile!.bookingItems!.length,
-                    (index) => Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 5),
-                          child: InkWell(
-                            onTap: () {
-                              controller.animateToPage(index,
-                                  duration: const Duration(milliseconds: 300),
-                                  curve: Curves.easeIn);
-                            },
-                            child: CircleAvatar(
-                              radius: _activePage == index ? 4 : 2,
-                              backgroundColor: _activePage == index
-                                  ? ColorConsts.kTextColor
-                                  : Colors.grey,
+        if (widget.photographerFullProfile!.bookingItems!.length > 1)
+          Container(
+              padding: const EdgeInsets.only(top: 0),
+              color: Colors.black54,
+              child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List<Widget>.generate(
+                      widget.photographerFullProfile!.bookingItems!.length,
+                      (index) => Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 5),
+                            child: InkWell(
+                              onTap: () {
+                                controller.animateToPage(index,
+                                    duration: const Duration(milliseconds: 300),
+                                    curve: Curves.easeIn);
+                              },
+                              child: CircleAvatar(
+                                radius: _activePage == index ? 4 : 2,
+                                backgroundColor: _activePage == index
+                                    ? ColorConsts.kTextColor
+                                    : Colors.grey,
+                              ),
                             ),
-                          ),
-                        )))),
+                          )))),
       ],
     );
   }

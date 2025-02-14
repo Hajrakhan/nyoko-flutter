@@ -31,7 +31,6 @@ class _SplashScreenState extends State<SplashScreen> {
 
   Future<void> _checkLoginStatus() async {
     bool result = await InternetConnectionChecker.instance.hasConnection;
-    print(result);
     if (!result) {
       Navigator.pushReplacement(
         context,
@@ -45,7 +44,11 @@ class _SplashScreenState extends State<SplashScreen> {
         if (AuthController().isVerifiedPhotographer) {
           GoRouter.of(context).go('/${AppRoutes.dashbaordScreen}');
         } else {
-          GoRouter.of(context).go('/${AppRoutes.homeScreen}');
+          if (AuthController().isAdmin == true) {
+            GoRouter.of(context).go('/${AppRoutes.adminHome}');
+          } else {
+            GoRouter.of(context).go('/${AppRoutes.homeScreen}');
+          }
         }
       } else {
         GoRouter.of(context).go('/${AppRoutes.homeScreen}');

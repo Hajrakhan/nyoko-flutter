@@ -8,24 +8,20 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Common/restart.dart';
+
 import 'package:nyoko/app.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:url_strategy/url_strategy.dart';
 
+import 'package:nyoko/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 // ignore: depend_on_referenced_packages
 import 'package:firebase_core/firebase_core.dart';
-import 'package:zipy_flutter/zipy_flutter.dart';
 import 'firebase_options.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:firebase_messaging/firebase_messaging.dart';
-
-import 'package:nyoko/Utils/web-functions.dart'
-    if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
 
 const fetchBackground = "fetchBackground";
 // Mandatory if the App is obfuscated or using Flutter 3.1+
@@ -42,7 +38,7 @@ Future<void> main() async {
   final LocalStorage storage = LocalStorage('nyoko');
   runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized();
-    Zipy.init(key: '3a58b452');
+    // Zipy.init(key: 'ba06908f');
     await storage.ready;
     AuthController authController = Get.put(AuthController());
     try {
@@ -50,6 +46,7 @@ Future<void> main() async {
     } catch (e) {
       print(e);
     }
+
     if (js.WebFunctions().isMobileBrowser()) {
       js.FocusOutDetector(
         onFocusOut: () {},
@@ -78,15 +75,11 @@ Future<void> main() async {
     );
     setPathUrlStrategy();
     runApp(const RestartWidget(child: MyApp()));
-  }, (error, stackTrace) async {
+  }, (error, stackTrace) {
     print('Error captured in web logs: $error, Stack Trace: $stackTrace');
     Sentry.captureException(
       error,
       stackTrace: stackTrace,
-    );
-    await Zipy.logException(
-      exceptionObj: error,
-      message: stackTrace.toString(),
     );
   });
 }

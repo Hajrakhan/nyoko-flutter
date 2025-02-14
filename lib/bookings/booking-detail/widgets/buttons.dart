@@ -8,6 +8,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
@@ -17,27 +19,31 @@ import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/photovault/screens/external-linkk-screen.dart';
 import 'package:path/path.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:nyoko/Utils/web-functions.dart'
-    if (dart.library.io) 'package:nyoko/Utils/random.dart' as js;
+import 'package:nyoko/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
 
 class BookingButtons {
   attachLink(bookingStatus, bookingId, context, isWeb) {
     BookingDetailController bookingDetailController = Get.find();
-    return Obx(() => Expanded(
-            child: BookingDetailWidgets.actionButton(
-          icon: const Icon(Icons.visibility_outlined,
-              color: ColorConsts.kAcceptButtonColor, size: 20),
-          isWeb: isWeb,
-          fill: bookingDetailController.linkController.value.text == ""
-              ? true
-              : false,
-          title: bookingDetailController.linkController.value.text == ''
-              ? 'Attach Link'
-              : 'Link Attached',
-          color: Colors.green.withOpacity(0.8),
-          onPressed: () => BookingDetailWidgets.attachALinkPopup(
-              isWeb, context, bookingId, bookingStatus),
-        )));
+    if (bookingDetailController.isLinkLoading.value == true) {
+      return BookingButtons().buttonShimmer(context);
+    } else {
+      return Obx(() => Expanded(
+              child: BookingDetailWidgets.actionButton(
+            icon: const Icon(Icons.visibility_outlined,
+                color: ColorConsts.kAcceptButtonColor, size: 20),
+            isWeb: isWeb,
+            fill: bookingDetailController.linkController.value.text == ""
+                ? true
+                : false,
+            title: bookingDetailController.linkController.value.text == ''
+                ? 'Attach Link'
+                : 'Link Attached',
+            color: Colors.green.withOpacity(0.8),
+            onPressed: () => BookingDetailWidgets.attachALinkPopup(
+                isWeb, context, bookingId, bookingStatus),
+          )));
+    }
   }
 
   Widget seeLinkedPhotosButton(context, isWeb) {
@@ -55,8 +61,7 @@ class BookingButtons {
               js.WebFunctions()
                   .open(bookingDetailController.folderName!.externalLink!);
             } catch (e) {
-              showSnackBar(
-                  "Unable to open this link, Invalid url", false, context);
+              showSnackBar(ValidationErrors.invalidUrl, false, context);
             }
           } else {
             Navigator.of(context).push(MaterialPageRoute(
@@ -73,7 +78,7 @@ class BookingButtons {
             onTap: () async {
               await Clipboard.setData(ClipboardData(
                   text: bookingDetailController.folderName!.externalLink!));
-              showSnackBar("Copied to Clipboard!", true, context);
+              showSnackBar(SuccessMessage.copiedToClipboard, true, context);
             }));
   }
 
@@ -114,7 +119,7 @@ class BookingButtons {
                           {
                             bookingDetailController.isError.value = true,
                             bookingDetailController.error.value =
-                                'Please upload images before marking the job as done'
+                                SystemErrorMessages.attachLinkBeforeDelivery
                           }
                         else
                           {
@@ -125,7 +130,7 @@ class BookingButtons {
             } else {
               bookingDetailController.isError.value = true;
               bookingDetailController.error.value =
-                  'Please attach a link before delivering the booking';
+                  SystemErrorMessages.attachLinkBeforeDelivery;
             }
           }),
     );
@@ -142,17 +147,17 @@ class BookingButtons {
               color: ColorConsts.kAcceptButtonColor),
           color: const Color.fromRGBO(52, 199, 89, 1),
           onPressed: () async {
-            EasyLoading.show(status: 'Confirming your booking...');
             int status = await bookingDetailController.updateBookingStatus(
                 status: 'Confirmed', context: context);
             if (status == 200) {
             } else if (status == 406) {
               bookingDetailController.isError.value = true;
               bookingDetailController.error.value =
-                  'You have already confirmed a booking at this time and slot';
+                  SystemErrorMessages.bookingAlreadyConfirmed;
             } else {
               bookingDetailController.isError.value = true;
-              bookingDetailController.error.value = 'Failed to update status';
+              bookingDetailController.error.value =
+                  SystemErrorMessages.failedToUpdateStatus;
             }
           }),
     );
@@ -169,8 +174,6 @@ class BookingButtons {
               color: ColorConsts.kCancelButtonColor),
           color: ColorConsts.kCancelButtonColor,
           onPressed: () {
-            EasyLoading.show(status: 'Cancelling your booking...');
-
             bookingDetailController
                 .updateBookingStatus(status: 'Cancelled', context: context)
                 .then((status) {
@@ -181,9 +184,9 @@ class BookingButtons {
 
                 bookingDetailController.isError.value = true;
                 bookingDetailController.error.value =
-                    'You have already confirmed a booking at this time and slot';
+                    SystemErrorMessages.bookingAlreadyConfirmed;
               } else {
-                EasyLoading.showError('Failed to update status');
+                EasyLoading.showError(SystemErrorMessages.failedToUpdateStatus);
               }
             });
           }),

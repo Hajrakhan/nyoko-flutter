@@ -1,7 +1,8 @@
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/app_routes.dart';
+import 'package:nyoko/admin/screens/photographer/photographer.dart';
+import 'package:nyoko/Utils/routes/app_routes.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/auth/screens/forgot-password/forget_password_screen.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
@@ -41,21 +42,43 @@ import 'package:nyoko/settings/screens/privacypolicy.dart';
 import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
-import '../auth/screens/signup_screen.dart';
+import '../../auth/screens/signup_screen.dart';
 
 class AppRouteList {
-  //AUTH
+  //admin
+  // admin Photographer
+  adminPhotographer() => GoRoute(
+      path: '${AppRoutes.adminPhotoProfile}/:photographerId',
+      builder: (_, __) {
+        int id =
+            int.parse(decodeBookingId(__.pathParameters['photographerId']!));
+        return PhotographerProfileAdmin(id: id);
+      },
+      routes: [AppRouteList().packagesDetailScreen(null)]);
+  adminPackagesDetailScreen(_shellNavigatorKey) => GoRoute(
+          path: '${AppRoutes.packagesDetailScreen}/:packageDetailId',
+          builder: (_, __) {
+            int id = int.parse(
+                decodeBookingId(__.pathParameters['packageDetailId']!));
 
-  loginScreen(_shellNavigatorKey) => GoRoute(
+            return PackageDetailScreen(
+              packageId: id,
+            );
+          },
+          routes: [
+            AppRouteList().packagesPortfolioScreen(_shellNavigatorKey),
+          ]);
+  //AUTH
+  loginScreen(_shellNavigatorKey, String path) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
-      path: AppRoutes.loginScreen,
+      path: path,
       pageBuilder: (_, __) => NoTransitionPage(child: LoginScreen()));
-  resetPasswordScreen(_shellNavigatorKey) => GoRoute(
-      path: AppRoutes.resetPasswordScreen,
+  resetPasswordScreen(_shellNavigatorKey, String path) => GoRoute(
+      path: path,
       parentNavigatorKey: _shellNavigatorKey,
       builder: (context, __) => ResetPassScreen());
-  otpScreen(_shellNavigatorKey) => GoRoute(
-        path: AppRoutes.otpScreen,
+  otpScreen(_shellNavigatorKey, String path) => GoRoute(
+        path: path,
         parentNavigatorKey: _shellNavigatorKey,
         redirect: (context, state) {
           if (state.extra == null) {
@@ -69,22 +92,22 @@ class AppRouteList {
           return OtpVerificationScreen(email: email);
         },
       );
-  signupScreen(_shellNavigatorKey) => GoRoute(
+  signupScreen(_shellNavigatorKey, String path) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
-      path: AppRoutes.signupScreen,
+      path: path,
       builder: (_, __) => SignupScreen());
-  forgotPassword(_shellNavigatorKey) => GoRoute(
+  forgotPassword(_shellNavigatorKey, String path) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
-      path: AppRoutes.forgotPassword,
+      path: path,
       builder: (_, __) => ForgotPasswordScreen());
-  termsAndConditions1(_shellNavigatorKey) => GoRoute(
+  termsAndConditions1(_shellNavigatorKey, String path) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
-      path: AppRoutes.termsAndConditions,
+      path: path,
       builder: (_, __) => TermsAndConditions());
 
-  privacyPolicyScreen1(_shellNavigatorKey) => GoRoute(
+  privacyPolicyScreen1(_shellNavigatorKey, String path) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
-      path: AppRoutes.privacyPolicyScreen,
+      path: path,
       builder: (_, __) => PrivacyPolicy());
 
   photographerProfileScreen(_shellNavigatorKey) => GoRoute(
@@ -159,8 +182,6 @@ class AppRouteList {
             packageDetailId = int.parse(
                 decodeBookingId(state.pathParameters['packageDetailId']!));
           }
-          print("knbhgvcfdfvgyhujikokijnbhgvfcdxcfrtgyhujiokijnbhgvhyu");
-          print(packageDetailId);
           return CreateBookingScreen(
             packageDetailId: packageDetailId,
             id: id,
@@ -233,13 +254,9 @@ class AppRouteList {
           builder: (context, state) {
             int bookingId =
                 int.parse(decodeBookingId(state.pathParameters['id']!)!);
-            final bookingModel = state.extra is Map
-                ? (state.extra as Map)["booking"] as BookingModel?
-                : null;
 
             return ViewBookingDetailScreen(
               bookingId: bookingId,
-              bookingModel: bookingModel,
             );
           },
           routes: [
@@ -257,12 +274,9 @@ class AppRouteList {
         Get.delete<BookingDetailController>();
         int bookingId =
             int.parse(decodeBookingId(state.pathParameters['id']!)!);
-        final bookingModel = state.extra is Map
-            ? (state.extra as Map)["booking"] as BookingModel?
-            : null;
+
         return ViewBookingDetailScreen(
           bookingId: bookingId,
-          bookingModel: bookingModel,
         );
       },
       routes: []);
