@@ -139,7 +139,7 @@ class BookingDetailApp extends StatelessWidget {
                         .replaceFirst(
                             ':id', encodeBookingId(bookingId.toString()));
                     GoRouter.of(context)
-                        .push('$currentPath/${AppRoutes.bookingsHistory}');
+                        .go('$currentPath/${AppRoutes.bookingsHistory}');
                   },
                   child: Container(
                       height: 20,
