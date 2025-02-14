@@ -236,16 +236,6 @@ class _MapScreenState extends State<MessagesMapScreen> {
                     ],
                   ),
                 ),
-                if (MediaQuery.of(context).viewInsets.bottom > 0)
-                  Positioned(
-                    top: 0,
-                    bottom: 0,
-                    child: Container(
-                      color: ColorConsts.kBackgroundColor,
-                      height: MediaQuery.of(context).size.height * 0.8,
-                      width: MediaQuery.of(context).size.width,
-                    ),
-                  ),
               ]),
               const SizedBox(
                 height: 20,
@@ -326,7 +316,7 @@ class _MapScreenState extends State<MessagesMapScreen> {
         itemBuilder: (context, index, Prediction prediction) {
           return Container(
               decoration: BoxDecoration(
-                color: ColorConsts.kBackgroundColor.withOpacity(0.8),
+                color: ColorConsts.kBackgroundColor,
               ),
               padding: const EdgeInsets.all(0),
               child: ListTile(
