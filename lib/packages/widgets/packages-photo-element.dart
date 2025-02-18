@@ -36,6 +36,7 @@ class _PortfolioElementState extends State<PackagesPortfolioElement> {
 
     return InkWell(
       onTap: () => {
+        print(packagesController.localportfolioIds),
         setState(() {
           if (widget.uploadFromGallery) {
             packagesController.localImagesFromGallery.removeAt(widget.index);
@@ -43,10 +44,14 @@ class _PortfolioElementState extends State<PackagesPortfolioElement> {
             packagesController.localportfolioIds.remove(widget.id);
           } else {
             if (packagesController.localportfolioIds.contains(widget.id)) {
+              print("Removing");
               packagesController.localportfolioIds.remove(widget.id);
+              print(packagesController.localportfolioIds);
             } else {
               if (packagesController.localportfolioIds.length < 30) {
+                print("adding");
                 packagesController.localportfolioIds.add(widget.id);
+                print(packagesController.localportfolioIds);
               } else {
                 showSnackBar(
                     ValidationErrors.maxPortfolioImagesCheck, false, context);
@@ -62,12 +67,6 @@ class _PortfolioElementState extends State<PackagesPortfolioElement> {
             placeholder: (context, url) => Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
-                image: DecorationImage(
-                  image: widget.thumbnail != ''
-                      ? NetworkImage(widget.thumbnail)
-                      : const NetworkImage('https://via.placeholder.com/150'),
-                  fit: BoxFit.cover,
-                ),
               ),
             ),
             imageBuilder: (context, imageProvider) => Container(

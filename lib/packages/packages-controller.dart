@@ -129,6 +129,7 @@ class PackagesController extends GetxController {
   initializeEditPackage() async {
     await portfolioController.getPortfolioBe();
     imagesFromGallery.value = [];
+    portfolioIds.value = [];
     for (var element in selectedPackage.value.bookingItem!.portfolioImages!) {
       if (portfolioController.portfolio.any((e) => e.id == element.id)) {
       } else {
@@ -158,8 +159,6 @@ class PackagesController extends GetxController {
         '${selectedPackage.value.bookingItem?.description}'.capitalize ?? '';
     selectedImagePath.value =
         selectedPackage.value.bookingItem?.coverImage ?? "";
-    localportfolioIds.value = [...portfolioIds];
-    localImagesFromGallery.value = [...imagesFromGallery];
 
     await getAllCatagories();
     selectedCategory = catagories
