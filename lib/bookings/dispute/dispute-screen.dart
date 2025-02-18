@@ -26,6 +26,8 @@ class Dispute extends StatelessWidget {
     this.isWeb,
   });
   BookingDetailController controller = Get.find();
+  final formKey = GlobalKey<FormState>();
+
   DisputeController disputeController = Get.put(DisputeController());
   int? bookingId;
   bool? isWeb;
@@ -184,94 +186,100 @@ class Dispute extends StatelessWidget {
   }
 
   startADispute(context, Function onSubmit, bool? isWeb) {
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Container(
-          padding: const EdgeInsets.only(bottom: 5),
-          child: Text("Why do you want to start a dispute?",
-              style:
-                  WebStyles.h6Bold(color: ColorConsts.kHeadingsAndLogosColor))),
-      Text(
-          "Your dispute is handled anonymously. If you're reporting an intellectual property infringement, your identity may be disclosed. For immediate danger, contact local emergency services—do not delay.",
-          style: isWeb == true
-              ? WebStyles.h9(ColorConsts.kBodyTextColor, letterspacing: 0.5)
-              : AppStyles.h10(color: ColorConsts.kBodyTextColor)),
-      const SizedBox(
-        height: 15,
-      ),
-      disputeController.error.value != ""
-          ? Container(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: InfoWidget(
-                content: disputeController.error.value,
-                type: disputeController.isError.value == true
-                    ? AppString.error
-                    : AppString.success,
-              ),
-            )
-          : const SizedBox.shrink(),
-      Form(
-        child: inputField(
-          context: context,
-          title: 'Please provide details of your dispute here',
-          controller: disputeController.detailsController,
-          inputType: TextInputType.text,
-          obscureText: false,
-          maxLines: 5,
-          validator: Validators.detailValidation,
-        ),
-      ),
-      const SizedBox(
-        height: 20,
-      ),
-      SizedBox(
-        width: MediaQuery.of(context).size.width * 0.9,
-        child: TextButton(
-          onPressed: () => onSubmit(),
-          style: ButtonStyle(
-            backgroundColor:
-                WidgetStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
-            shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-              RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(7),
-              ),
-            ),
-            padding: WidgetStateProperty.all(
-              EdgeInsets.symmetric(
-                  vertical: isWeb == true ? 20 : 10, horizontal: 25),
+    return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+              padding: const EdgeInsets.only(bottom: 5),
+              child: Text("Why do you want to start a dispute?",
+                  style: WebStyles.h6Bold(
+                      color: ColorConsts.kHeadingsAndLogosColor))),
+          Text(
+              "Your dispute is handled anonymously. If you're reporting an intellectual property infringement, your identity may be disclosed. For immediate danger, contact local emergency services—do not delay.",
+              style: isWeb == true
+                  ? WebStyles.h9(ColorConsts.kBodyTextColor, letterspacing: 0.5)
+                  : AppStyles.h10(color: ColorConsts.kBodyTextColor)),
+          const SizedBox(
+            height: 15,
+          ),
+          disputeController.error.value != ""
+              ? Container(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: InfoWidget(
+                    content: disputeController.error.value,
+                    type: disputeController.isError.value == true
+                        ? AppString.error
+                        : AppString.success,
+                  ),
+                )
+              : const SizedBox.shrink(),
+          Form(
+            key: formKey,
+            child: inputField(
+              context: context,
+              title: 'Please provide details of your dispute here',
+              controller: disputeController.detailsController,
+              inputType: TextInputType.text,
+              obscureText: false,
+              maxLines: 5,
+              validator: Validators.disputeValidation,
             ),
           ),
-          child: const Text(
-            'Submit',
-            style: TextStyle(
-              color: Colors.black,
-              fontWeight: FontWeight.bold,
-              fontSize: 16,
+          const SizedBox(
+            height: 20,
+          ),
+          SizedBox(
+            width: MediaQuery.of(context).size.width * 0.9,
+            child: TextButton(
+              onPressed: () => onSubmit(),
+              style: ButtonStyle(
+                backgroundColor:
+                    WidgetStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
+                shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                  RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(7),
+                  ),
+                ),
+                padding: WidgetStateProperty.all(
+                  EdgeInsets.symmetric(
+                      vertical: isWeb == true ? 20 : 10, horizontal: 25),
+                ),
+              ),
+              child: const Text(
+                'Submit',
+                style: TextStyle(
+                  color: Colors.black,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
+              ),
             ),
           ),
-        ),
-      ),
-      SizedBox(height: 20),
-      AlignmentConstants().bottomPaddingConst(context)
-    ]);
+          SizedBox(height: 20),
+          if (!isWeb!) AlignmentConstants().bottomPaddingConst(context)
+        ]);
   }
 
   onDisputeSubmit(context, isWeb) async {
-    bool? status = await disputeController.startDispute(
-        context, controller.selectedBooking!.value.id);
-    if (status == true) {
-      Navigator.of(context).pop();
-      controller.selectedBooking!.value.dispute = true;
-      controller.selectedBooking!.refresh();
-      if (isWeb) {
-        DisputeReusedWidgets()
-            .alertBox(context, DisputeReusedWidgets().disputeSubmitted(isWeb));
-      } else {
-        return disputeSubmittedBottomSheet(context);
-      }
-    } else if (status == false) {
-      Navigator.of(context).pop();
+    if (formKey.currentState!.validate()) {
+      bool? status = await disputeController.startDispute(
+          context, controller.selectedBooking!.value.id);
+      if (status == true) {
+        Navigator.of(context).pop();
+        controller.selectedBooking!.value.dispute = true;
+        controller.selectedBooking!.refresh();
+        if (isWeb) {
+          DisputeReusedWidgets().alertBox(
+              context, DisputeReusedWidgets().disputeSubmitted(isWeb));
+        } else {
+          return disputeSubmittedBottomSheet(context);
+        }
+      } else if (status == false) {
+        Navigator.of(context).pop();
 
-      showSnackBar(SystemErrorMessages.failedToCreateDispute, false, context);
+        showSnackBar(SystemErrorMessages.failedToCreateDispute, false, context);
+      }
     }
   }
 
@@ -365,7 +373,11 @@ class Dispute extends StatelessWidget {
   }
 }
 
-void showSnackBar(String text, bool success, BuildContext context) {
+void showSnackBar(
+  String text,
+  bool success,
+  BuildContext context,
+) {
   Flushbar(
     message: text,
     backgroundColor: success
@@ -374,14 +386,20 @@ void showSnackBar(String text, bool success, BuildContext context) {
     margin: const EdgeInsets.all(10),
     borderRadius: BorderRadius.circular(8),
     duration: const Duration(seconds: 3),
+    icon: success == false
+        ? SvgPicture.asset(
+            'assets/icons/error.svg',
+          )
+        : SvgPicture.asset(
+            'assets/icons/sucess.svg',
+          ),
     messageText: Text(
       text,
       style: const TextStyle(
-        fontFamily: 'lato',
-        fontSize: 12,
-        fontWeight: FontWeight.w600,
-        color: Color.fromARGB(255, 238, 238, 238),
-      ),
+          fontFamily: 'lato',
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+          color: ColorConsts.kHeadingsAndLogosColor),
     ),
     flushbarPosition: FlushbarPosition.TOP, // Show at the top
   ).show(context);

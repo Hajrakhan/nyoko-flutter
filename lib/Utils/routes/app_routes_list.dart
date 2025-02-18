@@ -330,7 +330,7 @@ class AppRouteList {
       path: AppRoutes.changeUsernameScreen,
       parentNavigatorKey: _shellNavigatorKey,
       redirect: (context, state) => redirect(context),
-      builder: (_, __) => const ChangeUsernameScreen());
+      builder: (_, __) => ChangeUsernameScreen());
   changePassword(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.changepasswordScreen,
       parentNavigatorKey: _shellNavigatorKey,

@@ -15,7 +15,8 @@ import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/settings/widgets/field-shimmer-loader.dart';
 
 class ChangeUsernameScreen extends StatelessWidget {
-  const ChangeUsernameScreen({super.key});
+  ChangeUsernameScreen({super.key});
+  final formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +34,7 @@ class ChangeUsernameScreen extends StatelessWidget {
             child: Column(
               children: [
                 const SizedBox(height: 20),
-                changeUsernameWidget(context, false)
+                changeUsernameWidget(context, false, formKey)
               ],
             ),
           ),
@@ -43,98 +44,105 @@ class ChangeUsernameScreen extends StatelessWidget {
   }
 }
 
-Widget changeUsernameWidget(context, isWeb) {
+Widget changeUsernameWidget(context, isWeb, GlobalKey<FormState> formKey) {
   AccountController accountController = Get.put(AccountController());
   ProfileController profileController = Get.put(ProfileController());
   profileController.getProfile();
-  return Obx(() => Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          isWeb
-              ? WebReusedWidgets.headingWidget(AppString.changeUsernameHeading)
-              : ReusedWidgets.headingWidget(AppString.changeUsernameHeading),
-          SizedBox(
-            height: isWeb ? 10 : 20,
-          ),
-          accountController.error.value != ""
-              ? Container(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: InfoWidget(
-                    content: accountController.error.value,
-                    type: accountController.isError.value == true
-                        ? AppString.error
-                        : AppString.success,
-                  ),
-                )
-              : const SizedBox.shrink(),
-          const SizedBox(height: 20),
-          profileController.isLoading.value == false
-              ? inputField(
-                  context: context,
-                  isWeb: isWeb,
-                  title: "Current Username",
-                  initialValue: profileController.profile.value.username,
-                  controller: null,
-                  obscureText: false,
-                  inputType: TextInputType.text,
-                  readOnly: true,
-                  validator: Validators.passwordValidation)
-              : textFieldLoading(),
-          const SizedBox(height: 20),
-          inputField(
-              context: context,
-              isWeb: isWeb,
-              title: TextFieldHint.currentPassword,
-              controller: accountController.passwordController,
-              obscureText: accountController.showPassword.value ? false : true,
-              trailingIcon: GestureDetector(
-                onTap: accountController.onIconClick,
-                child: Padding(
-                  padding: const EdgeInsets.only(right: 5, top: 5),
-                  child: Icon(
-                    accountController.showPassword.value
-                        ? Icons.visibility
-                        : Icons.visibility_off,
-                    color: Colors.grey,
-                    size: 20,
+  return Obx(() => Form(
+        key: formKey,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            isWeb
+                ? WebReusedWidgets.headingWidget(
+                    AppString.changeUsernameHeading)
+                : ReusedWidgets.headingWidget(AppString.changeUsernameHeading),
+            SizedBox(
+              height: isWeb ? 10 : 20,
+            ),
+            accountController.error.value != ""
+                ? Container(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: InfoWidget(
+                      content: accountController.error.value,
+                      type: accountController.isError.value == true
+                          ? AppString.error
+                          : AppString.success,
+                    ),
+                  )
+                : const SizedBox.shrink(),
+            const SizedBox(height: 20),
+            profileController.isLoading.value == false
+                ? inputField(
+                    context: context,
+                    isWeb: isWeb,
+                    title: "Current Username",
+                    initialValue: profileController.profile.value.username,
+                    controller: null,
+                    obscureText: false,
+                    inputType: TextInputType.text,
+                    readOnly: true,
+                    validator: Validators.passwordValidation)
+                : textFieldLoading(),
+            const SizedBox(height: 20),
+            inputField(
+                context: context,
+                isWeb: isWeb,
+                title: TextFieldHint.currentPassword,
+                controller: accountController.passwordController,
+                obscureText:
+                    accountController.showPassword.value ? false : true,
+                trailingIcon: GestureDetector(
+                  onTap: accountController.onIconClick,
+                  child: Padding(
+                    padding: const EdgeInsets.only(right: 5, top: 5),
+                    child: Icon(
+                      accountController.showPassword.value
+                          ? Icons.visibility
+                          : Icons.visibility_off,
+                      color: Colors.grey,
+                      size: 20,
+                    ),
                   ),
                 ),
-              ),
-              inputType: TextInputType.visiblePassword,
-              validator: Validators.passwordValidation),
-          const SizedBox(height: 20),
-          inputField(
-              isWeb: isWeb,
-              context: context,
-              title: TextFieldHint.newUsername,
-              controller: accountController.usernameController,
-              obscureText: false,
-              inputType: TextInputType.emailAddress,
-              validator: Validators.passwordValidation),
-          const SizedBox(height: 30),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Expanded(
-                child: SettingButtons.cancelBtnCommon(
-                    isWeb: isWeb,
-                    text: 'Cancel',
-                    onPressed: () =>
-                        accountController.onCancel(context, isWeb)),
-              ),
-              SizedBox(
-                width: isWeb ? 30 : 20,
-              ),
-              Expanded(
-                child: SettingButtons.submitBtnCommon(
-                    text: 'Submit',
-                    isWeb: isWeb,
-                    onPressed: () =>
-                        accountController.onChangeUsername(context)),
-              )
-            ],
-          )
-        ],
+                inputType: TextInputType.visiblePassword,
+                validator: Validators.passwordValidation),
+            const SizedBox(height: 20),
+            inputField(
+                isWeb: isWeb,
+                context: context,
+                title: TextFieldHint.newUsername,
+                controller: accountController.usernameController,
+                obscureText: false,
+                inputType: TextInputType.emailAddress,
+                validator: Validators.passwordValidation),
+            const SizedBox(height: 30),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: SettingButtons.cancelBtnCommon(
+                      isWeb: isWeb,
+                      text: 'Cancel',
+                      onPressed: () =>
+                          accountController.onCancel(context, isWeb)),
+                ),
+                SizedBox(
+                  width: isWeb ? 30 : 20,
+                ),
+                Expanded(
+                  child: SettingButtons.submitBtnCommon(
+                      text: 'Submit',
+                      isWeb: isWeb,
+                      onPressed: () {
+                        if (formKey.currentState!.validate())
+                          accountController.onChangeUsername(context);
+                      }),
+                )
+              ],
+            )
+          ],
+        ),
       ));
 }

@@ -15,6 +15,7 @@ class ActionButtons {
 
   show(context, isWeb) {
     BookingDetailController bookingDetailController = Get.find();
+    // USER
     if (!AuthController().isVerifiedPhotographer) {
       if (bookingDetailController.userActionStatuses
           .contains(bookingDetailController.bookingStatus)) {
@@ -43,10 +44,11 @@ class ActionButtons {
       } else {
         return const SizedBox.shrink();
       }
-    } else {
+    }
+    // photographer
+    else {
       if (bookingDetailController.photographerActionStatuses
-              .contains(bookingDetailController.bookingStatus) &&
-          bookingDetailController.selectedBooking!.value.dispute != true) {
+          .contains(bookingDetailController.bookingStatus)) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

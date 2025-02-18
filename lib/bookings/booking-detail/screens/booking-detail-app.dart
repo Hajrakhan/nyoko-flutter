@@ -8,6 +8,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:nyoko/bookings/booking-detail/widgets/action_widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
@@ -28,6 +29,7 @@ class BookingDetailApp extends StatelessWidget {
           resizeToAvoidBottomInset: kIsWeb ? false : true,
           appBar: getAppBar(context),
           body: SingleChildScrollView(
+            controller: bookingDetailController.yourScrollController,
             child: Container(
                 width: MediaQuery.of(context).size.width,
                 margin: const EdgeInsets.only(
@@ -44,6 +46,8 @@ class BookingDetailApp extends StatelessWidget {
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
+                                  Text(bookingDetailController.error.value),
+                                  Text("jbnjk"),
                                   BookingDetailWidgets.errorCard(),
                                   BookingDetailWidgets().topCard(
                                     isWeb: false,
@@ -64,8 +68,9 @@ class BookingDetailApp extends StatelessWidget {
                                       false, context),
                                   BookingDetailCommonWidgets.dividerLine(),
                                   BookingDetailWidgets.statusCard(),
-                                  BookingDetailWidgets.actionsWidget(
-                                      context: context, isWeb: false),
+                                  bookingDetailController.dispute == true
+                                      ? const SizedBox.shrink()
+                                      : ActionButtons().show(context, false),
                                   BookingDetailWidgets.reviewWidget()!,
                                   Padding(
                                     padding: const EdgeInsets.only(bottom: 60),

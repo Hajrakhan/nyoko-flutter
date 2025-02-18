@@ -153,6 +153,13 @@ class Validators {
     return null;
   }
 
+  static String? disputeValidation(value) {
+    if (value.isEmpty) {
+      return ValidationErrors.emptyDisputeField;
+    }
+    return null;
+  }
+
   static String? attachALinkValidation(value) {
     if (value.isEmpty) {
       return ValidationErrors.emptyLink;

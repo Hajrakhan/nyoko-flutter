@@ -9,6 +9,7 @@ import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
 import 'package:nyoko/Utils/text_consts/photoshoot_detail_action_text.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:nyoko/bookings/booking-detail/widgets/action_widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
@@ -26,7 +27,6 @@ class BookingDetailWeb extends StatelessWidget {
   final BookingModel? bookingModel;
 
   BookingDetailWeb({super.key, required this.bookingId, this.bookingModel});
-  final yourScrollController = ScrollController();
 
   @override
   Widget build(BuildContext context) {
@@ -39,11 +39,11 @@ class BookingDetailWeb extends StatelessWidget {
             thumbColor: ColorConsts.kCardsColor,
             radius: Radius.circular(20),
             thumbVisibility: true,
-            controller: yourScrollController,
+            controller: bookingDetailController.yourScrollController,
             thickness: 10,
             trackVisibility: true,
             child: SingleChildScrollView(
-              controller: yourScrollController,
+              controller: bookingDetailController.yourScrollController,
               child: Container(
                 width: MediaQuery.of(context).size.width,
                 margin: EdgeInsets.symmetric(
@@ -58,8 +58,9 @@ class BookingDetailWeb extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.start,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              BookingDetailWidgets.errorCard(),
-                              space(),
+                              const SizedBox(
+                                height: 20,
+                              ),
                               Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
@@ -117,7 +118,18 @@ class BookingDetailWeb extends StatelessWidget {
                                 ],
                               ),
                               const SizedBox(
-                                height: 30,
+                                height: 10,
+                              ),
+                              Center(
+                                child: Container(
+                                  alignment: Alignment.center,
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.28,
+                                  child: BookingDetailWidgets.errorCard(),
+                                ),
+                              ),
+                              const SizedBox(
+                                height: 10,
                               ),
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.start,
@@ -199,8 +211,9 @@ class BookingDetailWeb extends StatelessWidget {
                                     ]),
                               ),
                               space(),
-                              BookingDetailWidgets.actionsWidget(
-                                  context: context, isWeb: true),
+                              bookingDetailController.dispute == true
+                                  ? const SizedBox.shrink()
+                                  : ActionButtons().show(context, true),
                               BookingDetailWidgets.reviewWidget()!,
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.center,

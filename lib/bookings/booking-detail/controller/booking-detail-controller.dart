@@ -22,6 +22,7 @@ class BookingDetailController extends GetxController {
   RxInt ratingSelected = 0.obs;
   final TextEditingController reviewController = TextEditingController();
   RxBool isError = false.obs;
+  final yourScrollController = ScrollController();
 
   RxString error = "".obs;
   Rx<BookingModel>? selectedBooking;
@@ -149,24 +150,30 @@ class BookingDetailController extends GetxController {
   }
 
   updateBookingStatus({required String status, required context}) async {
-    try {
-      EasyLoading.show(status: LoadingMessage.updating);
+    if (linkController.value.text != "" && status == "") {
+      isError.value = true;
+      error.value = SystemErrorMessages.attachLinkBeforeDelivery;
+    } else {
+      try {
+        EasyLoading.show(status: LoadingMessage.updating);
+        isError.value = false;
+        error.value = "";
+        int response =
+            await Bookings().updateStatus(selectedBooking!.value.id!, status);
 
-      isError.value = false;
-      error.value = "";
-      int response =
-          await Bookings().updateStatus(selectedBooking!.value.id!, status);
+        if (response == 200) {
+          selectedBooking!.value.bookingStatus!.name = status;
+          selectedBooking!.refresh();
+        }
+        return response;
+      } catch (e) {
+        String errorMessage = parseError(e);
 
-      if (response == 200) {
-        selectedBooking!.value.bookingStatus!.name = status;
-        selectedBooking!.refresh();
+        isError.value = true;
+        error.value = errorMessage;
+      } finally {
+        EasyLoading.dismiss();
       }
-      return response;
-    } catch (e) {
-      String errorMessage = parseError(e);
-      showSnackBar(errorMessage, false, context);
-    } finally {
-      EasyLoading.dismiss();
     }
   }
 

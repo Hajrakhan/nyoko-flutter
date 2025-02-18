@@ -121,6 +121,7 @@ class CreateBookingController extends GetxController {
 
   createPhotoshoot(context, isWeb) async {
     //check if the package is selected
+
     try {
       if (selectedPkg!.value.id == null) {
         throw Exception(ValidationErrors.emptyPackage);
