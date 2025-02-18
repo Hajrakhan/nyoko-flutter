@@ -71,7 +71,7 @@ class BookingDetailApp extends StatelessWidget {
                                       : ActionButtons().show(context, false),
                                   BookingDetailWidgets.reviewWidget()!,
                                   Padding(
-                                    padding: const EdgeInsets.only(bottom: 60),
+                                    padding: const EdgeInsets.only(bottom: 20),
                                     child: Dispute(
                                       isWeb: false,
                                     ),

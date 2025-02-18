@@ -20,9 +20,9 @@ class AlignmentConstants {
   }
 
   bottomPaddingConst(context) {
-    return SizedBox(
+    return Container(
         height: MediaQuery.of(context).viewInsets.bottom > 0
             ? 0
-            : MediaQuery.of(context).size.height * 0.09);
+            : MediaQuery.of(context).size.height * 0.11);
   }
 }

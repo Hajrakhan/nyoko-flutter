@@ -162,7 +162,7 @@ class PhotographerProfileAdminApp extends StatelessWidget {
                             null)
                           idCard(),
                         AlignmentConstants().bottomPaddingConst(context),
-                        SizedBox(
+                        Container(
                           height: 60,
                         )
                       ])),

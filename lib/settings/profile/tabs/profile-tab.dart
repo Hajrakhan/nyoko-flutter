@@ -121,9 +121,6 @@ class ProfileShow extends StatelessWidget {
                     photographerProfile:
                         profileController.photographerProfile.value,
                   ),
-                  const SizedBox(
-                    height: 20,
-                  )
                 ],
               )
             ]),

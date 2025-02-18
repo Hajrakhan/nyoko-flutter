@@ -152,7 +152,7 @@ class BookingDetailController extends GetxController {
 
   updateBookingStatus({required String status, required context}) async {
     try {
-      if (!(linkController.value.text != "" && status == AppString.delivered)) {
+      if ((linkController.value.text == "" && status == AppString.delivered)) {
         throw Exception(SystemErrorMessages.attachLinkBeforeDelivery);
       } else {
         EasyLoading.show(status: LoadingMessage.updating);
