@@ -46,8 +46,6 @@ class BookingDetailApp extends StatelessWidget {
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(bookingDetailController.error.value),
-                                  Text("jbnjk"),
                                   BookingDetailWidgets.errorCard(),
                                   BookingDetailWidgets().topCard(
                                     isWeb: false,

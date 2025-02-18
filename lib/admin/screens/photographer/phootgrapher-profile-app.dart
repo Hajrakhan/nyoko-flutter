@@ -101,7 +101,6 @@ class PhotographerProfileAdminApp extends StatelessWidget {
                         ),
                         Padding(
                             padding: const EdgeInsets.symmetric(
-                                vertical: 20,
                                 horizontal:
                                     AlignmentConstants.horizontalPadding),
                             child: header(
@@ -158,6 +157,10 @@ class PhotographerProfileAdminApp extends StatelessWidget {
                                     ),
                             ],
                           ),
+                        if (adminController.photographerProfile.value
+                                .userSettings?.idCard !=
+                            null)
+                          idCard(),
                         AlignmentConstants().bottomPaddingConst(context),
                         SizedBox(
                           height: 60,
@@ -183,6 +186,30 @@ class PhotographerProfileAdminApp extends StatelessWidget {
             ));
       }
     });
+  }
+
+  Widget idCard() {
+    AdminControlller adminController = Get.find();
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+          horizontal: AlignmentConstants.horizontalPadding),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ProfileHeading.app('ID Card'),
+          Container(
+            width: double.infinity,
+            child: ClipRRect(
+              child: CachedNetworkImage(
+                imageUrl: adminController
+                    .photographerProfile.value.userSettings!.idCard!,
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   Widget header(PhotographerFullProfile profile, context) {

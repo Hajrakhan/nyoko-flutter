@@ -158,11 +158,8 @@ class PhotographerProfileAdminWeb extends StatelessWidget {
                                               adminController
                                                   .photographerProfile.value,
                                         ),
-                                        if (adminController
-                                                .photographerProfile
-                                                .value
-                                                .userSettings
-                                                ?.portfolioPDF !=
+                                        if (adminController.photographerProfile
+                                                .value.userSettings?.idCard !=
                                             null)
                                           idCard(width1),
                                         const SizedBox(
@@ -447,6 +444,7 @@ class PhotographerProfileAdminWeb extends StatelessWidget {
     AdminControlller adminController = Get.find();
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ProfileHeading.web("ID Card"),
         Container(

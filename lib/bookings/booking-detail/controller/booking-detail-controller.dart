@@ -3,6 +3,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/functions/parse_error.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/Utils/text_consts/loading_message.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
@@ -150,11 +151,10 @@ class BookingDetailController extends GetxController {
   }
 
   updateBookingStatus({required String status, required context}) async {
-    if (linkController.value.text != "" && status == "") {
-      isError.value = true;
-      error.value = SystemErrorMessages.attachLinkBeforeDelivery;
-    } else {
-      try {
+    try {
+      if (!(linkController.value.text != "" && status == AppString.delivered)) {
+        throw Exception(SystemErrorMessages.attachLinkBeforeDelivery);
+      } else {
         EasyLoading.show(status: LoadingMessage.updating);
         isError.value = false;
         error.value = "";
@@ -166,14 +166,19 @@ class BookingDetailController extends GetxController {
           selectedBooking!.refresh();
         }
         return response;
-      } catch (e) {
-        String errorMessage = parseError(e);
-
-        isError.value = true;
-        error.value = errorMessage;
-      } finally {
-        EasyLoading.dismiss();
       }
+    } catch (e) {
+      yourScrollController.animateTo(
+        0.0,
+        duration: const Duration(seconds: 1),
+        curve: Curves.easeInOut,
+      );
+      String errorMessage = parseError(e);
+
+      isError.value = true;
+      error.value = errorMessage;
+    } finally {
+      EasyLoading.dismiss();
     }
   }
 

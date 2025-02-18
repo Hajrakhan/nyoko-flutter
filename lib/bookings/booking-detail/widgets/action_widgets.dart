@@ -115,8 +115,10 @@ class ActionButtons {
                 Container(
                   padding: EdgeInsets.only(top: 10),
                   width: isWeb ? getButtonWidth(context) : double.infinity,
-                  child: BookingButtons().deliverPhotos(
-                      bookingDetailController.bookingId, context, isWeb),
+                  child: bookingDetailController.isLinkLoading.value == true
+                      ? BookingButtons().buttonShimmer(context)
+                      : BookingButtons().deliverPhotos(
+                          bookingDetailController.bookingId, context, isWeb),
                 )
             ],
           ),

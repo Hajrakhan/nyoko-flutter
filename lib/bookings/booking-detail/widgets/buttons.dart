@@ -110,17 +110,8 @@ class BookingButtons {
           ),
           color: Colors.green.withOpacity(0.8),
           onPressed: () async {
-            bookingDetailController.yourScrollController.animateTo(
-              0.0,
-              duration: const Duration(seconds: 1),
-              curve: Curves.easeInOut,
-            );
-
-            // if (bookingDetailController.linkController.value.text != "") {
             int value = await bookingDetailController.updateBookingStatus(
                 status: 'Delivered', context: context);
-            //     .then((value) => {
-            //           EasyLoading.dismiss(),
             if (value == 400) {
               bookingDetailController.isError.value = true;
               bookingDetailController.error.value =
@@ -129,11 +120,6 @@ class BookingButtons {
               bookingDetailController.isError.value = false;
               bookingDetailController.error.value = "";
             }
-            // } else {
-            //   bookingDetailController.isError.value = true;
-            //   bookingDetailController.error.value =
-            //       SystemErrorMessages.attachLinkBeforeDelivery;
-            // }
           }),
     );
   }
