@@ -38,12 +38,12 @@ void retryInternetConnection(BuildContext context) async {
   }
 }
 
-final _rootNavigatorKey = GlobalKey<NavigatorState>();
+final rootNavigatorKey = GlobalKey<NavigatorState>();
 final _shellNavigatorKey = GlobalKey<NavigatorState>();
 
 GoRouter appRoutes = GoRouter(
   initialLocation: AppRoutes.initialRoute,
-  navigatorKey: _rootNavigatorKey,
+  navigatorKey: rootNavigatorKey,
   debugLogDiagnostics: true,
   routerNeglect: true,
   onException:
@@ -55,7 +55,7 @@ GoRouter appRoutes = GoRouter(
           MaterialPage<void>(key: state.pageKey, child: SplashScreen()),
     ),
     GoRoute(
-        parentNavigatorKey: _rootNavigatorKey,
+        parentNavigatorKey: rootNavigatorKey,
         path: '/${AppRoutes.adminHome}',
         builder: (_, __) => AdminApprovalRequestScreen(),
         routes: [

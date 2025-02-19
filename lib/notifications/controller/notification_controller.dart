@@ -7,6 +7,7 @@ import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/text_consts/notification_types.dart';
 import 'package:nyoko/backend/announcements.dart';
 import 'package:nyoko/backend/notifications.dart';
+import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/models/announcement.dart';
 import 'package:nyoko/models/notification.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
@@ -205,14 +206,15 @@ class NotificationController extends GetxController {
         notification.type == "photoshoot_completed_user" ||
         notification.type == 'booking_accepted_by_photographer' ||
         notification.type == 'booking_expired') {
-      photoshootController.getBookingsBe();
+      try {
+        photoshootController.getBookingsBe();
+      } catch (e) {}
     } else if (notification.type == 'approval_request_approved') {
       //refresh users
       LocalStorage storage = LocalStorage('nyoko');
       storage.deleteItem('data_verified');
       storage.setItem('data_verified', true);
     } else if (notification.type == 'approval_request_rejected') {
-      //refresh notifications
       getNotifications();
     } else {
       photoshootController.getBookingsBe();

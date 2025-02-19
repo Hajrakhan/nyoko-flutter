@@ -458,6 +458,6 @@ class WebSocketWrapper {
   }
 
   static Future<void> close(WebSocketChannel channel) async {
-    await channel.sink.close(status.goingAway);
+    await channel.sink.close(status.normalClosure);
   }
 }

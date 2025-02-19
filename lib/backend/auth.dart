@@ -266,9 +266,12 @@ class Auth {
   }
 
   static Future<void> logout() async {
-    storage.clear();
+    print("loging out");
     String deviceToken = storage.getItem('device_token') ?? '';
+    print(deviceToken);
+
     if (deviceToken.isNotEmpty) {
+      print("inside if $deviceToken");
       //delete device token
       await ApiWrapper.delete(
         '/user/add/device/token/',

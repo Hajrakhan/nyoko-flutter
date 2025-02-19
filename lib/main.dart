@@ -114,6 +114,8 @@ class InitializationController extends GetxController {
   }
 
   refreshApp() {
+    authController.updateDeviceToken();
+
     Get.lazyPut(() => NotificationController());
     Notifications.initiateSocket();
     chatControllerGetx.getUnreadMessagesCount();
