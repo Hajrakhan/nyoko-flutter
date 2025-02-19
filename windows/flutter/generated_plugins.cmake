@@ -8,13 +8,13 @@ list(APPEND FLUTTER_PLUGIN_LIST
   firebase_core
   gal
   permission_handler_windows
-  sentry_flutter
   syncfusion_pdfviewer_windows
   url_launcher_windows
   zipy_flutter
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST
+  sentry_flutter
 )
 
 set(PLUGIN_BUNDLED_LIBRARIES)
