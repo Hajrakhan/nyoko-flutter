@@ -3,21 +3,28 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/functions/api.dart';
+import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/models/notification.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:web_socket_channel/io.dart';
 import 'package:web_socket_channel/status.dart' as status;
 import 'dart:async';
 
+import 'package:web_socket_channel/web_socket_channel.dart';
+
 class Notifications {
-  static var channel;
-  static var sub;
+  static late WebSocketChannel channel;
+
   static Timer? _timer;
   static bool pongReceived = true;
 
-  static Future<IOWebSocketChannel> getNewNotifications() async {
+  static Future<WebSocketChannel> getNewNotifications() async {
     try {
-      channel = WebSocketWrapper.connect('/ws/notifications/');
+      final response = await WebSocketWrapper.connect('/ws/notifications/');
+      channel = response;
+      print('connected');
+
       return channel;
     } catch (e) {
       throw Exception(e);
@@ -27,51 +34,44 @@ class Notifications {
   static Future<String?> checkSockets() async {
     pongReceived = false;
 
-    await channel.sink.add("ping").then((v) {
-      return v;
-    });
+    // await channel.sink.add("ping").then((v) {
+    //   return v;
+    // });
     return null;
   }
 
   static Future<void> initiateSocket() async {
-    if (channel != null && sub != null) {
-      return;
-    }
     NotificationController notficationController = Get.find();
     channel = await getNewNotifications();
 
-    sub = channel.stream.listen((event) {
+    channel.stream.listen((event) async {
       final data = json.decode(event);
       print(data);
+
       if (data["message"] == "pong") {
         pongReceived = true;
+      } else if (data['event'] != null) {
+        if (data['event']['action'] == "new_message") {
+          Get.find<ChatControllerGetx>().getUnreadMessagesCount();
+        }
       } else {
         final notification =
             NotificationModel.fromMap(data['new_notifications']);
         notficationController.notificationRecieved(notification);
+        Get.find<ChatControllerGetx>().getUnreadMessagesCount();
       }
     });
 
     // Start the timer to check sockets every 30 seconds
-    // _timer = Timer.periodic(Duration(seconds: 30), (timer) async {
-    //   await checkSockets();
-    // });
+    _timer = Timer.periodic(Duration(seconds: 30), (timer) async {
+      await checkSockets();
+    });
   }
 
   static Future<void> disconnect() async {
     try {
-      if (_timer != null) {
-        _timer!.cancel();
-        _timer = null;
-      }
-      if (sub != null) {
-        await sub!.cancel();
-        sub = null;
-      }
-      if (channel != null) {
-        await channel!.sink.close(status.goingAway);
-        channel = null;
-      }
+      final response = await WebSocketWrapper.close(channel);
+      return response;
     } catch (e) {
       throw Exception(e);
     }
