@@ -46,7 +46,7 @@ class Notifications {
 
     channel.stream.listen((event) async {
       final data = json.decode(event);
-      print(data);
+      print("notification recienved");
 
       if (data["message"] == "pong") {
         pongReceived = true;

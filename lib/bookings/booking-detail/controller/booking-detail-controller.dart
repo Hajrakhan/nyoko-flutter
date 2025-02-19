@@ -85,6 +85,11 @@ class BookingDetailController extends GetxController {
 
   onRatingReply(reviewId) {
     if (ratingSelected.value == 0) {
+      yourScrollController.animateTo(
+        0.0,
+        duration: const Duration(seconds: 1),
+        curve: Curves.easeInOut,
+      );
       error.value = ValidationErrors.emptyRating;
       isError.value = true;
     } else {
@@ -101,9 +106,14 @@ class BookingDetailController extends GetxController {
           isError.value = false;
           reviewController.clear();
         } else {
+          yourScrollController.animateTo(
+            0.0,
+            duration: const Duration(seconds: 1),
+            curve: Curves.easeInOut,
+          );
           //show a snackbar
           error.value = SystemErrorMessages.reviewFailed;
-          ;
+
           isError.value = true;
         }
       });
@@ -112,6 +122,11 @@ class BookingDetailController extends GetxController {
 
   onRatingSubmit() {
     if (ratingSelected.value == 0) {
+      yourScrollController.animateTo(
+        0.0,
+        duration: const Duration(seconds: 1),
+        curve: Curves.easeInOut,
+      );
       error.value = ValidationErrors.emptyRating;
       isError.value = true;
     } else {
