@@ -20,9 +20,7 @@ class PrivacyPolicy extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PrivacyPolicyScreenWidget(
-      isLoggedIn: isLoggedIn!,
-    );
+    return PrivacyPolicyScreenWidget();
   }
 }
 
@@ -81,9 +79,7 @@ class _PrivacyPolicyScreenWidgetState extends State<PrivacyPolicyScreenWidget> {
   Widget privacyPolicyWidget(isWeb) {
     return Scaffold(
         appBar: isWeb
-            ? MyAppBar(
-                isLoggedIn: widget.isLoggedIn,
-              )
+            ? MyAppBar()
             : AppBar(
                 leading: backButton(context),
               ),
