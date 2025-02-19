@@ -18,8 +18,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   @override
   void initState() {
-    dashboardCOntroller.getDashboardData();
-    photoshootController.getBookingsBe();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (ModalRoute.of(context)?.isCurrent ?? false) {
+        dashboardCOntroller.getDashboardData();
+        photoshootController.getBookingsBe();
+      }
+    });
     super.initState();
   }
 
@@ -28,7 +32,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (ModalRoute.of(context)?.isCurrent ?? false) {
         dashboardCOntroller.getDashboardData();
-        photoshootController.getBookingsBe();
       }
     });
     super.didChangeDependencies();

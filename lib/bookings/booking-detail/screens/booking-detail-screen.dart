@@ -27,7 +27,12 @@ class _ViewBookingDetailScreenState extends State<ViewBookingDetailScreen> {
     BookingDetailController bookingDetailController =
         Get.put(BookingDetailController());
     Get.lazyPut(() => PhotoshootController());
-    bookingDetailController.getBookingByIdBe(widget.bookingId);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (ModalRoute.of(context)?.isCurrent ?? false) {
+        print("fetching booking");
+        bookingDetailController.getBookingByIdBe(widget.bookingId);
+      }
+    });
     super.initState();
   }
 

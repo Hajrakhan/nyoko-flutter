@@ -23,6 +23,6 @@ class AlignmentConstants {
     return Container(
         height: MediaQuery.of(context).viewInsets.bottom > 0
             ? 0
-            : MediaQuery.of(context).size.height * 0.11);
+            : kBottomNavigationBarHeight);
   }
 }
