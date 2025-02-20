@@ -21,8 +21,6 @@ class AlignmentConstants {
 
   bottomPaddingConst(context) {
     return Container(
-        height: MediaQuery.of(context).viewInsets.bottom > 0
-            ? 0
-            : kBottomNavigationBarHeight);
+        height: MediaQuery.of(context).viewInsets.bottom > 0 ? 0 : 0);
   }
 }

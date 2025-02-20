@@ -90,7 +90,10 @@ class LayoutScaffold1 extends StatelessWidget {
                     items: getItem());
               })
             : null,
-        body: child);
+        body: SafeArea(
+            top: false,
+            bottom: MediaQuery.of(context).viewInsets.bottom > 0 ? false : true,
+            child: child));
     // resizeToAvoidBottomInset: false,
     // extendBodyBehindAppBar: true,
     // extendBody: true,
