@@ -2,11 +2,13 @@ import 'dart:async';
 
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:localstorage/localstorage.dart';
+import 'package:meta_seo/meta_seo.dart';
 import 'package:nyoko/Common/restart.dart';
 
 import 'package:nyoko/app.dart';
@@ -74,6 +76,9 @@ Future<void> main() async {
       },
     );
     setPathUrlStrategy();
+    if (kIsWeb) {
+      MetaSEO().config();
+    }
     runApp(const RestartWidget(child: MyApp()));
   }, (error, stackTrace) {
     print('Error captured in web logs: $error, Stack Trace: $stackTrace');

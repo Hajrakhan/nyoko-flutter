@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:meta_seo/meta_seo.dart';
 import 'package:nyoko/Utils/routes/app_routes_list.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/admin/model.dart';
@@ -75,6 +76,7 @@ GoRouter appRoutes = GoRouter(
           path: '/${AppRoutes.homeScreen}',
           parentNavigatorKey: _shellNavigatorKey,
           pageBuilder: (BuildContext context, state) {
+            if (kIsWeb) setMetaTags();
             return NoTransitionPage(child: HomeScreen(key: UniqueKey()));
           },
           routes: <RouteBase>[
@@ -233,4 +235,16 @@ String? redirect(BuildContext context) {
   bool? isLoggedIn = Get.find<AuthController>().isLoggedIn.value;
 
   return isLoggedIn == true ? null : AppRoutes.initialRoute;
+}
+
+setMetaTags() {
+  MetaSEO meta = MetaSEO();
+  // Add meta SEO data for the web app
+  meta.ogTitle(ogTitle: 'Nyoko - Book Photographers in Qatar');
+  meta.description(
+      description:
+          'Find and book professional photographers in Qatar for weddings, events, portraits, and more. Instant booking, reliable service, and top-rated photographers near you.');
+  meta.keywords(
+      keywords:
+          'Photographer Booking, Photography Services, Book Photographer Qatar, Wedding Photography Qatar, Event Photographer Doha, Family Photoshoot Qatar, Professional Photographer Doha, Online Photographer Booking');
 }
