@@ -120,6 +120,8 @@ class _MyAppState extends State<MyApp> {
       _messageStreamController.sink.add(message);
     });
     _messageStreamController.stream.listen((RemoteMessage message) {
+      print(' FirebaseMessaging.onMessage.listen');
+      print(message.data);
       if (message.data['type'] != null) {
         if (message.data['type'] == 'new_message') {
           Get.snackbar(
@@ -160,6 +162,9 @@ class _MyAppState extends State<MyApp> {
 
     //on tap notification
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+      print(message.data);
+
+      print('onMessageOpenedApp.listen');
       if (message.data['uri'] != null) {
         if (isAppLink(message.data['uri'])) {
           String url =

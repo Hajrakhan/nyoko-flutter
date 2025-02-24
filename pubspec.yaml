@@ -18,6 +18,7 @@ dependencies:
   upgrader: ^11.3.1
   smooth_page_indicator: ^1.2.0+3
   flutter_staggered_grid_view: ^0.7.0
+  meta_seo: ^3.0.9
   flutter_pdfview: ^1.2.5
   syncfusion_flutter_pdfviewer: ^26.2.9
   flutter_file_dialog: ^3.0.2

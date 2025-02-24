@@ -8,6 +8,9 @@ import 'package:nyoko/homescreen/models/searchedUser.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
+import 'package:nyoko/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
+
 class SearchData {
   Future<List<SearchedUserModel>> searchUser(
     String search, {
@@ -69,7 +72,12 @@ class SearchData {
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
         //remove busy_hours
+
         PhotographerFullProfile profile = PhotographerFullProfile.fromMap(data);
+        js.WebFunctions().updateMetaTags(
+            '${profile.firstName} ${profile.lastName}',
+            profile.about!,
+            profile.profilePhoto!);
         return profile;
       } else {
         return PhotographerFullProfile();

@@ -68,6 +68,34 @@ class WebFunctions {
     }
   }
 
+  void updateMetaTags(String name, String description, String imageUrl) {
+    // Update title
+    html.document.title = name;
+    _updateMetaTag('description', description);
+
+    // Update Open Graph tags
+    _updateMetaTag('og:title', name);
+    _updateMetaTag('og:description', description);
+    _updateMetaTag('og:image', imageUrl);
+
+    // Update Twitter tags
+    _updateMetaTag('twitter:title', name);
+    _updateMetaTag('twitter:description', description);
+    _updateMetaTag('twitter:image', imageUrl);
+  }
+
+  void _updateMetaTag(String name, String content) {
+    final metaTag = html.document.querySelector('meta[name="$name"]');
+    if (metaTag != null) {
+      metaTag.setAttribute('content', content);
+    } else {
+      final newMetaTag = html.MetaElement()
+        ..name = name
+        ..content = content;
+      html.document.head?.append(newMetaTag);
+    }
+  }
+
   Future<void> downloadOnePDFWeb(String pdfUrl) async {
     try {
       // Fetch the PDF from the given URL

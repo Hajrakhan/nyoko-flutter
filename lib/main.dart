@@ -2,11 +2,13 @@ import 'dart:async';
 
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:localstorage/localstorage.dart';
+import 'package:meta_seo/meta_seo.dart';
 import 'package:nyoko/Common/restart.dart';
 
 import 'package:nyoko/app.dart';
@@ -38,6 +40,9 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 Future<void> main() async {
   // Wrap everything in a single zone
   final LocalStorage storage = LocalStorage('nyoko');
+  if (kIsWeb) {
+    MetaSEO().config();
+  }
   runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized();
     // Zipy.init(key: 'ba06908f');
