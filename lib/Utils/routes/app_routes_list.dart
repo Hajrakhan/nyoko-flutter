@@ -361,7 +361,6 @@ class AppRouteList {
           routes: [
             AppRouteList().createPackageScreen(_shellNavigatorKey),
             AppRouteList().packagesDetailScreen(_shellNavigatorKey),
-            AppRouteList().packagesDetailScreen(_shellNavigatorKey),
           ]);
   packagesDetailScreen(_shellNavigatorKey) => GoRoute(
           parentNavigatorKey: _shellNavigatorKey,

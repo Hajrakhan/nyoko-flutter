@@ -1,0 +1,6 @@
+Sitemap: https://nyoko.com/sitemap.xml
+User-agent: *
+Allow: /
+
+User-agent: BadBot
+Disallow: /
