@@ -10,7 +10,7 @@ import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/models/portfolio-images.dart';
 import 'package:nyoko/splash/auth_controller.dart';
-import 'package:nyoko/utils/facebook_pixel.dart';
+import 'package:nyoko/facebook_pixel.dart';
 
 class Bookings {
   //call the getBookings api on init

@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:nyoko/utils/facebook_pixel.dart';
+import 'package:nyoko/facebook_pixel.dart';
 
 class GlobalRouteObserver extends NavigatorObserver {
   @override

@@ -14,7 +14,7 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/auth/models/signup.dart';
-import 'package:nyoko/utils/facebook_pixel.dart';
+import 'package:nyoko/facebook_pixel.dart';
 
 class SignupController extends GetxController {
   //SIGN UP
