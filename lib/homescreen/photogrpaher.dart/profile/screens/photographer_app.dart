@@ -143,11 +143,13 @@ class PhotographerScreenApp extends StatelessWidget {
                             ]),
                       ),
                     ])),
-                Positioned(
-                  bottom: 0,
-                  child: requestABookingButton(
-                      profileController.photographerProfile.value, context),
-                )
+                if (profileController.photographerProfile.value.dataVerified ==
+                    true)
+                  Positioned(
+                    bottom: 0,
+                    child: requestABookingButton(
+                        profileController.photographerProfile.value, context),
+                  )
               ],
             ));
       }
