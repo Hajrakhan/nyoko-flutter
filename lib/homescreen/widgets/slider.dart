@@ -10,9 +10,9 @@ import 'package:carousel_slider_plus/carousel_slider_plus.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class ImagesSlider extends StatefulWidget {
-  ImagesSlider({this.portfolio, super.key});
+  ImagesSlider({this.portfolio, required this.height, super.key});
   PhotographerFullProfile? portfolio;
-
+  double height;
   @override
   State<ImagesSlider> createState() => _ImagesSliderState();
 }
@@ -63,7 +63,7 @@ class _ImagesSliderState extends State<ImagesSlider> {
                       animateToClosest: false,
                       viewportFraction: 1.0,
                       autoPlay: true,
-                      height: MediaQuery.of(context).size.height * 0.6,
+                      height: widget.height,
                       autoPlayInterval: const Duration(seconds: 4),
                       autoPlayAnimationDuration:
                           const Duration(milliseconds: 300),
@@ -98,8 +98,7 @@ class _ImagesSliderState extends State<ImagesSlider> {
                             child: CachedNetworkImage(
                               imageUrl: i.file!,
                               useOldImageOnUrlChange: true,
-                              width: MediaQuery.of(context).size.width * 0.98,
-                              fit: BoxFit.fitHeight,
+                              width: MediaQuery.of(context).size.width,
                               placeholder: (context, url) => Center(
                                 child: Shimmer.fromColors(
                                   baseColor: Colors.grey,

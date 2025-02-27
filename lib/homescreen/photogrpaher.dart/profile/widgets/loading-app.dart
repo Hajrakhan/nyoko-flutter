@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:shimmer/shimmer.dart';
 
-Widget shimmerEffect(context) => Scaffold(
+Widget shimmerEffect(context, double height) => Scaffold(
       backgroundColor: ColorConsts.kBackgroundColor,
       appBar: AppBar(),
       body: SingleChildScrollView(
@@ -14,8 +14,8 @@ Widget shimmerEffect(context) => Scaffold(
                 baseColor: Colors.grey,
                 highlightColor: Colors.white,
                 child: Container(
-                  height: 330,
-                  width: MediaQuery.of(context).size.width * 0.9,
+                  height: height,
+                  width: MediaQuery.of(context).size.width,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12),
                     color: ColorConsts.kCardsColor,

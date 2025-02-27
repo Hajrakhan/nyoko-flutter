@@ -25,7 +25,7 @@ class PhotographerProfileAdminApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AdminControlller adminController = Get.put(AdminControlller());
-
+    double height = MediaQuery.of(context).size.height * 0.55;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (ModalRoute.of(context)?.isCurrent ?? false) {
         adminController.getPhotographerProfileById(id);
@@ -33,7 +33,7 @@ class PhotographerProfileAdminApp extends StatelessWidget {
     });
     return Obx(() {
       if (adminController.isLoading.value == true) {
-        return shimmerEffect(context);
+        return shimmerEffect(context, height);
       } else if (adminController.photographerProfile.value.id == null) {
         return Scaffold(
           backgroundColor: ColorConsts.kBackgroundColor,
@@ -95,7 +95,9 @@ class PhotographerProfileAdminApp extends StatelessWidget {
                               )
                             : ImagesSlider(
                                 portfolio:
-                                    adminController.photographerProfile.value),
+                                    adminController.photographerProfile.value,
+                                height: height,
+                              ),
                         const SizedBox(
                           height: 20,
                         ),
