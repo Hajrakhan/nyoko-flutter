@@ -217,15 +217,16 @@ class CreateBookingController extends GetxController {
   acceptARevison(messageId, model, context, index) async {
     try {
       MessagingController chatController = Get.find();
-      chatController.messagesPagingController.value.itemList![index].type =
-          "revision_accepted";
 
       int status = await Bookings().revisePackage(model.toMap());
       EasyLoading.dismiss();
 
       if (status == 200) {
+        chatController.messagesPagingController.value.itemList![index].type =
+            "revision_accepted";
         int status =
             await Bookings().updateRevisionStatus(messageId, "accepted");
+
         showSnackBar(SuccessMessage.revisionReuqestAccepted, true, context);
       }
     } catch (e) {

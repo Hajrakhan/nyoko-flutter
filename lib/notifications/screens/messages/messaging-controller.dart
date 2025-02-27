@@ -206,7 +206,8 @@ class MessagingController extends GetxController {
   Future<void> disconnectFromChat() async {
     try {
       await chatController.disconnectFromChat();
-      //clear messages
+      print('disconnectFromChat');
+
       clearMessages();
     } catch (e) {
       rethrow;
@@ -216,13 +217,15 @@ class MessagingController extends GetxController {
   void clearMessages() {
     messagesPagingController.value.itemList?.clear();
     messagesPagingController.value.refresh();
-    messagesPagingController.value.dispose();
+    if (messagesPagingController.value.itemList != null) {
+      messagesPagingController.value.dispose();
+    }
   }
 
   @override
   void dispose() {
+    connectionStatus.value = "disposing";
     super.dispose();
-    clearMessages();
     connectionStatus.value = "Connecting";
 
     chatController.disconnectFromChat();

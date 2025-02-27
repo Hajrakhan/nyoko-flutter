@@ -77,14 +77,20 @@ class Bookings {
 
   Future<int> revisePackage(Map booking) async {
     try {
-      print(booking);
-
       final response = await ApiWrapper.put('/booking/',
           body: booking, isauthenticated: true);
       if (response.statusCode == 200) {
         return response.statusCode;
       } else {
-        throw Exception(response.body);
+        Map<String, dynamic> map = json.decode(response.body);
+        if (map.containsKey('message')) {
+          throw Exception(map["message"]);
+        } else if (map.containsKey('error')) {
+          throw Exception(map["error"]);
+        } else {
+          throw Exception(
+              "There was an error in revising booking, Please try again!");
+        }
       }
     } catch (e) {
       debugPrint(e.toString());
