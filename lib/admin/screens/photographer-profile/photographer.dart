@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/admin/admin-controlller.dart';
-import 'package:nyoko/admin/screens/photographer/phootgrapher-profile-app.dart';
-import 'package:nyoko/admin/screens/photographer/photographer-profile-web.dart';
+import 'package:nyoko/admin/screens/pending-photographer-profile/phootgrapher-profile-app.dart';
+import 'package:nyoko/admin/screens/pending-photographer-profile/photographer-profile-web.dart';
 
 class PhotographerProfileAdmin extends StatefulWidget {
   PhotographerProfileAdmin({super.key, required this.id});

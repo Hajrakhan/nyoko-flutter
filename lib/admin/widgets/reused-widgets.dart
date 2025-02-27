@@ -15,15 +15,35 @@ import 'package:nyoko/Utils/functions/web-functions.dart'
 import 'package:nyoko/admin/admin-controlller.dart';
 import 'package:nyoko/admin/api-calls.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
+import 'package:shimmer/shimmer.dart';
 
 class ApprovalRequestReusedWidget {
-  String heading = "Approval Requests";
+  String aprovalRequestHeading = "Approval Requests";
+  String userHeaading = "Users";
+  String photographerHeading = "Photographers";
 
-  onProfileTap(context, int id) {
+  getHeadingString(String screenName) {
+    if (screenName == userScreen) {
+      return userHeaading;
+    } else if (screenName == approvalRequestScreen) {
+      return aprovalRequestHeading;
+    } else {
+      return photographerHeading;
+    }
+  }
+
+  onPendingProfileTap(context, int id) {
     var currentPath =
         GoRouter.of(context).routerDelegate.currentConfiguration.fullPath;
     GoRouter.of(context).go(
-        '$currentPath/${AppRoutes.adminPhotoProfile}/${encodeBookingId(id.toString())}');
+        '$currentPath/${AppRoutes.pendingphotographerProfile}/${encodeBookingId(id.toString())}');
+  }
+
+  onUserProfileTap(context, String id) {
+    var currentPath =
+        GoRouter.of(context).routerDelegate.currentConfiguration.fullPath;
+    GoRouter.of(context).go(
+        '$currentPath/${AppRoutes.adminUserProfile}/${encodeBookingId(id)}');
   }
 
   static Widget actionButton(
@@ -130,6 +150,38 @@ class ApprovalRequestReusedWidget {
                 }),
           ),
         ],
+      ),
+    );
+  }
+
+  photographerCardLoadinApp() {
+    return Center(
+      child: Shimmer.fromColors(
+        baseColor: ColorConsts.kBackgroundColor,
+        highlightColor: ColorConsts.kCardsColor,
+        child: Column(
+          children: [
+            Container(
+              height: 200,
+              decoration: const BoxDecoration(
+                color: Colors.black,
+                borderRadius: BorderRadius.all(
+                  Radius.circular(10),
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
+            Container(
+              height: 200,
+              decoration: const BoxDecoration(
+                color: Colors.black,
+                borderRadius: BorderRadius.all(
+                  Radius.circular(10),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
