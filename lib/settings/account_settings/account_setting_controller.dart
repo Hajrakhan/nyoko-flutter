@@ -80,7 +80,7 @@ class AccountController extends GetxController {
             UpdateEmailModel updateEmailModel = UpdateEmailModel(
                 newEmail: newEmailController.text,
                 currentPassword: passwordController.text);
-            // EasyLoading.show(status: LoadingMessage.updatingEmail);
+            EasyLoading.show(status: LoadingMessage.updatingEmail);
             String value = await Profile.setEmail(updateEmailModel);
             if (value == "success") {
               isError.value = false;
