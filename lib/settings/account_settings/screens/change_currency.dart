@@ -15,6 +15,8 @@ import 'package:shimmer/shimmer.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class ChangeCurrency extends StatelessWidget {
+  AccountController accountController = Get.put(AccountController());
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
