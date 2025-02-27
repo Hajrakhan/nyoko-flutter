@@ -76,8 +76,8 @@ class SearchData {
         PhotographerFullProfile profile = PhotographerFullProfile.fromMap(data);
         js.WebFunctions().updateMetaTags(
             '${profile.firstName} ${profile.lastName}',
-            profile.about!,
-            profile.profilePhoto!);
+            profile.about ?? '',
+            profile.profilePhoto ?? '');
         return profile;
       } else {
         return PhotographerFullProfile();

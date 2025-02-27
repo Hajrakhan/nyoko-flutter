@@ -32,18 +32,11 @@ class ApprovalRequestReusedWidget {
     }
   }
 
-  onPendingProfileTap(context, int id) {
+  onProfileTap(context, int id) {
     var currentPath =
         GoRouter.of(context).routerDelegate.currentConfiguration.fullPath;
     GoRouter.of(context).go(
-        '$currentPath/${AppRoutes.pendingphotographerProfile}/${encodeBookingId(id.toString())}');
-  }
-
-  onUserProfileTap(context, String id) {
-    var currentPath =
-        GoRouter.of(context).routerDelegate.currentConfiguration.fullPath;
-    GoRouter.of(context).go(
-        '$currentPath/${AppRoutes.adminUserProfile}/${encodeBookingId(id)}');
+        '$currentPath/${AppRoutes.adminPhotoProfile}/${encodeBookingId(id.toString())}');
   }
 
   static Widget actionButton(

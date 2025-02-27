@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/admin/screens/photographer/photographer.dart';
 import 'package:nyoko/Utils/routes/app_routes.dart';
+import 'package:nyoko/admin/screens/pending-photographer-profile/photographer.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/auth/screens/forgot-password/forget_password_screen.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
@@ -11,7 +11,6 @@ import 'package:nyoko/auth/screens/reset_password_screen.dart';
 import 'package:nyoko/becomeaph/onboarding.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/create-booking/screens/create-booking-screen.dart';
-import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
 import 'package:nyoko/dashboard/screens/checklist/checklist.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';

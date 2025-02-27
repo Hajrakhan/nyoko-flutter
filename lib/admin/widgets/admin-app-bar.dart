@@ -56,14 +56,6 @@ class AdminMyAppBar extends StatelessWidget implements PreferredSizeWidget {
                           style: WebStyles.h4BoldInter()))
                   : SettingsReusedWidgets.headingCommon(title!),
               actions: [
-                if (isWeb)
-                  actionButton('Photographers', () {
-                    GoRouter.of(context).go('/${AppRoutes.adminPhotographers}');
-                  }, 1),
-                if (isWeb)
-                  actionButton('Users', () {
-                    GoRouter.of(context).go('/${AppRoutes.adminUsers}');
-                  }, 1),
                 PopupMenuButton<int>(
                     offset: const Offset(0, 60),
                     color: ColorConsts.kCardsColor,
@@ -84,22 +76,6 @@ class AdminMyAppBar extends StatelessWidget implements PreferredSizeWidget {
                               onPressed: () async {
                                 GoRouter.of(context)
                                     .go('/${AppRoutes.adminHome}');
-                              }),
-                        if (!isWeb)
-                          popupMenuItem(
-                              text: 'Users',
-                              iconPath: AppIcons.profileIconsvg,
-                              onPressed: () async {
-                                GoRouter.of(context)
-                                    .go('/${AppRoutes.adminUsers}');
-                              }),
-                        if (!isWeb)
-                          popupMenuItem(
-                              text: 'Photographers',
-                              iconPath: AppIcons.profileIconsvg,
-                              onPressed: () async {
-                                GoRouter.of(context)
-                                    .go('/${AppRoutes.adminPhotographers}');
                               }),
                         popupMenuItem(
                             text: 'Logout',

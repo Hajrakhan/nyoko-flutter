@@ -60,7 +60,7 @@ class AdminApprovalRequestScreenApp extends StatelessWidget {
                                         return GestureDetector(
                                             onTap: () =>
                                                 ApprovalRequestReusedWidget()
-                                                    .onPendingProfileTap(
+                                                    .onProfileTap(
                                                         context, user.id!),
                                             child: PhotographerCardAdminApp(
                                               user: user,
