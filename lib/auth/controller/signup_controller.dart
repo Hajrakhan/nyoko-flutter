@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -13,6 +14,7 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/auth/models/signup.dart';
+import 'package:nyoko/utils/facebook_pixel.dart';
 
 class SignupController extends GetxController {
   //SIGN UP
@@ -91,6 +93,7 @@ class SignupController extends GetxController {
                     {
                       isError.value = false,
                       error.value = "",
+                      if (kIsWeb) {completeRegistrationEventFacebookPixel()},
                       GoRouter.of(context).push('/${AppRoutes.otpScreen}',
                           extra: {"email": emailController.value.text})
                       // Navigator.of(context).push(

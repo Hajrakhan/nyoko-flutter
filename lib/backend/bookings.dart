@@ -10,6 +10,7 @@ import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/models/portfolio-images.dart';
 import 'package:nyoko/splash/auth_controller.dart';
+import 'package:nyoko/utils/facebook_pixel.dart';
 
 class Bookings {
   //call the getBookings api on init
@@ -58,11 +59,17 @@ class Bookings {
     BookingModel booking,
   ) async {
     try {
+      if (kIsWeb) {
+        addToCart();
+      }
       final response = await ApiWrapper.post('/booking/',
           body: booking.toMap(), isauthenticated: true);
       var decodedJson = json.decode(response.body);
 
       if (response.statusCode == 201) {
+        if (kIsWeb) {
+          lead();
+        }
         return "success";
       } else if (decodedJson.containsKey('message')) {
         return decodedJson["message"];
