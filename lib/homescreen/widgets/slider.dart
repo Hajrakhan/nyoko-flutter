@@ -34,7 +34,6 @@ class _ImagesSliderState extends State<ImagesSlider> {
       ));
     }
 
-// Add the portfolio images (ensure it's not null to avoid errors)
     if (widget.portfolio?.portfolioImages != null) {
       images.addAll(widget.portfolio!.portfolioImages!);
     }

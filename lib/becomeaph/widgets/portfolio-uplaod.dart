@@ -1,5 +1,4 @@
 import 'dart:ui';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -11,7 +10,7 @@ import 'package:nyoko/Utils/widgets/show-images.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/becomeaph/become-photo-controller.dart';
-import 'package:nyoko/settings/profile/tabs/portfolio-tab.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
 import 'package:nyoko/settings/profile/widgets/portfolio_element.dart';
 import 'package:nyoko/settings/profile/widgets/portfolio_upload_btton.dart';
 
@@ -134,8 +133,13 @@ class PortfolioUpload {
                               onTap: () {
                                 if (!isWeb) {
                                   Navigator.of(context).push(MaterialPageRoute(
-                                      builder: (context) => PortfolioImageView(
-                                            currentIndex: index - 1,
+                                      builder: (context) =>
+                                          PhotographerPortfolioMobile(
+                                            images: controller
+                                                .profileController
+                                                .portfolioController
+                                                .portfolio
+                                                .value,
                                           )));
                                 } else {
                                   showImages(

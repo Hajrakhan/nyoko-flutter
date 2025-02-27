@@ -16,10 +16,10 @@ import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/edit-package.dart';
-import 'package:nyoko/packages/screens/package-detail/portfolio-view-mobile.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:shimmer/shimmer.dart';
@@ -408,7 +408,9 @@ class PackageDetailMobile extends StatelessWidget {
                       onTap: () {
                         Navigator.of(context)
                             .push(MaterialPageRoute(builder: (context) {
-                          return PackagePortfolioMobile();
+                          return PhotographerPortfolioMobile(
+                            images: packagesController.getAllImages,
+                          );
                         }));
                       },
                       child: CachedNetworkImage(
