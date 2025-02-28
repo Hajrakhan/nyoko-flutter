@@ -256,8 +256,18 @@ class PackageDetailMobile extends StatelessWidget {
                               ),
                             ),
                           const SizedBox(
-                            height: 80,
+                            height: 30,
                           ),
+                          if (!ProfileController().isMe(packagesController
+                              .selectedPackage
+                              .value
+                              .bookingItem!
+                              .photographerId!
+                              .id))
+                            if (!Get.find<AuthController>().isAdmin)
+                              const SizedBox(
+                                height: 50,
+                              ),
                         ],
                       ),
                     ),

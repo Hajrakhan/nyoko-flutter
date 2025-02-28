@@ -70,11 +70,16 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
           if (reviewController.loading.value == true) {
             return const SizedBox();
           } else {
-            List<Review>? reviewList = widget.selectedTab == 0
-                ? reviewController.reviewsByUserId!.photographer
-                : reviewController.reviewsByUserId!.user!;
-            double rating =
-                widget.selectedTab == 0 ? widget.rating! : widget.ratingAsUser!;
+            List<Review>? reviewList = widget.dataVerified == true
+                ? widget.selectedTab == 0
+                    ? reviewController.reviewsByUserId!.photographer
+                    : reviewController.reviewsByUserId!.user!
+                : reviewController.reviewsByUserId!.user;
+            double rating = widget.dataVerified == true
+                ? widget.selectedTab == 0
+                    ? widget.rating!
+                    : widget.ratingAsUser!
+                : widget.ratingAsUser!;
 
             List<Map<String, String>> reviewsPercentage =
                 calculateReviewPercentages(reviewList ?? []);
@@ -116,14 +121,21 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
   }
 
   Widget _buildRatingWidget() {
-    return RatingWidgets.app(
-      totalReviews: widget.selectedTab == 0
-          ? widget.totalReviews
-          : widget.totalReviewsAsUser,
-      rating: widget.selectedTab == 0
-          ? widget.rating!.toStringAsFixed(1)
-          : widget.ratingAsUser!.toStringAsFixed(1),
-    );
+    if (widget.dataVerified == true) {
+      return RatingWidgets.app(
+        totalReviews: widget.selectedTab == 0
+            ? widget.totalReviews
+            : widget.totalReviewsAsUser,
+        rating: widget.selectedTab == 0
+            ? widget.rating!.toStringAsFixed(1)
+            : widget.ratingAsUser!.toStringAsFixed(1),
+      );
+    } else {
+      return RatingWidgets.app(
+        totalReviews: widget.totalReviewsAsUser,
+        rating: widget.ratingAsUser!.toStringAsFixed(1),
+      );
+    }
   }
 
   Widget _buildReviewTabs() {

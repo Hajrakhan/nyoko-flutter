@@ -10,9 +10,14 @@ import 'package:carousel_slider_plus/carousel_slider_plus.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class ImagesSlider extends StatefulWidget {
-  ImagesSlider({this.portfolio, required this.height, super.key});
+  ImagesSlider(
+      {this.portfolio,
+      required this.height,
+      required this.isPhotographer,
+      super.key});
   PhotographerFullProfile? portfolio;
   double height;
+  bool isPhotographer;
   @override
   State<ImagesSlider> createState() => _ImagesSliderState();
 }
@@ -34,7 +39,8 @@ class _ImagesSliderState extends State<ImagesSlider> {
       ));
     }
 
-    if (widget.portfolio?.portfolioImages != null) {
+    if (widget.portfolio?.portfolioImages != null &&
+        widget.isPhotographer == true) {
       images.addAll(widget.portfolio!.portfolioImages!);
     }
 
@@ -117,25 +123,26 @@ class _ImagesSliderState extends State<ImagesSlider> {
                           ));
                     });
                   }).toList()),
-              Container(
-                padding: const EdgeInsets.only(
-                  top: 10,
+              if (images.length > 1)
+                Container(
+                  padding: const EdgeInsets.only(
+                    top: 10,
+                  ),
+                  child: SmoothPageIndicator(
+                      controller: controller,
+                      count: images.length,
+                      axisDirection: Axis.horizontal,
+                      effect: const ScrollingDotsEffect(
+                        activeDotColor: ColorConsts.kHeadingsAndLogosColor,
+                        activeStrokeWidth: 2.6,
+                        activeDotScale: 1.3,
+                        maxVisibleDots: 5,
+                        radius: 8,
+                        spacing: 3,
+                        dotHeight: 8,
+                        dotWidth: 8,
+                      )),
                 ),
-                child: SmoothPageIndicator(
-                    controller: controller,
-                    count: images.length,
-                    axisDirection: Axis.horizontal,
-                    effect: const ScrollingDotsEffect(
-                      activeDotColor: ColorConsts.kHeadingsAndLogosColor,
-                      activeStrokeWidth: 2.6,
-                      activeDotScale: 1.3,
-                      maxVisibleDots: 5,
-                      radius: 8,
-                      spacing: 3,
-                      dotHeight: 8,
-                      dotWidth: 8,
-                    )),
-              ),
             ],
           );
   }

@@ -118,6 +118,8 @@ class ProfileShow extends StatelessWidget {
                     height: 20,
                   ),
                   ReviewSectionWidget(
+                    isPhotographer: profileController
+                        .photographerProfile.value.dataVerified!,
                     photographerProfile:
                         profileController.photographerProfile.value,
                   ),
@@ -189,6 +191,8 @@ class ProfileShow extends StatelessWidget {
               ),
               ProfileWidgets.about(profileController.profile.value.about),
               ReviewSectionWidget(
+                isPhotographer:
+                    profileController.photographerProfile.value.dataVerified!,
                 photographerProfile:
                     profileController.photographerProfile.value,
               ),

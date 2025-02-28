@@ -14,11 +14,12 @@ import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/reviewCard.da
 import 'package:nyoko/settings/setting-controller.dart';
 
 class ReviewSectionWidget extends StatefulWidget {
-  ReviewSectionWidget({
-    super.key,
-    required this.photographerProfile,
-  });
+  ReviewSectionWidget(
+      {super.key,
+      required this.photographerProfile,
+      required this.isPhotographer});
   final PhotographerFullProfile photographerProfile;
+  bool isPhotographer;
   @override
   State<ReviewSectionWidget> createState() => _ReviewSectionWidgetState();
 }
@@ -40,13 +41,13 @@ class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
           children: [
             ProfileHeading.app('Reviews'),
             RatingWidgets.app(
-              rating: photographerProfile.dataVerified == false
+              rating: !widget.isPhotographer
                   ? photographerProfile.totalRatingAsUser!.toStringAsFixed(1)
                   : reviewController.selectedIndex.value == 0
                       ? photographerProfile.totalRating!.toStringAsFixed(1)
                       : photographerProfile.totalRatingAsUser!
                           .toStringAsFixed(1),
-              totalReviews: photographerProfile.dataVerified == false
+              totalReviews: !widget.isPhotographer
                   ? photographerProfile.totalReviewsAsUser!
                   : reviewController.selectedIndex.value == 0
                       ? photographerProfile.totalReviews
@@ -63,7 +64,7 @@ class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
                     reviewController.selectedIndex.value = index;
                   },
                   tabs: [
-                    if (photographerProfile.dataVerified == true)
+                    if (widget.isPhotographer)
                       SizedBox(
                         width: MediaQuery.of(context).size.width * 0.42,
                         child: const Tab(
@@ -71,7 +72,7 @@ class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
                         ),
                       ),
                     SizedBox(
-                      width: photographerProfile!.dataVerified == false
+                      width: !widget.isPhotographer
                           ? MediaQuery.of(context).size.width * 0.9
                           : MediaQuery.of(context).size.width * 0.46,
                       child: const Tab(
@@ -81,8 +82,7 @@ class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
                   ],
                   tabBarProperties: TabBarPropertiesGet.app,
                   views: [
-                    if (photographerProfile.dataVerified == true)
-                      photographerReviews(),
+                    if (widget.isPhotographer) photographerReviews(),
                     userReviews()
                   ]),
             ),
@@ -107,7 +107,7 @@ class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
                           context,
                           MaterialPageRoute(
                             builder: (context) => ReviewsScreen(
-                              dataVerified: photographerProfile.dataVerified,
+                              dataVerified: widget.isPhotographer,
                               ratingAsUser:
                                   photographerProfile.totalRatingAsUser,
                               totalReviewsAsUser:
@@ -168,7 +168,7 @@ class _ReviewSectionWidgetState extends State<ReviewSectionWidget> {
                           context,
                           MaterialPageRoute(
                             builder: (context) => ReviewsScreen(
-                                dataVerified: photographerProfile.dataVerified,
+                                dataVerified: widget.isPhotographer,
                                 ratingAsUser:
                                     photographerProfile.totalRatingAsUser,
                                 totalReviewsAsUser:

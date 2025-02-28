@@ -94,6 +94,7 @@ class PhotographerProfileAdminApp extends StatelessWidget {
                                 ),
                               )
                             : ImagesSlider(
+                                isPhotographer: true,
                                 portfolio:
                                     adminController.photographerProfile.value,
                                 height: height,
