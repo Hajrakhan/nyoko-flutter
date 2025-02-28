@@ -118,6 +118,7 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _fetchUserData();
     messagingController.currentChatId.value = widget.chatId;
   }
 
@@ -180,17 +181,18 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Container(
-                          width: MediaQuery.of(context).size.width * 0.6,
-                          child: Text(
-                            '${widget.name}'.capitalize!,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
+                        if (widget.name != null)
+                          Container(
+                            width: MediaQuery.of(context).size.width * 0.6,
+                            child: Text(
+                              '${widget.name}'.capitalize!,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
-                        ),
                         Text(
                           messagingController.connectionStatus.value,
                           style: const TextStyle(

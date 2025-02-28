@@ -758,7 +758,7 @@ class _BecomePhotographerScreenState
                               //if the porttfolio is more then 10 do not show the add button
                               if (profileController
                                       .portfolioController.portfolio.length >=
-                                  10) {
+                                  30) {
                                 return Container(
                                   height: 200,
                                   width: double.infinity,
