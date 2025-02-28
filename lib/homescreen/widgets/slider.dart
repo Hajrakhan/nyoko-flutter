@@ -62,67 +62,35 @@ class _ImagesSliderState extends State<ImagesSlider> {
                   },
                 ),
               ),
-              CarouselSlider(
-                  options: CarouselOptions(
-                      aspectRatio: 16 / 9,
-                      animateToClosest: false,
-                      viewportFraction: 1.0,
-                      autoPlay: true,
-                      height: widget.height,
-                      autoPlayInterval: const Duration(seconds: 4),
-                      autoPlayAnimationDuration:
-                          const Duration(milliseconds: 300),
-                      autoPlayCurve: Curves.fastOutSlowIn,
-                      enlargeCenterPage: true,
-                      scrollDirection: Axis.horizontal,
-                      onPageChanged: (index, reason) {
-                        if (index == 0) {
-                          controller.jumpToPage(0);
-                        } else {
-                          controller.nextPage(
-                              duration: Duration(microseconds: 20),
-                              curve: Curves.easeOut);
-                        }
-                      }),
-                  items: images.map((i) {
-                    return Builder(builder: (BuildContext context) {
-                      return Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 5.0),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: GestureDetector(
-                            onTap: () {
-                              Navigator.of(context)
-                                  .push(MaterialPageRoute(builder: (context) {
-                                return PhotographerPortfolioMobile(
-                                  images: images,
-                                );
-                              }));
-                            },
-                            child: CachedNetworkImage(
-                              imageUrl: i.file!,
-                              useOldImageOnUrlChange: true,
-                              width: MediaQuery.of(context).size.width,
-                              placeholder: (context, url) => Center(
-                                child: Shimmer.fromColors(
-                                  baseColor: Colors.grey,
-                                  highlightColor: Colors.black,
-                                  child: Container(
-                                    width: MediaQuery.of(context).size.width,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(10),
-                                      color: Colors.grey,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              errorWidget: (context, url, error) =>
-                                  const Icon(Icons.error),
-                            ),
-                          ));
-                    });
-                  }).toList()),
+              images.length > 1
+                  ? CarouselSlider(
+                      options: CarouselOptions(
+                          aspectRatio: 16 / 9,
+                          animateToClosest: false,
+                          viewportFraction: 1.0,
+                          autoPlay: true,
+                          height: widget.height,
+                          autoPlayInterval: const Duration(seconds: 4),
+                          autoPlayAnimationDuration:
+                              const Duration(milliseconds: 300),
+                          autoPlayCurve: Curves.fastOutSlowIn,
+                          enlargeCenterPage: true,
+                          scrollDirection: Axis.horizontal,
+                          onPageChanged: (index, reason) {
+                            if (index == 0) {
+                              controller.jumpToPage(0);
+                            } else {
+                              controller.nextPage(
+                                  duration: Duration(microseconds: 20),
+                                  curve: Curves.easeOut);
+                            }
+                          }),
+                      items: images.map((i) {
+                        return Builder(builder: (BuildContext context) {
+                          return buildImage(images, i.file!);
+                        });
+                      }).toList())
+                  : buildImage(images, images.first.file!),
               if (images.length > 1)
                 Container(
                   padding: const EdgeInsets.only(
@@ -145,5 +113,41 @@ class _ImagesSliderState extends State<ImagesSlider> {
                 ),
             ],
           );
+  }
+
+  Widget buildImage(images, file) {
+    return Container(
+        margin: const EdgeInsets.symmetric(horizontal: 5.0),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: GestureDetector(
+          onTap: () {
+            Navigator.of(context).push(MaterialPageRoute(builder: (context) {
+              return PhotographerPortfolioMobile(
+                images: images,
+              );
+            }));
+          },
+          child: CachedNetworkImage(
+            imageUrl: file,
+            useOldImageOnUrlChange: true,
+            width: MediaQuery.of(context).size.width,
+            placeholder: (context, url) => Center(
+              child: Shimmer.fromColors(
+                baseColor: Colors.grey,
+                highlightColor: Colors.black,
+                child: Container(
+                  width: MediaQuery.of(context).size.width,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    color: Colors.grey,
+                  ),
+                ),
+              ),
+            ),
+            errorWidget: (context, url, error) => const Icon(Icons.error),
+          ),
+        ));
   }
 }
