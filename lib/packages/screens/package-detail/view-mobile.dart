@@ -266,7 +266,7 @@ class PackageDetailMobile extends StatelessWidget {
                               .id))
                             if (!Get.find<AuthController>().isAdmin)
                               const SizedBox(
-                                height: 50,
+                                height: 30,
                               ),
                         ],
                       ),
@@ -392,7 +392,7 @@ class PackageDetailMobile extends StatelessWidget {
                 animateToClosest: false,
                 viewportFraction: 1.0,
                 autoPlay: true,
-                height: MediaQuery.of(context).size.height * 0.6,
+                height: MediaQuery.of(context).size.height * 0.51,
                 autoPlayInterval: const Duration(seconds: 4),
                 autoPlayAnimationDuration: const Duration(milliseconds: 300),
                 autoPlayCurve: Curves.fastOutSlowIn,
