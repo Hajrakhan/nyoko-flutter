@@ -114,12 +114,6 @@ class PhotographerScreenApp extends StatelessWidget {
           spaceBetweenWidgets,
           aboutSection(),
           spaceBetweenWidgets,
-          ReviewSectionWidget(
-              isPhotographer: profileController
-                          .photographerProfile.value.dataVerified ==
-                      true &&
-                  profileController.photographerProfile.value.published == true,
-              photographerProfile: profileController.photographerProfile.value)
         ]),
       ),
     ]));
