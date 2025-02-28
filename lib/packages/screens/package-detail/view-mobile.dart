@@ -44,298 +44,298 @@ class PackageDetailMobile extends StatelessWidget {
               title: "",
             )
           : null,
-      body: SingleChildScrollView(
-        child: FutureBuilder(
-          future: packagesController.getPackageById(packageId),
-          builder: (context, snapshot) {
-            if (snapshot.connectionState == ConnectionState.waiting) {
-              return shimmerLoading(context);
-            } else {
-              return Obx(() => Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Stack(
+      body: FutureBuilder(
+        future: packagesController.getPackageById(packageId),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return shimmerLoading(context);
+          } else {
+            return Obx(() => Stack(
+                  children: [
+                    SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Container(
-                            height: 10,
-                            width: 20,
-                            child: PageView.builder(
-                              controller: controller,
-                              itemCount: packagesController.getAllImages.length,
-                              itemBuilder: (x, c) {
-                                return const SizedBox();
-                              },
-                            ),
-                          ),
-                          imageSlider(context),
-                          if (!Get.find<AuthController>().isAdmin)
-                            Positioned(
-                              top: 20,
-                              child: backButton(context),
-                            ),
-                        ],
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 20, vertical: 20),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              packagesController
-                                  .selectedPackage.value.bookingItem!.name!,
-                              style: WebStyles.h5Bold(
-                                color: ColorConsts.kHeadingsAndLogosColor,
-                              ),
-                            ),
-                            if (ProfileController().isMe(packagesController
-                                .selectedPackage
-                                .value
-                                .bookingItem!
-                                .photographerId!
-                                .id))
-                              PopupMenuButton<String>(
-                                //theme settings
-                                color: ColorConsts.kCardsColor,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                elevation: 10,
-
-                                onSelected: (value) {
-                                  if (value == 'delete') {
-                                    // delete option
-                                    showCupertinoDialog(
-                                        context: context,
-                                        builder: (BuildContext context) =>
-                                            CupertinoAlertDialog(
-                                              title: const Padding(
-                                                padding:
-                                                    EdgeInsets.only(bottom: 10),
-                                                child: Text(
-                                                  'Delete',
-                                                  style: TextStyle(
-                                                      fontFamily: kFontFamily,
-                                                      fontSize: 16,
-                                                      fontWeight:
-                                                          FontWeight.bold),
-                                                ),
-                                              ),
-                                              content: const Text(
-                                                'Are you sure you want to delete this package?',
-                                                style: TextStyle(
-                                                    fontSize: 14,
-                                                    fontFamily: kFontFamily,
-                                                    color: ColorConsts
-                                                        .kBodyTextColor,
-                                                    fontWeight:
-                                                        FontWeight.w400),
-                                              ),
-                                              actions: [
-                                                CupertinoDialogAction(
-                                                  child: const Text(
-                                                    'Cancel',
-                                                    style: TextStyle(
-                                                        color: Colors.white),
-                                                  ),
-                                                  onPressed: () {
-                                                    Navigator.pop(context);
-                                                  },
-                                                ),
-                                                CupertinoDialogAction(
-                                                    child: const Text('Delete',
-                                                        style: TextStyle(
-                                                            color: ColorConsts
-                                                                .kCancelButtonColor)),
-                                                    onPressed: () => packagesController
-                                                        .deletePackage(
-                                                            packagesController
-                                                                .selectedPackage
-                                                                .value
-                                                                .bookingItem!
-                                                                .id!,
-                                                            context)),
-                                              ],
-                                            )).then((value) => {
-                                          Navigator.pop(context),
-                                        });
-                                  } else if (value == 'edit') {
-                                    packagesController.error.value = "";
-                                    packagesController.isError.value = false;
-
-                                    packagesController.initializeEditPackage();
-
-                                    Navigator.of(context).push(
-                                        MaterialPageRoute(
-                                            builder: (context) =>
-                                                EditPkgApp()));
-                                  }
-                                },
-                                itemBuilder: (BuildContext context) =>
-                                    <PopupMenuEntry<String>>[
-                                  const PopupMenuItem<String>(
-                                    value: 'delete',
-                                    child: Text('Delete'),
-                                  ),
-                                  const PopupMenuItem<String>(
-                                    value: 'edit',
-                                    child: Text('Edit'),
-                                  ),
-                                ],
-                                child: const Icon(
-                                  Icons.more_vert,
-                                  color: ColorConsts.kHeadingsAndLogosColor,
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                      details(
-                        'Package Details',
-                        packagesController
-                            .selectedPackage.value.bookingItem!.description,
-                        context,
-                      ),
-                      divider(),
-                      details(
-                        'Price',
-                        packagesController
-                            .selectedPackage.value.bookingItem!.price,
-                        context,
-                      ),
-                      divider(),
-                      if (packagesController
-                          .selectedPackage.value!.location!.isNotEmpty)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          Stack(
                             children: [
                               Container(
-                                  width:
-                                      MediaQuery.of(context).size.width * 0.2,
-                                  child: Text("Location",
-                                      maxLines: 2, style: WebStyles.h6Bold())),
-                              Container(
-                                  alignment: Alignment.centerRight,
-                                  width:
-                                      MediaQuery.of(context).size.width * 0.55,
-                                  child: Chip(
-                                    padding: EdgeInsets.zero,
-                                    shape: const RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.all(
-                                            Radius.circular(AlignmentConstants
-                                                .borderRadius))),
-                                    backgroundColor: ColorConsts.other,
-                                    label: Text(
-                                      packagesController.selectedPackage.value
-                                              .location![0].address ??
-                                          "",
-                                      maxLines: 4,
-                                      style: const TextStyle(
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.w400,
-                                          color: ColorConsts
-                                              .kHeadingsAndLogosColor),
-                                    ),
-                                  )),
+                                height: 10,
+                                width: 20,
+                                child: PageView.builder(
+                                  controller: controller,
+                                  itemCount:
+                                      packagesController.getAllImages.length,
+                                  itemBuilder: (x, c) {
+                                    return const SizedBox();
+                                  },
+                                ),
+                              ),
+                              imageSlider(context),
+                              if (!Get.find<AuthController>().isAdmin)
+                                Positioned(
+                                  top: 20,
+                                  child: backButton(context),
+                                ),
                             ],
                           ),
-                        ),
-                      SizedBox(
-                        height: 20,
-                      ),
-                      if (!ProfileController().isMe(packagesController
-                          .selectedPackage
-                          .value
-                          .bookingItem!
-                          .photographerId!
-                          .id))
-                        if (!Get.find<AuthController>().isAdmin)
-                          FutureBuilder(
-                              future: SearchData().getPhotographerProfileById(
-                                  packagesController.selectedPackage.value
-                                      .bookingItem!.photographerId!.id!),
-                              builder: (context, snapshot1) {
-                                return Container(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 20),
-                                  width: MediaQuery.of(context).size.width,
-                                  child: TextButton(
-                                    onPressed: () {
-                                      // FirebaseAnalytics.instance.logEvent(
-                                      //     name: 'RequestBooking',
-                                      //     parameters: {'photographerId': snapshot.id ?? 0});
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 20, vertical: 20),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  packagesController
+                                      .selectedPackage.value.bookingItem!.name!,
+                                  style: WebStyles.h5Bold(
+                                    color: ColorConsts.kHeadingsAndLogosColor,
+                                  ),
+                                ),
+                                if (ProfileController().isMe(packagesController
+                                    .selectedPackage
+                                    .value
+                                    .bookingItem!
+                                    .photographerId!
+                                    .id))
+                                  PopupMenuButton<String>(
+                                    //theme settings
+                                    color: ColorConsts.kCardsColor,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    elevation: 10,
 
-                                      var currentPath = GoRouter.of(context)
-                                          .routerDelegate
-                                          .currentConfiguration
-                                          .fullPath
-                                          .replaceFirst(
-                                              ':photographerId',
-                                              encodeBookingId(snapshot1.data!.id
-                                                  .toString()));
-                                      currentPath = currentPath.replaceFirst(
-                                          ":packageDetailId",
-                                          encodeBookingId(packagesController
-                                              .selectedPackage
-                                              .value
-                                              .bookingItem!
-                                              .id!
-                                              .toString()));
+                                    onSelected: (value) {
+                                      if (value == 'delete') {
+                                        // delete option
+                                        showCupertinoDialog(
+                                            context: context,
+                                            builder: (BuildContext context) =>
+                                                CupertinoAlertDialog(
+                                                  title: const Padding(
+                                                    padding: EdgeInsets.only(
+                                                        bottom: 10),
+                                                    child: Text(
+                                                      'Delete',
+                                                      style: TextStyle(
+                                                          fontFamily:
+                                                              kFontFamily,
+                                                          fontSize: 16,
+                                                          fontWeight:
+                                                              FontWeight.bold),
+                                                    ),
+                                                  ),
+                                                  content: const Text(
+                                                    'Are you sure you want to delete this package?',
+                                                    style: TextStyle(
+                                                        fontSize: 14,
+                                                        fontFamily: kFontFamily,
+                                                        color: ColorConsts
+                                                            .kBodyTextColor,
+                                                        fontWeight:
+                                                            FontWeight.w400),
+                                                  ),
+                                                  actions: [
+                                                    CupertinoDialogAction(
+                                                      child: const Text(
+                                                        'Cancel',
+                                                        style: TextStyle(
+                                                            color:
+                                                                Colors.white),
+                                                      ),
+                                                      onPressed: () {
+                                                        Navigator.pop(context);
+                                                      },
+                                                    ),
+                                                    CupertinoDialogAction(
+                                                        child: const Text(
+                                                            'Delete',
+                                                            style: TextStyle(
+                                                                color: ColorConsts
+                                                                    .kCancelButtonColor)),
+                                                        onPressed: () =>
+                                                            packagesController
+                                                                .deletePackage(
+                                                                    packagesController
+                                                                        .selectedPackage
+                                                                        .value
+                                                                        .bookingItem!
+                                                                        .id!,
+                                                                    context)),
+                                                  ],
+                                                )).then((value) => {
+                                              Navigator.pop(context),
+                                            });
+                                      } else if (value == 'edit') {
+                                        packagesController.error.value = "";
+                                        packagesController.isError.value =
+                                            false;
 
-                                      if (Get.find<AuthController>()
-                                          .isLoggedIn
-                                          .value) {
-                                        Get.delete<CreateBookingController>();
+                                        packagesController
+                                            .initializeEditPackage();
 
-                                        GoRouter.of(context).go(
-                                          '$currentPath/${AppRoutes.createBooking}',
-                                        );
-                                      } else {
-                                        print(currentPath);
-                                        GoRouter.of(context).go(
-                                          '$currentPath/${AppRoutes.createBooking}',
-                                        );
+                                        Navigator.of(context).push(
+                                            MaterialPageRoute(
+                                                builder: (context) =>
+                                                    EditPkgApp()));
                                       }
                                     },
-                                    style: ButtonStyle(
-                                      backgroundColor: WidgetStateProperty.all(
-                                          ColorConsts.kHeadingsAndLogosColor),
-                                      shape: WidgetStateProperty.all<
-                                          RoundedRectangleBorder>(
-                                        RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(7),
-                                        ),
+                                    itemBuilder: (BuildContext context) =>
+                                        <PopupMenuEntry<String>>[
+                                      const PopupMenuItem<String>(
+                                        value: 'delete',
+                                        child: Text('Delete'),
                                       ),
-                                      padding: WidgetStateProperty.all(
-                                        const EdgeInsets.symmetric(
-                                            vertical: 13, horizontal: 40),
+                                      const PopupMenuItem<String>(
+                                        value: 'edit',
+                                        child: Text('Edit'),
                                       ),
-                                    ),
-                                    child: const Text(
-                                      'Request a Booking',
-                                      style: TextStyle(
-                                        color: Colors.black,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 16,
-                                      ),
+                                    ],
+                                    child: const Icon(
+                                      Icons.more_vert,
+                                      color: ColorConsts.kHeadingsAndLogosColor,
                                     ),
                                   ),
-                                );
-                              }),
-                      SizedBox(
-                        height: 30,
+                              ],
+                            ),
+                          ),
+                          details(
+                            'Package Details',
+                            packagesController
+                                .selectedPackage.value.bookingItem!.description,
+                            context,
+                          ),
+                          divider(),
+                          details(
+                            'Price',
+                            packagesController
+                                .selectedPackage.value.bookingItem!.price,
+                            context,
+                          ),
+                          divider(),
+                          if (packagesController
+                              .selectedPackage.value!.location!.isNotEmpty)
+                            Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 20),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Container(
+                                      width: MediaQuery.of(context).size.width *
+                                          0.2,
+                                      child: Text("Location",
+                                          maxLines: 2,
+                                          style: WebStyles.h6Bold())),
+                                  Container(
+                                      alignment: Alignment.centerRight,
+                                      width: MediaQuery.of(context).size.width *
+                                          0.55,
+                                      child: Chip(
+                                        padding: EdgeInsets.zero,
+                                        shape: const RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.all(
+                                                Radius.circular(
+                                                    AlignmentConstants
+                                                        .borderRadius))),
+                                        backgroundColor: ColorConsts.other,
+                                        label: Text(
+                                          packagesController.selectedPackage
+                                                  .value.location![0].address ??
+                                              "",
+                                          maxLines: 4,
+                                          style: const TextStyle(
+                                              fontSize: 15,
+                                              fontWeight: FontWeight.w400,
+                                              color: ColorConsts
+                                                  .kHeadingsAndLogosColor),
+                                        ),
+                                      )),
+                                ],
+                              ),
+                            ),
+                          const SizedBox(
+                            height: 80,
+                          ),
+                        ],
                       ),
-                      AlignmentConstants().bottomPaddingConst(context)
-                    ],
-                  ));
-            }
-          },
-        ),
+                    ),
+                    if (!ProfileController().isMe(packagesController
+                        .selectedPackage.value.bookingItem!.photographerId!.id))
+                      if (!Get.find<AuthController>().isAdmin)
+                        Positioned(bottom: 0, child: requestABooking()),
+                  ],
+                ));
+          }
+        },
       ),
     );
+  }
+
+  Widget requestABooking() {
+    return FutureBuilder(
+        future: SearchData().getPhotographerProfileById(packagesController
+            .selectedPackage.value.bookingItem!.photographerId!.id!),
+        builder: (context, snapshot1) {
+          return Container(
+            color: ColorConsts.kBackgroundColor.withOpacity(0.8),
+            padding: const EdgeInsets.only(left: 30, right: 30, bottom: 10),
+            width: MediaQuery.of(context).size.width,
+            child: TextButton(
+              onPressed: () {
+                // FirebaseAnalytics.instance.logEvent(
+                //     name: 'RequestBooking',
+                //     parameters: {'photographerId': snapshot.id ?? 0});
+
+                var currentPath = GoRouter.of(context)
+                    .routerDelegate
+                    .currentConfiguration
+                    .fullPath
+                    .replaceFirst(':photographerId',
+                        encodeBookingId(snapshot1.data!.id.toString()));
+                currentPath = currentPath.replaceFirst(
+                    ":packageDetailId",
+                    encodeBookingId(packagesController
+                        .selectedPackage.value.bookingItem!.id!
+                        .toString()));
+
+                if (Get.find<AuthController>().isLoggedIn.value) {
+                  Get.delete<CreateBookingController>();
+
+                  GoRouter.of(context).go(
+                    '$currentPath/${AppRoutes.createBooking}',
+                  );
+                } else {
+                  print(currentPath);
+                  GoRouter.of(context).go(
+                    '$currentPath/${AppRoutes.createBooking}',
+                  );
+                }
+              },
+              style: ButtonStyle(
+                backgroundColor:
+                    WidgetStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
+                shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                  RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(7),
+                  ),
+                ),
+                padding: WidgetStateProperty.all(
+                  const EdgeInsets.symmetric(vertical: 13, horizontal: 40),
+                ),
+              ),
+              child: const Text(
+                'Request a Booking',
+                style: TextStyle(
+                  color: Colors.black,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
+              ),
+            ),
+          );
+        });
   }
 
   divider() {

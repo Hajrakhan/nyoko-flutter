@@ -114,7 +114,7 @@ class PhotographerScreenApp extends StatelessWidget {
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    requestABooking(
+                                    sendAMessageInstead(
                                         profileController
                                             .photographerProfile.value,
                                         context),
@@ -323,7 +323,7 @@ class PhotographerScreenApp extends StatelessWidget {
     );
   }
 
-  requestABooking(PhotographerFullProfile snapshot, context) =>
+  sendAMessageInstead(PhotographerFullProfile snapshot, context) =>
       !ProfileController().isMe(id)
           ? InkWell(
               onTap: () {
