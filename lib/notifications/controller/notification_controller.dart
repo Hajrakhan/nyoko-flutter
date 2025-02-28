@@ -190,8 +190,12 @@ class NotificationController extends GetxController {
   }
 
   notificationRecieved(NotificationModel notification) {
-    PhotoshootController photoshootController = Get.find();
-
+    PhotoshootController photoshootController;
+    try {
+      photoshootController = Get.find();
+    } catch (E) {
+      photoshootController = Get.put(PhotoshootController());
+    }
     addNotification(notification);
     print(notification.type);
 

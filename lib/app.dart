@@ -87,10 +87,14 @@ class _MyAppState extends State<MyApp> {
         if (notificationResponse.payload == 'photos-redirect://') {
           String url0 = "photos-redirect://";
           launchUrl(Uri.parse(url0));
+        } else if (notificationResponse.payload ==
+            'approval_request_approved') {
+          SettingController settingController = Get.put(SettingController());
+          settingController.switchProfile(
+              rootNavigatorKey.currentContext!, false);
         } else if (isAppLink(notificationResponse.payload!)) {
           String url = notificationResponse.payload!
               .replaceFirst('https://nyoko.com', "");
-          print(url);
 
           if (Get.find<AuthController>().isVerifiedPhotographer) {
             GoRouter.of(
@@ -122,7 +126,11 @@ class _MyAppState extends State<MyApp> {
     _messageStreamController.stream.listen((RemoteMessage message) {
       print(' FirebaseMessaging.onMessage.listen');
       print(message.data);
+
       if (message.data['type'] != null) {
+        if (message.data['type'] == 'approval_request_approved') {
+          message.data['uri'] = 'approval_request_approved';
+        }
         if (message.data['type'] == 'new_message') {
           Get.snackbar(
             'New Message',
