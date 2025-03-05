@@ -26,4 +26,22 @@ brew install cocoapods
 # Install CocoaPods dependencies.
 cd ios && pod install
 
+# Archive the app for Xcode Cloud
+xcodebuild archive \
+  -workspace /Volumes/workspace/repository/ios/Runner.xcworkspace \
+  -scheme Runner \
+  -destination generic/platform=iOS \
+  -archivePath /Volumes/workspace/build.xcarchive \
+  -derivedDataPath /Volumes/workspace/DerivedData \
+  -resultBundleVersion 3 \
+  -resultBundlePath /Volumes/workspace/resultbundle.xcresult \
+  -resultStreamPath /Volumes/workspace/tmp/resultBundleStreamf8dd0c9c-9522-41cd-8f4a-b4c64dbe718a.json \
+  -IDEPostProgressNotifications=YES \
+  CODE_SIGN_IDENTITY=- \
+  AD_HOC_CODE_SIGNING_ALLOWED=YES \
+  CODE_SIGN_STYLE=Automatic \
+  DEVELOPMENT_TEAM=HQG59F95LJ \
+  COMPILER_INDEX_STORE_ENABLE=NO \
+  -hideShellScriptEnvironment
+
 exit 0
