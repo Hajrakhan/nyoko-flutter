@@ -33,30 +33,7 @@ class PhotographerCardApp extends StatelessWidget {
                 child: user!.photographer!.coverPhoto == null
                     ? const SizedBox()
                     : imageLoader(user!.photographer!.coverPhoto!)),
-            // Positioned(
-            //   left: 0,
-            //   top: 0,
-            //   child: Container(
-            //       height: 228,
-            //       margin: const EdgeInsets.only(bottom: 20),
-            //       width: MediaQuery.of(context).size.width * 0.9,
-            //       decoration: BoxDecoration(
-            //         borderRadius:
-            //             BorderRadius.circular(AlignmentConstants.borderRadius),
-            //         gradient: LinearGradient(
-            //           begin: Alignment.bottomRight,
-            //           colors: [
-            //             Colors.black.withOpacity(.8),
-            //             Colors.black.withOpacity(.2),
-            //           ],
-            //         ),
-            //       ),
-            //       child: user!.photographer!.coverPhoto == null
-            //           ? const SizedBox()
-            //           : imageLoader(user!.photographer!.coverPhoto!)),
           ),
-          //bookmark sign
-
           Positioned(
             top: 10,
             right: 10,
@@ -141,7 +118,8 @@ class PhotographerCardApp extends StatelessWidget {
             right: 10,
             child: Row(
               children: [
-                Text(user!.rating!.toStringAsFixed(1) ?? '0.0',
+                Text(
+                    '${user!.rating!.toStringAsFixed(1)} (${user!.reviewCount})',
                     style: AppStyles.h10(
                         color: ColorConsts.kHeadingsAndLogosColor)),
                 const SizedBox(

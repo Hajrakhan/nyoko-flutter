@@ -10,7 +10,6 @@ import 'package:web_socket_channel/web_socket_channel.dart';
 
 class ChatController {
   late WebSocketChannel channel;
-  late IOWebSocketChannel channel1;
 
   static Future<List<ChatModel>> getChats(pageKey, pageSize) async {
     try {

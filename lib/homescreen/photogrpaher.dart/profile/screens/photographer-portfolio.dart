@@ -63,12 +63,12 @@ class PhotographerPortfolioImageView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(),
       body: Container(
-        color: Colors.black.withOpacity(0.8),
-        padding: const EdgeInsets.only(bottom: 60, top: 40),
+        // color: Colors.black.withOpacity(0.8),
+        padding: const EdgeInsets.only(top: 20),
         child: Column(
           children: [
             Container(
-              height: MediaQuery.of(context).size.height * 0.7,
+              height: MediaQuery.of(context).size.height * 0.71,
               child: PageView.builder(
                 controller: pageController,
                 itemCount: images.length,
@@ -80,8 +80,6 @@ class PhotographerPortfolioImageView extends StatelessWidget {
                   return PhotoView(
                     imageProvider:
                         CachedNetworkImageProvider(images[index].file!),
-                    minScale: PhotoViewComputedScale.contained * 0.9,
-                    maxScale: PhotoViewComputedScale.covered * 2,
                     enableRotation: true,
                   );
                 },

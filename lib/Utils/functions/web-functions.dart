@@ -16,20 +16,26 @@ class WebFunctions {
     js.context.callMethod('open', [url]);
   }
 
-  void updateMetaTags(String name, String description, String imageUrl) {
+
+  void updatePageTitle(String newTitle) {
+    html.document.title = newTitle;
+  }
+
+  void updateMetaTags(String? name, String? description, String? imageUrl) {
     // Update title
-    html.document.title = name;
-    _updateMetaTag('description', description);
+    updatePageTitle(name ?? '');
+    _updateMetaTag('description', description ?? '');
 
     // Update Open Graph tags
-    _updateMetaTag('og:title', name);
-    _updateMetaTag('og:description', description);
-    _updateMetaTag('og:image', imageUrl);
+    _updateMetaTag('og:title', name ?? '');
+    _updateMetaTag('og:description', description ?? '');
+    _updateMetaTag('og:image', imageUrl ?? '');
 
     // Update Twitter tags
-    _updateMetaTag('twitter:title', name);
-    _updateMetaTag('twitter:description', description);
-    _updateMetaTag('twitter:image', imageUrl);
+    _updateMetaTag('twitter:title', name ?? '');
+    _updateMetaTag('twitter:description', description ?? '');
+    _updateMetaTag('twitter:image', imageUrl ?? '');
+
   }
 
   void _updateMetaTag(String name, String content) {

@@ -6,6 +6,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/models/currency.dart';
+import 'package:nyoko/settings/account_settings/account_setting_controller.dart';
 import 'package:nyoko/settings/widgets/buttons.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
@@ -14,6 +15,8 @@ import 'package:shimmer/shimmer.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 class ChangeCurrency extends StatelessWidget {
+  AccountController accountController = Get.put(AccountController());
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -38,6 +41,7 @@ class ChangeCurrency extends StatelessWidget {
 }
 
 Widget changeCurrencyWidget(context, isWeb) {
+  AccountController accountController = Get.find();
   ProfileController profileController = Get.put(ProfileController());
   profileController.getMyCurrency();
   return Obx(() => Column(
@@ -208,9 +212,8 @@ Widget changeCurrencyWidget(context, isWeb) {
                 child: SettingButtons.cancelBtnCommon(
                     isWeb: isWeb,
                     text: AppString.accountSettingCancelButton,
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    }),
+                    onPressed: () =>
+                        accountController.onCancel(context, isWeb)),
               ),
               SizedBox(
                 width: isWeb ? 30 : 20,

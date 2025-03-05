@@ -85,6 +85,7 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
   int _selectedValue = 0;
 
   bool? isError;
+  bool showPassword = false;
 
   String? error1 = "";
 
@@ -271,7 +272,7 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                   if (widget.isWeb) {
                     return showDialog(
                         context: context,
-                        builder: (context) {
+                        builder: (context1) {
                           return CustomDialog(
                               width: MediaQuery.of(context).size.width * 0.4,
                               widget: Padding(
@@ -286,12 +287,16 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                                       child: SingleChildScrollView(
                                           controller: yourScrollController,
                                           child: Padding(
-                                            padding: EdgeInsets.only(
+                                            padding: const EdgeInsets.only(
                                                 left: 15, right: 15),
-                                            child: onOptionSelect(widget.isWeb),
+                                            child: onOptionSelect(widget.isWeb,
+                                                context1, context),
                                           )))));
                         });
                   } else {
+                    _passController.text = "";
+                    error1 = "";
+                    error = "";
                     return showModalBottomSheet(
                         isScrollControlled: true,
                         context: context,
@@ -303,8 +308,9 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                             top: Radius.circular(20),
                           ),
                         ),
-                        builder: (context) {
-                          return onOptionSelect(widget.isWeb);
+                        builder: (context1) {
+                          return onOptionSelect(
+                              widget.isWeb, context1, context);
                         }).then((value) => setState(() {}));
                   }
                 }
@@ -316,11 +322,7 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
     );
   }
 
-  Widget onOptionSelect(isWeb) {
-    bool showPassword = false;
-    _passController.text = "";
-    error1 = "";
-    error = "";
+  Widget onOptionSelect(isWeb, bottomBarContext1, navigationContext) {
     return StatefulBuilder(
         builder: (BuildContext context, StateSetter setState) {
       return Container(
@@ -387,7 +389,7 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                     isWeb: widget.isWeb,
                     title: 'Current Password',
                     controller: _passController,
-                    inputType: TextInputType.visiblePassword,
+                    inputType: TextInputType.text,
                     obscureText: !showPassword,
                     maxLines: 1,
                     trailingIcon: IconButton(
@@ -435,18 +437,18 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                               .deleteUser(_passController.text, text)
                               .then((value) {
                             if (value == 200) {
-                              Navigator.of(context).pop();
-                              Navigator.of(context).pop();
                               Get.find<AuthController>().isLoggedIn.value =
                                   false;
-                              AuthController().logout(context).then((value) => {
-                                    if (AuthController()
-                                            .isVerifiedPhotographer ==
-                                        true)
-                                      {
-                                        Profile.switchToUser(),
-                                      },
-                                  });
+                              AuthController()
+                                  .logout(navigationContext)
+                                  .then((value) => {
+                                        if (AuthController()
+                                                .isVerifiedPhotographer ==
+                                            true)
+                                          {
+                                            Profile.switchToUser(),
+                                          },
+                                      });
                             } else if (value == 403) {
                               if (isWeb) {
                                 Navigator.of(context).pop();

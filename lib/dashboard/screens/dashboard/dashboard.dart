@@ -28,7 +28,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (ModalRoute.of(context)?.isCurrent ?? false) {
         dashboardCOntroller.getDashboardData();
-        photoshootController.getBookingsBe();
       }
     });
     super.didChangeDependencies();

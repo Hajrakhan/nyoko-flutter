@@ -12,7 +12,9 @@ import 'package:meta_seo/meta_seo.dart';
 import 'package:nyoko/Common/restart.dart';
 
 import 'package:nyoko/app.dart';
+import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
+import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:url_strategy/url_strategy.dart';
 
 import 'package:nyoko/Utils/functions/web-functions.dart'
@@ -38,6 +40,9 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 Future<void> main() async {
   // Wrap everything in a single zone
   final LocalStorage storage = LocalStorage('nyoko');
+  if (kIsWeb) {
+    MetaSEO().config();
+  }
   runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized();
     // Zipy.init(key: 'ba06908f');
@@ -117,6 +122,10 @@ class InitializationController extends GetxController {
   }
 
   refreshApp() {
+    authController.updateDeviceToken();
+
+    Get.lazyPut(() => NotificationController());
+    Notifications.initiateSocket();
     chatControllerGetx.getUnreadMessagesCount();
   }
 }

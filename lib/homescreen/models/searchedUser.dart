@@ -5,20 +5,21 @@
 import 'dart:convert';
 
 class SearchedUserModel {
-  SearchedUserModel({
-    this.photographer,
-    this.bookingItems,
-    this.minPrice,
-    this.maxPrice,
-    this.rating,
-    this.isBookmarked,
-  });
+  SearchedUserModel(
+      {this.photographer,
+      this.bookingItems,
+      this.minPrice,
+      this.maxPrice,
+      this.rating,
+      this.isBookmarked,
+      this.reviewCount});
 
   Photographer? photographer;
   List<BookingItem>? bookingItems;
   String? minPrice;
   String? maxPrice;
   double? rating;
+  int? reviewCount;
   bool? isBookmarked = false;
 
   factory SearchedUserModel.fromJson(String str) =>
@@ -38,6 +39,7 @@ class SearchedUserModel {
         minPrice: json["min_price"],
         maxPrice: json["max_price"],
         rating: json["rating"]?.toDouble(),
+        reviewCount: json["review_count"],
         isBookmarked: json["is_bookmarked"] ?? false,
       );
 

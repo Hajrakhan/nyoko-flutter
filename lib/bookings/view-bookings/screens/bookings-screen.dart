@@ -19,8 +19,11 @@ class PhotoshootScreenApp extends StatefulWidget {
 }
 
 class _PhotoshootScreenAppState extends State<PhotoshootScreenApp> {
+  PhotoshootController photoshootController = Get.put(PhotoshootController());
+
   @override
   void initState() {
+    photoshootController.getBookingsBe();
     super.initState();
   }
 
@@ -43,13 +46,6 @@ class _PhotoshootScreenAppState extends State<PhotoshootScreenApp> {
 
   @override
   Widget build(BuildContext context) {
-    PhotoshootController photoshootController = Get.put(PhotoshootController());
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (ModalRoute.of(context)?.isCurrent ?? false) {
-        photoshootController.getBookingsBe();
-      }
-    });
     return Scaffold(
       body: Container(
         padding: const EdgeInsets.only(

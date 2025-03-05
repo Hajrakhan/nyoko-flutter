@@ -83,9 +83,7 @@ class TermsAndConditionsScreenWidget extends StatelessWidget {
   Widget termsandconiditions(isWeb, context) {
     return Scaffold(
         appBar: isWeb
-            ? MyAppBar(
-                isLoggedIn: isLoggedIn,
-              )
+            ? MyAppBar()
             : AppBar(
                 leading: backButton(context),
               ),

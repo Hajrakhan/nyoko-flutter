@@ -72,15 +72,9 @@ class BookingTile extends StatelessWidget {
               onTap: () {
                 if (booking?.id != null) {
                   Get.delete<BookingDetailController>();
-                  BookingDetailController bookingDetailController =
-                      Get.put(BookingDetailController());
-                  bookingDetailController.setSelectedBooking(booking!);
 
                   GoRouter.of(context)
                       .push('/${AppRoutes.photoshootDetailScreen}/$bookingId');
-                  // Navigator.of(context).push(MaterialPageRoute(
-                  //     builder: (context) =>
-                  //         ViewBookingDetailScreen(bookingId: bookingId!)));
                 }
               },
               child: Container(

@@ -16,6 +16,7 @@ import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/routes/app_routes.dart';
@@ -65,9 +66,6 @@ class MyApp extends StatefulWidget {
   State<MyApp> createState() => _MyAppState();
 }
 
-final GlobalKey<NavigatorState> navigatorKey =
-    GlobalKey(debugLabel: "Main Navigator");
-
 class _MyAppState extends State<MyApp> {
   @override
   void initState() {
@@ -82,27 +80,31 @@ class _MyAppState extends State<MyApp> {
           iOS: initializationSettingsDarwin,
         ), onDidReceiveNotificationResponse:
             (NotificationResponse notificationResponse) async {
+      print(notificationResponse.payload);
       if (notificationResponse.payload != null) {
         /// if payload is file path or not
 
-        if (await isFilePath(notificationResponse.payload!)) {
-          openFileManager(
-            androidConfig: AndroidConfig(
-              folderType: FolderType.recent,
-            ),
-            iosConfig: IosConfig(
-              // Path is case-sensitive here.
-              subFolderPath: notificationResponse.payload!,
-            ),
-          );
-        } else if (notificationResponse.payload == 'photos-redirect://') {
+        if (notificationResponse.payload == 'photos-redirect://') {
           String url0 = "photos-redirect://";
           launchUrl(Uri.parse(url0));
+        } else if (notificationResponse.payload ==
+            'approval_request_approved') {
+          SettingController settingController = Get.put(SettingController());
+          settingController.switchProfile(
+              rootNavigatorKey.currentContext!, false);
         } else if (isAppLink(notificationResponse.payload!)) {
           String url = notificationResponse.payload!
               .replaceFirst('https://nyoko.com', "");
 
-          GoRouter.of(navigatorKey.currentContext!).push(url);
+          if (Get.find<AuthController>().isVerifiedPhotographer) {
+            GoRouter.of(
+              rootNavigatorKey.currentContext!,
+            ).go('/${AppRoutes.inboxPhotographerApp}$url');
+          } else {
+            GoRouter.of(
+              rootNavigatorKey.currentContext!,
+            ).go('/${AppRoutes.notificationScreen}$url');
+          }
         }
       }
     });
@@ -122,7 +124,13 @@ class _MyAppState extends State<MyApp> {
       _messageStreamController.sink.add(message);
     });
     _messageStreamController.stream.listen((RemoteMessage message) {
+      print(' FirebaseMessaging.onMessage.listen');
+      print(message.data);
+
       if (message.data['type'] != null) {
+        if (message.data['type'] == 'approval_request_approved') {
+          message.data['uri'] = 'approval_request_approved';
+        }
         if (message.data['type'] == 'new_message') {
           Get.snackbar(
             'New Message',
@@ -162,21 +170,14 @@ class _MyAppState extends State<MyApp> {
 
     //on tap notification
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+      print(message.data);
+
+      print('onMessageOpenedApp.listen');
       if (message.data['uri'] != null) {
         if (isAppLink(message.data['uri'])) {
           String url =
               message.data['uri'].replaceFirst('https://nyoko.com', "");
-          GoRouter.of(navigatorKey.currentContext!).push(url);
-        } else {
-          openFileManager(
-            androidConfig: AndroidConfig(
-              folderType: FolderType.recent,
-            ),
-            iosConfig: IosConfig(
-              // Path is case-sensitive here.
-              subFolderPath: message.data['uri'],
-            ),
-          );
+          GoRouter.of(rootNavigatorKey.currentContext!).push(url);
         }
       }
     });

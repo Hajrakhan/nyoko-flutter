@@ -10,9 +10,14 @@ import 'package:carousel_slider_plus/carousel_slider_plus.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class ImagesSlider extends StatefulWidget {
-  ImagesSlider({this.portfolio, super.key});
+  ImagesSlider(
+      {this.portfolio,
+      required this.height,
+      required this.isPhotographer,
+      super.key});
   PhotographerFullProfile? portfolio;
-
+  double height;
+  bool isPhotographer;
   @override
   State<ImagesSlider> createState() => _ImagesSliderState();
 }
@@ -34,8 +39,8 @@ class _ImagesSliderState extends State<ImagesSlider> {
       ));
     }
 
-// Add the portfolio images (ensure it's not null to avoid errors)
-    if (widget.portfolio?.portfolioImages != null) {
+    if (widget.portfolio?.portfolioImages != null &&
+        widget.isPhotographer == true) {
       images.addAll(widget.portfolio!.portfolioImages!);
     }
 
@@ -57,88 +62,92 @@ class _ImagesSliderState extends State<ImagesSlider> {
                   },
                 ),
               ),
-              CarouselSlider(
-                  options: CarouselOptions(
-                      aspectRatio: 16 / 9,
-                      animateToClosest: false,
-                      viewportFraction: 1.0,
-                      autoPlay: true,
-                      height: MediaQuery.of(context).size.height * 0.6,
-                      autoPlayInterval: const Duration(seconds: 4),
-                      autoPlayAnimationDuration:
-                          const Duration(milliseconds: 300),
-                      autoPlayCurve: Curves.fastOutSlowIn,
-                      enlargeCenterPage: true,
-                      scrollDirection: Axis.horizontal,
-                      onPageChanged: (index, reason) {
-                        if (index == 0) {
-                          controller.jumpToPage(0);
-                        } else {
-                          controller.nextPage(
-                              duration: Duration(microseconds: 20),
-                              curve: Curves.easeOut);
-                        }
-                      }),
-                  items: images.map((i) {
-                    return Builder(builder: (BuildContext context) {
-                      return Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 5.0),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: GestureDetector(
-                            onTap: () {
-                              Navigator.of(context)
-                                  .push(MaterialPageRoute(builder: (context) {
-                                return PhotographerPortfolioMobile(
-                                  images: images,
-                                );
-                              }));
-                            },
-                            child: CachedNetworkImage(
-                              imageUrl: i.file!,
-                              useOldImageOnUrlChange: true,
-                              width: MediaQuery.of(context).size.width * 0.98,
-                              fit: BoxFit.fitHeight,
-                              placeholder: (context, url) => Center(
-                                child: Shimmer.fromColors(
-                                  baseColor: Colors.grey,
-                                  highlightColor: Colors.black,
-                                  child: Container(
-                                    width: MediaQuery.of(context).size.width,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(10),
-                                      color: Colors.grey,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              errorWidget: (context, url, error) =>
-                                  const Icon(Icons.error),
-                            ),
-                          ));
-                    });
-                  }).toList()),
-              Container(
-                padding: const EdgeInsets.only(
-                  top: 10,
+              images.length > 1
+                  ? CarouselSlider(
+                      options: CarouselOptions(
+                          aspectRatio: 16 / 9,
+                          animateToClosest: false,
+                          viewportFraction: 1.0,
+                          autoPlay: true,
+                          height: widget.height,
+                          autoPlayInterval: const Duration(seconds: 4),
+                          autoPlayAnimationDuration:
+                              const Duration(milliseconds: 300),
+                          autoPlayCurve: Curves.fastOutSlowIn,
+                          enlargeCenterPage: true,
+                          scrollDirection: Axis.horizontal,
+                          onPageChanged: (index, reason) {
+                            if (index == 0) {
+                              controller.jumpToPage(0);
+                            } else {
+                              controller.nextPage(
+                                  duration: Duration(microseconds: 20),
+                                  curve: Curves.easeOut);
+                            }
+                          }),
+                      items: images.map((i) {
+                        return Builder(builder: (BuildContext context) {
+                          return buildImage(images, i.file!);
+                        });
+                      }).toList())
+                  : buildImage(images, images.first.file!),
+              if (images.length > 1)
+                Container(
+                  padding: const EdgeInsets.only(
+                    top: 10,
+                  ),
+                  child: SmoothPageIndicator(
+                      controller: controller,
+                      count: images.length,
+                      axisDirection: Axis.horizontal,
+                      effect: const ScrollingDotsEffect(
+                        activeDotColor: ColorConsts.kHeadingsAndLogosColor,
+                        activeStrokeWidth: 2.6,
+                        activeDotScale: 1.3,
+                        maxVisibleDots: 5,
+                        radius: 8,
+                        spacing: 3,
+                        dotHeight: 8,
+                        dotWidth: 8,
+                      )),
                 ),
-                child: SmoothPageIndicator(
-                    controller: controller,
-                    count: images.length,
-                    axisDirection: Axis.horizontal,
-                    effect: const ScrollingDotsEffect(
-                      activeDotColor: ColorConsts.kHeadingsAndLogosColor,
-                      activeStrokeWidth: 2.6,
-                      activeDotScale: 1.3,
-                      maxVisibleDots: 5,
-                      radius: 8,
-                      spacing: 3,
-                      dotHeight: 8,
-                      dotWidth: 8,
-                    )),
-              ),
             ],
           );
+  }
+
+  Widget buildImage(images, file) {
+    return Container(
+        margin: const EdgeInsets.symmetric(horizontal: 5.0),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: GestureDetector(
+          onTap: () {
+            Navigator.of(context).push(MaterialPageRoute(builder: (context) {
+              return PhotographerPortfolioMobile(
+                images: images,
+              );
+            }));
+          },
+          child: CachedNetworkImage(
+            imageUrl: file,
+            useOldImageOnUrlChange: true,
+            width: MediaQuery.of(context).size.width,
+            placeholder: (context, url) => Center(
+              child: Shimmer.fromColors(
+                baseColor: Colors.grey,
+                highlightColor: Colors.black,
+                child: Container(
+                  width: MediaQuery.of(context).size.width,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    color: Colors.grey,
+                  ),
+                ),
+              ),
+            ),
+            errorWidget: (context, url, error) => const Icon(Icons.error),
+          ),
+        ));
   }
 }

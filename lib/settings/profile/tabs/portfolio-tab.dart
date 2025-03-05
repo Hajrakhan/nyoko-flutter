@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
@@ -7,11 +6,10 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/widgets/show-images.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/settings/profile/widgets/portfolio_upload_btton.dart';
-import 'package:photo_view/photo_view.dart';
-import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class PotfolioWidget extends StatelessWidget {
   PotfolioWidget({super.key, this.isWeb});
@@ -122,9 +120,8 @@ class _ImageViewState extends State<ImageView> {
           showImages(context, widget.index - 1, portfolioController.portfolio);
         } else {
           Navigator.of(context).push(MaterialPageRoute(
-              builder: (context) => PortfolioImageView(
-                    currentIndex: widget.index - 1,
-                  )));
+              builder: (context) => PhotographerPortfolioMobile(
+                  images: portfolioController.portfolio.value)));
         }
       },
       child: Stack(
@@ -170,68 +167,6 @@ class _ImageViewState extends State<ImageView> {
                   ),
                 )),
         ],
-      ),
-    );
-  }
-}
-
-class PortfolioImageView extends StatelessWidget {
-  PortfolioImageView({super.key, this.currentIndex});
-  PageController pageController = PageController();
-
-  int? currentIndex;
-  @override
-  Widget build(BuildContext context) {
-    PageController pageController = PageController(initialPage: currentIndex!);
-
-    PortfolioController portfolioController = Get.find();
-    return Scaffold(
-      appBar: AppBar(),
-      body: Container(
-        color: Colors.black.withOpacity(0.8),
-        padding: const EdgeInsets.only(bottom: 60, top: 40),
-        child: Column(
-          children: [
-            Container(
-              height: MediaQuery.of(context).size.height * 0.7,
-              child: PageView.builder(
-                controller: pageController,
-                itemCount: portfolioController.portfolio.length,
-                onPageChanged: (index) {
-                  currentIndex = index;
-                },
-                itemBuilder: (context, index) {
-                  return PhotoView(
-                    imageProvider: CachedNetworkImageProvider(
-                        portfolioController.portfolio![index].file!),
-                    minScale: PhotoViewComputedScale.contained * 0.9,
-                    maxScale: PhotoViewComputedScale.covered * 2,
-                    enableRotation: true,
-                  );
-                },
-              ),
-            ),
-            Container(
-              padding: const EdgeInsets.only(
-                top: 10,
-              ),
-              child: SmoothPageIndicator(
-                  controller: pageController,
-                  count: portfolioController.portfolio.length,
-                  axisDirection: Axis.horizontal,
-                  effect: const ScrollingDotsEffect(
-                    activeDotColor: ColorConsts.kHeadingsAndLogosColor,
-                    activeStrokeWidth: 2.6,
-                    activeDotScale: 1.3,
-                    maxVisibleDots: 5,
-                    radius: 8,
-                    spacing: 3,
-                    dotHeight: 8,
-                    dotWidth: 8,
-                  )),
-            ),
-          ],
-        ),
       ),
     );
   }

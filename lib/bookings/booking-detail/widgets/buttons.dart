@@ -26,7 +26,7 @@ class BookingButtons {
   attachLink(bookingStatus, bookingId, context, isWeb) {
     BookingDetailController bookingDetailController = Get.find();
     if (bookingDetailController.isLinkLoading.value == true) {
-      return BookingButtons().buttonShimmer(context);
+      return Expanded(child: BookingButtons().buttonShimmer(context));
     } else {
       return Obx(() => Expanded(
               child: BookingDetailWidgets.actionButton(
@@ -109,28 +109,16 @@ class BookingButtons {
             allowDrawingOutsideViewBox: true,
           ),
           color: Colors.green.withOpacity(0.8),
-          onPressed: () {
-            if (bookingDetailController.linkController.value.text != "") {
-              bookingDetailController
-                  .updateBookingStatus(status: 'Delivered', context: context)
-                  .then((value) => {
-                        EasyLoading.dismiss(),
-                        if (value == 400)
-                          {
-                            bookingDetailController.isError.value = true,
-                            bookingDetailController.error.value =
-                                SystemErrorMessages.attachLinkBeforeDelivery
-                          }
-                        else
-                          {
-                            bookingDetailController.isError.value = false,
-                            bookingDetailController.error.value = "",
-                          }
-                      });
-            } else {
+          onPressed: () async {
+            int value = await bookingDetailController.updateBookingStatus(
+                status: 'Delivered', context: context);
+            if (value == 400) {
               bookingDetailController.isError.value = true;
               bookingDetailController.error.value =
                   SystemErrorMessages.attachLinkBeforeDelivery;
+            } else {
+              bookingDetailController.isError.value = false;
+              bookingDetailController.error.value = "";
             }
           }),
     );
@@ -249,14 +237,14 @@ class BookingButtons {
   }
 
   Widget buttonShimmer(context) => Shimmer.fromColors(
-        baseColor: Colors.grey.withOpacity(0.5),
-        highlightColor: Colors.grey.withOpacity(0.3),
+        baseColor: ColorConsts.kBackgroundColor,
+        highlightColor: ColorConsts.kBodyTextColor,
         child: Container(
-          height: 50,
-          margin: const EdgeInsets.only(right: 10),
+          width: MediaQuery.of(context).size.width,
+          padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            color: ColorConsts.kCardsColor,
+            color: ColorConsts.kBackgroundColor,
           ),
         ),
       );

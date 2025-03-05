@@ -17,7 +17,11 @@ class _HomeScreenState extends State<AdminApprovalRequestScreen> {
   @override
   void initState() {
     adminControlller = Get.put(AdminControlller());
-    adminControlller.getApprovalRequest();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (ModalRoute.of(context)?.isCurrent ?? false) {
+        adminControlller.getApprovalRequest();
+      }
+    });
     super.initState();
   }
 
@@ -37,7 +41,9 @@ class _HomeScreenState extends State<AdminApprovalRequestScreen> {
       if (constraints.maxWidth > 600) {
         return AdminApprovalRequestScreenWeb();
       } else {
-        return AdminApprovalRequestScreenApp();
+        return AdminApprovalRequestScreenApp(
+          screenName: approvalRequestScreen,
+        );
       }
     });
   }

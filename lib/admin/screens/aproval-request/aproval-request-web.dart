@@ -1,13 +1,14 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/admin-app-bar.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/admin/admin-controlller.dart';
-import 'package:nyoko/admin/screens/aproval-request/reused-widgets.dart';
+import 'package:nyoko/admin/widgets/admin-app-bar.dart';
+import 'package:nyoko/admin/widgets/photographer-card.dart';
+import 'package:nyoko/admin/widgets/reused-widgets.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../auth/widgets/web-resued-widget.dart';
@@ -38,7 +39,8 @@ class AdminApprovalRequestScreenWeb extends StatelessWidget {
                                   context),
                         ),
                         child: WebReusedWidgets.headingWidget(
-                            ApprovalRequestReusedWidget().heading)),
+                            ApprovalRequestReusedWidget()
+                                .aprovalRequestHeading)),
                     const SizedBox(
                       height: 20,
                     ),
@@ -152,70 +154,8 @@ class AdminApprovalRequestScreenWeb extends StatelessWidget {
                                                             .onProfileTap(
                                                                 context,
                                                                 user.id!),
-                                                    child: Container(
-                                                      decoration: BoxDecoration(
-                                                        color: ColorConsts
-                                                            .kBackgroundColor,
-                                                        borderRadius:
-                                                            BorderRadius.circular(
-                                                                AlignmentConstants
-                                                                    .borderRadius),
-                                                      ),
-                                                      child: Stack(
-                                                        children: [
-                                                          Positioned.fill(
-                                                            bottom: 48,
-                                                            child: ClipRRect(
-                                                                borderRadius:
-                                                                    BorderRadius.circular(
-                                                                        AlignmentConstants
-                                                                            .borderRadius),
-                                                                child: user.coverPhoto ==
-                                                                        null
-                                                                    ? const SizedBox()
-                                                                    : imageLoader(
-                                                                        user.coverPhoto!)),
-                                                          ),
-                                                          Positioned(
-                                                            left: 10.0,
-                                                            bottom: 0,
-                                                            child: Row(
-                                                              crossAxisAlignment:
-                                                                  CrossAxisAlignment
-                                                                      .end,
-                                                              children: [
-                                                                CircleAvatar(
-                                                                  radius: 35.0,
-                                                                  backgroundImage:
-                                                                      NetworkImage(
-                                                                    user.profilePhoto!, // Example photographer image URL
-                                                                  ),
-                                                                ),
-                                                                const SizedBox(
-                                                                    width:
-                                                                        10.0),
-                                                                Container(
-                                                                  padding:
-                                                                      const EdgeInsets
-                                                                          .only(
-                                                                          left:
-                                                                              10),
-                                                                  constraints: BoxConstraints(
-                                                                      maxWidth: MediaQuery.of(context)
-                                                                              .size
-                                                                              .width *
-                                                                          0.2),
-                                                                  child: FittedBox(
-                                                                      fit: BoxFit.scaleDown, // Scale down if needed
-                                                                      alignment: Alignment.centerLeft,
-                                                                      child: Text('${'${user.firstName}'.capitalize} ${'${user.lastName}'.capitalize}', style: WebStyles.h7bold())),
-                                                                ),
-                                                              ],
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    ));
+                                                    child: PhotographerCard(
+                                                        userModel: user));
                                               }),
                                 )),
                           )

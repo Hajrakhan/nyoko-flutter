@@ -1,13 +1,13 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/admin-app-bar.dart';
+import 'package:nyoko/admin/widgets/admin-app-bar.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/admin/admin-controlller.dart';
-import 'package:nyoko/admin/screens/aproval-request/reused-widgets.dart';
+import 'package:nyoko/admin/widgets/reused-widgets.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/widgets/loading-app.dart';
 import 'package:nyoko/homescreen/widgets/slider.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
@@ -25,7 +25,7 @@ class PhotographerProfileAdminApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AdminControlller adminController = Get.put(AdminControlller());
-
+    double height = MediaQuery.of(context).size.height * 0.55;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (ModalRoute.of(context)?.isCurrent ?? false) {
         adminController.getPhotographerProfileById(id);
@@ -33,7 +33,7 @@ class PhotographerProfileAdminApp extends StatelessWidget {
     });
     return Obx(() {
       if (adminController.isLoading.value == true) {
-        return shimmerEffect(context);
+        return shimmerEffect(context, height);
       } else if (adminController.photographerProfile.value.id == null) {
         return Scaffold(
           backgroundColor: ColorConsts.kBackgroundColor,
@@ -94,14 +94,16 @@ class PhotographerProfileAdminApp extends StatelessWidget {
                                 ),
                               )
                             : ImagesSlider(
+                                isPhotographer: true,
                                 portfolio:
-                                    adminController.photographerProfile.value),
+                                    adminController.photographerProfile.value,
+                                height: height,
+                              ),
                         const SizedBox(
                           height: 20,
                         ),
                         Padding(
                             padding: const EdgeInsets.symmetric(
-                                vertical: 20,
                                 horizontal:
                                     AlignmentConstants.horizontalPadding),
                             child: header(
@@ -158,8 +160,12 @@ class PhotographerProfileAdminApp extends StatelessWidget {
                                     ),
                             ],
                           ),
+                        if (adminController.photographerProfile.value
+                                .userSettings?.idCard !=
+                            null)
+                          idCard(),
                         AlignmentConstants().bottomPaddingConst(context),
-                        SizedBox(
+                        Container(
                           height: 60,
                         )
                       ])),
@@ -183,6 +189,30 @@ class PhotographerProfileAdminApp extends StatelessWidget {
             ));
       }
     });
+  }
+
+  Widget idCard() {
+    AdminControlller adminController = Get.find();
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+          horizontal: AlignmentConstants.horizontalPadding),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ProfileHeading.app('ID Card'),
+          Container(
+            width: double.infinity,
+            child: ClipRRect(
+              child: CachedNetworkImage(
+                imageUrl: adminController
+                    .photographerProfile.value.userSettings!.idCard!,
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   Widget header(PhotographerFullProfile profile, context) {

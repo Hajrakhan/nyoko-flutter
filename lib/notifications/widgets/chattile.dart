@@ -266,7 +266,7 @@ class ChatTile {
                         ),
                       // Subtitle text
                       SizedBox(
-                        width: MediaQuery.of(context).size.width * 0.15,
+                        width: MediaQuery.of(context).size.width * 0.45,
                         child: Text(
                           subtitle ?? "",
                           softWrap: true,

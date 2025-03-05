@@ -2,31 +2,32 @@
 
 ## Requirements
 
-* [Flutter](https://flutter.dev/docs/get-started/install)
-* [Android Studio](https://developer.android.com/studio)
-* [Xcode](https://developer.apple.com/xcode/)
-* [VS Code](https://code.visualstudio.com/download)
-* [Git](https://git-scm.com/downloads)
+- [Flutter](https://flutter.dev/docs/get-started/install)
+- [Android Studio](https://developer.android.com/studio)
+- [Xcode](https://developer.apple.com/xcode/)
+- [VS Code](https://code.visualstudio.com/download)
+- [Git](https://git-scm.com/downloads)
 
 ## Installation
 
-* Clone the repo
-* Run `flutter pub get` in terminal
-* Run `flutter run` to run the app
+- Clone the repo
+- Run `flutter pub get` in terminal
+- Run `flutter run` to run the app
 
 ## Configuration
 
-   The credentials and endpoints are configured in the `.env` file. If the `.env` file is not included in the repo. You can create your own `.env` file and add the following variables:
-   
-   ```bash
-    # .env
-    APP_NAME = "Nyoko"
-    APP_VERSION = "0.1"
-    BASE_URL = "http://127.0.0.1:8000/api/"
-    API_VERSION = "v1"
-    GOOGLE_MAP_API_KEY= "AIzaSyBPeksKlYPwV5r7Xp84EifVReCnqvG6VAE"
+The credentials and endpoints are configured in the `.env` file. If the `.env` file is not included in the repo. You can create your own `.env` file and add the following variables: a d
+
+```bash
+ # .env
+ APP_NAME = "Nyoko"
+ APP_VERSION = "0.1"
+ BASE_URL = "http://127.0.0.1:8000/api/"
+ API_VERSION = "v1"
+ GOOGLE_MAP_API_KEY= "AIzaSyBPeksKlYPwV5r7Xp84EifVReCnqvG6VAE"
 
 ```
+
 ## Customization
 
 ### Colors
@@ -74,7 +75,7 @@ The icons used in the app are defined in `lib/consts.dart`. You can change the i
 Data model is defined in `lib/models` folder. The data is fetched from the backend and stored in the `lib/providers` folder. The data is then displayed in the `lib/screens` folder.
 
 ## Backend
-    
+
 The backend is built using [Django](https://www.djangoproject.com/). The backend repo can be found [here](github.com/nyoko-qa/nyoko-django).
 
 Backed folder contains the following files:
@@ -114,7 +115,7 @@ Screens folder contains the following files:
 Utils folder contains the following files:
 
 1. `api.dart` contain the wrapper for the API calls
-2. It con tains class for the API calls 
+2. It con tains class for the API calls
 3. GET, POST, PUT, DELETE methods are defined in the class
 4. Websocket is defined in the class
 
@@ -155,4 +156,3 @@ Widgets folder contains the following files:
 - [location](https://pub.dev/packages/location): A Flutter geolocation plugin for Android, iOS and Web which provides easy access to the platform specific location services
 - [flutter_google_places_sdk](https://pub.dev/packages/flutter_google_places_sdk): A Flutter plugin for integrating Google Places API SDK for Android and iOS
 - [badges](https://pub.dev/packages/badges): A Flutter package to display badges on any widget
-

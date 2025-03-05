@@ -81,7 +81,9 @@ class _CreateBookingScreenState extends State<CreateBookingScreen> {
     );
   }
 
-  Widget webWidget(context) {
+  Widget webWidget(
+    context,
+  ) {
     return Padding(
         padding: EdgeInsets.only(
             left: AlignmentConstants.getHorizontalPaddingWeb(context),
@@ -189,6 +191,12 @@ class _CreateBookingScreenState extends State<CreateBookingScreen> {
                         color: ColorConsts.kHeadingsAndLogosColor,
                         title: 'Request a Booking',
                         onPressed: () {
+                          yourScrollController.animateTo(
+                            0.0,
+                            duration: const Duration(seconds: 1),
+                            curve: Curves.easeInOut,
+                          );
+
                           createBookingController.createPhotoshoot(
                               context, true);
                         },
@@ -248,6 +256,7 @@ class _CreateBookingScreenState extends State<CreateBookingScreen> {
         appBar: AppBar(),
         body: Obx(
           () => SingleChildScrollView(
+            controller: yourScrollController,
             child: GestureDetector(
               onTap: (() => FocusScope.of(context).unfocus()),
               child: Column(
@@ -291,6 +300,11 @@ class _CreateBookingScreenState extends State<CreateBookingScreen> {
                           color: ColorConsts.kHeadingsAndLogosColor,
                           title: 'Request a Booking',
                           onPressed: () {
+                            yourScrollController.animateTo(
+                              0.0,
+                              duration: const Duration(seconds: 1),
+                              curve: Curves.easeInOut,
+                            );
                             createBookingController.createPhotoshoot(
                                 context, false);
                           },

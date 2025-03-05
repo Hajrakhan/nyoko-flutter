@@ -553,9 +553,6 @@ class AddPackage {
                   ),
                 ),
                 AlignmentConstants().bottomPaddingConst(context),
-                SizedBox(
-                  height: 20,
-                )
               ],
             )));
   }

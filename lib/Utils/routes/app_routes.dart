@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'package:meta_seo/meta_seo.dart';
 import 'package:nyoko/Utils/routes/app_routes_list.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
-import 'package:nyoko/admin/model.dart';
 import 'package:nyoko/admin/screens/aproval-request/approval-request.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings_screen-app.dart';
@@ -39,24 +38,26 @@ void retryInternetConnection(BuildContext context) async {
   }
 }
 
-final _rootNavigatorKey = GlobalKey<NavigatorState>();
+final rootNavigatorKey = GlobalKey<NavigatorState>();
 final _shellNavigatorKey = GlobalKey<NavigatorState>();
 
 GoRouter appRoutes = GoRouter(
   initialLocation: AppRoutes.initialRoute,
-  navigatorKey: _rootNavigatorKey,
+  navigatorKey: rootNavigatorKey,
   debugLogDiagnostics: true,
   routerNeglect: true,
   onException:
       (BuildContext context, GoRouterState state, dynamic exception) {},
   routes: [
     GoRoute(
-      path: AppRoutes.initialRoute,
-      pageBuilder: (context, GoRouterState state) =>
-          MaterialPage<void>(key: state.pageKey, child: SplashScreen()),
-    ),
+        path: AppRoutes.initialRoute,
+        pageBuilder: (context, GoRouterState state) {
+          if (kIsWeb) setMetaTags();
+
+          return MaterialPage<void>(key: state.pageKey, child: SplashScreen());
+        }),
     GoRoute(
-        parentNavigatorKey: _rootNavigatorKey,
+        parentNavigatorKey: rootNavigatorKey,
         path: '/${AppRoutes.adminHome}',
         builder: (_, __) => AdminApprovalRequestScreen(),
         routes: [
@@ -65,6 +66,7 @@ GoRouter appRoutes = GoRouter(
     ShellRoute(
       navigatorKey: _shellNavigatorKey,
       pageBuilder: (context, state, child) {
+        if (kIsWeb) setMetaTags();
         return NoTransitionPage(
             child: LayoutScaffold1(
           location: state.uri.toString(),

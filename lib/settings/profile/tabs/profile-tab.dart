@@ -16,6 +16,8 @@ import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/reviewSection
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:transparent_image/transparent_image.dart';
 
+import '../../../homescreen/photogrpaher.dart/reviews/screens/reviews_screen.dart';
+
 class ProfileShow extends StatelessWidget {
   ProfileShow({
     super.key,
@@ -75,6 +77,7 @@ class ProfileShow extends StatelessWidget {
             const SizedBox(height: 30),
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               profileWidget(
+                context: context,
                 rating: profileController.photographerProfile.value.totalRating!
                     .toStringAsFixed(1),
                 totalReviews:
@@ -117,17 +120,9 @@ class ProfileShow extends StatelessWidget {
                   const SizedBox(
                     height: 20,
                   ),
-                  ReviewSectionWidget(
-                    photographerProfile:
-                        profileController.photographerProfile.value,
-                  ),
-                  const SizedBox(
-                    height: 20,
-                  )
                 ],
               )
             ]),
-            AlignmentConstants().bottomPaddingConst(context)
           ],
         ));
   }
@@ -180,6 +175,7 @@ class ProfileShow extends StatelessWidget {
             ),
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               profileWidget(
+                context: context,
                 rating: profileController
                     .photographerProfile.value.totalRatingAsUser!
                     .toStringAsFixed(1),
@@ -191,14 +187,9 @@ class ProfileShow extends StatelessWidget {
                     '${profileController.profile.value.firstName} ${profileController.profile.value.lastName}',
               ),
               ProfileWidgets.about(profileController.profile.value.about),
-              ReviewSectionWidget(
-                photographerProfile:
-                    profileController.photographerProfile.value,
-              ),
               const SizedBox(
                 height: 20,
               ),
-              AlignmentConstants().bottomPaddingConst(context)
             ]),
           ],
         ));
@@ -209,7 +200,8 @@ class ProfileShow extends StatelessWidget {
       String? name,
       String? location,
       int? totalReviews,
-      String? rating}) {
+      String? rating,
+      context}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -278,7 +270,40 @@ class ProfileShow extends StatelessWidget {
               const SizedBox(
                 height: 10,
               ),
-              RatingWidgets.app(rating: rating, totalReviews: totalReviews)
+              InkWell(
+                  onTap: () {
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => ReviewsScreen(
+                                  dataVerified: profileController
+                                              .photographerProfile
+                                              .value
+                                              .dataVerified ==
+                                          true &&
+                                      profileController.photographerProfile
+                                              .value.published ==
+                                          true,
+                                  ratingAsUser: profileController
+                                      .photographerProfile
+                                      .value
+                                      .totalRatingAsUser,
+                                  totalReviewsAsUser: profileController
+                                      .photographerProfile
+                                      .value
+                                      .totalReviewsAsUser,
+                                  userId: profileController
+                                      .photographerProfile.value.id!
+                                      .toString(),
+                                  rating: profileController
+                                      .photographerProfile.value.totalRating,
+                                  totalReviews: profileController
+                                      .photographerProfile.value.totalReviews,
+                                  selectedTab: 0,
+                                )));
+                  },
+                  child: RatingWidgets.app(
+                      rating: rating, totalReviews: totalReviews))
             ],
           ),
         ),

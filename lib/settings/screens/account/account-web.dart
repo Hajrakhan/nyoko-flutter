@@ -24,6 +24,9 @@ class AccountScreenWeb extends StatefulWidget {
 
 class _AccountScreenWebState extends State<AccountScreenWeb> {
   int? index;
+  final formKeyEmail = GlobalKey<FormState>();
+  final formKeyPassword = GlobalKey<FormState>();
+  final formKeyUsername = GlobalKey<FormState>();
 
   SettingController settingController = Get.find();
 
@@ -92,7 +95,8 @@ class _AccountScreenWebState extends State<AccountScreenWeb> {
                                       width: MediaQuery.of(context).size.width *
                                               0.375 +
                                           20,
-                                      child: changeEmailWidget(context, true));
+                                      child: changeEmailWidget(
+                                          context, true, formKeyEmail));
                                 }
                                 if (accountController.isSelected.value == 2) {
                                   return Container(
@@ -100,7 +104,8 @@ class _AccountScreenWebState extends State<AccountScreenWeb> {
                                       width: MediaQuery.of(context).size.width *
                                               0.375 +
                                           20,
-                                      child: changePassword(context, true));
+                                      child: changePassword(
+                                          context, true, formKeyPassword));
                                 }
                                 if (accountController.isSelected.value == 3) {
                                   return Container(
@@ -108,8 +113,8 @@ class _AccountScreenWebState extends State<AccountScreenWeb> {
                                       width: MediaQuery.of(context).size.width *
                                               0.375 +
                                           20,
-                                      child:
-                                          changeUsernameWidget(context, true));
+                                      child: changeUsernameWidget(
+                                          context, true, formKeyUsername));
                                 }
                                 if (accountController.isSelected.value == 4) {
                                   return Container(

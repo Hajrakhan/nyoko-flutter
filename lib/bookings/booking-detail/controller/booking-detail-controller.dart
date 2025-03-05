@@ -3,6 +3,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/functions/parse_error.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/Utils/text_consts/loading_message.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
@@ -22,6 +23,7 @@ class BookingDetailController extends GetxController {
   RxInt ratingSelected = 0.obs;
   final TextEditingController reviewController = TextEditingController();
   RxBool isError = false.obs;
+  final yourScrollController = ScrollController();
 
   RxString error = "".obs;
   Rx<BookingModel>? selectedBooking;
@@ -83,6 +85,11 @@ class BookingDetailController extends GetxController {
 
   onRatingReply(reviewId) {
     if (ratingSelected.value == 0) {
+      yourScrollController.animateTo(
+        0.0,
+        duration: const Duration(seconds: 1),
+        curve: Curves.easeInOut,
+      );
       error.value = ValidationErrors.emptyRating;
       isError.value = true;
     } else {
@@ -99,9 +106,14 @@ class BookingDetailController extends GetxController {
           isError.value = false;
           reviewController.clear();
         } else {
+          yourScrollController.animateTo(
+            0.0,
+            duration: const Duration(seconds: 1),
+            curve: Curves.easeInOut,
+          );
           //show a snackbar
           error.value = SystemErrorMessages.reviewFailed;
-          ;
+
           isError.value = true;
         }
       });
@@ -110,6 +122,11 @@ class BookingDetailController extends GetxController {
 
   onRatingSubmit() {
     if (ratingSelected.value == 0) {
+      yourScrollController.animateTo(
+        0.0,
+        duration: const Duration(seconds: 1),
+        curve: Curves.easeInOut,
+      );
       error.value = ValidationErrors.emptyRating;
       isError.value = true;
     } else {
@@ -150,21 +167,31 @@ class BookingDetailController extends GetxController {
 
   updateBookingStatus({required String status, required context}) async {
     try {
-      EasyLoading.show(status: LoadingMessage.updating);
+      if ((linkController.value.text == "" && status == AppString.delivered)) {
+        throw Exception(SystemErrorMessages.attachLinkBeforeDelivery);
+      } else {
+        EasyLoading.show(status: LoadingMessage.updating);
+        isError.value = false;
+        error.value = "";
+        int response =
+            await Bookings().updateStatus(selectedBooking!.value.id!, status);
 
-      isError.value = false;
-      error.value = "";
-      int response =
-          await Bookings().updateStatus(selectedBooking!.value.id!, status);
-
-      if (response == 200) {
-        selectedBooking!.value.bookingStatus!.name = status;
-        selectedBooking!.refresh();
+        if (response == 200) {
+          selectedBooking!.value.bookingStatus!.name = status;
+          selectedBooking!.refresh();
+        }
+        return response;
       }
-      return response;
     } catch (e) {
+      yourScrollController.animateTo(
+        0.0,
+        duration: const Duration(seconds: 1),
+        curve: Curves.easeInOut,
+      );
       String errorMessage = parseError(e);
-      showSnackBar(errorMessage, false, context);
+
+      isError.value = true;
+      error.value = errorMessage;
     } finally {
       EasyLoading.dismiss();
     }

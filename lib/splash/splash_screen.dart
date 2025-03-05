@@ -32,7 +32,7 @@ class _SplashScreenState extends State<SplashScreen> {
   Future<void> _checkLoginStatus() async {
     bool result = await InternetConnectionChecker.instance.hasConnection;
     if (!result) {
-      Navigator.pushReplacement(
+      Navigator.push(
         context,
         MaterialPageRoute(
             builder: (context) => NoInternetPage(
@@ -52,7 +52,6 @@ class _SplashScreenState extends State<SplashScreen> {
         }
       } else {
         GoRouter.of(context).go('/${AppRoutes.homeScreen}');
-        // GoRouter.of(context).go('/${AppRoutes.loginScreen}');
         Notifications.disconnect();
       }
     }
@@ -61,7 +60,7 @@ class _SplashScreenState extends State<SplashScreen> {
   void retryInternetConnection(BuildContext context) async {
     bool result = await InternetConnectionChecker.instance.hasConnection;
     if (result) {
-      Navigator.pushReplacement(context,
+      Navigator.push(context,
           MaterialPageRoute(builder: (context) => const SplashScreen()));
     }
   }

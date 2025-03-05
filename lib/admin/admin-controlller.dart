@@ -1,11 +1,19 @@
 import 'package:get/get.dart';
 import 'package:nyoko/admin/api-calls.dart';
-import 'package:nyoko/admin/model.dart';
+import 'package:nyoko/admin/models/model.dart';
+import 'package:nyoko/admin/models/user.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/portfolio-images.dart';
+import 'package:nyoko/models/user.dart';
+
+String approvalRequestScreen = 'Approval';
+String userScreen = 'user';
+String photographerScreen = 'photographer';
 
 class AdminControlller {
   Rx<AprovalRequests> aprovalRequests = AprovalRequests().obs;
+  Rx<AdminUsers> adminUserList = AdminUsers().obs;
+
   Rx<bool> isLoading = false.obs;
   Rx<PhotographerFullProfile> photographerProfile =
       PhotographerFullProfile().obs;
@@ -23,6 +31,18 @@ class AdminControlller {
           photographerProfile.value = value,
           isLoading.value = false,
         });
+  }
+
+  getUsers(String screenName) {
+    isLoading.value = true;
+    print(screenName);
+    AdminApis()
+        .getUsers(
+            isPhotographer: screenName == photographerScreen ? true : false)
+        .then((value) => {
+              adminUserList.value = value,
+              isLoading.value = false,
+            });
   }
 
   List<PortfolioImage> get getPortfolioImages {
@@ -47,4 +67,13 @@ class AdminControlller {
   String? get coverPhoto => photographerProfile.value.coverPhoto ?? null;
   String? get homeLocation => photographerProfile.value.homeLocation ?? null;
   String? get about => photographerProfile.value.about ?? null;
+
+  List<UserModel> getListOfUser(String screenName) {
+    if (screenName == approvalRequestScreen) {
+      // aprovalRequests.value.results!.where((e) => e.approved != true).toList();
+      return aprovalRequests.value.results!.map((e) => e.user!).toList();
+    } else {
+      return adminUserList.value.results!;
+    }
+  }
 }

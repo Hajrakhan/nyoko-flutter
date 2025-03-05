@@ -1,10 +1,8 @@
-import 'dart:async';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/admin-app-bar.dart';
+import 'package:nyoko/admin/widgets/admin-app-bar.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -13,15 +11,10 @@ import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/widgets/images.dart';
 import 'package:nyoko/admin/admin-controlller.dart';
-import 'package:nyoko/admin/screens/aproval-request/reused-widgets.dart';
-import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
-import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
+import 'package:nyoko/admin/widgets/reused-widgets.dart';
 import 'package:nyoko/homescreen/widgets/package_slider_web.dart';
-import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 import 'package:nyoko/settings/profile/widgets/about-section.dart';
-import 'package:photo_view/photo_view.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 import 'package:nyoko/Utils/functions/web-functions.dart'
     if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
@@ -158,11 +151,8 @@ class PhotographerProfileAdminWeb extends StatelessWidget {
                                               adminController
                                                   .photographerProfile.value,
                                         ),
-                                        if (adminController
-                                                .photographerProfile
-                                                .value
-                                                .userSettings
-                                                ?.portfolioPDF !=
+                                        if (adminController.photographerProfile
+                                                .value.userSettings?.idCard !=
                                             null)
                                           idCard(width1),
                                         const SizedBox(
@@ -447,6 +437,7 @@ class PhotographerProfileAdminWeb extends StatelessWidget {
     AdminControlller adminController = Get.find();
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ProfileHeading.web("ID Card"),
         Container(

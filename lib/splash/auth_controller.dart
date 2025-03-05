@@ -36,43 +36,8 @@ class AuthController extends GetxController {
 
     if (status == 200) {
       isLoggedIn.value = true;
-      if (kIsWeb) {
-        try {
-          FirebaseMessaging.instance.requestPermission();
-          final webKey = await FirebaseMessaging.instance.getToken(
-                  vapidKey:
-                      "BG8fd2MtMrDgeOesBm1De0g5bJRpMzvmQnf1lSPzddDhF8PHHojkMpNspX1e3_QmtaGl-KBg-YVdXBHrcGZceAI") ??
-              '';
-          if (webKey.isNotEmpty) {
-            await ApiWrapper.post(
-              '/user/add/device/token/',
-              body: {
-                'device_token': webKey,
-              },
-              isauthenticated: true,
-            );
-          }
-        } catch (e) {
-          debugPrint(e.toString());
-        }
-      } else {
-        try {
-          String deviceToken =
-              await FirebaseMessaging.instance.getToken() ?? '';
-          if (deviceToken.isNotEmpty) {
-            await ApiWrapper.post(
-              '/user/add/device/token/',
-              body: {
-                'device_token': deviceToken,
-              },
-              isauthenticated: true,
-            );
-            await storage.setItem('device_token', deviceToken);
-          }
-        } catch (e) {
-          debugPrint(e.toString());
-        }
-      }
+      await updateDeviceToken();
+
       return true;
     } else {
       int response = await Auth.refreshToken();
@@ -88,11 +53,56 @@ class AuthController extends GetxController {
     }
   }
 
+  updateDeviceToken() async {
+    if (kIsWeb) {
+      try {
+        FirebaseMessaging.instance.requestPermission();
+        final webKey = await FirebaseMessaging.instance.getToken(
+                vapidKey:
+                    "BG8fd2MtMrDgeOesBm1De0g5bJRpMzvmQnf1lSPzddDhF8PHHojkMpNspX1e3_QmtaGl-KBg-YVdXBHrcGZceAI") ??
+            '';
+        if (webKey.isNotEmpty) {
+          await ApiWrapper.post(
+            '/user/add/device/token/',
+            body: {
+              'device_token': webKey,
+            },
+            isauthenticated: true,
+          );
+        }
+      } catch (e) {
+        debugPrint(e.toString());
+      }
+    } else {
+      try {
+        String deviceToken = await FirebaseMessaging.instance.getToken() ?? '';
+        if (deviceToken.isNotEmpty) {
+          await ApiWrapper.post(
+            '/user/add/device/token/',
+            body: {
+              'device_token': deviceToken,
+            },
+            isauthenticated: true,
+          );
+          print('udateing device storage');
+          await storage.setItem('device_token', deviceToken);
+          String deviceToken1 = storage.getItem('device_token') ?? '';
+          print(deviceToken1);
+        }
+      } catch (e) {
+        debugPrint(e.toString());
+      }
+    }
+  }
+
   get isUserLoggedIn => isLoggedIn.value;
 
   Future<void> logout(context) async {
-    await Auth.storage.clear();
+    await Auth.logout();
+    storage.clear();
+
     Notifications.disconnect();
+
     Get.delete<LoginController>();
     Get.delete<PhotoshootController>();
     Get.delete<NotificationController>();

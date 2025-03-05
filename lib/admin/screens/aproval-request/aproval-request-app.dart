@@ -1,19 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/admin-app-bar.dart';
+import 'package:nyoko/admin/screens/pending-photographer-profile/photographer.dart';
+import 'package:nyoko/admin/widgets/admin-app-bar.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/admin/admin-controlller.dart';
-import 'package:nyoko/admin/screens/aproval-request/reused-widgets.dart';
+import 'package:nyoko/admin/widgets/photographer-card-app.dart';
+import 'package:nyoko/admin/widgets/reused-widgets.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:shimmer/shimmer.dart';
 
 class AdminApprovalRequestScreenApp extends StatelessWidget {
-  AdminApprovalRequestScreenApp({super.key});
+  AdminApprovalRequestScreenApp({super.key, required this.screenName});
   final yourScrollController = ScrollController();
+  String screenName;
 
   Widget build(BuildContext context) {
     AdminControlller adminControlller = Get.find();
@@ -23,7 +26,7 @@ class AdminApprovalRequestScreenApp extends StatelessWidget {
         extendBody: true,
         appBar: AdminMyAppBar(
           isWeb: false,
-          title: ApprovalRequestReusedWidget().heading,
+          title: ApprovalRequestReusedWidget().getHeadingString(screenName),
         ),
         body: Container(
             padding: const EdgeInsets.only(right: 20, left: 20, bottom: 0),
@@ -33,35 +36,8 @@ class AdminApprovalRequestScreenApp extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           adminControlller.isLoading.value == true
-                              ? Center(
-                                  child: Shimmer.fromColors(
-                                    baseColor: ColorConsts.kBackgroundColor,
-                                    highlightColor: ColorConsts.kCardsColor,
-                                    child: Column(
-                                      children: [
-                                        Container(
-                                          height: 200,
-                                          decoration: const BoxDecoration(
-                                            color: Colors.black,
-                                            borderRadius: BorderRadius.all(
-                                              Radius.circular(10),
-                                            ),
-                                          ),
-                                        ),
-                                        const SizedBox(height: 20),
-                                        Container(
-                                          height: 200,
-                                          decoration: const BoxDecoration(
-                                            color: Colors.black,
-                                            borderRadius: BorderRadius.all(
-                                              Radius.circular(10),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                )
+                              ? ApprovalRequestReusedWidget()
+                                  .photographerCardLoadinApp()
                               : adminControlller
                                       .aprovalRequests.value.results!.isEmpty
                                   ? notFound()
@@ -82,97 +58,13 @@ class AdminApprovalRequestScreenApp extends StatelessWidget {
                                             .user!;
 
                                         return GestureDetector(
-                                          onTap: () =>
-                                              ApprovalRequestReusedWidget()
-                                                  .onProfileTap(
-                                                      context, user.id!),
-                                          child: Container(
-                                            height: 290,
-                                            color: ColorConsts.kBackgroundColor,
-                                            margin: const EdgeInsets.symmetric(
-                                                vertical: 10),
-                                            child: Stack(
-                                              children: [
-                                                Positioned.fill(
-                                                  bottom: 60,
-                                                  child: ClipRRect(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              AlignmentConstants
-                                                                  .borderRadius),
-                                                      child: user!.coverPhoto ==
-                                                              null
-                                                          ? const SizedBox()
-                                                          : imageLoader(user
-                                                              .coverPhoto!)),
-                                                ),
-
-                                                Positioned(
-                                                  bottom: 5,
-                                                  left: 0,
-                                                  child: Row(
-                                                    children: [
-                                                      if (user!.profilePhoto ==
-                                                          null)
-                                                        defaultUserIcon(
-                                                            size: 42)
-                                                      else
-                                                        Container(
-                                                          height: 84,
-                                                          width: 84,
-                                                          decoration:
-                                                              BoxDecoration(
-                                                            borderRadius:
-                                                                BorderRadius
-                                                                    .circular(
-                                                                        42),
-                                                            border: Border.all(
-                                                              color: ColorConsts
-                                                                  .kCardsColor,
-                                                              width: 1,
-                                                            ),
-                                                            image:
-                                                                DecorationImage(
-                                                              image: user.profilePhoto !=
-                                                                      null
-                                                                  ? imageLoaderProvider(
-                                                                      user.profilePhoto!,
-                                                                    )
-                                                                  : imageLoaderProvider(
-                                                                      'https://picsum.photos/250?image=9',
-                                                                    ),
-                                                              fit: BoxFit.cover,
-                                                            ),
-                                                          ),
-                                                        ),
-                                                    ],
-                                                  ),
-                                                ),
-                                                //name
-                                                Positioned(
-                                                  bottom: 12,
-                                                  left: 95,
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Text(
-                                                          '${'${user.firstName}'.capitalize} ${'${user.lastName}'.capitalize}',
-                                                          style: AppStyles
-                                                              .smallBodySemiBold(
-                                                                  ColorConsts
-                                                                      .kTextColor)),
-                                                      const SizedBox(
-                                                        height: 4,
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        );
+                                            onTap: () =>
+                                                ApprovalRequestReusedWidget()
+                                                    .onProfileTap(
+                                                        context, user.id!),
+                                            child: PhotographerCardAdminApp(
+                                              user: user,
+                                            ));
                                       },
                                     )
                         ])))));

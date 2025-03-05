@@ -36,9 +36,9 @@ class BookingDetailWidgets {
   static Widget errorCard() {
     BookingDetailController bookingDetailController = Get.find();
 
-    return bookingDetailController.error.value != ""
+    return Obx(() => bookingDetailController.error.value != ""
         ? Container(
-            padding: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.symmetric(vertical: 10),
             child: InfoWidget(
               content: bookingDetailController.error.value,
               type: bookingDetailController.isError.value == true
@@ -46,7 +46,7 @@ class BookingDetailWidgets {
                   : AppString.success,
             ),
           )
-        : const SizedBox.shrink();
+        : const SizedBox.shrink());
   }
 
   Widget topCard({context, bool? isWeb}) {
@@ -328,16 +328,6 @@ class BookingDetailWidgets {
             horizontal: horizontalPadding, vertical: isWeb == true ? 20 : 10),
       ),
     );
-  }
-
-  static Widget actionsWidget({bool? isWeb, context}) {
-    BookingDetailController bookingDetailController = Get.find();
-
-    if (bookingDetailController.dispute == true) {
-      return const SizedBox.shrink();
-    } else {
-      return ActionButtons().show(context, isWeb);
-    }
   }
 
   static Widget? reviewWidget() {

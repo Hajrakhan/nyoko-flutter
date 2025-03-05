@@ -11,6 +11,7 @@ import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/becomeaph/widgets/message.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/settings/account_settings/account_setting_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/setting-controller.dart';
@@ -18,218 +19,257 @@ import 'package:nyoko/splash/auth_controller.dart';
 
 class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
   SettingController settingController = Get.find();
-  bool isLoggedIn;
-  MyAppBar({super.key, this.isLoggedIn = true});
+  MyAppBar({
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Padding(
-          padding: EdgeInsets.only(
-            bottom: 5,
-            left: AlignmentConstants.getHorizontalPaddingWeb(context),
-            right: AlignmentConstants.getHorizontalPaddingWeb(context),
-          ),
-          child: AppBar(
-            automaticallyImplyLeading: false,
-            titleSpacing: 0.0,
-            backgroundColor: Colors.black,
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                InkWell(
-                    onTap: () {
-                      settingController.isSelected.value = 0;
-                      if (isLoggedIn == true) {
-                        if (AuthController().isVerifiedPhotographer) {
-                          GoRouter.of(context)
-                              .go('/${AppRoutes.dashbaordScreen}');
-                        } else {
-                          GoRouter.of(context).go('/${AppRoutes.homeScreen}');
-                        }
-                      } else {
-                        GoRouter.of(context)
-                            .pushReplacement('/${AppRoutes.loginScreen}');
-                      }
-                    },
-                    child: Text(AppString.appName,
-                        style: WebStyles.h4BoldInter())),
-                const SizedBox(
-                  width: 20,
+    if (Get.find<AuthController>().isLoggedIn.value == true) {
+      Get.find<ChatControllerGetx>().getUnreadMessagesCount();
+    }
+    return Obx(() => Column(
+          children: [
+            Padding(
+              padding: EdgeInsets.only(
+                bottom: 5,
+                left: AlignmentConstants.getHorizontalPaddingWeb(context),
+                right: AlignmentConstants.getHorizontalPaddingWeb(context),
+              ),
+              child: AppBar(
+                automaticallyImplyLeading: false,
+                titleSpacing: 0.0,
+                backgroundColor: Colors.black,
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    InkWell(
+                        onTap: () {
+                          settingController.isSelected.value = 0;
+                          if (Get.find<AuthController>().isLoggedIn.value ==
+                              true) {
+                            if (AuthController().isVerifiedPhotographer) {
+                              GoRouter.of(context)
+                                  .go('/${AppRoutes.dashbaordScreen}');
+                            } else {
+                              GoRouter.of(context)
+                                  .go('/${AppRoutes.homeScreen}');
+                            }
+                          } else {
+                            GoRouter.of(context)
+                                .pushReplacement('/${AppRoutes.loginScreen}');
+                          }
+                        },
+                        child: Text(AppString.appName,
+                            style: WebStyles.h4BoldInter())),
+                    const SizedBox(
+                      width: 20,
+                    ),
+                    if (Get.find<AuthController>().isLoggedIn.value)
+                      getButton(context)
+                  ],
                 ),
-                if (isLoggedIn) getButton(context)
-              ],
-            ),
-            actions: isLoggedIn == true
-                ? [
-                    actionButton('Bookings', () {
-                      GoRouter.of(context)
-                          .go('/${AppRoutes.photoshootsScreen}');
-                    }, 1),
-                    actionButton('Notifications', () {
-                      GoRouter.of(context)
-                          .go('/${AppRoutes.notificationScreen}');
-                    }, 2),
-                    actionButton('Inbox', () {
-                      GoRouter.of(context).go('/${AppRoutes.inboxScreen}');
-                    }, 3),
-                    !Get.find<AuthController>().isLoggedIn.value
-                        ? loginSignup(context)
-                        : Theme(
-                            data: Theme.of(context).copyWith(
-                              dividerTheme: const DividerThemeData(
-                                color: Colors.black,
-                              ),
+                actions: Get.find<AuthController>().isLoggedIn.value == true
+                    ? [
+                        actionButton('Bookings', () {
+                          GoRouter.of(context)
+                              .go('/${AppRoutes.photoshootsScreen}');
+                        }, 1),
+                        actionButton('Notifications', () {
+                          GoRouter.of(context)
+                              .go('/${AppRoutes.notificationScreen}');
+                        }, 2,
+                            anyNew: Get.find<ChatControllerGetx>()
+                                        .newNotificationCount >
+                                    0
+                                ? true
+                                : false),
+                        actionButton('Inbox', () {
+                          GoRouter.of(context).go('/${AppRoutes.inboxScreen}');
+                        }, 3,
+                            anyNew: Get.find<ChatControllerGetx>()
+                                        .newMessagesCount >
+                                    0
+                                ? true
+                                : false),
+                        Theme(
+                          data: Theme.of(context).copyWith(
+                            dividerTheme: const DividerThemeData(
+                              color: Colors.black,
                             ),
-                            child: SizedBox(
-                              height: 60,
-                              child: PopupMenuButton<int>(
-                                offset: const Offset(0, 60),
-                                color: ColorConsts.kCardsColor,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(
-                                      AlignmentConstants.borderRadius),
-                                ),
-                                itemBuilder: (BuildContext context) {
-                                  return [
-                                    if (ProfileController().ableToRequest ==
-                                        false)
-                                      popupMenuItem(
-                                          text: 'Switch Account',
-                                          iconPath: AppIcons.switchAccount,
-                                          onPressed: () {
-                                            settingController.switchProfile(
-                                                context, true);
-                                          }),
-                                    if (ProfileController().ableToRequest ==
-                                            false &&
-                                        Get.find<AuthController>()
-                                            .isLoggedIn
-                                            .value)
-                                      const PopupMenuDivider(),
+                          ),
+                          child: SizedBox(
+                            height: 60,
+                            child: PopupMenuButton<int>(
+                              offset: const Offset(0, 60),
+                              color: ColorConsts.kCardsColor,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(
+                                    AlignmentConstants.borderRadius),
+                              ),
+                              itemBuilder: (BuildContext context) {
+                                return [
+                                  if (ProfileController().ableToRequest ==
+                                      false)
                                     popupMenuItem(
-                                        text: 'Profile',
-                                        iconPath: AppIcons.profileIconsvg,
+                                        text: 'Switch Account',
+                                        iconPath: AppIcons.switchAccount,
                                         onPressed: () {
-                                          Get.delete<ProfileController>();
+                                          settingController.switchProfile(
+                                              context, true);
+                                        }),
+                                  if (ProfileController().ableToRequest ==
+                                          false &&
+                                      Get.find<AuthController>()
+                                          .isLoggedIn
+                                          .value)
+                                    const PopupMenuDivider(),
+                                  popupMenuItem(
+                                      text: 'Profile',
+                                      iconPath: AppIcons.profileIconsvg,
+                                      onPressed: () {
+                                        Get.delete<ProfileController>();
 
-                                          GoRouter.of(context).go(
-                                              '/${AppRoutes.settinScreen}/${AppRoutes.profileScreen}/${encodeBookingId(0.toString())}');
-                                        }),
-                                    const PopupMenuDivider(),
-                                    popupMenuItem(
-                                        text: 'Account',
-                                        iconPath: AppIcons.settingsIcon,
-                                        onPressed: () {
-                                          Get.delete<AccountController>();
-                                          GoRouter.of(context).go(
-                                              '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}');
-                                        }),
-                                    const PopupMenuDivider(),
-                                    AuthController().isVerifiedPhotographer
-                                        ? popupMenuItem(
-                                            text: 'Packages',
-                                            iconPath: AppIcons.packagesIcon,
-                                            onPressed: () {
-                                              GoRouter.of(context).go(
-                                                  '/${AppRoutes.settinScreen}/${AppRoutes.packagesScreen}');
-                                            })
-                                        : popupMenuItem(
-                                            text: 'Saved Photographers',
-                                            icon: Icons.favorite,
-                                            onPressed: () {
-                                              GoRouter.of(context).go(
-                                                  '/${AppRoutes.settinScreen}/${AppRoutes.bookmarkedUserScreen}');
-                                            }),
-                                    const PopupMenuDivider(),
-                                    if (AuthController().isVerifiedPhotographer)
-                                      popupMenuItem(
-                                          text: 'Calender',
-                                          iconPath: AppIcons.calenderIcon,
+                                        GoRouter.of(context).go(
+                                            '/${AppRoutes.settinScreen}/${AppRoutes.profileScreen}/${encodeBookingId(0.toString())}');
+                                      }),
+                                  const PopupMenuDivider(),
+                                  popupMenuItem(
+                                      text: 'Account',
+                                      iconPath: AppIcons.settingsIcon,
+                                      onPressed: () {
+                                        Get.delete<AccountController>();
+                                        GoRouter.of(context).go(
+                                            '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}');
+                                      }),
+                                  const PopupMenuDivider(),
+                                  AuthController().isVerifiedPhotographer
+                                      ? popupMenuItem(
+                                          text: 'Packages',
+                                          iconPath: AppIcons.packagesIcon,
                                           onPressed: () {
                                             GoRouter.of(context).go(
-                                                '/${AppRoutes.calenderScreen}');
+                                                '/${AppRoutes.settinScreen}/${AppRoutes.packagesScreen}');
+                                          })
+                                      : popupMenuItem(
+                                          text: 'Saved Photographers',
+                                          icon: Icons.favorite,
+                                          onPressed: () {
+                                            GoRouter.of(context).go(
+                                                '/${AppRoutes.settinScreen}/${AppRoutes.bookmarkedUserScreen}');
                                           }),
-                                    if (AuthController().isVerifiedPhotographer)
-                                      const PopupMenuDivider(),
+                                  const PopupMenuDivider(),
+                                  if (AuthController().isVerifiedPhotographer)
                                     popupMenuItem(
-                                        text: 'Feedback',
-                                        iconPath: AppIcons.feedbackIcon,
-                                        onPressed: () {
-                                          settingController.clearFeilds();
-                                          GoRouter.of(context).go(
-                                              '/${AppRoutes.settinScreen}/${AppRoutes.feedbackScreen}');
-                                        }),
-                                    const PopupMenuDivider(),
-                                    popupMenuItem(
-                                        text: 'Invite Others',
-                                        iconPath: AppIcons.inviteIcon,
-                                        onPressed: () {
-                                          settingController.clearFeilds();
-                                          GoRouter.of(context).go(
-                                              '/${AppRoutes.settinScreen}/${AppRoutes.sendinviteScreen}');
-                                        }),
-                                    const PopupMenuDivider(),
-                                    popupMenuItem(
-                                        text: 'Privacy Policy',
-                                        iconPath: AppIcons.privacyPolicyIcon,
+                                        text: 'Calender',
+                                        iconPath: AppIcons.calenderIcon,
                                         onPressed: () {
                                           GoRouter.of(context).go(
-                                              '/${AppRoutes.settinScreen}/${AppRoutes.privacyPolicyScreen}');
+                                              '/${AppRoutes.calenderScreen}');
                                         }),
+                                  if (AuthController().isVerifiedPhotographer)
                                     const PopupMenuDivider(),
-                                    popupMenuItem(
-                                        text: 'Terms and conditions',
-                                        iconPath:
-                                            AppIcons.termsandconditionsIcon,
-                                        onPressed: () {
-                                          GoRouter.of(context).go(
-                                              '/${AppRoutes.settinScreen}/${AppRoutes.termsAndConditions}');
-                                        }),
-                                    const PopupMenuDivider(),
-                                    popupMenuItem(
-                                        text: 'Logout',
-                                        iconPath: AppIcons.logoutIcon,
-                                        onPressed: () async {
-                                          Get.find<AuthController>()
-                                              .isLoggedIn
-                                              .value = false;
+                                  popupMenuItem(
+                                      text: 'Feedback',
+                                      iconPath: AppIcons.feedbackIcon,
+                                      onPressed: () {
+                                        settingController.clearFeilds();
+                                        GoRouter.of(context).go(
+                                            '/${AppRoutes.settinScreen}/${AppRoutes.feedbackScreen}');
+                                      }),
+                                  const PopupMenuDivider(),
+                                  popupMenuItem(
+                                      text: 'Invite Others',
+                                      iconPath: AppIcons.inviteIcon,
+                                      onPressed: () {
+                                        settingController.clearFeilds();
+                                        GoRouter.of(context).go(
+                                            '/${AppRoutes.settinScreen}/${AppRoutes.sendinviteScreen}');
+                                      }),
+                                  const PopupMenuDivider(),
+                                  popupMenuItem(
+                                      text: 'Privacy Policy',
+                                      iconPath: AppIcons.privacyPolicyIcon,
+                                      onPressed: () {
+                                        GoRouter.of(context).go(
+                                            '/${AppRoutes.settinScreen}/${AppRoutes.privacyPolicyScreen}');
+                                      }),
+                                  const PopupMenuDivider(),
+                                  popupMenuItem(
+                                      text: 'Terms and conditions',
+                                      iconPath: AppIcons.termsandconditionsIcon,
+                                      onPressed: () {
+                                        GoRouter.of(context).go(
+                                            '/${AppRoutes.settinScreen}/${AppRoutes.termsAndConditions}');
+                                      }),
+                                  const PopupMenuDivider(),
+                                  popupMenuItem(
+                                      text: 'Logout',
+                                      iconPath: AppIcons.logoutIcon,
+                                      onPressed: () async {
+                                        Get.find<AuthController>()
+                                            .isLoggedIn
+                                            .value = false;
 
-                                          await AuthController()
-                                              .logout(context);
-                                        }),
-                                  ];
-                                },
-                                child: Container(
-                                  alignment: Alignment.center,
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 15, vertical: 10),
-                                  child: Text("Profile",
-                                      style: settingController
-                                                  .isSelected.value ==
-                                              4
-                                          ? WebStyles.h6Bold(
-                                              color: ColorConsts
-                                                  .kHeadingsAndLogosColor)
-                                          : WebStyles.h6(
-                                              color:
-                                                  ColorConsts.kBodyTextColor)),
-                                ),
+                                        await AuthController().logout(context);
+                                      }),
+                                ];
+                              },
+                              child: Container(
+                                alignment: Alignment.center,
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 15, vertical: 10),
+                                child: Stack(children: [
+                                  Container(
+                                    margin: EdgeInsets.only(right: 10),
+                                    child: Text("Profile",
+                                        style: settingController
+                                                    .isSelected.value ==
+                                                4
+                                            ? WebStyles.h6Bold(
+                                                color: ColorConsts
+                                                    .kHeadingsAndLogosColor)
+                                            : WebStyles.h6(
+                                                color: ColorConsts
+                                                    .kBodyTextColor)),
+                                  ),
+                                  if (Get.find<ChatControllerGetx>()
+                                          .haveNewNotificationsOnOtherSide >
+                                      0)
+                                    shoeRedDot()
+                                ]),
                               ),
                             ),
-                          )
-                  ]
-                : [],
-          ),
-        ),
-        const Divider(
-          color: ColorConsts.kCardsColor,
-          thickness: 1,
-          height: 0,
-        ),
-      ],
-    );
+                          ),
+                        )
+                      ]
+                    : [
+                        actionButton('Bookings', () {
+                          GoRouter.of(context)
+                              .go('/${AppRoutes.photoshootsScreen}');
+                        }, 1),
+                        actionButton(
+                          'Notifications',
+                          () {
+                            GoRouter.of(context)
+                                .go('/${AppRoutes.notificationScreen}');
+                          },
+                          2,
+                        ),
+                        actionButton('Inbox', () {
+                          GoRouter.of(context).go('/${AppRoutes.inboxScreen}');
+                        }, 3, anyNew: false),
+                        loginSignup(context)
+                      ],
+              ),
+            ),
+            const Divider(
+              color: ColorConsts.kCardsColor,
+              thickness: 1,
+              height: 0,
+            ),
+          ],
+        ));
   }
 
   Widget getButton(context) {
@@ -387,7 +427,8 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
         ));
   }
 
-  Widget actionButton(String text, Function onPressed, int? index) {
+  Widget actionButton(String text, Function onPressed, int? index,
+      {bool anyNew = false}) {
     return TextButton(
       style: TextButton.styleFrom(
           padding: EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
@@ -400,11 +441,37 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
         }
         onPressed();
       },
-      child: Text(text,
-          style: settingController.isSelected.value == index
-              ? WebStyles.h6Bold(color: ColorConsts.kHeadingsAndLogosColor)
-              : WebStyles.h6(color: ColorConsts.kBodyTextColor)),
+      child: Stack(
+        children: [
+          Container(
+            margin: EdgeInsets.only(right: 10),
+            child: Text(text,
+                style: settingController.isSelected.value == index
+                    ? WebStyles.h6Bold(
+                        color: ColorConsts.kHeadingsAndLogosColor)
+                    : WebStyles.h6(color: ColorConsts.kBodyTextColor)),
+          ),
+          if (anyNew) shoeRedDot()
+        ],
+      ),
     );
+  }
+
+  Widget shoeRedDot() {
+    return Positioned(
+        top: 0,
+        right: 0,
+        child: Container(
+          padding: const EdgeInsets.all(1),
+          decoration: BoxDecoration(
+            color: Colors.red,
+            borderRadius: BorderRadius.circular(6),
+          ),
+          constraints: const BoxConstraints(
+            minWidth: 9,
+            minHeight: 9,
+          ),
+        ));
   }
 
   Widget loginSignup(context) {

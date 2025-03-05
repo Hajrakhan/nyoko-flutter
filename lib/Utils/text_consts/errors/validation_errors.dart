@@ -1,5 +1,6 @@
 class ValidationErrors {
   static String pleaseFillAllFields = 'Please fill all the fields';
+  static String emptyDisputeField = "Please add your dispute details";
   static String completeAllSteps =
       "Please finish all required steps in the checklist to proceed";
   static String fillMandatoryFields =
