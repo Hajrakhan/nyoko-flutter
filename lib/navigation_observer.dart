@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:nyoko/facebook_pixel.dart';
+import 'package:nyoko/Utils/functions/facebook_pixel.dart'
+    if (dart.library.io) 'package:nyoko/Utils/functions/facebook-pixel-app.dart'
+    as facebookPixel;
 
 class GlobalRouteObserver extends NavigatorObserver {
   @override
@@ -8,7 +10,7 @@ class GlobalRouteObserver extends NavigatorObserver {
     _logRouteChange('Pushed', route, previousRoute);
     super.didPush(route, previousRoute);
     if (kIsWeb) {
-      pageView();
+      facebookPixel.pageView();
     }
   }
 

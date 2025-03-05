@@ -14,7 +14,9 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/auth/models/signup.dart';
-import 'package:nyoko/facebook_pixel.dart';
+import 'package:nyoko/Utils/functions/facebook_pixel.dart'
+    if (dart.library.io) 'package:nyoko/Utils/functions/facebook-pixel-app.dart'
+    as facebookPixel;
 
 class SignupController extends GetxController {
   //SIGN UP
@@ -93,7 +95,10 @@ class SignupController extends GetxController {
                     {
                       isError.value = false,
                       error.value = "",
-                      if (kIsWeb) {completeRegistrationEventFacebookPixel()},
+                      if (kIsWeb)
+                        {
+                          facebookPixel.completeRegistrationEventFacebookPixel()
+                        },
                       GoRouter.of(context).push('/${AppRoutes.otpScreen}',
                           extra: {"email": emailController.value.text})
                       // Navigator.of(context).push(

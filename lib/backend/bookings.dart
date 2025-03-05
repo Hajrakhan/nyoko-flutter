@@ -10,7 +10,10 @@ import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/models/portfolio-images.dart';
 import 'package:nyoko/splash/auth_controller.dart';
-import 'package:nyoko/facebook_pixel.dart';
+
+import 'package:nyoko/Utils/functions/facebook_pixel.dart'
+    if (dart.library.io) 'package:nyoko/Utils/functions/facebook-pixel-app.dart'
+    as facebookPixel;
 
 class Bookings {
   //call the getBookings api on init
@@ -60,7 +63,7 @@ class Bookings {
   ) async {
     try {
       if (kIsWeb) {
-        addToCart();
+        facebookPixel.addToCart();
       }
       final response = await ApiWrapper.post('/booking/',
           body: booking.toMap(), isauthenticated: true);
@@ -68,7 +71,7 @@ class Bookings {
 
       if (response.statusCode == 201) {
         if (kIsWeb) {
-          lead();
+          facebookPixel.lead();
         }
         return "success";
       } else if (decodedJson.containsKey('message')) {
@@ -549,4 +552,3 @@ class Bookings {
     }
   }
 }
-
