@@ -10,6 +10,7 @@ import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/models/portfolio-images.dart';
 import 'package:nyoko/splash/auth_controller.dart';
+import 'package:nyoko/facebook_pixel.dart';
 
 class Bookings {
   //call the getBookings api on init
@@ -58,11 +59,17 @@ class Bookings {
     BookingModel booking,
   ) async {
     try {
+      if (kIsWeb) {
+        addToCart();
+      }
       final response = await ApiWrapper.post('/booking/',
           body: booking.toMap(), isauthenticated: true);
       var decodedJson = json.decode(response.body);
 
       if (response.statusCode == 201) {
+        if (kIsWeb) {
+          lead();
+        }
         return "success";
       } else if (decodedJson.containsKey('message')) {
         return decodedJson["message"];
@@ -77,20 +84,14 @@ class Bookings {
 
   Future<int> revisePackage(Map booking) async {
     try {
+      print(booking);
+
       final response = await ApiWrapper.put('/booking/',
           body: booking, isauthenticated: true);
       if (response.statusCode == 200) {
         return response.statusCode;
       } else {
-        Map<String, dynamic> map = json.decode(response.body);
-        if (map.containsKey('message')) {
-          throw Exception(map["message"]);
-        } else if (map.containsKey('error')) {
-          throw Exception(map["error"]);
-        } else {
-          throw Exception(
-              "There was an error in revising booking, Please try again!");
-        }
+        throw Exception(response.body);
       }
     } catch (e) {
       debugPrint(e.toString());
@@ -548,3 +549,4 @@ class Bookings {
     }
   }
 }
+

@@ -1,10 +1,15 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:nyoko/facebook_pixel.dart';
 
 class GlobalRouteObserver extends NavigatorObserver {
   @override
   void didPush(Route route, Route? previousRoute) {
     _logRouteChange('Pushed', route, previousRoute);
     super.didPush(route, previousRoute);
+    if (kIsWeb) {
+      pageView();
+    }
   }
 
   @override

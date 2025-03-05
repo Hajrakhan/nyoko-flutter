@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/backend/search.dart';
@@ -6,6 +7,9 @@ import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
 import 'package:nyoko/models/portfolio-images.dart';
 import 'package:nyoko/splash/auth_controller.dart';
+
+import 'package:nyoko/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
 
 class PhotographerController extends GetxController {
   Rx<PhotographerFullProfile> photographerProfile =
@@ -17,6 +21,7 @@ class PhotographerController extends GetxController {
     loading.value = true;
     SearchData().getPhotographerProfileById(id).then((value) => {
           photographerProfile.value = value,
+          if (kIsWeb) updateTags(),
           if (packageDetailId != null)
             {
               Get.find<CreateBookingController>().selectedPkg!.value =
@@ -25,6 +30,13 @@ class PhotographerController extends GetxController {
             },
           loading.value = false,
         });
+  }
+
+  updateTags() {
+    js.WebFunctions().updateMetaTags(
+        '${photographerProfile.value.firstName}+${photographerProfile.value.lastName}',
+        photographerProfile.value.about!,
+        photographerProfile.value.profilePhoto!);
   }
 
   bool isPhotographer(context) {

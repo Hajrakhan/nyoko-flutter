@@ -81,6 +81,9 @@ Future<void> main() async {
       },
     );
     setPathUrlStrategy();
+    if (kIsWeb) {
+      MetaSEO().config();
+    }
     runApp(const RestartWidget(child: MyApp()));
   }, (error, stackTrace) {
     print('Error captured in web logs: $error, Stack Trace: $stackTrace');

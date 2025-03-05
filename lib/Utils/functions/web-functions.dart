@@ -10,13 +10,12 @@ import 'package:flutter/material.dart';
 import 'dart:html' as html;
 
 import 'package:http/http.dart' as http;
-import 'package:path_provider/path_provider.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 class WebFunctions {
   open(String url) {
     js.context.callMethod('open', [url]);
   }
+
 
   void updatePageTitle(String newTitle) {
     html.document.title = newTitle;
@@ -36,6 +35,7 @@ class WebFunctions {
     _updateMetaTag('twitter:title', name ?? '');
     _updateMetaTag('twitter:description', description ?? '');
     _updateMetaTag('twitter:image', imageUrl ?? '');
+
   }
 
   void _updateMetaTag(String name, String content) {
