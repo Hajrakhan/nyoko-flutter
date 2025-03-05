@@ -119,7 +119,9 @@ class PhotographerCardApp extends StatelessWidget {
             child: Row(
               children: [
                 Text(
-                    '${user!.rating!.toStringAsFixed(1)} (${user!.reviewCount})',
+                    user!.reviewCount != null
+                        ? '${user!.rating!.toStringAsFixed(1)} (${user!.reviewCount})'
+                        : '${user!.rating!.toStringAsFixed(1)}',
                     style: AppStyles.h10(
                         color: ColorConsts.kHeadingsAndLogosColor)),
                 const SizedBox(
