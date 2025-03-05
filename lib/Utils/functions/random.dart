@@ -16,8 +16,6 @@ class WebFunctions {
     return false;
   }
 
-  void updateMetaTags(String name, String description, String imageUrl) {}
-
   downloadOneImageWeb(String imageUrl) async {}
 
   Future<void> downloadOnePDFWeb(String pdfUrl) async {}
