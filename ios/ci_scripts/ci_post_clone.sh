@@ -26,6 +26,9 @@ brew install cocoapods
 # Install CocoaPods dependencies.
 cd ios && pod install
 
+# Create directory for result stream
+mkdir -p /Volumes/workspace/tmp
+
 # Archive the app for Xcode Cloud
 xcodebuild archive \
   -workspace /Volumes/workspace/repository/ios/Runner.xcworkspace \
