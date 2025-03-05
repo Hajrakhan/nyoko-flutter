@@ -1,4 +1,6 @@
 // ignore: must_be_immutable
+import 'dart:convert';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
@@ -20,6 +22,7 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
 import 'package:nyoko/Utils/routes/app_routes.dart';
+import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/profile_provider.dart';
 import 'package:nyoko/main.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
@@ -80,30 +83,45 @@ class _MyAppState extends State<MyApp> {
           iOS: initializationSettingsDarwin,
         ), onDidReceiveNotificationResponse:
             (NotificationResponse notificationResponse) async {
-      print(notificationResponse.payload);
       if (notificationResponse.payload != null) {
-        /// if payload is file path or not
+        Map<String, dynamic> data =
+            jsonDecode(notificationResponse.payload!); // Decode JSON
 
-        if (notificationResponse.payload == 'photos-redirect://') {
-          String url0 = "photos-redirect://";
-          launchUrl(Uri.parse(url0));
-        } else if (notificationResponse.payload ==
-            'approval_request_approved') {
-          SettingController settingController = Get.put(SettingController());
-          settingController.switchProfile(
-              rootNavigatorKey.currentContext!, false);
-        } else if (isAppLink(notificationResponse.payload!)) {
-          String url = notificationResponse.payload!
-              .replaceFirst('https://nyoko.com', "");
+        String id = data["id"] ?? "";
+        String forRole = data["for_role"] ?? "";
+        String type = data["type"] ?? "";
+        String retryCount = data["retry_count"] ?? "";
+        String uri = data["uri"] ?? "";
 
-          if (Get.find<AuthController>().isVerifiedPhotographer) {
-            GoRouter.of(
-              rootNavigatorKey.currentContext!,
-            ).go('/${AppRoutes.inboxPhotographerApp}$url');
-          } else {
-            GoRouter.of(
-              rootNavigatorKey.currentContext!,
-            ).go('/${AppRoutes.notificationScreen}$url');
+        if (notificationResponse.payload != null) {
+          /// if payload is file path or not
+
+          if (uri == 'photos-redirect://') {
+            String url0 = "photos-redirect://";
+            launchUrl(Uri.parse(url0));
+          } else if (type == 'approval_request_approved') {
+            SettingController settingController = Get.put(SettingController());
+            settingController.switchProfile(
+                rootNavigatorKey.currentContext!, false);
+          } else if (isAppLink(uri)) {
+            String url = uri.replaceFirst('https://nyoko.com', "");
+            //notification is for photographer
+            if ((!Get.find<AuthController>().isVerifiedPhotographer &&
+                    forRole == 'photographer') ||
+                (Get.find<AuthController>().isVerifiedPhotographer &&
+                    forRole == 'user')) {
+              await Profile.switchProfile();
+            }
+
+            if (Get.find<AuthController>().isVerifiedPhotographer) {
+              GoRouter.of(
+                rootNavigatorKey.currentContext!,
+              ).go('/${AppRoutes.inboxPhotographerApp}$url');
+            } else {
+              GoRouter.of(
+                rootNavigatorKey.currentContext!,
+              ).go('/${AppRoutes.notificationScreen}$url');
+            }
           }
         }
       }
@@ -142,26 +160,25 @@ class _MyAppState extends State<MyApp> {
           );
         } else {
           flutterLocalNotificationsPlugin.show(
-            message.messageId.hashCode,
-            message.notification!.title,
-            message.notification!.body,
-            const NotificationDetails(
-              android: AndroidNotificationDetails(
-                'channel id',
-                'channel name',
-                largeIcon: DrawableResourceAndroidBitmap('app_icon'),
-                importance: Importance.max,
-                priority: Priority.high,
-                ongoing: false,
-                autoCancel: true,
-                playSound: true,
-                enableVibration: true,
-                icon: 'app_icon',
-                styleInformation: BigTextStyleInformation(''),
+              message.messageId.hashCode,
+              message.notification!.title,
+              message.notification!.body,
+              const NotificationDetails(
+                android: AndroidNotificationDetails(
+                  'channel id',
+                  'channel name',
+                  largeIcon: DrawableResourceAndroidBitmap('app_icon'),
+                  importance: Importance.max,
+                  priority: Priority.high,
+                  ongoing: false,
+                  autoCancel: true,
+                  playSound: true,
+                  enableVibration: true,
+                  icon: 'app_icon',
+                  styleInformation: BigTextStyleInformation(''),
+                ),
               ),
-            ),
-            payload: message.data['uri'] ?? '/',
-          );
+              payload: jsonEncode(message.data));
         }
       }
     });
