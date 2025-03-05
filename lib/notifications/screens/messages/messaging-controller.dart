@@ -196,7 +196,9 @@ class MessagingController extends GetxController {
         sound: false);
     await downloadAndSaveToGallery(url);
     notify(
-        filePath: 'photos-redirect://',
+        filePath: jsonEncode(
+          {"uri": 'photos-redirect://', "type": "gallery"},
+        ),
         text1: 'Downloaded',
         progress: 100,
         text2: 'Download successful',
