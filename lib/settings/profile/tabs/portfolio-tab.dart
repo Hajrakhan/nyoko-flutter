@@ -120,8 +120,10 @@ class _ImageViewState extends State<ImageView> {
           showImages(context, widget.index - 1, portfolioController.portfolio);
         } else {
           Navigator.of(context).push(MaterialPageRoute(
-              builder: (context) => PhotographerPortfolioMobile(
-                  images: portfolioController.portfolio.value)));
+              builder: (context) => PhotographerPortfolioImageView(
+                    currentIndex: widget.index - 1,
+                    images: portfolioController.portfolio,
+                  )));
         }
       },
       child: Stack(

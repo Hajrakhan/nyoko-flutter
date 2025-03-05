@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -36,6 +37,8 @@ import 'package:nyoko/settings/profile/widgets/profilewidgets.dart';
 import 'package:onboarding/onboarding.dart';
 
 import 'package:shimmer/shimmer.dart';
+
+import '../../settings/profile/tabs/portfolio-tab.dart';
 
 class BecomePhotographerScreenApp extends StatefulWidget {
   const BecomePhotographerScreenApp({
@@ -104,24 +107,27 @@ class _BecomePhotographerScreenState
           ),
         ],
       ),
-      body: Onboarding(
-        startPageIndex: currentIndex,
-        onPageChange: (i) {
-          profileController.error.value = "";
-          packagesController.error.value = "";
-          profileController.portfolioController.error.value = "";
-          profileController.isError.value = false;
-          packagesController.isError.value = false;
-          profileController.portfolioController.isError.value = false;
-        },
-        pages: [
-          checklist(),
-          editProfile(),
-          portfolioUplaod(),
-          addPackage(),
-          idCard(),
-          success(context)
-        ],
+      body: Container(
+        height: MediaQuery.of(context).size.height,
+        child: Onboarding(
+          startPageIndex: currentIndex,
+          onPageChange: (i) {
+            profileController.error.value = "";
+            packagesController.error.value = "";
+            profileController.portfolioController.error.value = "";
+            profileController.isError.value = false;
+            packagesController.isError.value = false;
+            profileController.portfolioController.isError.value = false;
+          },
+          pages: [
+            checklist(),
+            editProfile(),
+            portfolioUplaod(),
+            addPackage(),
+            idCard(),
+            success(context)
+          ],
+        ),
       ),
     );
   }
@@ -739,21 +745,36 @@ class _BecomePhotographerScreenState
                                 .uploadPortfolio(context);
                           },
                           child: portfolioButton1())
-                      : GridView.builder(
+                      :
+
+                      // GridView.builder(
+                      //     shrinkWrap: true,
+                      //     physics: const NeverScrollableScrollPhysics(),
+                      //     itemCount: profileController
+                      //             .portfolioController.portfolio.length +
+                      //         1,
+                      //     padding: const EdgeInsets.only(top: 10),
+                      //     gridDelegate: //auto increase the main axis count
+                      //         const SliverGridDelegateWithMaxCrossAxisExtent(
+                      //       maxCrossAxisExtent: 300,
+                      //       childAspectRatio: 1 / 1,
+                      //       crossAxisSpacing: 20,
+                      //       mainAxisSpacing: 20,
+                      //     ),
+                      MasonryGridView.builder(
                           shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
+                          physics: NeverScrollableScrollPhysics(),
+                          gridDelegate:
+                              SliverSimpleGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2, // Number of columns
+                          ),
                           itemCount: profileController
                                   .portfolioController.portfolio.length +
                               1,
-                          padding: const EdgeInsets.only(top: 10),
-                          gridDelegate: //auto increase the main axis count
-                              const SliverGridDelegateWithMaxCrossAxisExtent(
-                            maxCrossAxisExtent: 300,
-                            childAspectRatio: 1 / 1,
-                            crossAxisSpacing: 20,
-                            mainAxisSpacing: 20,
-                          ),
+                          mainAxisSpacing: 10, // Vertical spacing
+                          crossAxisSpacing: 10, // Horizontal spacing
                           itemBuilder: (context, index) {
+                            // itemBuilder: (context, index) {
                             if (index == 0) {
                               //if the porttfolio is more then 10 do not show the add button
                               if (profileController
@@ -794,26 +815,30 @@ class _BecomePhotographerScreenState
                                   },
                                   child: potfolioButton2());
                             }
-                            return GestureDetector(
-                              onTap: () {
-                                Navigator.of(context).push(MaterialPageRoute(
-                                    builder: (context) =>
-                                        PhotographerPortfolioMobile(
-                                          images: profileController
-                                              .portfolioController.portfolio,
-                                        )));
-                              },
-                              child: PortfolioElement(
-                                url: profileController.portfolioController
-                                    .portfolio[index - 1].file!,
-                                thumbnail: profileController.portfolioController
-                                        .portfolio[index - 1].thumbnail ??
-                                    '',
-                                id: profileController
-                                    .portfolioController.portfolio[index - 1].id
-                                    .toString(),
-                              ),
-                            );
+                            return ImageView(isWeb: false!, index: index);
+                            // return GestureDetector(
+                            //   onTap: () {
+                            //     Navigator.of(context).push(MaterialPageRoute(
+                            //         builder: (context) =>
+                            //             PhotographerPortfolioImageView(
+                            //                 currentIndex: index - 1,
+                            //                 images: profileController
+                            //                     .portfolioController
+                            //                     .portfolio)));
+                            //   },
+                            //   child: PortfolioElement(
+                            //     url: profileController.portfolioController
+                            //         .portfolio[index - 1].file!,
+                            //     thumbnail: profileController
+                            //             .portfolioController
+                            //             .portfolio[index - 1]
+                            //             .thumbnail ??
+                            //         '',
+                            //     id: profileController.portfolioController
+                            //         .portfolio[index - 1].id
+                            //         .toString(),
+                            //   ),
+                            // );
                           },
                         ),
                   const SizedBox(
