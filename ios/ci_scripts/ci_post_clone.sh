@@ -3,48 +3,69 @@
 # Fail this script if any subcommand fails.
 set -e
 
+# Enable debug mode if CI_DEBUG is set
+if [ "$CI_DEBUG" = "true" ]; then
+    set -x
+fi
+
+# Function to log messages
+log() {
+    echo "[$(date +'%Y-%m-%d %H:%M:%S')] $1"
+}
+
+# Function to check if a command exists
+command_exists() {
+    command -v "$1" >/dev/null 2>&1
+}
+
 # The default execution directory of this script is the ci_scripts directory.
-cd $CI_PRIMARY_REPOSITORY_PATH # change working directory to the root of your cloned repo.
+if [ ! -d "$CI_PRIMARY_REPOSITORY_PATH" ]; then
+    log "Error: CI_PRIMARY_REPOSITORY_PATH is not set or directory does not exist"
+    exit 1
+fi
 
-# Install Flutter using git.
-git clone https://github.com/flutter/flutter.git $HOME/flutter
-cd $HOME/flutter
+cd "$CI_PRIMARY_REPOSITORY_PATH" || exit 1
+log "Changed working directory to: $CI_PRIMARY_REPOSITORY_PATH"
+
+# Install Flutter using git
+log "Installing Flutter..."
+git clone https://github.com/flutter/flutter.git "$HOME/flutter"
+cd "$HOME/flutter" || exit 1
 git checkout stable
-cd $CI_PRIMARY_REPOSITORY_PATH
-export PATH="$PATH:$HOME/flutter/bin"
+cd "$CI_PRIMARY_REPOSITORY_PATH" || exit 1
 
-# Install Flutter artifacts for iOS (--ios), or macOS (--macos) platforms.
+# Add Flutter to PATH
+export PATH="$PATH:$HOME/flutter/bin"
+log "Added Flutter to PATH"
+
+# Verify Flutter installation
+if ! command_exists flutter; then
+    log "Error: Flutter installation failed"
+    exit 1
+fi
+
+# Install Flutter artifacts for iOS
+log "Installing Flutter artifacts for iOS..."
 flutter precache --ios
 
-# Install Flutter dependencies.
+# Install Flutter dependencies
+log "Installing Flutter dependencies..."
 flutter pub get
 
-# Install CocoaPods using Homebrew.
-HOMEBREW_NO_AUTO_UPDATE=1 # disable homebrew's automatic updates.
-brew install cocoapods
+# Install CocoaPods using gem (Xcode Cloud has Ruby pre-installed)
+log "Installing CocoaPods..."
+sudo gem install cocoapods
 
-# Install CocoaPods dependencies.
-cd ios && pod install
+# Verify CocoaPods installation
+if ! command_exists pod; then
+    log "Error: CocoaPods installation failed"
+    exit 1
+fi
 
-# Create directory for result stream
-mkdir -p /Volumes/workspace/tmp
+# Install CocoaPods dependencies
+log "Installing CocoaPods dependencies..."
+cd ios || exit 1
+pod install
 
-# Archive the app for Xcode Cloud
-xcodebuild archive \
-  -workspace /Volumes/workspace/repository/ios/Runner.xcworkspace \
-  -scheme Runner \
-  -destination generic/platform=iOS \
-  -archivePath /Volumes/workspace/build.xcarchive \
-  -derivedDataPath /Volumes/workspace/DerivedData \
-  -resultBundleVersion 3 \
-  -resultBundlePath /Volumes/workspace/resultbundle.xcresult \
-  -resultStreamPath /Volumes/workspace/tmp/resultBundleStreamf8dd0c9c-9522-41cd-8f4a-b4c64dbe718a.json \
-  -IDEPostProgressNotifications=YES \
-  CODE_SIGN_IDENTITY=- \
-  AD_HOC_CODE_SIGNING_ALLOWED=YES \
-  CODE_SIGN_STYLE=Automatic \
-  DEVELOPMENT_TEAM=HQG59F95LJ \
-  COMPILER_INDEX_STORE_ENABLE=NO \
-  -hideShellScriptEnvironment
-
+log "CI setup completed successfully"
 exit 0
