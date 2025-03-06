@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
@@ -92,7 +91,8 @@ class PhotographerCardWeb extends StatelessWidget {
                         ),
                         Row(
                           children: [
-                            Text(user!.rating!.toStringAsFixed(1) ?? '0.0',
+                            Text(
+                                "${user!.rating!.toStringAsFixed(1)} (${user!.reviewCount}) ",
                                 style: WebStyles.h10SemiBold(
                                     color: ColorConsts.kBodyTextColor)),
                             const Icon(

@@ -19,7 +19,7 @@ import 'package:shimmer/shimmer.dart';
 import '../../auth/widgets/web-resued-widget.dart';
 
 class BookMarkedUserScreen extends StatelessWidget {
-  HomeController homeController = Get.find();
+  HomeController homeController = Get.put(HomeController());
 
   BookMarkedUserScreen({super.key});
   Widget build(BuildContext context) {
@@ -99,6 +99,8 @@ class BookMarkedUserScreen extends StatelessWidget {
                                             .bookmarkedUsers[index]
                                             .bookmarkedUser!
                                             .profilePhoto),
+                                    reviewCount: homeController
+                                        .bookmarkedUsers[index].reviewCount,
                                     rating: double.parse(
                                       homeController
                                           .bookmarkedUsers[index].rating!,
@@ -222,6 +224,9 @@ class BookMarkedUserScreen extends StatelessWidget {
                                                   .bookmarkedUsers[index]
                                                   .bookmarkedUser!
                                                   .profilePhoto),
+                                          reviewCount: homeController
+                                              .bookmarkedUsers[index]
+                                              .reviewCount,
                                           rating: double.parse(
                                             homeController
                                                 .bookmarkedUsers[index].rating!,
@@ -256,9 +261,7 @@ class BookMarkedUserScreen extends StatelessWidget {
                                                       .bookmarkedUsers[index]
                                                       .bookmarkedUser!
                                                       .id);
-                                              // homeController
-                                              //     .pagingController1.value
-                                              //     .refresh();
+
                                               homeController.bookmarkedUsers
                                                   .removeAt(index);
 

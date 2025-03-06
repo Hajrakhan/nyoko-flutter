@@ -11,12 +11,14 @@ class BookmarkedUserModel {
       {required this.bookmarkedUser,
       required this.rating,
       this.currency,
+      this.reviewCount,
       this.price});
 
   final UserModel? bookmarkedUser;
   String? rating;
   String? price;
   String? currency;
+  int? reviewCount;
 
   factory BookmarkedUserModel.fromJson(Map<String, dynamic> json) =>
       BookmarkedUserModel(
@@ -25,5 +27,6 @@ class BookmarkedUserModel {
               : UserModel.fromMap(json["bookmarked_user"]),
           rating: json["rating"],
           price: json["min_price"],
+          reviewCount: json["review_count"],
           currency: json["currency"]);
 }
