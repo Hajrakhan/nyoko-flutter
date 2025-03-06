@@ -501,14 +501,17 @@ class ReviewListWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print("mnjhbvgcfvhjio ${ProfileController().isMe(int.parse(userId))}");
     if (reviews.isEmpty) {
       return Center(
         child: Text(
-          isPhotographer
+          ProfileController().isMe(int.parse(userId)) == true
               ? "You don't have any reviews at the moment"
-              : "This user has no reviews at the moment",
+              : isPhotographer
+                  ? "This photographer has no reviews at the moment"
+                  : "This user has no reviews at the moment",
           style: AppStyles.h10LightBold(
-            color: ColorConsts.kBodyTextColor,
+            color: const Color.fromARGB(255, 180, 179, 179),
           ),
         ),
       );
