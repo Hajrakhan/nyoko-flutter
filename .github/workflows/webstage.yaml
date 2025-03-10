@@ -93,23 +93,6 @@ jobs:
                     add_header Cache-Control "public, no-transform";
                 }
 
-                # Next.js app handling
-                location / {
-                    proxy_pass http://localhost:3000;
-                    proxy_http_version 1.1;
-                    proxy_set_header Upgrade \$http_upgrade;
-                    proxy_set_header Connection 'upgrade';
-                    proxy_set_header Host \$host;
-                    proxy_set_header X-Real-IP \$remote_addr;
-                    proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
-                    proxy_set_header X-Forwarded-Proto \$scheme;
-                    proxy_cache_bypass \$http_upgrade;
-                    
-                    # Add these headers for Next.js
-                    proxy_set_header X-Forwarded-Host \$host;
-                    proxy_set_header X-Forwarded-Server \$host;
-                }
-
                 # Next.js static files (_next/static)
                 location /_next/static {
                     proxy_pass http://localhost:3000/_next/static;
@@ -128,13 +111,31 @@ jobs:
                     access_log off;
                 }
 
-                # Flutter app handling for specific paths
-                location /flutter/ {
+                # Try Next.js first, then fall back to Flutter
+                location / {
+                    # Try Next.js first
+                    proxy_intercept_errors on;
+                    error_page 404 = @flutter;
+                    
+                    proxy_pass http://localhost:3000;
+                    proxy_http_version 1.1;
+                    proxy_set_header Upgrade \$http_upgrade;
+                    proxy_set_header Connection 'upgrade';
+                    proxy_set_header Host \$host;
+                    proxy_set_header X-Real-IP \$remote_addr;
+                    proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+                    proxy_set_header X-Forwarded-Proto \$scheme;
+                    proxy_set_header X-Forwarded-Host \$host;
+                    proxy_set_header X-Forwarded-Server \$host;
+                    proxy_cache_bypass \$http_upgrade;
+                }
+
+                # Flutter fallback location
+                location @flutter {
                     root /var/www/nyoko;
                     try_files \$uri \$uri/ /index.html =404;
                     index index.html;
                     
-                    # Ensure proper caching for dynamic content
                     expires off;
                     add_header Cache-Control "no-cache, no-store, must-revalidate" always;
                     add_header Pragma "no-cache" always;
