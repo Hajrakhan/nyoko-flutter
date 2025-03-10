@@ -38,7 +38,6 @@ jobs:
 
         run: flutter build web --release --web-renderer html --dart-define-from-file=env
 
-
       - name: Deploy to Digital Ocean
         uses: appleboy/scp-action@master
         with:
@@ -91,10 +90,36 @@ jobs:
 
                 server_name ${{ secrets.SERVER_NAME_STAGE }};
                 root /var/www/nyoko;
-                index index.html;
 
+                # Flutter app static files
+                location ^~ /assets/ {
+                    expires 1y;
+                    add_header Cache-Control "public, no-transform";
+                }
+
+                location ^~ /flutter.js {
+                    expires 1y;
+                    add_header Cache-Control "public, no-transform";
+                }
+
+                # Default to Next.js app
                 location / {
-                    try_files \$uri \$uri/ /index.html;
+                    # Try Next.js first
+                    proxy_pass http://localhost:3000;
+                    proxy_http_version 1.1;
+                    proxy_set_header Upgrade \$http_upgrade;
+                    proxy_set_header Connection 'upgrade';
+                    proxy_set_header Host \$host;
+                    proxy_cache_bypass \$http_upgrade;
+
+                    # If Next.js returns 404, try Flutter app
+                    error_page 404 = @flutter;
+                }
+
+                # Flutter app fallback
+                location @flutter {
+                    try_files \$uri \$uri/ /index.html =404;
+                    add_header Cache-Control "no-store, no-cache, must-revalidate";
                 }
 
                 location ~ /.well-known/acme-challenge/ {
