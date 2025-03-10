@@ -91,7 +91,7 @@ jobs:
                 server_name ${{ secrets.SERVER_NAME_STAGE }};
                 root /var/www/nyoko;
 
-                # Flutter app static files and assets
+                # Flutter static files
                 location ^~ /assets/ {
                     expires 1y;
                     add_header Cache-Control "public, no-transform";
@@ -102,9 +102,18 @@ jobs:
                     add_header Cache-Control "public, no-transform";
                 }
 
-                # Next.js app handling
+                # Additional Flutter static files
+                location ~ ^/(?:canvaskit|icons|manifest.json) {
+                    expires 1y;
+                    add_header Cache-Control "public, no-transform";
+                }
+
+                # Try Next.js first, fallback to Flutter
                 location / {
-                    # Try Next.js first
+                    # Add debug header
+                    add_header X-Debug-Info "Trying Next.js first" always;
+
+                    # Try Next.js
                     proxy_pass http://localhost:3000;
                     proxy_http_version 1.1;
                     proxy_set_header Upgrade \$http_upgrade;
@@ -113,32 +122,34 @@ jobs:
                     proxy_set_header X-Real-IP \$remote_addr;
                     proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
                     proxy_set_header X-Forwarded-Proto \$scheme;
-                    proxy_cache_bypass \$http_upgrade;
-                    
-                    # Handle errors from Next.js
+
+                    # Important: Enable error interception
                     proxy_intercept_errors on;
-                    recursive_error_pages on;
+
+                    # If Next.js returns 404, serve Flutter
                     error_page 404 = @flutter;
+
+                    # Don't show Nginx errors to users
+                    proxy_hide_header X-Powered-By;
+                    proxy_hide_header Server;
                 }
 
-                # Flutter app fallback handler
+                # Flutter fallback
                 location @flutter {
-                    # Serve Flutter app's index.html for all routes
-                    add_header X-App "Flutter" always;  # Help with debugging
+                    # Debug header to confirm we're in Flutter
+                    add_header X-Debug-Info "Fallback to Flutter" always;
+                    
+                    # Ensure we're in the correct directory
+                    root /var/www/nyoko;
+                    
+                    # Standard Flutter web setup
+                    index index.html;
+                    try_files \$uri \$uri/ /index.html;
+
+                    # Cache control
                     expires off;
                     add_header Cache-Control "no-cache, no-store, must-revalidate" always;
                     add_header Pragma "no-cache" always;
-                    add_header Expires "0" always;
-                    
-                    # Serve the Flutter app's index.html
-                    try_files /index.html =404;
-                }
-
-                # Serve Flutter static files directly
-                location ~ ^/(?:assets|canvaskit|icons|manifest.json) {
-                    root /var/www/nyoko;
-                    expires 1y;
-                    add_header Cache-Control "public, no-transform";
                 }
 
                 location ~ /.well-known/acme-challenge/ {
@@ -161,3 +172,17 @@ jobs:
           script: |
             sudo chown -R www-data:www-data /var/www/nyoko
             sudo chmod -R 755 /var/www/nyoko
+
+      - name: Check Next.js Service
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST_STAGE }}
+          username: ${{ secrets.SSH_USERNAME_STAGE }}
+          password: ${{ secrets.SSH_PASSWORD_STAGE }}
+          port: 22
+          script: |
+            # Check if Next.js is running
+            if ! curl -s http://localhost:3000 > /dev/null; then
+              echo "Next.js is not running. Please make sure the Next.js service is started."
+              exit 1
+            fi
