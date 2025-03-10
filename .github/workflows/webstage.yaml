@@ -49,16 +49,6 @@ jobs:
           target: "/var/www/nyoko/"
           strip_components: 2
 
-      - name: Restart Nginx
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.SSH_HOST_STAGE }}
-          username: ${{ secrets.SSH_USERNAME_STAGE }}
-          password: ${{ secrets.SSH_PASSWORD_STAGE }}
-          port: 22
-          script: |
-            service nginx restart
-
       - name: Configure Nginx for Nyoko
         uses: appleboy/ssh-action@master
         with:
@@ -89,22 +79,48 @@ jobs:
                 ssl_certificate_key /etc/letsencrypt/live/${{ secrets.SERVER_NAME_STAGE }}/privkey.pem;
 
                 server_name ${{ secrets.SERVER_NAME_STAGE }};
+                root /var/www/nyoko;
 
-                # Root location will proxy to Next.js app
+                # Flutter app static files and assets
+                location ^~ /assets/ {
+                    expires 1y;
+                    add_header Cache-Control "public, no-transform";
+                }
+
+                location ^~ /flutter.js {
+                    expires 1y;
+                    add_header Cache-Control "public, no-transform";
+                }
+
+                # Next.js app handling
                 location / {
+                    # Try Next.js first
                     proxy_pass http://localhost:3000;
                     proxy_http_version 1.1;
                     proxy_set_header Upgrade \$http_upgrade;
                     proxy_set_header Connection 'upgrade';
                     proxy_set_header Host \$host;
+                    proxy_set_header X-Real-IP \$remote_addr;
+                    proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+                    proxy_set_header X-Forwarded-Proto \$scheme;
                     proxy_cache_bypass \$http_upgrade;
+                    
+                    # If Next.js can't handle the route (returns 404), automatically try Flutter
+                    proxy_intercept_errors on;
+                    error_page 404 = @flutter;
                 }
 
-                # Flutter app will be served under /app path
-                location /app {
-                    alias /var/www/nyoko;
-                    try_files \$uri \$uri/ /app/index.html;
+                # Flutter app fallback handler
+                location @flutter {
+                    alias /var/www/nyoko/;
                     index index.html;
+                    try_files \$uri \$uri/ /index.html =404;
+                    
+                    # Ensure proper caching for dynamic content
+                    expires off;
+                    add_header Cache-Control "no-cache, no-store, must-revalidate" always;
+                    add_header Pragma "no-cache" always;
+                    add_header Expires "0" always;
                 }
 
                 location ~ /.well-known/acme-challenge/ {
@@ -116,6 +132,16 @@ jobs:
             sudo ln -sf /etc/nginx/sites-available/nyoko /etc/nginx/sites-enabled/
             sudo rm -f /etc/nginx/sites-enabled/default
             sudo nginx -t && sudo systemctl reload nginx
+
+      - name: Restart Nginx
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST_STAGE }}
+          username: ${{ secrets.SSH_USERNAME_STAGE }}
+          password: ${{ secrets.SSH_PASSWORD_STAGE }}
+          port: 22
+          script: |
+            service nginx restart
 
       - name: Set permissions
         uses: appleboy/ssh-action@master
