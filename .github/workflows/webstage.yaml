@@ -91,7 +91,7 @@ jobs:
                 server_name ${{ secrets.SERVER_NAME_STAGE }};
                 root /var/www/nyoko;
 
-                # Flutter static files
+                # Flutter app static files and assets
                 location ^~ /assets/ {
                     expires 1y;
                     add_header Cache-Control "public, no-transform";
@@ -102,54 +102,29 @@ jobs:
                     add_header Cache-Control "public, no-transform";
                 }
 
-                # Additional Flutter static files
-                location ~ ^/(?:canvaskit|icons|manifest.json) {
-                    expires 1y;
-                    add_header Cache-Control "public, no-transform";
-                }
-
-                # Try Next.js first, fallback to Flutter
-                location / {
-                    # Add debug header
-                    add_header X-Debug-Info "Trying Next.js first" always;
-
-                    # Try Next.js
+                # Root path handling for Next.js landing page
+                location = / {
                     proxy_pass http://localhost:3000;
                     proxy_http_version 1.1;
-                    proxy_set_header Upgrade \$http_upgrade;
+                    proxy_set_header Upgrade $http_upgrade;
                     proxy_set_header Connection 'upgrade';
-                    proxy_set_header Host \$host;
-                    proxy_set_header X-Real-IP \$remote_addr;
-                    proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
-                    proxy_set_header X-Forwarded-Proto \$scheme;
-
-                    # Important: Enable error interception
-                    proxy_intercept_errors on;
-
-                    # If Next.js returns 404, serve Flutter
-                    error_page 404 = @flutter;
-
-                    # Don't show Nginx errors to users
-                    proxy_hide_header X-Powered-By;
-                    proxy_hide_header Server;
+                    proxy_set_header Host $host;
+                    proxy_set_header X-Real-IP $remote_addr;
+                    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                    proxy_set_header X-Forwarded-Proto $scheme;
+                    proxy_cache_bypass $http_upgrade;
                 }
 
-                # Flutter fallback
-                location @flutter {
-                    # Debug header to confirm we're in Flutter
-                    add_header X-Debug-Info "Fallback to Flutter" always;
+                # All other paths go to Flutter
+                location / {
+                    alias /var/www/nyoko/;
+                    try_files $uri $uri/ /index.html =404;
                     
-                    # Ensure we're in the correct directory
-                    root /var/www/nyoko;
-                    
-                    # Standard Flutter web setup
-                    index index.html;
-                    try_files \$uri \$uri/ /index.html;
-
-                    # Cache control
+                    # Ensure proper caching for dynamic content
                     expires off;
                     add_header Cache-Control "no-cache, no-store, must-revalidate" always;
                     add_header Pragma "no-cache" always;
+                    add_header Expires "0" always;
                 }
 
                 location ~ /.well-known/acme-challenge/ {
@@ -172,17 +147,3 @@ jobs:
           script: |
             sudo chown -R www-data:www-data /var/www/nyoko
             sudo chmod -R 755 /var/www/nyoko
-
-      - name: Check Next.js Service
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.SSH_HOST_STAGE }}
-          username: ${{ secrets.SSH_USERNAME_STAGE }}
-          password: ${{ secrets.SSH_PASSWORD_STAGE }}
-          port: 22
-          script: |
-            # Check if Next.js is running
-            if ! curl -s http://localhost:3000 > /dev/null; then
-              echo "Next.js is not running. Please make sure the Next.js service is started."
-              exit 1
-            fi
