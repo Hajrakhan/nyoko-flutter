@@ -122,8 +122,9 @@ jobs:
 
                 # Flutter app fallback handler
                 location @flutter {
-                    root /var/www/nyoko;
-                    try_files \$uri \$uri/ /index.html;
+                    alias /var/www/nyoko/;
+                    index index.html;
+                    try_files \$uri \$uri/ /index.html =404;
                     
                     # Ensure proper caching for dynamic content
                     expires off;
