@@ -115,22 +115,30 @@ jobs:
                     proxy_set_header X-Forwarded-Proto \$scheme;
                     proxy_cache_bypass \$http_upgrade;
                     
-                    # If Next.js can't handle the route (returns 404), automatically try Flutter
+                    # Handle errors from Next.js
                     proxy_intercept_errors on;
+                    recursive_error_pages on;
                     error_page 404 = @flutter;
                 }
 
                 # Flutter app fallback handler
                 location @flutter {
-                    alias /var/www/nyoko/;
-                    index index.html;
-                    try_files \$uri \$uri/ /index.html =404;
-                    
-                    # Ensure proper caching for dynamic content
+                    # Serve Flutter app's index.html for all routes
+                    add_header X-App "Flutter" always;  # Help with debugging
                     expires off;
                     add_header Cache-Control "no-cache, no-store, must-revalidate" always;
                     add_header Pragma "no-cache" always;
                     add_header Expires "0" always;
+                    
+                    # Serve the Flutter app's index.html
+                    try_files /index.html =404;
+                }
+
+                # Serve Flutter static files directly
+                location ~ ^/(?:assets|canvaskit|icons|manifest.json) {
+                    root /var/www/nyoko;
+                    expires 1y;
+                    add_header Cache-Control "public, no-transform";
                 }
 
                 location ~ /.well-known/acme-challenge/ {
