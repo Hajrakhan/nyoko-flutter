@@ -38,7 +38,6 @@ jobs:
 
         run: flutter build web --release --web-renderer html --dart-define-from-file=env
 
-
       - name: Deploy to Digital Ocean
         uses: appleboy/scp-action@master
         with:
@@ -91,10 +90,55 @@ jobs:
 
                 server_name ${{ secrets.SERVER_NAME_STAGE }};
                 root /var/www/nyoko;
-                index index.html;
 
+                # Flutter app static files and assets
+                location ^~ /assets/ {
+                    expires 1y;
+                    add_header Cache-Control "public, no-transform";
+                }
+
+                location ^~ /flutter.js {
+                    expires 1y;
+                    add_header Cache-Control "public, no-transform";
+                }
+
+                # Next.js app handling
                 location / {
-                    try_files \$uri \$uri/ /index.html;
+                    # Try Next.js first
+                    proxy_pass http://localhost:3000;
+                    proxy_http_version 1.1;
+                    proxy_set_header Upgrade \$http_upgrade;
+                    proxy_set_header Connection 'upgrade';
+                    proxy_set_header Host \$host;
+                    proxy_set_header X-Real-IP \$remote_addr;
+                    proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+                    proxy_set_header X-Forwarded-Proto \$scheme;
+                    proxy_cache_bypass \$http_upgrade;
+                    
+                    # Handle errors from Next.js
+                    proxy_intercept_errors on;
+                    recursive_error_pages on;
+                    error_page 404 = @flutter;
+                }
+
+                # Flutter app fallback handler
+                location @flutter {
+                    # Serve Flutter app's index.html for all routes
+                    add_header X-App "Flutter" always;  # Help with debugging
+                    expires off;
+                    add_header Cache-Control "no-cache, no-store, must-revalidate" always;
+                    add_header Pragma "no-cache" always;
+                    add_header Expires "0" always;
+                    
+                    # Serve the Flutter app's index.html
+                    try_files /index.html =404;
+                }
+
+                # Serve Flutter static files directly
+                location ~ ^/(?:assets|canvaskit|icons|manifest.json) {
+                    root /var/www/nyoko;
+                    expires 1y;
+                    add_header Cache-Control "public, no-transform";
                 }
 
                 location ~ /.well-known/acme-challenge/ {
