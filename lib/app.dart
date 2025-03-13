@@ -20,7 +20,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
-import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+import 'package:nyoko/Utils/navigation/bottombarnew.dart';
 import 'package:nyoko/Utils/routes/app_routes.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/profile_provider.dart';

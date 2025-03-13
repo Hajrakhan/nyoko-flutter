@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
+import 'package:nyoko/Utils/navigation/web-app-bar.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
 import 'package:nyoko/Utils/functions/validators.dart';

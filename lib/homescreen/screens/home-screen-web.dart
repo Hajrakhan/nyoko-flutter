@@ -7,7 +7,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
-import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
+import 'package:nyoko/Utils/navigation/web-app-bar.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/homescreen/widgets/photographer_card_web.dart';
 import 'package:nyoko/homescreen/widgets/search_photographer.dart';

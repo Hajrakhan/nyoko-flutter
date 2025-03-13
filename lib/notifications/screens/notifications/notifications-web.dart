@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/functions/tab_bar_properties.dart';
-import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
+import 'package:nyoko/Utils/navigation/web-app-bar.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/notifications/screens/notifications/reuse-widgets.dart';
 import 'package:nyoko/notifications/tabs/annoucements_tab.dart';

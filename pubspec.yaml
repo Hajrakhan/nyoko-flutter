@@ -82,6 +82,7 @@ dependencies:
   flutter_uxcam: ^2.5.5
   carousel_slider: ^5.0.0
   url_strategy: ^0.3.0
+  share_plus: ^10.1.4
 
 dev_dependencies:
   flutter_test:

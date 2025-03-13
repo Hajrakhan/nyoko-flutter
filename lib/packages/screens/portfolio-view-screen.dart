@@ -7,7 +7,7 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/admin-app-bar.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
+import 'package:nyoko/Utils/navigation/web-app-bar.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 

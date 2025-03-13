@@ -12,7 +12,7 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
-import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+import 'package:nyoko/Utils/navigation/bottombarnew.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
@@ -29,7 +29,6 @@ import 'package:nyoko/homescreen/photogrpaher.dart/profile/widgets/loading-app.d
 import 'package:nyoko/homescreen/widgets/slider.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
-import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/reviewSection-app.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
@@ -65,17 +64,7 @@ class PhotographerScreenApp extends StatelessWidget {
               automaticallyImplyLeading: false,
               backgroundColor: Colors.transparent,
               elevation: 20,
-              actions: [
-                if (!profileController.isMe(id) &&
-                    Get.find<AuthController>().isLoggedIn.value)
-                  IconButton(
-                      onPressed: () => {
-                            _showBottomSheet(
-                                profileController.photographerProfile.value,
-                                context)
-                          },
-                      icon: const Icon(Icons.more_vert)),
-              ],
+              actions: actionsIcon(context),
               leading: IconButton(
                 icon: const Icon(Icons.arrow_back_ios_new),
                 onPressed: () {
@@ -93,6 +82,33 @@ class PhotographerScreenApp extends StatelessWidget {
                 : userProfile(portfolioHeight, context));
       }
     });
+  }
+
+  List<IconButton> actionsIcon(context) {
+    return [
+      if (!profileController.isMe(id) &&
+          Get.find<AuthController>().isLoggedIn.value)
+        IconButton(
+            onPressed: () => {
+                  _showBottomSheet(
+                      profileController.photographerProfile.value, context)
+                },
+            icon: const Icon(Icons.favorite_border_outlined)),
+      IconButton(
+          onPressed: () => {
+                _showBottomSheet(
+                    profileController.photographerProfile.value, context)
+              },
+          icon: const Icon(Icons.upload_sharp)),
+      if (!profileController.isMe(id) &&
+          Get.find<AuthController>().isLoggedIn.value)
+        IconButton(
+            onPressed: () => {
+                  _showBottomSheet(
+                      profileController.photographerProfile.value, context)
+                },
+            icon: const Icon(Icons.more_vert)),
+    ];
   }
 
   Widget userProfile(height, context) {
