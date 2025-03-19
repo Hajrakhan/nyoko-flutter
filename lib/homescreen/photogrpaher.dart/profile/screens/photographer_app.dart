@@ -97,8 +97,7 @@ class PhotographerScreenApp extends StatelessWidget {
                 padding: EdgeInsets.only(right: 5),
                 child: Icon(Icons.favorite_border_outlined))),
       ShareUrl(
-          uri:
-              "${envConsts().appUrl}/${AppRoutes.photographerProfileScreen}/${encodeBookingId('$id')}"),
+          uri: "${envConsts().appUrl}/photographer/${encodeBookingId('$id')}"),
       if (!profileController.isMe(id) &&
           Get.find<AuthController>().isLoggedIn.value)
         InkWell(
