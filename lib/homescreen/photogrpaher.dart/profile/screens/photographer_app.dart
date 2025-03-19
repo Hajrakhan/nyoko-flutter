@@ -3,17 +3,20 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/consts/env_file.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/navigation/bottombarnew.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
+import 'package:nyoko/Utils/reused-widgets/share_url.dart';
 import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/backend/user.dart';
@@ -84,30 +87,28 @@ class PhotographerScreenApp extends StatelessWidget {
     });
   }
 
-  List<IconButton> actionsIcon(context) {
+  List<Widget> actionsIcon(context) {
     return [
       if (!profileController.isMe(id) &&
           Get.find<AuthController>().isLoggedIn.value)
-        IconButton(
-            onPressed: () => {
-                  _showBottomSheet(
-                      profileController.photographerProfile.value, context)
-                },
-            icon: const Icon(Icons.favorite_border_outlined)),
-      IconButton(
-          onPressed: () => {
-                _showBottomSheet(
-                    profileController.photographerProfile.value, context)
-              },
-          icon: const Icon(Icons.upload_sharp)),
+        InkWell(
+            onTap: () => {},
+            child: const Padding(
+                padding: EdgeInsets.only(right: 5),
+                child: Icon(Icons.favorite_border_outlined))),
+      ShareUrl(
+          uri:
+              "${envConsts().appUrl}/${AppRoutes.photographerProfileScreen}/${encodeBookingId('$id')}"),
       if (!profileController.isMe(id) &&
           Get.find<AuthController>().isLoggedIn.value)
-        IconButton(
-            onPressed: () => {
+        InkWell(
+            onTap: () => {
                   _showBottomSheet(
                       profileController.photographerProfile.value, context)
                 },
-            icon: const Icon(Icons.more_vert)),
+            child: const Padding(
+                padding: EdgeInsets.only(right: 5),
+                child: Icon(Icons.more_vert))),
     ];
   }
 

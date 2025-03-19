@@ -33,10 +33,12 @@ class PhotographerController extends GetxController {
   }
 
   updateTags() {
-    js.WebFunctions().updateMetaTags(
-        '${photographerProfile.value.firstName}+${photographerProfile.value.lastName}',
-        photographerProfile.value.about!,
-        photographerProfile.value.profilePhoto!);
+    if (kIsWeb) {
+      js.WebFunctions().updateMetaTags(
+          '${photographerProfile.value.firstName}+${photographerProfile.value.lastName}',
+          photographerProfile.value.about!,
+          photographerProfile.value.profilePhoto!);
+    }
   }
 
   bool isPhotographer(context) {

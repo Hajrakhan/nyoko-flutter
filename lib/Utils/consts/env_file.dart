@@ -3,7 +3,9 @@
 class envConsts {
   String APP_NAME = "Nyoko";
   String APP_VERSION = "0.1";
+
   String BASE_URL = "https://stage.nyoko.com/api/";
+  String appUrl = "https://beta.nyoko.com/";
 
   String WSS_URL = "wss://stage.nyoko.com";
   String API_VERSION = "v1";
