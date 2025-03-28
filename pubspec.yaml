@@ -66,7 +66,6 @@ dependencies:
   google_maps_flutter: ^2.9.0
   flutter_google_places_sdk: ^0.3.6
   get: ^4.6.6
-  mockito: ^5.4.4
   firebase_core: ^3.8.0
   firebase_analytics: ^11.3.5
   firebase_messaging: ^15.1.5
@@ -83,6 +82,7 @@ dependencies:
   carousel_slider: ^5.0.0
   url_strategy: ^0.3.0
   share_plus: ^10.1.4
+
 
 dev_dependencies:
   flutter_test:
