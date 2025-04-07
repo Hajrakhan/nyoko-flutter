@@ -98,30 +98,6 @@ class PhotographerScreenApp extends StatelessWidget {
                 padding: EdgeInsets.only(right: 5),
                 child: Icon(Icons.favorite_border_outlined))),
       ShareUrl(
-          uri: "${envConsts().appUrl}/photographer/${encodeBookingId('$id')}"),
-      if (!profileController.isMe(id) &&
-          Get.find<AuthController>().isLoggedIn.value)
-        InkWell(
-            onTap: () => {
-                  _showBottomSheet(
-                      profileController.photographerProfile.value, context)
-                },
-            child: const Padding(
-                padding: EdgeInsets.only(right: 5),
-                child: Icon(Icons.more_vert))),
-    ];
-  }
-
-  List<Widget> actionsIcon(context) {
-    return [
-      if (!profileController.isMe(id) &&
-          Get.find<AuthController>().isLoggedIn.value)
-        InkWell(
-            onTap: () => {},
-            child: const Padding(
-                padding: EdgeInsets.only(right: 5),
-                child: Icon(Icons.favorite_border_outlined))),
-      ShareUrl(
           uri:
               "${envConsts().appUrl}${AppRoutes.homeScreen}/${AppRoutes.photographerProfileScreen}/${encodeBookingId('$id')}"),
       if (!profileController.isMe(id) &&

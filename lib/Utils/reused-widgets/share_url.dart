@@ -23,63 +23,18 @@ class DemoAppState extends State<ShareUrl> {
     return InkWell(
       onTap: () => _onShareWithResult(context),
       child: Padding(
-        padding: const EdgeInsets.only(right: 5),
-        child: SvgPicture.asset('assets/icons/upload.svg',
-            height: 26,
-            fit: BoxFit.fitWidth,
-            allowDrawingOutsideViewBox: true,
-            colorFilter: const ColorFilter.mode(
-                ColorConsts.kHeadingsAndLogosColor, BlendMode.srcATop)),
+        padding: const EdgeInsets.symmetric(horizontal: 1),
+        child: SvgPicture.asset(
+          'assets/icons/upload.svg',
+          height: 26,
+          fit: BoxFit.fitWidth,
+          allowDrawingOutsideViewBox: true,
+        ),
       ),
     );
-
-    //  SingleChildScrollView(
-    //       padding: const EdgeInsets.all(24),
-    //       child: Column(
-    //         crossAxisAlignment: CrossAxisAlignment.start,
-    //         mainAxisSize: MainAxisSize.min,
-    //         children: <Widget>[
-    //           const SizedBox(height: 16),
-    //           TextField(
-    //             decoration: const InputDecoration(
-    //               border: OutlineInputBorder(),
-    //               labelText: 'Share uri',
-    //               hintText: 'Enter the uri you want to share',
-    //             ),
-    //             maxLines: null,
-    //             onChanged: (String value) {
-    //               setState(() => uri = value);
-    //             },
-    //           ),
-    //           const SizedBox(height: 16),
-
-    //           const SizedBox(height: 16),
-    //           Builder(
-    //             builder: (BuildContext context) {
-    //               return ElevatedButton(
-    //                 style: ElevatedButton.styleFrom(
-    //                   foregroundColor: Theme.of(context).colorScheme.onPrimary,
-    //                   backgroundColor: Theme.of(context).colorScheme.primary,
-    //                 ),
-    //                 onPressed:  () => _onShareWithResult(context),
-    //                 child: const Text('Share'),
-    //               );
-    //             },
-    //           ),
-    //           const SizedBox(height: 16),
-    //           ],
-    //       ),
-    // );
   }
 
   void _onShareWithResult(BuildContext context) async {
-    // A builder is used to retrieve the context immediately
-    // surrounding the ElevatedButton.
-    //
-    // The context's `findRenderObject` returns the first
-    // RenderObject in its descendent tree when it's not
-    // a RenderObjectWidget. The ElevatedButton's RenderObject
-    // has its position and size after it's built.
     final box = context.findRenderObject() as RenderBox?;
 
     final scaffoldMessenger = ScaffoldMessenger.of(context);

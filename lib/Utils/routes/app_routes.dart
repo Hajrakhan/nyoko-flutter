@@ -46,8 +46,8 @@ GoRouter appRoutes = GoRouter(
   navigatorKey: rootNavigatorKey,
   debugLogDiagnostics: true,
   routerNeglect: true,
-  onException:
-      (BuildContext context, GoRouterState state, dynamic exception) {},
+  // onException:
+  //     (BuildContext context, GoRouterState state, dynamic exception) {},
   routes: [
     GoRoute(
         path: AppRoutes.initialRoute,
@@ -213,7 +213,14 @@ GoRouter appRoutes = GoRouter(
     ),
   ],
 
-  // extraCodec: BookingModelCodec(),
+  errorBuilder: (context, state) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.go('/${AppRoutes.homeScreen}'); // Redirect to home page
+    });
+    return Scaffold(
+      appBar: AppBar(),
+    );
+  },
 );
 String? redirectToLogin(GoRouterState state) {
   final isLoggedIn = Get.find<AuthController>().isLoggedIn;
