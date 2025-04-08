@@ -20,6 +20,7 @@ import 'package:nyoko/settings/screens/settings-screen.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/splash/splash_screen.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
+import 'dart:html' as html;
 
 Future<bool?> internetConnection() async {
   try {
@@ -48,6 +49,20 @@ GoRouter appRoutes = GoRouter(
   routerNeglect: true,
   // onException:
   //     (BuildContext context, GoRouterState state, dynamic exception) {},
+  redirect: (context, state) {
+    print(state.uri.toString());
+
+    // If the user is trying to go to /home, load it via Next.js
+    if (state.uri.toString() == '/home') {
+      print(html.window.location.href);
+      html.window.location.href =
+          'https://beta.nyoko.com/home'; // Or the full Next.js URL if on different domain
+      print(html.window.location.href);
+
+      return null; // Returning null so it doesn't continue in Flutter
+    }
+    return null;
+  },
   routes: [
     GoRoute(
         path: AppRoutes.initialRoute,
@@ -74,17 +89,17 @@ GoRouter appRoutes = GoRouter(
         ));
       },
       routes: [
-        // GoRoute(
-        //   path: '/${AppRoutes.homeScreen}',
-        //   parentNavigatorKey: _shellNavigatorKey,
-        //   pageBuilder: (BuildContext context, state) {
-        //     if (kIsWeb) setMetaTags();
-        //     return NoTransitionPage(child: HomeScreen(key: UniqueKey()));
-        //   },
-        //   routes: <RouteBase>[
-        //     AppRouteList().photographerProfileScreen(_shellNavigatorKey)
-        //   ],
-        // ),
+        GoRoute(
+          path: '/${AppRoutes.homeScreen}',
+          parentNavigatorKey: _shellNavigatorKey,
+          pageBuilder: (BuildContext context, state) {
+            if (kIsWeb) html.window.location.href = '/home';
+            return NoTransitionPage(child: HomeScreen(key: UniqueKey()));
+          },
+          routes: <RouteBase>[
+            AppRouteList().photographerProfileScreen(_shellNavigatorKey)
+          ],
+        ),
         GoRoute(
           path: '/${AppRoutes.photoshootsScreen}',
           redirect: (context, state) => redirectToLogin(state),
