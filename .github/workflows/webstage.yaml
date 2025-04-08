@@ -145,6 +145,12 @@ jobs:
                 location ~ /.well-known/acme-challenge/ {
                     root /var/www/certbot;
                 }
+
+                location ~ /\.well-known/apple-app-site-association {
+                    root /var/www/nyoko;
+                    default_type application/json;
+                    try_files \$uri \$uri/ /apple-app-site-association.json;
+                }
             }
             EOF
 
