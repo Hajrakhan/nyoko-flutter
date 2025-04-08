@@ -49,7 +49,9 @@ GoRouter appRoutes = GoRouter(
   routerNeglect: true,
   // onException:
   //     (BuildContext context, GoRouterState state, dynamic exception) {},
+
   // redirect: (context, state) {
+
   //   print(state.uri.toString());
 
   //   // If the user is trying to go to /home, load it via Next.js
@@ -66,25 +68,18 @@ GoRouter appRoutes = GoRouter(
   redirect: (context, state) {
     final path = state.uri.toString();
 
-    // Define exactly what should redirect to Next.js
-    final nextJsPaths = [
-      '/home',
-      RegExp(
-          r'^/home/photographer-profile/[\w-]+$'), // only photographer-profile pages
-    ];
-
-    if (kIsWeb &&
-        nextJsPaths.any((pattern) {
-          if (pattern is String) return path == pattern;
-          if (pattern is RegExp) return pattern.hasMatch(path);
-          return false;
-        })) {
-      html.window.location.href = path;
+    if (kIsWeb && path == '/home') {
+      html.window.location.href = '/home'; // Let Next.js handle it
+      return null;
+    } else if (kIsWeb &&
+        state.fullPath == '/home/photographer-profile/:photographerId') {
+      html.window.location.href = path; // Let Next.js handle it
       return null;
     }
 
     return null;
   },
+
   routes: [
     GoRoute(
         path: AppRoutes.initialRoute,
@@ -115,7 +110,6 @@ GoRouter appRoutes = GoRouter(
           path: '/${AppRoutes.homeScreen}',
           parentNavigatorKey: _shellNavigatorKey,
           pageBuilder: (BuildContext context, state) {
-            if (kIsWeb) html.window.location.href = '/home';
             return NoTransitionPage(child: HomeScreen(key: UniqueKey()));
           },
           routes: <RouteBase>[
