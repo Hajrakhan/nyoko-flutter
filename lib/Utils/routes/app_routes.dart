@@ -49,18 +49,40 @@ GoRouter appRoutes = GoRouter(
   routerNeglect: true,
   // onException:
   //     (BuildContext context, GoRouterState state, dynamic exception) {},
+  // redirect: (context, state) {
+  //   print(state.uri.toString());
+
+  //   // If the user is trying to go to /home, load it via Next.js
+  //   if (state.uri.toString() == '/home') {
+  //     print(html.window.location.href);
+  //     html.window.location.href =
+  //         'https://beta.nyoko.com/home'; // Or the full Next.js URL if on different domain
+  //     print(html.window.location.href);
+
+  //     return null; // Returning null so it doesn't continue in Flutter
+  //   }
+  //   return null;
+  // },
   redirect: (context, state) {
-    print(state.uri.toString());
+    final path = state.uri.toString();
 
-    // If the user is trying to go to /home, load it via Next.js
-    if (state.uri.toString() == '/home') {
-      print(html.window.location.href);
-      html.window.location.href =
-          'https://beta.nyoko.com/home'; // Or the full Next.js URL if on different domain
-      print(html.window.location.href);
+    // Define exactly what should redirect to Next.js
+    final nextJsPaths = [
+      '/home',
+      RegExp(
+          r'^/home/photographer-profile/[\w-]+$'), // only photographer-profile pages
+    ];
 
-      return null; // Returning null so it doesn't continue in Flutter
+    if (kIsWeb &&
+        nextJsPaths.any((pattern) {
+          if (pattern is String) return path == pattern;
+          if (pattern is RegExp) return pattern.hasMatch(path);
+          return false;
+        })) {
+      html.window.location.href = path;
+      return null;
     }
+
     return null;
   },
   routes: [
