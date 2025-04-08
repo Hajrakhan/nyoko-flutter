@@ -74,17 +74,17 @@ GoRouter appRoutes = GoRouter(
         ));
       },
       routes: [
-        GoRoute(
-          path: '/${AppRoutes.homeScreen}',
-          parentNavigatorKey: _shellNavigatorKey,
-          pageBuilder: (BuildContext context, state) {
-            if (kIsWeb) setMetaTags();
-            return NoTransitionPage(child: HomeScreen(key: UniqueKey()));
-          },
-          routes: <RouteBase>[
-            AppRouteList().photographerProfileScreen(_shellNavigatorKey)
-          ],
-        ),
+        // GoRoute(
+        //   path: '/${AppRoutes.homeScreen}',
+        //   parentNavigatorKey: _shellNavigatorKey,
+        //   pageBuilder: (BuildContext context, state) {
+        //     if (kIsWeb) setMetaTags();
+        //     return NoTransitionPage(child: HomeScreen(key: UniqueKey()));
+        //   },
+        //   routes: <RouteBase>[
+        //     AppRouteList().photographerProfileScreen(_shellNavigatorKey)
+        //   ],
+        // ),
         GoRoute(
           path: '/${AppRoutes.photoshootsScreen}',
           redirect: (context, state) => redirectToLogin(state),

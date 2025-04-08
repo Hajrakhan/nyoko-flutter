@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:share_plus/share_plus.dart';
 
 class ShareUrl extends StatefulWidget {
@@ -43,20 +44,12 @@ class DemoAppState extends State<ShareUrl> {
       Uri.parse(widget.uri),
       sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
     );
-    scaffoldMessenger.showSnackBar(getResultSnackBar(shareResult));
-  }
-
-  SnackBar getResultSnackBar(ShareResult result) {
-    return SnackBar(
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text("Share result: ${result.status}"),
-          if (result.status == ShareResultStatus.success)
-            Text("Shared to: ${result.raw}")
-        ],
-      ),
-    );
+    if (shareResult.status == ShareResultStatus.success) {
+      showSnackBar("Link Shared", true, context);
+    } else {
+      // showSnackBar("Link not Shared", false, context);
+    }
+    // showSnackBar("Link Shared", true, context);
+    // scaffoldMessenger.showSnackBar(getResultSnackBar(shareResult));
   }
 }
