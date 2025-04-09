@@ -20,7 +20,9 @@ import 'package:nyoko/settings/screens/settings-screen.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/splash/splash_screen.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
-import 'dart:html' as html;
+
+import 'package:nyoko/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
 
 Future<bool?> internetConnection() async {
   try {
@@ -65,20 +67,20 @@ GoRouter appRoutes = GoRouter(
   //   }
   //   return null;
   // },
-  redirect: (context, state) {
-    final path = state.uri.toString();
+  // redirect: (context, state) {
+  //   final path = state.uri.toString();
 
-    if (kIsWeb && path == '/home') {
-      html.window.location.href = '/home'; // Let Next.js handle it
-      return null;
-    } else if (kIsWeb &&
-        state.fullPath == '/home/photographer-profile/:photographerId') {
-      html.window.location.href = path; // Let Next.js handle it
-      return null;
-    }
+  //   if (kIsWeb && path == '/home') {
+  //     html.window.location.href = '/home'; // Let Next.js handle it
+  //     return null;
+  //   } else if (kIsWeb &&
+  //       state.fullPath == '/home/photographer-profile/:photographerId') {
+  //     html.window.location.href = path; // Let Next.js handle it
+  //     return null;
+  //   }
 
-    return null;
-  },
+  //   return null;
+  // },
 
   routes: [
     GoRoute(
@@ -109,6 +111,14 @@ GoRouter appRoutes = GoRouter(
         GoRoute(
           path: '/${AppRoutes.homeScreen}',
           parentNavigatorKey: _shellNavigatorKey,
+          redirect: (context, state) {
+            final path = state.uri.toString();
+            if (kIsWeb && path == '/home') {
+              js.WebFunctions().openUrl('/home');
+            }
+
+            return null;
+          },
           pageBuilder: (BuildContext context, state) {
             return NoTransitionPage(child: HomeScreen(key: UniqueKey()));
           },

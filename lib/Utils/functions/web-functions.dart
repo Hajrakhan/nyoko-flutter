@@ -16,6 +16,10 @@ class WebFunctions {
     js.context.callMethod('open', [url]);
   }
 
+  openUrl(String url) {
+    html.window.location.href = url; // Let Next.js handle it
+    return null;
+  }
 
   void updatePageTitle(String newTitle) {
     html.document.title = newTitle;
@@ -35,7 +39,6 @@ class WebFunctions {
     _updateMetaTag('twitter:title', name ?? '');
     _updateMetaTag('twitter:description', description ?? '');
     _updateMetaTag('twitter:image', imageUrl ?? '');
-
   }
 
   void _updateMetaTag(String name, String content) {

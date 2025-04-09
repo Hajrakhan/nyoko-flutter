@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
@@ -42,6 +43,9 @@ import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 import '../../auth/screens/signup_screen.dart';
+
+import 'package:nyoko/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
 
 class AppRouteList {
   //admin
@@ -112,7 +116,13 @@ class AppRouteList {
   photographerProfileScreen(_shellNavigatorKey) => GoRoute(
           parentNavigatorKey: _shellNavigatorKey,
           path: '${AppRoutes.photographerProfileScreen}/:photographerId',
-          // redirect: (context, state) => redirect(context),
+          redirect: (context, state) {
+            final path = state.uri.toString();
+
+            js.WebFunctions().openUrl(path);
+
+            return null;
+          },
           builder: (context, __) {
             int? bookingId;
             int chatId = 0;
