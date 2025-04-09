@@ -105,7 +105,7 @@ class _HomeScreenAppState extends State<HomeScreenApp> {
                       return GestureDetector(
                           onTap: () async => {
                                 GoRouter.of(context).go(
-                                    '/${AppRoutes.homeScreen}/photographer-Profile/${encodeBookingId(searched.photographer!.id.toString())}',
+                                    '/${AppRoutes.homeScreen}/photographer-profile/${encodeBookingId(searched.photographer!.id.toString())}',
                                     extra: {"fromChat": false}),
                               },
                           child: PhotographerCardApp(

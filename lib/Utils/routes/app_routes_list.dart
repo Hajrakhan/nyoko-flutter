@@ -119,7 +119,10 @@ class AppRouteList {
           redirect: (context, state) {
             final path = state.uri.toString();
             print(path);
-            if (kIsWeb && path.contains('/photographer-profile')) {
+            if (kIsWeb &&
+                state.fullPath ==
+                    '/home/photographer-profile/:photographerId') {
+              print("here i am once again");
               js.WebFunctions().openUrl(
                   "/home/photographer-profile/${state.pathParameters["photographerId"]}");
             }

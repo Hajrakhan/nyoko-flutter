@@ -49,39 +49,6 @@ GoRouter appRoutes = GoRouter(
   navigatorKey: rootNavigatorKey,
   debugLogDiagnostics: true,
   routerNeglect: true,
-  // onException:
-  //     (BuildContext context, GoRouterState state, dynamic exception) {},
-
-  // redirect: (context, state) {
-
-  //   print(state.uri.toString());
-
-  //   // If the user is trying to go to /home, load it via Next.js
-  //   if (state.uri.toString() == '/home') {
-  //     print(html.window.location.href);
-  //     html.window.location.href =
-  //         'https://beta.nyoko.com/home'; // Or the full Next.js URL if on different domain
-  //     print(html.window.location.href);
-
-  //     return null; // Returning null so it doesn't continue in Flutter
-  //   }
-  //   return null;
-  // },
-  // redirect: (context, state) {
-  //   final path = state.uri.toString();
-
-  //   if (kIsWeb && path == '/home') {
-  //     html.window.location.href = '/home'; // Let Next.js handle it
-  //     return null;
-  //   } else if (kIsWeb &&
-  //       state.fullPath == '/home/photographer-profile/:photographerId') {
-  //     html.window.location.href = path; // Let Next.js handle it
-  //     return null;
-  //   }
-
-  //   return null;
-  // },
-
   routes: [
     GoRoute(
         path: AppRoutes.initialRoute,
@@ -113,7 +80,7 @@ GoRouter appRoutes = GoRouter(
           parentNavigatorKey: _shellNavigatorKey,
           redirect: (context, state) {
             final path = state.uri.toString();
-            if (kIsWeb && path == '/home') {
+            if (kIsWeb && state.fullPath == '/home') {
               js.WebFunctions().openUrl('/home');
             }
 
@@ -253,7 +220,6 @@ GoRouter appRoutes = GoRouter(
       ],
     ),
   ],
-
   errorBuilder: (context, state) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.go('/${AppRoutes.homeScreen}'); // Redirect to home page
