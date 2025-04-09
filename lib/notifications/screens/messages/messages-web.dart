@@ -228,7 +228,7 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
                       title: "View Profile",
                       onPressed: () {
                         GoRouter.of(context).go(
-                            '/${AppRoutes.homeScreen}/photographer-Profile/${encodeBookingId(widget.id.toString())}',
+                            '/${AppRoutes.homeScreen}/photographer-profile/${encodeBookingId(widget.id.toString())}',
                             extra: {"fromChat": true});
                       },
                       context: context),

@@ -192,7 +192,7 @@ class _HomeScreenWebState extends State<HomeScreenWeb> {
                   return GestureDetector(
                       onTap: () {
                         GoRouter.of(context).go(
-                            '/${AppRoutes.homeScreen}/photographer-Profile/${encodeBookingId(searched.photographer!.id.toString())}',
+                            '/${AppRoutes.homeScreen}/photographer-profile/${encodeBookingId(searched.photographer!.id.toString())}',
                             extra: {"fromChat": false});
                       },
                       child: PhotographerCardWeb(
