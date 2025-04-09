@@ -71,10 +71,11 @@ class BookingTile extends StatelessWidget {
             InkWell(
               onTap: () {
                 if (booking?.id != null) {
-                  Get.delete<BookingDetailController>();
+                  // Get.delete<BookingDetailController>();
 
-                  GoRouter.of(context)
-                      .push('/${AppRoutes.photoshootDetailScreen}/$bookingId');
+                  // GoRouter.of(context)
+
+                  //     .push('/${AppRoutes.photoshootDetailScreen}/$bookingId');
                 }
               },
               child: Container(

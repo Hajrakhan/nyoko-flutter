@@ -120,7 +120,7 @@ class AppRouteList {
             final path = state.uri.toString();
             print(path);
             if (kIsWeb &&
-                state.path == '/home/photographer-profile/:photographerId') {
+                state.path == 'photographer-profile/:photographerId') {
               print("here i am once again");
               js.WebFunctions().openUrl(
                   "/home/photographer-profile/${state.pathParameters["photographerId"]}");
