@@ -118,8 +118,11 @@ class AppRouteList {
           path: '${AppRoutes.photographerProfileScreen}/:photographerId',
           redirect: (context, state) {
             final path = state.uri.toString();
-
-            js.WebFunctions().openUrl(path);
+            print(path);
+            if (kIsWeb && path.contains('/photographer-profile')) {
+              js.WebFunctions().openUrl(
+                  "/home/photographer-profile/${state.pathParameters["photographerId"]}");
+            }
 
             return null;
           },
