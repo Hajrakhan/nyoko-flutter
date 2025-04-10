@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
@@ -32,18 +33,16 @@ class _PhotographerScreenState extends State<PhotographerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, constraints) {
-      if (constraints.maxWidth > 600) {
-        return PhotographerScreenWeb(
-          id: widget.id,
-        );
-      } else {
-        return PhotographerScreenApp(
-          id: widget.id,
-          bookingId: widget.bookingId,
-          chatId: widget.chatId,
-        );
-      }
-    });
+    if (kIsWeb) {
+      return PhotographerScreenWeb(
+        id: widget.id,
+      );
+    } else {
+      return PhotographerScreenApp(
+        id: widget.id,
+        bookingId: widget.bookingId,
+        chatId: widget.chatId,
+      );
+    }
   }
 }

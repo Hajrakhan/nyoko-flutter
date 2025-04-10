@@ -8,6 +8,7 @@ import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class PhotographerCardApp extends StatelessWidget {
   PhotographerCardApp({super.key, this.user, this.onBookmark});
@@ -34,26 +35,27 @@ class PhotographerCardApp extends StatelessWidget {
                     ? const SizedBox()
                     : imageLoader(user!.photographer!.coverPhoto!)),
           ),
-          Positioned(
-            top: 10,
-            right: 10,
-            child: InkWell(
-                onTap: onBookmark,
-                child: user!.isBookmarked! == true
-                    ? const Icon(
-                        Icons.favorite,
-                        size: 30,
-                        weight: 0.1,
-                        color: ColorConsts.kCancelButtonColor,
-                      )
-                    : const Icon(
-                        Icons.favorite_border,
-                        size: 27,
-                        weight: 0.1,
-                        grade: 0.1,
-                        color: ColorConsts.kBodyTextColor,
-                      )),
-          ),
+          if (Get.find<AuthController>().isLoggedIn.value == true)
+            Positioned(
+              top: 10,
+              right: 10,
+              child: InkWell(
+                  onTap: onBookmark,
+                  child: user!.isBookmarked! == true
+                      ? const Icon(
+                          Icons.favorite,
+                          size: 30,
+                          weight: 0.1,
+                          color: ColorConsts.kCancelButtonColor,
+                        )
+                      : const Icon(
+                          Icons.favorite_border,
+                          size: 27,
+                          weight: 0.1,
+                          grade: 0.1,
+                          color: ColorConsts.kBodyTextColor,
+                        )),
+            ),
           //profile picture
           Positioned(
             bottom: 5,
@@ -94,9 +96,14 @@ class PhotographerCardApp extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                Container(
+                  width: MediaQuery.of(context).size.width * 0.36,
+                  child: Text(
                     '${'${user!.photographer!.firstName}'.capitalize} ${'${user!.photographer!.lastName}'.capitalize}',
-                    style: AppStyles.smallBodySemiBold(ColorConsts.kTextColor)),
+                    style: AppStyles.smallBodySemiBold(ColorConsts.kTextColor),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
                 const SizedBox(
                   height: 4,
                 ),
