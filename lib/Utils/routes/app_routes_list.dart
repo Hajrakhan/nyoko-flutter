@@ -119,14 +119,18 @@ class AppRouteList {
           parentNavigatorKey: _shellNavigatorKey,
           path: '${AppRoutes.photographerProfileScreen}/:photographerId',
           redirect: (context, state) {
-            final path = state.uri.toString();
-            print(path);
-            if (kIsWeb &&
-                state.path == 'photographer-profile/:photographerId') {
+            final path =
+                state.uri.path; // More accurate than `state.uri.toString()`
+            print('Path: $path');
+            final photographerProfileRegExp =
+                RegExp(r'^.*/photographer-profile/[^/]+$');
+
+            if (kIsWeb && photographerProfileRegExp.hasMatch(path)) {
               print("here i am once again");
               js.WebFunctions().openUrl(
                   "/home/photographer-profile/${state.pathParameters["photographerId"]}");
             }
+            print("nonnonononoo");
 
             return null;
           },

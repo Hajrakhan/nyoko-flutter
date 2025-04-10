@@ -81,6 +81,7 @@ GoRouter appRoutes = GoRouter(
           parentNavigatorKey: _shellNavigatorKey,
           redirect: (context, state) {
             final path = state.uri.toString();
+
             if (kIsWeb && state.fullPath == '/home') {
               js.WebFunctions().openUrl('/home');
             }
