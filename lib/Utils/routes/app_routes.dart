@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:meta_seo/meta_seo.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/routes/app_routes_list.dart';
 import 'package:nyoko/Utils/navigation/bottombarnew.dart';
 import 'package:nyoko/admin/screens/aproval-request/approval-request.dart';
@@ -240,6 +241,8 @@ String? redirectToLogin(GoRouterState state) {
   if (state.pathParameters["photographerId"] != null) {
     targetRoute = targetRoute!
         .replaceAll(":photographerId", state.pathParameters["photographerId"]!);
+    Get.find<AuthController>().Uid =
+        int.parse(decodeBookingId(state.pathParameters["photographerId"]!));
   }
   Get.find<AuthController>().redirectAfterLogin = targetRoute!;
   Get.delete<LoginController>();

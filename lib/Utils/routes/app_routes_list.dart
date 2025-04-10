@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
@@ -16,6 +17,7 @@ import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
 import 'package:nyoko/dashboard/screens/checklist/checklist.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
 import 'package:nyoko/models/packages.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/packages/screens/portfolio-view-screen.dart';
 import 'package:nyoko/packages/screens/package-detail/view-package.dart';
@@ -158,7 +160,8 @@ class AppRouteList {
           routes: [
             AppRouteList().sendAMessage(_shellNavigatorKey),
             AppRouteList().createabooking(_shellNavigatorKey),
-            AppRouteList().packagesDetailScreen(_shellNavigatorKey)
+            AppRouteList().packagesDetailScreen(_shellNavigatorKey),
+            AppRouteList().createChatAndMessage(_shellNavigatorKey)
           ]);
   createabooking(_shellNavigatorKey) {
     return GoRoute(
@@ -223,11 +226,36 @@ class AppRouteList {
         return MessagingScreen(
           id: id,
           chatId: chatId,
-          name: name,
-          avatar: avatar,
         );
       },
       routes: [AppRouteList().photographerProfileScreen(_shellNavigatorKey)]);
+
+  createChatAndMessage(_shellNavigatorKey) => GoRoute(
+      parentNavigatorKey: _shellNavigatorKey,
+      path: '${AppRoutes.createChatAndMessage}/:photographerId',
+      redirect: (context, state) => redirectToLogin(state),
+      builder: (_, state) {
+        int photographerId =
+            int.parse(decodeBookingId(state.pathParameters['photographerId']!));
+        Get.find<AuthController>().Uid = photographerId;
+        return FutureBuilder(
+            future:
+                Get.find<ChatControllerGetx>().createChat(photographerId, 0),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.done) {
+                if (snapshot.data != null) {
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    GoRouter.of(context).go(
+                        '/home/photographer-profile/${encodeBookingId(photographerId.toString())}/send-a-message/${encodeBookingId(snapshot.data!.chat!.id.toString())}');
+                  });
+                } else {
+                  GoRouter.of(context).go('/home');
+                }
+                return const Center(child: CircularProgressIndicator());
+              }
+              return const Center(child: CircularProgressIndicator());
+            });
+      });
 
   sendAMessage(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
@@ -236,21 +264,13 @@ class AppRouteList {
       builder: (_, __) {
         int? id;
         int? chatId;
-        String? name;
-        String? avatar;
 
         id = int.parse(decodeBookingId(__.pathParameters['photographerId']!));
         chatId = int.parse(decodeBookingId(__.pathParameters['chatId']!));
-        if (__.extra != null) {
-          Map map = __.extra as Map;
-          name = map["name"];
-          avatar = map["avatar"];
-        }
+
         return MessagingScreen(
           id: id,
           chatId: chatId,
-          name: name,
-          avatar: avatar,
         );
       },
       routes: []);

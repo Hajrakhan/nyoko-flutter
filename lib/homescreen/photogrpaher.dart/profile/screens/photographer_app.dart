@@ -390,12 +390,11 @@ class PhotographerScreenApp extends StatelessWidget {
                   });
             }
           } else {
-            Get.find<AuthController>().redirectAfterLogin = route;
-            Get.find<AuthController>().Uid = snapshot.id;
+            // Get.find<AuthController>().redirectAfterLogin = route;
+            // Get.find<AuthController>().Uid = snapshot.id;
 
-            GoRouter.of(context).go(
-              '/${AppRoutes.loginScreen}',
-            );
+            GoRouter.of(context)
+                .go('$currentPath/${AppRoutes.createChatAndMessage}/$id');
           }
         },
         child: RichText(

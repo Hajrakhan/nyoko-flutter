@@ -1007,19 +1007,19 @@ class PhotographerScreenWeb extends StatelessWidget {
                             EasyLoading.dismiss(),
                             GoRouter.of(context).go(
                                 '$route/${encodeBookingId(value.chat!.id.toString())}',
-                                extra: {
-                                  "name":
-                                      ' ${snapshot.firstName} ${snapshot.lastName}',
-                                  "avatar": snapshot.profilePhoto
-                                })
+                                extra: {})
                           });
                     } else {
-                      Get.find<AuthController>().redirectAfterLogin = route;
-                      Get.find<AuthController>().Uid = snapshot.id;
+                      // Get.find<AuthController>().redirectAfterLogin = route;
+                      // Get.find<AuthController>().Uid = snapshot.id;
 
+                      // GoRouter.of(context).go(
+                      //   '/${AppRoutes.loginScreen}',
+                      // );
+                      print(
+                          '$currentPath/${AppRoutes.createChatAndMessage}/$id');
                       GoRouter.of(context).go(
-                        '/${AppRoutes.loginScreen}',
-                      );
+                          '$currentPath/${AppRoutes.createChatAndMessage}/$id');
                     }
                   },
                   child: RichText(

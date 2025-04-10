@@ -29,6 +29,7 @@ class AppRoutes {
   static const createBooking = 'create-booking-screen';
 
   static const sendamessage = 'send-a-message';
+  static const createChatAndMessage = 'create-chat-and-message';
 
   static const bottomBarNew = 'bottombarnew/:selectedIndex';
 
