@@ -56,8 +56,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                   .go('/${AppRoutes.homeScreen}');
                             }
                           } else {
-                            GoRouter.of(context)
-                                .pushReplacement('/${AppRoutes.loginScreen}');
+                            GoRouter.of(context).go('/${AppRoutes.homeScreen}');
                           }
                         },
                         child: Text(AppString.appName,
