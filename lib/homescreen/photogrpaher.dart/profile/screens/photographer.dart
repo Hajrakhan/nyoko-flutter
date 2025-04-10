@@ -36,8 +36,6 @@ class _PhotographerScreenState extends State<PhotographerScreen> {
       if (constraints.maxWidth > 600) {
         return PhotographerScreenWeb(
           id: widget.id,
-          chatId: widget.chatId,
-          bookingId: widget.bookingId,
         );
       } else {
         return PhotographerScreenApp(
