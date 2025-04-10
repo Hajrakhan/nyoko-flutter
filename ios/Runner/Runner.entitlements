@@ -6,7 +6,8 @@
 		<string>development</string>
 		<key>com.apple.developer.associated-domains</key>
 		<array>
-			<string>applinks:nyoko.com</string>
+			<string>applinks:nyoko.com </string>
+			<string>applinks:beta.nyoko.com</string>
 		</array>
 	</dict>
 </plist>
