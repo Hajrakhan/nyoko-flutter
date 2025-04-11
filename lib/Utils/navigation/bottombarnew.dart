@@ -192,7 +192,7 @@ class LayoutScaffold1 extends StatelessWidget {
             : customNavBarItem(
                 initialLocation: '/${AppRoutes.notificationScreen}',
                 AppIcons.notificationsIcon,
-                "Notifications",
+                "Alerts",
                 3,
                 anyNew: chatController.newNotificationCount > 0 ? true : false),
         customNavBarItem(
