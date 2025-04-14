@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:meta_seo/meta_seo.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/routes/app_routes_list.dart';
-import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+import 'package:nyoko/Utils/navigation/bottombarnew.dart';
 import 'package:nyoko/admin/screens/aproval-request/approval-request.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings_screen-app.dart';
@@ -20,6 +21,9 @@ import 'package:nyoko/settings/screens/settings-screen.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/splash/splash_screen.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
+
+import 'package:nyoko/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
 
 Future<bool?> internetConnection() async {
   try {
@@ -46,8 +50,6 @@ GoRouter appRoutes = GoRouter(
   navigatorKey: rootNavigatorKey,
   debugLogDiagnostics: true,
   routerNeglect: true,
-  onException:
-      (BuildContext context, GoRouterState state, dynamic exception) {},
   routes: [
     GoRoute(
         path: AppRoutes.initialRoute,
@@ -77,8 +79,16 @@ GoRouter appRoutes = GoRouter(
         GoRoute(
           path: '/${AppRoutes.homeScreen}',
           parentNavigatorKey: _shellNavigatorKey,
+          redirect: (context, state) {
+            final path = state.uri.toString();
+
+            if (kIsWeb && state.fullPath == '/home') {
+              js.WebFunctions().openUrl('/home');
+            }
+
+            return null;
+          },
           pageBuilder: (BuildContext context, state) {
-            if (kIsWeb) setMetaTags();
             return NoTransitionPage(child: HomeScreen(key: UniqueKey()));
           },
           routes: <RouteBase>[
@@ -212,8 +222,14 @@ GoRouter appRoutes = GoRouter(
       ],
     ),
   ],
-
-  // extraCodec: BookingModelCodec(),
+  errorBuilder: (context, state) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.go('/${AppRoutes.homeScreen}'); // Redirect to home page
+    });
+    return Scaffold(
+      appBar: AppBar(),
+    );
+  },
 );
 String? redirectToLogin(GoRouterState state) {
   final isLoggedIn = Get.find<AuthController>().isLoggedIn;
@@ -226,6 +242,8 @@ String? redirectToLogin(GoRouterState state) {
   if (state.pathParameters["photographerId"] != null) {
     targetRoute = targetRoute!
         .replaceAll(":photographerId", state.pathParameters["photographerId"]!);
+    Get.find<AuthController>().Uid =
+        int.parse(decodeBookingId(state.pathParameters["photographerId"]!));
   }
   Get.find<AuthController>().redirectAfterLogin = targetRoute!;
   Get.delete<LoginController>();

@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/api.dart';
-import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+import 'package:nyoko/Utils/navigation/bottombarnew.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';

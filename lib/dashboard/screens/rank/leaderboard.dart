@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
+import 'package:nyoko/Utils/navigation/web-app-bar.dart';
 import 'package:nyoko/dashboard/screens/rank/leaderboard-app.dart';
 import 'package:nyoko/dashboard/screens/rank/leaderboard-web.dart';
 import 'package:nyoko/main.dart';

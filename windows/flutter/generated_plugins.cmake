@@ -9,6 +9,7 @@ list(APPEND FLUTTER_PLUGIN_LIST
   gal
   permission_handler_windows
   sentry_flutter
+  share_plus
   syncfusion_pdfviewer_windows
   url_launcher_windows
   zipy_flutter

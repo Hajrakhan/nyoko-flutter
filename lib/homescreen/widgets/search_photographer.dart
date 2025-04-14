@@ -140,7 +140,7 @@ class SearchPhotographer extends StatelessWidget {
       onSuggestionSelected: (suggestion) {
         _typeAheadController.clear();
         GoRouter.of(context).go(
-            '/${AppRoutes.homeScreen}/photographer-Profile/${encodeBookingId(suggestion.id.toString())}',
+            '/${AppRoutes.homeScreen}/photographer-profile/${encodeBookingId(suggestion.id.toString())}',
             extra: {"fromChat": false});
       },
     );

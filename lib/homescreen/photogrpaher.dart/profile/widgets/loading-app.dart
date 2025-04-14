@@ -45,19 +45,19 @@ Widget shimmerEffect(context, double height) => Scaffold(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Container(
-                          width: 200,
+                          width: 100,
                           height: 20,
                           color: ColorConsts.kCardsColor,
                         ),
                         const SizedBox(height: 10),
                         Container(
-                          width: 200,
+                          width: 100,
                           height: 14,
                           color: ColorConsts.kCardsColor,
                         ),
                         const SizedBox(height: 10),
                         Container(
-                          width: 200,
+                          width: 100,
                           height: 14,
                           color: ColorConsts.kCardsColor,
                         ),

@@ -4,7 +4,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/dashboard/screens/rank/leader-board-widget.dart';
-import '../../../Utils/reused-widgets/web-app-bar.dart';
+import '../../../Utils/navigation/web-app-bar.dart';
 
 class LeaderboardScreenWeb extends StatelessWidget {
   LeaderboardScreenWeb({super.key});

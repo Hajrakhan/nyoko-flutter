@@ -6,7 +6,7 @@ import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
-import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+import 'package:nyoko/Utils/navigation/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
@@ -82,9 +82,9 @@ class LoginController extends GetxController {
         if (redirect != "") {
           try {
             if (redirect.contains(AppRoutes.sendamessage) ||
-                redirect.contains(AppRoutes.createBooking)) {
+                redirect.contains(AppRoutes.createBooking) ||
+                redirect.contains(AppRoutes.createChatAndMessage)) {
               int photographerId = Get.find<AuthController>().Uid!;
-
               if (!AuthController().isMe(photographerId)) {
 //check for blocked
                 bool? isBlocked = await Auth.checkBlocked(
@@ -93,14 +93,6 @@ class LoginController extends GetxController {
                   GoRouter.of(context).go('/home');
                 } else {
                   if (redirect.contains(AppRoutes.sendamessage)) {
-                    Get.find<ChatControllerGetx>()
-                        .createChat(photographerId, 0)
-                        .then((value) => {
-                              EasyLoading.dismiss(),
-                              GoRouter.of(context).go(
-                                '$redirect/${encodeBookingId(value.chat!.id.toString())}',
-                              )
-                            });
                   } else {
                     GoRouter.of(context).go('$redirect');
                   }

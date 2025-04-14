@@ -3,17 +3,21 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/consts/env_file.dart';
+import 'package:nyoko/Utils/consts/env_file.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
-import 'package:nyoko/Utils/reused-widgets/bottombarnew.dart';
+import 'package:nyoko/Utils/navigation/bottombarnew.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
+import 'package:nyoko/Utils/reused-widgets/share_url.dart';
 import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/backend/user.dart';
@@ -29,7 +33,6 @@ import 'package:nyoko/homescreen/photogrpaher.dart/profile/widgets/loading-app.d
 import 'package:nyoko/homescreen/widgets/slider.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
-import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/reviewSection-app.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
@@ -65,17 +68,7 @@ class PhotographerScreenApp extends StatelessWidget {
               automaticallyImplyLeading: false,
               backgroundColor: Colors.transparent,
               elevation: 20,
-              actions: [
-                if (!profileController.isMe(id) &&
-                    Get.find<AuthController>().isLoggedIn.value)
-                  IconButton(
-                      onPressed: () => {
-                            _showBottomSheet(
-                                profileController.photographerProfile.value,
-                                context)
-                          },
-                      icon: const Icon(Icons.more_vert)),
-              ],
+              actions: actionsIcon(context),
               leading: IconButton(
                 icon: const Icon(Icons.arrow_back_ios_new),
                 onPressed: () {
@@ -93,6 +86,24 @@ class PhotographerScreenApp extends StatelessWidget {
                 : userProfile(portfolioHeight, context));
       }
     });
+  }
+
+  List<Widget> actionsIcon(context) {
+    return [
+      ShareUrl(
+          uri:
+              "${envConsts().appUrl}${AppRoutes.homeScreen}/${AppRoutes.photographerProfileScreen}/${encodeBookingId('$id')}"),
+      if (!profileController.isMe(id) &&
+          Get.find<AuthController>().isLoggedIn.value)
+        InkWell(
+            onTap: () => {
+                  _showBottomSheet(
+                      profileController.photographerProfile.value, context)
+                },
+            child: const Padding(
+                padding: EdgeInsets.only(right: 5),
+                child: Icon(Icons.more_vert))),
+    ];
   }
 
   Widget userProfile(height, context) {
@@ -372,12 +383,11 @@ class PhotographerScreenApp extends StatelessWidget {
                   });
             }
           } else {
-            Get.find<AuthController>().redirectAfterLogin = route;
-            Get.find<AuthController>().Uid = snapshot.id;
+            // Get.find<AuthController>().redirectAfterLogin = route;
+            // Get.find<AuthController>().Uid = snapshot.id;
 
-            GoRouter.of(context).go(
-              '/${AppRoutes.loginScreen}',
-            );
+            GoRouter.of(context)
+                .go('$currentPath/${AppRoutes.createChatAndMessage}/$id');
           }
         },
         child: RichText(

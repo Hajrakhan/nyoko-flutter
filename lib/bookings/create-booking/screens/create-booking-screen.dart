@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
-import 'package:nyoko/Utils/reused-widgets/web-app-bar.dart';
+import 'package:nyoko/Utils/navigation/web-app-bar.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/create-booking/screens/create-booking-widgets.dart';
 import 'package:nyoko/bookings/create-booking/widgets/CreateReusedWidget.dart';
@@ -88,127 +88,137 @@ class _CreateBookingScreenState extends State<CreateBookingScreen> {
         padding: EdgeInsets.only(
             left: AlignmentConstants.getHorizontalPaddingWeb(context),
             right: AlignmentConstants.getHorizontalPaddingWeb(context) + 20),
-        child: Obx(() => Column(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Padding(
+        child: Obx(() => photographerController.loading.value == true
+            ? profileLoader()
+            : Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      child: photographerController.loading.value == true
+                          ? profileLoader()
+                          : Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                SizedBox(
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.5,
+                                  child: CreateReusedWidget.header(
+                                      isWeb: true,
+                                      profilePhoto: photographerController
+                                          .photographerProfile
+                                          .value
+                                          .profilePhoto,
+                                      name:
+                                          '${photographerController.photographerProfile.value.firstName ?? ''} ${photographerController.photographerProfile.value.lastName ?? ''}'),
+                                ),
+                                if (photographerController.loading.value ==
+                                    false)
+                                  CreateWebReusedWidget.ratingAndPriceWeb(
+                                      price:
+                                          '${photographerController.photographerProfile.value.bookingItems!.first.price!.split(" ").first} ${photographerController.photographerProfile.value!.minPrice!}',
+                                      totalRating: photographerController
+                                          .photographerProfile
+                                          .value
+                                          .totalRating!,
+                                      totalReview: photographerController
+                                          .photographerProfile
+                                          .value
+                                          .totalReviews!),
+                              ],
+                            )),
+                  CreateReusedWidget.errorSuccess(),
+                  Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      child: Row(
+                        children: [
+                          CreateWebReusedWidget.datePickerWeb(context),
+                          const SizedBox(
+                            width: 30,
+                          ),
+                          CreateWebReusedWidget.timePickerWidget(
+                              context,
+                              photographerController
+                                  .photographerProfile.value.busyHours,
+                              true),
+                        ],
+                      )),
+                  Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      child: Row(
+                        children: [
+                          CreateWebReusedWidget.packagedropdown(
+                              photographerController
+                                  .photographerProfile.value.bookingItems!),
+                          const SizedBox(
+                            width: 30,
+                          ),
+                          CreateWebReusedWidget.locationWidget(
+                              context,
+                              () => CreateBookingWidgets().onLocationTapWeb(
+                                  context: context,
+                                  myLocation:
+                                      createBookingController.myLocation.value,
+                                  isMapDragged:
+                                      createBookingController.location.value ==
+                                              ""
+                                          ? true
+                                          : false,
+                                  location:
+                                      createBookingController.location.value,
+                                  onLocationSelected: (value, _myLocation) {
+                                    String lat =
+                                        _myLocation.latitude.toString();
+                                    String lng =
+                                        _myLocation.longitude.toString();
+                                    createBookingController.location.value =
+                                        value;
+                                    createBookingController.myLocation.value =
+                                        LatLng(
+                                            double.parse(lat.length > 9
+                                                ? lat.substring(0, 9)
+                                                : lat),
+                                            double.parse(lng.length > 9
+                                                ? lng.substring(0, 9)
+                                                : lng));
+                                  })),
+                        ],
+                      )),
+                  Padding(
                     padding: const EdgeInsets.symmetric(vertical: 10),
-                    child: photographerController.loading.value == true
-                        ? profileLoader()
-                        : Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              SizedBox(
-                                width: MediaQuery.of(context).size.width * 0.5,
-                                child: CreateReusedWidget.header(
-                                    isWeb: true,
-                                    profilePhoto: photographerController
-                                        .photographerProfile.value.profilePhoto,
-                                    name:
-                                        '${photographerController.photographerProfile.value.firstName ?? ''} ${photographerController.photographerProfile.value.lastName ?? ''}'),
-                              ),
-                              CreateWebReusedWidget.ratingAndPriceWeb(
-                                  price:
-                                      '${photographerController.photographerProfile.value.bookingItems!.first.price!.split(" ").first} ${photographerController.photographerProfile.value!.minPrice!}',
-                                  totalRating: photographerController
-                                      .photographerProfile.value.totalRating!,
-                                  totalReview: photographerController
-                                      .photographerProfile.value.totalReviews!),
-                            ],
-                          )),
-                CreateReusedWidget.errorSuccess(),
-                Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    child: Row(
-                      children: [
-                        CreateWebReusedWidget.datePickerWeb(context),
-                        const SizedBox(
-                          width: 30,
-                        ),
-                        CreateWebReusedWidget.timePickerWidget(
-                            context,
-                            photographerController
-                                .photographerProfile.value.busyHours,
-                            true),
-                      ],
-                    )),
-                Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    child: Row(
-                      children: [
-                        CreateWebReusedWidget.packagedropdown(
-                            photographerController
-                                .photographerProfile.value.bookingItems!),
-                        const SizedBox(
-                          width: 30,
-                        ),
-                        CreateWebReusedWidget.locationWidget(
-                            context,
-                            () => CreateBookingWidgets().onLocationTapWeb(
-                                context: context,
-                                myLocation:
-                                    createBookingController.myLocation.value,
-                                isMapDragged:
-                                    createBookingController.location.value == ""
-                                        ? true
-                                        : false,
-                                location:
-                                    createBookingController.location.value,
-                                onLocationSelected: (value, _myLocation) {
-                                  String lat = _myLocation.latitude.toString();
-                                  String lng = _myLocation.longitude.toString();
-                                  createBookingController.location.value =
-                                      value;
-                                  createBookingController.myLocation.value =
-                                      LatLng(
-                                          double
-                                              .parse(
-                                                  lat
-                                                              .length >
-                                                          9
-                                                      ? lat.substring(0, 9)
-                                                      : lat),
-                                          double.parse(lng.length > 9
-                                              ? lng.substring(0, 9)
-                                              : lng));
-                                })),
-                      ],
-                    )),
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  child: CreateWebReusedWidget.bookingDescriptionWidget(
-                    context,
+                    child: CreateWebReusedWidget.bookingDescriptionWidget(
+                      context,
+                    ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  child: CreateWebReusedWidget.paymentMethod(),
-                ),
-                Container(
+                  Padding(
                     padding: const EdgeInsets.symmetric(vertical: 10),
-                    width: MediaQuery.of(context).size.width * 0.27,
-                    child: WebbuttonCustom(
-                        color: ColorConsts.kHeadingsAndLogosColor,
-                        title: 'Request a Booking',
-                        onPressed: () {
-                          yourScrollController.animateTo(
-                            0.0,
-                            duration: const Duration(seconds: 1),
-                            curve: Curves.easeInOut,
-                          );
+                    child: CreateWebReusedWidget.paymentMethod(),
+                  ),
+                  Container(
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      width: MediaQuery.of(context).size.width * 0.27,
+                      child: WebbuttonCustom(
+                          color: ColorConsts.kHeadingsAndLogosColor,
+                          title: 'Request a Booking',
+                          onPressed: () {
+                            yourScrollController.animateTo(
+                              0.0,
+                              duration: const Duration(seconds: 1),
+                              curve: Curves.easeInOut,
+                            );
 
-                          createBookingController.createPhotoshoot(
-                              context, true);
-                        },
-                        context: context)),
-                photographerController.loading.value == true
-                    ? loadingShimmer()
-                    : CreateWebReusedWidget.PriceWidget(),
-                const SizedBox(
-                  height: 70,
-                ),
-              ],
-            )));
+                            createBookingController.createPhotoshoot(
+                                context, true);
+                          },
+                          context: context)),
+                  photographerController.loading.value == true
+                      ? loadingShimmer()
+                      : CreateWebReusedWidget.PriceWidget(),
+                  const SizedBox(
+                    height: 70,
+                  ),
+                ],
+              )));
   }
 
   Widget loadingShimmer() {

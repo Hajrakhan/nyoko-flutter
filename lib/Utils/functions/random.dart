@@ -10,6 +10,10 @@ class WebFunctions {
     return false;
   }
 
+  openUrl(String url) {
+    return null;
+  }
+
   void updateMetaTags(String name, String description, String imageUrl) {}
 
   bool isAndroidBrowser() {
