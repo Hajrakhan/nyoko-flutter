@@ -60,7 +60,7 @@ jobs:
             server {
                 listen 80 default_server;
 
-                server_name nyoko.com www.nyoko.com;
+                server_name ${{ secrets.SERVER_NAME_LIVE }};
 
                 location /.well-known/acme-challenge/ {
                     root /var/www/certbot;
@@ -75,10 +75,10 @@ jobs:
                 listen 443 ssl;
                 http2 on;
                 # use the certificates
-                ssl_certificate     /etc/letsencrypt/live/nyoko.com/fullchain.pem;
-                ssl_certificate_key /etc/letsencrypt/live/nyoko.com/privkey.pem;
+                ssl_certificate     /etc/letsencrypt/live/${{ secrets.SERVER_NAME_LIVE }}/fullchain.pem;
+                ssl_certificate_key /etc/letsencrypt/live/${{ secrets.SERVER_NAME_LIVE }}/privkey.pem;
 
-                server_name nyoko.com www.nyoko.com;
+                server_name ${{ secrets.SERVER_NAME_LIVE }};
                 root /var/www/nyoko;
 
                 # Flutter app static files and assets
