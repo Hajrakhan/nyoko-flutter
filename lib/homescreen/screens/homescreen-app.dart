@@ -74,11 +74,20 @@ class _HomeScreenAppState extends State<HomeScreenApp> {
               right: AlignmentConstants.horizontalPadding,
               top: AlignmentConstants.topPadding),
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
                 padding: const EdgeInsets.only(bottom: 20),
                 child: SearchPhotographer(
                   isWeb: false,
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Text(
+                  "Photographers in Qatar",
+                  style: AppStyles.bodyBold(),
                 ),
               ),
               Expanded(
