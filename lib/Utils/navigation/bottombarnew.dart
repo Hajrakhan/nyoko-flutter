@@ -166,35 +166,18 @@ class LayoutScaffold1 extends StatelessWidget {
           "Bookings",
           1,
         ),
-        isPhotographer == true
-            ? customNavBarItem(
-                initialLocation: '/${AppRoutes.calenderScreen}',
-                AppIcons.calenderIconpng,
-                "Calender",
-                2,
-              )
-            : customNavBarItem(
-                initialLocation: '/${AppRoutes.inboxScreen}',
-                AppIcons.chatIcon2,
-                "Inbox",
-                2,
-                anyNew: chatController.newMessagesCount > 0 ? true : false),
-        isPhotographer == true
-            ? customNavBarItem(
-                initialLocation: '/${AppRoutes.inboxPhotographerApp}',
-                AppIcons.chatIcon2,
-                "Inbox",
-                3,
-                anyNew: chatController.newNotificationCount > 0 ||
-                        chatController.newMessagesCount > 0
-                    ? true
-                    : false)
-            : customNavBarItem(
-                initialLocation: '/${AppRoutes.notificationScreen}',
-                AppIcons.notificationsIcon,
-                "Alerts",
-                3,
-                anyNew: chatController.newNotificationCount > 0 ? true : false),
+        customNavBarItem(
+            initialLocation: '/${AppRoutes.inboxScreen}',
+            AppIcons.chatIcon2,
+            "Inbox",
+            2,
+            anyNew: chatController.newMessagesCount > 0 ? true : false),
+        customNavBarItem(
+            initialLocation: '/${AppRoutes.notificationScreen}',
+            AppIcons.notificationsIcon,
+            "Alerts",
+            3,
+            anyNew: chatController.newNotificationCount > 0 ? true : false),
         customNavBarItem(
             initialLocation: '/${AppRoutes.settinScreen}',
             AppIcons.profileIconpng,

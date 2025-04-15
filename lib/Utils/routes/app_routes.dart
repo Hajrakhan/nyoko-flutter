@@ -111,16 +111,6 @@ GoRouter appRoutes = GoRouter(
           ],
         ),
         GoRoute(
-            path: '/${AppRoutes.calenderScreen}',
-            parentNavigatorKey: _shellNavigatorKey,
-            pageBuilder: (context, state) {
-              return const NoTransitionPage(child: CalenderScreen());
-            },
-            routes: [
-              AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
-              AppRouteList().sendAMessage(_shellNavigatorKey),
-            ]),
-        GoRoute(
             path: '/${AppRoutes.inboxPhotographerApp}',
             parentNavigatorKey: _shellNavigatorKey,
             redirect: (context, state) => redirectToLogin(state),
@@ -200,6 +190,16 @@ GoRouter appRoutes = GoRouter(
             pageBuilder: (_, __) =>
                 const NoTransitionPage(child: DashboardScreen()),
             routes: [
+              GoRoute(
+                  path: AppRoutes.calenderScreen,
+                  parentNavigatorKey: _shellNavigatorKey,
+                  pageBuilder: (context, state) {
+                    return const NoTransitionPage(child: CalenderScreen());
+                  },
+                  routes: [
+                    AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
+                    AppRouteList().sendAMessage(_shellNavigatorKey),
+                  ]),
               AppRouteList().profileScreen(_shellNavigatorKey),
               AppRouteList().packagesScreen(_shellNavigatorKey),
               AppRouteList().leaderBoardScreen(_shellNavigatorKey),

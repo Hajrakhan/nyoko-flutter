@@ -10,6 +10,7 @@ import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/navigation/bottombarnew.dart';
+import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
@@ -18,7 +19,7 @@ import 'package:shimmer/shimmer.dart';
 class DashboardReusedWidgets {
   Widget topGridApp(context, {bool isWeb = false}) {
     DashboardController dashboardCOntroller = Get.find();
-
+    PhotoshootController photoshootController = Get.find();
     return Container(
       padding: const EdgeInsets.symmetric(
           vertical: AlignmentConstants.spaceBetweenCards),
@@ -85,17 +86,15 @@ class DashboardReusedWidgets {
                   flex: isWeb ? 15 : 20,
                   child: cardContainer(
                     isWeb: isWeb,
-                    title: 'Packages',
-                    svgIcon: 'assets/icons/dashboard_box.svg',
-                    text: dashboardCOntroller.dashbaordData.value!.packages !=
-                            null
-                        ? dashboardCOntroller.dashbaordData.value!.packages!
-                            .toString()
-                        : "",
+                    title: 'Calender',
+                    svgIcon: AppIcons.calenderIcon,
+                    color: ColorConsts.kRankColor,
+                    text:
+                        photoshootController.pendingBookings.length.toString(),
                     onTap: () async {
                       Get.delete<PackagesController>();
                       GoRouter.of(context).go(
-                          '/${AppRoutes.dashbaordScreen}/${AppRoutes.packagesScreen}');
+                          '/${AppRoutes.dashbaordScreen}/${AppRoutes.calenderScreen}');
                       dashboardCOntroller.getDashboardData();
                     },
                   ))
@@ -110,6 +109,7 @@ class DashboardReusedWidgets {
     DashboardController dashboardCOntroller = Get.find();
     double width = MediaQuery.of(context).size.width * 0.14;
     double width1 = MediaQuery.of(context).size.width * 0.35;
+    PhotoshootController photoshootController = Get.find();
 
     double height = 220;
     return Obx(() => dashboardCOntroller.isLoading.value == true
@@ -182,16 +182,13 @@ class DashboardReusedWidgets {
                 height: height,
                 child: cardContainer(
                   isWeb: true,
-                  title: 'Packages',
-                  svgIcon: 'assets/icons/dashboard_box.svg',
-                  text:
-                      dashboardCOntroller.dashbaordData.value!.packages != null
-                          ? dashboardCOntroller.dashbaordData.value!.packages!
-                              .toString()
-                          : "",
+                  title: 'Calender',
+                  svgIcon: AppIcons.calenderIcon,
+                  color: ColorConsts.kRankColor,
+                  text: photoshootController.pendingBookings.length.toString(),
                   onTap: () async {
                     GoRouter.of(context).go(
-                        '/${AppRoutes.settinScreen}/${AppRoutes.packagesScreen}');
+                        '/${AppRoutes.dashbaordScreen}/${AppRoutes.calenderScreen}');
                   },
                 ),
               ),
@@ -320,8 +317,8 @@ class DashboardReusedWidgets {
       isWeb,
       String? title,
       String? svgIcon,
-      IconData? icon,
-      String? text}) {
+      String? text,
+      Color? color}) {
     return GestureDetector(
       onTap: () => onTap!(),
       child: Container(
@@ -353,15 +350,15 @@ class DashboardReusedWidgets {
             SizedBox(
               height: isWeb ? 25 : 20,
             ),
-            svgIcon != null
+            color != null
                 ? SvgPicture.asset(
-                    svgIcon,
-                    height: isWeb ? 40 : 32,
+                    svgIcon!,
+                    color: color,
+                    height: isWeb ? 40 : 28,
                   )
-                : Icon(
-                    icon!,
-                    color: ColorConsts.kHeadingsAndLogosColor,
-                    size: 32,
+                : SvgPicture.asset(
+                    svgIcon!,
+                    height: isWeb ? 40 : 32,
                   ),
             SizedBox(
               height: isWeb ? 25 : 20,
