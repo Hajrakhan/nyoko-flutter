@@ -242,7 +242,7 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                                         dashboardController
                                             .dashbaordData.value!.user!.id
                                             .toString());
-                                    GoRouter.of(context).go(
+                                    GoRouter.of(context).push(
                                         '$currentPath/${AppRoutes.photographerProfileScreen}/$userId');
                                   }),
                             ),

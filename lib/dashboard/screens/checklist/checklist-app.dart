@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -62,8 +63,13 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
                         String userId = encodeBookingId(dashboardController
                             .dashbaordData.value!.user!.id
                             .toString());
-                        GoRouter.of(context).go(
-                            '$currentPath/${AppRoutes.photographerProfileScreen}/$userId');
+                        if (kIsWeb) {
+                          GoRouter.of(context).push(
+                              '$currentPath/${AppRoutes.photographerProfileScreen}/$userId');
+                        } else {
+                          GoRouter.of(context).go(
+                              '$currentPath/${AppRoutes.photographerProfileScreen}/$userId');
+                        }
                       },
                       child: SvgPicture.asset(
                         'assets/icons/visiblity.svg',
