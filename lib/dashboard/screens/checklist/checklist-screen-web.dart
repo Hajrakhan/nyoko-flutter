@@ -237,9 +237,7 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                                         .routerDelegate
                                         .currentConfiguration
                                         .fullPath;
-                                    setState(() {
-                                      isSwitched = !isSwitched;
-                                    });
+
                                     String userId = encodeBookingId(
                                         dashboardController
                                             .dashbaordData.value!.user!.id
