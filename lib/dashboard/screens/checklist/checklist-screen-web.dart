@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -233,17 +234,13 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                                       size: 20),
                                   color: const Color.fromRGBO(52, 199, 89, 1),
                                   onPressed: () {
-                                    final currentPath = GoRouter.of(context)
-                                        .routerDelegate
-                                        .currentConfiguration
-                                        .fullPath;
-
-                                    String userId = encodeBookingId(
-                                        dashboardController
-                                            .dashbaordData.value!.user!.id
-                                            .toString());
-                                    GoRouter.of(context).push(
-                                        '$currentPath/${AppRoutes.photographerProfileScreen}/$userId');
+                                    if (kIsWeb) {
+                                      BookingDetailWidgets()
+                                          .openPhotogrpapherProfile(
+                                              dashboardController
+                                                  .dashbaordData.value!.user!.id
+                                                  .toString());
+                                    }
                                   }),
                             ),
                           ],

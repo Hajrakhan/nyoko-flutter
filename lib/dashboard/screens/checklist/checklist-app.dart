@@ -17,6 +17,8 @@ import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/settings/profile/screens/profile-screen.dart';
 
+import 'package:nyoko/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -64,8 +66,9 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
                             .dashbaordData.value!.user!.id
                             .toString());
                         if (kIsWeb) {
-                          GoRouter.of(context).push(
-                              '$currentPath/${AppRoutes.photographerProfileScreen}/$userId');
+                          BookingDetailWidgets().openPhotogrpapherProfile(
+                              dashboardController.dashbaordData.value!.user!.id
+                                  .toString());
                         } else {
                           GoRouter.of(context).go(
                               '$currentPath/${AppRoutes.photographerProfileScreen}/$userId');

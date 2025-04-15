@@ -26,6 +26,7 @@ import 'package:nyoko/Utils/navigation/web-app-bar.dart';
 import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
+import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/models/prediction.dart';
@@ -227,9 +228,10 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
                   child: WebbuttonCustom(
                       title: "View Profile",
                       onPressed: () {
-                        GoRouter.of(context).go(
-                            '/${AppRoutes.homeScreen}/photographer-profile/${encodeBookingId(widget.id.toString())}',
-                            extra: {"fromChat": true});
+                        if (kIsWeb) {
+                          BookingDetailWidgets()
+                              .openPhotogrpapherProfile(widget.id.toString());
+                        }
                       },
                       context: context),
                 )
