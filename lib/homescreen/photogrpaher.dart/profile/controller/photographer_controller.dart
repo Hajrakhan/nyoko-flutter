@@ -21,7 +21,6 @@ class PhotographerController extends GetxController {
     loading.value = true;
     SearchData().getPhotographerProfileById(id).then((value) => {
           photographerProfile.value = value,
-          if (kIsWeb) updateTags(),
           if (packageDetailId != null)
             {
               Get.find<CreateBookingController>().selectedPkg!.value =
@@ -30,15 +29,6 @@ class PhotographerController extends GetxController {
             },
           loading.value = false,
         });
-  }
-
-  updateTags() {
-    if (kIsWeb) {
-      js.WebFunctions().updateMetaTags(
-          '${photographerProfile.value.firstName}+${photographerProfile.value.lastName}',
-          photographerProfile.value.about!,
-          photographerProfile.value.profilePhoto!);
-    }
   }
 
   bool isPhotographer(context) {
