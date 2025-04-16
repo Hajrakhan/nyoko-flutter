@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
@@ -384,12 +385,12 @@ Widget getFields(String? text, bool? complete, {isWeb = false}) {
       ),
       complete == true
           ? SvgPicture.asset(
-              'assets/icons/checkbox.svg',
+              AppIcons.checkboxChecked,
               height: 25,
               width: 27,
             )
           : SvgPicture.asset(
-              'assets/icons/checkbox_unchecked.svg',
+              AppIcons.checkboxUnchecked,
               height: 25,
               width: 27,
             ),

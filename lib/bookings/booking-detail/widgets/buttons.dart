@@ -7,6 +7,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
@@ -103,7 +104,7 @@ class BookingButtons {
           isWeb: isWeb,
           title: 'Deliver Photos',
           icon: SvgPicture.asset(
-            'assets/icons/deliver.svg',
+            AppIcons.deliverIcon,
             height: 20,
             fit: BoxFit.fitWidth,
             allowDrawingOutsideViewBox: true,

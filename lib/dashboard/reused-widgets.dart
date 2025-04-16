@@ -87,8 +87,7 @@ class DashboardReusedWidgets {
                   child: cardContainer(
                     isWeb: isWeb,
                     title: 'Calender',
-                    svgIcon: AppIcons.calenderIcon,
-                    color: ColorConsts.kRankColor,
+                    svgIcon: AppIcons.calenderIconColored,
                     text:
                         photoshootController.pendingBookings.length.toString(),
                     onTap: () async {
@@ -166,7 +165,7 @@ class DashboardReusedWidgets {
                   child: cardContainer(
                     isWeb: true,
                     title: 'Rank',
-                    svgIcon: 'assets/icons/dashboard_rank.svg',
+                    svgIcon: AppIcons.dashboardRank,
                     text: dashboardCOntroller.dashbaordData.value!.ranking !=
                             null
                         ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
@@ -183,8 +182,7 @@ class DashboardReusedWidgets {
                 child: cardContainer(
                   isWeb: true,
                   title: 'Calender',
-                  svgIcon: AppIcons.calenderIcon,
-                  color: ColorConsts.kRankColor,
+                  svgIcon: AppIcons.calenderIconColored,
                   text: photoshootController.pendingBookings.length.toString(),
                   onTap: () async {
                     GoRouter.of(context).go(
@@ -312,13 +310,13 @@ class DashboardReusedWidgets {
           ));
   }
 
-  Widget cardContainer(
-      {Function? onTap,
-      isWeb,
-      String? title,
-      String? svgIcon,
-      String? text,
-      Color? color}) {
+  Widget cardContainer({
+    Function? onTap,
+    isWeb,
+    String? title,
+    String? svgIcon,
+    String? text,
+  }) {
     return GestureDetector(
       onTap: () => onTap!(),
       child: Container(
@@ -350,16 +348,10 @@ class DashboardReusedWidgets {
             SizedBox(
               height: isWeb ? 25 : 20,
             ),
-            color != null
-                ? SvgPicture.asset(
-                    svgIcon!,
-                    color: color,
-                    height: isWeb ? 40 : 28,
-                  )
-                : SvgPicture.asset(
-                    svgIcon!,
-                    height: isWeb ? 40 : 32,
-                  ),
+            SvgPicture.asset(
+              svgIcon!,
+              height: isWeb ? 40 : 32,
+            ),
             SizedBox(
               height: isWeb ? 25 : 20,
             ),

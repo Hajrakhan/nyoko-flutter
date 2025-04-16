@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 
 class InfoWidget extends StatefulWidget {
@@ -79,7 +80,7 @@ class _InfoWidgetState extends State<InfoWidget> {
           children: [
             if (widget.type == AppString.error)
               SvgPicture.asset(
-                'assets/icons/error.svg',
+                AppIcons.errorIcon,
               ),
             if (widget.type == 'success')
               SvgPicture.asset(

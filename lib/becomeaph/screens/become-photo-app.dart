@@ -13,6 +13,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/env_file.dart';
+import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
@@ -371,12 +372,12 @@ class _BecomePhotographerScreenState
           ),
           complete == true
               ? SvgPicture.asset(
-                  'assets/icons/checkbox.svg',
+                  AppIcons.checkboxChecked,
                   height: 22,
                   width: 25,
                 )
               : SvgPicture.asset(
-                  'assets/icons/checkbox_unchecked.svg',
+                  AppIcons.checkboxUnchecked,
                   height: 22,
                   width: 25,
                 ),

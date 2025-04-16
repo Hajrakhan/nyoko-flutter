@@ -3,6 +3,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
@@ -225,7 +226,7 @@ class RequestCardWeb extends StatelessWidget {
                     height: 2,
                   ),
                   Image.asset(
-                    'assets/icons/location.png',
+                    AppIcons.locationIcon,
                     height: 12,
                   ),
                 ],

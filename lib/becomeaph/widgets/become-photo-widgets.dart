@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/becomeaph/become-photo-controller.dart';
@@ -106,8 +107,8 @@ class BecomePhotographerReusedWidgets {
           ),
           SvgPicture.asset(
             complete == true
-                ? 'assets/icons/checkbox.svg'
-                : 'assets/icons/checkbox_unchecked.svg',
+                ? AppIcons.checkboxChecked
+                : AppIcons.checkboxUnchecked,
             height: 25,
             width: 27,
           ),

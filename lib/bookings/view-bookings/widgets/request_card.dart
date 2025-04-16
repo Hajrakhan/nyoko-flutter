@@ -2,6 +2,7 @@ import 'package:badges/badges.dart' as badges;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/routes/app_routes_list.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
@@ -236,7 +237,7 @@ class RequestCard {
               height: 2,
             ),
             Image.asset(
-              'assets/icons/location.png',
+              AppIcons.locationIcon,
               height: 12,
             ),
           ],

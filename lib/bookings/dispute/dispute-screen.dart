@@ -387,11 +387,9 @@ void showSnackBar(
     borderRadius: BorderRadius.circular(8),
     duration: const Duration(seconds: 3),
     icon: success == false
-        ? SvgPicture.asset(
-            'assets/icons/error.svg',
-          )
+        ? SvgPicture.asset(AppIcons.errorIcon)
         : SvgPicture.asset(
-            'assets/icons/sucess.svg',
+            AppIcons.successIcon,
           ),
     messageText: Text(
       text,
