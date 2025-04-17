@@ -57,11 +57,9 @@ class LayoutScaffold1 extends StatelessWidget {
             ? 0
             : location == '/photoshoots'
                 ? 1
-                : location == '/${AppRoutes.calenderScreen}' ||
-                        location == '/${AppRoutes.inboxScreen}'
+                : location == '/${AppRoutes.inboxScreen}'
                     ? 2
-                    : location == '/${AppRoutes.inboxPhotographerApp}' ||
-                            location == '/${AppRoutes.notificationScreen}'
+                    : location == '/${AppRoutes.notificationScreen}'
                         ? 3
                         : location == '/${AppRoutes.settinScreen}'
                             ? 4

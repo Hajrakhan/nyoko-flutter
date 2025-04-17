@@ -113,15 +113,9 @@ class _MyAppState extends State<MyApp> {
               await Profile.switchProfile();
             }
 
-            if (Get.find<AuthController>().isVerifiedPhotographer) {
-              GoRouter.of(
-                rootNavigatorKey.currentContext!,
-              ).go('/${AppRoutes.inboxPhotographerApp}$url');
-            } else {
-              GoRouter.of(
-                rootNavigatorKey.currentContext!,
-              ).go('/${AppRoutes.notificationScreen}$url');
-            }
+            GoRouter.of(
+              rootNavigatorKey.currentContext!,
+            ).go('/${AppRoutes.notificationScreen}$url');
           }
         }
       }

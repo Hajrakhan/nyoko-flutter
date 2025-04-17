@@ -65,7 +65,6 @@ class AppRoutes {
   static const changeCurrencyScreen = 'change_currency';
   static const changeEmailScreen = 'change_email';
   static const changepasswordScreen = 'change_password';
-  static const inboxPhotographerApp = 'inbox-photographer';
   static const inboxScreen = 'inbox';
 
   static const notificationScreen = 'notifications';

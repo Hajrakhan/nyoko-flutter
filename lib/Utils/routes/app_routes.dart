@@ -13,7 +13,6 @@ import 'package:nyoko/dashboard/screens/dashboard/dashboard.dart';
 import 'package:nyoko/homescreen/screens/home_screen.dart';
 import 'package:nyoko/notifications/screens/inbox/inbox-user/inbox_screen.dart';
 import 'package:nyoko/notifications/screens/notifications/notifications.dart';
-import 'package:nyoko/notifications/screens/inbox/inbox-photographer-app.dart';
 import 'package:nyoko/bookings/calender/calander.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/settings/screens/account/account-screen.dart';
@@ -111,20 +110,6 @@ GoRouter appRoutes = GoRouter(
           ],
         ),
         GoRoute(
-            path: '/${AppRoutes.inboxPhotographerApp}',
-            parentNavigatorKey: _shellNavigatorKey,
-            redirect: (context, state) => redirectToLogin(state),
-            pageBuilder: (context, state) {
-              return NoTransitionPage(
-                child: InboxPhotographerApp(),
-              );
-            },
-            routes: [
-              AppRouteList().messageDetailScreen(_shellNavigatorKey),
-              AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
-              AppRouteList().feedbackScreen(_shellNavigatorKey),
-            ]),
-        GoRoute(
             parentNavigatorKey: _shellNavigatorKey,
             redirect: (context, state) => redirectToLogin(state),
             path: '/${AppRoutes.settinScreen}',
@@ -168,6 +153,7 @@ GoRouter appRoutes = GoRouter(
               );
             },
             routes: [
+              AppRouteList().feedbackScreen(_shellNavigatorKey),
               AppRouteList().messageDetailScreen(_shellNavigatorKey),
               AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
             ]),
