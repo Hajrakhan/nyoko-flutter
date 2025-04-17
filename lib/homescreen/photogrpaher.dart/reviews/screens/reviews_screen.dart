@@ -143,7 +143,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
       onChange: _handleTabChange,
       initialIndex: widget.dataVerified == true ? widget.selectedTab! : 0,
       tabs: _buildTabHeaders(),
-      tabBarProperties: TabBarPropertiesGet.app,
+      tabBarProperties: TabBarPropertiesGet.app(),
       views: _buildTabViews(),
     );
   }

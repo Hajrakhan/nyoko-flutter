@@ -3,7 +3,9 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
+import 'package:nyoko/notifications/screens/inbox/inbox-user/inbox-tab.dart';
 import 'package:nyoko/notifications/tabs/chat-widget.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class InboxScreenApp extends StatefulWidget {
   InboxScreenApp({super.key});
@@ -27,7 +29,13 @@ class _InboxScreenAppState extends State<InboxScreenApp> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ReusedWidgets.topBar(title: "Inbox"),
-            Expanded(flex: 9, child: ChatAppWidget()),
+            Expanded(
+                flex: 9,
+                child: AuthController().isDataVerified
+                    ? InboxTab(
+                        isWeb: false,
+                      )
+                    : ChatAppWidget()),
             AlignmentConstants().bottomPaddingConst(context)
           ],
         ),

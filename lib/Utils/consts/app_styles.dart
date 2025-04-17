@@ -117,6 +117,7 @@ class AppStyles {
         color: color,
         fontWeight: FontWeight.w700,
         fontSize: 12.0,
+        fontFamily: kFontFamily,
       );
 
   static TextStyle h10SemiBoldAlphabatic(

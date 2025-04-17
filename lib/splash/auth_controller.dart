@@ -166,6 +166,18 @@ class AuthController extends GetxController {
     return false;
   }
 
+  bool get isDataVerified {
+    LocalStorage storage = LocalStorage('nyoko');
+    if (storage.getItem('data_verified') != null) {
+      if (storage.getItem('data_verified') == true) {
+        return true;
+      }
+
+      return false;
+    }
+    return false;
+  }
+
   bool get isAdmin {
     LocalStorage storage = LocalStorage('nyoko');
     if (storage.getItem('is_staff') != null) {

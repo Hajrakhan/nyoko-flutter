@@ -62,7 +62,7 @@ class _PhotoshootScreenAppState extends State<PhotoshootScreenApp> {
               child: Obx(
                 () => ContainedTabBarView(
                   tabs: tabList,
-                  tabBarProperties: TabBarPropertiesGet.app,
+                  tabBarProperties: TabBarPropertiesGet.app(),
                   views: [
                     photoshootController.isLoading.value == true
                         ? loading()

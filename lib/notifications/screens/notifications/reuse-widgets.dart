@@ -1,31 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:badges/badges.dart' as badges;
 
 class NotificationResuedWidgets {
-  getNotificationTab(tabWidth) {
-    NotificationController notificationController = Get.find();
-
-    return Obx(() => SizedBox(
-          width: tabWidth,
-          child: getTab(
-            AppString.notificationTab2,
-            notificationController.notifications.isNotEmpty
-                ? notificationController.notifications
-                        .map((e) => e.read == false ? 1 : 0)
-                        .reduce((value, element) => value + element) >
-                    0
-                : false,
-            '${notificationController.notifications.isNotEmpty ? notificationController.notifications.map((e) => e.read == false ? 1 : 0).reduce((value, element) => value + element) : 0}',
-          ),
-        ));
-  }
-
-  Widget getTab(title, bool showBadge, String text) => Tab(
+  Widget getTab(
+    title,
+    bool showBadge,
+    String text,
+  ) =>
+      Tab(
         child: badges.Badge(
           position: badges.BadgePosition.topEnd(
               top: text.length > 1 ? -11 : -13,
@@ -33,20 +18,22 @@ class NotificationResuedWidgets {
           showBadge: showBadge,
           badgeContent: Text(
             text,
-            style: TextStyle(
+            style: const TextStyle(
                 color: ColorConsts.kCancelButtonColor,
                 fontWeight: FontWeight.w500,
-                fontSize: (text.length > 1) ? 10 : 12),
+                fontSize: 10),
           ),
           badgeStyle: badges.BadgeStyle(
-            padding: EdgeInsets.all(text.length > 1 ? 4 : 5),
+            padding: EdgeInsets.all(4),
             badgeColor: ColorConsts.kCancelButtonColor
                 .withOpacity(0.2), // Adjust the opacity as needed
             borderRadius: BorderRadius.circular(4),
             borderSide: const BorderSide(
                 color: ColorConsts.kCancelButtonColor, width: 1),
           ),
-          child: Text(title),
+          child: Text(
+            title,
+          ),
         ),
       );
 

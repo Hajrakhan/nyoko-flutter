@@ -1,6 +1,7 @@
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 
@@ -21,9 +22,9 @@ class TabBarPropertiesGet {
       labelStyle: WebStyles.h8Bold(ColorConsts.kHeadingsAndLogosColor),
       unselectedLabelStyle: WebStyles.h8(ColorConsts.kBodyTextColor));
 
-  static final app = TabBarProperties(
+  static app({bool isScrollable = true}) => TabBarProperties(
       height: 50,
-      isScrollable: true,
+      isScrollable: isScrollable,
       padding: EdgeInsets.zero,
       margin:
           const EdgeInsets.only(bottom: AlignmentConstants.spaceBetweenCards),
@@ -40,12 +41,7 @@ class TabBarPropertiesGet {
           horizontal: AlignmentConstants.indicatorPadding),
       labelColor: ColorConsts.kHeadingsAndLogosColor,
       unselectedLabelColor: ColorConsts.kBodyTextColor,
-      labelStyle: const TextStyle(
-        fontSize: 15,
-        fontWeight: FontWeight.w600,
-      ),
-      unselectedLabelStyle: const TextStyle(
-        fontSize: 15,
-        fontWeight: FontWeight.w600,
-      ));
+      labelStyle: AppStyles.smallBodyBold(ColorConsts.kHeadingsAndLogosColor),
+      unselectedLabelStyle:
+          AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor));
 }

@@ -75,7 +75,7 @@ class ProfileScreenApp extends StatelessWidget {
                         ),
                       ),
                   ],
-                  tabBarProperties: TabBarPropertiesGet.app,
+                  tabBarProperties: TabBarPropertiesGet.app(),
                   initialIndex: currentIndex!,
                   onChange: (index) {
                     profileController.error.value = "";

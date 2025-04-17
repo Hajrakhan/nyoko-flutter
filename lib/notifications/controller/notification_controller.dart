@@ -19,8 +19,10 @@ class NotificationController extends GetxController {
   RxList<AnnouncementModel> announcements = <AnnouncementModel>[].obs;
   RxBool isLoading = false.obs;
   ChatControllerGetx chatControllerGetx = Get.find();
+  RxInt tabNumber = 0.obs;
 
   fetchAllNotifications() async {
+    tabNumber.value = 0;
     getNotifications();
     fetchAnnouncements(offset: 0, limit: 10);
   }
@@ -33,8 +35,9 @@ class NotificationController extends GetxController {
     isLoading.value = false;
   }
 
-  List<NotificationModel> get notifications {
-    if (AuthController().isVerifiedPhotographer) {
+  List<NotificationModel> getNotificationsByRole(String role) {
+    isLoading.value = true;
+    if (role == "photographer") {
       return notificationsList
           .where((notification) => notification.forRole == 'photographer')
           .toList();
@@ -44,6 +47,36 @@ class NotificationController extends GetxController {
           .toList();
     }
   }
+
+  List<NotificationModel> get notifications {
+    if (AuthController().isVerifiedPhotographer) {
+      if (tabNumber.value == 0) {
+        return notificationsList
+            .where((notification) => notification.forRole == 'photographer')
+            .toList();
+      } else {
+        return notificationsList
+            .where((notification) => notification.forRole == 'user')
+            .toList();
+      }
+    } else {
+      if (tabNumber.value == 0) {
+        return notificationsList
+            .where((notification) => notification.forRole == 'user')
+            .toList();
+      } else {
+        return notificationsList
+            .where((notification) => notification.forRole == 'photographer')
+            .toList();
+      }
+    }
+  }
+
+  int get getPhotographerUnreadCount => chatControllerGetx
+      .unreadNotifications.value.photographerUnreadNotifications!;
+
+  get getUserUnreadCount =>
+      chatControllerGetx.unreadNotifications.value.userUnreadNotifications;
 
   List<NotificationModel> get todayNotifications {
     final now = DateTime.now();

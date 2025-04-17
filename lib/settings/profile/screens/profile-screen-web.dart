@@ -71,7 +71,7 @@ class ProfileScreenWeb extends StatelessWidget {
                             ),
                           ),
                       ],
-                      tabBarProperties: TabBarPropertiesGet.app,
+                      tabBarProperties: TabBarPropertiesGet.app(),
                       tabBarViewProperties: const TabBarViewProperties(
                           physics: NeverScrollableScrollPhysics()),
                       views: [
