@@ -35,7 +35,9 @@ class _InboxScreenAppState extends State<InboxScreenApp> {
                     ? InboxTab(
                         isWeb: false,
                       )
-                    : ChatAppWidget()),
+                    : ChatAppWidget(
+                        role: "user",
+                      )),
             AlignmentConstants().bottomPaddingConst(context)
           ],
         ),

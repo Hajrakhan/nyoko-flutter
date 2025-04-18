@@ -14,7 +14,6 @@ import 'package:nyoko/splash/auth_controller.dart';
 class InboxTab extends StatelessWidget {
   final bool isWeb;
   ChatControllerGetx controllerGetx = Get.find();
-
   InboxTab({
     Key? key,
     required this.isWeb,
@@ -25,6 +24,7 @@ class InboxTab extends StatelessWidget {
     return ContainedTabBarView(
       onChange: (v) {
         controllerGetx.tabNumber.value = v;
+        print(v);
       },
       tabs: _buildTabs(context),
       tabBarProperties: TabBarPropertiesGet.app(isScrollable: false),
@@ -41,48 +41,41 @@ class InboxTab extends StatelessWidget {
       if (isVerified) ...[
         NotificationResuedWidgets().getTab(
           "Photographer",
-          controllerGetx.unreadNotifications.value.photographerUnreadChats! > 0
-              ? true
-              : false,
-          controllerGetx.unreadNotifications.value.photographerUnreadChats
-              .toString(),
+          controllerGetx.newMessagesCountPhotographer > 0 ? true : false,
+          controllerGetx.newMessagesCountPhotographer.toString(),
         ),
         NotificationResuedWidgets().getTab(
-          "Client",
-          controllerGetx.unreadNotifications.value.userUnreadChats! > 0
-              ? true
-              : false,
-          controllerGetx.unreadNotifications.value.userUnreadChats.toString(),
-        ),
+            "Client",
+            controllerGetx.newMessagesCountUser > 0 ? true : false,
+            controllerGetx.newMessagesCountUser.toString()),
       ] else ...[
         NotificationResuedWidgets().getTab(
-          isDataVerified ? "Client" : "Notifications",
-          controllerGetx.unreadNotifications.value.userUnreadChats! > 0
-              ? true
-              : false,
-          controllerGetx.unreadNotifications.value.userUnreadChats.toString(),
+          "Client",
+          controllerGetx.newMessagesCountUser > 0 ? true : false,
+          controllerGetx.newMessagesCountUser.toString(),
         ),
         if (isDataVerified)
           NotificationResuedWidgets().getTab(
             "Photographer",
-            controllerGetx.unreadNotifications.value.photographerUnreadChats! >
-                    0
-                ? true
-                : false,
-            controllerGetx.unreadNotifications.value.photographerUnreadChats
-                .toString(),
+            controllerGetx.newMessagesCountPhotographer > 0 ? true : false,
+            controllerGetx.newMessagesCountPhotographer.toString(),
           ),
       ],
     ];
   }
 
   List<Widget> _buildViews() {
+    String role1 =
+        AuthController().isVerifiedPhotographer ? "photographer" : "user";
+    String role2 =
+        AuthController().isVerifiedPhotographer ? "user" : "photographer";
+
     final authController = Get.find<AuthController>();
     final isDataVerified = authController.isDataVerified;
 
     return [
-      ChatAppWidget(),
-      if (isDataVerified) ChatAppWidget(),
+      ChatAppWidget(role: role1),
+      if (isDataVerified) ChatAppWidget(role: role2),
     ];
   }
 }

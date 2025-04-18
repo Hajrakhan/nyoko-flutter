@@ -16,14 +16,15 @@ import 'package:nyoko/splash/auth_controller.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class ChatAppWidget extends StatefulWidget {
-  const ChatAppWidget({super.key});
+  ChatAppWidget({super.key, required this.role});
+  String role;
 
   @override
   State<ChatAppWidget> createState() => _ChatAppWidgetState();
 }
 
 class _ChatAppWidgetState extends State<ChatAppWidget> {
-  static const _pageSize = 5;
+  static const _pageSize = 10;
 
   Rx<PagingController<int, ChatModel>> pagingController =
       Rx(PagingController(firstPageKey: 0));
@@ -54,8 +55,8 @@ class _ChatAppWidgetState extends State<ChatAppWidget> {
 
   Future<void> getPaginatedChats(int pageKey) async {
     try {
-      List<ChatModel> newItems =
-          await ChatController.getChats(pageKey, _pageSize);
+      List<ChatModel> newItems = await ChatController.getChats(
+          pageKey: pageKey, pageSize: _pageSize, role: widget.role);
 
       List<ChatModel> filteredNewItems = newItems;
 
@@ -73,7 +74,7 @@ class _ChatAppWidgetState extends State<ChatAppWidget> {
 
   @override
   Widget build(BuildContext context) {
-    bool? isPhotographer = AuthController().isVerifiedPhotographer;
+    // bool? isPhotographer = AuthController().isVerifiedPhotographer;
 
     return SmartRefresher(
         controller: chatRefreshController,
@@ -100,10 +101,10 @@ class _ChatAppWidgetState extends State<ChatAppWidget> {
               return chatLazyLoading();
             }, itemBuilder: (context, chats, index) {
               return ChatTile().app(
-                  image: isPhotographer
+                  image: widget.role == 'photographer'
                       ? chats.chat?.userId?.profilePhoto
                       : chats.chat?.photographerId?.profilePhoto,
-                  title: isPhotographer
+                  title: widget.role == 'photographer'
                       ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
                       : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
                   time: timeAgo(chats.message?.created),
@@ -117,7 +118,7 @@ class _ChatAppWidgetState extends State<ChatAppWidget> {
                               : messageDocTypes.contains(chats.message!.type)
                                   ? "File"
                                   : "Location",
-                  isSeen: isPhotographer
+                  isSeen: widget.role == 'photographer'
                       ? (chats.message?.seen == false &&
                               chats.message?.userId!.id !=
                                   chats.chat?.photographerId!.id)
@@ -129,29 +130,16 @@ class _ChatAppWidgetState extends State<ChatAppWidget> {
                           ? false
                           : true,
                   onTap: () {
-                    int? id = 0;
-                    if (isPhotographer) {
-                      id = chats.chat!.userId!.id;
-                    } else {
-                      id = chats.chat!.photographerId!.id;
-                    }
                     setState(() {
                       chats.message!.seen = true;
                     });
-                    int userId = isPhotographer
+                    int userId = widget.role == 'photographer'
                         ? chats.chat!.userId!.id!
                         : chats.chat!.photographerId!.id!;
 
                     GoRouter.of(context).go(
-                        '${GoRouter.of(context).routerDelegate.currentConfiguration.fullPath}/${AppRoutes.messageDetailScreen}/${encodeBookingId(userId.toString())}/${encodeBookingId(chats.chat!.id.toString())}',
-                        extra: {
-                          "name": isPhotographer
-                              ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
-                              : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
-                          "avatar": isPhotographer
-                              ? chats.chat?.userId?.profilePhoto
-                              : chats.chat?.photographerId?.profilePhoto,
-                        });
+                      '${GoRouter.of(context).routerDelegate.currentConfiguration.fullPath}/${AppRoutes.messageDetailScreen}/${encodeBookingId(userId.toString())}/${encodeBookingId(chats.chat!.id.toString())}',
+                    );
                   });
             }))));
   }

@@ -11,7 +11,10 @@ import 'package:web_socket_channel/web_socket_channel.dart';
 class ChatController {
   late WebSocketChannel channel;
 
-  static Future<List<ChatModel>> getChats(pageKey, pageSize) async {
+  static Future<List<ChatModel>> getChats(
+      {required int pageKey,
+      required int pageSize,
+      required String role}) async {
     try {
       final Response response;
       if (pageKey == null) {
@@ -20,7 +23,7 @@ class ChatController {
           isauthenticated: true,
         );
       } else {
-        response = await ApiWrapper.get('/chat/$pageSize/$pageKey/',
+        response = await ApiWrapper.get('/chat/$pageSize/$pageKey/?role=$role',
             isauthenticated: true);
       }
       if (response.statusCode == 200) {

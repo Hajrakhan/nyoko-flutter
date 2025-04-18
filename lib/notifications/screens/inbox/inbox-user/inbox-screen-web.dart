@@ -17,6 +17,8 @@ import 'package:nyoko/notifications/widgets/nothing-found.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 class InboxScreenWeb extends StatefulWidget {
+  String role;
+  InboxScreenWeb({super.key, required this.role});
   @override
   State<InboxScreenWeb> createState() => _InboxScreenWebState();
 }
@@ -32,8 +34,8 @@ class _InboxScreenWebState extends State<InboxScreenWeb> {
 
   Future<void> getPaginatedChats(int pageKey) async {
     try {
-      List<ChatModel> newItems =
-          await ChatController.getChats(pageKey, _pageSize);
+      List<ChatModel> newItems = await ChatController.getChats(
+          pageKey: pageKey, pageSize: _pageSize, role: widget.role);
 
       if (pageKey == 0) {
         isSelected.value = 0;
