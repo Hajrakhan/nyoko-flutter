@@ -119,42 +119,19 @@ class _InboxScreenWebState extends State<InboxScreenWeb> {
                       }, firstPageErrorIndicatorBuilder: (context) {
                         return chatLazyLoading();
                       }, itemBuilder: (context, chats, index) {
-                        return Obx(() => ChatTile().web(
-                              selectedChat: isSelected.value,
-                              index: index,
-                              isSelected:
-                                  isSelected.value == index ? true : false,
-                              image: isPhotographer
-                                  ? chats.chat?.userId?.profilePhoto
-                                  : chats.chat?.photographerId?.profilePhoto,
-                              title: isPhotographer
-                                  ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
-                                  : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
-                              time: timeAgo(chats.message?.created),
-                              context: context,
-                              subtitle: chats.message!.type == 'text'
-                                  ? chats.message?.message
-                                  : messageTypeBookings
-                                          .contains(chats.message!.type)
-                                      ? chats.message!.bookingModel!.about ?? ""
-                                      : messageImageTypes
-                                              .contains(chats.message!.type)
-                                          ? "Photo"
-                                          : messageDocTypes
-                                                  .contains(chats.message!.type)
-                                              ? "File"
-                                              : "Location",
-                              isSeen: isPhotographer
-                                  ? (chats.message?.seen == false &&
-                                          chats.message?.userId!.id !=
-                                              chats.chat?.photographerId!.id)
-                                      ? false
-                                      : true
-                                  : (chats.message?.seen == false &&
-                                          chats.message?.userId!.id !=
-                                              chats.chat?.userId!.id)
-                                      ? false
-                                      : true,
+                        return Obx(() {
+                          bool isSeen = isPhotographer
+                              ? (chats.message?.seen == false &&
+                                      chats.message?.userId!.id !=
+                                          chats.chat?.photographerId!.id)
+                                  ? false
+                                  : true
+                              : (chats.message?.seen == false &&
+                                      chats.message?.userId!.id !=
+                                          chats.chat?.userId!.id)
+                                  ? false
+                                  : true;
+                          return GestureDetector(
                               onTap: () {
                                 MessagingController messagingController =
                                     Get.put(MessagingController());
@@ -168,7 +145,56 @@ class _InboxScreenWebState extends State<InboxScreenWeb> {
                                   messagingController.disconnectFromChat();
                                 }
                               },
-                            ));
+                              child: Container(
+                                  margin: const EdgeInsets.only(
+                                      bottom: 10, top: 10, right: 20),
+                                  padding: const EdgeInsets.symmetric(
+                                      vertical: 10, horizontal: 15),
+                                  decoration: BoxDecoration(
+                                    color: isSelected.value == index
+                                        ? ColorConsts.kCardsColor
+                                        : isSeen == false
+                                            ? ColorConsts.kCardsColor
+                                                .withOpacity(0.5)
+                                            : ColorConsts.kBackgroundColor,
+                                    // borderRadius: BorderRadius.circular(3),
+                                    // border: Border.all(
+                                    //   color: ColorConsts.kBodyTextColor,
+                                    //   width: 0.1,
+                                    // ),
+                                  ),
+                                  child: ChatTile().web(
+                                      selectedChat: isSelected.value,
+                                      index: index,
+                                      isSelected: isSelected.value == index
+                                          ? true
+                                          : false,
+                                      image: isPhotographer
+                                          ? chats.chat?.userId?.profilePhoto
+                                          : chats.chat?.photographerId
+                                              ?.profilePhoto,
+                                      title: isPhotographer
+                                          ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
+                                          : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
+                                      time: timeAgo(chats.message?.created),
+                                      context: context,
+                                      subtitle: chats.message!.type == 'text'
+                                          ? chats.message?.message
+                                          : messageTypeBookings
+                                                  .contains(chats.message!.type)
+                                              ? chats.message!.bookingModel!
+                                                      .about ??
+                                                  ""
+                                              : messageImageTypes.contains(
+                                                      chats.message!.type)
+                                                  ? "Photo"
+                                                  : messageDocTypes.contains(
+                                                          chats.message!.type)
+                                                      ? "File"
+                                                      : "Location",
+                                      isSeen: isSeen,
+                                      onTap: () {})));
+                        });
                       }))),
               if (pagingController.itemList != null)
                 if (pagingController.itemList!.isNotEmpty)
