@@ -32,12 +32,10 @@ class ChatTile {
               ? ColorConsts.kCardsColor
               : isSeen == false
                   ? ColorConsts.kCardsColor.withOpacity(0.5)
-                  : Colors.transparent,
+                  : ColorConsts.kBackgroundColor,
           borderRadius: BorderRadius.circular(3),
           border: Border.all(
-            color: selectedChat == index
-                ? ColorConsts.kCardsColor
-                : ColorConsts.kBodyTextColor,
+            color: ColorConsts.kBodyTextColor,
             width: 0.1,
           ),
         ),
