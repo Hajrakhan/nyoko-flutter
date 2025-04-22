@@ -156,7 +156,8 @@ class _InboxScreenWebState extends State<InboxScreenWeb> {
                                         : isSeen == false
                                             ? ColorConsts.kCardsColor
                                                 .withOpacity(0.5)
-                                            : ColorConsts.kExtraColor,
+                                            : ColorConsts.kBackgroundColor
+                                                .withOpacity(0.9),
                                     borderRadius: BorderRadius.circular(7),
                                     border: Border.all(
                                       color: ColorConsts.kBodyTextColor,
