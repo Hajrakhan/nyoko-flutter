@@ -156,12 +156,12 @@ class _InboxScreenWebState extends State<InboxScreenWeb> {
                                         : isSeen == false
                                             ? ColorConsts.kCardsColor
                                                 .withOpacity(0.5)
-                                            : ColorConsts.kBackgroundColor,
-                                    // borderRadius: BorderRadius.circular(3),
-                                    // border: Border.all(
-                                    //   color: ColorConsts.kBodyTextColor,
-                                    //   width: 0.1,
-                                    // ),
+                                            : ColorConsts.kExtraColor,
+                                    borderRadius: BorderRadius.circular(7),
+                                    border: Border.all(
+                                      color: ColorConsts.kBodyTextColor,
+                                      width: 0.1,
+                                    ),
                                   ),
                                   child: ChatTile().web(
                                       selectedChat: isSelected.value,

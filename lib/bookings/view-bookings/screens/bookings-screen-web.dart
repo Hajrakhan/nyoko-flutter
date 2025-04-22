@@ -174,7 +174,8 @@ class _PhotoshootScreenWebState extends State<PhotoshootScreenWeb> {
     PhotoshootController photoshootController = Get.find();
 
     var size = MediaQuery.of(context).size;
-    double itemHeight = 243;
+    double itemHeight = 240;
+    print(itemHeight);
     final double itemWidth = (size.width * 0.64) / 2;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -201,6 +202,7 @@ class _PhotoshootScreenWebState extends State<PhotoshootScreenWeb> {
             crossAxisCount: 2,
             mainAxisSpacing: 15,
             crossAxisSpacing: 15,
+            // childAspectRatio: 2,
             childAspectRatio: (itemWidth / itemHeight),
             controller: new ScrollController(keepScrollOffset: false),
             shrinkWrap: true,
