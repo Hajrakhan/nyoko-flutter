@@ -15,7 +15,8 @@ class HomeController extends GetxController {
   List<SearchedUserModel>? allSearchedUsers;
   RxList<BookmarkedUserModel> bookmarkedUsers = <BookmarkedUserModel>[].obs;
   RxBool isLoading = false.obs;
-  RxList<BookingCatagory> catagories = <BookingCatagory>[].obs;
+  RxList<BookingCatagory> categories = <BookingCatagory>[].obs;
+  Rx<BookingCatagory?> selectedCategory = Rx<BookingCatagory?>(null);
 
   Future<bool?>? bookmarkUser(photographerId) async {
     int? response = await UserData().bookmarkUser(photographerId);
@@ -28,15 +29,13 @@ class HomeController extends GetxController {
 
   @override
   void onInit() {
-    // getAllCatagories();
-
+    getAllCategories();
     super.onInit();
   }
 
-  getAllCatagories() async {
-    catagories.value = await Bookings().getCatagories();
-
-    catagories.refresh();
+  getAllCategories() async {
+    categories.value = await Bookings().getCatagories();
+    categories.refresh();
   }
 
   getBookMarkedPhotographers() async {

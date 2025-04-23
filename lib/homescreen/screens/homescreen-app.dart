@@ -37,6 +37,7 @@ class _HomeScreenAppState extends State<HomeScreenApp> {
         'Qatar',
         pageKey: pageKey,
         pageSize: pageSize,
+        categoryId: controller.selectedCategory.value?.name,
       );
       List<SearchedUserModel> filteredNewItems = newItems;
 
@@ -81,6 +82,48 @@ class _HomeScreenAppState extends State<HomeScreenApp> {
                   isWeb: false,
                 ),
               ),
+              // Category Filter
+              Obx(() => controller.categories.isNotEmpty
+                  ? Container(
+                      height: 30,
+                      decoration: BoxDecoration(
+                        border: Border(
+                            bottom: BorderSide(
+                                width: 1,
+                                color: Colors.white.withOpacity(0.2))),
+                      ),
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: controller.categories.length + 1,
+                        itemBuilder: (context, index) {
+                          if (index == 0) {
+                            return Obx(() => GestureDetector(
+                                onTap: () {
+                                  controller.selectedCategory.value = null;
+                                  pagingController1.refresh();
+                                },
+                                child: categoryOption(
+                                    'All',
+                                    controller.selectedCategory.value ==
+                                        null)));
+                          }
+                          final category = controller.categories[index - 1];
+                          return Obx(() => GestureDetector(
+                              onTap: () {
+                                controller.selectedCategory.value = category;
+                                pagingController1.refresh();
+                              },
+                              child: categoryOption(
+                                  category.name,
+                                  controller.selectedCategory.value?.id ==
+                                      category.id)));
+                        },
+                      ),
+                    )
+                  : const SizedBox.shrink()),
+              const SizedBox(
+                height: 20,
+              ),
               Expanded(
                 child: PagedListView<int, SearchedUserModel>(
                     padding: const EdgeInsets.all(0),
@@ -102,6 +145,16 @@ class _HomeScreenAppState extends State<HomeScreenApp> {
                     }, firstPageErrorIndicatorBuilder: (context) {
                       return UserCardLazyLoading.app();
                     }, itemBuilder: (context, searched, index) {
+                      if (controller.selectedCategory.value != null) {
+                        pagingController1
+                                .itemList![index].photographer!.coverPhoto =
+                            pagingController1.itemList![index].bookingItems!
+                                .first.coverImage;
+
+                        pagingController1.itemList![index].minPrice =
+                            pagingController1
+                                .itemList![index].bookingItems!.first.price!;
+                      }
                       return GestureDetector(
                           onTap: () async => {
                                 GoRouter.of(context).go(
@@ -133,5 +186,25 @@ class _HomeScreenAppState extends State<HomeScreenApp> {
             ],
           ),
         ));
+  }
+
+  Widget categoryOption(String text, bool selected) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 20,
+      ),
+      decoration: BoxDecoration(
+        border: selected
+            ? const Border(bottom: BorderSide(width: 1, color: Colors.white))
+            : null,
+      ),
+      child: Text(
+        text,
+        style: TextStyle(
+            color: selected ? Colors.white : ColorConsts.kBodyTextColor,
+            fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+            fontSize: 12),
+      ),
+    );
   }
 }

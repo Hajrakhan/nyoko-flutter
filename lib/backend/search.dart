@@ -16,10 +16,11 @@ class SearchData {
     String search, {
     int? pageKey,
     int? pageSize,
+    String? categoryId,
   }) async {
     try {
       final String url =
-          '/search/user?format=json&searchterm=$search${pageKey != null ? '&offset=$pageKey&limit=$pageSize' : '/'}';
+          '/search/user?format=json&searchterm=$search${pageKey != null ? '&offset=$pageKey&limit=$pageSize' : ''}${categoryId != null ? '&category=$categoryId' : ''}';
       bool isLoggedin = Get.find<AuthController>().isUserLoggedIn;
       final response = await ApiWrapper.get(url, isauthenticated: isLoggedin);
       if (response.statusCode == 200) {
