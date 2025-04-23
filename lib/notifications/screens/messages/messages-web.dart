@@ -186,31 +186,33 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
       () => Column(
         children: [
           Container(
-            padding: const EdgeInsets.all(15),
+            padding: const EdgeInsets.all(10),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     widget.avatar != null && widget.avatar != ''
                         ? ClipOval(
                             child: imageLoader(
                               widget.avatar!,
-                              height: MediaQuery.of(context).size.width * 0.056,
-                              width: MediaQuery.of(context).size.width * 0.056,
+                              height: MediaQuery.of(context).size.width * 0.037,
+                              width: MediaQuery.of(context).size.width * 0.037,
                               fit: BoxFit.cover,
                               borderRadius: [12, 12, 12, 12],
                             ),
                           )
-                        : defaultUserIcon(size: 30),
+                        : defaultUserIcon(size: 25),
                     const SizedBox(
-                      width: 20,
+                      width: 15,
                     ),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text('${widget.name}'.capitalize!,
-                            style: WebStyles.h6Bold()),
+                            style: WebStyles.h8Bold(
+                                ColorConsts.kHeadingsAndLogosColor)),
                         Text(
                           messagingController.connectionStatus.value,
                           style: const TextStyle(
@@ -222,8 +224,8 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
                   ],
                 ),
                 Container(
-                  width: MediaQuery.of(context).size.width * 0.12,
-                  height: MediaQuery.of(context).size.height * 0.07,
+                  width: MediaQuery.of(context).size.width * 0.1,
+                  height: MediaQuery.of(context).size.height * 0.06,
                   child: WebbuttonCustom(
                       title: "View Profile",
                       onPressed: () {
