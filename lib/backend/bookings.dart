@@ -205,6 +205,31 @@ class Bookings {
     }
   }
 
+  Future<List<BookingCatagory>> getFilteredCatagories() async {
+    // Make a get request to the booking/catagory endpoint
+    try {
+      final response =
+          await ApiWrapper.get('/search/categories', isauthenticated: false);
+      if (response.statusCode == 200) {
+        // If the request is successful, decode the response body
+        final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));
+        final List<BookingCatagory> catagories = [];
+        // Loop over the response data
+        for (var i = 0; i < data.length; i++) {
+          // Create a new booking catagory from the data
+          catagories.add(BookingCatagory.fromMap(data[i]));
+        }
+        // Return the list of catagories
+        return catagories;
+      } else {
+        // If the request is unsuccessful, return an empty list
+        return [];
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
   //get a package by login user
   Future<List<PackageModel>> getMyPackages() async {
     //call the api to get the packages

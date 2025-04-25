@@ -51,7 +51,7 @@ class AppRoutes {
   static const viewPictureScreen = 'viewPictureScreen';
 
   static const packagesScreen = 'packages';
-  static const packagesDetailScreen = 'packages-detail';
+  static const packagesDetailScreen = 'package-detail';
   static const packagesPortfolioScreen = 'portfolio';
 
   static const editPackageScreen = 'editPkg';

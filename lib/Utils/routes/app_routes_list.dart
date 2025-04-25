@@ -119,8 +119,7 @@ class AppRouteList {
           parentNavigatorKey: _shellNavigatorKey,
           path: '${AppRoutes.photographerProfileScreen}/:photographerId',
           redirect: (context, state) {
-            final path =
-                state.uri.path; // More accurate than `state.uri.toString()`
+            final path = state.uri.path;
             print('Path: $path');
             final photographerProfileRegExp =
                 RegExp(r'^.*/photographer-profile/[^/]+$');
@@ -403,6 +402,20 @@ class AppRouteList {
   packagesDetailScreen(_shellNavigatorKey) => GoRoute(
           parentNavigatorKey: _shellNavigatorKey,
           path: '${AppRoutes.packagesDetailScreen}/:packageDetailId',
+          redirect: (context, state) {
+            final path = state.uri.path;
+            print('Path: $path');
+            final packageRegExp = RegExp(r'^.*/package-detail/[^/]+$');
+
+            if (kIsWeb && packageRegExp.hasMatch(path)) {
+              print("here i am once again");
+              js.WebFunctions().openUrl(
+                  "/home/photographer-profile/${state.pathParameters["photographerId"]}/${AppRoutes.packagesDetailScreen}/${state.pathParameters["packageDetailId"]}");
+            }
+            print("nonnonononoo");
+
+            return null;
+          },
           builder: (_, __) {
             PackageModel? packageModel;
             if (__.extra != null) {

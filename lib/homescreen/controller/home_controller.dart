@@ -34,7 +34,7 @@ class HomeController extends GetxController {
   }
 
   getAllCategories() async {
-    categories.value = await Bookings().getCatagories();
+    categories.value = await Bookings().getFilteredCatagories();
     categories.refresh();
   }
 

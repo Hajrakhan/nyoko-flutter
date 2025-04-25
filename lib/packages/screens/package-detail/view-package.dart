@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
@@ -11,24 +12,20 @@ class PackageDetailScreen extends StatelessWidget {
   int packageId;
   PackageDetailScreen({super.key, required this.packageId});
   PackagesController packagesController = Get.put(PackagesController());
-
-  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   final places = FlutterGooglePlacesSdk(envConsts().GOOGLE_MAP_API_KEY);
   Future<FindAutocompletePredictionsResponse> predictions =
       Future.value(const FindAutocompletePredictionsResponse([]));
   int currentIndex = 0;
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, constraints) {
-      if (constraints.maxWidth > 600) {
-        return PackageDetailWeb(
-          packageId: packageId,
-        );
-      } else {
-        return PackageDetailMobile(
-          packageId: packageId,
-        );
-      }
-    });
+    if (kIsWeb) {
+      return PackageDetailWeb(
+        packageId: packageId,
+      );
+    } else {
+      return PackageDetailMobile(
+        packageId: packageId,
+      );
+    }
   }
 }
