@@ -91,7 +91,8 @@ GoRouter appRoutes = GoRouter(
             return NoTransitionPage(child: HomeScreen(key: UniqueKey()));
           },
           routes: <RouteBase>[
-            AppRouteList().photographerProfileScreen(_shellNavigatorKey)
+            AppRouteList().photographerProfileScreen(_shellNavigatorKey),
+            AppRouteList().packagesDetailScreen(_shellNavigatorKey)
           ],
         ),
         GoRoute(

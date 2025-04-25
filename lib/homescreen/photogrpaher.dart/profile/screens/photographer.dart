@@ -33,16 +33,16 @@ class _PhotographerScreenState extends State<PhotographerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // if (kIsWeb) {
-    //   return PhotographerScreenWeb(
-    //     id: widget.id,
-    //   );
-    // } else {
-    return PhotographerScreenApp(
-      id: widget.id,
-      bookingId: widget.bookingId,
-      chatId: widget.chatId,
-    );
-    // }
+    if (kIsWeb) {
+      return PhotographerScreenWeb(
+        id: widget.id,
+      );
+    } else {
+      return PhotographerScreenApp(
+        id: widget.id,
+        bookingId: widget.bookingId,
+        chatId: widget.chatId,
+      );
+    }
   }
 }
