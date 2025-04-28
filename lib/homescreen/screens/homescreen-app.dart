@@ -22,13 +22,15 @@ class HomeScreenApp extends StatefulWidget {
   State<HomeScreenApp> createState() => _HomeScreenAppState();
 }
 
-class _HomeScreenAppState extends State<HomeScreenApp> {
+class _HomeScreenAppState extends State<HomeScreenApp>
+    with AutomaticKeepAliveClientMixin {
   final HomeController controller = Get.put(HomeController());
-  int pageSize = 5;
+
+  int pageSize = 10;
 
   PagingController<int, SearchedUserModel> pagingController1 =
       PagingController(firstPageKey: 0);
-
+  final ScrollController _scrollController = ScrollController();
   Future<void> getPaginatedPhotographers(int pageKey) async {
     try {
       print(Get.find<AuthController>().isLoggedIn);
@@ -66,7 +68,11 @@ class _HomeScreenAppState extends State<HomeScreenApp> {
   }
 
   @override
+  bool get wantKeepAlive => true;
+
+  @override
   Widget build(BuildContext context) {
+    super.build(context);
     return Scaffold(
         backgroundColor: ColorConsts.kBackgroundColor,
         body: Container(
@@ -93,6 +99,8 @@ class _HomeScreenAppState extends State<HomeScreenApp> {
                                 color: Colors.white.withOpacity(0.2))),
                       ),
                       child: ListView.builder(
+                        key: PageStorageKey<String>('todolist'),
+                        controller: _scrollController,
                         scrollDirection: Axis.horizontal,
                         itemCount: controller.categories.length + 1,
                         itemBuilder: (context, index) {
