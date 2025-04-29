@@ -16,7 +16,7 @@ class ActionButtons {
   show(context, isWeb) {
     BookingDetailController bookingDetailController = Get.find();
     // USER
-    if (!AuthController().isVerifiedPhotographer) {
+    if (!bookingDetailController.isPhotographer()) {
       if (bookingDetailController.userActionStatuses
           .contains(bookingDetailController.bookingStatus)) {
         return Column(

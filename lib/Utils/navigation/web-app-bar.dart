@@ -79,18 +79,20 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                               .go('/${AppRoutes.notificationScreen}');
                         }, 2,
                             anyNew: Get.find<ChatControllerGetx>()
-                                        .newNotificationCount >
-                                    0
+                                            .newNotificationCount >
+                                        0 ||
+                                    Get.find<ChatControllerGetx>()
+                                            .haveNewNotificationsOnOtherSide >
+                                        0
                                 ? true
                                 : false),
                         actionButton('Inbox', () {
                           GoRouter.of(context).go('/${AppRoutes.inboxScreen}');
                         }, 3,
-                            anyNew: Get.find<ChatControllerGetx>()
-                                        .newMessagesCount >
-                                    0
-                                ? true
-                                : false),
+                            anyNew:
+                                Get.find<ChatControllerGetx>().hasUnreadMessages
+                                    ? true
+                                    : false),
                         Theme(
                           data: Theme.of(context).copyWith(
                             dividerTheme: const DividerThemeData(
@@ -232,10 +234,6 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                                 color: ColorConsts
                                                     .kBodyTextColor)),
                                   ),
-                                  if (Get.find<ChatControllerGetx>()
-                                          .haveNewNotificationsOnOtherSide >
-                                      0)
-                                    shoeRedDot()
                                 ]),
                               ),
                             ),

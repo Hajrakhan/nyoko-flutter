@@ -41,6 +41,11 @@ class BookingDetailController extends GetxController {
   Rx<TextEditingController> linkController = TextEditingController().obs;
   final formKey = GlobalKey<FormState>();
 
+  isPhotographer() {
+    return AuthController().getMyId() ==
+        selectedBooking!.value.photographer!.id;
+  }
+
   reset() {
     folderName = null;
     linkController.value.text = "";
@@ -197,18 +202,24 @@ class BookingDetailController extends GetxController {
     }
   }
 
-  String? get profilePicture => AuthController().isVerifiedPhotographer == false
-      ? selectedBooking!.value.photographer?.profilePhoto!
-      : selectedBooking!.value.user!.profilePhoto!;
+  String? get profilePicture {
+    if (AuthController().getMyId() == selectedBooking!.value.photographer!.id) {
+      return selectedBooking!.value.user?.profilePhoto;
+    } else {
+      return selectedBooking!.value.photographer!.profilePhoto!;
+    }
+  }
 
-  int? get userId => AuthController().isVerifiedPhotographer
-      ? selectedBooking!.value.user?.id!
-      : selectedBooking!.value.photographer?.id;
+  int? get userId =>
+      AuthController().getMyId() == selectedBooking!.value.photographer!.id
+          ? selectedBooking!.value.user?.id!
+          : selectedBooking!.value.photographer?.id;
 
   String? get pacakgeName => selectedBooking!.value.bookingItemId?.name;
   int? get bookingId => selectedBooking!.value.id!;
 
-  String? get name => AuthController().isVerifiedPhotographer
+  String? get name => AuthController().getMyId() ==
+          selectedBooking!.value.photographer!.id
       ? "${selectedBooking!.value.user!.firstName!} ${selectedBooking!.value.user!.lastName!}"
       : '${selectedBooking!.value.photographer!.firstName!} ${selectedBooking!.value.photographer!.lastName!}';
 
