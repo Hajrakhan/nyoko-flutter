@@ -314,12 +314,12 @@ class PackageDetailMobile extends StatelessWidget {
                   Get.delete<CreateBookingController>();
 
                   GoRouter.of(context).go(
-                    '$currentPath/${AppRoutes.createBooking}',
+                    '$currentPath/${AppRoutes.createBooking}/${encodeBookingId(snapshot1.data!.id.toString())}',
                   );
                 } else {
                   print(currentPath);
                   GoRouter.of(context).go(
-                    '$currentPath/${AppRoutes.createBooking}',
+                    '$currentPath/${AppRoutes.createBooking}/${encodeBookingId(snapshot1.data!.id.toString())}',
                   );
                 }
               },

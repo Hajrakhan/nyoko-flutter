@@ -18,14 +18,14 @@ class PackageDetailScreen extends StatelessWidget {
   int currentIndex = 0;
   @override
   Widget build(BuildContext context) {
-    if (kIsWeb) {
-      return PackageDetailWeb(
-        packageId: packageId,
-      );
-    } else {
-      return PackageDetailMobile(
-        packageId: packageId,
-      );
-    }
+    // if (kIsWeb) {
+    //   return PackageDetailWeb(
+    //     packageId: packageId,
+    //   );
+    // } else {
+    return PackageDetailMobile(
+      packageId: packageId,
+    );
+    // }
   }
 }

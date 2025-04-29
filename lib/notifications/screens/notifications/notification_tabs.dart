@@ -33,8 +33,8 @@ class NotificationTabs extends StatelessWidget {
 
   List<Widget> _buildTabs(context) {
     double width = MediaQuery.of(context).size.width;
-    double tabWidth = width * 0.25;
-    double tabWidth2 = width * 0.32;
+    double tabWidth = width * 0.28;
+    double tabWidth2 = width * 0.4;
 
     final authController = Get.find<AuthController>();
     final isVerified = authController.isVerifiedPhotographer;
@@ -53,7 +53,7 @@ class NotificationTabs extends StatelessWidget {
               notificationController.getPhotographerUnreadCount.toString(),
             )),
         Container(
-            padding: EdgeInsets.symmetric(horizontal: 18),
+            padding: EdgeInsets.symmetric(horizontal: 0),
             width: tabWidth,
             child: NotificationResuedWidgets().getTab(
               "Client",
@@ -62,7 +62,7 @@ class NotificationTabs extends StatelessWidget {
             )),
       ] else ...[
         Container(
-            padding: EdgeInsets.symmetric(horizontal: 18),
+            padding: EdgeInsets.symmetric(horizontal: 1),
             width: isDataVerified ? tabWidth : width * 0.42,
             child: NotificationResuedWidgets().getTab(
               isDataVerified ? "Client" : "Notifications",
@@ -71,7 +71,6 @@ class NotificationTabs extends StatelessWidget {
             )),
         if (isDataVerified)
           Container(
-              padding: EdgeInsets.symmetric(horizontal: 18),
               width: tabWidth2,
               child: NotificationResuedWidgets().getTab(
                 "Photographer",

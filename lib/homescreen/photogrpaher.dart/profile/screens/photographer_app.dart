@@ -446,11 +446,11 @@ class PhotographerScreenApp extends StatelessWidget {
                   }
 
                   GoRouter.of(context).go(
-                    '$currentPath/${AppRoutes.createBooking}',
+                    '$currentPath/${AppRoutes.createBooking}/${encodeBookingId(snapshot.id!.toString())}',
                   );
                 } else {
                   GoRouter.of(context).go(
-                    '$currentPath/${AppRoutes.createBooking}',
+                    '$currentPath/${AppRoutes.createBooking}/${encodeBookingId(snapshot.id!.toString())}',
                   );
                 }
               },

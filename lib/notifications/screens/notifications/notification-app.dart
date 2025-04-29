@@ -7,12 +7,10 @@ import 'package:nyoko/notifications/screens/notifications/notification_tabs.dart
 
 class NotificationAppScreen extends StatelessWidget {
   NotificationAppScreen({super.key});
-  final NotificationController notificationController =
-      Get.put(NotificationController());
+  final NotificationController notificationController = Get.find();
 
   @override
   Widget build(BuildContext context) {
-    notificationController.fetchAllNotifications();
     return Scaffold(
       body: Container(
         padding: const EdgeInsets.only(

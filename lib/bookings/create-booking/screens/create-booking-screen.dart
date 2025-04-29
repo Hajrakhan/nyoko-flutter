@@ -269,62 +269,62 @@ class _CreateBookingScreenState extends State<CreateBookingScreen> {
             controller: yourScrollController,
             child: GestureDetector(
               onTap: (() => FocusScope.of(context).unfocus()),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  photographerController.loading.value == true
-                      ? profileLoader()
-                      : CreateReusedWidget.header(
-                          isWeb: false,
-                          profilePhoto: photographerController
-                              .photographerProfile.value.profilePhoto,
-                          name:
-                              '${photographerController.photographerProfile.value.firstName ?? ''} ${photographerController.photographerProfile.value.lastName ?? ''}'),
-                  CreateReusedWidget.divider(),
-                  CreateReusedWidget.ratingAndPrice(
-                      price: photographerController
-                          .photographerProfile.value.minPrice!,
-                      totalRating: photographerController
-                          .photographerProfile.value.totalRating!,
-                      totalReview: photographerController
-                          .photographerProfile.value.totalReviews!),
-                  CreateReusedWidget.errorSuccess(),
-                  CreateReusedWidget.dateTimePackageForm(context,
-                      photographerController.photographerProfile.value),
-                  CreateReusedWidget.locationWidget(
-                    context,
-                    () => onLocationTapApp(
-                      context,
+              child: photographerController.loading.value == true
+                  ? profileLoader()
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CreateReusedWidget.header(
+                            isWeb: false,
+                            profilePhoto: photographerController
+                                .photographerProfile.value.profilePhoto,
+                            name:
+                                '${photographerController.photographerProfile.value.firstName ?? ''} ${photographerController.photographerProfile.value.lastName ?? ''}'),
+                        CreateReusedWidget.divider(),
+                        CreateReusedWidget.ratingAndPrice(
+                            price: photographerController
+                                .photographerProfile.value.minPrice!,
+                            totalRating: photographerController
+                                .photographerProfile.value.totalRating!,
+                            totalReview: photographerController
+                                .photographerProfile.value.totalReviews!),
+                        CreateReusedWidget.errorSuccess(),
+                        CreateReusedWidget.dateTimePackageForm(context,
+                            photographerController.photographerProfile.value),
+                        CreateReusedWidget.locationWidget(
+                          context,
+                          () => onLocationTapApp(
+                            context,
+                          ),
+                        ),
+                        CreateReusedWidget.bookingDescriptionWidget(
+                          context,
+                        ),
+                        CreateReusedWidget.paymentMethod(),
+                        Container(
+                            width: MediaQuery.of(context).size.width,
+                            margin: const EdgeInsets.symmetric(
+                              horizontal: 20,
+                            ),
+                            child: buttonCustom(
+                                color: ColorConsts.kHeadingsAndLogosColor,
+                                title: 'Request a Booking',
+                                onPressed: () {
+                                  yourScrollController.animateTo(
+                                    0.0,
+                                    duration: const Duration(seconds: 1),
+                                    curve: Curves.easeInOut,
+                                  );
+                                  createBookingController.createPhotoshoot(
+                                      context, false);
+                                },
+                                context: context)),
+                        CreateReusedWidget.divider(),
+                        CreateReusedWidget.PriceWidget(),
+                        const SizedBox(height: 40),
+                        AlignmentConstants().bottomPaddingConst(context)
+                      ],
                     ),
-                  ),
-                  CreateReusedWidget.bookingDescriptionWidget(
-                    context,
-                  ),
-                  CreateReusedWidget.paymentMethod(),
-                  Container(
-                      width: MediaQuery.of(context).size.width,
-                      margin: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                      ),
-                      child: buttonCustom(
-                          color: ColorConsts.kHeadingsAndLogosColor,
-                          title: 'Request a Booking',
-                          onPressed: () {
-                            yourScrollController.animateTo(
-                              0.0,
-                              duration: const Duration(seconds: 1),
-                              curve: Curves.easeInOut,
-                            );
-                            createBookingController.createPhotoshoot(
-                                context, false);
-                          },
-                          context: context)),
-                  CreateReusedWidget.divider(),
-                  CreateReusedWidget.PriceWidget(),
-                  const SizedBox(height: 40),
-                  AlignmentConstants().bottomPaddingConst(context)
-                ],
-              ),
             ),
           ),
         ));

@@ -129,7 +129,7 @@ class AppRouteList {
               js.WebFunctions().openUrl(
                   "/home/photographer-profile/${state.pathParameters["photographerId"]}");
             }
-            print("nonnonononoo");
+            print("12212");
 
             return null;
           },
@@ -168,23 +168,23 @@ class AppRouteList {
           ]);
   createabooking(_shellNavigatorKey) {
     return GoRoute(
-        path: AppRoutes.createBooking,
+        path: '${AppRoutes.createBooking}/:photographerid',
         parentNavigatorKey: _shellNavigatorKey,
         redirect: (context, state) {
           bool? isLoggedIn = Get.find<AuthController>().isLoggedIn.value;
           int id = int.parse(
-              decodeBookingId(state.pathParameters['photographerId']!));
+              decodeBookingId(state.pathParameters['photographerid']!));
           if (isLoggedIn == true) {
             if (AuthController().isMe(id)) {
-              return "/home/${AppRoutes.photographerProfileScreen}/${state.pathParameters["photographerId"]}";
+              return "/home/${AppRoutes.photographerProfileScreen}/${state.pathParameters["photographerid"]}";
             } else {
               return null;
             }
           } else {
             var targetRoute = state.fullPath!.replaceAll(
-                ":photographerId", state.pathParameters["photographerId"]!);
+                ":photographerid", state.pathParameters["photographerid"]!);
             Get.find<AuthController>().Uid = int.parse(
-                decodeBookingId(state.pathParameters["photographerId"]!));
+                decodeBookingId(state.pathParameters["photographerid"]!));
             if (state.pathParameters["packageDetailId"] != null) {
               targetRoute = targetRoute!.replaceAll(
                   ":packageDetailId", state.pathParameters["packageDetailId"]!);
@@ -196,7 +196,7 @@ class AppRouteList {
         },
         builder: (context, state) {
           int id = int.parse(
-              decodeBookingId(state.pathParameters['photographerId']!));
+              decodeBookingId(state.pathParameters['photographerid']!));
           int? packageDetailId;
           if (state.pathParameters['packageDetailId'] != null) {
             packageDetailId = int.parse(
@@ -417,11 +417,6 @@ class AppRouteList {
             return null;
           },
           builder: (_, __) {
-            PackageModel? packageModel;
-            if (__.extra != null) {
-              packageModel = __.extra as PackageModel;
-            }
-
             int id = int.parse(
                 decodeBookingId(__.pathParameters['packageDetailId']!));
 
