@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -17,6 +18,8 @@ import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/settings/profile/screens/profile-screen.dart';
 
+import 'package:nyoko/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -63,8 +66,14 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
                         String userId = encodeBookingId(dashboardController
                             .dashbaordData.value!.user!.id
                             .toString());
-                        GoRouter.of(context).go(
-                            '$currentPath/${AppRoutes.photographerProfileScreen}/$userId');
+                        if (kIsWeb) {
+                          BookingDetailWidgets().openPhotogrpapherProfile(
+                              dashboardController.dashbaordData.value!.user!.id
+                                  .toString());
+                        } else {
+                          GoRouter.of(context).go(
+                              '$currentPath/${AppRoutes.photographerProfileScreen}/$userId');
+                        }
                       },
                       child: SvgPicture.asset(
                         'assets/icons/visiblity.svg',

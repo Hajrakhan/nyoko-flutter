@@ -32,6 +32,9 @@ import 'package:nyoko/settings/widgets/buttons.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import '../../../settings/profile/widgets/inpurfeild.dart';
 
+import 'package:nyoko/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
+
 class BookingDetailWidgets {
   static Widget errorCard() {
     BookingDetailController bookingDetailController = Get.find();
@@ -84,20 +87,10 @@ class BookingDetailWidgets {
     );
   }
 
-  openPhotogrpapherProfile(context) {
-    BookingDetailController bookingDetailController = Get.find();
-
-    String bookingId =
-        encodeBookingId(bookingDetailController.bookingId.toString());
-    final currentPath = GoRouter.of(context)
-        .routerDelegate
-        .currentConfiguration
-        .fullPath
-        .replaceFirst(':id', bookingId);
-
-    GoRouter.of(context).go(
-        '${currentPath}/${AppRoutes.photographerProfileScreen}/${encodeBookingId(bookingDetailController.userId!.toString())}',
-        extra: {"fromChat": false});
+  openPhotogrpapherProfile(String userId) {
+    js.WebFunctions().open(
+      '${AppRoutes.photographerProfileScreen}/${encodeBookingId(userId)}',
+    );
   }
 
   Widget bookingDetailHeader(context) {

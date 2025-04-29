@@ -114,6 +114,8 @@ class _PortfolioElementState extends State<PortfolioElement> {
                                       int.parse(widget.id), context)
                                   .then((value) => {
                                         setState(() {
+                                          portfolioController.portfolio
+                                              .refresh();
                                           is_loading = false;
                                           is_selected = false;
                                         }),

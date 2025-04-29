@@ -127,7 +127,7 @@ class AppRouteList {
             if (kIsWeb && photographerProfileRegExp.hasMatch(path)) {
               print("here i am once again");
               js.WebFunctions().openUrl(
-                  "/home/photographer-profile/${state.pathParameters["photographerId"]}");
+                  "/photographer-profile/${state.pathParameters["photographerId"]}");
             }
             print("12212");
 

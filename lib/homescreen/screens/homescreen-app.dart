@@ -81,6 +81,8 @@ class _HomeScreenAppState extends State<HomeScreenApp>
               right: AlignmentConstants.horizontalPadding,
               top: AlignmentConstants.topPadding),
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
                 padding: const EdgeInsets.only(bottom: 20),

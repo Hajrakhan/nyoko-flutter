@@ -139,7 +139,9 @@ class BookingDetailWeb extends StatelessWidget {
                                       : InkWell(
                                           onTap: () => BookingDetailWidgets()
                                               .openPhotogrpapherProfile(
-                                                  context),
+                                                  bookingDetailController
+                                                      .userId!
+                                                      .toString()),
                                           child: Container(
                                             height: 130,
                                             width: 130,

@@ -66,93 +66,88 @@ class RequestCardWeb extends StatelessWidget {
         position: badges.BadgePosition.topEnd(top: 28, end: 15),
         badgeContent: statusWidget(status),
         child: Container(
-          width: double.infinity,
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             color: ColorConsts.kCardsColor,
             borderRadius:
                 BorderRadius.circular(AlignmentConstants.borderRadius),
           ),
-          child: Container(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    image(context),
-                    const SizedBox(
-                      width: 10,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  image(context),
+                  const SizedBox(
+                    width: 10,
+                  ),
+                  nameAndLocation(name, context)
+                ],
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              bookingMessage(),
+              const SizedBox(
+                height: 10,
+              ),
+              dateAndTime(),
+              const SizedBox(
+                height: 20,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  TextButton(
+                    style: TextButton.styleFrom(
+                      backgroundColor: ColorConsts.kSecondaryButtonColor,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(
+                              AlignmentConstants.borderRadius)),
                     ),
-                    nameAndLocation(name, context)
-                  ],
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                bookingMessage(),
-                const SizedBox(
-                  height: 10,
-                ),
-                dateAndTime(),
-                const SizedBox(
-                  height: 20,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    TextButton(
-                      style: TextButton.styleFrom(
-                        backgroundColor: ColorConsts.kSecondaryButtonColor,
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                                AlignmentConstants.borderRadius)),
-                      ),
-                      onPressed: () {
-                        String encryptedBookingId =
-                            encodeBookingId(booking!.id.toString());
-                        String currentPath = GoRouter.of(context)
-                            .routerDelegate
-                            .currentConfiguration
-                            .fullPath
-                            .replaceFirst(':id', encryptedBookingId);
+                    onPressed: () {
+                      String encryptedBookingId =
+                          encodeBookingId(booking!.id.toString());
+                      String currentPath = GoRouter.of(context)
+                          .routerDelegate
+                          .currentConfiguration
+                          .fullPath
+                          .replaceFirst(':id', encryptedBookingId);
 
-                        if (isHistory) {
-                          GoRouter.of(context).go(
-                            '$currentPath/${AppRoutes.photoshootDetailHistoryScreen}/$encryptedBookingId',
-                          );
-                        } else {
-                          if (currentPath == '/') {
-                            currentPath = '/${AppRoutes.dashbaordScreen}';
-                          }
-                          GoRouter.of(context).go(
-                            '$currentPath/${AppRoutes.photoshootDetailScreen}/$encryptedBookingId',
-                          );
+                      if (isHistory) {
+                        GoRouter.of(context).go(
+                          '$currentPath/${AppRoutes.photoshootDetailHistoryScreen}/$encryptedBookingId',
+                        );
+                      } else {
+                        if (currentPath == '/') {
+                          currentPath = '/${AppRoutes.dashbaordScreen}';
                         }
-                      },
-                      child: Padding(
-                          padding: EdgeInsets.symmetric(
-                              horizontal:
-                                  MediaQuery.of(context).size.width * 0.03,
-                              vertical:
-                                  MediaQuery.of(context).size.height * 0.0176),
-                          child: Text('View Details',
-                              style: AppStyles.smallBodySemiBold(
-                                ColorConsts.kBackgroundColor,
-                              ))),
+                        GoRouter.of(context).go(
+                          '$currentPath/${AppRoutes.photoshootDetailScreen}/$encryptedBookingId',
+                        );
+                      }
+                    },
+                    child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 8),
+                        child: Text('View Details',
+                            style: AppStyles.smallBodySemiBold(
+                              ColorConsts.kBackgroundColor,
+                            ))),
+                  ),
+                  Text(
+                    CommonFunctions.formatPrice(price),
+                    style: AppStyles.smallBodySemiBold(
+                      ColorConsts.kBodyTextColor,
                     ),
-                    Text(
-                      CommonFunctions.formatPrice(price),
-                      style: AppStyles.smallBodySemiBold(
-                        ColorConsts.kBodyTextColor,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
+                  ),
+                ],
+              ),
+            ],
           ),
         ),
       ),
@@ -188,10 +183,9 @@ class RequestCardWeb extends StatelessWidget {
       );
 
   Widget bookingMessage() => SizedBox(
-        height: 20,
         width: double.infinity,
         child: Text(message,
-            maxLines: 1,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style:
                 WebStyles.h8(ColorConsts.kBodyTextColor, letterspacing: 0.5)),
@@ -234,22 +228,15 @@ class RequestCardWeb extends StatelessWidget {
               const SizedBox(
                 width: 4,
               ),
-              SizedBox(
-                height: 40,
-                width: MediaQuery.of(context).size.width * 0.11,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                        location == "null" || location == null
-                            ? 'No Location'
-                            : location,
-                        overflow: TextOverflow.ellipsis,
-                        maxLines: 2,
-                        style:
-                            WebStyles.h10(color: ColorConsts.kBodyTextColor)),
-                  ],
-                ),
+              Container(
+                width: MediaQuery.of(context).size.width * 0.15,
+                child: Text(
+                    location == "null" || location == null
+                        ? 'No Location'
+                        : location,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                    style: WebStyles.h10(color: ColorConsts.kBodyTextColor)),
               ),
             ],
           )
@@ -259,14 +246,25 @@ class RequestCardWeb extends StatelessWidget {
   }
 
   Widget image(context) => avatar == null || avatar == ""
-      ? defaultUserIcon()
+      ? Container(
+          width: 64,
+          height: 64,
+          decoration: BoxDecoration(
+            color: ColorConsts.kCardsColor,
+            shape: BoxShape.circle,
+          ),
+          child: Icon(
+            Icons.person,
+            color: ColorConsts.kHeadingsAndLogosColor.withOpacity(0.5),
+          ),
+        )
       : ClipRRect(
           borderRadius: BorderRadius.circular(50.0),
           child: CachedNetworkImage(
             imageUrl: avatar!,
             fit: BoxFit.cover,
-            width: MediaQuery.of(context).size.width * 0.045,
-            height: MediaQuery.of(context).size.width * 0.045,
+            width: 64,
+            height: 64,
             placeholder: (context, url) => Center(
               child: Shimmer.fromColors(
                 baseColor: Colors.grey,
