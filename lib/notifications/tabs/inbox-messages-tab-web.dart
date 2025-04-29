@@ -180,7 +180,8 @@ class _InboxMessageTabState extends State<InboxMessageTabWeb> {
               return SizedBox();
             } else {
               final isVerifiedPhotographer =
-                  AuthController().isVerifiedPhotographer;
+                  widget.role == 'photographer' ? true : false;
+
               final id = isVerifiedPhotographer
                   ? selectedItem.userId!.id
                   : selectedItem.photographerId!.id;

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/navigation/web-app-bar.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
@@ -20,6 +21,8 @@ import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 class FeedBackScreen extends StatelessWidget {
   ProfileController profileController = Get.put(ProfileController());
   SettingController settingController = Get.put(SettingController());
+  final yourScrollController = ScrollController();
+
   FeedBackScreen({super.key});
   Widget build(BuildContext context) {
     profileController.getProfile();
@@ -162,7 +165,9 @@ class FeedBackScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              AlignmentConstants().bottomPaddingConst(context)
+              SizedBox(
+                height: 50,
+              )
             ],
           ),
         ));
@@ -170,24 +175,33 @@ class FeedBackScreen extends StatelessWidget {
 
   Widget web(context) {
     return Scaffold(
-      appBar: MyAppBar(),
-      body: Center(
-        child: Container(
-            width: AlignmentConstants.formWidth,
-            child: SingleChildScrollView(
-                child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                WebReusedWidgets.headingWidget(
-                  "Share Feedback",
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                getForm(context, true),
-              ],
-            ))),
-      ),
-    );
+        appBar: MyAppBar(),
+        body: Center(
+          child: RawScrollbar(
+              thumbColor: ColorConsts.kCardsColor,
+              radius: const Radius.circular(20),
+              controller: yourScrollController,
+              thumbVisibility: true,
+              thickness: 10,
+              trackVisibility: true,
+              child: SingleChildScrollView(
+                controller: yourScrollController,
+                child: Container(
+                    padding: EdgeInsets.symmetric(
+                        horizontal: MediaQuery.of(context).size.width * 0.3),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        WebReusedWidgets.headingWidget(
+                          "Share Feedback",
+                        ),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        getForm(context, true),
+                      ],
+                    )),
+              )),
+        ));
   }
 }

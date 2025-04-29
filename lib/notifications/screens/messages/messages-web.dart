@@ -6,21 +6,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/env_file.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/functions/autocompletetextfieldplaces.dart';
-import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
-import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/navigation/web-app-bar.dart';
 import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
@@ -188,53 +184,38 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
           Container(
             padding: const EdgeInsets.all(10),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    widget.avatar != null && widget.avatar != ''
-                        ? ClipOval(
-                            child: imageLoader(
-                              widget.avatar!,
-                              height: MediaQuery.of(context).size.width * 0.037,
-                              width: MediaQuery.of(context).size.width * 0.037,
-                              fit: BoxFit.cover,
-                              borderRadius: [12, 12, 12, 12],
-                            ),
-                          )
-                        : defaultUserIcon(size: 25),
-                    const SizedBox(
-                      width: 15,
-                    ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('${widget.name}'.capitalize!,
-                            style: WebStyles.h8Bold(
-                                ColorConsts.kHeadingsAndLogosColor)),
-                        Text(
-                          messagingController.connectionStatus.value,
-                          style: const TextStyle(
-                            fontSize: 12,
+                widget.avatar != null && widget.avatar != ''
+                    ? InkWell(
+                        onTap: () {},
+                        child: ClipOval(
+                          child: imageLoader(
+                            widget.avatar!,
+                            height: MediaQuery.of(context).size.width * 0.037,
+                            width: MediaQuery.of(context).size.width * 0.037,
+                            fit: BoxFit.cover,
+                            borderRadius: [12, 12, 12, 12],
                           ),
-                        ),
-                      ],
+                        ))
+                    : defaultUserIcon(size: 25),
+                const SizedBox(
+                  width: 15,
+                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('${widget.name}'.capitalize!,
+                        style: WebStyles.h8Bold(
+                            ColorConsts.kHeadingsAndLogosColor)),
+                    Text(
+                      messagingController.connectionStatus.value,
+                      style: const TextStyle(
+                        fontSize: 12,
+                      ),
                     ),
                   ],
                 ),
-                Container(
-                  width: MediaQuery.of(context).size.width * 0.1,
-                  height: MediaQuery.of(context).size.height * 0.06,
-                  child: WebbuttonCustom(
-                      title: "View Profile",
-                      onPressed: () {
-                        GoRouter.of(context).go(
-                            '/${AppRoutes.homeScreen}/photographer-profile/${encodeBookingId(widget.id.toString())}',
-                            extra: {"fromChat": true});
-                      },
-                      context: context),
-                )
               ],
             ),
           ),
@@ -243,62 +224,66 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
             thickness: 1,
             height: 0,
           ),
-          GestureDetector(
-            onTap: () {
-              setState(() {
-                bottomsheets = false;
-              });
-            },
-            child: Container(
-              width: !widget.inInbox!
-                  ? double.infinity
-                  : MediaQuery.of(context).size.width * 0.53,
-              height: MediaQuery.of(context).size.height * 0.7,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: RawScrollbar(
-                        thumbColor: ColorConsts.kCardsColor,
-                        radius: const Radius.circular(20),
-                        thumbVisibility: true,
-                        controller: yourScrollController,
-                        thickness: 10,
-                        trackVisibility: true,
-                        child: Padding(
-                          padding: const EdgeInsets.only(right: 15),
-                          child: showMessages(
-                              widget.chatId,
-                              messagingController,
-                              widget.name ?? '',
-                              true,
-                              yourScrollController),
-                        )),
-                  ),
-                  Container(
-                    decoration: const BoxDecoration(
-                      color: ColorConsts.kCardsColor,
+          Expanded(
+            child: GestureDetector(
+              onTap: () {
+                setState(() {
+                  bottomsheets = false;
+                });
+              },
+              child: Container(
+                width: !widget.inInbox!
+                    ? double.infinity
+                    : MediaQuery.of(context).size.width * 0.53,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: RawScrollbar(
+                          thumbColor: ColorConsts.kCardsColor,
+                          radius: const Radius.circular(20),
+                          thumbVisibility: true,
+                          controller: yourScrollController,
+                          thickness: 10,
+                          trackVisibility: true,
+                          child: Padding(
+                            padding: const EdgeInsets.only(right: 15),
+                            child: showMessages(
+                                widget.chatId,
+                                messagingController,
+                                widget.name ?? '',
+                                true,
+                                yourScrollController),
+                          )),
                     ),
-                    child: Row(
-                      children: [
-                        SizedBox(
-                          width: MediaQuery.of(context).size.width * 0.04,
-                          child: InkWell(
-                              child: const Icon(Icons.add, color: Colors.white),
-                              onTap: () => {
-                                    FocusScope.of(context).unfocus(),
-                                    setState(() {
-                                      bottomsheets = true;
-                                    })
-                                  }),
-                        ),
-                        textField(),
-                        sendButton("text")
-                      ],
+                    Container(
+                      decoration: const BoxDecoration(
+                        color: ColorConsts.kCardsColor,
+                      ),
+                      child: Row(
+                        children: [
+                          SizedBox(
+                            width: MediaQuery.of(context).size.width * 0.04,
+                            child: InkWell(
+                                child:
+                                    const Icon(Icons.add, color: Colors.white),
+                                onTap: () => {
+                                      FocusScope.of(context).unfocus(),
+                                      setState(() {
+                                        bottomsheets = true;
+                                      })
+                                    }),
+                          ),
+                          Expanded(
+                            child: textField(),
+                          ),
+                          sendButton("text")
+                        ],
+                      ),
                     ),
-                  ),
-                  if (bottomsheets == true) showBottombar()
-                ],
+                    if (bottomsheets == true) showBottombar()
+                  ],
+                ),
               ),
             ),
           ),
@@ -315,7 +300,6 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
       onKeyEvent: (event) async {
         if (event is KeyDownEvent &&
             event.logicalKey == LogicalKeyboardKey.enter) {
-          // Prevent the cursor from moving to the next line
           if (_messageController.text.isNotEmpty) {
             final message = MessageModel(
               message: _messageController.text,
@@ -337,18 +321,15 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 5),
         height: 35,
-        width: widget.inInbox!
-            ? MediaQuery.of(context).size.width * 0.44
-            : MediaQuery.of(context).size.width * 0.73,
         child: TextFormField(
           textCapitalization: TextCapitalization.sentences,
           controller: _messageController,
           readOnly: isLoading,
           autofocus: true,
-          maxLines: 1, // Prevent multi-line input
+          maxLines: 1,
           maxLength: 1000,
           focusNode: _focusNode,
-          textInputAction: TextInputAction.send, // Change enter behavior
+          textInputAction: TextInputAction.send,
           onFieldSubmitted: (value) async {
             if (_messageController.text.isNotEmpty) {
               final message = MessageModel(

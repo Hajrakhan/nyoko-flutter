@@ -31,6 +31,13 @@ class ChatControllerGetx extends GetxController {
     }
   }
 
+  bool get hasUnreadMessages {
+    int? m1 = unreadNotifications.value.photographerUnreadChats ?? 0;
+
+    int? m2 = unreadNotifications.value.userUnreadChats ?? 0;
+    return m1 > 0 || m2 > 0;
+  }
+
   int get newMessagesCountPhotographer {
     return unreadNotifications.value.photographerUnreadChats ?? 0;
   }

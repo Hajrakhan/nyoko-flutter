@@ -72,11 +72,14 @@ class NotificationController extends GetxController {
     }
   }
 
-  int get getPhotographerUnreadCount => chatControllerGetx
-      .unreadNotifications.value.photographerUnreadNotifications!;
+  int? get getPhotographerUnreadCount =>
+      chatControllerGetx
+          .unreadNotifications.value?.photographerUnreadNotifications ??
+      0;
 
-  get getUserUnreadCount =>
-      chatControllerGetx.unreadNotifications.value.userUnreadNotifications;
+  int? get getUserUnreadCount =>
+      chatControllerGetx.unreadNotifications.value?.userUnreadNotifications ??
+      0;
 
   List<NotificationModel> get todayNotifications {
     final now = DateTime.now();
@@ -195,13 +198,6 @@ class NotificationController extends GetxController {
       Notifications().markNotificationAsRead(notification.id);
     }
 
-    if (notification.type == NotificationTypes.approvalRequestApproved ||
-        notification.type == NotificationTypes.completeYourProfile) {
-      //refresh users
-      LocalStorage storage = LocalStorage('nyoko');
-      storage.deleteItem('data_verified');
-      storage.setItem('data_verified', true);
-    }
     print(notification.url);
 
     String url = notification.url!.replaceFirst('https://nyoko.com', "");

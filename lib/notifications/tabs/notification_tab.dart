@@ -12,6 +12,7 @@ import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/notifications/widgets/nothing-found.dart';
 import 'package:nyoko/notifications/widgets/notification_loading.dart';
 import 'package:nyoko/settings/setting-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class NotificationTab extends StatelessWidget {
@@ -135,6 +136,7 @@ class NotificationTab extends StatelessWidget {
             children: notifications.map((notification) {
               return notificationTile(notification, context, () {
                 if (notification.type == 'approval_request_approved') {
+                  AuthController().setDataVerified();
                   settingController.switchProfile(context, true);
                 } else {
                   notificationController.onTapNotification(
@@ -185,14 +187,17 @@ class NotificationTab extends StatelessWidget {
                           if (notificationController
                                   .notifications[index].type ==
                               'approval_request_approved') {
+                            AuthController().setDataVerified();
+
                             settingController.switchProfile(context, true);
+                          } else {
+                            notificationController.onTapNotification(
+                                notificationController.notifications[index],
+                                context);
+                            notificationController.notifications[index].read =
+                                true;
+                            notificationController.notificationsList.refresh();
                           }
-                          notificationController.onTapNotification(
-                              notificationController.notifications[index],
-                              context);
-                          notificationController.notifications[index].read =
-                              true;
-                          notificationController.notificationsList.refresh();
                         }, false);
                       },
                     ),

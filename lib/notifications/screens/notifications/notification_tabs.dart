@@ -42,43 +42,40 @@ class NotificationTabs extends StatelessWidget {
 
     return [
       if (isVerified) ...[
-        Container(
-            padding: EdgeInsets.symmetric(horizontal: 18),
+        Obx(() => Container(
             width: tabWidth2,
             child: NotificationResuedWidgets().getTab(
               "Photographer",
-              notificationController.getPhotographerUnreadCount > 0
+              notificationController.getPhotographerUnreadCount! > 0
                   ? true
                   : false,
               notificationController.getPhotographerUnreadCount.toString(),
-            )),
-        Container(
-            padding: EdgeInsets.symmetric(horizontal: 0),
+            ))),
+        Obx(() => Container(
             width: tabWidth,
             child: NotificationResuedWidgets().getTab(
               "Client",
-              notificationController.getUserUnreadCount > 0 ? true : false,
+              notificationController.getUserUnreadCount! > 0 ? true : false,
               notificationController.getUserUnreadCount.toString(),
-            )),
+            ))),
       ] else ...[
-        Container(
-            padding: EdgeInsets.symmetric(horizontal: 1),
+        Obx(() => Container(
             width: isDataVerified ? tabWidth : width * 0.42,
             child: NotificationResuedWidgets().getTab(
               isDataVerified ? "Client" : "Notifications",
-              notificationController.getUserUnreadCount > 0 ? true : false,
+              notificationController.getUserUnreadCount! > 0 ? true : false,
               notificationController.getUserUnreadCount.toString(),
-            )),
+            ))),
         if (isDataVerified)
-          Container(
+          Obx(() => Container(
               width: tabWidth2,
               child: NotificationResuedWidgets().getTab(
                 "Photographer",
-                notificationController.getPhotographerUnreadCount > 0
+                notificationController.getPhotographerUnreadCount! > 0
                     ? true
                     : false,
                 notificationController.getPhotographerUnreadCount.toString(),
-              )),
+              ))),
       ],
       SizedBox(
         width: tabWidth2,

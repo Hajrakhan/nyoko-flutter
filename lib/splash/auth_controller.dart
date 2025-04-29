@@ -31,6 +31,12 @@ class AuthController extends GetxController {
     super.onInit();
   }
 
+  setDataVerified() {
+    LocalStorage storage = LocalStorage('nyoko');
+    storage.deleteItem('data_verified');
+    storage.setItem('data_verified', true);
+  }
+
   Future<bool> tryAutoLogin() async {
     int status = await Auth.verifyToken();
 

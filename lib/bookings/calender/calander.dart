@@ -23,7 +23,7 @@ class CalenderScreen extends StatefulWidget {
 }
 
 class _CalenderScreenState extends State<CalenderScreen> {
-  PhotoshootController photoshootController = Get.put(PhotoshootController());
+  PhotoshootController photoshootController = Get.find();
 
   DateTime? start = DateTime.now();
   DateTime? end = DateTime.now();
@@ -36,8 +36,6 @@ class _CalenderScreenState extends State<CalenderScreen> {
 
   @override
   void initState() {
-    photoshootController.getBookingsBe();
-
     setState(() {
       _date = DateTime.now();
       _rangeStart = DateTime.now();

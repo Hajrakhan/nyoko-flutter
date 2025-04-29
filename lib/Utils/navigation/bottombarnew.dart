@@ -169,19 +169,22 @@ class LayoutScaffold1 extends StatelessWidget {
             AppIcons.chatIcon2,
             "Inbox",
             2,
-            anyNew: chatController.newMessagesCount > 0 ? true : false),
+            anyNew: chatController.hasUnreadMessages),
         customNavBarItem(
             initialLocation: '/${AppRoutes.notificationScreen}',
             AppIcons.notificationsIcon,
             "Alerts",
             3,
-            anyNew: chatController.newNotificationCount > 0 ? true : false),
+            anyNew: chatController.newNotificationCount > 0 ||
+                    chatController.haveNewNotificationsOnOtherSide > 0
+                ? true
+                : false),
         customNavBarItem(
             initialLocation: '/${AppRoutes.settinScreen}',
             AppIcons.profileIconpng,
             "Profile",
             4,
-            anyNew: chatController.haveNewNotificationsOnOtherSide > 0),
+            anyNew: false),
       ];
     } else {
       return [

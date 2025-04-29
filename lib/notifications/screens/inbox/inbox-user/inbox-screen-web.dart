@@ -45,6 +45,9 @@ class _InboxScreenWebState extends State<InboxScreenWeb> {
               },
               tabs: _buildTabs(context),
               tabBarProperties: TabBarPropertiesGet.app(isScrollable: false),
+              tabBarViewProperties: const TabBarViewProperties(
+                physics: NeverScrollableScrollPhysics(),
+              ),
               views: _buildViews(),
             )));
   }
