@@ -189,7 +189,10 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
               children: [
                 widget.avatar != null && widget.avatar != ''
                     ? InkWell(
-                        onTap: () {},
+                        onTap: () {
+                          BookingDetailWidgets()
+                              .openPhotogrpapherProfile(widget.id.toString());
+                        },
                         child: ClipOval(
                           child: imageLoader(
                             widget.avatar!,
@@ -206,9 +209,14 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('${widget.name}'.capitalize!,
-                        style: WebStyles.h8Bold(
-                            ColorConsts.kHeadingsAndLogosColor)),
+                    InkWell(
+                        onTap: () {
+                          BookingDetailWidgets()
+                              .openPhotogrpapherProfile(widget.id.toString());
+                        },
+                        child: Text('${widget.name}'.capitalize!,
+                            style: WebStyles.h8Bold(
+                                ColorConsts.kHeadingsAndLogosColor))),
                     Text(
                       messagingController.connectionStatus.value,
                       style: const TextStyle(
