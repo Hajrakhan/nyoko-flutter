@@ -44,11 +44,7 @@ class _SplashScreenState extends State<SplashScreen> {
         if (AuthController().isVerifiedPhotographer) {
           GoRouter.of(context).go('/${AppRoutes.dashbaordScreen}');
         } else {
-          if (AuthController().isAdmin == true) {
-            GoRouter.of(context).go('/${AppRoutes.adminHome}');
-          } else {
-            GoRouter.of(context).go('/${AppRoutes.homeScreen}');
-          }
+          GoRouter.of(context).go('/${AppRoutes.homeScreen}');
         }
       } else {
         GoRouter.of(context).go('/${AppRoutes.homeScreen}');

@@ -22,12 +22,7 @@ class PackagePortfolio extends StatelessWidget {
   Widget build(BuildContext context) {
     final yourScrollController = ScrollController();
     return Scaffold(
-        appBar: Get.find<AuthController>().isAdmin == true
-            ? AdminMyAppBar(
-                isWeb: true,
-                title: "",
-              )
-            : MyAppBar() as PreferredSizeWidget,
+        appBar: MyAppBar() as PreferredSizeWidget,
         body: RawScrollbar(
             thumbColor: ColorConsts.kCardsColor,
             radius: const Radius.circular(20),

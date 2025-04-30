@@ -89,7 +89,7 @@ class BookingDetailWidgets {
 
   openPhotogrpapherProfile(String userId) {
     js.WebFunctions().open(
-      '${AppRoutes.photographerProfileScreen}/${encodeBookingId(userId)}',
+      '/home/${AppRoutes.photographerProfileScreen}/${encodeBookingId(userId)}',
     );
   }
 
