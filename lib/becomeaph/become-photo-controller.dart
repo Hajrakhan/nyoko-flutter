@@ -17,7 +17,7 @@ import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 
 class BecomePhotographerController extends GetxController {
-  ProfileController profileController = Get.find();
+  ProfileController profileController = Get.put(ProfileController());
   PackagesController packagesController = Get.put(PackagesController());
   RxString nationalId = "".obs;
   RxInt currentIndex = 0.obs;

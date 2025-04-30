@@ -42,6 +42,14 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
 
   @override
   void initState() {
+    dashboardController.isLoading.value = true;
+
+    Profile.getDashboardData().then((vlue) {
+      dashboardController.dashbaordData.value = vlue;
+      dashboardController.isLoading.value = false;
+      isSwitched = dashboardController.dashbaordData.value!.user!.published!;
+    });
+
     isSwitched = dashboardController.dashbaordData.value!.user!.published!;
 
     super.initState();

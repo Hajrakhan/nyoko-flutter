@@ -84,16 +84,17 @@ class SettingController extends GetxController {
               });
           if (isWeb) {
             args.onPressed = () {
-              Navigator.of(context, rootNavigator: true)
-                  .pop(); // This targets the root Navigator.
+              Navigator.of(
+                context,
+              ).pop(); // This targets the root Navigator.
 
               isSelected.value = 0;
               clearFeilds();
 
               if (AuthController().isVerifiedPhotographer) {
-                GoRouter.of(context).go('/${AppRoutes.dashbaordScreen}');
+                GoRouter.of(context).replace('/${AppRoutes.dashbaordScreen}');
               } else {
-                GoRouter.of(context).go('/${AppRoutes.homeScreen}');
+                GoRouter.of(context).replace('/${AppRoutes.homeScreen}');
               }
             };
             args.button = "Go back to Homepage";
@@ -160,8 +161,9 @@ class SettingController extends GetxController {
                       if (isWeb)
                         {
                           args.onPressed = () {
-                            Navigator.of(context, rootNavigator: true)
-                                .pop(); // This targets the root Navigator.
+                            Navigator.of(
+                              context,
+                            ).pop(); // This targets the root Navigator.
 
                             isSelected.value = 0;
                             if (AuthController().isVerifiedPhotographer) {
