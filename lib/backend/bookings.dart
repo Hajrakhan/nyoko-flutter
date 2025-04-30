@@ -183,11 +183,12 @@ class Bookings {
   Future<List<BookingCatagory>> getCatagories() async {
     // Make a get request to the booking/catagory endpoint
     try {
-      final response =
-          await ApiWrapper.get('/booking/catagory/', isauthenticated: false);
+      final response = await ApiWrapper.get('/booking/catagory/availability/',
+          isauthenticated: true);
       if (response.statusCode == 200) {
         // If the request is successful, decode the response body
-        final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));
+        final data1 = json.decode(utf8.decode(response.bodyBytes));
+        final data = data1["available_categories"];
         final List<BookingCatagory> catagories = [];
         // Loop over the response data
         for (var i = 0; i < data.length; i++) {
