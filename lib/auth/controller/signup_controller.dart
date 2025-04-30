@@ -24,13 +24,26 @@ class SignupController extends GetxController {
   Rx<TextEditingController> usernameController = TextEditingController().obs;
   Rx<TextEditingController> emailController = TextEditingController().obs;
   Rx<TextEditingController> passwordController = TextEditingController().obs;
+  Rx<TextEditingController> passwordController2 = TextEditingController().obs;
+  final yourScrollController = ScrollController();
+
+  Rx<bool> showPass1 = true.obs;
   Rx<bool> showPass = true.obs;
+
   Rx<String> error = ''.obs;
   Rx<bool> isError = false.obs;
 //OTP SCREEN
   final Rx<TextEditingController> otpController = TextEditingController().obs;
   final Rx<FocusNode> otpFocusNode = FocusNode().obs;
   final formKey2 = GlobalKey<FormState>();
+
+  void _scrollToTop() {
+    yourScrollController.animateTo(
+      0.0,
+      duration: const Duration(seconds: 1),
+      curve: Curves.easeInOut,
+    );
+  }
 
   clearController() {
     otpController.value.clear();
@@ -41,6 +54,8 @@ class SignupController extends GetxController {
   }
 
   showPassword() => showPass.value = !showPass.value;
+  showPassword1() => showPass1.value = !showPass1.value;
+
   @override
   void dispose() {
     otpController.value.dispose();
@@ -53,78 +68,89 @@ class SignupController extends GetxController {
   }
 
   Future<void> signup(context) async {
-    EasyLoading.show(status: LoadingMessage.signingIn);
-    Auth.emailCheck(emailController.value.text).then((value) {
-      EasyLoading.dismiss();
-      if (value == 406) {
-        isError.value = false;
-        error.value = "";
-        otpController.value.text = "";
-        resendOTP(fromSignup: true);
-        GoRouter.of(context).push('/${AppRoutes.otpScreen}',
-            extra: {"email": emailController.value.text});
-      } else if (value != 200) {
-        // FirebaseAnalytics.instance
-        //     .logSignUp(signUpMethod: 'email', parameters: {
-        //   'email': emailController.value.text,
-        //   'username': usernameController.value.text,
-        //   'name': nameController.value.text,
-        // });
-        isError.value = true;
-        error.value = ValidationErrors.emailAlreadyExist;
-        return;
-      } else {
-        Auth.usernameCheck(usernameController.value.text).then((value) {
-          if (value != 200) {
-            FirebaseAnalytics.instance
-                .logEvent(name: 'UsernameCheck', parameters: {
-              'username': usernameController.value.text,
-            });
-            isError.value = true;
-            error.value = ValidationErrors.usernameAlreadyExist;
-            return;
-          } else {
-            SignupModel signupModel = SignupModel(
-              fullName: nameController.value.text,
-              username: usernameController.value.text,
-              email: emailController.value.text,
-              password: passwordController.value.text,
-            );
-            Auth.signUp(signupModel).then((value) => {
-                  if (value.statusCode == 201)
-                    {
-                      isError.value = false,
-                      error.value = "",
-                      if (kIsWeb)
-                        {
-                          facebookPixel.completeRegistrationEventFacebookPixel()
-                        },
-                      GoRouter.of(context).push('/${AppRoutes.otpScreen}',
-                          extra: {"email": emailController.value.text})
-                      // Navigator.of(context).push(
-                      //     MaterialPageRoute(builder: (BuildContext context) {
-                      //   return OtpVerificationScreen(
-                      //       email: emailController.value.text);
-                      // }))
-                    },
-                  if (value.statusCode == 400)
-                    {
-                      json.decode(value.body).forEach((key, value) =>
-                          {isError.value = true, error.value = '${value[0]}'}),
-                      EasyLoading.dismiss(),
-                    },
-                  if (value.statusCode == 500)
-                    {
-                      isError.value = true,
-                      error.value = SystemErrorMessages.unableToSignIn,
-                      EasyLoading.dismiss(),
-                    },
-                  EasyLoading.dismiss(),
-                });
-          }
-        });
-      }
-    });
+    if (passwordController.value.text != passwordController2.value.text) {
+      isError.value = true;
+      error.value = ValidationErrors.passwordsDoNotMatch;
+      _scrollToTop();
+    } else {
+      EasyLoading.show(status: LoadingMessage.signingIn);
+      Auth.emailCheck(emailController.value.text).then((value) {
+        EasyLoading.dismiss();
+        if (value == 406) {
+          isError.value = false;
+          error.value = "";
+          otpController.value.text = "";
+          resendOTP(fromSignup: true);
+          GoRouter.of(context).push('/${AppRoutes.otpScreen}',
+              extra: {"email": emailController.value.text});
+        } else if (value != 200) {
+          // FirebaseAnalytics.instance
+          //     .logSignUp(signUpMethod: 'email', parameters: {
+          //   'email': emailController.value.text,
+          //   'username': usernameController.value.text,
+          //   'name': nameController.value.text,
+          // });
+          _scrollToTop();
+          isError.value = true;
+          error.value = ValidationErrors.emailAlreadyExist;
+          return;
+        } else {
+          Auth.usernameCheck(usernameController.value.text).then((value) {
+            if (value != 200) {
+              FirebaseAnalytics.instance
+                  .logEvent(name: 'UsernameCheck', parameters: {
+                'username': usernameController.value.text,
+              });
+              isError.value = true;
+              error.value = ValidationErrors.usernameAlreadyExist;
+              return;
+            } else {
+              SignupModel signupModel = SignupModel(
+                fullName: nameController.value.text,
+                username: usernameController.value.text,
+                email: emailController.value.text,
+                password: passwordController.value.text,
+              );
+              Auth.signUp(signupModel).then((value) => {
+                    if (value.statusCode == 201)
+                      {
+                        isError.value = false,
+                        error.value = "",
+                        if (kIsWeb)
+                          {
+                            facebookPixel
+                                .completeRegistrationEventFacebookPixel()
+                          },
+                        GoRouter.of(context).push('/${AppRoutes.otpScreen}',
+                            extra: {"email": emailController.value.text})
+                        // Navigator.of(context).push(
+                        //     MaterialPageRoute(builder: (BuildContext context) {
+                        //   return OtpVerificationScreen(
+                        //       email: emailController.value.text);
+                        // }))
+                      },
+                    if (value.statusCode == 400)
+                      {
+                        _scrollToTop(),
+                        json.decode(value.body).forEach((key, value) => {
+                              isError.value = true,
+                              error.value = '${value[0]}'
+                            }),
+                        EasyLoading.dismiss(),
+                      },
+                    if (value.statusCode == 500)
+                      {
+                        isError.value = true,
+                        error.value = SystemErrorMessages.unableToSignIn,
+                        EasyLoading.dismiss(),
+                      },
+                    EasyLoading.dismiss(),
+                  });
+            }
+          });
+        }
+      });
+    }
   }
 
   Future<void> verifyOtp(BuildContext context, String email, bool isWeb) async {

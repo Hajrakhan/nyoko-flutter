@@ -183,7 +183,36 @@ class SignupScreen extends StatelessWidget {
                                     ),
                                     inputType: TextInputType.visiblePassword,
                                     validator: Validators.passwordValidation),
+
                                 const SizedBox(
+                                  height: 10,
+                                ),
+                                inputField(
+                                    context: context,
+                                    title: TextFieldHint.repeatPassword,
+                                    controller:
+                                        controller.passwordController2.value,
+                                    obscureText: controller.showPass1.value
+                                        ? false
+                                        : true,
+                                    trailingIcon: GestureDetector(
+                                      onTap: () => controller.showPassword1(),
+                                      child: Padding(
+                                        padding:
+                                            const EdgeInsets.only(right: 10),
+                                        child: Icon(
+                                          controller.showPass1.value
+                                              ? Icons.visibility
+                                              : Icons.visibility_off,
+                                          color: Colors.grey,
+                                          size: 20,
+                                        ),
+                                      ),
+                                    ),
+                                    inputType: TextInputType.visiblePassword,
+                                    validator: Validators.passwordValidation),
+
+                                SizedBox(
                                   height: 10,
                                 ),
 
@@ -264,6 +293,7 @@ class SignupScreen extends StatelessWidget {
             right: 20,
           ),
           child: SingleChildScrollView(
+            controller: controller.yourScrollController,
             child: Obx(() => Form(
                   key: formKey1,
                   child: Column(
@@ -309,7 +339,7 @@ class SignupScreen extends StatelessWidget {
                             )
                           : const SizedBox.shrink(),
                       const SizedBox(
-                        height: 40,
+                        height: 20,
                       ),
                       inputField(
                           context: context,
@@ -349,6 +379,7 @@ class SignupScreen extends StatelessWidget {
                       const SizedBox(
                         height: 20,
                       ),
+
                       inputField(
                           context: context,
                           title: TextFieldHint.passwordFieldHint,
@@ -370,6 +401,30 @@ class SignupScreen extends StatelessWidget {
                           inputType: TextInputType.visiblePassword,
                           validator: Validators.passwordValidation),
                       const SizedBox(
+                        height: 10,
+                      ),
+                      inputField(
+                          context: context,
+                          title: TextFieldHint.repeatPassword,
+                          controller: controller.passwordController2.value,
+                          obscureText:
+                              controller.showPass1.value ? false : true,
+                          trailingIcon: GestureDetector(
+                            onTap: () => controller.showPassword1(),
+                            child: Padding(
+                              padding: const EdgeInsets.only(right: 10),
+                              child: Icon(
+                                controller.showPass1.value
+                                    ? Icons.visibility
+                                    : Icons.visibility_off,
+                                color: Colors.grey,
+                                size: 20,
+                              ),
+                            ),
+                          ),
+                          inputType: TextInputType.visiblePassword,
+                          validator: Validators.passwordValidation),
+                      const SizedBox(
                         height: 20,
                       ),
 
@@ -378,6 +433,7 @@ class SignupScreen extends StatelessWidget {
                       const SizedBox(
                         height: 40,
                       ),
+
                       RichText(
                         text: TextSpan(
                           style: AppStyles.h10SemiBold(
