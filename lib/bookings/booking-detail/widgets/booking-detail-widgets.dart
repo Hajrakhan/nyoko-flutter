@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -67,7 +68,10 @@ class BookingDetailWidgets {
           bookingDetailController.profilePicture == ''
               ? defaultUserIcon()
               : InkWell(
-                  onTap: () => openPhotogrpapherProfile(context),
+                  onTap: () => openPhotogrpapherProfile(
+                      bookingDetailController.userId.toString(), context,
+                      photoshootdetailId:
+                          bookingDetailController.selectedBooking!.value.id!),
                   child: CircleAvatar(
                     radius: 50,
                     backgroundColor: ColorConsts.kCardsColor,
@@ -87,10 +91,23 @@ class BookingDetailWidgets {
     );
   }
 
-  openPhotogrpapherProfile(String userId) {
-    js.WebFunctions().open(
-      '/home/${AppRoutes.photographerProfileScreen}/${encodeBookingId(userId)}',
-    );
+  openPhotogrpapherProfile(String userId, context, {int? photoshootdetailId}) {
+    String path =
+        "${AppRoutes.photographerProfileScreen}/${encodeBookingId(userId)}";
+    if (kIsWeb) {
+      js.WebFunctions().open(
+        '/home/$path',
+      );
+    } else {
+      var currentPath = GoRouter.of(context)
+          .routerDelegate
+          .currentConfiguration
+          .fullPath
+          .replaceFirst(':id', encodeBookingId(photoshootdetailId.toString()));
+      print(currentPath);
+
+      GoRouter.of(context).go('$currentPath/$path');
+    }
   }
 
   Widget bookingDetailHeader(context) {
@@ -116,7 +133,10 @@ class BookingDetailWidgets {
                   text: bookingDetailController.name,
                   style: AppStyles.bodyLargeBold(),
                   recognizer: TapGestureRecognizer()
-                    ..onTap = () => openPhotogrpapherProfile(context)),
+                    ..onTap = () => openPhotogrpapherProfile(
+                        bookingDetailController.userId.toString(), context,
+                        photoshootdetailId: bookingDetailController
+                            .selectedBooking!.value.id!)),
             ], style: AppStyles.bodyLargeBold()),
           ),
           const SizedBox(height: 10),

@@ -57,13 +57,6 @@ GoRouter appRoutes = GoRouter(
 
           return MaterialPage<void>(key: state.pageKey, child: SplashScreen());
         }),
-    GoRoute(
-        parentNavigatorKey: rootNavigatorKey,
-        path: '/${AppRoutes.adminHome}',
-        builder: (_, __) => AdminApprovalRequestScreen(),
-        routes: [
-          AppRouteList().adminPhotographer(),
-        ]),
     ShellRoute(
       navigatorKey: _shellNavigatorKey,
       pageBuilder: (context, state, child) {
@@ -154,6 +147,7 @@ GoRouter appRoutes = GoRouter(
               );
             },
             routes: [
+              AppRouteList().photographerProfileScreen(_shellNavigatorKey),
               AppRouteList().feedbackScreen(_shellNavigatorKey),
               AppRouteList().messageDetailScreen(_shellNavigatorKey),
               AppRouteList().photoshootDetailScreen(_shellNavigatorKey),

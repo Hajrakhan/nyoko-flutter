@@ -12,6 +12,7 @@ import 'package:nyoko/backend/photovault.dart';
 import 'package:nyoko/backend/raiting.dart';
 import 'package:nyoko/Utils/eliminated-functionality/photovault-controller.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
+import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/deliverable.dart';
@@ -23,7 +24,7 @@ class BookingDetailController extends GetxController {
   RxInt ratingSelected = 0.obs;
   final TextEditingController reviewController = TextEditingController();
   RxBool isError = false.obs;
-  final yourScrollController = ScrollController();
+  ScrollController yourScrollController = ScrollController();
 
   RxString error = "".obs;
   Rx<BookingModel>? selectedBooking;
@@ -184,6 +185,9 @@ class BookingDetailController extends GetxController {
         if (response == 200) {
           selectedBooking!.value.bookingStatus!.name = status;
           selectedBooking!.refresh();
+          try {
+            Get.find<PhotoshootController>().getBookingsBe();
+          } catch (e) {}
         }
         return response;
       }

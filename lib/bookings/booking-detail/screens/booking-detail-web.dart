@@ -141,7 +141,13 @@ class BookingDetailWeb extends StatelessWidget {
                                               .openPhotogrpapherProfile(
                                                   bookingDetailController
                                                       .userId!
-                                                      .toString()),
+                                                      .toString(),
+                                                  context,
+                                                  photoshootdetailId:
+                                                      bookingDetailController
+                                                          .selectedBooking!
+                                                          .value
+                                                          .id!),
                                           child: Container(
                                             height: 130,
                                             width: 130,

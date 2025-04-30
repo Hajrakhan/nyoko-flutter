@@ -68,8 +68,10 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
                             .toString());
                         if (kIsWeb) {
                           BookingDetailWidgets().openPhotogrpapherProfile(
-                              dashboardController.dashbaordData.value!.user!.id
-                                  .toString());
+                            dashboardController.dashbaordData.value!.user!.id
+                                .toString(),
+                            context,
+                          );
                         } else {
                           GoRouter.of(context).go(
                               '$currentPath/${AppRoutes.photographerProfileScreen}/$userId');

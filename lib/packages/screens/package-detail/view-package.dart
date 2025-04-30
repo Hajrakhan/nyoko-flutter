@@ -10,7 +10,9 @@ import 'package:nyoko/packages/screens/package-detail/view-mobile.dart';
 
 class PackageDetailScreen extends StatelessWidget {
   int packageId;
-  PackageDetailScreen({super.key, required this.packageId});
+  int chatId;
+  PackageDetailScreen(
+      {super.key, required this.packageId, required this.chatId});
   PackagesController packagesController = Get.put(PackagesController());
   final places = FlutterGooglePlacesSdk(envConsts().GOOGLE_MAP_API_KEY);
   Future<FindAutocompletePredictionsResponse> predictions =
@@ -18,14 +20,12 @@ class PackageDetailScreen extends StatelessWidget {
   int currentIndex = 0;
   @override
   Widget build(BuildContext context) {
-    if (kIsWeb) {
-      return PackageDetailWeb(
-        packageId: packageId,
-      );
-    } else {
-      return PackageDetailMobile(
-        packageId: packageId,
-      );
-    }
+    // if (kIsWeb) {
+    //   return PackageDetailWeb(
+    //     packageId: packageId,
+    //   );
+    // } else {
+    return PackageDetailMobile(packageId: packageId, chatId: chatId);
+    // }
   }
 }

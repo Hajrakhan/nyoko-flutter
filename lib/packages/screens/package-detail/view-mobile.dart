@@ -26,8 +26,10 @@ import 'package:shimmer/shimmer.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class PackageDetailMobile extends StatelessWidget {
+  int? chatId;
   PackageDetailMobile({
     required this.packageId,
+    required this.chatId,
     super.key,
   });
   int packageId;
@@ -297,29 +299,34 @@ class PackageDetailMobile extends StatelessWidget {
                 // FirebaseAnalytics.instance.logEvent(
                 //     name: 'RequestBooking',
                 //     parameters: {'photographerId': snapshot.id ?? 0});
-
+                String photogrpaherId =
+                    encodeBookingId(snapshot1.data!.id.toString());
                 var currentPath = GoRouter.of(context)
                     .routerDelegate
                     .currentConfiguration
                     .fullPath
-                    .replaceFirst(':photographerId',
-                        encodeBookingId(snapshot1.data!.id.toString()));
+                    .replaceFirst(':photographerId', photogrpaherId);
                 currentPath = currentPath.replaceFirst(
                     ":packageDetailId",
                     encodeBookingId(packagesController
                         .selectedPackage.value.bookingItem!.id!
                         .toString()));
 
+                if (chatId != null && chatId != 0) {
+                  currentPath = currentPath.replaceAll(
+                      ":chatId", encodeBookingId(chatId.toString()));
+                  currentPath = currentPath.replaceAll(":id", photogrpaherId);
+                  print(currentPath);
+                }
                 if (Get.find<AuthController>().isLoggedIn.value) {
                   Get.delete<CreateBookingController>();
 
                   GoRouter.of(context).go(
-                    '$currentPath/${AppRoutes.createBooking}/${encodeBookingId(snapshot1.data!.id.toString())}',
+                    '$currentPath/${AppRoutes.createBooking}/$photogrpaherId',
                   );
                 } else {
-                  print(currentPath);
                   GoRouter.of(context).go(
-                    '$currentPath/${AppRoutes.createBooking}/${encodeBookingId(snapshot1.data!.id.toString())}',
+                    '$currentPath/${AppRoutes.createBooking}/$photogrpaherId',
                   );
                 }
               },

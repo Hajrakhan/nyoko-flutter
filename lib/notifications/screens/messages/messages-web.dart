@@ -190,8 +190,8 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
                 widget.avatar != null && widget.avatar != ''
                     ? InkWell(
                         onTap: () {
-                          BookingDetailWidgets()
-                              .openPhotogrpapherProfile(widget.id.toString());
+                          BookingDetailWidgets().openPhotogrpapherProfile(
+                              widget.id.toString(), context);
                         },
                         child: ClipOval(
                           child: imageLoader(
@@ -211,8 +211,8 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
                   children: [
                     InkWell(
                         onTap: () {
-                          BookingDetailWidgets()
-                              .openPhotogrpapherProfile(widget.id.toString());
+                          BookingDetailWidgets().openPhotogrpapherProfile(
+                              widget.id.toString(), context);
                         },
                         child: Text('${widget.name}'.capitalize!,
                             style: WebStyles.h8Bold(

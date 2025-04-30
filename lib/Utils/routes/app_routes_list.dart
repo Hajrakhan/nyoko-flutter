@@ -60,19 +60,7 @@ class AppRouteList {
         return PhotographerProfileAdmin(id: id);
       },
       routes: [AppRouteList().packagesDetailScreen(null)]);
-  adminPackagesDetailScreen(_shellNavigatorKey) => GoRoute(
-          path: '${AppRoutes.packagesDetailScreen}/:packageDetailId',
-          builder: (_, __) {
-            int id = int.parse(
-                decodeBookingId(__.pathParameters['packageDetailId']!));
 
-            return PackageDetailScreen(
-              packageId: id,
-            );
-          },
-          routes: [
-            AppRouteList().packagesPortfolioScreen(_shellNavigatorKey),
-          ]);
   //AUTH
   loginScreen(_shellNavigatorKey, String path) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
@@ -225,6 +213,12 @@ class AppRouteList {
           Map map = __.extra as Map;
           name = map["name"];
           avatar = map["avatar"];
+          return MessagingScreen(
+            id: id,
+            chatId: chatId,
+            name: name,
+            avatar: avatar,
+          );
         }
         return MessagingScreen(
           id: id,
@@ -316,7 +310,7 @@ class AppRouteList {
           bookingId: bookingId,
         );
       },
-      routes: []);
+      routes: [AppRouteList().photographerProfileScreen(_shellNavigatorKey)]);
   bookingsHistory(_shellNavigatorKey) => GoRoute(
           path: AppRoutes.bookingsHistory,
           redirect: (context, state) => redirect(context),
@@ -417,12 +411,16 @@ class AppRouteList {
             return null;
           },
           builder: (_, __) {
+            int chatId;
+            if (__.pathParameters['chatId'] != null) {
+              chatId = int.parse(decodeBookingId(__.pathParameters['chatId']!));
+            } else {
+              chatId = 0;
+            }
             int id = int.parse(
                 decodeBookingId(__.pathParameters['packageDetailId']!));
 
-            return PackageDetailScreen(
-              packageId: id,
-            );
+            return PackageDetailScreen(packageId: id, chatId: chatId);
           },
           routes: [
             AppRouteList().packagesPortfolioScreen(_shellNavigatorKey),

@@ -239,7 +239,8 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                                           .openPhotogrpapherProfile(
                                               dashboardController
                                                   .dashbaordData.value!.user!.id
-                                                  .toString());
+                                                  .toString(),
+                                              context);
                                     }
                                   }),
                             ),
