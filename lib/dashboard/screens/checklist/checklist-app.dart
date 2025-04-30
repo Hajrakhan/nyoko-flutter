@@ -33,24 +33,14 @@ class ChecklistScreenApp extends StatefulWidget {
 class _ChecklistScreenState extends State<ChecklistScreenApp> {
   bool isSwitched = false;
   DashboardController dashboardController = Get.find();
-  @override
-  void didChangeDependencies() {
-    Provider.of<ProfileP>(context, listen: false).getChecklist();
-
-    super.didChangeDependencies();
-  }
 
   @override
   void initState() {
-    dashboardController.isLoading.value = true;
-
-    Profile.getDashboardData().then((vlue) {
-      dashboardController.dashbaordData.value = vlue;
-      dashboardController.isLoading.value = false;
-      isSwitched = dashboardController.dashbaordData.value!.user!.published!;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (ModalRoute.of(context)?.isCurrent ?? false) {
+        Provider.of<ProfileP>(context, listen: false).getChecklist();
+      }
     });
-
-    isSwitched = dashboardController.dashbaordData.value!.user!.published!;
 
     super.initState();
   }
@@ -415,10 +405,11 @@ Widget getFields(String? text, bool? complete, {isWeb = false}) {
             ),
       const SizedBox(width: 16),
       Text(text!,
+          maxLines: 2,
           style: isWeb
               ? AppStyles.bodyLarge(color: ColorConsts.kHeadingsAndLogosColor)
-              : AppStyles.bodySemiBold(
-                  color: ColorConsts.kHeadingsAndLogosColor,
+              : AppStyles.smallBodySemiBold(
+                  ColorConsts.kHeadingsAndLogosColor,
                 )),
       Text(' *',
           style: AppStyles.smallBodySemiBold(
