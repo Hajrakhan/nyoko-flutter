@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:badges/badges.dart' as badges;
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/notification.dart';
@@ -136,8 +138,13 @@ class NotificationTab extends StatelessWidget {
             children: notifications.map((notification) {
               return notificationTile(notification, context, () {
                 if (notification.type == 'approval_request_approved') {
-                  AuthController().setDataVerified();
-                  settingController.switchProfile(context, true);
+                  if (AuthController().isVerifiedPhotographer) {
+                    GoRouter.of(context)
+                        .replace('/${AppRoutes.dashbaordScreen}');
+                  } else {
+                    AuthController().setDataVerified();
+                    settingController.switchProfile(context, true);
+                  }
                 } else {
                   notificationController.onTapNotification(
                       notification, context);
@@ -187,9 +194,13 @@ class NotificationTab extends StatelessWidget {
                           if (notificationController
                                   .notifications[index].type ==
                               'approval_request_approved') {
-                            AuthController().setDataVerified();
-
-                            settingController.switchProfile(context, true);
+                            if (AuthController().isVerifiedPhotographer) {
+                              GoRouter.of(context)
+                                  .replace('/${AppRoutes.dashbaordScreen}');
+                            } else {
+                              AuthController().setDataVerified();
+                              settingController.switchProfile(context, true);
+                            }
                           } else {
                             notificationController.onTapNotification(
                                 notificationController.notifications[index],
