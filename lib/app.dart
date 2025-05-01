@@ -101,17 +101,15 @@ class _MyAppState extends State<MyApp> {
             launchUrl(Uri.parse(url0));
           } else if (type == 'approval_request_approved') {
             SettingController settingController = Get.put(SettingController());
-            settingController.switchProfile(
-                rootNavigatorKey.currentContext!, false);
+            if (AuthController().isVerifiedPhotographer) {
+              GoRouter.of(context).replace('/${AppRoutes.dashbaordScreen}');
+            } else {
+              AuthController().setDataVerified();
+              settingController.switchProfile(
+                  rootNavigatorKey.currentContext!, false);
+            }
           } else if (isAppLink(uri)) {
             String url = uri.replaceFirst('https://nyoko.com', "");
-            //notification is for photographer
-            if ((!Get.find<AuthController>().isVerifiedPhotographer &&
-                    forRole == 'photographer') ||
-                (Get.find<AuthController>().isVerifiedPhotographer &&
-                    forRole == 'user')) {
-              await Profile.switchProfile();
-            }
 
             GoRouter.of(
               rootNavigatorKey.currentContext!,
@@ -185,10 +183,24 @@ class _MyAppState extends State<MyApp> {
 
       print('onMessageOpenedApp.listen');
       if (message.data['uri'] != null) {
-        if (isAppLink(message.data['uri'])) {
-          String url =
-              message.data['uri'].replaceFirst('https://nyoko.com', "");
-          GoRouter.of(rootNavigatorKey.currentContext!).push(url);
+        if (message.data['uri'] == 'photos-redirect://') {
+          String url0 = "photos-redirect://";
+          launchUrl(Uri.parse(url0));
+        } else if (isAppLink(message.data['uri'])) {
+          if (message.data['type'] == 'approval_request_approved') {
+            SettingController settingController = Get.put(SettingController());
+            if (AuthController().isVerifiedPhotographer) {
+              GoRouter.of(context).replace('/${AppRoutes.dashbaordScreen}');
+            } else {
+              AuthController().setDataVerified();
+              settingController.switchProfile(
+                  rootNavigatorKey.currentContext!, false);
+            }
+          } else {
+            String url =
+                message.data['uri'].replaceFirst('https://nyoko.com', "");
+            GoRouter.of(rootNavigatorKey.currentContext!).push(url);
+          }
         }
       }
     });

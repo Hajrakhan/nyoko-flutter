@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -20,6 +22,8 @@ class NotificationController extends GetxController {
   RxBool isLoading = false.obs;
   ChatControllerGetx chatControllerGetx = Get.find();
   RxInt tabNumber = 0.obs;
+  final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+      FlutterLocalNotificationsPlugin();
 
   fetchAllNotifications() async {
     tabNumber.value = 0;
@@ -148,28 +152,6 @@ class NotificationController extends GetxController {
         .contains((element) => element.id != notification.id)) {
       notificationsList.insert(0, notification);
     }
-  }
-
-  void sendPushNotification(NotificationModel notification) async {
-    final notificationPush = FlutterLocalNotificationsPlugin();
-    notificationPush.show(
-        notification.id,
-        notification.title,
-        notification.description,
-        const NotificationDetails(
-          android: AndroidNotificationDetails('channel id', 'channel name',
-              largeIcon: DrawableResourceAndroidBitmap('app_icon'),
-              importance: Importance.max,
-              priority: Priority.high,
-              ongoing: false,
-              autoCancel: false,
-              playSound: true,
-              enableVibration: true,
-              icon: 'app_icon',
-              styleInformation: BigTextStyleInformation(''),
-              actions: []),
-        ),
-        payload: notification.url);
   }
 
   readAllNotifications() async {
