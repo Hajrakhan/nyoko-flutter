@@ -172,12 +172,16 @@ class NotificationController extends GetxController {
   }
 
   onTapNotification(NotificationModel notification, context) async {
+    print("herer");
     if (notification.read == false) {
       notifications
           .where((element) => element.id == notification.id)
           .first
           .read = true;
       Notifications().markNotificationAsRead(notification.id);
+      chatControllerGetx.getUnreadMessagesCount();
+      chatControllerGetx.unreadNotifications.refresh();
+      chatControllerGetx.unreadNotifications.refresh();
     }
 
     print(notification.url);
