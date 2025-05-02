@@ -165,14 +165,24 @@ class ChatTile {
           vertical: 10,
         ),
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+        // decoration: BoxDecoration(
+        //   color: !isSeen ? ColorConsts.kCardsColor : Colors.transparent,
+        //   borderRadius: BorderRadius.circular(3),
+        //   border: Border.all(
+        //     color:
+        //         !isSeen ? ColorConsts.kCardsColor : ColorConsts.kBodyTextColor,
+        //     width: 0.1,
+        //   ),
+        // ),
         decoration: BoxDecoration(
           color: !isSeen ? ColorConsts.kCardsColor : Colors.transparent,
-          borderRadius: BorderRadius.circular(3),
+
+          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
           border: Border.all(
-            color:
-                !isSeen ? ColorConsts.kCardsColor : ColorConsts.kBodyTextColor,
-            width: 0.1,
-          ),
+              color: ColorConsts.kCardsColor,
+              width: 2,
+              style: BorderStyle.solid),
+          // color: ColorConsts.kCardsColor,
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
