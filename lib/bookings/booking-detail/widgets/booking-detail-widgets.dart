@@ -106,7 +106,7 @@ class BookingDetailWidgets {
           .replaceFirst(':id', encodeBookingId(photoshootdetailId.toString()));
       print(currentPath);
 
-      GoRouter.of(context).go('$currentPath/$path');
+      GoRouter.of(context).push('$currentPath/$path');
     }
   }
 

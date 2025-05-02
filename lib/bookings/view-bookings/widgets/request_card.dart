@@ -13,6 +13,7 @@ import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 
 class RequestCard {
@@ -107,13 +108,15 @@ class RequestCard {
                         .fullPath
                         .replaceFirst(':id', encryptedBookingId);
                     if (isHistory) {
-                      GoRouter.of(context).go(
-                        '$currentPath/${AppRoutes.photoshootDetailHistoryScreen}/$encryptedBookingId',
-                      );
+                      Navigator.of(context)
+                          .push(MaterialPageRoute(builder: (context) {
+                        return ViewBookingDetailScreen(bookingId: booking.id!);
+                      }));
                     } else {
                       if (currentPath == '/') {
                         currentPath = '/${AppRoutes.dashbaordScreen}';
                       }
+
                       GoRouter.of(context).go(
                         '$currentPath/${AppRoutes.photoshootDetailScreen}/$encryptedBookingId',
                       );

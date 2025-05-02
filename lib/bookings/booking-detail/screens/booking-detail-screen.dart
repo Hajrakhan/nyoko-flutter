@@ -21,19 +21,32 @@ class ViewBookingDetailScreen extends StatefulWidget {
 }
 
 class _ViewBookingDetailScreenState extends State<ViewBookingDetailScreen> {
+  BookingDetailController bookingDetailController =
+      Get.put(BookingDetailController());
   @override
   void initState() {
     // TODO: implement initState
-    BookingDetailController bookingDetailController =
-        Get.put(BookingDetailController());
+
     Get.lazyPut(() => PhotoshootController());
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (ModalRoute.of(context)?.isCurrent ?? false) {
-        print("fetching booking");
         bookingDetailController.getBookingByIdBe(widget.bookingId);
       }
     });
     super.initState();
+  }
+
+  @override
+  void didChangeDependencies() {
+    // TODO: implement didChangeDependencies
+    BookingDetailController bookingDetailController =
+        Get.put(BookingDetailController());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (ModalRoute.of(context)?.isCurrent ?? false) {
+        bookingDetailController.getBookingByIdBe(widget.bookingId);
+      }
+    });
+    super.didChangeDependencies();
   }
 
   @override

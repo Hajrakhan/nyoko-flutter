@@ -299,12 +299,12 @@ class AppRouteList {
 
   photoshootHistoryDetailScreen(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
-      path: '${AppRoutes.photoshootDetailHistoryScreen}/:id',
+      path: '${AppRoutes.photoshootDetailHistoryScreen}/:history-id',
       redirect: (context, state) => redirect(context),
       builder: (context, state) {
         Get.delete<BookingDetailController>();
         int bookingId =
-            int.parse(decodeBookingId(state.pathParameters['id']!)!);
+            int.parse(decodeBookingId(state.pathParameters['history-id']!)!);
 
         return ViewBookingDetailScreen(
           bookingId: bookingId,
@@ -316,7 +316,8 @@ class AppRouteList {
           redirect: (context, state) => redirect(context),
           builder: (_, __) => BookingHistory(),
           routes: [
-            AppRouteList().photoshootHistoryDetailScreen(_shellNavigatorKey)
+            AppRouteList().photoshootHistoryDetailScreen(_shellNavigatorKey),
+            AppRouteList().photographerProfileScreen(_shellNavigatorKey)
           ]);
   profileScreen(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
