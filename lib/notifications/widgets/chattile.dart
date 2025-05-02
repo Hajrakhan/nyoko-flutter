@@ -26,19 +26,34 @@ class ChatTile {
         child: Container(
             margin: const EdgeInsets.only(bottom: 5, top: 5, right: 20),
             padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 15),
+            // decoration: BoxDecoration(
+            //   color: selectedChat == index
+            //       ? ColorConsts.kCardsColor
+            //       : isSeen == false
+            //           ? ColorConsts.kCardsColor.withOpacity(0.5)
+            //           : Colors.transparent,
+            //   borderRadius: BorderRadius.circular(3),
+            //   border: Border.all(
+            //     color: selectedChat == index
+            //         ? ColorConsts.kCardsColor
+            //         : ColorConsts.kBodyTextColor,
+            //     width: 0.1,
+            //   ),
+            // ),
             decoration: BoxDecoration(
               color: selectedChat == index
                   ? ColorConsts.kCardsColor
                   : isSeen == false
                       ? ColorConsts.kCardsColor.withOpacity(0.5)
                       : Colors.transparent,
-              borderRadius: BorderRadius.circular(3),
+
+              borderRadius:
+                  BorderRadius.circular(AlignmentConstants.borderRadius),
               border: Border.all(
-                color: selectedChat == index
-                    ? ColorConsts.kCardsColor
-                    : ColorConsts.kBodyTextColor,
-                width: 0.1,
-              ),
+                  color: ColorConsts.kCardsColor,
+                  width: 1,
+                  style: BorderStyle.solid),
+              // color: ColorConsts.kCardsColor,
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
