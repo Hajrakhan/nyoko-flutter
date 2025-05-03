@@ -27,6 +27,7 @@ import 'package:nyoko/notifications/screens/messages/Widgets/select-location.dar
 import 'package:nyoko/notifications/screens/messages/Widgets/show_messages.dart';
 import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 import 'package:photo_view/photo_view.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
@@ -70,11 +71,13 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
   int currentIndex = 0;
   final GlobalKey<SfPdfViewerState> _pdfViewerKey = GlobalKey();
 
-  ChatControllerGetx chatControllerGetx = ChatControllerGetx();
-
+  ChatControllerGetx chatControllerGetx = Get.find();
+  bool? isPhotographer;
   @override
   void initState() {
     //if name and avatar missing, call user API
+    print(chatControllerGetx.tabNumber.value);
+
     if (widget.name == null) {
       _fetchUserData();
       EasyLoading.show(status: 'Loading...');
@@ -124,6 +127,20 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
 
   @override
   Widget build(BuildContext context) {
+    print(chatControllerGetx.tabNumber.value);
+    if (AuthController().isVerifiedPhotographer) {
+      if (chatControllerGetx.tabNumber.value == 0) {
+        isPhotographer = true;
+      } else {
+        isPhotographer = false;
+      }
+    } else {
+      if (chatControllerGetx.tabNumber.value == 1) {
+        isPhotographer = true;
+      } else {
+        isPhotographer = false;
+      }
+    }
     return PopScope(
         onPopInvokedWithResult: (did, data) {
           messagingController.currentChatId.value = 0;
@@ -221,8 +238,13 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Expanded(
-                      child: showMessages(widget.chatId, messagingController,
-                          widget.name ?? '', false, ScrollController()),
+                      child: showMessages(
+                          widget.chatId,
+                          messagingController,
+                          widget.name ?? '',
+                          false,
+                          ScrollController(),
+                          isPhotographer!),
                     ),
                     Row(
                       children: [

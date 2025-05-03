@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/notifications/screens/inbox/inbox-user/inbox-tab.dart';
 import 'package:nyoko/notifications/tabs/chat-widget.dart';
@@ -15,6 +16,15 @@ class InboxScreenApp extends StatefulWidget {
 }
 
 class _InboxScreenAppState extends State<InboxScreenApp> {
+  ChatControllerGetx controllerGetx = Get.find();
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    controllerGetx.tabNumber.value = 0;
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

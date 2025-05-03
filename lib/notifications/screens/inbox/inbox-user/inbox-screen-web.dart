@@ -37,19 +37,23 @@ class _InboxScreenWebState extends State<InboxScreenWeb> {
     return Scaffold(
         appBar: MyAppBar(),
         body: Padding(
-            padding: EdgeInsets.symmetric(horizontal: paddingHorizontal),
-            child: ContainedTabBarView(
-              onChange: (v) {
-                controllerGetx.tabNumber.value = v;
-                print(v);
-              },
-              tabs: _buildTabs(context),
-              tabBarProperties: TabBarPropertiesGet.app(isScrollable: false),
-              tabBarViewProperties: const TabBarViewProperties(
-                physics: NeverScrollableScrollPhysics(),
-              ),
-              views: _buildViews(),
-            )));
+          padding: EdgeInsets.symmetric(horizontal: paddingHorizontal),
+          child: AuthController().isDataVerified
+              ? ContainedTabBarView(
+                  onChange: (v) {
+                    controllerGetx.tabNumber.value = v;
+                    print(v);
+                  },
+                  tabs: _buildTabs(context),
+                  tabBarProperties:
+                      TabBarPropertiesGet.app(isScrollable: false),
+                  tabBarViewProperties: const TabBarViewProperties(
+                    physics: NeverScrollableScrollPhysics(),
+                  ),
+                  views: _buildViews(),
+                )
+              : InboxMessageTabWeb(role: "user"),
+        ));
   }
 
   List<Widget> _buildTabs(context) {

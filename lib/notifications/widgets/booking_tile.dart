@@ -13,6 +13,7 @@ import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/create-booking/screens/create-booking-widgets.dart';
 import 'package:nyoko/bookings/create-booking/screens/revise-booking.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
@@ -28,15 +29,15 @@ class BookingTile extends StatelessWidget {
   String type;
   int? bookingId;
   int? messageId;
-  String? price;
   bool? isWeb;
+  bool isphotographer;
 
   BookingModel? booking;
   BookingTile(
       {super.key,
+      required this.isphotographer,
       this.messageId,
       this.isWeb,
-      this.price,
       this.index,
       required this.type,
       this.bookingId,
@@ -44,11 +45,11 @@ class BookingTile extends StatelessWidget {
       required this.isMe,
       required this.chatId,
       this.booking});
+  int? myId = AuthController().getMyId();
 
   @override
   Widget build(BuildContext context) {
     MessagingController chatController = Get.find();
-
     return Obx(() {
       final messages = chatController.messagesPagingController.value.itemList;
       if (messages == null || index == null || index! >= messages.length) {
@@ -58,6 +59,7 @@ class BookingTile extends StatelessWidget {
       final message = messages[index!];
       final userId = message.userId;
       final bookingModel = message.bookingModel;
+      print(bookingModel);
 
       return Container(
         margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
@@ -95,13 +97,13 @@ class BookingTile extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    bookingDetails(context),
-                    if (bookingModel?.bookingStatus != null)
-                      if (AuthController().isVerifiedPhotographer &&
+                    bookingDetails(context, bookingModel!),
+                    if (bookingModel.bookingStatus != null)
+                      if (bookingModel.photographer!.id == myId &&
                           !isMe &&
-                          bookingModel!.bookingStatus!.name == "Pending")
+                          bookingModel.bookingStatus!.name == "Pending")
                         requestARevision(context, isWeb),
-                    if (!AuthController().isVerifiedPhotographer &&
+                    if (!isphotographer &&
                         !isMe &&
                         message.type != "revision_accepted" &&
                         message.type != "revision_rejected")
@@ -173,32 +175,38 @@ class BookingTile extends StatelessWidget {
                 ///revise a photoshoot
                 CreateBookingController createBookingController =
                     Get.put(CreateBookingController());
-                createBookingController.acceptARevison(
-                    messageId,
-                    BookingModel(
-                        startDate: booking!.startDate == null
-                            ? null
-                            : DateTime(
-                                booking!.startDate!.year,
-                                booking!.startDate!.month,
-                                booking!.startDate!.day,
-                                booking!.startDate!.hour),
-                        endDate: booking!.endDate == null
-                            ? null
-                            : DateTime(
-                                booking!.endDate!.year,
-                                booking!.endDate!.month,
-                                booking!.endDate!.day,
-                                booking!.endDate!.hour),
-                        bookingLocation: booking!.bookingLocation,
-                        bookingItemInt: booking!.bookingItemInt,
-                        price: booking!.price,
-                        about: booking!.about,
-                        lat: booking!.lat,
-                        lng: booking!.lng,
-                        booking_id: bookingId),
-                    context,
-                    index);
+                DateTime now = DateTime.now();
+
+                if (now.isAfter(booking!.startDate!)) {
+                  showSnackBar("Start Date must be in future", false, context);
+                } else {
+                  createBookingController.acceptARevison(
+                      messageId,
+                      BookingModel(
+                          startDate: booking!.startDate == null
+                              ? null
+                              : DateTime(
+                                  booking!.startDate!.year,
+                                  booking!.startDate!.month,
+                                  booking!.startDate!.day,
+                                  booking!.startDate!.hour),
+                          endDate: booking!.endDate == null
+                              ? null
+                              : DateTime(
+                                  booking!.endDate!.year,
+                                  booking!.endDate!.month,
+                                  booking!.endDate!.day,
+                                  booking!.endDate!.hour),
+                          bookingLocation: booking!.bookingLocation,
+                          bookingItemInt: booking!.bookingItemInt,
+                          price: booking!.price,
+                          about: booking!.about,
+                          lat: booking!.lat,
+                          lng: booking!.lng,
+                          booking_id: bookingId),
+                      context,
+                      index);
+                }
               }),
         ],
       ),
@@ -321,6 +329,8 @@ class BookingTile extends StatelessWidget {
 
   Widget priceWidget(BookingModel? bookingModel, context) {
     if (bookingModel == null) return SizedBox();
+
+    if (bookingModel!.photographer == null) return SizedBox();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -337,7 +347,7 @@ class BookingTile extends StatelessWidget {
                   return Padding(
                     padding: const EdgeInsets.only(left: 7),
                     child: Text(
-                        '${snapshot.data} ${AuthController().isVerifiedPhotographer ? bookingModel.photographerCurrencyPrice : bookingModel.userCurrencyPrice!}',
+                        '${snapshot.data} ${bookingModel?.photographer!.id! == myId ? bookingModel.photographerCurrencyPrice : bookingModel.userCurrencyPrice!}',
                         style: AppStyles.h10(
                             color: ColorConsts.kHeadingsAndLogosColor)),
                   );
@@ -397,7 +407,7 @@ class BookingTile extends StatelessWidget {
     );
   }
 
-  Widget bookingDetails(context) {
+  Widget bookingDetails(context, BookingModel bookingModel) {
     return Padding(
       padding: EdgeInsets.only(bottom: 12),
       child: Column(
@@ -411,12 +421,12 @@ class BookingTile extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   child: Text(
                     type == "booking"
-                        ? AuthController().isVerifiedPhotographer == true
+                        ? isphotographer
                             ? "Booking Request Recieved"
                             : "Booking Request Initiated"
                         : type == "booking_revision_request"
                             ? "Booking Revised"
-                            : AuthController().isVerifiedPhotographer == true
+                            : isphotographer
                                 ? 'Revision Request Sent'
                                 : 'Revision Request Recieved',
                     style: AppStyles.smallBodyBold(

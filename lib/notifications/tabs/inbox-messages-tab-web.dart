@@ -198,6 +198,7 @@ class _InboxMessageTabState extends State<InboxMessageTabWeb> {
                 width: width2,
                 height: screenHeight * 0.85,
                 child: MessagingWebWidget(
+                    isphotographer: isVerifiedPhotographer,
                     onPressed: () {
                       pagingController.refresh();
                       print("cfgvhjiko");

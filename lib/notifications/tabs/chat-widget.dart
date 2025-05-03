@@ -130,6 +130,7 @@ class _ChatAppWidgetState extends State<ChatAppWidget> {
                           ? false
                           : true,
                   onTap: () {
+                    print(chatControllerGetx.tabNumber.value);
                     setState(() {
                       chats.message!.seen = true;
                     });

@@ -39,6 +39,8 @@ class ReviseBookingScreen extends StatelessWidget {
 }
 
 Widget header(BookingModel bookingModel) {
+  bool isPhotographer =
+      bookingModel.photographer!.id == AuthController().getMyId();
   CreateBookingController createBookingController = Get.find();
   return Obx(() => Container(
       padding: const EdgeInsets.only(top: 27, bottom: 20, left: 20, right: 20),
@@ -48,7 +50,7 @@ Widget header(BookingModel bookingModel) {
               ? defaultUserIcon(size: 40)
               : CircleAvatar(
                   radius: 40,
-                  backgroundImage: AuthController().isVerifiedPhotographer
+                  backgroundImage: isPhotographer
                       ? NetworkImage(bookingModel.user!.profilePhoto ?? '')
                       : NetworkImage(
                           bookingModel.photographer!.profilePhoto ?? ''),
@@ -86,7 +88,7 @@ Widget header(BookingModel bookingModel) {
                           ),
                         ),
                         TextSpan(
-                          text: AuthController().isVerifiedPhotographer
+                          text: isPhotographer
                               ? '${bookingModel.user!.firstName ?? ''} ${bookingModel.user!.lastName ?? ''}'
                                   .capitalize
                               : '${bookingModel.photographer!.firstName ?? ''} ${bookingModel.photographer!.lastName ?? ''}'
@@ -121,12 +123,14 @@ Widget header(BookingModel bookingModel) {
 Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
   CreateBookingController createBookingController = Get.find();
   createBookingController.getCurrency();
+  bool isPhotographer =
+      bookingModel.photographer!.id == AuthController().getMyId();
 
   return Obx(() => Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           header(bookingModel),
-          if (!AuthController().isVerifiedPhotographer)
+          if (!isPhotographer)
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const Padding(
                 padding: EdgeInsets.only(left: 20, right: 20, bottom: 27),
@@ -750,22 +754,22 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
               child: isWeb
                   ? WebbuttonCustom(
                       color: ColorConsts.kHeadingsAndLogosColor,
-                      title: AuthController().isVerifiedPhotographer
+                      title: isPhotographer
                           ? 'Request a Revision'
                           : 'Send Revision Request',
                       onPressed: () {
                         createBookingController.revise(
-                            context, bookingModel.id, chatId, isWeb);
+                            context, chatId, isWeb, bookingModel);
                       },
                       context: context)
                   : WebbuttonCustom(
                       color: ColorConsts.kHeadingsAndLogosColor,
-                      title: AuthController().isVerifiedPhotographer
+                      title: isPhotographer
                           ? 'Request a Revision'
                           : 'Send Revision Request',
                       onPressed: () {
                         createBookingController.revise(
-                            context, bookingModel.id, chatId, isWeb);
+                            context, chatId, isWeb, bookingModel);
                       },
                       context: context)),
 

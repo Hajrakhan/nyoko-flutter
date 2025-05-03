@@ -217,13 +217,14 @@ class CreateBookingController extends GetxController {
   acceptARevison(messageId, model, context, index) async {
     try {
       MessagingController chatController = Get.find();
+      chatController.messagesPagingController.value.itemList![index].type =
+          "revision_accepted";
+      chatController.messagesPagingController.refresh();
 
       int status = await Bookings().revisePackage(model.toMap());
       EasyLoading.dismiss();
 
       if (status == 200) {
-        chatController.messagesPagingController.value.itemList![index].type =
-            "revision_accepted";
         int status =
             await Bookings().updateRevisionStatus(messageId, "accepted");
 
@@ -263,7 +264,7 @@ class CreateBookingController extends GetxController {
     }
   }
 
-  revise(context, bookingid, chatId, isWeb) async {
+  revise(context, int? chatId, bool isWeb, BookingModel bookingModel) async {
     //check if the package is selected
     try {
       if (selectedPkg == null) {
@@ -302,8 +303,8 @@ class CreateBookingController extends GetxController {
                 '${(startDateTime.value.difference(endDateTime.value).inHours * double.parse(selectedPkg!.value.priceindigits ?? '0.0')).abs().round()}',
             lat: myLocation.value.latitude.toString(),
             lng: myLocation.value.longitude.toString(),
-            booking_id: bookingid);
-        if (!AuthController().isVerifiedPhotographer) {
+            booking_id: bookingModel.id);
+        if (!(bookingModel.photographer!.id == AuthController().getMyId())) {
           int status = await Bookings().revisePackage(model.toMap());
 
           EasyLoading.dismiss();
@@ -353,7 +354,7 @@ class CreateBookingController extends GetxController {
           await requestARevision(
             context,
             model,
-            chatId,
+            chatId!,
           );
         }
       }

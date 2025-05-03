@@ -1,14 +1,10 @@
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:nyoko/Utils/functions/tab_bar_properties.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:nyoko/notifications/screens/notifications/reuse-widgets.dart';
-import 'package:nyoko/notifications/tabs/annoucements_tab.dart';
 import 'package:nyoko/notifications/tabs/chat-widget.dart';
-import 'package:nyoko/notifications/tabs/notification_tab.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 class InboxTab extends StatelessWidget {

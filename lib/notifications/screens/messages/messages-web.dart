@@ -29,6 +29,7 @@ import 'package:nyoko/models/prediction.dart';
 import 'package:nyoko/notifications/screens/messages/Widgets/show_messages.dart';
 import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
@@ -62,6 +63,7 @@ class _MState extends State<MessagingScreenWeb> {
           height: MediaQuery.of(context).size.height * 0.9,
           child: MessagingWebWidget(
             onPressed: () {},
+            isphotographer: AuthController().isVerifiedPhotographer,
             inInbox: false,
             id: widget.id,
             chatId: widget.chatId,
@@ -77,9 +79,11 @@ class MessagingWebWidget extends StatefulWidget {
   String? avatar;
   bool? inInbox;
   Function()? onPressed;
+  bool isphotographer;
 
   MessagingWebWidget(
       {super.key,
+      required this.isphotographer,
       required this.chatId,
       required this.onPressed,
       this.name,
@@ -262,7 +266,8 @@ class _MessagingScreenState extends State<MessagingWebWidget> {
                                 messagingController,
                                 widget.name ?? '',
                                 true,
-                                yourScrollController),
+                                yourScrollController,
+                                widget.isphotographer),
                           )),
                     ),
                     Container(

@@ -13,8 +13,14 @@ import 'package:nyoko/notifications/widgets/message.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
-Widget showMessages(int chatId, MessagingController messagingController,
-    String name, bool isWeb, ScrollController scrollController) {
+Widget showMessages(
+  int chatId,
+  MessagingController messagingController,
+  String name,
+  bool isWeb,
+  ScrollController scrollController,
+  bool isPhotographer,
+) {
   return PagedListView<int, MessageModel>(
     scrollController: scrollController,
     pagingController: messagingController.messagesPagingController.value,
@@ -39,9 +45,7 @@ Widget showMessages(int chatId, MessagingController messagingController,
           );
         } else if (messageTypeBookings.contains(message.type)) {
           return BookingTile(
-            price: AuthController().isVerifiedPhotographer
-                ? message.bookingModel!.photographerCurrencyPrice!.toString()
-                : message.bookingModel!.userCurrencyPrice!.toString(),
+            isphotographer: isPhotographer,
             index: index,
             messageId: message.id,
             type: message.type!,
