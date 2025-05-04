@@ -52,8 +52,6 @@ class ActionButtons {
         return Obx(() => Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(bookingDetailController
-                    .selectedBooking!.value.bookingStatus!.name),
                 Padding(
                     padding: isWeb
                         ? const EdgeInsets.only(bottom: 10)
@@ -61,7 +59,9 @@ class ActionButtons {
                             vertical: 22,
                           ),
                     child: BookingDetailCommonWidgets.smallHeading('ACTIONS')),
-                if (bookingDetailController.bookingStatus == 'Pending')
+                if (bookingDetailController
+                        .selectedBooking!.value.bookingStatus!.name ==
+                    'Pending')
                   ActionButtons().pendingPhotographer(
                       context: context,
                       isWeb: isWeb,

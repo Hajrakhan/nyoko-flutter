@@ -175,7 +175,10 @@ class BookingDetailController extends GetxController {
   updateBookingStatus({required String status, required context}) async {
     try {
       if ((linkController.value.text == "" && status == AppString.delivered)) {
-        throw Exception(SystemErrorMessages.attachLinkBeforeDelivery);
+        isError.value = true;
+        error.value = SystemErrorMessages.attachLinkBeforeDelivery;
+
+        return 400;
       } else {
         EasyLoading.show(status: LoadingMessage.updating);
         isError.value = false;
@@ -188,6 +191,8 @@ class BookingDetailController extends GetxController {
           selectedBooking!.refresh();
           try {
             Get.find<PhotoshootController>().getBookingsBe();
+            Get.find<BookingDetailController>()
+                .getBookingByIdBe(selectedBooking!.value.id);
           } catch (e) {}
         }
         return response;

@@ -295,37 +295,39 @@ class BookingDetailWidgets {
   static Widget statusCard() {
     BookingDetailController bookingDetailController = Get.find();
 
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: ColorConsts.kCardsColor,
-        borderRadius: BorderRadius.circular(7),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Obx(() => Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: ColorConsts.kCardsColor,
+            borderRadius: BorderRadius.circular(7),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding: const EdgeInsets.only(bottom: 22),
-                child:
-                    BookingDetailCommonWidgets.smallHeading('BOOKING STATUS'),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 22),
+                    child: BookingDetailCommonWidgets.smallHeading(
+                        'BOOKING STATUS'),
+                  ),
+                  BookingDetailCommonWidgets.statusWidget(
+                      bookingDetailController
+                          .selectedBooking!.value.bookingStatus!.name)
+                ],
               ),
-              BookingDetailCommonWidgets.statusWidget(bookingDetailController
-                  .selectedBooking!.value.bookingStatus!.name)
+              Text(
+                  AuthController().isVerifiedPhotographer
+                      ? '${statusGuidesPhotographer.firstWhere((element) => element['status'] == bookingDetailController.selectedBooking!.value.bookingStatus?.name)['description']}'
+                      : '${statusGuidesUser.firstWhere((element) => element['status'] == bookingDetailController.selectedBooking!.value.bookingStatus?.name)['description']}',
+                  style:
+                      AppStyles.smallBody(ColorConsts.kHeadingsAndLogosColor))
             ],
           ),
-          Text(
-              AuthController().isVerifiedPhotographer
-                  ? '${statusGuidesPhotographer.firstWhere((element) => element['status'] == bookingDetailController.selectedBooking!.value.bookingStatus?.name)['description']}'
-                  : '${statusGuidesUser.firstWhere((element) => element['status'] == bookingDetailController.selectedBooking!.value.bookingStatus?.name)['description']}',
-              style: AppStyles.smallBody(ColorConsts.kHeadingsAndLogosColor))
-        ],
-      ),
-    );
+        ));
   }
 
   static Widget actionButton(

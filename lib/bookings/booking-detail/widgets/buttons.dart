@@ -111,9 +111,14 @@ class BookingButtons {
           ),
           color: Colors.green.withOpacity(0.8),
           onPressed: () async {
-            int value = await bookingDetailController.updateBookingStatus(
+            int? value = await bookingDetailController.updateBookingStatus(
                 status: 'Delivered', context: context);
             if (value == 400) {
+              bookingDetailController.yourScrollController.animateTo(
+                0.0,
+                duration: const Duration(seconds: 1),
+                curve: Curves.easeInOut,
+              );
               bookingDetailController.isError.value = true;
               bookingDetailController.error.value =
                   SystemErrorMessages.attachLinkBeforeDelivery;
