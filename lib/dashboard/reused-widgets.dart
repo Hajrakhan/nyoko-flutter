@@ -33,19 +33,19 @@ class DashboardReusedWidgets {
                     isWeb: isWeb,
                     title: 'Profile',
                     svgIcon: dashboardCOntroller
-                                .dashbaordData.value!.profileCompletion! ==
+                                .dashbaordData.value?.profileCompletion ==
                             100
                         ? dashboardCOntroller
-                                    .dashbaordData.value!.user!.published ==
+                                    .dashbaordData.value?.user?.published ==
                                 true
                             ? AppIcons.dashboardComplete
                             : AppIcons.dashboardInComplete
                         : AppIcons.dashboardInComplete,
                     text: dashboardCOntroller
-                                .dashbaordData.value!.profileCompletion! ==
+                                .dashbaordData.value?.profileCompletion ==
                             100
                         ? dashboardCOntroller
-                                    .dashbaordData.value!.user!.published ==
+                                    .dashbaordData.value?.user!.published ==
                                 true
                             ? "Published"
                             : "Unpublished"
@@ -65,8 +65,8 @@ class DashboardReusedWidgets {
                   isWeb: isWeb,
                   title: 'Rank',
                   svgIcon: 'assets/icons/dashboard_rank.svg',
-                  text: dashboardCOntroller.dashbaordData.value!.ranking != null
-                      ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
+                  text: dashboardCOntroller.dashbaordData.value?.ranking != null
+                      ? '${dashboardCOntroller.dashbaordData.value?.ranking}'
                       : '0',
                   onTap: () async {
                     GoRouter.of(context).go(
@@ -129,19 +129,19 @@ class DashboardReusedWidgets {
                     isWeb: true,
                     title: 'Profile',
                     svgIcon: dashboardCOntroller
-                                .dashbaordData.value!.profileCompletion! ==
+                                .dashbaordData.value?.profileCompletion ==
                             100
                         ? dashboardCOntroller
-                                    .dashbaordData.value!.user!.published ==
+                                    .dashbaordData.value?.user!.published ==
                                 true
                             ? AppIcons.dashboardComplete
                             : AppIcons.dashboardInComplete
                         : AppIcons.dashboardInComplete,
                     text: dashboardCOntroller
-                                .dashbaordData.value!.profileCompletion! ==
+                                .dashbaordData.value?.profileCompletion ==
                             100
                         ? dashboardCOntroller
-                                    .dashbaordData.value!.user!.published ==
+                                    .dashbaordData.value?.user!.published ==
                                 true
                             ? "Published"
                             : "Unpublished"
@@ -166,9 +166,9 @@ class DashboardReusedWidgets {
                     isWeb: true,
                     title: 'Rank',
                     svgIcon: AppIcons.dashboardRank,
-                    text: dashboardCOntroller.dashbaordData.value!.ranking !=
+                    text: dashboardCOntroller.dashbaordData.value?.ranking !=
                             null
-                        ? '${dashboardCOntroller.dashbaordData.value!.ranking}'
+                        ? '${dashboardCOntroller.dashbaordData.value?.ranking}'
                         : '0',
                     onTap: () async {
                       GoRouter.of(context).go(
@@ -272,7 +272,11 @@ class DashboardReusedWidgets {
                                               color:
                                                   ColorConsts.kBodyTextColor)),
                                       Text(
-                                          '${dashboardCOntroller.dashbaordData.value!.rating!.toStringAsFixed(1)} ',
+                                          dashboardCOntroller.dashbaordData
+                                                      .value?.rating !=
+                                                  null
+                                              ? '${dashboardCOntroller.dashbaordData.value?.rating!.toStringAsFixed(1)} '
+                                              : "",
                                           style: WebStyles.h5(
                                             color:
                                                 ColorConsts.kPendingButtonColor,
@@ -291,7 +295,7 @@ class DashboardReusedWidgets {
                                               color:
                                                   ColorConsts.kBodyTextColor)),
                                       Text(
-                                        '${dashboardCOntroller.dashbaordData.value!.currency} ${dashboardCOntroller.dashbaordData.value!.totalEarning ?? 0}',
+                                        '${dashboardCOntroller.dashbaordData.value?.currency} ${dashboardCOntroller.dashbaordData.value?.totalEarning ?? 0}',
                                         style: WebStyles.h5(
                                           color:
                                               ColorConsts.kPendingButtonColor,

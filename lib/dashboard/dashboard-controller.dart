@@ -17,10 +17,9 @@ class DashboardController extends GetxController {
   getDashboardData() async {
     isLoading.value = true;
 
-    Profile.getDashboardData().then((vlue) {
-      dashbaordData.value = vlue;
-      isLoading.value = false;
-    });
+    DashbaordData? value = await Profile.getDashboardData();
+    dashbaordData.value = value;
+    isLoading.value = false;
   }
 
   Future<void> getTop10() async {

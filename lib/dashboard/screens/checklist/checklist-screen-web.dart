@@ -37,16 +37,18 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
 
   @override
   void initState() {
-    dashboardController.isLoading.value = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      dashboardController.isLoading.value = true;
 
-    Profile.getDashboardData().then((vlue) {
-      dashboardController.dashbaordData.value = vlue;
-      dashboardController.isLoading.value = false;
-      isSwitched = dashboardController.dashbaordData.value!.user!.published!;
+      Profile.getDashboardData().then((vlue) {
+        dashboardController.dashbaordData.value = vlue;
+        dashboardController.isLoading.value = false;
+        isSwitched = dashboardController.dashbaordData.value!.user!.published!;
+      });
+
+      becomePhotographerController.error.value = "";
+      becomePhotographerController.isError.value = false;
     });
-
-    becomePhotographerController.error.value = "";
-    becomePhotographerController.isError.value = false;
     super.initState();
   }
 
@@ -230,11 +232,13 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                                   ),
                                   GestureDetector(
                                     onTap: () async {
-                                      setState(() {
-                                        isSwitched = !isSwitched;
+                                      WidgetsBinding.instance
+                                          .addPostFrameCallback((_) async {
+                                        setState(() {
+                                          isSwitched = !isSwitched;
+                                        });
+                                        await Profile.updatePublishUnpublish();
                                       });
-                                      int status = await Profile
-                                          .updatePublishUnpublish();
                                     },
                                     child: SvgPicture.asset(
                                       isSwitched

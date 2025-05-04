@@ -27,53 +27,55 @@ class DashboardScreenApp extends StatelessWidget {
                     const EdgeInsets.only(top: AlignmentConstants.topPadding),
                 padding: const EdgeInsets.symmetric(
                     horizontal: AlignmentConstants.horizontalPadding),
-                child: Column(children: [
-                  dashboardController.isLoading.value == true
-                      ? Row(
-                          children: [
-                            DashboardReusedWidgets().shimmerLoaderTopGrid(),
-                            DashboardReusedWidgets().shimmerLoaderTopGrid(),
-                            DashboardReusedWidgets().shimmerLoaderTopGrid()
-                          ],
-                        )
-                      : DashboardReusedWidgets().topGridApp(context),
-                  dashboardController.isLoading.value == true
-                      ? Shimmer.fromColors(
-                          direction: ShimmerDirection.ltr,
-                          baseColor: Colors.black38,
-                          highlightColor: Colors.white38,
-                          child: Container(
-                            margin: EdgeInsets.symmetric(horizontal: 5),
-                            height: 140,
-                            decoration: BoxDecoration(
-                              color: ColorConsts.kCardsColor,
-                              borderRadius: const BorderRadius.all(
-                                Radius.circular(6),
-                              ),
-                              border: Border.all(
+                child: dashboardController.isLoading.value == true
+                    ? Column(
+                        children: [
+                          Row(
+                            children: [
+                              DashboardReusedWidgets().shimmerLoaderTopGrid(),
+                              DashboardReusedWidgets().shimmerLoaderTopGrid(),
+                              DashboardReusedWidgets().shimmerLoaderTopGrid()
+                            ],
+                          ),
+                          Shimmer.fromColors(
+                            direction: ShimmerDirection.ltr,
+                            baseColor: Colors.black38,
+                            highlightColor: Colors.white38,
+                            child: Container(
+                              margin: EdgeInsets.symmetric(horizontal: 5),
+                              height: 140,
+                              decoration: BoxDecoration(
                                 color: ColorConsts.kCardsColor,
-                                width: 0,
+                                borderRadius: const BorderRadius.all(
+                                  Radius.circular(6),
+                                ),
+                                border: Border.all(
+                                  color: ColorConsts.kCardsColor,
+                                  width: 0,
+                                ),
                               ),
                             ),
                           ),
-                        )
-                      : DashboardReusedWidgets().listDashboardDesktop2(),
-                  Container(
-                    height: 1,
-                    width: double.infinity,
-                    color: ColorConsts.kCardsColor,
-                  ),
-                  photoshootController.isLoading.value == true
-                      ? ListView.builder(
-                          itemCount: 3,
-                          padding: EdgeInsets.zero,
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemBuilder: (context, index) {
-                            return const ShimmerBookingCard();
-                          },
-                        )
-                      : Column(
+                          ListView.builder(
+                            itemCount: 3,
+                            padding: EdgeInsets.zero,
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemBuilder: (context, index) {
+                              return const ShimmerBookingCard();
+                            },
+                          )
+                        ],
+                      )
+                    : Column(children: [
+                        DashboardReusedWidgets().topGridApp(context),
+                        DashboardReusedWidgets().listDashboardDesktop2(),
+                        Container(
+                          height: 1,
+                          width: double.infinity,
+                          color: ColorConsts.kCardsColor,
+                        ),
+                        Column(
                           children: [
                             DashboardReusedWidgets().pendinReqBarDesktop(
                                 context,
@@ -157,7 +159,7 @@ class DashboardScreenApp extends StatelessWidget {
                             ),
                           ],
                         ),
-                  AlignmentConstants().bottomPaddingConst(context)
-                ])))));
+                        AlignmentConstants().bottomPaddingConst(context)
+                      ])))));
   }
 }
