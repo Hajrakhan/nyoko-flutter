@@ -330,7 +330,7 @@ class BookingTile extends StatelessWidget {
   Widget priceWidget(BookingModel? bookingModel, context) {
     if (bookingModel == null) return SizedBox();
 
-    if (bookingModel!.photographer == null) return SizedBox();
+    // if (bookingModel!.photographer == null) return SizedBox();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -347,7 +347,7 @@ class BookingTile extends StatelessWidget {
                   return Padding(
                     padding: const EdgeInsets.only(left: 7),
                     child: Text(
-                        '${snapshot.data} ${bookingModel?.photographer!.id! == myId ? bookingModel.photographerCurrencyPrice : bookingModel.userCurrencyPrice!}',
+                        '${snapshot.data} ${isphotographer ? bookingModel.photographerCurrencyPrice : bookingModel.userCurrencyPrice!}',
                         style: AppStyles.h10(
                             color: ColorConsts.kHeadingsAndLogosColor)),
                   );

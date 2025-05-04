@@ -5,6 +5,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
+import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -68,35 +69,40 @@ class _PackagesSliderState extends State<PackagesSliderWeb> {
                       builder: (BuildContext context) {
                         return GestureDetector(
                           onTap: () {
-                            var currentPath = GoRouter.of(context)
-                                .routerDelegate
-                                .currentConfiguration
-                                .fullPath
-                                .replaceFirst(
-                                    ':photographerId',
-                                    encodeBookingId(widget
-                                        .photographerFullProfile!.id
-                                        .toString()));
-                            currentPath = currentPath.replaceAll(
-                                ":index", encodeBookingId("0"));
+                            BookingDetailWidgets().openPackageDetailScreen(
+                                widget.photographerFullProfile!.bookingItems![i]
+                                    .id!
+                                    .toString(),
+                                context);
+                            // var currentPath = GoRouter.of(context)
+                            //     .routerDelegate
+                            //     .currentConfiguration
+                            //     .fullPath
+                            //     .replaceFirst(
+                            //         ':photographerId',
+                            //         encodeBookingId(widget
+                            //             .photographerFullProfile!.id
+                            //             .toString()));
+                            // currentPath = currentPath.replaceAll(
+                            //     ":index", encodeBookingId("0"));
 
-                            if (widget.bookingId != null) {
-                              currentPath = currentPath.replaceFirst(
-                                  ":id",
-                                  encodeBookingId(
-                                      widget.bookingId!.toString()));
-                            }
-                            if (widget.chatId! != 0) {
-                              currentPath = currentPath.replaceAll(
-                                  ":id",
-                                  encodeBookingId(widget
-                                      .photographerFullProfile!.id
-                                      .toString()));
-                              currentPath = currentPath.replaceFirst(":chatId",
-                                  encodeBookingId(widget.chatId.toString()));
-                            }
-                            GoRouter.of(context).go(
-                                '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(widget.photographerFullProfile!.bookingItems![i].id!.toString())}');
+                            // if (widget.bookingId != null) {
+                            //   currentPath = currentPath.replaceFirst(
+                            //       ":id",
+                            //       encodeBookingId(
+                            //           widget.bookingId!.toString()));
+                            // }
+                            // if (widget.chatId! != 0) {
+                            //   currentPath = currentPath.replaceAll(
+                            //       ":id",
+                            //       encodeBookingId(widget
+                            //           .photographerFullProfile!.id
+                            //           .toString()));
+                            //   currentPath = currentPath.replaceFirst(":chatId",
+                            //       encodeBookingId(widget.chatId.toString()));
+                            // }
+                            // GoRouter.of(context).go(
+                            // '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(widget.photographerFullProfile!.bookingItems![i].id!.toString())}');
                           },
                           child: packageCardProfile(
                             image: element.coverImage ?? '',

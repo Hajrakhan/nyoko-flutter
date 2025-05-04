@@ -110,6 +110,28 @@ class BookingDetailWidgets {
     }
   }
 
+  openPackageDetailScreen(
+    String packagedetailId,
+    context,
+  ) {
+    String path =
+        "${AppRoutes.packagesDetailScreen}/${encodeBookingId(packagedetailId)}";
+    if (kIsWeb) {
+      js.WebFunctions().open(
+        '/home/$path',
+      );
+    } else {
+      var currentPath = GoRouter.of(context)
+          .routerDelegate
+          .currentConfiguration
+          .fullPath
+          .replaceFirst(':id', encodeBookingId("".toString()));
+      print(currentPath);
+
+      GoRouter.of(context).go('$currentPath/$path');
+    }
+  }
+
   Widget bookingDetailHeader(context) {
     BookingDetailController bookingDetailController = Get.find();
 
