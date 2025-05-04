@@ -188,7 +188,7 @@ class _InboxMessageTabState extends State<InboxMessageTabWeb> {
                   ? selectedItem.userId!.id
                   : selectedItem.photographerId!.id;
               final name = isVerifiedPhotographer
-                  ? '${selectedItem?.userId!.firstName} ${selectedItem?.id}'
+                  ? '${selectedItem?.userId!.firstName} ${selectedItem?.userId!.lastName}'
                   : '${selectedItem?.photographerId?.firstName} ${selectedItem?.photographerId?.lastName}';
               final avatar = isVerifiedPhotographer
                   ? selectedItem?.userId!.profilePhoto

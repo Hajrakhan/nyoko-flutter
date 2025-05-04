@@ -120,8 +120,8 @@ class BookMarkedUserScreen extends StatelessWidget {
                                             .currentConfiguration
                                             .fullPath
                                             .replaceFirst(':id', userId);
-                                        GoRouter.of(context).go(
-                                          '$currentPath/${AppRoutes.photographerProfileScreen}/$userId',
+                                        GoRouter.of(context).push(
+                                          '/home/${AppRoutes.photographerProfileScreen}/$userId',
                                           extra: {"fromChat": false},
                                         );
                                       },
@@ -248,7 +248,7 @@ class BookMarkedUserScreen extends StatelessWidget {
                                                     .fullPath
                                                     .replaceFirst(
                                                         ':id', userId);
-                                            GoRouter.of(context).go(
+                                            GoRouter.of(context).push(
                                               '$currentPath/${AppRoutes.photographerProfileScreen}/$userId',
                                               extra: {"fromChat": false},
                                             );
