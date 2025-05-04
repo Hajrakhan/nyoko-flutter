@@ -7,6 +7,8 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
+import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/action_widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
@@ -46,7 +48,23 @@ class BookingDetailApp extends StatelessWidget {
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  BookingDetailWidgets.errorCard(),
+                                  Obx(() =>
+                                      bookingDetailController.error.value != ""
+                                          ? Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      vertical: 10),
+                                              child: InfoWidget(
+                                                content: bookingDetailController
+                                                    .error.value,
+                                                type: bookingDetailController
+                                                            .isError.value ==
+                                                        true
+                                                    ? AppString.error
+                                                    : AppString.success,
+                                              ),
+                                            )
+                                          : const SizedBox.shrink()),
                                   BookingDetailWidgets().topCard(
                                     isWeb: false,
                                     context: context,

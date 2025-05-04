@@ -114,14 +114,15 @@ class BookingButtons {
             int? value = await bookingDetailController.updateBookingStatus(
                 status: 'Delivered', context: context);
             if (value == 400) {
+              print("hey there");
+              bookingDetailController.isError.value = true;
+              bookingDetailController.error.value =
+                  SystemErrorMessages.attachLinkBeforeDelivery;
               bookingDetailController.yourScrollController.animateTo(
                 0.0,
                 duration: const Duration(seconds: 1),
                 curve: Curves.easeInOut,
               );
-              bookingDetailController.isError.value = true;
-              bookingDetailController.error.value =
-                  SystemErrorMessages.attachLinkBeforeDelivery;
             } else {
               bookingDetailController.isError.value = false;
               bookingDetailController.error.value = "";
