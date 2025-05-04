@@ -19,28 +19,28 @@ class ActionButtons {
     if (!bookingDetailController.isPhotographer()) {
       if (bookingDetailController.userActionStatuses
           .contains(bookingDetailController.bookingStatus)) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-                padding: isWeb
-                    ? const EdgeInsets.only(bottom: 10)
-                    : const EdgeInsets.symmetric(
-                        vertical: 15,
-                      ),
-                child: BookingDetailCommonWidgets.smallHeading('ACTIONS')),
-            if (bookingDetailController.bookingStatus == 'Pending')
-              ActionButtons().pending(context: context, isWeb: isWeb!),
-            if (bookingDetailController.bookingStatus == 'Delivered')
-              ActionButtons().delivered(context, isWeb),
-            if (bookingDetailController.bookingStatus == 'Completed')
-              seeLinkedPhotos(
-                  bookingDetailController.bookingId, context, isWeb),
-            const SizedBox(
-              height: 25,
-            )
-          ],
-        );
+        return Obx(() => Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                    padding: isWeb
+                        ? const EdgeInsets.only(bottom: 10)
+                        : const EdgeInsets.symmetric(
+                            vertical: 15,
+                          ),
+                    child: BookingDetailCommonWidgets.smallHeading('ACTIONS')),
+                if (bookingDetailController.bookingStatus == 'Pending')
+                  ActionButtons().pending(context: context, isWeb: isWeb!),
+                if (bookingDetailController.bookingStatus == 'Delivered')
+                  ActionButtons().delivered(context, isWeb),
+                if (bookingDetailController.bookingStatus == 'Completed')
+                  seeLinkedPhotos(
+                      bookingDetailController.bookingId, context, isWeb),
+                const SizedBox(
+                  height: 25,
+                )
+              ],
+            ));
       } else {
         return const SizedBox.shrink();
       }
@@ -49,30 +49,32 @@ class ActionButtons {
     else {
       if (bookingDetailController.photographerActionStatuses
           .contains(bookingDetailController.bookingStatus)) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-                padding: isWeb
-                    ? const EdgeInsets.only(bottom: 10)
-                    : const EdgeInsets.symmetric(
-                        vertical: 22,
-                      ),
-                child: BookingDetailCommonWidgets.smallHeading('ACTIONS')),
-            if (bookingDetailController.bookingStatus == 'Pending')
-              ActionButtons().pendingPhotographer(
-                  context: context,
-                  isWeb: isWeb,
-                  bookingid: bookingDetailController.bookingId),
-            if (bookingDetailController.bookingStatus == 'Confirmed')
-              confirmedAndDelivered(context, isWeb, 'Confirmed'),
-            if (bookingDetailController.bookingStatus == 'Delivered')
-              confirmedAndDelivered(context, isWeb, 'Delivered'),
-            const SizedBox(
-              height: 20,
-            )
-          ],
-        );
+        return Obx(() => Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(bookingDetailController
+                    .selectedBooking!.value.bookingStatus!.name),
+                Padding(
+                    padding: isWeb
+                        ? const EdgeInsets.only(bottom: 10)
+                        : const EdgeInsets.symmetric(
+                            vertical: 22,
+                          ),
+                    child: BookingDetailCommonWidgets.smallHeading('ACTIONS')),
+                if (bookingDetailController.bookingStatus == 'Pending')
+                  ActionButtons().pendingPhotographer(
+                      context: context,
+                      isWeb: isWeb,
+                      bookingid: bookingDetailController.bookingId),
+                if (bookingDetailController.bookingStatus == 'Confirmed')
+                  confirmedAndDelivered(context, isWeb, 'Confirmed'),
+                if (bookingDetailController.bookingStatus == 'Delivered')
+                  confirmedAndDelivered(context, isWeb, 'Delivered'),
+                const SizedBox(
+                  height: 20,
+                )
+              ],
+            ));
       } else {
         return const SizedBox();
       }

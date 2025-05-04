@@ -64,6 +64,8 @@ class _PackagesSliderState extends State<PackagesSlider> {
                                       ":photographerId",
                                       encodeBookingId(
                                           element.photographerId!.toString()));
+                              currentPath = currentPath.replaceAll(
+                                  ":index", encodeBookingId("0"));
                               if (widget.bookingId != null) {
                                 currentPath = currentPath.replaceAll(
                                     ":id",

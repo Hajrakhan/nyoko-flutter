@@ -138,8 +138,8 @@ class _ChatAppWidgetState extends State<ChatAppWidget> {
                         ? chats.chat!.userId!.id!
                         : chats.chat!.photographerId!.id!;
                     String name = widget.role == 'photographer'
-                        ? "${chats.chat!.userId!.firstName!} + ${chats.chat!.userId!.lastName}"
-                        : "${chats.chat!.photographerId!.firstName}! ${chats.chat!.photographerId!.lastName}";
+                        ? "${chats.chat!.userId!.firstName!}  ${chats.chat!.userId!.lastName}"
+                        : "${chats.chat!.photographerId!.firstName} ${chats.chat!.photographerId!.lastName}";
                     String profilePicture = widget.role == 'photographer'
                         ? chats.chat!.userId!.profilePhoto!
                         : chats.chat!.photographerId!.profilePhoto!;

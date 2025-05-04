@@ -177,12 +177,6 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
                         "name": widget.name,
                         "avatar": widget.avatar
                       });
-
-                  // Navigator.of(context).push(MaterialPageRoute(
-                  //     builder: (context) => PhotographerScreen(
-                  //           id: widget.id!,
-                  //           fromChat: false,
-                  //         )));
                 },
                 child: Row(
                   children: [

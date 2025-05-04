@@ -332,7 +332,8 @@ class AppRouteList {
         return ProfileScreen(
           currentIndex: index,
         );
-      });
+      },
+      routes: [AppRouteList().packagesDetailScreen(_shellNavigatorKey)]);
   becomPhotographer(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.becomePhotographerScreen,
       parentNavigatorKey: _shellNavigatorKey,

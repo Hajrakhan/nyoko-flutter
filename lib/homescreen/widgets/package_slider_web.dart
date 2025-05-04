@@ -77,6 +77,8 @@ class _PackagesSliderState extends State<PackagesSliderWeb> {
                                     encodeBookingId(widget
                                         .photographerFullProfile!.id
                                         .toString()));
+                            currentPath = currentPath.replaceAll(
+                                ":index", encodeBookingId("0"));
 
                             if (widget.bookingId != null) {
                               currentPath = currentPath.replaceFirst(
