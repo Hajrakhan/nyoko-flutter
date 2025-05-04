@@ -216,24 +216,18 @@ class PackagesScreen extends StatelessWidget {
                                           packagesController
                                                   .selectedPackage.value =
                                               packagesController.packages[i];
-                                          BookingDetailWidgets()
-                                              .openPackageDetailScreen(
-                                                  packagesController.packages[i]
-                                                      .bookingItem!.id
-                                                      .toString(),
-                                                  context);
 
-                                          // final currentPath =
-                                          //     GoRouter.of(context)
-                                          //         .routerDelegate
-                                          //         .currentConfiguration
-                                          //         .fullPath;
-                                          // packagesController
-                                          //         .selectedPackage.value =
-                                          //     packagesController.packages[i];
-                                          // GoRouter.of(context).go(
-                                          //   '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(packagesController.packages[i].bookingItem!.id.toString())}',
-                                          // );
+                                          final currentPath =
+                                              GoRouter.of(context)
+                                                  .routerDelegate
+                                                  .currentConfiguration
+                                                  .fullPath;
+                                          packagesController
+                                                  .selectedPackage.value =
+                                              packagesController.packages[i];
+                                          GoRouter.of(context).go(
+                                            '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(packagesController.packages[i].bookingItem!.id.toString())}',
+                                          );
                                         },
                                       );
                                     },

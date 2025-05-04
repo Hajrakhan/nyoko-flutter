@@ -161,11 +161,15 @@ class PackagesController extends GetxController {
         selectedPackage.value.bookingItem?.coverImage ?? "";
 
     await getAllCatagories();
+    BookingCatagory category = selectedPackage.value.bookingItem!.catagory!;
+    catagories.value.add(category);
+
     selectedCategory = catagories
         .where((element) =>
             element.id == selectedPackage.value.bookingItem!.catagory!.id)
         .first
         .obs;
+    print(selectedCategory);
     location.value = Location(
         id: selectedPackage.value.location![0].id,
         address: selectedPackage.value.location![0].address);

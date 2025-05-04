@@ -232,13 +232,10 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                                   ),
                                   GestureDetector(
                                     onTap: () async {
-                                      WidgetsBinding.instance
-                                          .addPostFrameCallback((_) async {
-                                        setState(() {
-                                          isSwitched = !isSwitched;
-                                        });
-                                        await Profile.updatePublishUnpublish();
+                                      setState(() {
+                                        isSwitched = !isSwitched;
                                       });
+                                      await Profile.updatePublishUnpublish();
                                     },
                                     child: SvgPicture.asset(
                                       isSwitched
