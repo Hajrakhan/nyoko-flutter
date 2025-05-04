@@ -35,27 +35,28 @@ class InboxTab extends StatelessWidget {
 
     return [
       if (isVerified) ...[
-        NotificationResuedWidgets().getTab(
-          "Photographer",
-          controllerGetx.newMessagesCountPhotographer > 0 ? true : false,
-          controllerGetx.newMessagesCountPhotographer.toString(),
-        ),
-        NotificationResuedWidgets().getTab(
+        Obx(() => NotificationResuedWidgets().getTab(
+              "Photographer",
+              controllerGetx.newMessagesCountPhotographer > 0 ? true : false,
+              controllerGetx.newMessagesCountPhotographer.toString(),
+            )),
+        Obx(() => NotificationResuedWidgets().getTab(
             "Client",
             controllerGetx.newMessagesCountUser > 0 ? true : false,
-            controllerGetx.newMessagesCountUser.toString()),
+            controllerGetx.newMessagesCountUser.toString())),
       ] else ...[
-        NotificationResuedWidgets().getTab(
-          "Client",
-          controllerGetx.newMessagesCountUser > 0 ? true : false,
-          controllerGetx.newMessagesCountUser.toString(),
+        Obx(
+          () => NotificationResuedWidgets().getTab(
+              "Client",
+              controllerGetx.newMessagesCountUser > 0 ? true : false,
+              controllerGetx.newMessagesCountUser.toString()),
         ),
         if (isDataVerified)
-          NotificationResuedWidgets().getTab(
-            "Photographer",
-            controllerGetx.newMessagesCountPhotographer > 0 ? true : false,
-            controllerGetx.newMessagesCountPhotographer.toString(),
-          ),
+          Obx(() => NotificationResuedWidgets().getTab(
+                "Photographer",
+                controllerGetx.newMessagesCountPhotographer > 0 ? true : false,
+                controllerGetx.newMessagesCountPhotographer.toString(),
+              )),
       ],
     ];
   }

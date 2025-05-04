@@ -160,6 +160,9 @@ class NotificationController extends GetxController {
     for (var i = 0; i < notificationsList.length; i++) {
       notificationsList[i].read = true;
     }
+    chatControllerGetx.getUnreadMessagesCount();
+    chatControllerGetx.unreadNotifications.refresh();
+
     notificationsList.refresh();
     chatControllerGetx.getUnreadMessagesCount();
 
@@ -180,7 +183,6 @@ class NotificationController extends GetxController {
           .read = true;
       Notifications().markNotificationAsRead(notification.id);
       chatControllerGetx.getUnreadMessagesCount();
-      chatControllerGetx.unreadNotifications.refresh();
       chatControllerGetx.unreadNotifications.refresh();
     }
 
