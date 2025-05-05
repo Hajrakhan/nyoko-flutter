@@ -9,7 +9,7 @@ Widget imageLoader(String imageUrl,
   return CachedNetworkImage(
     imageUrl: imageUrl,
     httpHeaders: const {
-      'Origin': 'https://beta.nyoko.com',
+      'Origin': 'https://nyoko.com',
       'Access-Control-Allow-Origin': '*',
     },
     width: width,
