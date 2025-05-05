@@ -39,6 +39,16 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (ModalRoute.of(context)?.isCurrent ?? false) {
         Provider.of<ProfileP>(context, listen: false).getChecklist();
+
+        dashboardController.isLoading.value = true;
+        Profile.getDashboardData().then((vlue) {
+          dashboardController.dashbaordData.value = vlue;
+          dashboardController.isLoading.value = false;
+          setState(() {
+            isSwitched =
+                dashboardController.dashbaordData.value!.user!.published!;
+          });
+        });
       }
     });
 
