@@ -199,7 +199,8 @@ class _MyAppState extends State<MyApp> {
           } else {
             String url =
                 message.data['uri'].replaceFirst('https://nyoko.com', "");
-            GoRouter.of(rootNavigatorKey.currentContext!).push(url);
+            GoRouter.of(rootNavigatorKey.currentContext!)
+                .push('/${AppRoutes.notificationScreen}$url');
           }
         }
       }
