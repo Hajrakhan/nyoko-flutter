@@ -1,0 +1,61 @@
+{
+    "signup": {
+        "fullName": "Melina T",
+        "username": "melinanyoko",
+        "email": "melina@nyoko.com",
+        "password": "Nyoko@1234",
+        "newcurrency": "QAR",
+        "defaultcurrency": "USD"
+    },
+    "testphoto": {
+        "id": 632,
+        "firstName": "integrated",
+        "lastName": "test",
+        "username": "integratedtest",
+        "email": "integratedtest@nyoko.com",
+        "password": "Nyoko@1234"
+    },
+    "editprofile": {
+        "firstName": "Melina",
+        "lastName": "George"
+    },
+    "olduser": {
+        "id": 393,
+        "fullName": "Alam A",
+        "username": "alam_user",
+        "email": "alama@nyoko.com",
+        "password": "Nyoko@1234",
+        "newcurrency": "USD",
+        "defaultcurrency": "QAR",
+        "_comment1":"can be replaced with delete booking user"
+    },
+    "photographer": {
+        "id": 135,
+        "firstName": "Yusra",
+        "lastName": "Sarfaraz",
+        "username": "YusraSarfraz01",
+        "email": "yusrasarfaraz53@gmail.com",
+        "password": "Nyoko@12345",
+        "_comment1":"This photographer is for creating dispute on bookings"
+    },
+    "chatuser": {
+        "id": 392,
+        "fullName": "chatting user",
+        "username": "chatting_user",
+        "email": "chatting@nyoko.com",
+        "password": "Nyoko@1234",
+        "newcurrency": "USD",
+        "defaultcurrency": "QAR",
+        "_comment1": "Old user chats had issues that's why this user was created, chat user should be blockable that's why"
+    },
+    "deleteuser_booking": {
+        "id": 361,
+        "fullName": "new otptest",
+        "username": "newotptest",
+        "email": "newotptest@nyoko.com",
+        "password": "Nyoko@1234",
+        "newcurrency": "USD",
+        "defaultcurrency": "QAR",
+        "_comment1": "You donot need to update this user everytime  user created for dispute booking scenarios"
+    }
+}

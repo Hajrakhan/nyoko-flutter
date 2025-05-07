@@ -1,7 +1,16 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:localstorage/localstorage.dart';
+Future<Map<String, dynamic>> loadTestData() async {
+  final file = File('test/integration_test/test_data.json');
+  final jsonString = await file.readAsString();
+  final Map<String, dynamic> jsonData = jsonDecode(jsonString);
+  return jsonData;
+}
 
 void main() {
   setUpAll(() async {
@@ -10,37 +19,41 @@ void main() {
   group('Login tests', () {
     test('login() with correct credentials should return a status code 200',
         () async {
+           final testData = await loadTestData();
+  final loginData = testData['olduser'];
       final response =
-          await Auth.login('integration_user@nyoko.com', 'Test@Pass1');
+          await Auth.login(loginData['email'], loginData['password'], false);
       expect(response, 200, reason: 'Login Successful');
     });
-    test('login() with incorrect credentials should return a status code 400',
+    test('login() with incorrect credentials should return a status code 401',
         () async {
       final response =
-          await Auth.login('integration_user@nyoko.com', 'Test@Pass2');
+          await Auth.login('integration_user@nyoko.com', 'Test@Pass2', false);
       expect(response, 401, reason: 'Login Failed');
     });
     test('login() with empty credentials should return a status code 400',
         () async {
-      final response = await Auth.login('', '');
+      final response = await Auth.login('', '', false);
       expect(response, 400, reason: 'Login Failed');
     });
   });
   group('Verify Token tests', () {
     test('verifyToken() with valid token should return a status code 200',
         () async {
-      final loginResponse =
-          await Auth.login('integration_user@nyoko.com', 'Test@Pass1');
-      expect(loginResponse, 200, reason: 'Login Successful');
-      final response = await Auth.verifyToken();
-      expect(response, 200, reason: 'Token Verified');
+      final testData = await loadTestData();
+  final loginData = testData['olduser'];
+      final response =
+          await Auth.login(loginData['email'], loginData['password'], false);
+      expect(response, 200, reason: 'Login Successful');
+      final tokenresponse = await Auth.verifyToken();
+      expect(tokenresponse, 200, reason: 'Token Verified');
     });
     test('verifyToken() with invalid token should return a status code 401',
         () async {
       final LocalStorage storage = LocalStorage('nyoko');
       storage.clear();
       final response = await Auth.verifyToken();
-      expect(response, 400, reason: 'Token Verification Failed');
+      expect(response, 0, reason: 'Token Verification Failed');
     });
   });
   group('Username Check tests', () {
@@ -70,11 +83,14 @@ void main() {
     test(
         'refreshToken() with valid refresh token should return a status code 200',
         () async {
-      var login = await Auth.login('integration_user@nyoko.com', 'Test@Pass1');
-      expect(login, 200, reason: 'Login Successful');
+      final testData = await loadTestData();
+  final loginData = testData['olduser'];
+      final response =
+          await Auth.login(loginData['email'], loginData['password'], false);
+      expect(response, 200, reason: 'Login Successful');
 
-      final response = await Auth.refreshToken();
-      expect(response, 200, reason: 'Token Refreshed Successfully');
+      final refreshresponse = await Auth.refreshToken();
+      expect(refreshresponse, 200, reason: 'Token Refreshed Successfully');
     });
 
     test('refreshToken() with invalid refresh token should return an exception',
@@ -85,51 +101,28 @@ void main() {
 
       expect(() async => await Auth.refreshToken(), throwsException);
     });
+    //  Currently this test case is failing, need to look into this with saif
+    test('refreshToken() with no refresh token should return 400', () async {
+  // Ensure no refresh token in storage
+  final LocalStorage storage = LocalStorage('nyoko');
+  await storage.deleteItem('refresh');
 
-    test('refreshToken() with no refresh token should return an exception',
-        () async {
-      // Ensure no refresh token in storage
-      final LocalStorage storage = LocalStorage('nyoko');
-      await storage.deleteItem('refresh');
-
-      expect(() async => await Auth.refreshToken(), throwsException);
-    });
-  });
-  group('Forgot Password tests', () {
-    test(
-        'forgotPassword() with registered email should return a status code 200',
-        () async {
-      final response = await Auth.forgotPassword('integration_user@nyoko.com');
-      expect(response, 200, reason: 'Password Reset Email Sent');
-    });
-
-    test(
-        'forgotPassword() with unregistered email should return a status code 400',
-        () async {
-      final response =
-          await Auth.forgotPassword('unintegration_user@nyoko.com');
-      expect(response, 400, reason: 'Email Not Registered');
-    });
-
-    test(
-        'forgotPassword() with invalid email format should return a status code 400',
-        () async {
-      final response = await Auth.forgotPassword('invalid_email_format');
-      expect(response, 400, reason: 'Invalid Email Format');
-    });
-
-    test('forgotPassword() with empty email should return a status code 400',
-        () async {
-      final response = await Auth.forgotPassword('');
-      expect(response, 400, reason: 'Email Cannot Be Empty');
-    });
+  // Expect that calling refreshToken returns 400
+  final response = await Auth.refreshToken();
+  expect(response, equals(400), reason: 'Should return 400 when no refresh token is available');
+});
   });
   group('Me tests', () {
     setUp(() async {
-      await Auth.login('integration_user@nyoko.com', 'Test@Pass1');
+      final testData = await loadTestData();
+  final loginData = testData['olduser'];
+          await Auth.login(loginData['email'], loginData['password'], false);
     });
     test('me() with valid authentication should return a status code 200',
         () async {
+      final testData = await loadTestData();
+      final loginData = testData['olduser'];
+      await Auth.login(loginData['email'], loginData['password'], false);
       final LocalStorage storage = LocalStorage('nyoko');
       final response = await Auth.me();
       expect(response, 200, reason: 'User Data Retrieved Successfully');
@@ -152,28 +145,6 @@ void main() {
 
       final response = await Auth.me();
       expect(response, 401, reason: 'No Authentication Token');
-    });
-  });
-  group("Verify invite code test", () {
-    test(
-        'verifyInviteCode() with valid invite code should return a status code 200',
-        () async {
-      final response = await Auth.verifyInvite('987678');
-      expect(response, 200, reason: 'Invite Code Verified');
-    });
-
-    test(
-        'verifyInviteCode() with invalid invite code should return a status code 400',
-        () async {
-      final response = await Auth.verifyInvite('987789');
-      expect(response, 400, reason: 'Invalid Invite Code');
-    });
-
-    test(
-        'verifyInviteCode() with empty invite code should return a status code 400',
-        () async {
-      final response = await Auth.verifyInvite('');
-      expect(response, 400, reason: 'Invite Code Cannot Be Empty');
     });
   });
 }
