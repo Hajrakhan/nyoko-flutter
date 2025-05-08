@@ -3,7 +3,7 @@ class TextFieldHint {
   static String emailFeildHint = 'Email Address';
   static String passwordFieldHint = 'Password';
   static String fullnameFieldHint = 'Full Name';
-  static String usernameFieldHint = 'Username';
+  static String phonenumberHint = 'Phone Number';
   static String codeField = 'Code';
   static String newPassword = 'New Password';
   static String repeatPassword = 'Repeat Password';

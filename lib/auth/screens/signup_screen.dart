@@ -146,18 +146,13 @@ class SignupScreen extends StatelessWidget {
 
                                 inputField(
                                     context: context,
-                                    title: TextFieldHint.usernameFieldHint,
+                                    title: TextFieldHint.phonenumberHint,
                                     controller:
-                                        controller.usernameController.value,
+                                        controller.phoneNumberController.value,
                                     obscureText: false,
-                                    inputType: TextInputType.name,
-                                    validator: Validators.usernameValidation),
+                                    inputType: TextInputType.number,
+                                    validator: Validators.phoneValidation),
 
-                                const SizedBox(
-                                  height: 10,
-                                ),
-                                Text(TextFieldHint.usernameNote,
-                                    style: AppStyles.h10()),
                                 const SizedBox(
                                   height: 20,
                                 ),
@@ -366,16 +361,12 @@ class SignupScreen extends StatelessWidget {
 
                       inputField(
                           context: context,
-                          title: TextFieldHint.usernameFieldHint,
-                          controller: controller.usernameController.value,
+                          title: TextFieldHint.phonenumberHint,
+                          controller: controller.phoneNumberController.value,
                           obscureText: false,
-                          inputType: TextInputType.name,
-                          validator: Validators.usernameValidation),
+                          inputType: TextInputType.number,
+                          validator: Validators.phoneValidation),
 
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      Text(TextFieldHint.usernameNote, style: AppStyles.h10()),
                       const SizedBox(
                         height: 20,
                       ),

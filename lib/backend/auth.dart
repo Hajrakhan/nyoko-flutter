@@ -81,7 +81,7 @@ class Auth {
         body: {
           'first_name': firstName,
           'last_name': lastName,
-          'username': signup.username,
+          'phone': signup.phonenumber,
           'email': signup.email,
           'password': signup.password,
           're_password': signup.password,

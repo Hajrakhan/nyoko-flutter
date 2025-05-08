@@ -145,51 +145,51 @@ class AccountController extends GetxController {
   }
 
   onChangeUsername(context) {
-    usernameController.text = usernameController.text.trim();
-    RegExp usernameRegex = RegExp(r'^[a-zA-Z0-9_\,.]{8,20}$');
-    //validate the form
-    if (usernameController.text.isEmpty) {
-      isError.value = true;
-      error.value = ValidationErrors.emptyUsername;
-    } else if (passwordController.text.isEmpty) {
-      isError.value = true;
-      error.value = ValidationErrors.emptyPassword;
-    } else if (!usernameRegex.hasMatch(usernameController.text)) {
-      error.value = ValidationErrors.invalidUsername;
-      isError.value = true;
-    } else {
-      FocusScope.of(context).unfocus();
+    // usernameController.text = usernameController.text.trim();
+    // RegExp usernameRegex = RegExp(r'^[a-zA-Z0-9_\,.]{8,20}$');
+    // //validate the form
+    // if (usernameController.text.isEmpty) {
+    //   isError.value = true;
+    //   error.value = ValidationErrors.emptyUsername;
+    // } else if (passwordController.text.isEmpty) {
+    //   isError.value = true;
+    //   error.value = ValidationErrors.emptyPassword;
+    // } else if (!usernameRegex.hasMatch(usernameController.text)) {
+    //   error.value = ValidationErrors.invalidUsername;
+    //   isError.value = true;
+    // } else {
+    //   FocusScope.of(context).unfocus();
 
-      EasyLoading.show(status: LoadingMessage.loading);
-      LocalStorage storage;
-      Profile.updateUsername(
-        usernameController.text,
-        passwordController.text,
-      ).then((value) async {
-        EasyLoading.dismiss();
-        if (value['status'] == 200) {
-          storage = LocalStorage('nyoko');
-          storage.setItem('username', usernameController.text);
-          isError.value = false;
-          error.value = SuccessMessage.usernameUpdated;
-          await Future.delayed(const Duration(seconds: 3));
-          error.value = "";
-        } else {
-          isError.value = true;
-          var decodedJson = json.decode(value["message"].toString());
+    //   EasyLoading.show(status: LoadingMessage.loading);
+    //   LocalStorage storage;
+    //   Profile.updateUsername(
+    //     usernameController.text,
+    //     passwordController.text,
+    //   ).then((value) async {
+    //     EasyLoading.dismiss();
+    //     if (value['status'] == 200) {
+    //       storage = LocalStorage('nyoko');
+    //       storage.setItem('username', usernameController.text);
+    //       isError.value = false;
+    //       error.value = SuccessMessage.usernameUpdated;
+    //       await Future.delayed(const Duration(seconds: 3));
+    //       error.value = "";
+    //     } else {
+    //       isError.value = true;
+    //       var decodedJson = json.decode(value["message"].toString());
 
-          if (decodedJson.containsKey('username')) {
-            print(decodedJson);
-            error.value = decodedJson["username"][0];
+    //       if (decodedJson.containsKey('username')) {
+    //         print(decodedJson);
+    //         error.value = decodedJson["username"][0];
 
-            isError.value = true;
-          } else {
-            error.value = decodedJson["error"];
-            isError.value = true;
-          }
-        }
-      });
-    }
+    //         isError.value = true;
+    //       } else {
+    //         error.value = decodedJson["error"];
+    //         isError.value = true;
+    //       }
+    //     }
+    //   });
+    // }
   }
 
   onCancel(context, isWeb) {

@@ -21,7 +21,7 @@ import 'package:nyoko/Utils/functions/facebook_pixel.dart'
 class SignupController extends GetxController {
   //SIGN UP
   Rx<TextEditingController> nameController = TextEditingController().obs;
-  Rx<TextEditingController> usernameController = TextEditingController().obs;
+  Rx<TextEditingController> phoneNumberController = TextEditingController().obs;
   Rx<TextEditingController> emailController = TextEditingController().obs;
   Rx<TextEditingController> passwordController = TextEditingController().obs;
   Rx<TextEditingController> passwordController2 = TextEditingController().obs;
@@ -48,7 +48,7 @@ class SignupController extends GetxController {
   clearController() {
     otpController.value.clear();
     nameController.value.clear();
-    usernameController.value.clear();
+    phoneNumberController.value.clear();
     emailController.value.clear();
     passwordController.value.clear();
   }
@@ -61,7 +61,7 @@ class SignupController extends GetxController {
     otpController.value.dispose();
     otpFocusNode.value.dispose();
     nameController.value.dispose();
-    usernameController.value.dispose();
+    phoneNumberController.value.dispose();
     emailController.value.dispose();
     passwordController.value.dispose();
     super.dispose();
@@ -95,59 +95,42 @@ class SignupController extends GetxController {
           error.value = ValidationErrors.emailAlreadyExist;
           return;
         } else {
-          Auth.usernameCheck(usernameController.value.text).then((value) {
-            if (value != 200) {
-              FirebaseAnalytics.instance
-                  .logEvent(name: 'UsernameCheck', parameters: {
-                'username': usernameController.value.text,
-              });
-              isError.value = true;
-              error.value = ValidationErrors.usernameAlreadyExist;
-              return;
-            } else {
-              SignupModel signupModel = SignupModel(
-                fullName: nameController.value.text,
-                username: usernameController.value.text,
-                email: emailController.value.text,
-                password: passwordController.value.text,
-              );
-              Auth.signUp(signupModel).then((value) => {
-                    if (value.statusCode == 201)
-                      {
-                        isError.value = false,
-                        error.value = "",
-                        if (kIsWeb)
-                          {
-                            facebookPixel
-                                .completeRegistrationEventFacebookPixel()
-                          },
-                        GoRouter.of(context).push('/${AppRoutes.otpScreen}',
-                            extra: {"email": emailController.value.text})
-                        // Navigator.of(context).push(
-                        //     MaterialPageRoute(builder: (BuildContext context) {
-                        //   return OtpVerificationScreen(
-                        //       email: emailController.value.text);
-                        // }))
-                      },
-                    if (value.statusCode == 400)
-                      {
-                        _scrollToTop(),
-                        json.decode(value.body).forEach((key, value) => {
-                              isError.value = true,
-                              error.value = '${value[0]}'
-                            }),
-                        EasyLoading.dismiss(),
-                      },
-                    if (value.statusCode == 500)
-                      {
-                        isError.value = true,
-                        error.value = SystemErrorMessages.unableToSignIn,
-                        EasyLoading.dismiss(),
-                      },
+          SignupModel signupModel = SignupModel(
+            fullName: nameController.value.text,
+            phonenumber: phoneNumberController.value.text,
+            email: emailController.value.text,
+            password: passwordController.value.text,
+          );
+          Auth.signUp(signupModel).then((value) => {
+                if (value.statusCode == 201)
+                  {
+                    isError.value = false,
+                    error.value = "",
+                    if (kIsWeb)
+                      {facebookPixel.completeRegistrationEventFacebookPixel()},
+                    GoRouter.of(context).push('/${AppRoutes.otpScreen}',
+                        extra: {"email": emailController.value.text})
+                    // Navigator.of(context).push(
+                    //     MaterialPageRoute(builder: (BuildContext context) {
+                    //   return OtpVerificationScreen(
+                    //       email: emailController.value.text);
+                    // }))
+                  },
+                if (value.statusCode == 400)
+                  {
+                    _scrollToTop(),
+                    json.decode(value.body).forEach((key, value) =>
+                        {isError.value = true, error.value = '${value[0]}'}),
                     EasyLoading.dismiss(),
-                  });
-            }
-          });
+                  },
+                if (value.statusCode == 500)
+                  {
+                    isError.value = true,
+                    error.value = SystemErrorMessages.unableToSignIn,
+                    EasyLoading.dismiss(),
+                  },
+                EasyLoading.dismiss(),
+              });
         }
       });
     }

@@ -40,7 +40,6 @@ class Validators {
   static String? fullNameValidation(String? value) {
     // Remove leading and trailing spaces and print the value
     String trimmedValue = value!.trim();
-
     // Check if the input is empty
     if (trimmedValue.isEmpty) {
       return ValidationErrors.emptyName;
@@ -50,19 +49,10 @@ class Validators {
       return ValidationErrors.nameTooLong;
     }
     // Check if the input has at least two words
-    if (trimmedValue.split(' ').length < 2) {
-      return ValidationErrors.incompleteFullName;
-    }
+    // if (trimmedValue.split(' ').length < 2) {
+    //   return ValidationErrors.incompleteFullName;
+    // }
 
-    return null;
-  }
-
-  static String? usernameValidation(String? value) {
-    value = value!.trim();
-    RegExp usernameRegex = RegExp(r'^[a-zA-Z0-9_\,.]{8,20}$');
-    if (!usernameRegex.hasMatch(value)) {
-      return ValidationErrors.invalidUsername;
-    }
     return null;
   }
 
@@ -126,12 +116,25 @@ class Validators {
     return null;
   }
 
-  static String? phoneValidation(value) {
-    if (double.tryParse(value) == null) {
-      return null;
-    } else if (double.tryParse(value)! <= 0) {
+  static String? phoneValidation(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return ValidationErrors.emptyPhoneField;
+    }
+
+    final trimmedValue = value.trim();
+
+    // Check if it's a valid number and contains only digits
+    final isNumeric = RegExp(r'^\d+$').hasMatch(trimmedValue);
+
+    if (!isNumeric) {
       return ValidationErrors.invalidPhoneNumber;
     }
+
+    // Length check (adjust range based on your requirement)
+    if (trimmedValue.length < 9 || trimmedValue.length > 15) {
+      return ValidationErrors.invalidPhoneNumber;
+    }
+
     return null;
   }
 

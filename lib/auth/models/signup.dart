@@ -2,7 +2,7 @@ class SignupModel {
   String email;
   String password;
   String fullName;
-  String username;
+  String phonenumber;
   bool privacyPolicy;
   String error;
 
@@ -10,7 +10,7 @@ class SignupModel {
     this.email = '',
     this.password = '',
     this.fullName = '',
-    this.username = '',
+    this.phonenumber = '',
     this.privacyPolicy = false,
     this.error = '',
   });
@@ -18,7 +18,7 @@ class SignupModel {
   bool get isValid {
     return email.isNotEmpty &&
         password.isNotEmpty &&
-        username.isNotEmpty &&
+        phonenumber.isNotEmpty &&
         fullName.isNotEmpty &&
         privacyPolicy;
   }
@@ -44,7 +44,7 @@ class SignupModel {
       'email': email,
       'password': password,
       'fullName': fullName,
-      'username': username,
+      'phone': phonenumber,
       'privacyPolicy': privacyPolicy,
     };
   }
@@ -54,12 +54,12 @@ class SignupModel {
       email: json['email'],
       password: json['password'],
       fullName: json['fullName'],
-      username: json['username'],
+      phonenumber: json['username'],
     );
   }
 
   @override
   String toString() {
-    return 'SignupModel{email: $email, password: $password,fullName: $fullName, username: $username}';
+    return 'SignupModel{email: $email, password: $password,fullName: $fullName, phone: $phonenumber}';
   }
 }

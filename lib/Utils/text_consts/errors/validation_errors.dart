@@ -9,11 +9,12 @@ class ValidationErrors {
   static String emptyOtp = 'Please enter OTP sent to your email address';
 
   static String emptyEmailField = 'Please enter your email address';
+  static String emptyPhoneField = 'Please enter your Phone Number';
+
   static const String emptyFirstName = 'Please add your first name';
   static const String emptyLastName = 'Please add your last name';
   static const String emptyPassword = 'Please add your password';
   static const String emptyName = 'Please add your name';
-  static const String emptyUsername = 'Please add your username';
   static const String emptyBio = 'Please add your bio';
   static const String emptyDetails = 'Please add your details';
   static const String emptyLink = 'Please attach a link to photos';
@@ -41,7 +42,6 @@ class ValidationErrors {
 
   static String invalidEmail = 'Please enter a valid email address';
   static const String invalidPassword = 'Invalid password';
-  static const String invalidUsername = 'Please enter a valid username';
   static String invalidEmailPassword = 'Invalid email or password';
   static String invalidOTP = 'Please enter a valid invitation code';
   static String invalidUrl = "Unable to open this link, Invalid url";
@@ -59,7 +59,6 @@ class ValidationErrors {
   static String passwordmustbe8Chars = "Password must be at least 8 characters";
 
   static String emailAlreadyExist = 'Email already exists';
-  static String usernameAlreadyExist = 'Username already exists';
   static String wrongPassword = "Incorrect password please try again";
 }
 
