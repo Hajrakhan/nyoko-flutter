@@ -334,7 +334,7 @@ class SignupScreen extends StatelessWidget {
                             )
                           : const SizedBox.shrink(),
                       const SizedBox(
-                        height: 20,
+                        height: 15,
                       ),
                       inputField(
                           context: context,
@@ -344,7 +344,7 @@ class SignupScreen extends StatelessWidget {
                           inputType: TextInputType.name,
                           validator: Validators.fullNameValidation),
                       const SizedBox(
-                        height: 20,
+                        height: 15,
                       ),
                       inputField(
                           context: context,
@@ -355,7 +355,7 @@ class SignupScreen extends StatelessWidget {
                           validator: Validators.validateEmail),
 
                       const SizedBox(
-                        height: 20,
+                        height: 15,
                       ),
                       //note: Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Also, username cannot be less than 8 and greater than 20 characters.
 
@@ -368,7 +368,7 @@ class SignupScreen extends StatelessWidget {
                           validator: Validators.phoneValidation),
 
                       const SizedBox(
-                        height: 20,
+                        height: 15,
                       ),
 
                       inputField(
@@ -392,7 +392,7 @@ class SignupScreen extends StatelessWidget {
                           inputType: TextInputType.visiblePassword,
                           validator: Validators.passwordValidation),
                       const SizedBox(
-                        height: 10,
+                        height: 15,
                       ),
                       inputField(
                           context: context,
@@ -416,13 +416,13 @@ class SignupScreen extends StatelessWidget {
                           inputType: TextInputType.visiblePassword,
                           validator: Validators.passwordValidation),
                       const SizedBox(
-                        height: 20,
+                        height: 15,
                       ),
 
                       //note: Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Also, username cannot be less than 8 and greater than 20 characters.
                       Text(TextFieldHint.passwordNote, style: AppStyles.h10()),
                       const SizedBox(
-                        height: 40,
+                        height: 30,
                       ),
 
                       RichText(

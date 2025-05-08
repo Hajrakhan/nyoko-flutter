@@ -53,7 +53,7 @@ class ProfileModel {
       id: json["id"],
       username: json["username"],
       firstName: json["first_name"],
-      lastName: json["last_name"],
+      lastName: json["last_name"] ?? '',
       gender: json["gender"] ?? '',
       profileImage: json["profile_photo"] ?? '',
       coverImage: json["cover_photo"] ?? '',

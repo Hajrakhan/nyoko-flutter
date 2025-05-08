@@ -523,7 +523,7 @@ class _BecomePhotographerScreenState
                                 inputType: TextInputType.name,
                                 obscureText: false,
                                 validator: Validators.validateLastName,
-                                required: true),
+                                required: false),
 
                             const SizedBox(
                               height: 10,

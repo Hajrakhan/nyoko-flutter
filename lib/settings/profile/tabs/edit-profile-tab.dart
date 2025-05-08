@@ -135,7 +135,7 @@ class EditProfile extends StatelessWidget {
                           inputType: TextInputType.name,
                           obscureText: false,
                           validator: Validators.validateLastName,
-                          required: true),
+                          required: false),
 
                       const SizedBox(height: 12),
                       DropdownButtonFormField(
@@ -276,7 +276,7 @@ class EditProfile extends StatelessWidget {
                           inputType: TextInputType.phone,
                           obscureText: false,
                           validator: Validators.phoneValidation,
-                          required: false),
+                          required: true),
                       const SizedBox(
                         height: 20,
                       ),

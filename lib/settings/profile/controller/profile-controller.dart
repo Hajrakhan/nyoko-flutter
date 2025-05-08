@@ -100,7 +100,7 @@ class ProfileController extends GetxController {
     error.value = "";
     isError.value = false;
     firstName.text = profile.value.firstName!;
-    lastName.text = profile.value.lastName!;
+    lastName.text = profile.value.lastName ?? "";
     gender.value = genderOptions.contains(profile.value.gender)
         ? profile.value.gender!
         : "";

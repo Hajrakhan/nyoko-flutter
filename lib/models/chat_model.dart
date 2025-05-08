@@ -140,7 +140,7 @@ class ErId {
         id: json["id"],
         username: json["username"],
         firstName: json["first_name"],
-        lastName: json["last_name"],
+        lastName: json["last_name"] ?? "",
         email: json["email"],
         phone: json["phone"],
         currency: json["currency"],

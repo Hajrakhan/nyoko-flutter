@@ -169,7 +169,7 @@ class EditProfileWeb extends StatelessWidget {
                                               obscureText: false,
                                               validator:
                                                   Validators.validateLastName,
-                                              required: true),
+                                              required: false),
                                         ),
                                       ],
                                     ),
@@ -362,7 +362,7 @@ class EditProfileWeb extends StatelessWidget {
                                         inputType: TextInputType.phone,
                                         obscureText: false,
                                         validator: Validators.phoneValidation,
-                                        required: false),
+                                        required: true),
                                     const SizedBox(
                                       height: 20,
                                     ),

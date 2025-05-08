@@ -22,8 +22,9 @@ class Validators {
 
   static String? validateLastName(String? value) {
     if (value!.isEmpty) {
-      return ValidationErrors.emptyLastName;
+      return null;
     }
+
     return null;
   }
 

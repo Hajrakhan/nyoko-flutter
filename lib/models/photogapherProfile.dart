@@ -201,7 +201,7 @@ class PhotographerFullProfile {
       id: json["id"],
       username: json["username"],
       firstName: json["first_name"],
-      lastName: json["last_name"],
+      lastName: json["last_name"] ?? "",
       email: json["email"],
       phone: json["phone"],
       languages: json["languages"],
