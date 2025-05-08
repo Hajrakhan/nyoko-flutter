@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/routes/app_routes.dart';
-import 'package:nyoko/admin/screens/pending-photographer-profile/photographer.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/auth/screens/forgot-password/forget_password_screen.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
@@ -49,17 +48,6 @@ import 'package:nyoko/Utils/functions/web-functions.dart'
     if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
 
 class AppRouteList {
-  //admin
-  // admin Photographer
-  adminPhotographer() => GoRoute(
-      path: '${AppRoutes.adminPhotoProfile}/:photographerId',
-      builder: (_, __) {
-        int id =
-            int.parse(decodeBookingId(__.pathParameters['photographerId']!));
-        return PhotographerProfileAdmin(id: id);
-      },
-      routes: [AppRouteList().packagesDetailScreen(null)]);
-
   //AUTH
   loginScreen(_shellNavigatorKey, String path) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
