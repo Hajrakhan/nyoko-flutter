@@ -229,10 +229,10 @@ class BookingDetailController extends GetxController {
   String? get pacakgeName => selectedBooking!.value.bookingItemId?.name;
   int? get bookingId => selectedBooking!.value.id!;
 
-  String? get name => AuthController().getMyId() ==
-          selectedBooking!.value.photographer!.id
-      ? "${selectedBooking!.value.user!.firstName!} ${selectedBooking!.value.user!.lastName!}"
-      : '${selectedBooking!.value.photographer!.firstName!} ${selectedBooking!.value.photographer!.lastName!}';
+  String? get name =>
+      AuthController().getMyId() == selectedBooking!.value.photographer!.id
+          ? "${selectedBooking!.value.user!.firstName!}"
+          : '${selectedBooking!.value.photographer!.firstName!} ';
 
   String get duration => selectedBooking == null
       ? ""

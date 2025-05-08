@@ -228,8 +228,6 @@ class _BecomePhotographerScreenState
                                     "" ||
                                 profileController.profile.value.firstName ==
                                     "" ||
-                                profileController.profile.value.lastName ==
-                                    "" ||
                                 profileController.profile.value.homeLocation ==
                                     "" ||
                                 profileController.profile.value.about == ""
@@ -293,7 +291,6 @@ class _BecomePhotographerScreenState
                               "" &&
                           profileController.profile.value.coverImage == "" &&
                           profileController.profile.value.firstName == "" &&
-                          profileController.profile.value.lastName == "" &&
                           profileController.profile.value.homeLocation == "" &&
                           profileController.profile.value.about == "" &&
                           profileController
@@ -303,7 +300,6 @@ class _BecomePhotographerScreenState
                       if (profileController.profile.value.profileImage != "" &&
                           profileController.profile.value.coverImage != "" &&
                           profileController.profile.value.firstName != "" &&
-                          profileController.profile.value.lastName != "" &&
                           profileController.profile.value.homeLocation != "" &&
                           profileController.profile.value.about != "" &&
                           profileController
@@ -891,7 +887,6 @@ class _BecomePhotographerScreenState
           profileController.profile.value.profileImage != "" &&
               profileController.profile.value.coverImage != "" &&
               profileController.profile.value.firstName != "" &&
-              profileController.profile.value.lastName != "" &&
               profileController.profile.value.homeLocation != "" &&
               profileController.profile.value.about != "";
 
@@ -949,17 +944,12 @@ class _BecomePhotographerScreenState
             EasyLoading.showSuccess(SuccessMessage.idCardUploaded);
             await Future.delayed(Duration(seconds: 2));
             EasyLoading.dismiss();
-            if (becomephotographerController
-                        .profileController.profile.value.profileImage !=
-                    "" &&
+            if (becomephotographerController.profileController.profile.value.profileImage != "" &&
                 becomephotographerController
                         .profileController.profile.value.coverImage !=
                     "" &&
                 becomephotographerController
                         .profileController.profile.value.firstName !=
-                    "" &&
-                becomephotographerController
-                        .profileController.profile.value.lastName !=
                     "" &&
                 becomephotographerController
                         .profileController.profile.value.homeLocation !=

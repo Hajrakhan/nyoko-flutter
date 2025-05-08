@@ -28,7 +28,6 @@ class BecomePhotographerReusedWidgets {
           profileController.profile.value.profileImage != "" &&
               profileController.profile.value.coverImage != "" &&
               profileController.profile.value.firstName != "" &&
-              profileController.profile.value.lastName != "" &&
               profileController.profile.value.homeLocation != "" &&
               profileController.profile.value.about != "";
 
