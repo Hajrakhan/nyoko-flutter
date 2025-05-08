@@ -776,7 +776,7 @@ class PackageDetailWeb extends StatelessWidget {
                 width: width1 - 200,
                 padding: const EdgeInsets.only(top: 10),
                 child: Text(
-                    '${packagesController.selectedPackage.value.bookingItem!.photographerId!.firstName} ${packagesController.selectedPackage.value.bookingItem!.photographerId!.lastName}',
+                    '${packagesController.selectedPackage.value.bookingItem!.photographerId!.firstName}',
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: WebStyles.h4BoldLato()),

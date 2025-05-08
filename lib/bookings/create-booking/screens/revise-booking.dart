@@ -89,9 +89,9 @@ Widget header(BookingModel bookingModel) {
                         ),
                         TextSpan(
                           text: isPhotographer
-                              ? '${bookingModel.user!.firstName ?? ''} ${bookingModel.user!.lastName ?? ''}'
+                              ? '${bookingModel.user!.firstName ?? ''}'
                                   .capitalize
-                              : '${bookingModel.photographer!.firstName ?? ''} ${bookingModel.photographer!.lastName ?? ''}'
+                              : '${bookingModel.photographer!.firstName ?? ''}'
                                   .capitalize,
                           style: const TextStyle(
                             fontSize: 15,
@@ -110,7 +110,7 @@ Widget header(BookingModel bookingModel) {
                       children: [
                         TextSpan(
                             text:
-                                '${bookingModel.photographer!.firstName ?? ''} ${bookingModel.photographer!.lastName ?? ''}',
+                                '${bookingModel.photographer!.firstName ?? ''}',
                             style: AppStyles.mediumSemiBoldBody()),
                       ],
                     ),

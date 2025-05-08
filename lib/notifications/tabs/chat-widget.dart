@@ -105,8 +105,8 @@ class _ChatAppWidgetState extends State<ChatAppWidget> {
                       ? chats.chat?.userId?.profilePhoto
                       : chats.chat?.photographerId?.profilePhoto,
                   title: widget.role == 'photographer'
-                      ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
-                      : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
+                      ? '${chats.chat?.userId?.firstName}'
+                      : '${chats.chat?.photographerId?.firstName}',
                   time: timeAgo(chats.message?.created),
                   context: context,
                   subtitle: chats.message!.type == 'text'
@@ -138,8 +138,8 @@ class _ChatAppWidgetState extends State<ChatAppWidget> {
                         ? chats.chat!.userId!.id!
                         : chats.chat!.photographerId!.id!;
                     String name = widget.role == 'photographer'
-                        ? "${chats.chat!.userId!.firstName!}  ${chats.chat!.userId!.lastName}"
-                        : "${chats.chat!.photographerId!.firstName} ${chats.chat!.photographerId!.lastName}";
+                        ? "${chats.chat!.userId!.firstName!}"
+                        : "${chats.chat!.photographerId!.firstName}";
                     String profilePicture = widget.role == 'photographer'
                         ? chats.chat!.userId!.profilePhoto!
                         : chats.chat!.photographerId!.profilePhoto!;

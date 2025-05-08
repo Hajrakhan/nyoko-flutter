@@ -51,9 +51,7 @@ class PhotographerController extends GetxController {
   }
 
   String? get profilePhoto => photographerProfile.value.profilePhoto ?? null;
-  String get fullName =>
-      "${photographerProfile.value.firstName} ${photographerProfile.value.lastName}"
-          .capitalize!;
+  String get fullName => "${photographerProfile.value.firstName}".capitalize!;
   String? get coverPhoto => photographerProfile.value.coverPhoto ?? null;
   String? get homeLocation => photographerProfile.value.homeLocation ?? null;
   String? get about => photographerProfile.value.about ?? null;

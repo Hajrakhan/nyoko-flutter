@@ -452,7 +452,7 @@ class _CalenderScreenState extends State<CalenderScreen> {
                 ? RequestCardWeb(
                     booking: booking,
                     name: booking.user != null
-                        ? '${booking.user!.firstName}  ${booking.user!.lastName}'
+                        ? '${booking.user!.firstName}'
                         : "",
                     location: booking.bookingLocation == ''
                         ? 'No location'
@@ -474,7 +474,7 @@ class _CalenderScreenState extends State<CalenderScreen> {
                     context: context,
                     booking: booking,
                     name: booking.user != null
-                        ? '${booking.user!.firstName}  ${booking.user!.lastName}'
+                        ? '${booking.user!.firstName}'
                         : "",
                     location: booking.bookingLocation == ''
                         ? 'No location'

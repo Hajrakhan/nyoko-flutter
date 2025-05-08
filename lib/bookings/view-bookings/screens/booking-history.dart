@@ -96,8 +96,8 @@ class BookingHistory extends StatelessWidget {
                                                                   index],
                                                               name: controller
                                                                       .isPhotographer
-                                                                  ? '${controller.discardedBookings[index].user?.firstName}  ${controller.discardedBookings[index].user?.lastName}'
-                                                                  : '${controller.discardedBookings[index].photographer?.firstName}  ${controller.discardedBookings[index].photographer?.lastName}',
+                                                                  ? '${controller.discardedBookings[index].user?.firstName}'
+                                                                  : '${controller.discardedBookings[index].photographer?.firstName}',
                                                               location: controller
                                                                           .discardedBookings[
                                                                               index]
@@ -190,8 +190,8 @@ class BookingHistory extends StatelessWidget {
                               context: context,
                               booking: controller.discardedBookings[index],
                               name: controller.isPhotographer
-                                  ? '${controller.discardedBookings[index].user?.firstName}  ${controller.discardedBookings[index].user?.lastName}'
-                                  : '${controller.discardedBookings[index].photographer?.firstName}  ${controller.discardedBookings[index].photographer?.lastName}',
+                                  ? '${controller.discardedBookings[index].user?.firstName}'
+                                  : '${controller.discardedBookings[index].photographer?.firstName}',
                               location: controller.discardedBookings[index]
                                           .bookingLocation ==
                                       ''

@@ -122,7 +122,7 @@ class SearchPhotographer extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${suggestion.firstName} ${suggestion.lastName}'.capitalize!,
+                  '${suggestion.firstName}'.capitalize!,
                   style: AppStyles.bodySemiBold(
                     color: ColorConsts.kHeadingsAndLogosColor,
                   ),

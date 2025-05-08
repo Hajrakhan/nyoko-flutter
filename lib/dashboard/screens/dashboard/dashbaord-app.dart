@@ -108,7 +108,7 @@ class DashboardScreenApp extends StatelessWidget {
                                               .pendingBookings[index - 1]
                                               .user !=
                                           null
-                                      ? '${photoshootController.pendingBookings[index - 1].user!.firstName}  ${photoshootController.pendingBookings[index - 1].user!.lastName}'
+                                      ? '${photoshootController.pendingBookings[index - 1].user!.firstName}'
                                       : "",
                                   location: photoshootController
                                               .pendingBookings[index - 1]

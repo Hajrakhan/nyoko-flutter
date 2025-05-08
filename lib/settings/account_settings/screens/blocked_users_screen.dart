@@ -112,7 +112,7 @@ Widget blockedUsersWidget(context, isWeb) {
                                   SizedBox(
                                     width: 130,
                                     child: Text(
-                                        "${accountController.blockedUsers[i].blockedUser!.firstName!} ${accountController.blockedUsers[i].blockedUser!.lastName!}",
+                                        "${accountController.blockedUsers[i].blockedUser!.firstName!}",
                                         overflow: TextOverflow.ellipsis,
                                         style: AppStyles.smallBody(
                                           ColorConsts.kBodyTextColor,

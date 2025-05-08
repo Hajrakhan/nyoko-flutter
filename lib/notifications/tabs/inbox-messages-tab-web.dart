@@ -122,8 +122,8 @@ class _InboxMessageTabState extends State<InboxMessageTabWeb> {
                             ? chats.chat?.userId?.profilePhoto
                             : chats.chat?.photographerId?.profilePhoto,
                         title: widget.role == 'photographer'
-                            ? '${chats.chat?.userId?.firstName} ${chats.chat?.userId?.lastName}'
-                            : '${chats.chat?.photographerId?.firstName} ${chats.chat?.photographerId?.lastName}',
+                            ? '${chats.chat?.userId?.firstName}'
+                            : '${chats.chat?.photographerId?.firstName}',
                         time: timeAgo(chats.message?.created),
                         context: context,
                         subtitle: chats.message!.type == 'text'
@@ -188,8 +188,8 @@ class _InboxMessageTabState extends State<InboxMessageTabWeb> {
                   ? selectedItem.userId!.id
                   : selectedItem.photographerId!.id;
               final name = isVerifiedPhotographer
-                  ? '${selectedItem?.userId!.firstName} ${selectedItem?.userId!.lastName}'
-                  : '${selectedItem?.photographerId?.firstName} ${selectedItem?.photographerId?.lastName}';
+                  ? '${selectedItem?.userId!.firstName}'
+                  : '${selectedItem?.photographerId?.firstName}';
               final avatar = isVerifiedPhotographer
                   ? selectedItem?.userId!.profilePhoto
                   : selectedItem?.photographerId?.profilePhoto;

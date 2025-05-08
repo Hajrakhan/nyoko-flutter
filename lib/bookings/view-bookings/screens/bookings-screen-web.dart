@@ -216,8 +216,8 @@ class _PhotoshootScreenWebState extends State<PhotoshootScreenWeb> {
                         booking: bookings[index],
                         key: ValueKey(bookings[index].id),
                         name: photoshootController.isPhotographer
-                            ? '${bookings[index].user?.firstName}  ${bookings[index].user?.lastName}'
-                            : '${bookings[index].photographer?.firstName}  ${bookings[index].photographer?.lastName}',
+                            ? '${bookings[index].user?.firstName}'
+                            : '${bookings[index].photographer?.firstName}',
                         location: '${bookings[index].bookingLocation}',
                         avatar: photoshootController.isPhotographer
                             ? '${bookings[index].user?.profilePhoto}'

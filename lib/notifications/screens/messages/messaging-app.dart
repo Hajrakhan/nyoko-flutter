@@ -104,7 +104,7 @@ class _MessagingScreenAppState extends State<MessagingScreenApp> {
     await UserData().getUserData(widget.id!).then((value) {
       setState(() {
         final data = value;
-        widget.name = '${data.firstName} ${data.lastName}';
+        widget.name = '${data.firstName}';
         widget.avatar = data.profilePhoto;
         EasyLoading.dismiss();
       });

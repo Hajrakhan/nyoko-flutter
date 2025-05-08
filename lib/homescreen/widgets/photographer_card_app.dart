@@ -99,7 +99,7 @@ class PhotographerCardApp extends StatelessWidget {
                 Container(
                   width: MediaQuery.of(context).size.width * 0.36,
                   child: Text(
-                    '${'${user!.photographer!.firstName}'.capitalize} ${'${user!.photographer!.lastName}'.capitalize}',
+                    '${'${user!.photographer!.firstName}'.capitalize}',
                     style: AppStyles.smallBodySemiBold(ColorConsts.kTextColor),
                     overflow: TextOverflow.ellipsis,
                   ),

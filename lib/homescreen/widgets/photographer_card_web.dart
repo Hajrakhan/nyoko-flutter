@@ -59,7 +59,7 @@ class PhotographerCardWeb extends StatelessWidget {
                           FittedBox(
                             fit: BoxFit.scaleDown,
                             child: Text(
-                                '${'${user!.photographer!.firstName}'.capitalize} ${'${user!.photographer!.lastName}'.capitalize}',
+                                '${'${user!.photographer!.firstName}'.capitalize}',
                                 style: WebStyles.h7bold()),
                           ),
                           Text('Portrait', style: WebStyles.h10()),

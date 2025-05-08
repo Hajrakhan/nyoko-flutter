@@ -377,7 +377,7 @@ class PhotographerScreenApp extends StatelessWidget {
                     GoRouter.of(context).go(
                         '$route/${encodeBookingId(value.chat!.id.toString())}',
                         extra: {
-                          "name": ' ${snapshot.firstName} ${snapshot.lastName}',
+                          "name": ' ${snapshot.firstName}',
                           "avatar": snapshot.profilePhoto
                         })
                   });

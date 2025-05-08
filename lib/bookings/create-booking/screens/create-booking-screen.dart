@@ -9,14 +9,11 @@ import 'package:nyoko/bookings/create-booking/screens/create-booking-widgets.dar
 import 'package:nyoko/bookings/create-booking/widgets/CreateReusedWidget.dart';
 import 'package:nyoko/bookings/create-booking/widgets/create-reused-web-widgets.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
-import 'package:nyoko/homescreen/photogrpaher.dart/profile/widgets/loading-app.dart';
-import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/bookings/create-booking/widgets/select-location-screen.dart';
 
 import 'package:nyoko/Utils/functions/web-functions.dart'
     if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:shimmer/shimmer.dart';
 
 class CreateBookingScreen extends StatefulWidget {
@@ -109,8 +106,11 @@ class _CreateBookingScreenState extends State<CreateBookingScreen> {
                                           .photographerProfile
                                           .value
                                           .profilePhoto,
-                                      name:
-                                          '${photographerController.photographerProfile.value.firstName ?? ''} ${photographerController.photographerProfile.value.lastName ?? ''}'),
+                                      name: photographerController
+                                              .photographerProfile
+                                              .value
+                                              .firstName ??
+                                          ''),
                                 ),
                                 if (photographerController.loading.value ==
                                     false)
@@ -278,8 +278,9 @@ class _CreateBookingScreenState extends State<CreateBookingScreen> {
                             isWeb: false,
                             profilePhoto: photographerController
                                 .photographerProfile.value.profilePhoto,
-                            name:
-                                '${photographerController.photographerProfile.value.firstName ?? ''} ${photographerController.photographerProfile.value.lastName ?? ''}'),
+                            name: photographerController
+                                    .photographerProfile.value.firstName ??
+                                ''),
                         CreateReusedWidget.divider(),
                         CreateReusedWidget.ratingAndPrice(
                             price: photographerController

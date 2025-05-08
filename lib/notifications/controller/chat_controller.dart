@@ -79,10 +79,6 @@ class ChatControllerGetx extends GetxController {
     }
   }
 
-  get getName => AuthController().isVerifiedPhotographer
-      ? '${chat.value.chat!.userId?.firstName} ${chat.value.chat!.userId?.lastName}'
-      : '${chat.value.chat!.photographerId?.firstName} ${chat.value.chat!.photographerId?.lastName}';
-
   get getLocation => "Qatar";
 
   get getId => AuthController().isVerifiedPhotographer

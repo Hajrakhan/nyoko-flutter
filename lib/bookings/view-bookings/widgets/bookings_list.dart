@@ -54,10 +54,9 @@ class BookingCradsList extends StatelessWidget {
         try {
           String name = '';
           if (controller.isOwner(booking.user!.id!)) {
-            name =
-                "${booking.photographer!.firstName} ${booking.photographer!.lastName}";
+            name = "${booking.photographer!.firstName}";
           } else {
-            name = "${booking.user!.firstName} ${booking.user!.lastName}";
+            name = "${booking.user!.firstName}";
           }
           return name;
         } catch (e) {

@@ -117,7 +117,7 @@ class _DashboardWebScreenState extends State<DashboardWebScreen> {
                                                                   index]
                                                               .user !=
                                                           null
-                                                      ? '${photoshootController.pendingBookings[index].user!.firstName}  ${photoshootController.pendingBookings[index].user!.lastName}'
+                                                      ? '${photoshootController.pendingBookings[index].user!.firstName}'
                                                       : "",
                                                   location: photoshootController
                                                               .pendingBookings[

@@ -87,10 +87,7 @@ class BookMarkedUserScreen extends StatelessWidget {
                                             .bookmarkedUsers[index]
                                             .bookmarkedUser!
                                             .firstName,
-                                        lastName: homeController
-                                            .bookmarkedUsers[index]
-                                            .bookmarkedUser!
-                                            .lastName,
+                                        lastName: "",
                                         coverPhoto: homeController
                                             .bookmarkedUsers[index]
                                             .bookmarkedUser!
@@ -212,10 +209,7 @@ class BookMarkedUserScreen extends StatelessWidget {
                                                   .bookmarkedUsers[index]
                                                   .bookmarkedUser!
                                                   .firstName,
-                                              lastName: homeController
-                                                  .bookmarkedUsers[index]
-                                                  .bookmarkedUser!
-                                                  .lastName,
+                                              lastName: "",
                                               coverPhoto: homeController
                                                   .bookmarkedUsers[index]
                                                   .bookmarkedUser!
