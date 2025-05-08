@@ -115,11 +115,9 @@ class SignupScreen extends StatelessWidget {
                                     ),
                                   ],
                                 ),
-
                                 const SizedBox(
                                   height: 20,
                                 ),
-
                                 inputField(
                                     context: context,
                                     title: TextFieldHint.fullnameFieldHint,
@@ -138,12 +136,9 @@ class SignupScreen extends StatelessWidget {
                                     obscureText: false,
                                     inputType: TextInputType.emailAddress,
                                     validator: Validators.validateEmail),
-
                                 const SizedBox(
                                   height: 20,
                                 ),
-                                //note: Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Also, username cannot be less than 8 and greater than 20 characters.
-
                                 inputField(
                                     context: context,
                                     title: TextFieldHint.phonenumberHint,
@@ -152,7 +147,6 @@ class SignupScreen extends StatelessWidget {
                                     obscureText: false,
                                     inputType: TextInputType.number,
                                     validator: Validators.phoneValidation),
-
                                 const SizedBox(
                                   height: 20,
                                 ),
@@ -178,7 +172,6 @@ class SignupScreen extends StatelessWidget {
                                     ),
                                     inputType: TextInputType.visiblePassword,
                                     validator: Validators.passwordValidation),
-
                                 const SizedBox(
                                   height: 10,
                                 ),
@@ -206,12 +199,9 @@ class SignupScreen extends StatelessWidget {
                                     ),
                                     inputType: TextInputType.visiblePassword,
                                     validator: Validators.passwordValidation),
-
                                 SizedBox(
                                   height: 10,
                                 ),
-
-                                //note: Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Also, username cannot be less than 8 and greater than 20 characters.
                                 Text(TextFieldHint.passwordNote,
                                     style: AppStyles.h10()),
                                 const SizedBox(
@@ -353,12 +343,9 @@ class SignupScreen extends StatelessWidget {
                           obscureText: false,
                           inputType: TextInputType.emailAddress,
                           validator: Validators.validateEmail),
-
                       const SizedBox(
                         height: 15,
                       ),
-                      //note: Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Also, username cannot be less than 8 and greater than 20 characters.
-
                       inputField(
                           context: context,
                           title: TextFieldHint.phonenumberHint,
@@ -366,11 +353,9 @@ class SignupScreen extends StatelessWidget {
                           obscureText: false,
                           inputType: TextInputType.number,
                           validator: Validators.phoneValidation),
-
                       const SizedBox(
                         height: 15,
                       ),
-
                       inputField(
                           context: context,
                           title: TextFieldHint.passwordFieldHint,
@@ -418,13 +403,10 @@ class SignupScreen extends StatelessWidget {
                       const SizedBox(
                         height: 15,
                       ),
-
-                      //note: Only letters(a-z), numbers(0-9), underscore(_), and periods(,) are allowed. Also, username cannot be less than 8 and greater than 20 characters.
                       Text(TextFieldHint.passwordNote, style: AppStyles.h10()),
                       const SizedBox(
                         height: 30,
                       ),
-
                       RichText(
                         text: TextSpan(
                           style: AppStyles.h10SemiBold(

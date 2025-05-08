@@ -8,7 +8,6 @@ import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dar
 import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
 import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
-import 'package:nyoko/settings/account_settings/screens/change_username_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/account_settings/screens/revenue.dart';
 import 'package:nyoko/settings/account_settings/widgets/account-setting-list.dart';
@@ -107,16 +106,8 @@ class _AccountScreenWebState extends State<AccountScreenWeb> {
                                       child: changePassword(
                                           context, true, formKeyPassword));
                                 }
+
                                 if (accountController.isSelected.value == 3) {
-                                  return Container(
-                                      margin: const EdgeInsets.only(right: 20),
-                                      width: MediaQuery.of(context).size.width *
-                                              0.375 +
-                                          20,
-                                      child: changeUsernameWidget(
-                                          context, true, formKeyUsername));
-                                }
-                                if (accountController.isSelected.value == 4) {
                                   return Container(
                                       margin: const EdgeInsets.only(right: 20),
                                       width: MediaQuery.of(context).size.width *
@@ -125,7 +116,7 @@ class _AccountScreenWebState extends State<AccountScreenWeb> {
                                       child:
                                           changeCurrencyWidget(context, true));
                                 }
-                                if (accountController.isSelected.value == 5) {
+                                if (accountController.isSelected.value == 4) {
                                   return Container(
                                       margin: const EdgeInsets.only(right: 20),
                                       width: MediaQuery.of(context).size.width *
@@ -133,7 +124,7 @@ class _AccountScreenWebState extends State<AccountScreenWeb> {
                                           20,
                                       child: blockedUsersWidget(context, true));
                                 }
-                                if (accountController.isSelected.value == 6) {
+                                if (accountController.isSelected.value == 5) {
                                   return Container(
                                       margin: const EdgeInsets.only(right: 20),
                                       width: MediaQuery.of(context).size.width *

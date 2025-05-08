@@ -25,7 +25,6 @@ import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dar
 import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
 import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
-import 'package:nyoko/settings/account_settings/screens/change_username_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
 import 'package:nyoko/settings/account_settings/screens/revenue.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
@@ -359,11 +358,7 @@ class AppRouteList {
       path: AppRoutes.blockedUsersScreen,
       redirect: (context, state) => redirect(context),
       builder: (_, __) => const BlockedUsersScreen());
-  changeUsername(_shellNavigatorKey) => GoRoute(
-      path: AppRoutes.changeUsernameScreen,
-      parentNavigatorKey: _shellNavigatorKey,
-      redirect: (context, state) => redirect(context),
-      builder: (_, __) => ChangeUsernameScreen());
+
   changePassword(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.changepasswordScreen,
       parentNavigatorKey: _shellNavigatorKey,

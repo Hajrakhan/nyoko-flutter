@@ -359,23 +359,6 @@ class Profile {
     }
   }
 
-  //user/update/username/
-  //Update Username
-  static Future updateUsername(String username, String password) async {
-    try {
-      final response = await ApiWrapper.post('/user/update/username/',
-          isauthenticated: true,
-          body: {'username': username, 'password': password});
-
-      return {
-        'status': response.statusCode,
-        'message': response.body.toString()
-      };
-    } catch (e) {
-      throw Exception(e);
-    }
-  }
-
   static Future<DashbaordData?> getDashboardData() async {
     try {
       final response =

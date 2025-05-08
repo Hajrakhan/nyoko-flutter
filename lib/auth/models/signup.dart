@@ -54,7 +54,7 @@ class SignupModel {
       email: json['email'],
       password: json['password'],
       fullName: json['fullName'],
-      phonenumber: json['username'],
+      phonenumber: json['phone'],
     );
   }
 

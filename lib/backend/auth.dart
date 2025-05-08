@@ -144,16 +144,6 @@ class Auth {
     }
   }
 
-  //username check
-  static Future<int> usernameCheck(String username) async {
-    try {
-      final response = await ApiWrapper.get('/user/check/username/$username');
-      return response.statusCode;
-    } catch (e) {
-      throw Exception(e);
-    }
-  }
-
   //email check
   static Future<int> emailCheck(String email) async {
     try {
