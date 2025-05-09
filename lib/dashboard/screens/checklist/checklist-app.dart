@@ -60,37 +60,46 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
     return Scaffold(
         appBar: AppBar(
           actions: [
-            if (dashboardController.dashbaordData.value!.profileCompletion! ==
-                100)
-              if (isSwitched == true)
-                Container(
-                  padding: EdgeInsets.only(right: 20),
-                  child: GestureDetector(
-                      onTap: () {
-                        final currentPath = GoRouter.of(context)
-                            .routerDelegate
-                            .currentConfiguration
-                            .fullPath;
-                        String userId = encodeBookingId(dashboardController
-                            .dashbaordData.value!.user!.id
-                            .toString());
-                        if (kIsWeb) {
-                          BookingDetailWidgets().openPhotogrpapherProfile(
-                            dashboardController.dashbaordData.value!.user!.id
-                                .toString(),
-                            context,
-                          );
-                        } else {
-                          GoRouter.of(context).go(
-                              '$currentPath/${AppRoutes.photographerProfileScreen}/$userId');
-                        }
-                      },
-                      child: SvgPicture.asset(
-                        'assets/icons/visiblity.svg',
-                        height: 25,
-                        width: 27,
-                      )),
-                ),
+            Obx(
+              () => dashboardController.isLoading.value == false
+                  ? dashboardController
+                                  .dashbaordData.value?.profileCompletion! ==
+                              100 &&
+                          isSwitched == true
+                      ? Container(
+                          padding: EdgeInsets.only(right: 20),
+                          child: GestureDetector(
+                              onTap: () {
+                                final currentPath = GoRouter.of(context)
+                                    .routerDelegate
+                                    .currentConfiguration
+                                    .fullPath;
+                                String userId = encodeBookingId(
+                                    dashboardController
+                                        .dashbaordData.value!.user!.id
+                                        .toString());
+                                if (kIsWeb) {
+                                  BookingDetailWidgets()
+                                      .openPhotogrpapherProfile(
+                                    dashboardController
+                                        .dashbaordData.value!.user!.id
+                                        .toString(),
+                                    context,
+                                  );
+                                } else {
+                                  GoRouter.of(context).go(
+                                      '$currentPath/${AppRoutes.photographerProfileScreen}/$userId');
+                                }
+                              },
+                              child: SvgPicture.asset(
+                                'assets/icons/visiblity.svg',
+                                height: 25,
+                                width: 27,
+                              )),
+                        )
+                      : SizedBox()
+                  : SizedBox(),
+            )
           ],
         ),
         body: Consumer<ProfileP>(builder: (context, ProfileP user, child) {
@@ -139,21 +148,21 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
                       height: 150, // Adjust the height as needed
                       decoration: BoxDecoration(
                         image: DecorationImage(
-                          image: user.checklist!.profileCompletionPercentage ==
+                          image: user.checklist?.profileCompletionPercentage ==
                                   0
                               ? const AssetImage(
                                   'assets/charts/checklist_25.png')
-                              : user.checklist!.profileCompletionPercentage ==
+                              : user.checklist?.profileCompletionPercentage ==
                                       50
                                   ? const AssetImage(
                                       'assets/charts/checklist_50.png')
-                                  : user.checklist!
-                                              .profileCompletionPercentage ==
+                                  : user.checklist
+                                              ?.profileCompletionPercentage ==
                                           75
                                       ? const AssetImage(
                                           'assets/charts/checklist_75.png')
-                                      : user.checklist!
-                                                  .profileCompletionPercentage ==
+                                      : user.checklist
+                                                  ?.profileCompletionPercentage ==
                                               100
                                           ? const AssetImage(
                                               'assets/charts/checklist_100.png')
@@ -227,13 +236,13 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
                         },
                         child: getFields(
                           "Complete your Profile",
-                          user.checklist!.profileCompleted,
+                          user.checklist?.profileCompleted,
                         )),
                     const SizedBox(height: 10),
 
                     InkWell(
                         onTap: () async {
-                          if (user.checklist!.portfolio != true) {
+                          if (user.checklist?.portfolio != true) {
                             await Navigator.of(context).push(MaterialPageRoute(
                                 builder: (context) => ProfileScreen(
                                       currentIndex: 2,
@@ -244,12 +253,12 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
                           }
                         },
                         child: getFields("Upload at least 10 portfolio images",
-                            user.checklist!.portfolio)),
+                            user.checklist?.portfolio)),
                     const SizedBox(height: 10),
 
                     InkWell(
                         onTap: () async {
-                          if (user.checklist!.bookingItem != true) {
+                          if (user.checklist?.bookingItem != true) {
                             PackagesController packagesController =
                                 Get.put(PackagesController());
                             packagesController.resetControllers();
@@ -262,7 +271,7 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
                           }
                         },
                         child: getFields(
-                            "Add a Package", user.checklist!.bookingItem)),
+                            "Add a Package", user.checklist?.bookingItem)),
                     const SizedBox(height: 10),
 
                     InkWell(
@@ -272,38 +281,47 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
                     const SizedBox(
                       height: 30,
                     ),
-                    if (dashboardController
-                            .dashbaordData.value!.profileCompletion! ==
-                        100)
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 20),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              "Listing Status",
-                              style: WebStyles.h8Bold(
-                                  ColorConsts.kHeadingsAndLogosColor),
+                    Obx(() {
+                      if (dashboardController.isLoading.value == false) {
+                        if (dashboardController
+                                .dashbaordData.value!.profileCompletion! ==
+                            100) {
+                          return Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 20),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  "Listing Status",
+                                  style: WebStyles.h8Bold(
+                                      ColorConsts.kHeadingsAndLogosColor),
+                                ),
+                                GestureDetector(
+                                  onTap: () async {
+                                    setState(() {
+                                      isSwitched = !isSwitched;
+                                    });
+                                    int status =
+                                        await Profile.updatePublishUnpublish();
+                                  },
+                                  child: SvgPicture.asset(
+                                    isSwitched
+                                        ? 'assets/icons/published.svg'
+                                        : 'assets/icons/unpublished.svg',
+                                    height: 25,
+                                    width: 27,
+                                  ),
+                                )
+                              ],
                             ),
-                            GestureDetector(
-                              onTap: () async {
-                                setState(() {
-                                  isSwitched = !isSwitched;
-                                });
-                                int status =
-                                    await Profile.updatePublishUnpublish();
-                              },
-                              child: SvgPicture.asset(
-                                isSwitched
-                                    ? 'assets/icons/published.svg'
-                                    : 'assets/icons/unpublished.svg',
-                                height: 25,
-                                width: 27,
-                              ),
-                            )
-                          ],
-                        ),
-                      ),
+                          );
+                        } else {
+                          return SizedBox();
+                        }
+                      } else {
+                        return SizedBox();
+                      }
+                    }),
                     const SizedBox(
                       height: 30,
                     )
@@ -355,13 +373,13 @@ Widget getImage(ChecklistModel checklist, height) {
         height: height, // Adjust the height as needed
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: checklist!.profileCompletionPercentage == 0
+            image: checklist?.profileCompletionPercentage == 0
                 ? const AssetImage('assets/charts/checklist_25.png')
-                : checklist!.profileCompletionPercentage == 50
+                : checklist?.profileCompletionPercentage == 50
                     ? const AssetImage('assets/charts/checklist_50.png')
-                    : checklist!.profileCompletionPercentage == 75
+                    : checklist?.profileCompletionPercentage == 75
                         ? const AssetImage('assets/charts/checklist_75.png')
-                        : checklist!.profileCompletionPercentage == 100
+                        : checklist?.profileCompletionPercentage == 100
                             ? const AssetImage(
                                 'assets/charts/checklist_100.png')
                             : const AssetImage(
