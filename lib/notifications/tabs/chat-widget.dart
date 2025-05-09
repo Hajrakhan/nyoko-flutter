@@ -140,9 +140,9 @@ class _ChatAppWidgetState extends State<ChatAppWidget> {
                     String name = widget.role == 'photographer'
                         ? "${chats.chat!.userId!.firstName!}  ${chats.chat!.userId!.lastName}"
                         : "${chats.chat!.photographerId!.firstName} ${chats.chat!.photographerId!.lastName}";
-                    String profilePicture = widget.role == 'photographer'
-                        ? chats.chat!.userId!.profilePhoto!
-                        : chats.chat!.photographerId!.profilePhoto!;
+                    String? profilePicture = widget.role == 'photographer'
+                        ? chats.chat!.userId!.profilePhoto
+                        : chats.chat!.photographerId!.profilePhoto;
                     GoRouter.of(context).go(
                         '${GoRouter.of(context).routerDelegate.currentConfiguration.fullPath}/${AppRoutes.messageDetailScreen}/${encodeBookingId(userId.toString())}/${encodeBookingId(chats.chat!.id.toString())}',
                         extra: {"name": name, "avatar": profilePicture});
