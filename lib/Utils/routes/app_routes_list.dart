@@ -52,6 +52,14 @@ class AppRouteList {
   loginScreen(_shellNavigatorKey, String path) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
       path: path,
+      redirect: (context, state) {
+        final path = state.uri.toString();
+
+        if (kIsWeb && state.fullPath == '/login') {
+          js.WebFunctions().openUrl('/login');
+        }
+        return null;
+      },
       pageBuilder: (_, __) => NoTransitionPage(child: LoginScreen()));
   resetPasswordScreen(_shellNavigatorKey, String path) => GoRoute(
       path: path,

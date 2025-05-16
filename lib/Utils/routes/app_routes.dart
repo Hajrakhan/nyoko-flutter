@@ -163,7 +163,15 @@ GoRouter appRoutes = GoRouter(
         GoRoute(
             path: '/${AppRoutes.dashbaordScreen}',
             parentNavigatorKey: _shellNavigatorKey,
-            redirect: (context, state) => redirect(context),
+            redirect: (context, state) {
+              final path = state.uri.toString();
+
+              if (kIsWeb && state.fullPath == '/dashboard') {
+                js.WebFunctions().openUrl('/dashboard');
+              }
+
+              return null;
+            },
             pageBuilder: (_, __) =>
                 const NoTransitionPage(child: DashboardScreen()),
             routes: [
