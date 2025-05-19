@@ -18,6 +18,7 @@ class ColorConsts {
   static const Color kCancelButtonColor = Color(0xffFF453A);
   static const Color kPendingButtonColor = Color(0xffff9500);
   static const Color kExtraColor = Color(0xffFFD60A);
+  static const Color kCreateProposalButtonColor = Color(0xffFFA500);
 
   static const Color kRankColor = Color(0xff3B82F7);
 

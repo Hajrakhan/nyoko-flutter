@@ -142,7 +142,7 @@ class AuthController extends GetxController {
 
   int get getUserId {
     LocalStorage storage = LocalStorage('nyoko');
-    return storage.getItem('user_id');
+    return storage.getItem('id');
   }
 
   bool get isAuth {

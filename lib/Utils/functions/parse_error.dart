@@ -1,3 +1,5 @@
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+
 String parseError(dynamic e) {
   if (e is Exception) {
     String message = e.toString();

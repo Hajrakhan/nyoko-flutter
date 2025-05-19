@@ -189,7 +189,8 @@ GoRouter appRoutes = GoRouter(
               AppRouteList().packagesScreen(_shellNavigatorKey),
               AppRouteList().leaderBoardScreen(_shellNavigatorKey),
               AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
-              AppRouteList().checklistScreen(_shellNavigatorKey)
+              AppRouteList().checklistScreen(_shellNavigatorKey),
+              AppRouteList().createProposal(_shellNavigatorKey)
             ]),
         AppRouteList()
             .loginScreen(_shellNavigatorKey, '/${AppRoutes.loginScreen}'),

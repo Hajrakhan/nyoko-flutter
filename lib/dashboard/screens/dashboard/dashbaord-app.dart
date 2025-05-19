@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:nyoko/Utils/reused-widgets/button.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/widgets/loading_card.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
@@ -74,6 +76,9 @@ class DashboardScreenApp extends StatelessWidget {
                           height: 1,
                           width: double.infinity,
                           color: ColorConsts.kCardsColor,
+                        ),
+                        SizedBox(
+                          height: 20,
                         ),
                         Column(
                           children: [

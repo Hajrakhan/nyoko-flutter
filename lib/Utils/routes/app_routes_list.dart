@@ -12,6 +12,7 @@ import 'package:nyoko/auth/screens/reset_password_screen.dart';
 import 'package:nyoko/becomeaph/onboarding.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/create-booking/screens/create-booking-screen.dart';
+import 'package:nyoko/bookings/proposal/create-proposal.dart';
 import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
 import 'package:nyoko/dashboard/screens/checklist/checklist.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
@@ -449,6 +450,10 @@ class AppRouteList {
       path: AppRoutes.leaderBoardScreen,
       parentNavigatorKey: _shellNavigatorKey,
       builder: (_, __) => LeaderBoardScreen());
+  createProposal(_shellNavigatorKey) => GoRoute(
+      path: AppRoutes.createProposal,
+      parentNavigatorKey: _shellNavigatorKey,
+      builder: (_, __) => CreateProposal());
   privacyPolicyScreen(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.privacyPolicyScreen,
       parentNavigatorKey: _shellNavigatorKey,

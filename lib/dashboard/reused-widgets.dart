@@ -476,25 +476,40 @@ class DashboardReusedWidgets {
                   Text(
                       ' Active Requests'
                           .split(' ')
-                          .map((word) =>
-                              word.isNotEmpty ? word.toUpperCase() : word)
+                          .map((word) => word.isNotEmpty ? word : word)
                           .join(' '),
                       style: AppStyles.h10SemiBold()),
                 ],
               ),
               TextButton(
                   style: TextButton.styleFrom(
-                    padding: EdgeInsets.zero,
+                    backgroundColor: ColorConsts.kCreateProposalButtonColor,
+                    padding: EdgeInsets.symmetric(horizontal: 8, vertical: 5),
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(7),
+                    ),
                   ),
                   onPressed: () {
-                    BottombarController bottombarController = Get.find();
-                    bottombarController.onUpdated(1);
-                    GoRouter.of(context).go('/${AppRoutes.photoshootsScreen}');
+                    GoRouter.of(context).go(
+                        '/${AppRoutes.dashbaordScreen}/${AppRoutes.createProposal}');
                   },
-                  child: Text('View All',
-                      style: AppStyles.h8SemiBoldUnderlined(
-                          ColorConsts.kHeadingsAndLogosColor, true))),
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.add,
+                        color: ColorConsts.kHeadingsAndLogosColor,
+                        size: 12,
+                      ),
+                      const SizedBox(
+                        width: 4,
+                      ),
+                      Text('Create Proposal',
+                          style: AppStyles.h10SemiBold(
+                            color: ColorConsts.kHeadingsAndLogosColor,
+                          ))
+                    ],
+                  )),
             ],
           );
   }

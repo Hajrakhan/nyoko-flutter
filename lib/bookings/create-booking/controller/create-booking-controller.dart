@@ -25,6 +25,8 @@ import 'package:nyoko/splash/auth_controller.dart';
 class CreateBookingController extends GetxController {
   //create booking
   RxBool isError = false.obs;
+  Rx<TextEditingController> emailController = TextEditingController().obs;
+
   RxString error = "".obs;
 
   Rx<DateTime> startDateTime = DateTime.now().add(const Duration(hours: 1)).obs;
@@ -176,6 +178,72 @@ class CreateBookingController extends GetxController {
             Navigator.of(context).push(MaterialPageRoute(
                 builder: (context) => SuccessMessageScreen(args: args)));
           }
+          // ignore: use_build_context_synchronously
+        } else {
+          isError.value = true;
+          error.value = status;
+          // EasyLoading.showError('Booking request failed');
+        }
+      }
+    } catch (e) {
+      EasyLoading.dismiss();
+      String errorMessage = parseError(e);
+      error.value = errorMessage;
+      isError.value = true;
+      debugPrint("Error in createPackage: $errorMessage");
+    } finally {
+      EasyLoading.dismiss();
+    }
+  }
+
+  createProposal(context) async {
+    //check if the package is selected
+
+    try {
+      if (emailController.value.text.trim().isEmpty) {
+        throw Exception(ValidationErrors.emptyEmailField);
+      } else if (!RegExp(r'^[\w-]+(\.[\w-]+)*@[\w-]+(\.[\w-]+)+$')
+          .hasMatch(emailController.value.text)) {
+        throw Exception(ValidationErrors.invalidEmail);
+      } else if (selectedPkg!.value.id == null) {
+        throw Exception(ValidationErrors.emptyPackage);
+      } else if (location.value.trim().isEmpty) {
+        throw Exception(ValidationErrors.emptyLocation);
+      } else if (descriptionController.value.text.trim().isEmpty) {
+        throw Exception(ValidationErrors.emptyDescription);
+      } else {
+        isError.value = false;
+        error.value = "";
+        EasyLoading.show(status: 'Please wait...');
+        String status = await Bookings().sendProposal({
+          "booking_item_id": selectedPkg!.value.id,
+          "start_date": startDateTime.value.toIso8601String(),
+          "end_date": endDateTime.value.toIso8601String(),
+          "location": location.value,
+          "customer_email": emailController.value.text,
+          "lat": myLocation.value.latitude.toStringAsFixed(6),
+          "lng": myLocation.value.longitude.toStringAsFixed(6),
+          "about": descriptionController.value.text,
+        });
+
+        if (status == "success") {
+          ScreenArguments args = ScreenArguments(
+              onBack: () {
+                Navigator.pop(context);
+                Navigator.pop(context);
+                Navigator.pop(context);
+              },
+              title: MessageText.proposalSent,
+              message: MessageText.proposalSentMessage1,
+              message2: MessageText.proposalSentMessage2,
+              button: 'Go to Photoshoots');
+          args.onPressed = () {
+            Get.find<BottombarController>().selectedIndex.value = 1;
+            GoRouter.of(context).go('/${AppRoutes.photoshootsScreen}');
+          };
+
+          Navigator.of(context).push(MaterialPageRoute(
+              builder: (context) => SuccessMessageScreen(args: args)));
           // ignore: use_build_context_synchronously
         } else {
           isError.value = true;

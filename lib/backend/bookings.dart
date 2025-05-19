@@ -57,6 +57,28 @@ class Bookings {
     }
   }
 
+  Future<String> sendProposal(Map proposal) async {
+    try {
+      if (kIsWeb) {
+        facebookPixel.addToCart();
+      }
+      final response = await ApiWrapper.post('/booking/proposal/',
+          body: proposal, isauthenticated: true);
+      var decodedJson = json.decode(response.body);
+
+      if (response.statusCode == 201) {
+        return "success";
+      } else if (decodedJson.containsKey('message')) {
+        return decodedJson["message"];
+      } else {
+        return "Try again later";
+      }
+    } catch (e) {
+      debugPrint(e.toString());
+      throw Exception(e);
+    }
+  }
+
   //book a package
   Future<String> bookPackage(
     BookingModel booking,

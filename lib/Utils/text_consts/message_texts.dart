@@ -5,6 +5,11 @@ class MessageText {
   static String requestSentMessage2 =
       'Your request will be automatically rejected if no response is received from the photographer within 24 hours.';
 
+  static String proposalSent = 'Proposal Sent';
+  static String proposalSentMessage1 =
+      'Your proposal has been sent successfully. We will notify you once the user responds to your proposal.';
+  static String proposalSentMessage2 =
+      'Your proposal will be automatically rejected if no response is received from the user within 24 hours.';
   static String requestRevised = 'Booking Request Revised';
   static String requestRevisedMessage1 =
       'Your booking request has been revised successfully. We will notify you once the photgrapher responds to your request.';

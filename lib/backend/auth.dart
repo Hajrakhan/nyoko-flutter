@@ -32,14 +32,9 @@ class Auth {
         storage.setItem('token', login.token);
         storage.setItem("is_staff", payload.isStaff);
         storage.setItem('refresh', login.refreshToken);
+        storage.setItem('user_id', payload.userId.toString());
 
-        if (payload.isStaff == true) {
-          EasyLoading.dismiss();
-          GoRouter.of(context).go('/${AppRoutes.adminHome}');
-          return 0;
-        } else {
-          return response.statusCode;
-        }
+        return response.statusCode;
       } else {
         return response.statusCode;
       }

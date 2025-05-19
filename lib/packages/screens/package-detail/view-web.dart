@@ -6,7 +6,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/admin-app-bar.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -45,12 +44,7 @@ class PackageDetailWeb extends StatelessWidget {
     final double imageHeight = size.height * 0.28;
 
     return Scaffold(
-        appBar: Get.find<AuthController>().isAdmin == true
-            ? AdminMyAppBar(
-                isWeb: true,
-                title: "",
-              )
-            : MyAppBar() as PreferredSizeWidget,
+        appBar: MyAppBar() as PreferredSizeWidget,
         body: FutureBuilder(
             future: packagesController.getPackageById(packageId),
             builder: (context1, snapshot) {

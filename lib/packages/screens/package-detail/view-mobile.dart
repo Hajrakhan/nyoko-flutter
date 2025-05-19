@@ -6,7 +6,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/admin-app-bar.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -40,12 +39,7 @@ class PackageDetailMobile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: Get.find<AuthController>().isAdmin
-          ? AdminMyAppBar(
-              isWeb: false,
-              title: "",
-            )
-          : null,
+      appBar: null,
       body: FutureBuilder(
         future: packagesController.getPackageById(packageId),
         builder: (context, snapshot) {
