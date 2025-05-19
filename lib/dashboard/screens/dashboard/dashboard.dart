@@ -41,12 +41,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // return LayoutBuilder(builder: (context, constraints) {
-    //   if (constraints.maxWidth > 600) {
-    //     return DashboardWebScreen();
-    //   } else {
-    return DashboardScreenApp();
-    // }
-    // });
+    return LayoutBuilder(builder: (context, constraints) {
+      if (constraints.maxWidth > 600) {
+        return DashboardWebScreen();
+      } else {
+        return DashboardScreenApp();
+      }
+    });
   }
 }
