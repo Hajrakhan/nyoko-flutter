@@ -100,7 +100,7 @@ class BookingDetailCommonWidgets {
       Text(text, style: AppStyles.h10SemiBoldAlphabatic());
   static Widget dividerLine() {
     return Padding(
-      padding: const EdgeInsets.only(top: 27, bottom: 27),
+      padding: const EdgeInsets.only(top: 22, bottom: 22),
       child: Container(
         height: 1,
         width: double.infinity,

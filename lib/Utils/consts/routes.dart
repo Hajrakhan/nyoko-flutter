@@ -4,6 +4,7 @@ class AppRoutes {
 //adminHome
 
   static const String createProposal = "create-proposal";
+  static const String viewProposal = "/view-proposal";
 
   static const String becomePhotographerScreen = 'become-photographer';
   static String forgotPassword = 'forgot-password';

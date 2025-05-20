@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/Utils/functions/common_functions.dart';
 import 'package:nyoko/Utils/functions/parse_error.dart';
+import 'package:nyoko/Utils/navigation/bottombarnew.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/Utils/text_consts/loading_message.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
+import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/photovault.dart';
 import 'package:nyoko/backend/raiting.dart';
@@ -17,6 +22,7 @@ import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/deliverable.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
+import 'package:nyoko/models/proposal.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 class BookingDetailController extends GetxController {
@@ -27,6 +33,7 @@ class BookingDetailController extends GetxController {
   ScrollController yourScrollController = ScrollController();
 
   RxString error = "".obs;
+  Rx<ProposalModel> proposal = ProposalModel().obs;
   Rx<BookingModel>? selectedBooking;
   Rx<bool> isLoading = false.obs;
 
@@ -172,9 +179,48 @@ class BookingDetailController extends GetxController {
     isLoading.value = false;
   }
 
+  getProposalDetail(id, secret_key) async {
+    isLoading.value = true;
+    try {
+      final response = await ApiWrapper.get(
+          '/booking/proposal/public/?id=${id}&secret_key=${secret_key}');
+      if (response.statusCode == 200) {
+        proposal.value = ProposalModel.fromJson(response.body);
+
+        isLoading.value = false;
+      }
+    } catch (e) {
+      isLoading.value = false;
+    }
+  }
+
+  acceptProposal(id, secret_key, context) async {
+    final response = await ApiWrapper.post('/booking/proposal/respond/',
+        body: {'proposal_id': id, 'secret_key': secret_key},
+        isauthenticated: true);
+    if (response.statusCode == 200) {
+      ScreenArguments args = ScreenArguments(
+          onBack: () {
+            Navigator.pop(context);
+            Navigator.pop(context);
+            Navigator.pop(context);
+          },
+          title: MessageText.proposalSent,
+          message: MessageText.proposalSentMessage1,
+          message2: MessageText.proposalSentMessage2,
+          button: 'Go to Photoshoots');
+      args.onPressed = () {
+        Get.find<BottombarController>().selectedIndex.value = 1;
+        GoRouter.of(context).go('/${AppRoutes.photoshootsScreen}');
+      };
+
+      Navigator.of(context).push(MaterialPageRoute(
+          builder: (context) => SuccessMessageScreen(args: args)));
+    }
+  }
+
   updateBookingStatus({required String status, required context}) async {
     try {
-      print('1212');
       if (linkController.value.text == "" && status == AppString.delivered) {
         isError.value = true;
         error.value = 'Please attach a link before delivering the booking';

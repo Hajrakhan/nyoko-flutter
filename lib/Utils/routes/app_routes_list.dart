@@ -11,8 +11,10 @@ import 'package:nyoko/auth/screens/otp_verification_screen.dart';
 import 'package:nyoko/auth/screens/reset_password_screen.dart';
 import 'package:nyoko/becomeaph/onboarding.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/create-booking/screens/create-booking-screen.dart';
 import 'package:nyoko/bookings/proposal/create-proposal.dart';
+import 'package:nyoko/bookings/proposal/view-proposal.dart';
 import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
 import 'package:nyoko/dashboard/screens/checklist/checklist.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
@@ -453,7 +455,32 @@ class AppRouteList {
   createProposal(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.createProposal,
       parentNavigatorKey: _shellNavigatorKey,
-      builder: (_, __) => CreateProposal());
+      builder: (_, __) {
+        Get.delete<CreateBookingController>();
+        return CreateProposal();
+      });
+  viewProposal(_shellNavigatorKey) => GoRoute(
+          path: AppRoutes.viewProposal,
+          parentNavigatorKey: _shellNavigatorKey,
+          builder: (_, state) {
+            final proposalId =
+                int.tryParse(state.uri.queryParameters['id'] ?? '');
+            final secretKey = state.uri.queryParameters['secret_key'];
+            final email = state.uri.queryParameters['email'];
+            final isRegisteredStr = state.uri.queryParameters['is_registered'];
+            final isRegistered = isRegisteredStr?.toLowerCase() == 'true';
+
+            return ViewProposalScreen(
+              proposalId: proposalId ?? 0,
+              secretKey: secretKey!,
+              isRegistered: isRegistered,
+              email: email ?? '',
+            );
+          },
+          routes: [
+            AppRouteList().photographerProfileScreen(_shellNavigatorKey),
+            AppRouteList().createChatAndMessage(_shellNavigatorKey),
+          ]);
   privacyPolicyScreen(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.privacyPolicyScreen,
       parentNavigatorKey: _shellNavigatorKey,

@@ -90,6 +90,8 @@ class CreateBookingController extends GetxController {
     location.value = "";
     descriptionController.value.text = "";
     searchController.text = "";
+    emailController.value.text = "";
+    myLocation.value = const LatLng(25.271252, 51.527233);
   }
 
   onDateChanged(DateTime value) {
