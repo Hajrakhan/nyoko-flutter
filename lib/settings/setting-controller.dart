@@ -97,7 +97,7 @@ class SettingController extends GetxController {
                 GoRouter.of(context).replace('/${AppRoutes.homeScreen}');
               }
             };
-            args.button = "Go back to Homepage";
+            args.button = "Go Back to Homepage";
             WebReusedWidgets().successMessageBox(context, args);
           } else {
             Navigator.of(context).push(MaterialPageRoute(
@@ -174,7 +174,7 @@ class SettingController extends GetxController {
                                   .replace('/${AppRoutes.homeScreen}');
                             }
                           },
-                          args.button = "Go back to Homepage",
+                          args.button = "Go Back to Homepage",
                           WebReusedWidgets().successMessageBox(context, args)
                         }
                       else
