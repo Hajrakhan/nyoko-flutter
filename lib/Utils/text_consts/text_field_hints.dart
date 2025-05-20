@@ -2,7 +2,7 @@ class TextFieldHint {
   //field hints
   static String emailFeildHint = 'Email Address';
   static String passwordFieldHint = 'Password';
-  static String fullnameFieldHint = 'Full Name';
+  static String fullnameFieldHint = 'Name';
   static String phonenumberHint = 'Phone Number';
   static String codeField = 'Code';
   static String newPassword = 'New Password';

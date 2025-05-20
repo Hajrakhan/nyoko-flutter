@@ -124,16 +124,10 @@ class Validators {
 
     final trimmedValue = value.trim();
 
-    // Check if it's a valid number and contains only digits
-    final isNumeric = RegExp(r'^\d+$').hasMatch(trimmedValue);
-
-    if (!isNumeric) {
-      return ValidationErrors.invalidPhoneNumber;
-    }
-
-    // Length check (adjust range based on your requirement)
-    if (trimmedValue.length < 7 || trimmedValue.length > 15) {
-      return ValidationErrors.invalidPhoneNumber;
+    // Check if it's exactly 8 digits and starts with 3, 5, 6, or 7
+    final phoneRegex = RegExp(r'^[3567]\d{7}$');
+    if (!phoneRegex.hasMatch(trimmedValue)) {
+      return 'Please enter a valid 8-digit Qatar phone number starting with 3, 5, 6, or 7.';
     }
 
     return null;

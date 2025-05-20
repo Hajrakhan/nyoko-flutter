@@ -139,20 +139,39 @@ class SignupScreen extends StatelessWidget {
                                 const SizedBox(
                                   height: 20,
                                 ),
-                                inputField(
-                                    context: context,
-                                    title: TextFieldHint.phonenumberHint,
-                                    controller:
-                                        controller.phoneNumberController.value,
-                                    obscureText: false,
-                                    inputType: TextInputType.number,
-                                    validator: Validators.phoneValidation),
+                                Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 8, vertical: 12),
+                                      decoration: BoxDecoration(
+                                        color: Colors.grey.shade200,
+                                        borderRadius: BorderRadius.circular(6),
+                                      ),
+                                      child:
+                                          Text('+974', style: AppStyles.h10()),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: inputField(
+                                          context: context,
+                                          title: TextFieldHint.phonenumberHint,
+                                          controller: controller
+                                              .phoneNumberController.value,
+                                          obscureText: false,
+                                          inputType: TextInputType.number,
+                                          validator:
+                                              Validators.phoneValidation),
+                                    ),
+                                  ],
+                                ),
                                 Padding(
                                   padding: const EdgeInsets.only(
                                       top: 4.0, left: 4.0),
                                   child: Text(
-                                      'Only Qatar-based phone numbers are allowed. Format: +947XXXXXXXX',
-                                      style: AppStyles.h10()),
+                                    'Enter your 8-digit Qatar phone number (e.g., 50333563).',
+                                    style: AppStyles.h10(),
+                                  ),
                                 ),
                                 const SizedBox(
                                   height: 20,
@@ -355,6 +374,7 @@ class SignupScreen extends StatelessWidget {
                       ),
                       inputField(
                           context: context,
+                          prefixText: true,
                           title: TextFieldHint.phonenumberHint,
                           controller: controller.phoneNumberController.value,
                           obscureText: false,
@@ -363,8 +383,9 @@ class SignupScreen extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.only(top: 4.0, left: 4.0),
                         child: Text(
-                            'Only Qatar-based phone numbers are allowed. Format: +947XXXXXXXX',
-                            style: AppStyles.h10()),
+                          'Enter your 8-digit phone number (e.g., 50123521).',
+                          style: AppStyles.h10(),
+                        ),
                       ),
                       const SizedBox(
                         height: 15,

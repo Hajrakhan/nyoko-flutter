@@ -23,6 +23,7 @@ Widget inputField(
     required Function(String) validator,
     Function(String)? onChanged,
     Widget? trailingIcon,
+    bool? prefixText = false,
     bool required = false}) {
   return TextFormField(
     onTapOutside: (value) {
@@ -58,6 +59,16 @@ Widget inputField(
     },
     decoration: InputDecoration(
         suffixIcon: trailingIcon,
+        prefix: prefixText == true
+            ? const Text(
+                "+947 ",
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  color: ColorConsts.kBodyTextColor,
+                ),
+              )
+            : null,
         label: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,
