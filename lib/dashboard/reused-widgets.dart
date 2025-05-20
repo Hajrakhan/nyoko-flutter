@@ -10,6 +10,7 @@ import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/navigation/bottombarnew.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
 import 'package:nyoko/packages/packages-controller.dart';
@@ -463,6 +464,7 @@ class DashboardReusedWidgets {
   }
 
   Widget pendinReqBarDesktop(BuildContext context, int count, isWeb) {
+    DashboardController dashboardCOntroller = Get.find();
     return count == 0
         ? SizedBox()
         : Row(
@@ -491,8 +493,26 @@ class DashboardReusedWidgets {
                     ),
                   ),
                   onPressed: () {
-                    GoRouter.of(context).go(
-                        '/${AppRoutes.dashbaordScreen}/${AppRoutes.createProposal}');
+                    if (dashboardCOntroller
+                            .dashbaordData.value!.profileCompletion !=
+                        100) {
+                      showSnackBar(
+                        'Please complete your profile first',
+                        false,
+                        context,
+                      );
+                    } else if (dashboardCOntroller
+                            .dashbaordData.value!.user!.published ==
+                        false) {
+                      showSnackBar(
+                        'Please publish your profile first',
+                        false,
+                        context,
+                      );
+                    } else {
+                      GoRouter.of(context).go(
+                          '/${AppRoutes.dashbaordScreen}/${AppRoutes.createProposal}');
+                    }
                   },
                   child: Row(
                     children: [

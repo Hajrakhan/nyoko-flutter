@@ -132,7 +132,7 @@ class Validators {
     }
 
     // Length check (adjust range based on your requirement)
-    if (trimmedValue.length < 9 || trimmedValue.length > 15) {
+    if (trimmedValue.length < 7 || trimmedValue.length > 15) {
       return ValidationErrors.invalidPhoneNumber;
     }
 

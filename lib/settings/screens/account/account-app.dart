@@ -69,16 +69,6 @@ class AccountScreenApp extends StatelessWidget {
                   }),
               divider(),
               settingTile(
-                  title: 'Change Username',
-                  icon: Icons.person_outline,
-                  onTap: () {
-                    Get.delete<AccountController>();
-
-                    GoRouter.of(context).go(
-                        '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}/${AppRoutes.changeUsernameScreen}');
-                  }),
-              divider(),
-              settingTile(
                   title: 'Change Currency',
                   icon: Icons.attach_money_outlined,
                   onTap: () {

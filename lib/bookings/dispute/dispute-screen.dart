@@ -373,16 +373,15 @@ class Dispute extends StatelessWidget {
   }
 }
 
-void showSnackBar(
-  String text,
-  bool success,
-  BuildContext context,
-) {
+void showSnackBar(String text, bool success, BuildContext context,
+    {bool info = false}) {
   Flushbar(
     message: text,
-    backgroundColor: success
-        ? const Color.fromARGB(255, 52, 199, 89).withOpacity(0.70)
-        : const Color.fromARGB(255, 255, 69, 58).withOpacity(0.70),
+    backgroundColor: info == true
+        ? ColorConsts.kCreateProposalButtonColor
+        : success
+            ? const Color.fromARGB(255, 52, 199, 89).withOpacity(0.70)
+            : const Color.fromARGB(255, 255, 69, 58).withOpacity(0.70),
     margin: const EdgeInsets.all(10),
     borderRadius: BorderRadius.circular(8),
     duration: const Duration(seconds: 3),

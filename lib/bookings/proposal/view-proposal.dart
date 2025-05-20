@@ -476,7 +476,7 @@ class _ViewProposalScreenState extends State<ViewProposalScreen> {
                                           Icons.check_circle_outline,
                                           color:
                                               ColorConsts.kAcceptButtonColor),
-                                      title: 'Accept',
+                                      title: 'Accept Proposal',
                                       color: ColorConsts.kAcceptButtonColor,
                                       onPressed: () {
                                         if (Get.find<AuthController>()

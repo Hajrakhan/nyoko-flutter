@@ -147,6 +147,13 @@ class SignupScreen extends StatelessWidget {
                                     obscureText: false,
                                     inputType: TextInputType.number,
                                     validator: Validators.phoneValidation),
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                      top: 4.0, left: 4.0),
+                                  child: Text(
+                                      'Only Qatar-based phone numbers are allowed. Format: +947XXXXXXXX',
+                                      style: AppStyles.h10()),
+                                ),
                                 const SizedBox(
                                   height: 20,
                                 ),
@@ -353,6 +360,12 @@ class SignupScreen extends StatelessWidget {
                           obscureText: false,
                           inputType: TextInputType.number,
                           validator: Validators.phoneValidation),
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4.0, left: 4.0),
+                        child: Text(
+                            'Only Qatar-based phone numbers are allowed. Format: +947XXXXXXXX',
+                            style: AppStyles.h10()),
+                      ),
                       const SizedBox(
                         height: 15,
                       ),
