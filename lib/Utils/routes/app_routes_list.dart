@@ -72,8 +72,8 @@ class AppRouteList {
         path: path,
         parentNavigatorKey: _shellNavigatorKey,
         redirect: (context, state) {
-          if (state.extra == null) {
-            return '/${AppRoutes.signupScreen}';
+          if (kIsWeb && state.fullPath == '/${AppRoutes.otpScreen}') {
+            js.WebFunctions().openUrl('/${AppRoutes.otpScreen}');
           }
           return null;
         },
@@ -86,10 +86,22 @@ class AppRouteList {
   signupScreen(_shellNavigatorKey, String path) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
       path: path,
+      redirect: (context, state) {
+        if (kIsWeb && state.fullPath == '/signup') {
+          js.WebFunctions().openUrl('/signup');
+        }
+        return null;
+      },
       builder: (_, __) => SignupScreen());
   forgotPassword(_shellNavigatorKey, String path) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
       path: path,
+      redirect: (context, state) {
+        if (kIsWeb && state.fullPath == '/${AppRoutes.forgotPassword}') {
+          js.WebFunctions().openUrl('/${AppRoutes.forgotPassword}');
+        }
+        return null;
+      },
       builder: (_, __) => ForgotPasswordScreen());
   termsAndConditions1(_shellNavigatorKey, String path) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
