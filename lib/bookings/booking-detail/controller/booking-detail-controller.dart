@@ -201,6 +201,7 @@ class BookingDetailController extends GetxController {
     if (response.statusCode == 200) {
       ScreenArguments args = ScreenArguments(
           onBack: () {
+            Get.find<PhotoshootController>().getBookingsBe();
             Navigator.pop(context);
             Navigator.pop(context);
             Navigator.pop(context);
