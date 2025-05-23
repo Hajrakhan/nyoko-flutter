@@ -8,6 +8,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/notification.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
@@ -194,9 +195,11 @@ class NotificationTab extends StatelessWidget {
                           if (notificationController
                                   .notifications[index].type ==
                               'approval_request_approved') {
+                            Notifications().markNotificationAsRead(
+                                notificationController.notifications[index].id);
                             if (AuthController().isVerifiedPhotographer) {
                               GoRouter.of(context)
-                                  .replace('/${AppRoutes.dashbaordScreen}');
+                                  .go('/${AppRoutes.dashbaordScreen}');
                             } else {
                               AuthController().setDataVerified();
                               settingController.switchProfile(context, true);
