@@ -86,7 +86,6 @@ class LoginController extends GetxController {
                 redirect.contains(AppRoutes.createChatAndMessage)) {
               int photographerId = Get.find<AuthController>().Uid!;
               if (!AuthController().isMe(photographerId)) {
-//check for blocked
                 bool? isBlocked = await Auth.checkBlocked(
                     Get.find<AuthController>().getMyId(), photographerId);
                 if (isBlocked == true) {

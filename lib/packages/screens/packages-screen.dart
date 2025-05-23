@@ -14,6 +14,7 @@ import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/packages/packages-controller.dart';
+import 'package:nyoko/packages/screens/package-detail/view-package.dart';
 import 'package:nyoko/packages/widgets/reused-widgets.dart';
 import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
 
@@ -222,12 +223,20 @@ class PackagesScreen extends StatelessWidget {
                                                   .routerDelegate
                                                   .currentConfiguration
                                                   .fullPath;
-                                          packagesController
-                                                  .selectedPackage.value =
-                                              packagesController.packages[i];
-                                          GoRouter.of(context).go(
-                                            '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(packagesController.packages[i].bookingItem!.id.toString())}',
-                                          );
+                                          Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      PackageDetailScreen(
+                                                          packageId:
+                                                              packagesController
+                                                                  .packages[i]
+                                                                  .bookingItem!
+                                                                  .id!,
+                                                          chatId: 0)));
+                                          // GoRouter.of(context).go(
+                                          //   '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(packagesController.packages[i].bookingItem!.id.toString())}',
+                                          // );
                                         },
                                       );
                                     },

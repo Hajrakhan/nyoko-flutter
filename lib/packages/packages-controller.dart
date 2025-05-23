@@ -87,6 +87,7 @@ class PackagesController extends GetxController {
     if (package != null) {
       selectedPackage.value = package;
       isLoading.value = false;
+      return package;
     }
   }
 

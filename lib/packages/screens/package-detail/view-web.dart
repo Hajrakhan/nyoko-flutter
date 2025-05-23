@@ -16,6 +16,7 @@ import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/navigation/web-app-bar.dart';
 import 'package:nyoko/Utils/widgets/show-images.dart';
+import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/rating-widget.dart';
@@ -46,11 +47,12 @@ class PackageDetailWeb extends StatelessWidget {
     return Scaffold(
         appBar: MyAppBar() as PreferredSizeWidget,
         body: FutureBuilder(
-            future: packagesController.getPackageById(packageId),
+            future: Bookings().getPackageById(packageId),
             builder: (context1, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return shimmerLoading(imageWidth, width1, context, imageHeight);
               } else {
+                packagesController.selectedPackage.value = snapshot.data!;
                 return RawScrollbar(
                     thumbColor: ColorConsts.kCardsColor,
                     radius: const Radius.circular(20),
