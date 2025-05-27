@@ -1,7 +1,6 @@
 // ignore: must_be_immutable
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/eliminated-functionality/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-app.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-web.dart';
@@ -24,7 +23,6 @@ class ViewBookingDetailScreen extends StatefulWidget {
 class _ViewBookingDetailScreenState extends State<ViewBookingDetailScreen> {
   BookingDetailController bookingDetailController =
       Get.put(BookingDetailController());
-  PhotovaultController photovaultController = Get.put(PhotovaultController());
   @override
   void initState() {
     // TODO: implement initState
