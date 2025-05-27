@@ -73,6 +73,7 @@ class BookingDetailController extends GetxController {
   }
 
   getDeliverables(id) async {
+    print("getDeliverables");
     isLinkLoading.value = true;
     PhotovaultBackend photovaultBackend = PhotovaultBackend();
     folderName = await photovaultBackend.getFolder(bookingId);

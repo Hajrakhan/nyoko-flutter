@@ -6,12 +6,18 @@ import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/eliminated-functionality/photovault-controller.dart';
+import 'package:nyoko/Utils/eliminated-functionality/upload.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:nyoko/bookings/booking-detail/widgets/action_widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/create-booking/screens/create-booking-widgets.dart';
@@ -45,6 +51,67 @@ class BookingButtons {
                 isWeb, context, bookingId, bookingStatus),
           )));
     }
+  }
+
+  // /UPLOAD BUTTON LOADING SHIMMER
+  Widget uploadButtonShimmer(context) => Shimmer.fromColors(
+        baseColor: Colors.grey.withOpacity(0.5),
+        highlightColor: Colors.grey.withOpacity(0.3),
+        child: Container(
+          width: MediaQuery.of(context).size.width,
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: ColorConsts.kCardsColor,
+          ),
+        ),
+      );
+  uploadPhotos(context, isWeb) {
+    PhotovaultController photovaultController = Get.find();
+    BookingDetailController bookingDetailController = Get.find();
+
+    return Obx(() => Expanded(
+        child: photovaultController.isLoading.value == true
+            ? BookingButtons().uploadButtonShimmer(context)
+            : BookingDetailWidgets.actionButton(
+                isWeb: isWeb,
+                fill: false,
+                title: bookingDetailController.bookingStatus != 'Confirmed'
+                    ? 'Edit Photos'
+                    : 'Upload Photos',
+                icon: SvgPicture.asset(
+                  'assets/icons/upload.svg',
+                  height: 20,
+                  fit: BoxFit.fitWidth,
+                  allowDrawingOutsideViewBox: true,
+                  colorFilter: const ColorFilter.mode(
+                      ColorConsts.kHighlightColor, BlendMode.srcATop),
+                ),
+                color: ColorConsts.kHighlightColor,
+                onPressed: () {
+                  String bookingId = encodeBookingId(
+                      bookingDetailController.bookingId.toString());
+                  final currentPath = GoRouter.of(context)
+                      .routerDelegate
+                      .currentConfiguration
+                      .fullPath
+                      .replaceFirst(':id', bookingId);
+
+                  if (isWeb) {
+                    GoRouter.of(context).push(
+                        '$currentPath/upload-screen/$bookingId/${encodeBookingId(bookingDetailController.bookingStatus)}');
+                  } else {
+                    Navigator.of(context).push(MaterialPageRoute(
+                        builder: (context) => UploadManagerScreen(
+                              bookingStatus:
+                                  bookingDetailController.bookingStatus,
+                              bookingId: int.parse(photovaultController
+                                  .folderName!.folder!
+                                  .split('/')[1]),
+                            )));
+                  }
+                },
+              )));
   }
 
   Widget seeLinkedPhotosButton(context, isWeb) {
@@ -255,4 +322,80 @@ class BookingButtons {
           ),
         ),
       );
+
+//REMOVED FROM VIEWPHOTOS AND DOWNLOAD
+  viewPhotosAndDownload(isWeb, context, bookingid) {
+    BookingDetailController bookingDetailController = Get.find();
+
+    return Obx(() => bookingDetailController.isLinkLoading.value == true
+        ? SizedBox()
+        : bookingDetailController.folderName!.totalFiles! > 0
+            ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Container(
+                  width: isWeb!
+                      ? ActionButtons().getButtonWidth(context)
+                      : MediaQuery.of(context).size.width * 0.88,
+                  child: Row(
+                    children: [
+                      BookingButtons().viewButton(context, isWeb, bookingid),
+                      const SizedBox(
+                        width: 10,
+                      ),
+                      BookingButtons()
+                          .downloadButton(context, bookingid, isWeb),
+                    ],
+                  ),
+                ),
+              ])
+            : SizedBox());
+  }
+
+  Widget viewButton(context, isWeb, bookingId) => Expanded(
+        child: BookingDetailWidgets.actionButton(
+            fill: false,
+            isWeb: isWeb,
+            title: "View Photos",
+            icon: const Icon(Icons.visibility,
+                color: ColorConsts.kHighlightColor, size: 20),
+            color: ColorConsts.kHighlightColor,
+            onPressed: () {
+              String bookingId1 = encodeBookingId(bookingId.toString());
+              final currentPath = GoRouter.of(context)
+                  .routerDelegate
+                  .currentConfiguration
+                  .fullPath
+                  .replaceFirst(':id', bookingId1);
+              GoRouter.of(context)
+                  .go('$currentPath/${AppRoutes.viewPhotosScreen}/$bookingId1');
+            }),
+      );
+
+  //DOWNLOAD BUTTON
+  Widget downloadButton(context, bookingid, isWeb) {
+    PhotovaultController photovaultController = Get.find();
+
+    return Expanded(
+      child: BookingDetailWidgets.actionButton(
+          isWeb: isWeb,
+          title: "Download Photos",
+          fill: false,
+          icon: SvgPicture.asset(
+            'assets/icons/download.svg',
+            height: 20,
+            width: 20,
+            color: ColorConsts.kAcceptButtonColor,
+          ),
+          color: const Color(0xff34C759),
+          onPressed: () {
+            if (kIsWeb) {
+              js.WebFunctions().downloadImagesWeb(
+                  bookingid, photovaultController.folderName);
+            } else {
+              Platform.isIOS
+                  ? photovaultController.downloadImagesIOS(bookingid)
+                  : photovaultController.downloadImages(bookingid);
+            }
+          }),
+    );
+  }
 }

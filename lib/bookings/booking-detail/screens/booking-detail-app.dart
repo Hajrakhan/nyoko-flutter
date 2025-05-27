@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/eliminated-functionality/photovault-controller.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
@@ -26,6 +27,7 @@ class BookingDetailApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    PhotovaultController photovaultController = Get.put(PhotovaultController());
     BookingDetailController bookingDetailController = Get.find();
     return Obx(() => Scaffold(
           resizeToAvoidBottomInset: kIsWeb ? false : true,

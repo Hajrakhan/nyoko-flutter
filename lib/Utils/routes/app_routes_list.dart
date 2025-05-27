@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/eliminated-functionality/upload.dart';
+import 'package:nyoko/Utils/eliminated-functionality/viewPhotos.dart';
 import 'package:nyoko/Utils/routes/app_routes.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/auth/screens/forgot-password/forget_password_screen.dart';
@@ -304,7 +306,9 @@ class AppRouteList {
             AppRouteList().photographerProfileScreen(_shellNavigatorKey),
             AppRouteList().bookingsHistory(_shellNavigatorKey),
             AppRouteList().feedbackScreen(_shellNavigatorKey),
-            AppRouteList().photoshootHistoryDetailScreen(_shellNavigatorKey)
+            AppRouteList().photoshootHistoryDetailScreen(_shellNavigatorKey),
+            AppRouteList().uploadPhotosScreen(_shellNavigatorKey),
+            AppRouteList().viewPhotosScreen(_shellNavigatorKey)
           ]);
 
   photoshootHistoryDetailScreen(_shellNavigatorKey) => GoRoute(
@@ -502,4 +506,25 @@ class AppRouteList {
       //   return isLoggedIn == true ? null : AppRoutes.privacyPolicyScreen;
       // },
       builder: (_, __) => PrivacyPolicy());
+  uploadPhotosScreen(_shellNavigatorKey) => GoRoute(
+        parentNavigatorKey: _shellNavigatorKey,
+        path: '${AppRoutes.uploadPhotosScreen}/:bookingId/:bookingStatus',
+        redirect: (context, state) => redirect(context),
+        builder: (_, __) {
+          Map map = __.pathParameters as Map;
+          return UploadManagerScreen(
+              bookingStatus: decodeBookingId(map['bookingStatus']),
+              bookingId: int.parse(decodeBookingId(map['bookingId'])));
+        },
+      );
+
+  viewPhotosScreen(_shellNavigatorKey) => GoRoute(
+      path: '${AppRoutes.viewPhotosScreen}/:id',
+      redirect: (context, state) => redirect(context),
+      builder: (_, __) {
+        int bookingId = int.parse(decodeBookingId(__.pathParameters['id']!));
+        return ViewPhotosScreen(
+          bookingId: bookingId,
+        );
+      });
 }
