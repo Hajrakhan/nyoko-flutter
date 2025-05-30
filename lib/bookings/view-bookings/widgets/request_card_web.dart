@@ -1,5 +1,4 @@
 import 'package:badges/badges.dart' as badges;
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -11,16 +10,9 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
-import 'package:nyoko/Utils/reused-widgets/button.dart';
-import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
-import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
-import 'package:nyoko/Utils/eliminated-functionality/photovault-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
-import 'package:nyoko/bookings/booking-detail/screens/booking-detail-web.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
-
-import 'package:shimmer/shimmer.dart';
 
 class RequestCardWeb extends StatelessWidget {
   final String name;
@@ -248,43 +240,18 @@ class RequestCardWeb extends StatelessWidget {
     );
   }
 
-  Widget image(context) => avatar == null || avatar == ""
-      ? Container(
-          width: 64,
-          height: 64,
-          decoration: BoxDecoration(
-            color: ColorConsts.kCardsColor,
-            shape: BoxShape.circle,
-          ),
-          child: Icon(
-            Icons.person,
-            color: ColorConsts.kHeadingsAndLogosColor.withOpacity(0.5),
-          ),
-        )
-      : ClipRRect(
-          borderRadius: BorderRadius.circular(50.0),
-          child: CachedNetworkImage(
-            imageUrl: avatar!,
-            fit: BoxFit.cover,
-            width: 64,
-            height: 64,
-            placeholder: (context, url) => Center(
-              child: Shimmer.fromColors(
-                baseColor: Colors.grey,
-                highlightColor: Colors.white,
-                child: const Icon(
-                  Icons.person,
-                  color: Colors.black,
-                  size: 30,
-                ),
-              ),
-            ),
-            errorWidget: (context, url, error) => const Icon(
-              Icons.error,
-              color: Colors.red,
-            ),
-          ),
-        );
+  Widget image(context) => Container(
+        width: 64,
+        height: 64,
+        decoration: const BoxDecoration(
+          color: ColorConsts.kCardsColor,
+          shape: BoxShape.circle,
+        ),
+        child: Icon(
+          Icons.person,
+          color: ColorConsts.kHeadingsAndLogosColor.withOpacity(0.5),
+        ),
+      );
 }
 
 Widget statusWidget(status) {

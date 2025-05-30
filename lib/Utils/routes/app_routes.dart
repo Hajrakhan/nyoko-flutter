@@ -8,11 +8,8 @@ import 'package:nyoko/Utils/routes/app_routes_list.dart';
 import 'package:nyoko/Utils/navigation/bottombarnew.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings_screen-app.dart';
-import 'package:nyoko/dashboard/screens/dashboard/dashboard.dart';
 import 'package:nyoko/homescreen/screens/home_screen.dart';
-import 'package:nyoko/notifications/screens/inbox/inbox-user/inbox_screen.dart';
 import 'package:nyoko/notifications/screens/notifications/notifications.dart';
-import 'package:nyoko/bookings/calender/calander.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/settings/screens/account/account-screen.dart';
 import 'package:nyoko/settings/screens/settings-screen.dart';
@@ -82,10 +79,6 @@ GoRouter appRoutes = GoRouter(
           pageBuilder: (BuildContext context, state) {
             return NoTransitionPage(child: HomeScreen(key: UniqueKey()));
           },
-          routes: <RouteBase>[
-            AppRouteList().photographerProfileScreen(_shellNavigatorKey),
-            AppRouteList().packagesDetailScreen(_shellNavigatorKey)
-          ],
         ),
         GoRoute(
           path: '/${AppRoutes.photoshootsScreen}',
@@ -117,36 +110,14 @@ GoRouter appRoutes = GoRouter(
                   // redirect: (context, state) => redirect(context),
                   builder: (_, __) => const AccountScreen(),
                   routes: [
-                    AppRouteList().changeCurrency(_shellNavigatorKey),
                     AppRouteList().deleteAccount(_shellNavigatorKey),
-                    AppRouteList().blockedUsers(_shellNavigatorKey),
                     AppRouteList().changeEmail(_shellNavigatorKey),
                     AppRouteList().changePassword(_shellNavigatorKey),
-                    AppRouteList().revenueScreen(_shellNavigatorKey),
                   ]),
-              AppRouteList().bookmarkedUsers(_shellNavigatorKey),
-              AppRouteList().becomPhotographer(_shellNavigatorKey),
-              AppRouteList().onBoardAsPhotographerScreen(_shellNavigatorKey),
-              AppRouteList().packagesScreen(_shellNavigatorKey),
               AppRouteList().termsAndConditions(_shellNavigatorKey),
               AppRouteList().sendinviteScreen(_shellNavigatorKey),
               AppRouteList().privacyPolicyScreen(_shellNavigatorKey),
               AppRouteList().feedbackScreen(_shellNavigatorKey),
-            ]),
-        GoRoute(
-            parentNavigatorKey: _shellNavigatorKey,
-            path: '/${AppRoutes.inboxScreen}',
-            redirect: (context, state) => redirectToLogin(state),
-            pageBuilder: (context, state) {
-              return NoTransitionPage(
-                child: InboxScreen(),
-              );
-            },
-            routes: [
-              AppRouteList().photographerProfileScreen(_shellNavigatorKey),
-              AppRouteList().feedbackScreen(_shellNavigatorKey),
-              AppRouteList().messageDetailScreen(_shellNavigatorKey),
-              AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
             ]),
         GoRoute(
             parentNavigatorKey: _shellNavigatorKey,
@@ -156,43 +127,9 @@ GoRouter appRoutes = GoRouter(
               return NoTransitionPage(child: NotificationsScreen());
             },
             routes: [
-              AppRouteList().messageDetailScreen(_shellNavigatorKey),
               AppRouteList().feedbackScreen(_shellNavigatorKey),
               AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
             ]),
-        GoRoute(
-            path: '/${AppRoutes.dashbaordScreen}',
-            parentNavigatorKey: _shellNavigatorKey,
-            redirect: (context, state) {
-              final path = state.uri.toString();
-
-              if (kIsWeb && state.fullPath == '/dashboard') {
-                js.WebFunctions().openUrl('/dashboard');
-              }
-
-              return null;
-            },
-            pageBuilder: (_, __) =>
-                const NoTransitionPage(child: DashboardScreen()),
-            routes: [
-              GoRoute(
-                  path: AppRoutes.calenderScreen,
-                  parentNavigatorKey: _shellNavigatorKey,
-                  pageBuilder: (context, state) {
-                    return const NoTransitionPage(child: CalenderScreen());
-                  },
-                  routes: [
-                    AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
-                    AppRouteList().sendAMessage(_shellNavigatorKey),
-                  ]),
-              AppRouteList().profileScreen(_shellNavigatorKey),
-              AppRouteList().packagesScreen(_shellNavigatorKey),
-              AppRouteList().leaderBoardScreen(_shellNavigatorKey),
-              AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
-              AppRouteList().checklistScreen(_shellNavigatorKey),
-              AppRouteList().createProposal(_shellNavigatorKey)
-            ]),
-        AppRouteList().viewProposal(_shellNavigatorKey),
         AppRouteList()
             .loginScreen(_shellNavigatorKey, '/${AppRoutes.loginScreen}'),
         AppRouteList().resetPasswordScreen(

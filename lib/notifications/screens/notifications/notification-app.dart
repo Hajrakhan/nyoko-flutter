@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
-import 'package:nyoko/notifications/screens/notifications/notification_tabs.dart';
+import 'package:nyoko/notifications/tabs/notification_tab.dart';
 
 class NotificationAppScreen extends StatelessWidget {
   NotificationAppScreen({super.key});
@@ -25,10 +25,7 @@ class NotificationAppScreen extends StatelessWidget {
             ReusedWidgets.topBar(title: "Notifications"),
             Expanded(
               flex: 9,
-              child: NotificationTabs(
-                isWeb: false,
-                notificationController: notificationController,
-              ),
+              child: NotificationTab(isWeb: false),
             ),
             AlignmentConstants().bottomPaddingConst(context),
           ],

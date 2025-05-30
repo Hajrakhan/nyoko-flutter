@@ -20,12 +20,6 @@ class AccountSettinWidgets {
               const SizedBox(
                 height: 20,
               ),
-              if (AuthController().isVerifiedPhotographer)
-                listTile(
-                    number: 0,
-                    title: "Revenue",
-                    iconPath: AppIcons.emailIcon,
-                    onTap: () {}),
               listTile(
                   number: 1,
                   title: "Change Email Address",
@@ -35,16 +29,6 @@ class AccountSettinWidgets {
                   number: 2,
                   title: "Change Password",
                   iconPath: AppIcons.passwordIcon,
-                  onTap: () {}),
-              listTile(
-                  number: 3,
-                  title: "Change Currency",
-                  iconPath: AppIcons.currencyIcon,
-                  onTap: () {}),
-              listTile(
-                  number: 4,
-                  title: "Blocked",
-                  iconPath: AppIcons.blockIcon,
                   onTap: () {}),
               listTile(
                   number: 5,

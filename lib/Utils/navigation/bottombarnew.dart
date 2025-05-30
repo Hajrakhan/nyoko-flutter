@@ -145,19 +145,12 @@ class LayoutScaffold1 extends StatelessWidget {
       ChatControllerGetx chatController = Get.find();
 
       return [
-        isPhotographer == true
-            ? customNavBarItem(
-                initialLocation: '/${AppRoutes.dashbaordScreen}',
-                AppIcons.dashboardIcon,
-                "Home",
-                0,
-              )
-            : customNavBarItem(
-                initialLocation: '/${AppRoutes.homeScreen}',
-                AppIcons.homeIcon,
-                "Home",
-                0,
-              ),
+        customNavBarItem(
+          initialLocation: '/${AppRoutes.homeScreen}',
+          AppIcons.homeIcon,
+          "Home",
+          0,
+        ),
         customNavBarItem(
           initialLocation: '/${AppRoutes.photoshootsScreen}',
           AppIcons.photoshootIcon,
@@ -167,7 +160,7 @@ class LayoutScaffold1 extends StatelessWidget {
         customNavBarItem(
             initialLocation: '/${AppRoutes.inboxScreen}',
             AppIcons.chatIcon2,
-            "Inbox",
+            "Liked Photos",
             2,
             anyNew: chatController.hasUnreadMessages),
         customNavBarItem(
@@ -203,7 +196,7 @@ class LayoutScaffold1 extends StatelessWidget {
         customNavBarItem(
             initialLocation: '/${AppRoutes.inboxScreen}',
             AppIcons.chatIcon2,
-            "Inbox",
+            "Liked Photos",
             2,
             anyNew: false),
         customNavBarItem(

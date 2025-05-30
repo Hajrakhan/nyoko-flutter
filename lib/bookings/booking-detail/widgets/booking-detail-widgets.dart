@@ -11,9 +11,9 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
-import 'package:nyoko/Utils/functions/image_loader.dart';
 import 'package:nyoko/Utils/functions/parse_error.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
+import 'package:nyoko/Utils/reused-widgets/custom-dialogue.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
@@ -21,10 +21,7 @@ import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/text_consts/photoshoot_detail_action_text.dart';
 import 'package:nyoko/backend/bookings.dart';
-import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
-import 'package:nyoko/Utils/eliminated-functionality/photovault-controller.dart';
-import 'package:nyoko/bookings/booking-detail/widgets/action_widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/create-booking/widgets/location-view-screen.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
@@ -54,8 +51,6 @@ class BookingDetailWidgets {
   }
 
   Widget topCard({context, bool? isWeb}) {
-    BookingDetailController bookingDetailController = Get.find();
-
     return Container(
       padding: EdgeInsets.symmetric(vertical: isWeb! ? 10 : 15, horizontal: 15),
       decoration: BoxDecoration(
@@ -65,25 +60,7 @@ class BookingDetailWidgets {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          bookingDetailController.profilePicture == ''
-              ? defaultUserIcon()
-              : InkWell(
-                  onTap: () => openPhotogrpapherProfile(
-                      bookingDetailController.userId.toString(), context,
-                      photoshootdetailId:
-                          bookingDetailController.selectedBooking!.value.id!),
-                  child: CircleAvatar(
-                    radius: 50,
-                    backgroundColor: ColorConsts.kCardsColor,
-                    child: ClipOval(
-                      child: imageLoader(
-                        bookingDetailController.profilePicture!,
-                        width: 80,
-                        height: 80,
-                      ),
-                    ),
-                  ),
-                ),
+          defaultUserNyoko(),
           const SizedBox(width: 11),
           bookingDetailHeader(context)
         ],
@@ -152,7 +129,7 @@ class BookingDetailWidgets {
                   text: 'Photoshoot with ',
                   style: AppStyles.bodyLarge(lineHeight: 1)),
               TextSpan(
-                  text: bookingDetailController.name,
+                  text: " Nyoko",
                   style: AppStyles.bodyLargeBold(),
                   recognizer: TapGestureRecognizer()
                     ..onTap = () => openPhotogrpapherProfile(

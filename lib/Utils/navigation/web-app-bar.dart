@@ -9,8 +9,6 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
-import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
-import 'package:nyoko/becomeaph/widgets/message.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
 import 'package:nyoko/settings/account_settings/account_setting_controller.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
@@ -64,8 +62,6 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                     const SizedBox(
                       width: 20,
                     ),
-                    if (Get.find<AuthController>().isLoggedIn.value)
-                      getButton(context)
                   ],
                 ),
                 actions: Get.find<AuthController>().isLoggedIn.value == true
@@ -86,7 +82,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                         0
                                 ? true
                                 : false),
-                        actionButton('Inbox', () {
+                        actionButton('Liked Photos', () {
                           GoRouter.of(context).go('/${AppRoutes.inboxScreen}');
                         }, 3,
                             anyNew:
@@ -110,21 +106,6 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                               ),
                               itemBuilder: (BuildContext context) {
                                 return [
-                                  if (ProfileController().ableToRequest ==
-                                      false)
-                                    popupMenuItem(
-                                        text: 'Switch Account',
-                                        iconPath: AppIcons.switchAccount,
-                                        onPressed: () {
-                                          settingController.switchProfile(
-                                              context, true);
-                                        }),
-                                  if (ProfileController().ableToRequest ==
-                                          false &&
-                                      Get.find<AuthController>()
-                                          .isLoggedIn
-                                          .value)
-                                    const PopupMenuDivider(),
                                   popupMenuItem(
                                       text: 'Profile',
                                       iconPath: AppIcons.profileIconsvg,
@@ -144,30 +125,6 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                             '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}');
                                       }),
                                   const PopupMenuDivider(),
-                                  AuthController().isVerifiedPhotographer
-                                      ? popupMenuItem(
-                                          text: 'Packages',
-                                          iconPath: AppIcons.packagesIcon,
-                                          onPressed: () {
-                                            GoRouter.of(context).go(
-                                                '/${AppRoutes.settinScreen}/${AppRoutes.packagesScreen}');
-                                          })
-                                      : popupMenuItem(
-                                          text: 'Saved Photographers',
-                                          icon: Icons.favorite,
-                                          onPressed: () {
-                                            GoRouter.of(context).go(
-                                                '/${AppRoutes.settinScreen}/${AppRoutes.bookmarkedUserScreen}');
-                                          }),
-                                  const PopupMenuDivider(),
-                                  if (AuthController().isVerifiedPhotographer)
-                                    popupMenuItem(
-                                        text: 'Calender',
-                                        iconPath: AppIcons.calenderIcon,
-                                        onPressed: () {
-                                          GoRouter.of(context).go(
-                                              '/${AppRoutes.calenderScreen}');
-                                        }),
                                   if (AuthController().isVerifiedPhotographer)
                                     const PopupMenuDivider(),
                                   popupMenuItem(
@@ -253,7 +210,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                           },
                           2,
                         ),
-                        actionButton('Inbox', () {
+                        actionButton('Liked Photos', () {
                           GoRouter.of(context).go('/${AppRoutes.inboxScreen}');
                         }, 3, anyNew: false),
                         loginSignup(context)
@@ -267,57 +224,6 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
           ],
         ));
-  }
-
-  Widget getButton(context) {
-    return ProfileController().ableToRequest == false
-        ? toggleButton()
-        : settingController.isAbleToRequest.value == "approved"
-            ? toggleButton()
-            : ElevatedButton(
-                onPressed: () async {
-                  await settingController.isProfileSubmittedForApproval();
-
-                  if (settingController.isAbleToRequest.value ==
-                      "not approved") {
-                    return showDialog(
-                        context: context,
-                        builder: (context) {
-                          return CustomDialog(
-                              width: MediaQuery.of(context).size.width * 0.4,
-                              widget: Padding(
-                                  padding: const EdgeInsets.only(top: 40.0),
-                                  child: MessageBecomePhotographer()
-                                      .profileInReview(
-                                    context,
-                                    true,
-                                  )));
-                        });
-                  } else {
-                    GoRouter.of(context).go(
-                        '/${AppRoutes.settinScreen}/${AppRoutes.onBoardAsPhotographerScreen}');
-                  }
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color.fromARGB(255, 53, 50, 50),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 25, vertical: 20),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(AlignmentConstants
-                        .borderRadius), // Adjust the radius value for roundness
-                  ),
-                ),
-                child: FittedBox(
-                  // Adjust text size to fit the button
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    'Become a Photographer',
-                    style: WebStyles.h10(
-                        color: ColorConsts.kHeadingsAndLogosColor,
-                        letterSpacing: 0.9),
-                  ),
-                ),
-              );
   }
 
   toggleButton() {

@@ -50,20 +50,6 @@ class BookingCradsList extends StatelessWidget {
           break;
       }
 
-      String getname(BookingModel booking) {
-        try {
-          String name = '';
-          if (controller.isOwner(booking.user!.id!)) {
-            name = "${booking.photographer!.firstName}";
-          } else {
-            name = "${booking.user!.firstName}";
-          }
-          return name;
-        } catch (e) {
-          return "No name";
-        }
-      }
-
       String getProfilePhoto(BookingModel booking) {
         try {
           if (controller.isOwner(booking.user!.id!)) {
@@ -103,7 +89,7 @@ class BookingCradsList extends StatelessWidget {
             return RequestCard().view(
               booking: bookings[index - 1],
               context: context,
-              name: getname(bookings[index - 1]),
+              name: "Nyoko",
               location: getLocation(bookings[index - 1]),
               totalPrices: '${bookings[index - 1].priceindigit}',
               avatar: getProfilePhoto(bookings[index - 1]),

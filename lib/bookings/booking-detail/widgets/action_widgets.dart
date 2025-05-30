@@ -16,68 +16,32 @@ class ActionButtons {
   show(context, isWeb) {
     BookingDetailController bookingDetailController = Get.find();
     // USER
-    if (!bookingDetailController.isPhotographer()) {
-      if (bookingDetailController.userActionStatuses
-          .contains(bookingDetailController.bookingStatus)) {
-        return Obx(() => Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                    padding: isWeb
-                        ? const EdgeInsets.only(bottom: 10)
-                        : const EdgeInsets.symmetric(
-                            vertical: 15,
-                          ),
-                    child: BookingDetailCommonWidgets.smallHeading('ACTIONS')),
-                if (bookingDetailController.bookingStatus == 'Pending')
-                  ActionButtons().pending(context: context, isWeb: isWeb!),
-                if (bookingDetailController.bookingStatus == 'Delivered')
-                  ActionButtons().delivered(context, isWeb),
-                if (bookingDetailController.bookingStatus == 'Completed')
-                  seeLinkedPhotos(
-                      bookingDetailController.bookingId, context, isWeb),
-                const SizedBox(
-                  height: 25,
-                )
-              ],
-            ));
-      } else {
-        return const SizedBox.shrink();
-      }
-    }
-    // photographer
-    else {
-      if (bookingDetailController.photographerActionStatuses
-          .contains(bookingDetailController.bookingStatus)) {
-        return Obx(() => Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                    padding: isWeb
-                        ? const EdgeInsets.only(bottom: 10)
-                        : const EdgeInsets.symmetric(
-                            vertical: 22,
-                          ),
-                    child: BookingDetailCommonWidgets.smallHeading('ACTIONS')),
-                if (bookingDetailController
-                        .selectedBooking!.value.bookingStatus!.name ==
-                    'Pending')
-                  ActionButtons().pendingPhotographer(
-                      context: context,
-                      isWeb: isWeb,
-                      bookingid: bookingDetailController.bookingId),
-                if (bookingDetailController.bookingStatus == 'Confirmed')
-                  confirmedAndDelivered(context, isWeb, 'Confirmed'),
-                if (bookingDetailController.bookingStatus == 'Delivered')
-                  confirmedAndDelivered(context, isWeb, 'Delivered'),
-                const SizedBox(
-                  height: 20,
-                )
-              ],
-            ));
-      } else {
-        return const SizedBox();
-      }
+    if (bookingDetailController.userActionStatuses
+        .contains(bookingDetailController.bookingStatus)) {
+      return Obx(() => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                  padding: isWeb
+                      ? const EdgeInsets.only(bottom: 10)
+                      : const EdgeInsets.symmetric(
+                          vertical: 15,
+                        ),
+                  child: BookingDetailCommonWidgets.smallHeading('ACTIONS')),
+              if (bookingDetailController.bookingStatus == 'Pending')
+                ActionButtons().pending(context: context, isWeb: isWeb!),
+              if (bookingDetailController.bookingStatus == 'Delivered')
+                ActionButtons().delivered(context, isWeb),
+              if (bookingDetailController.bookingStatus == 'Completed')
+                seeLinkedPhotos(
+                    bookingDetailController.bookingId, context, isWeb),
+              const SizedBox(
+                height: 25,
+              )
+            ],
+          ));
+    } else {
+      return const SizedBox.shrink();
     }
   }
 
@@ -101,24 +65,12 @@ class ActionButtons {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Container(
-                width: isWeb ? getButtonWidth(context) : double.infinity,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Expanded(
-                        child: BookingButtons().attachLink(
-                            bookingDetailController.bookingStatus,
-                            bookingDetailController.bookingId,
-                            context,
-                            isWeb)),
-                    SizedBox(
-                      width: isWeb ? 20 : 10,
-                    ),
-                    Expanded(
-                        child: BookingButtons().uploadPhotos(context, isWeb))
-                  ],
-                ),
-              ),
+                  width: isWeb ? getButtonWidth(context) : double.infinity,
+                  child: BookingButtons().attachLink(
+                      bookingDetailController.bookingStatus,
+                      bookingDetailController.bookingId,
+                      context,
+                      isWeb)),
               if (bookingStatus == 'Confirmed')
                 Container(
                   padding: EdgeInsets.only(top: 10),
@@ -178,10 +130,6 @@ class ActionButtons {
                 children: [
                   Expanded(
                       child: BookingButtons().withdrawButton(context, isWeb)),
-                  SizedBox(
-                    width: isWeb ? 20 : 10,
-                  ),
-                  Expanded(child: BookingButtons().reviseButton(context, isWeb))
                 ],
               ),
             )
@@ -190,10 +138,6 @@ class ActionButtons {
       : Column(
           children: [
             BookingButtons().withdrawButton(context, isWeb),
-            SizedBox(
-              height: isWeb ? 20 : 10,
-            ),
-            BookingButtons().reviseButton(context, isWeb)
           ],
         );
 
@@ -212,11 +156,6 @@ class ActionButtons {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  BookingButtons().viewPhotosAndDownload(
-                      isWeb, context, bookingDetailController.bookingId),
-                  SizedBox(
-                    height: 20,
-                  ),
                   seeLinkedPhotos(
                       bookingDetailController.bookingId, context, isWeb),
                   SizedBox(

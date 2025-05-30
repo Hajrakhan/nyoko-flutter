@@ -70,15 +70,6 @@ class ChatControllerGetx extends GetxController {
     }
   }
 
-  Future<ChatModel> createChat(int id, int u) async {
-    try {
-      ChatModel chat = await chatController.createChat(id, u);
-      return chat;
-    } catch (e) {
-      rethrow;
-    }
-  }
-
   get getLocation => "Qatar";
 
   get getId => AuthController().isVerifiedPhotographer

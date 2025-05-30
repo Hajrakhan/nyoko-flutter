@@ -134,39 +134,7 @@ class BookingDetailWeb extends StatelessWidget {
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
-                                  bookingDetailController.profilePicture == ''
-                                      ? defaultUserIcon(size: 90, square: true)
-                                      : InkWell(
-                                          onTap: () => BookingDetailWidgets()
-                                              .openPhotogrpapherProfile(
-                                                  bookingDetailController
-                                                      .userId!
-                                                      .toString(),
-                                                  context,
-                                                  photoshootdetailId:
-                                                      bookingDetailController
-                                                          .selectedBooking!
-                                                          .value
-                                                          .id!),
-                                          child: Container(
-                                            height: 130,
-                                            width: 130,
-                                            child: ClipRRect(
-                                              borderRadius:
-                                                  BorderRadius.circular(
-                                                      AlignmentConstants
-                                                          .borderRadius),
-                                              child: CachedNetworkImage(
-                                                imageUrl:
-                                                    bookingDetailController
-                                                        .profilePicture!,
-                                                fit: BoxFit.cover,
-                                                height: 130,
-                                                width: 130,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
+                                  defaultUserIcon(size: 90, square: true),
                                   SizedBox(
                                     width: 20,
                                   ),

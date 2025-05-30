@@ -7,15 +7,11 @@ import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
-import 'package:nyoko/becomeaph/widgets/message.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/settings/widgets/settingTile.dart';
 import 'package:nyoko/splash/auth_controller.dart';
-import 'package:shimmer/shimmer.dart';
 
 class SettingScreen extends StatelessWidget {
   SettingScreen({super.key});
@@ -45,70 +41,6 @@ class SettingScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ReusedWidgets.topBar(title: "Profile"),
-              Obx(
-                () => photographerController.loading.value == true
-                    ? Shimmer.fromColors(
-                        baseColor: ColorConsts.kCardsColor,
-                        highlightColor:
-                            ColorConsts.kBodyTextColor.withOpacity(0.3),
-                        direction: ShimmerDirection.ltr,
-                        child: Row(
-                          children: [
-                            CircleAvatar(
-                              radius: 12,
-                              backgroundColor:
-                                  ColorConsts.kCardsColor.withOpacity(0.5),
-                            ),
-                            const SizedBox(
-                              width: 30,
-                            ),
-                            Container(
-                              height: 40,
-                              width: 120,
-                              margin: const EdgeInsets.only(bottom: 5),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(
-                                    AlignmentConstants.borderRadius),
-                                color: ColorConsts.kCardsColor.withOpacity(0.5),
-                              ),
-                            ),
-                          ],
-                        ))
-                    : photographerController
-                                .photographerProfile.value.dataVerified ==
-                            true
-                        ? settingTile(
-                            title: 'Switch Account',
-                            haveUpdate: chatControllerGetx
-                                        .haveNewNotificationsOnOtherSide ==
-                                    0
-                                ? false
-                                : true,
-                            iconPath: AppIcons.switchAccount,
-                            onTap: () =>
-                                settingController.switchProfile(context, false))
-                        : settingTile(
-                            title: 'Become a Photographer',
-                            icon: Icons.camera_alt_outlined,
-                            onTap: () async {
-                              await settingController
-                                  .isProfileSubmittedForApproval();
-                              if (settingController.isAbleToRequest.value ==
-                                  "not approved") {
-                                Navigator.of(context).push(MaterialPageRoute(
-                                    builder: (context) =>
-                                        const ProfileInReviewApp()));
-                              } else if (settingController
-                                      .isAbleToRequest.value ==
-                                  'approved') {
-                                print(ProfileController().ableToRequest);
-                              } else {
-                                GoRouter.of(context).go(
-                                    '/${AppRoutes.settinScreen}/${AppRoutes.onBoardAsPhotographerScreen}');
-                              }
-                            },
-                          ),
-              ),
               if (settingController.isLogedIn) divider(),
               settingTile(
                 title: 'Profile',
@@ -128,31 +60,6 @@ class SettingScreen extends StatelessWidget {
                 },
               ),
               divider(),
-              settingController.isLogedIn &&
-                      !AuthController().isVerifiedPhotographer
-                  ? settingTile(
-                      title: 'Saved Photographers',
-                      icon: Icons.favorite_border_outlined,
-                      onTap: () {
-                        GoRouter.of(context).go(
-                            '/${AppRoutes.settinScreen}/${AppRoutes.bookmarkedUserScreen}');
-                      },
-                    )
-                  : const SizedBox(),
-              if (settingController.isLogedIn &&
-                  AuthController().isVerifiedPhotographer)
-                settingTile(
-                  title: 'Packages',
-                  iconPath: AppIcons.packagesIcon,
-                  onTap: () {
-                    GoRouter.of(context).go(
-                        '/${AppRoutes.settinScreen}/${AppRoutes.packagesScreen}');
-                  },
-                ),
-              const Divider(
-                color: ColorConsts.kCardsColor,
-                thickness: 0.5,
-              ),
               settingTile(
                 title: 'Feedback',
                 iconPath: AppIcons.feedbackIcon,
