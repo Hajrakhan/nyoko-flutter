@@ -8,25 +8,62 @@ List<BookmarkedUserModel> bookmarkedModelFromJson(String str) =>
 
 class BookmarkedUserModel {
   BookmarkedUserModel(
-      {required this.bookmarkedUser,
-      required this.rating,
-      this.currency,
-      this.reviewCount,
-      this.price});
+      {required this.count,
+      required this.next,
+      required this.previous,
+      required this.results});
 
-  final UserModel? bookmarkedUser;
-  String? rating;
-  String? price;
-  String? currency;
-  int? reviewCount;
+  int? count;
+  String? next;
+  String? previous;
+  List<LikedPhotoResponseModel>? results;
 
   factory BookmarkedUserModel.fromJson(Map<String, dynamic> json) =>
       BookmarkedUserModel(
-          bookmarkedUser: json["bookmarked_user"] == null
-              ? null
-              : UserModel.fromMap(json["bookmarked_user"]),
-          rating: json["rating"],
-          price: json["min_price"],
-          reviewCount: json["review_count"],
-          currency: json["currency"]);
+        count: json["count"],
+        next: json["next"],
+        previous: json["previous"],
+        results: json["results"],
+      );
+}
+
+class LikedPhotoResponseModel {
+  LikedPhotoResponseModel(
+      {required this.id,
+      required this.user,
+      required this.picture,
+      required this.dateCreated});
+
+  int? id;
+  int? user;
+  PictureModel? picture;
+  String? dateCreated;
+
+  factory LikedPhotoResponseModel.fromJson(Map<String, dynamic> json) =>
+      LikedPhotoResponseModel(
+        id: json["id"],
+        user: json["user"],
+        picture: json["picture"],
+        dateCreated: json["date_created"],
+      );
+}
+
+class PictureModel {
+  PictureModel(
+      {required this.id,
+      required this.user,
+      required this.type,
+      required this.file});
+
+  int? id;
+  int? user;
+  String? type;
+  String? file;
+
+  factory PictureModel.fromJson(Map<String, dynamic> json) => PictureModel(
+        id: json["id"],
+        user: json["user"],
+        type: json["type"],
+        file: json["file"],
+      );
 }

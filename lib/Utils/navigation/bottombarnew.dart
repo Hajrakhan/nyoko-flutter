@@ -158,7 +158,7 @@ class LayoutScaffold1 extends StatelessWidget {
           1,
         ),
         customNavBarItem(
-            initialLocation: '/${AppRoutes.inboxScreen}',
+            initialLocation: '/${AppRoutes.likedPhotos}',
             AppIcons.chatIcon2,
             "Liked Photos",
             2,
@@ -194,7 +194,7 @@ class LayoutScaffold1 extends StatelessWidget {
           1,
         ),
         customNavBarItem(
-            initialLocation: '/${AppRoutes.inboxScreen}',
+            initialLocation: '/${AppRoutes.likedPhotos}',
             AppIcons.chatIcon2,
             "Liked Photos",
             2,

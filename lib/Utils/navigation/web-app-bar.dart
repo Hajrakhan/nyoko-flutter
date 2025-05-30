@@ -83,7 +83,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                 ? true
                                 : false),
                         actionButton('Liked Photos', () {
-                          GoRouter.of(context).go('/${AppRoutes.inboxScreen}');
+                          GoRouter.of(context).go('/${AppRoutes.likedPhotos}');
                         }, 3,
                             anyNew:
                                 Get.find<ChatControllerGetx>().hasUnreadMessages
@@ -224,68 +224,6 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
           ],
         ));
-  }
-
-  toggleButton() {
-    return PopupMenuButton<int>(
-      offset: const Offset(0, 45),
-      padding: EdgeInsets.zero,
-      color: ColorConsts.kCardsColor,
-      constraints: const BoxConstraints.expand(width: 190, height: 45),
-      itemBuilder: (BuildContext context) {
-        return [
-          PopupMenuItem<int>(
-              onTap: () {
-                settingController.isSelected.value = 4;
-                settingController.switchProfile(context, true);
-              },
-              height: 0,
-              padding: EdgeInsets.zero,
-              value: 1,
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 5),
-                alignment: Alignment.center,
-                child: Text(
-                  !AuthController().isVerifiedPhotographer
-                      ? "Photographer Mode"
-                      : "Client Mode",
-                  style: WebStyles.h10(
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                      letterSpacing: 0.9),
-                ),
-              ))
-        ];
-      },
-      child: Container(
-        width: 190,
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        decoration: BoxDecoration(
-          color: ColorConsts.kCardsColor,
-          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              AuthController().isVerifiedPhotographer
-                  ? "Photographer Mode"
-                  : "Client Mode",
-              style: WebStyles.h10(
-                  color: ColorConsts.kHeadingsAndLogosColor,
-                  letterSpacing: 0.9),
-            ),
-            const SizedBox(
-              width: 5,
-            ),
-            const Icon(
-              Icons.keyboard_arrow_down,
-              size: 15,
-            )
-          ],
-        ),
-      ),
-    );
   }
 
   PopupMenuItem<int> popupMenuItem({

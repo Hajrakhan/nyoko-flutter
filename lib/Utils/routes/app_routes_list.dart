@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
@@ -17,6 +18,7 @@ import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/screens/profile-screen.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
+import 'package:nyoko/settings/profile/tabs/liked-photos.dart';
 import 'package:nyoko/settings/screens/feedback.dart';
 import 'package:nyoko/settings/screens/invite.dart';
 import 'package:nyoko/settings/screens/privacypolicy.dart';
@@ -142,6 +144,19 @@ class AppRouteList {
           return ProfileScreen(
             currentIndex: index,
           );
+        },
+      );
+  likedPhotos(_shellNavigatorKey) => GoRoute(
+        parentNavigatorKey: _shellNavigatorKey,
+        path: '${AppRoutes.likedPhotos}',
+        redirect: (context, state) {
+          if (kIsWeb && state.fullPath == '/${AppRoutes.likedPhotos}') {
+            js.WebFunctions().openUrl('/${AppRoutes.likedPhotos}');
+          }
+          return null;
+        },
+        builder: (_, __) {
+          return SizedBox();
         },
       );
   deleteAccount(_shellNavigatorKey) => GoRoute(

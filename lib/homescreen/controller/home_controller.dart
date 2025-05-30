@@ -38,9 +38,9 @@ class HomeController extends GetxController {
     categories.refresh();
   }
 
-  getBookMarkedPhotographers() async {
+  getBookMarkedImages() async {
     isLoading.value = true;
-    bookmarkedUsers.value = await UserData().getBookmarkUser();
+    bookmarkedUsers.value = await UserData().getBookmarkImages();
     isLoading.value = false;
   }
 

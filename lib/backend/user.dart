@@ -128,10 +128,10 @@ class UserData {
     }
   }
 
-  Future<List<BookmarkedUserModel>> getBookmarkUser() async {
+  Future<List<BookmarkedUserModel>> getBookmarkImages() async {
     try {
       var response =
-          await ApiWrapper.get('/user/bookmarks/', isauthenticated: true);
+          await ApiWrapper.get('/files/my-bookmarks/', isauthenticated: true);
 
       List<BookmarkedUserModel> data = bookmarkedModelFromJson(response.body);
       return data;
