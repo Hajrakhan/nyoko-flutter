@@ -1,5 +1,4 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
@@ -148,15 +147,16 @@ class AppRouteList {
       );
   likedPhotos(_shellNavigatorKey) => GoRoute(
         parentNavigatorKey: _shellNavigatorKey,
-        path: '${AppRoutes.likedPhotos}',
+        path: '/${AppRoutes.likedPhotos}',
         redirect: (context, state) {
           if (kIsWeb && state.fullPath == '/${AppRoutes.likedPhotos}') {
             js.WebFunctions().openUrl('/${AppRoutes.likedPhotos}');
+          } else {
+            return redirectToLogin(state);
           }
-          return null;
         },
         builder: (_, __) {
-          return SizedBox();
+          return LikedPhotos();
         },
       );
   deleteAccount(_shellNavigatorKey) => GoRoute(

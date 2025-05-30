@@ -80,6 +80,7 @@ GoRouter appRoutes = GoRouter(
             return NoTransitionPage(child: HomeScreen(key: UniqueKey()));
           },
         ),
+        AppRouteList().likedPhotos(_shellNavigatorKey),
         GoRoute(
           path: '/${AppRoutes.photoshootsScreen}',
           redirect: (context, state) => redirectToLogin(state),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
@@ -109,17 +110,29 @@ class LayoutScaffold1 extends StatelessWidget {
         initialLocation: initialLocation,
         icon: Stack(
           children: [
-            Container(
-              padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 6),
-              child: Image.asset(
-                assetName,
-                fit: BoxFit.contain,
-                color: bottombarController.selectedIndex.value == indexNo
-                    ? selectedColor
-                    : unselectedColor,
-                colorBlendMode: BlendMode.srcATop,
-              ),
-            ),
+            indexNo == 2
+                ? Container(
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 5, horizontal: 6),
+                    child: SvgPicture.asset(
+                      AppIcons.savedPhotosIcon,
+                      fit: BoxFit.contain,
+                      color: bottombarController.selectedIndex.value == indexNo
+                          ? selectedColor
+                          : unselectedColor,
+                    ))
+                : Container(
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 5, horizontal: 6),
+                    child: Image.asset(
+                      assetName,
+                      fit: BoxFit.contain,
+                      color: bottombarController.selectedIndex.value == indexNo
+                          ? selectedColor
+                          : unselectedColor,
+                      colorBlendMode: BlendMode.srcATop,
+                    ),
+                  ),
             if (anyNew)
               Positioned(
                   top: 0,
@@ -160,9 +173,9 @@ class LayoutScaffold1 extends StatelessWidget {
         customNavBarItem(
             initialLocation: '/${AppRoutes.likedPhotos}',
             AppIcons.chatIcon2,
-            "Liked Photos",
+            "Saved Photos",
             2,
-            anyNew: chatController.hasUnreadMessages),
+            anyNew: false),
         customNavBarItem(
             initialLocation: '/${AppRoutes.notificationScreen}',
             AppIcons.notificationsIcon,
@@ -196,7 +209,7 @@ class LayoutScaffold1 extends StatelessWidget {
         customNavBarItem(
             initialLocation: '/${AppRoutes.likedPhotos}',
             AppIcons.chatIcon2,
-            "Liked Photos",
+            "Saved Photos",
             2,
             anyNew: false),
         customNavBarItem(

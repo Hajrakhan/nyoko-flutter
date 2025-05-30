@@ -2,16 +2,11 @@ import 'dart:convert';
 
 import 'package:nyoko/models/user.dart';
 
-List<BookmarkedUserModel> bookmarkedModelFromJson(String str) =>
-    List<BookmarkedUserModel>.from(
-        json.decode(str).map((x) => BookmarkedUserModel.fromJson(x)));
+BookmarkedUserModel bookmarkedModelFromJson(String str) =>
+    BookmarkedUserModel.fromJson(json.decode(str));
 
 class BookmarkedUserModel {
-  BookmarkedUserModel(
-      {required this.count,
-      required this.next,
-      required this.previous,
-      required this.results});
+  BookmarkedUserModel({this.count, this.next, this.previous, this.results});
 
   int? count;
   String? next;
@@ -23,7 +18,8 @@ class BookmarkedUserModel {
         count: json["count"],
         next: json["next"],
         previous: json["previous"],
-        results: json["results"],
+        results: List<LikedPhotoResponseModel>.from(
+            json["results"].map((x) => LikedPhotoResponseModel.fromJson(x))),
       );
 }
 
@@ -43,7 +39,7 @@ class LikedPhotoResponseModel {
       LikedPhotoResponseModel(
         id: json["id"],
         user: json["user"],
-        picture: json["picture"],
+        picture: PictureModel.fromJson(json["picture"]),
         dateCreated: json["date_created"],
       );
 }

@@ -13,7 +13,7 @@ class HomeController extends GetxController {
 
   late TabController tabController;
   List<SearchedUserModel>? allSearchedUsers;
-  RxList<BookmarkedUserModel> bookmarkedUsers = <BookmarkedUserModel>[].obs;
+  Rx<BookmarkedUserModel> bookmarkedUsers = BookmarkedUserModel().obs;
   RxBool isLoading = false.obs;
   RxList<BookingCatagory> categories = <BookingCatagory>[].obs;
   Rx<BookingCatagory?> selectedCategory = Rx<BookingCatagory?>(null);
