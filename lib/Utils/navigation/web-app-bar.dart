@@ -82,7 +82,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                         0
                                 ? true
                                 : false),
-                        actionButton('Saved Photos', () {
+                        actionButton('Saved', () {
                           GoRouter.of(context).go('/${AppRoutes.likedPhotos}');
                         }, 3,
                             anyNew:
@@ -210,7 +210,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                           },
                           2,
                         ),
-                        actionButton('Saved Photos', () {
+                        actionButton('Saved', () {
                           GoRouter.of(context).go('/${AppRoutes.inboxScreen}');
                         }, 3, anyNew: false),
                         loginSignup(context)

@@ -159,7 +159,7 @@ class addReviewScreen extends StatelessWidget {
           BookingDetailCommonWidgets.smallHeading(
             isForPhotographer
                 ? 'RATE & REVIEW THE USER'
-                : 'RATE & REVIEW THE PHOTOGRAPHER',
+                : 'RATE & REVIEW NYOKO',
           ),
           const SizedBox(height: 20),
           RatingBar.builder(
