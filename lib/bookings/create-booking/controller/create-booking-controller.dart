@@ -16,6 +16,7 @@ import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
@@ -36,6 +37,7 @@ class CreateBookingController extends GetxController {
   RxDouble price = 0.0.obs;
   RxString currency = "".obs;
   Rx<TextEditingController> descriptionController = TextEditingController().obs;
+  PhotographerController profileController = Get.put(PhotographerController());
   TextEditingController searchController = TextEditingController();
   GoogleMapController? mapController;
 
@@ -54,6 +56,9 @@ class CreateBookingController extends GetxController {
 
     location.value = bookingModel.bookingLocation!;
     descriptionController.value.text = bookingModel.about!;
+    await profileController.getPhotographerProfileById(
+        bookingModel.photographer!.id,
+        packageDetailId: bookingModel.bookingItemId!.id);
 
     DateTime today = DateTime.now();
 

@@ -7,7 +7,7 @@ import 'package:nyoko/Utils/functions/tab_bar_properties.dart';
 import 'package:nyoko/Utils/navigation/web-app-bar.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-web.dart';
-import 'package:nyoko/settings/profile/tabs/liked-photos.dart';
+import 'package:nyoko/settings/profile/tabs/portfolio-tab.dart';
 import 'package:nyoko/settings/profile/tabs/profile-tab-web.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
@@ -83,6 +83,10 @@ class ProfileScreenWeb extends StatelessWidget {
                                 _key.currentState!.previous();
                               },
                             )),
+                        if (AuthController().isVerifiedPhotographer)
+                          PotfolioWidget(
+                            isWeb: true,
+                          )
                       ],
                     ),
                   ),

@@ -17,7 +17,9 @@ import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/action_widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
+import 'package:nyoko/bookings/booking-detail/widgets/create-booking-widgets.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
+import 'package:nyoko/bookings/create-booking/screens/revise-booking.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/booking-detail/screens/external-linkk-screen.dart';
 import 'package:path/path.dart';
@@ -47,6 +49,40 @@ class BookingButtons {
                 isWeb, context, bookingId, bookingStatus),
           )));
     }
+  }
+
+  Widget reviseButton(context, isWeb) {
+    BookingDetailController bookingDetailController = Get.find();
+
+    return SizedBox(
+        width: MediaQuery.of(context).size.width,
+        child: BookingDetailWidgets.actionButton(
+            isWeb: isWeb,
+            title: 'Revise Booking Request',
+            icon: const Icon(
+              Icons.edit,
+              color: ColorConsts.kExtraColor,
+            ),
+            color: ColorConsts.kExtraColor,
+            onPressed: () {
+              CreateBookingController createBookingController =
+                  Get.put(CreateBookingController());
+              createBookingController
+                  .initialize(bookingDetailController.selectedBooking!.value);
+              if (isWeb) {
+                return CreateBookingWidgets().reviseBooking(
+                    context: context,
+                    chatId: null,
+                    bookingModel:
+                        bookingDetailController.selectedBooking!.value);
+              } else {
+                Navigator.of(context).push(MaterialPageRoute(
+                    builder: (context) => ReviseBookingScreen(
+                        chatId: null,
+                        bookingModel:
+                            bookingDetailController.selectedBooking!.value)));
+              }
+            }));
   }
 
   // /UPLOAD BUTTON LOADING SHIMMER

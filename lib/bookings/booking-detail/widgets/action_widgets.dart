@@ -16,32 +16,66 @@ class ActionButtons {
   show(context, isWeb) {
     BookingDetailController bookingDetailController = Get.find();
     // USER
-    if (bookingDetailController.userActionStatuses
-        .contains(bookingDetailController.bookingStatus)) {
-      return Obx(() => Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                  padding: isWeb
-                      ? const EdgeInsets.only(bottom: 10)
-                      : const EdgeInsets.symmetric(
-                          vertical: 15,
-                        ),
-                  child: BookingDetailCommonWidgets.smallHeading('ACTIONS')),
-              if (bookingDetailController.bookingStatus == 'Pending')
-                ActionButtons().pending(context: context, isWeb: isWeb!),
-              if (bookingDetailController.bookingStatus == 'Delivered')
-                ActionButtons().delivered(context, isWeb),
-              if (bookingDetailController.bookingStatus == 'Completed')
-                seeLinkedPhotos(
-                    bookingDetailController.bookingId, context, isWeb),
-              const SizedBox(
-                height: 25,
-              )
-            ],
-          ));
+    if (!bookingDetailController.isPhotographer()) {
+      if (bookingDetailController.userActionStatuses
+          .contains(bookingDetailController.bookingStatus)) {
+        return Obx(() => Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                    padding: isWeb
+                        ? const EdgeInsets.only(bottom: 10)
+                        : const EdgeInsets.symmetric(
+                            vertical: 15,
+                          ),
+                    child: BookingDetailCommonWidgets.smallHeading('ACTIONS')),
+                if (bookingDetailController.bookingStatus == 'Pending')
+                  ActionButtons().pending(context: context, isWeb: isWeb!),
+                if (bookingDetailController.bookingStatus == 'Delivered')
+                  ActionButtons().delivered(context, isWeb),
+                if (bookingDetailController.bookingStatus == 'Completed')
+                  seeLinkedPhotos(
+                      bookingDetailController.bookingId, context, isWeb),
+                const SizedBox(
+                  height: 25,
+                )
+              ],
+            ));
+      } else {
+        return const SizedBox.shrink();
+      }
     } else {
-      return const SizedBox.shrink();
+      if (bookingDetailController.photographerActionStatuses
+          .contains(bookingDetailController.bookingStatus)) {
+        return Obx(() => Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                    padding: isWeb
+                        ? const EdgeInsets.only(bottom: 10)
+                        : const EdgeInsets.symmetric(
+                            vertical: 22,
+                          ),
+                    child: BookingDetailCommonWidgets.smallHeading('ACTIONS')),
+                if (bookingDetailController
+                        .selectedBooking!.value.bookingStatus!.name ==
+                    'Pending')
+                  ActionButtons().pendingPhotographer(
+                      context: context,
+                      isWeb: isWeb,
+                      bookingid: bookingDetailController.bookingId),
+                if (bookingDetailController.bookingStatus == 'Confirmed')
+                  confirmedAndDelivered(context, isWeb, 'Confirmed'),
+                if (bookingDetailController.bookingStatus == 'Delivered')
+                  confirmedAndDelivered(context, isWeb, 'Delivered'),
+                const SizedBox(
+                  height: 20,
+                )
+              ],
+            ));
+      } else {
+        return const SizedBox();
+      }
     }
   }
 
@@ -53,7 +87,7 @@ class ActionButtons {
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
         Text(
-          'You can either attach an external link or upload photos directly through Nyoko.',
+          'You can attach an external link to photos',
           style: AppStyles.smallBody(ColorConsts.kBodyTextColor),
         ),
         const SizedBox(
@@ -130,6 +164,8 @@ class ActionButtons {
                 children: [
                   Expanded(
                       child: BookingButtons().withdrawButton(context, isWeb)),
+                  Expanded(
+                      child: BookingButtons().reviseButton(context, isWeb)),
                 ],
               ),
             )
