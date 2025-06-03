@@ -1,10 +1,12 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:get/get.dart';
 import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/models/deliverable.dart';
 import 'package:nyoko/models/dropboxFile.dart';
 import 'package:nyoko/models/publicportfolio.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class PhotovaultBackend {
   //make dilivery folder
@@ -178,9 +180,10 @@ class PhotovaultBackend {
       if (url.endsWith('&') || url.endsWith('?')) {
         url = url.substring(0, url.length - 1);
       }
+      bool isLoggedin = Get.find<AuthController>().isUserLoggedIn;
       final response = await ApiWrapper.get(
         url,
-        isauthenticated: true,
+        isauthenticated: isLoggedin,
       );
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
