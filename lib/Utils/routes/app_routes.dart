@@ -150,7 +150,9 @@ GoRouter appRoutes = GoRouter(
                   .packagesScreen(_shellNavigatorKey, AppRoutes.packagesScreen),
               AppRouteList()
                   .feedbackScreen(_shellNavigatorKey, AppRoutes.feedbackScreen),
+              AppRouteList().becomPhotographer(_shellNavigatorKey)
             ]),
+        AppRouteList().becomPhotographer(_shellNavigatorKey),
         AppRouteList().profileScreen(
             _shellNavigatorKey, '/${AppRoutes.profileScreen}/:index'),
         AppRouteList().termsAndConditions(

@@ -7,6 +7,7 @@ import 'package:nyoko/auth/screens/forgot-password/forget_password_screen.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
 import 'package:nyoko/auth/screens/otp_verification_screen.dart';
 import 'package:nyoko/auth/screens/reset_password_screen.dart';
+import 'package:nyoko/becomeaph/screens/becomePhotographer.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
 import 'package:nyoko/dashboard/screens/calender/calander.dart';
@@ -49,6 +50,10 @@ class AppRouteList {
           routes: [
             AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
           ]);
+  becomPhotographer(_shellNavigatorKey) => GoRoute(
+      path: AppRoutes.becomePhotographerScreen,
+      parentNavigatorKey: _shellNavigatorKey,
+      builder: (_, __) => BecomePhotographerScreen());
   loginScreen(_shellNavigatorKey, String path) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
       path: path,
