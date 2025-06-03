@@ -170,12 +170,13 @@ class LayoutScaffold1 extends StatelessWidget {
           "Bookings",
           1,
         ),
-        customNavBarItem(
-            initialLocation: '/${AppRoutes.likedPhotos}',
-            AppIcons.chatIcon2,
-            "Saved",
-            2,
-            anyNew: false),
+        if (!AuthController().isVerifiedPhotographer)
+          customNavBarItem(
+              initialLocation: '/${AppRoutes.likedPhotos}',
+              AppIcons.chatIcon2,
+              "Saved",
+              2,
+              anyNew: false),
         customNavBarItem(
             initialLocation: '/${AppRoutes.notificationScreen}',
             AppIcons.notificationsIcon,

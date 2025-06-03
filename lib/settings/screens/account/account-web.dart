@@ -7,6 +7,7 @@ import 'package:nyoko/settings/account_settings/account_setting_controller.dart'
 import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
+import 'package:nyoko/settings/account_settings/screens/revenue.dart';
 import 'package:nyoko/settings/account_settings/widgets/account-setting-list.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
@@ -77,6 +78,14 @@ class _AccountScreenWebState extends State<AccountScreenWeb> {
                           child: SingleChildScrollView(
                               controller: yourScrollController,
                               child: Obx(() {
+                                if (accountController.isSelected.value == 0) {
+                                  return Container(
+                                      margin: const EdgeInsets.only(right: 20),
+                                      width: MediaQuery.of(context).size.width *
+                                              0.5 +
+                                          20,
+                                      child: RevenueScreenWidget(isWeb: true));
+                                }
                                 if (accountController.isSelected.value == 1) {
                                   return Container(
                                       margin: const EdgeInsets.only(right: 20),
@@ -96,7 +105,7 @@ class _AccountScreenWebState extends State<AccountScreenWeb> {
                                           context, true, formKeyPassword));
                                 }
 
-                                if (accountController.isSelected.value == 5) {
+                                if (accountController.isSelected.value == 3) {
                                   return Container(
                                       margin: const EdgeInsets.only(right: 20),
                                       width: MediaQuery.of(context).size.width *

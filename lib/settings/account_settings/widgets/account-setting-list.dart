@@ -20,6 +20,12 @@ class AccountSettinWidgets {
               const SizedBox(
                 height: 20,
               ),
+              if (AuthController().isVerifiedPhotographer)
+                listTile(
+                    number: 0,
+                    title: "Revenue",
+                    iconPath: AppIcons.emailIcon,
+                    onTap: () {}),
               listTile(
                   number: 1,
                   title: "Change Email Address",
@@ -31,7 +37,7 @@ class AccountSettinWidgets {
                   iconPath: AppIcons.passwordIcon,
                   onTap: () {}),
               listTile(
-                  number: 5,
+                  number: 3,
                   title: "Delete Account",
                   iconPath: AppIcons.deleteIcon,
                   onTap: () {}),

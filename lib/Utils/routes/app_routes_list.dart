@@ -20,6 +20,7 @@ import 'package:nyoko/packages/screens/portfolio-view-screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
+import 'package:nyoko/settings/account_settings/screens/revenue.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/screens/profile-screen.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
@@ -209,7 +210,13 @@ class AppRouteList {
             AppRouteList().deleteAccount(_shellNavigatorKey),
             AppRouteList().changeEmail(_shellNavigatorKey),
             AppRouteList().changePassword(_shellNavigatorKey),
+            AppRouteList().revenueScreen(_shellNavigatorKey),
           ]);
+  revenueScreen(_shellNavigatorKey) => GoRoute(
+      path: AppRoutes.revenueScreenScreen,
+      parentNavigatorKey: _shellNavigatorKey,
+      redirect: (context, state) => redirect(context),
+      builder: (_, __) => RevenueScreen());
   profileScreen(_shellNavigatorKey, String path) => GoRoute(
         parentNavigatorKey: _shellNavigatorKey,
         path: path,

@@ -69,27 +69,6 @@ class AccountScreenApp extends StatelessWidget {
                   }),
               divider(),
               settingTile(
-                  title: 'Change Currency',
-                  icon: Icons.attach_money_outlined,
-                  onTap: () {
-                    Get.delete<AccountController>();
-                    Get.delete<ProfileController>();
-
-                    GoRouter.of(context).go(
-                        '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}/${AppRoutes.changeCurrencyScreen}');
-                  }),
-              divider(),
-              settingTile(
-                  title: 'Blocked',
-                  icon: Icons.block,
-                  onTap: () {
-                    Get.delete<AccountController>();
-
-                    GoRouter.of(context).go(
-                        '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}/${AppRoutes.blockedUsersScreen}');
-                  }),
-              divider(),
-              settingTile(
                   title: 'Delete Account',
                   icon: Icons.delete,
                   onTap: () {

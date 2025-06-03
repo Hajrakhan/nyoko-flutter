@@ -146,6 +146,8 @@ GoRouter appRoutes = GoRouter(
               AppRouteList()
                   .feedbackScreen(_shellNavigatorKey, AppRoutes.feedbackScreen),
             ]),
+        AppRouteList().profileScreen(
+            _shellNavigatorKey, '/${AppRoutes.profileScreen}/:index'),
         AppRouteList().termsAndConditions(
             _shellNavigatorKey, '/${AppRoutes.termsAndConditions}'),
         AppRouteList().sendinviteScreen(
@@ -158,6 +160,8 @@ GoRouter appRoutes = GoRouter(
             .feedbackScreen(_shellNavigatorKey, '/${AppRoutes.feedbackScreen}'),
         AppRouteList()
             .calenderScreen(_shellNavigatorKey, '/${AppRoutes.calenderScreen}'),
+        AppRouteList()
+            .accountScreen(_shellNavigatorKey, '/${AppRoutes.accountScreen}'),
         GoRoute(
             parentNavigatorKey: _shellNavigatorKey,
             redirect: (context, state) => redirectToLogin(state),
