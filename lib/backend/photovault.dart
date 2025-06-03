@@ -165,7 +165,6 @@ class PhotovaultBackend {
   Future<PublicPortfolioPaginatedResponse?> getPublicPortfolioImages({
     String? category,
     int? page,
-    String? token,
   }) async {
     try {
       String url = '/files/images?';
@@ -181,8 +180,7 @@ class PhotovaultBackend {
       }
       final response = await ApiWrapper.get(
         url,
-        isauthenticated: token != null,
-        token1: token,
+        isauthenticated: true,
       );
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
@@ -193,6 +191,18 @@ class PhotovaultBackend {
     } catch (e) {
       debugPrint('Error fetching public portfolio images: $e');
       return null;
+    }
+  }
+
+  //bookmark picture toogle api /files/bookmark-picture/
+  Future<int> bookmarkPicture(int fileId) async {
+    try {
+      final response = await ApiWrapper.post('/files/bookmark-picture/',
+          body: {'file_id': fileId}, isauthenticated: true);
+      print(response.statusCode);
+      return response.statusCode;
+    } catch (e) {
+      throw Exception(e);
     }
   }
 }

@@ -1,5 +1,6 @@
 // ignore: file_names
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:get/get.dart';
@@ -7,6 +8,8 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/quote/quote.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:nyoko/backend/photovault.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 class HomeScreenAppNew extends StatefulWidget {
   const HomeScreenAppNew({super.key});
@@ -409,10 +412,25 @@ class _HomeScreenAppNewState extends State<HomeScreenAppNew> {
                                   right: 8,
                                   child: GestureDetector(
                                     onTap: () async {
-                                      // TODO: Replace with real bookmark logic if available
-                                      // For now, just update UI (optimistic)
-                                      img.isBookmarked = !img.isBookmarked;
-                                      controller.publicImages.refresh();
+                                      final isLoggedIn =
+                                          Get.find<AuthController>()
+                                              .isLoggedIn
+                                              .value;
+                                      if (!isLoggedIn) {
+                                        GoRouter.of(context)
+                                            .go('/${AppRoutes.loginScreen}');
+                                        return;
+                                      }
+                                      // Call backend to bookmark/unbookmark
+                                      int status = await PhotovaultBackend()
+                                          .bookmarkPicture(img.id);
+                                      if (status == 201 || status == 200) {
+                                        img.isBookmarked = !img.isBookmarked;
+                                        controller.publicImages.refresh();
+                                      } else {
+                                        EasyLoading.showError(
+                                            'Failed to update favorite. Please try again.');
+                                      }
                                     },
                                     child: Container(
                                       decoration: BoxDecoration(
