@@ -17,6 +17,7 @@ import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/packages/screens/package-detail/view-package.dart';
 import 'package:nyoko/packages/screens/packages-screen.dart';
 import 'package:nyoko/packages/screens/portfolio-view-screen.dart';
+import 'package:nyoko/quote/quote.dart';
 import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
@@ -277,4 +278,9 @@ class AppRouteList {
       path: path,
       parentNavigatorKey: _shellNavigatorKey,
       builder: (_, __) => PrivacyPolicy());
+
+  quoteScreen(_shellNavigatorKey) => GoRoute(
+      path: AppRoutes.quoteScreen,
+      parentNavigatorKey: _shellNavigatorKey,
+      builder: (_, __) => const RequestQuoteScreen());
 }

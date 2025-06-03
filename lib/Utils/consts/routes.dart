@@ -84,4 +84,6 @@ class AppRoutes {
   static String privacyPolicyScreen = 'privacy-policy';
 
   static const leaderBoardScreen = 'leaderboard';
+
+  static const quoteScreen = 'create_quote';
 }

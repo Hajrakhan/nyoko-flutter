@@ -7,6 +7,8 @@ import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/bookmark.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
+import 'package:nyoko/backend/photovault.dart';
+import 'package:nyoko/models/publicportfolio.dart';
 
 class HomeController extends GetxController {
   int pageSize = 5;
@@ -17,6 +19,36 @@ class HomeController extends GetxController {
   RxBool isLoading = false.obs;
   RxList<BookingCatagory> categories = <BookingCatagory>[].obs;
   Rx<BookingCatagory?> selectedCategory = Rx<BookingCatagory?>(null);
+
+  // Public Portfolio Images State
+  RxList<PublicPortfolioItem> publicImages = <PublicPortfolioItem>[].obs;
+  RxInt publicImagesPage = 1.obs;
+  RxBool publicImagesLoading = false.obs;
+  RxBool publicImagesHasMore = true.obs;
+
+  Future<void> fetchPublicImages({bool reset = false}) async {
+    if (publicImagesLoading.value) return;
+    if (reset) {
+      publicImages.clear();
+      publicImagesPage.value = 1;
+      publicImagesHasMore.value = true;
+    }
+    if (!publicImagesHasMore.value) return;
+    publicImagesLoading.value = true;
+    final categoryName = selectedCategory.value?.name;
+    final result = await PhotovaultBackend().getPublicPortfolioImages(
+      category: categoryName,
+      page: publicImagesPage.value,
+    );
+    if (result != null && result.results.isNotEmpty) {
+      publicImages.addAll(result.results);
+      publicImagesPage.value++;
+      publicImagesHasMore.value = result.next != null;
+    } else {
+      publicImagesHasMore.value = false;
+    }
+    publicImagesLoading.value = false;
+  }
 
   Future<bool?>? bookmarkUser(photographerId) async {
     int? response = await UserData().bookmarkUser(photographerId);
@@ -30,6 +62,10 @@ class HomeController extends GetxController {
   @override
   void onInit() {
     getAllCategories();
+    ever(selectedCategory, (_) {
+      fetchPublicImages(reset: true);
+    });
+    fetchPublicImages(reset: true);
     super.onInit();
   }
 
