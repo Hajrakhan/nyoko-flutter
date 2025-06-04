@@ -181,14 +181,13 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
         _showSuccessScreen();
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-              content: Text('Verification failed. Please try again.')),
+          SnackBar(content: Text(result ?? "Verification failed.")),
         );
       }
     } catch (e) {
       setState(() => _isLoading = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error: ${e.toString()}')),
+        const SnackBar(content: Text('Invalid OTP. Please try again.')),
       );
     }
   }
@@ -232,11 +231,27 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
         ),
       );
     }
+    if (_showOtpVerification) {
+      return Scaffold(
+        resizeToAvoidBottomInset: false,
+        appBar: AppBar(
+          backgroundColor: ColorConsts.kBackgroundColor,
+          title: const Text('OTP Verification'),
+        ),
+        backgroundColor: ColorConsts.kBackgroundColor,
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: _buildOtpVerificationWidget(),
+          ),
+        ),
+      );
+    }
     return Scaffold(
       backgroundColor: ColorConsts.kBackgroundColor,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(16.0),
+          padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -309,7 +324,6 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
               const SizedBox(height: 32),
               // Step content
               Expanded(child: _buildStepContent(totalSteps)),
-              if (_showOtpVerification) _buildOtpVerificationWidget(),
             ],
           ),
         ),
@@ -465,24 +479,26 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
         ),
         const SizedBox(height: 18),
         const Spacer(),
-        _StepperButtons(
-          currentStep: currentStep,
-          canGoNext:
-              !_isLoading && createBookingController.location.value.isNotEmpty,
-          onBack: _isLoading
-              ? null
-              : () {
-                  setState(() {
-                    if (currentStep > 0) currentStep--;
-                  });
-                },
-          onNext: _isLoading
-              ? null
-              : () {
-                  setState(() {
-                    if (currentStep < totalSteps - 1) currentStep++;
-                  });
-                },
+        Obx(
+          () => _StepperButtons(
+            currentStep: currentStep,
+            canGoNext: !_isLoading &&
+                createBookingController.location.value.isNotEmpty,
+            onBack: _isLoading
+                ? null
+                : () {
+                    setState(() {
+                      if (currentStep > 0) currentStep--;
+                    });
+                  },
+            onNext: _isLoading
+                ? null
+                : () {
+                    setState(() {
+                      if (currentStep < totalSteps - 1) currentStep++;
+                    });
+                  },
+          ),
         ),
       ],
     );
@@ -639,9 +655,13 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
           onNext: _isLoading
               ? null
               : () {
-                  setState(() {
-                    if (currentStep < totalSteps - 1) currentStep++;
-                  });
+                  if (!isLoggedIn) {
+                    setState(() {
+                      if (currentStep < totalSteps - 1) currentStep++;
+                    });
+                  } else {
+                    _createQuote();
+                  }
                 },
         ),
       ],
@@ -655,110 +675,129 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Email Address',
-            style: TextStyle(
-              color: ColorConsts.kTextColor,
-              fontSize: 16,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          const SizedBox(height: 8),
-          TextFormField(
-            controller: _emailController,
-            style: const TextStyle(color: ColorConsts.kTextColor, fontSize: 16),
-            decoration: InputDecoration(
-              hintText: 'Enter your email',
-              hintStyle: const TextStyle(
-                  color: ColorConsts.kBodyTextColor, fontSize: 16),
-              filled: true,
-              fillColor: ColorConsts.kCardsColor,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: BorderSide.none,
-              ),
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
-            ),
-            keyboardType: TextInputType.emailAddress,
-            validator: (val) {
-              if (val == null || val.isEmpty) {
-                return 'Email is required';
-              }
-              if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(val)) {
-                return 'Enter a valid email';
-              }
-              return null;
-            },
-            onChanged: (val) {
-              setState(() {
-                _email = val;
-              });
-            },
-          ),
-          const SizedBox(height: 22),
-          const Text(
-            'Phone Number',
-            style: TextStyle(
-              color: ColorConsts.kTextColor,
-              fontSize: 16,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          const SizedBox(height: 8),
-          TextFormField(
-            controller: _phoneController,
-            style: const TextStyle(color: ColorConsts.kTextColor, fontSize: 16),
-            decoration: InputDecoration(
-              prefix: const Padding(
-                padding: EdgeInsets.only(right: 4),
-                child: Text(
-                  '+974',
-                  style: TextStyle(
-                    color: ColorConsts.kTextColor,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Email Address',
+                    style: TextStyle(
+                      color: ColorConsts.kTextColor,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
-                ),
+                  const SizedBox(height: 8),
+                  TextFormField(
+                    controller: _emailController,
+                    style: const TextStyle(
+                        color: ColorConsts.kTextColor, fontSize: 16),
+                    onTapOutside: (event) {
+                      FocusScope.of(context).unfocus();
+                    },
+                    decoration: InputDecoration(
+                      hintText: 'Enter your email',
+                      hintStyle: const TextStyle(
+                          color: ColorConsts.kBodyTextColor, fontSize: 16),
+                      filled: true,
+                      fillColor: ColorConsts.kCardsColor,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: BorderSide.none,
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 18),
+                    ),
+                    keyboardType: TextInputType.emailAddress,
+                    validator: (val) {
+                      if (val == null || val.isEmpty) {
+                        return 'Email is required';
+                      }
+                      if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
+                          .hasMatch(val)) {
+                        return 'Enter a valid email';
+                      }
+                      return null;
+                    },
+                    onChanged: (val) {
+                      setState(() {
+                        _email = val;
+                      });
+                    },
+                  ),
+                  const SizedBox(height: 22),
+                  const Text(
+                    'Phone Number',
+                    style: TextStyle(
+                      color: ColorConsts.kTextColor,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  TextFormField(
+                    controller: _phoneController,
+                    style: const TextStyle(
+                        color: ColorConsts.kTextColor, fontSize: 16),
+                    onTapOutside: (event) {
+                      FocusScope.of(context).unfocus();
+                    },
+                    decoration: InputDecoration(
+                      prefix: const Padding(
+                        padding: EdgeInsets.only(right: 4),
+                        child: Text(
+                          '+974',
+                          style: TextStyle(
+                            color: ColorConsts.kTextColor,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
+                        ),
+                      ),
+                      hintText: 'Phone Number',
+                      hintStyle: const TextStyle(
+                          color: ColorConsts.kBodyTextColor, fontSize: 16),
+                      filled: true,
+                      fillColor: ColorConsts.kCardsColor,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: BorderSide.none,
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 18),
+                      counterText: '',
+                    ),
+                    keyboardType: TextInputType.number,
+                    maxLength: 8,
+                    validator: (val) {
+                      if (val == null || val.isEmpty)
+                        return 'Phone is required';
+                      if (!RegExp(r'^[0-9]{8}$').hasMatch(val))
+                        return 'Enter 8-digit phone number';
+                      return null;
+                    },
+                    onChanged: (val) {
+                      setState(() {
+                        _phone = val;
+                      });
+                    },
+                  ),
+                  const Padding(
+                    padding: EdgeInsets.only(left: 4),
+                    child: Text(
+                      'Note: Enter your 8-digit phone number (e.g., 50123521)',
+                      style: TextStyle(
+                        color: ColorConsts.kBodyTextColor,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                ],
               ),
-              hintText: 'Phone Number',
-              hintStyle: const TextStyle(
-                  color: ColorConsts.kBodyTextColor, fontSize: 16),
-              filled: true,
-              fillColor: ColorConsts.kCardsColor,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: BorderSide.none,
-              ),
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
-              counterText: '',
             ),
-            keyboardType: TextInputType.number,
-            maxLength: 8,
-            validator: (val) {
-              if (val == null || val.isEmpty) return 'Phone is required';
-              if (!RegExp(r'^[0-9]{8}$').hasMatch(val))
-                return 'Enter 8-digit phone number';
-              return null;
-            },
-            onChanged: (val) {
-              setState(() {
-                _phone = val;
-              });
-            },
           ),
-          const Padding(
-            padding: EdgeInsets.only(left: 4),
-            child: Text(
-              'Note: Enter your 8-digit phone number (e.g., 50123521)',
-              style: TextStyle(
-                color: ColorConsts.kBodyTextColor,
-                fontSize: 13,
-              ),
-            ),
-          ),
-          const Spacer(),
           _StepperButtons(
             currentStep: currentStep,
             canGoNext: !_isLoading && _email.isNotEmpty && _phone.length == 8,
@@ -786,7 +825,6 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Divider(height: 32, thickness: 1, color: ColorConsts.kCardsColor),
         const Text(
           'Verify Your Email',
           style: TextStyle(
