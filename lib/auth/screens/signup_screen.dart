@@ -145,7 +145,7 @@ class SignupScreen extends StatelessWidget {
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 8, vertical: 12),
                                       decoration: BoxDecoration(
-                                        color: Colors.grey.shade200,
+                                        color: ColorConsts.kCardsColor,
                                         borderRadius: BorderRadius.circular(6),
                                       ),
                                       child:

@@ -125,7 +125,8 @@ class Validators {
     final trimmedValue = value.trim();
 
     // Check if it's exactly 8 digits and starts with 3, 5, 6, or 7
-    final phoneRegex = RegExp(r'^[3567]\d{7}$');
+    final phoneRegex = RegExp(r'^\d{8}$');
+
     if (!phoneRegex.hasMatch(trimmedValue)) {
       return 'Please enter a valid 8-digit Qatar phone number starting with 3, 5, 6, or 7.';
     }
