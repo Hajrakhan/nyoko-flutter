@@ -119,6 +119,16 @@ class SettingScreen extends StatelessWidget {
                 },
               ),
               divider(),
+              if (AuthController().isVerifiedPhotographer)
+                settingTile(
+                  title: 'Packages',
+                  iconPath: AppIcons.calenderIcon,
+                  onTap: () {
+                    GoRouter.of(context).go(
+                        '/${AppRoutes.settinScreen}/${AppRoutes.packagesScreen}');
+                  },
+                ),
+              if (AuthController().isVerifiedPhotographer) divider(),
               settingTile(
                 title: 'Account',
                 iconPath: AppIcons.settingsIcon,

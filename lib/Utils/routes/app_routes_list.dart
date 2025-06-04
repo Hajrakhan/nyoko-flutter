@@ -177,19 +177,15 @@ class AppRouteList {
             return null;
           },
           builder: (_, __) {
-            int chatId;
-            if (__.pathParameters['chatId'] != null) {
-              chatId = int.parse(decodeBookingId(__.pathParameters['chatId']!));
-            } else {
-              chatId = 0;
-            }
             int id = int.parse(
                 decodeBookingId(__.pathParameters['packageDetailId']!));
 
-            return PackageDetailScreen(packageId: id, chatId: chatId);
+            return PackageDetailScreen(
+              packageId: id,
+            );
           },
           routes: [
-            // AppRouteList().packagesPortfolioScreen(_shellNavigatorKey),
+            AppRouteList().packagesPortfolioScreen(_shellNavigatorKey),
           ]);
 
   packagesPortfolioScreen(_shellNavigatorKey) => GoRoute(

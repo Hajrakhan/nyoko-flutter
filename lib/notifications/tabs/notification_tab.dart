@@ -153,6 +153,8 @@ class NotificationTab extends StatelessWidget {
             children: notifications.map((notification) {
               return notificationTile(notification, context, () {
                 if (notification.type == 'approval_request_approved') {
+                  Notifications().markNotificationAsRead(notification.id);
+
                   if (AuthController().isVerifiedPhotographer) {
                     GoRouter.of(context)
                         .replace('/${AppRoutes.dashbaordScreen}');

@@ -9,6 +9,7 @@ import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/widgets/show-images.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
+import 'package:nyoko/backend/photovault.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
@@ -64,14 +65,23 @@ class LikedPhotos extends StatelessWidget {
                                   top: 10,
                                   right: 10,
                                   child: InkWell(
-                                    child: SvgPicture.asset(
-                                      AppIcons.savedPhotosIcon,
-                                      fit: BoxFit.contain,
+                                    child: Container(
+                                      padding: const EdgeInsets.all(4),
+                                      child: Icon(
+                                        Icons.favorite,
+                                        color: ColorConsts.kHighlightColor,
+                                        size: 22,
+                                      ),
                                     ),
                                     onTap: () {
-                                      UserData().bookmarkUser(
-                                        snapshot.data!.results![index].id!,
-                                      );
+                                      print(snapshot
+                                          .data!.results![index].picture!.id!);
+                                      PhotovaultBackend().bookmarkPicture(
+                                          snapshot.data!.results![index]
+                                              .picture!.id!);
+
+                                      snapshot.data!.results!.removeAt(index);
+                                      print(snapshot.data!.results!.length);
                                     },
                                   ))
                             ],

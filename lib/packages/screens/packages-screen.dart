@@ -223,20 +223,10 @@ class PackagesScreen extends StatelessWidget {
                                                   .routerDelegate
                                                   .currentConfiguration
                                                   .fullPath;
-                                          Navigator.push(
-                                              context,
-                                              MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      PackageDetailScreen(
-                                                          packageId:
-                                                              packagesController
-                                                                  .packages[i]
-                                                                  .bookingItem!
-                                                                  .id!,
-                                                          chatId: 0)));
-                                          // GoRouter.of(context).go(
-                                          //   '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(packagesController.packages[i].bookingItem!.id.toString())}',
-                                          // );
+
+                                          GoRouter.of(context).go(
+                                            '$currentPath/${AppRoutes.packagesDetailScreen}/${encodeBookingId(packagesController.packages[i].bookingItem!.id.toString())}',
+                                          );
                                         },
                                       );
                                     },

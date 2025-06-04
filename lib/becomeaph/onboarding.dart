@@ -110,7 +110,7 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
                     Container(
                       child: CarouselSlider(
                           options: CarouselOptions(
-                            aspectRatio: 16 / 7,
+                            aspectRatio: 2.5,
                             animateToClosest: false,
                             viewportFraction: 1.0,
                             autoPlay: true,
@@ -201,7 +201,7 @@ class _OnboardasPhotographerState extends State<OnboardasPhotographer> {
                                               width: MediaQuery.of(context)
                                                       .size
                                                       .width *
-                                                  0.2,
+                                                  0.3,
                                               child: letsStartButton(true)),
                                         ],
                                       );

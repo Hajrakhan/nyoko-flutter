@@ -248,40 +248,6 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                                 ],
                               ),
                             ),
-                            if (isSwitched == true)
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Container(
-                                    width: MediaQuery.of(context).size.width *
-                                        0.31,
-                                    padding:
-                                        EdgeInsets.symmetric(horizontal: 20),
-                                    height: 40,
-                                    child: BookingDetailWidgets.actionButton(
-                                        title: "View Profile",
-                                        icon: const Icon(Icons.visibility,
-                                            color: ColorConsts
-                                                .kHeadingsAndLogosColor,
-                                            size: 20),
-                                        color: const Color.fromRGBO(
-                                            52, 199, 89, 1),
-                                        onPressed: () {
-                                          if (kIsWeb) {
-                                            BookingDetailWidgets()
-                                                .openPhotogrpapherProfile(
-                                                    dashboardController
-                                                        .dashbaordData
-                                                        .value!
-                                                        .user!
-                                                        .id
-                                                        .toString(),
-                                                    context);
-                                          }
-                                        }),
-                                  ),
-                                ],
-                              )
                           ],
                         )
                     ],

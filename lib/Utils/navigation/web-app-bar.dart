@@ -151,16 +151,6 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                         }),
                                   if (AuthController().isVerifiedPhotographer)
                                     const PopupMenuDivider(),
-                                  if (AuthController().isVerifiedPhotographer)
-                                    popupMenuItem(
-                                        text: 'Calender',
-                                        iconPath: AppIcons.calenderIcon,
-                                        onPressed: () {
-                                          GoRouter.of(context).go(
-                                              '/${AppRoutes.calenderScreen}');
-                                        }),
-                                  if (AuthController().isVerifiedPhotographer)
-                                    const PopupMenuDivider(),
                                   popupMenuItem(
                                       text: 'Feedback',
                                       iconPath: AppIcons.feedbackIcon,
