@@ -6,6 +6,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
 import 'package:nyoko/quote/quote.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:nyoko/backend/photovault.dart';
@@ -380,11 +381,17 @@ class _HomeScreenAppNewState extends State<HomeScreenAppNew> {
                               .toList();
                           return GestureDetector(
                             onTap: () {
-                              showFullscreenImageViewer(
-                                context: context,
-                                initialIndex: index,
-                                images: images,
-                              );
+                              Navigator.of(context).push(MaterialPageRoute(
+                                  builder: (context) =>
+                                      PhotographerPortfolioImageView(
+                                        currentIndex: index,
+                                        images: images,
+                                      )));
+                              // showFullscreenImageViewer(
+                              //   context: context,
+                              //   initialIndex: index,
+                              //   images: images,
+                              // );
                             },
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(16),
