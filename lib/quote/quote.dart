@@ -183,9 +183,6 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(result ?? "Verification failed.")),
         );
-        setState(() {
-          _isLoading = false;
-        });
       }
     } catch (e) {
       setState(() => _isLoading = false);
@@ -251,7 +248,6 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
       );
     }
     return Scaffold(
-      resizeToAvoidBottomInset: true,
       backgroundColor: ColorConsts.kBackgroundColor,
       body: SafeArea(
         child: Padding(
@@ -327,11 +323,7 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
               ),
               const SizedBox(height: 32),
               // Step content
-              Expanded(
-                child: SingleChildScrollView(
-                  child: _buildStepContent(totalSteps),
-                ),
-              ),
+              Expanded(child: _buildStepContent(totalSteps)),
             ],
           ),
         ),
