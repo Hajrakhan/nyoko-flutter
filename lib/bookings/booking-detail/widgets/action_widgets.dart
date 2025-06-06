@@ -87,7 +87,7 @@ class ActionButtons {
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
         Text(
-          'You can attach an external link to photos',
+          'You can either attach an external link or upload photos directly through Nyoko.',
           style: AppStyles.smallBody(ColorConsts.kBodyTextColor),
         ),
         const SizedBox(
@@ -99,12 +99,18 @@ class ActionButtons {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Container(
-                  width: isWeb ? getButtonWidth(context) : double.infinity,
-                  child: BookingButtons().attachLink(
-                      bookingDetailController.bookingStatus,
-                      bookingDetailController.bookingId,
-                      context,
-                      isWeb)),
+                width: isWeb ? getButtonWidth(context) : double.infinity,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    BookingButtons().attachLink(
+                        bookingDetailController.bookingStatus,
+                        bookingDetailController.bookingId,
+                        context,
+                        isWeb),
+                  ],
+                ),
+              ),
               if (bookingStatus == 'Confirmed')
                 Container(
                   padding: EdgeInsets.only(top: 10),
