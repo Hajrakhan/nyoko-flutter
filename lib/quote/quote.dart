@@ -479,26 +479,23 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
         ),
         const SizedBox(height: 18),
         const Spacer(),
-        Obx(
-          () => _StepperButtons(
-            currentStep: currentStep,
-            canGoNext: !_isLoading &&
-                createBookingController.location.value.isNotEmpty,
-            onBack: _isLoading
-                ? null
-                : () {
-                    setState(() {
-                      if (currentStep > 0) currentStep--;
-                    });
-                  },
-            onNext: _isLoading
-                ? null
-                : () {
-                    setState(() {
-                      if (currentStep < totalSteps - 1) currentStep++;
-                    });
-                  },
-          ),
+        _StepperButtons(
+          currentStep: currentStep,
+          canGoNext: true,
+          onBack: _isLoading
+              ? null
+              : () {
+                  setState(() {
+                    if (currentStep > 0) currentStep--;
+                  });
+                },
+          onNext: _isLoading
+              ? null
+              : () {
+                  setState(() {
+                    if (currentStep < totalSteps - 1) currentStep++;
+                  });
+                },
         ),
       ],
     );
@@ -643,8 +640,7 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
         const Spacer(),
         _StepperButtons(
           currentStep: currentStep,
-          canGoNext:
-              !_isLoading && _selectedDate != null && _selectedDuration != null,
+          canGoNext: true,
           onBack: _isLoading
               ? null
               : () {
