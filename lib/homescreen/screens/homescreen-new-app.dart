@@ -10,6 +10,9 @@ import 'package:nyoko/quote/quote.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:nyoko/backend/photovault.dart';
 import 'package:nyoko/splash/auth_controller.dart';
+import 'package:nyoko/Utils/widgets/fullscreen-image-viewer.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:nyoko/models/portfolio-images.dart';
 
 class HomeScreenAppNew extends StatefulWidget {
   const HomeScreenAppNew({super.key});
@@ -366,89 +369,108 @@ class _HomeScreenAppNewState extends State<HomeScreenAppNew> {
                         itemCount: controller.publicImages.length,
                         itemBuilder: (context, index) {
                           final img = controller.publicImages[index];
-                          return ClipRRect(
-                            borderRadius: BorderRadius.circular(16),
-                            child: Stack(
-                              children: [
-                                Positioned.fill(
-                                  child: Image.network(
-                                    img.thumbnail.isNotEmpty
-                                        ? img.thumbnail
-                                        : img.file,
+                          final images = controller.publicImages
+                              .map((image) => PortfolioImage(
+                                    id: image.id,
+                                    file: image.thumbnail.isNotEmpty
+                                        ? image.thumbnail
+                                        : image.file,
+                                    thumbnail: image.thumbnail,
+                                  ))
+                              .toList();
+                          return GestureDetector(
+                            onTap: () {
+                              showFullscreenImageViewer(
+                                context: context,
+                                initialIndex: index,
+                                images: images,
+                              );
+                            },
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(16),
+                              child: Stack(
+                                fit: StackFit.expand,
+                                children: [
+                                  CachedNetworkImage(
+                                    imageUrl: img.file,
                                     fit: BoxFit.cover,
-                                    errorBuilder:
-                                        (context, error, stackTrace) =>
-                                            Container(
+                                    placeholder: (context, url) => Container(
+                                      color: Colors.grey[200],
+                                      child: const Center(
+                                        child: CircularProgressIndicator(),
+                                      ),
+                                    ),
+                                    errorWidget: (context, url, error) =>
+                                        Container(
                                       color: Colors.grey[200],
                                       child: const Icon(Icons.broken_image,
                                           size: 40, color: Colors.grey),
                                     ),
                                   ),
-                                ),
-                                // Category label
-                                Positioned(
-                                  left: 8,
-                                  top: 8,
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 10, vertical: 4),
-                                    decoration: BoxDecoration(
-                                      color: Colors.black.withOpacity(0.6),
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                    child: Text(
-                                      img.category.name,
-                                      style: const TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                // Bookmark button
-                                Positioned(
-                                  top: 8,
-                                  right: 8,
-                                  child: GestureDetector(
-                                    onTap: () async {
-                                      final isLoggedIn =
-                                          Get.find<AuthController>()
-                                              .isLoggedIn
-                                              .value;
-                                      if (!isLoggedIn) {
-                                        GoRouter.of(context)
-                                            .go('/${AppRoutes.loginScreen}');
-                                        return;
-                                      }
-                                      // Call backend to bookmark/unbookmark
-                                      int status = await PhotovaultBackend()
-                                          .bookmarkPicture(img.id);
-                                      if (status == 201 || status == 200) {
-                                        img.isBookmarked = !img.isBookmarked;
-                                        controller.publicImages.refresh();
-                                      } else {
-                                        EasyLoading.showError(
-                                            'Failed to update favorite. Please try again.');
-                                      }
-                                    },
+                                  // Category label
+                                  Positioned(
+                                    left: 8,
+                                    top: 8,
                                     child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 10, vertical: 4),
                                       decoration: BoxDecoration(
-                                        color: Colors.white.withOpacity(0.8),
-                                        shape: BoxShape.circle,
+                                        color: Colors.black.withOpacity(0.6),
+                                        borderRadius: BorderRadius.circular(12),
                                       ),
-                                      padding: const EdgeInsets.all(4),
-                                      child: Icon(
-                                        img.isBookmarked
-                                            ? Icons.favorite
-                                            : Icons.favorite_border,
-                                        color: ColorConsts.kHighlightColor,
-                                        size: 22,
+                                      child: Text(
+                                        img.category.name,
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w600,
+                                        ),
                                       ),
                                     ),
                                   ),
-                                ),
-                              ],
+                                  // Bookmark button
+                                  Positioned(
+                                    top: 8,
+                                    right: 8,
+                                    child: GestureDetector(
+                                      onTap: () async {
+                                        final isLoggedIn =
+                                            Get.find<AuthController>()
+                                                .isLoggedIn
+                                                .value;
+                                        if (!isLoggedIn) {
+                                          GoRouter.of(context)
+                                              .go('/${AppRoutes.loginScreen}');
+                                          return;
+                                        }
+                                        int status = await PhotovaultBackend()
+                                            .bookmarkPicture(img.id);
+                                        if (status == 201 || status == 200) {
+                                          img.isBookmarked = !img.isBookmarked;
+                                          controller.publicImages.refresh();
+                                        } else {
+                                          EasyLoading.showError(
+                                              'Failed to update favorite. Please try again.');
+                                        }
+                                      },
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          color: Colors.white.withOpacity(0.8),
+                                          shape: BoxShape.circle,
+                                        ),
+                                        padding: const EdgeInsets.all(4),
+                                        child: Icon(
+                                          img.isBookmarked
+                                              ? Icons.favorite
+                                              : Icons.favorite_border,
+                                          color: ColorConsts.kHighlightColor,
+                                          size: 22,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           );
                         },
