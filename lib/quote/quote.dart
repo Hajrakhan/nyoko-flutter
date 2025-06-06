@@ -183,6 +183,9 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(result ?? "Verification failed.")),
         );
+        setState(() {
+          _isLoading = false;
+        });
       }
     } catch (e) {
       setState(() => _isLoading = false);
