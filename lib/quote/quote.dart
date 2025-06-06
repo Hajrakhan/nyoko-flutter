@@ -13,6 +13,7 @@ import 'package:nyoko/backend/bookings.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/quote/select_location_screen.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 
 class RequestQuoteScreen extends StatefulWidget {
   const RequestQuoteScreen({super.key});
@@ -38,10 +39,13 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
   int _resendSeconds = 60;
   bool _isResending = false;
   bool _isLoading = false;
+  bool _isVerifying = false;
   bool _showOtpVerification = false;
   String _pendingEmail = '';
   bool _showSuccess = false;
   LatLng? _selectedLatLng;
+  String _errorMessage = '';
+  String _errorType = 'error';
 
   final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
@@ -172,24 +176,30 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
   }
 
   Future<void> _verifyOtp() async {
-    setState(() => _isLoading = true);
+    setState(() {
+      _isVerifying = true;
+      _errorMessage = '';
+    });
     try {
       String? result =
           await Auth.verifyEmail(_pendingEmail, _codeController.text);
-      setState(() => _isLoading = false);
       if (result == 'success') {
         _showSuccessScreen();
       } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(result ?? "Verification failed.")),
-        );
-        setState(() => _isLoading = false);
+        setState(() {
+          _errorMessage = result ?? "Verification failed.";
+          _errorType = 'error';
+        });
       }
     } catch (e) {
-      setState(() => _isLoading = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Invalid OTP. Please try again.')),
-      );
+      setState(() {
+        _errorMessage = 'Invalid OTP. Please try again.';
+        _errorType = 'error';
+      });
+    } finally {
+      setState(() {
+        _isVerifying = false;
+      });
     }
   }
 
@@ -841,6 +851,12 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
           ),
         ),
         const SizedBox(height: 18),
+        if (_errorMessage.isNotEmpty)
+          InfoWidget(
+            content: _errorMessage,
+            type: _errorType,
+          ),
+        const SizedBox(height: 12),
         Row(
           children: [
             Expanded(
@@ -865,13 +881,14 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
                 onChanged: (val) {
                   setState(() {
                     _verificationCode = val;
+                    _errorMessage = '';
                   });
                 },
               ),
             ),
             const SizedBox(width: 8),
             ElevatedButton(
-              onPressed: _isLoading ? null : _verifyOtp,
+              onPressed: _verifyOtp,
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white,
                 foregroundColor: Colors.black,
@@ -882,7 +899,24 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
                 textStyle:
                     const TextStyle(fontWeight: FontWeight.w500, fontSize: 15),
               ),
-              child: const Text('Verify'),
+              child: _isVerifying
+                  ? const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            valueColor:
+                                AlwaysStoppedAnimation<Color>(Colors.black),
+                          ),
+                        ),
+                        SizedBox(width: 8),
+                        Text('Verifying...'),
+                      ],
+                    )
+                  : const Text('Verify'),
             ),
           ],
         ),
