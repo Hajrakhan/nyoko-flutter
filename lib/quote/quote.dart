@@ -126,8 +126,8 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
         startDate: startDate?.toIso8601String(),
         endDate: endDate?.toIso8601String(),
         location: createBookingController.location.value,
-        lat: _selectedLatLng?.latitude.toString(),
-        lng: _selectedLatLng?.longitude.toString(),
+        lat: createBookingController.myLocation.value.latitude.toString(),
+        lng: createBookingController.myLocation.value.longitude.toString(),
       );
       Map<String, dynamic> response =
           await Bookings().createQuote(quote, isLoggedIn);
