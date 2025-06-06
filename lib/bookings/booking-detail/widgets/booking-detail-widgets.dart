@@ -131,11 +131,7 @@ class BookingDetailWidgets {
               TextSpan(
                   text: " Nyoko",
                   style: AppStyles.bodyLargeBold(),
-                  recognizer: TapGestureRecognizer()
-                    ..onTap = () => openPhotogrpapherProfile(
-                        bookingDetailController.userId.toString(), context,
-                        photoshootdetailId: bookingDetailController
-                            .selectedBooking!.value.id!)),
+                  recognizer: TapGestureRecognizer()..onTap = () {}),
             ], style: AppStyles.bodyLargeBold()),
           ),
           const SizedBox(height: 10),

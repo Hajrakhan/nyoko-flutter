@@ -123,7 +123,7 @@ class LayoutScaffold1 extends StatelessWidget {
         initialLocation: initialLocation,
         icon: Stack(
           children: [
-            indexNo == 2
+            !AuthController().isVerifiedPhotographer && indexNo == 2
                 ? Container(
                     padding:
                         const EdgeInsets.symmetric(vertical: 5, horizontal: 6),
@@ -171,14 +171,21 @@ class LayoutScaffold1 extends StatelessWidget {
       ChatControllerGetx chatController = Get.find();
 
       return [
-        customNavBarItem(
-          initialLocation: '/${AppRoutes.homeScreen}',
-          AuthController().isVerifiedPhotographer
-              ? AppIcons.dashboardIcon
-              : AppIcons.homeIcon,
-          "Home",
-          0,
-        ),
+        AuthController().isVerifiedPhotographer
+            ? customNavBarItem(
+                initialLocation: '/${AppRoutes.dashbaordScreen}',
+                AppIcons.dashboardIcon,
+                "Home",
+                0,
+              )
+            : customNavBarItem(
+                initialLocation: '/${AppRoutes.homeScreen}',
+                AuthController().isVerifiedPhotographer
+                    ? AppIcons.dashboardIcon
+                    : AppIcons.homeIcon,
+                "Home",
+                0,
+              ),
         customNavBarItem(
           initialLocation: '/${AppRoutes.photoshootsScreen}',
           AppIcons.photoshootIcon,
