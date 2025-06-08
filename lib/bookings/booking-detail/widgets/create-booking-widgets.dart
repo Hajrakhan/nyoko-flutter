@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
-import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
+import 'package:nyoko/Utils/reused-widgets/custom-dialogue.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/create-booking/screens/revise-booking.dart';
 import 'package:nyoko/bookings/create-booking/widgets/CreateReusedWidget.dart';

@@ -7,12 +7,11 @@ import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/bookings/booking-detail/widgets/create-booking-widgets.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/bookings/create-booking/screens/create-booking-widgets.dart';
 import 'package:nyoko/bookings/create-booking/widgets/timerangepick.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/common.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/create-booking/widgets/select-location-screen.dart';
 
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -139,38 +138,6 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
                   color: ColorConsts.kBodyTextColor,
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.only(
-                  left: 20,
-                ),
-                child: Text(
-                    'Starting at ${createBookingController.profileController.photographerProfile.value.minPrice}',
-                    style: AppStyles.mediumSemiBoldBody()),
-              ),
-              const SizedBox(height: 10),
-              Padding(
-                padding: const EdgeInsets.only(
-                  left: 20,
-                  bottom: 27,
-                ),
-                child: Row(
-                  children: [
-                    const Icon(
-                      Icons.star_rounded,
-                      color: ColorConsts.kPendingButtonColor,
-                    ),
-                    const SizedBox(width: 5),
-                    Text(
-                        createBookingController.profileController
-                                    .photographerProfile.value.totalRating ==
-                                null
-                            ? '0.0 (0)'
-                            : '${createBookingController.profileController.photographerProfile.value.totalRating} (${createBookingController.profileController.photographerProfile.value.totalReviews})',
-                        style: AppStyles.smallBodySemiBold(
-                            ColorConsts.kHeadingsAndLogosColor)),
-                  ],
-                ),
-              )
             ]),
 
           createBookingController.error.value != ""

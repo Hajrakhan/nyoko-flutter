@@ -4,8 +4,6 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/navigation/web-app-bar.dart';
 import 'package:nyoko/settings/account_settings/account_setting_controller.dart';
-import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dart';
-import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
 import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
@@ -108,23 +106,6 @@ class _AccountScreenWebState extends State<AccountScreenWeb> {
                                 }
 
                                 if (accountController.isSelected.value == 3) {
-                                  return Container(
-                                      margin: const EdgeInsets.only(right: 20),
-                                      width: MediaQuery.of(context).size.width *
-                                              0.375 +
-                                          20,
-                                      child:
-                                          changeCurrencyWidget(context, true));
-                                }
-                                if (accountController.isSelected.value == 4) {
-                                  return Container(
-                                      margin: const EdgeInsets.only(right: 20),
-                                      width: MediaQuery.of(context).size.width *
-                                              0.375 +
-                                          20,
-                                      child: blockedUsersWidget(context, true));
-                                }
-                                if (accountController.isSelected.value == 5) {
                                   return Container(
                                       margin: const EdgeInsets.only(right: 20),
                                       width: MediaQuery.of(context).size.width *

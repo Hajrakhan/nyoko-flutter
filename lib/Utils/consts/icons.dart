@@ -6,6 +6,8 @@ class AppIcons {
   static String dashboardIcon = 'assets/icons/dashboard.png';
 
   static String packagesIcon = 'assets/icons/packages.svg';
+  static String savedPhotosIcon = 'assets/icons/favourite.svg';
+
   static String rankingIcon = 'assets/icons/ranking.svg';
   static String roundedTickIcon = 'assets/icons/roundedTick.svg';
   static String notificationsIcon = 'assets/icons/notification.png';

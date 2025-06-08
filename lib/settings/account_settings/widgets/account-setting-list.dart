@@ -38,16 +38,6 @@ class AccountSettinWidgets {
                   onTap: () {}),
               listTile(
                   number: 3,
-                  title: "Change Currency",
-                  iconPath: AppIcons.currencyIcon,
-                  onTap: () {}),
-              listTile(
-                  number: 4,
-                  title: "Blocked",
-                  iconPath: AppIcons.blockIcon,
-                  onTap: () {}),
-              listTile(
-                  number: 5,
                   title: "Delete Account",
                   iconPath: AppIcons.deleteIcon,
                   onTap: () {}),

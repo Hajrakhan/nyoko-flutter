@@ -483,53 +483,6 @@ class DashboardReusedWidgets {
                       style: AppStyles.h10SemiBold()),
                 ],
               ),
-              TextButton(
-                  style: TextButton.styleFrom(
-                    backgroundColor: ColorConsts.kCreateProposalButtonColor,
-                    padding: EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(7),
-                    ),
-                  ),
-                  onPressed: () {
-                    if (dashboardCOntroller
-                            .dashbaordData.value!.profileCompletion !=
-                        100) {
-                      showSnackBar(
-                        'Please complete your profile first',
-                        false,
-                        context,
-                      );
-                    } else if (dashboardCOntroller
-                            .dashbaordData.value!.user!.published ==
-                        false) {
-                      showSnackBar(
-                        'Please publish your profile first',
-                        false,
-                        context,
-                      );
-                    } else {
-                      GoRouter.of(context).go(
-                          '/${AppRoutes.dashbaordScreen}/${AppRoutes.createProposal}');
-                    }
-                  },
-                  child: Row(
-                    children: [
-                      const Icon(
-                        Icons.add,
-                        color: ColorConsts.kHeadingsAndLogosColor,
-                        size: 12,
-                      ),
-                      const SizedBox(
-                        width: 4,
-                      ),
-                      Text('Create Proposal',
-                          style: AppStyles.h10SemiBold(
-                            color: ColorConsts.kHeadingsAndLogosColor,
-                          ))
-                    ],
-                  )),
             ],
           );
   }

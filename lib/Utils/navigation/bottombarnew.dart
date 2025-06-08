@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/notifications/controller/chat_controller.dart';
@@ -51,19 +52,32 @@ class LayoutScaffold1 extends StatelessWidget {
       chatController.getUnreadMessagesCount();
     }
 
-    bottombarController.selectedIndex.value =
-        location == '/${AppRoutes.homeScreen}' ||
-                location == '/${AppRoutes.dashbaordScreen}'
-            ? 0
-            : location == '/photoshoots'
-                ? 1
-                : location == '/${AppRoutes.inboxScreen}'
-                    ? 2
-                    : location == '/${AppRoutes.notificationScreen}'
-                        ? 3
-                        : location == '/${AppRoutes.settinScreen}'
-                            ? 4
-                            : bottombarController.selectedIndex.value;
+    if (AuthController().isVerifiedPhotographer) {
+      bottombarController.selectedIndex.value =
+          location == '/${AppRoutes.dashbaordScreen}'
+              ? 0
+              : location == '/photoshoots'
+                  ? 1
+                  : location == '/${AppRoutes.notificationScreen}'
+                      ? 2
+                      : location == '/${AppRoutes.settinScreen}'
+                          ? 3
+                          : bottombarController.selectedIndex.value;
+    } else {
+      bottombarController.selectedIndex.value =
+          location == '/${AppRoutes.homeScreen}' ||
+                  location == '/${AppRoutes.dashbaordScreen}'
+              ? 0
+              : location == '/photoshoots'
+                  ? 1
+                  : location == '/${AppRoutes.likedPhotos}'
+                      ? 2
+                      : location == '/${AppRoutes.notificationScreen}'
+                          ? 3
+                          : location == '/${AppRoutes.settinScreen}'
+                              ? 4
+                              : bottombarController.selectedIndex.value;
+    }
     return Scaffold(
         resizeToAvoidBottomInset: false,
         extendBodyBehindAppBar: true,
@@ -109,17 +123,29 @@ class LayoutScaffold1 extends StatelessWidget {
         initialLocation: initialLocation,
         icon: Stack(
           children: [
-            Container(
-              padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 6),
-              child: Image.asset(
-                assetName,
-                fit: BoxFit.contain,
-                color: bottombarController.selectedIndex.value == indexNo
-                    ? selectedColor
-                    : unselectedColor,
-                colorBlendMode: BlendMode.srcATop,
-              ),
-            ),
+            !AuthController().isVerifiedPhotographer && indexNo == 2
+                ? Container(
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 5, horizontal: 6),
+                    child: SvgPicture.asset(
+                      AppIcons.savedPhotosIcon,
+                      fit: BoxFit.contain,
+                      color: bottombarController.selectedIndex.value == indexNo
+                          ? selectedColor
+                          : unselectedColor,
+                    ))
+                : Container(
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 5, horizontal: 6),
+                    child: Image.asset(
+                      assetName,
+                      fit: BoxFit.contain,
+                      color: bottombarController.selectedIndex.value == indexNo
+                          ? selectedColor
+                          : unselectedColor,
+                      colorBlendMode: BlendMode.srcATop,
+                    ),
+                  ),
             if (anyNew)
               Positioned(
                   top: 0,
@@ -145,7 +171,7 @@ class LayoutScaffold1 extends StatelessWidget {
       ChatControllerGetx chatController = Get.find();
 
       return [
-        isPhotographer == true
+        AuthController().isVerifiedPhotographer
             ? customNavBarItem(
                 initialLocation: '/${AppRoutes.dashbaordScreen}',
                 AppIcons.dashboardIcon,
@@ -154,7 +180,9 @@ class LayoutScaffold1 extends StatelessWidget {
               )
             : customNavBarItem(
                 initialLocation: '/${AppRoutes.homeScreen}',
-                AppIcons.homeIcon,
+                AuthController().isVerifiedPhotographer
+                    ? AppIcons.dashboardIcon
+                    : AppIcons.homeIcon,
                 "Home",
                 0,
               ),
@@ -164,17 +192,18 @@ class LayoutScaffold1 extends StatelessWidget {
           "Bookings",
           1,
         ),
-        customNavBarItem(
-            initialLocation: '/${AppRoutes.inboxScreen}',
-            AppIcons.chatIcon2,
-            "Inbox",
-            2,
-            anyNew: chatController.hasUnreadMessages),
+        if (!AuthController().isVerifiedPhotographer)
+          customNavBarItem(
+              initialLocation: '/${AppRoutes.likedPhotos}',
+              AppIcons.chatIcon2,
+              "Saved",
+              2,
+              anyNew: false),
         customNavBarItem(
             initialLocation: '/${AppRoutes.notificationScreen}',
             AppIcons.notificationsIcon,
             "Alerts",
-            3,
+            !AuthController().isVerifiedPhotographer ? 3 : 2,
             anyNew: chatController.newNotificationCount > 0 ||
                     chatController.haveNewNotificationsOnOtherSide > 0
                 ? true
@@ -183,7 +212,7 @@ class LayoutScaffold1 extends StatelessWidget {
             initialLocation: '/${AppRoutes.settinScreen}',
             AppIcons.profileIconpng,
             "Profile",
-            4,
+            !AuthController().isVerifiedPhotographer ? 4 : 3,
             anyNew: false),
       ];
     } else {
@@ -201,9 +230,9 @@ class LayoutScaffold1 extends StatelessWidget {
           1,
         ),
         customNavBarItem(
-            initialLocation: '/${AppRoutes.inboxScreen}',
+            initialLocation: '/${AppRoutes.likedPhotos}',
             AppIcons.chatIcon2,
-            "Inbox",
+            "Saved",
             2,
             anyNew: false),
         customNavBarItem(

@@ -28,7 +28,6 @@ class PackageDetailMobile extends StatelessWidget {
   int? chatId;
   PackageDetailMobile({
     required this.packageId,
-    required this.chatId,
     super.key,
   });
   int packageId;

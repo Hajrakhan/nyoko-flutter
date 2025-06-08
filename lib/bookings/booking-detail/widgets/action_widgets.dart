@@ -44,9 +44,7 @@ class ActionButtons {
       } else {
         return const SizedBox.shrink();
       }
-    }
-    // photographer
-    else {
+    } else {
       if (bookingDetailController.photographerActionStatuses
           .contains(bookingDetailController.bookingStatus)) {
         return Obx(() => Column(
@@ -172,10 +170,8 @@ class ActionButtons {
                 children: [
                   Expanded(
                       child: BookingButtons().withdrawButton(context, isWeb)),
-                  SizedBox(
-                    width: isWeb ? 20 : 10,
-                  ),
-                  Expanded(child: BookingButtons().reviseButton(context, isWeb))
+                  Expanded(
+                      child: BookingButtons().reviseButton(context, isWeb)),
                 ],
               ),
             )
@@ -184,41 +180,38 @@ class ActionButtons {
       : Column(
           children: [
             BookingButtons().withdrawButton(context, isWeb),
-            SizedBox(
-              height: isWeb ? 20 : 10,
-            ),
-            BookingButtons().reviseButton(context, isWeb)
           ],
         );
 
   Widget delivered(context, isWeb) {
     BookingDetailController bookingDetailController = Get.find();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisAlignment: MainAxisAlignment.start,
-      children: [
-        const SizedBox(
-          height: 20,
-        ),
-        Container(
-          width: isWeb ? MediaQuery.of(context).size.width : double.infinity,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              seeLinkedPhotos(
-                  bookingDetailController.bookingId, context, isWeb),
-              SizedBox(
-                height: 20,
+    return Obx(() => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            const SizedBox(
+              height: 20,
+            ),
+            Container(
+              width:
+                  isWeb ? MediaQuery.of(context).size.width : double.infinity,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  seeLinkedPhotos(
+                      bookingDetailController.bookingId, context, isWeb),
+                  SizedBox(
+                    height: 20,
+                  ),
+                  Container(
+                    width: isWeb ? getButtonWidth(context) : double.infinity,
+                    child: BookingButtons().completeButton(context),
+                  )
+                ],
               ),
-              Container(
-                width: isWeb ? getButtonWidth(context) : double.infinity,
-                child: BookingButtons().completeButton(context),
-              )
-            ],
-          ),
-        ),
-      ],
-    );
+            ),
+          ],
+        ));
   }
 
   Widget seeLinkedPhotos(bookingid, context, bool? isWeb) {

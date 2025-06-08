@@ -58,50 +58,7 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
-          actions: [
-            Obx(
-              () => dashboardController.isLoading.value == false
-                  ? dashboardController
-                                  .dashbaordData.value?.profileCompletion! ==
-                              100 &&
-                          isSwitched == true
-                      ? Container(
-                          padding: EdgeInsets.only(right: 20),
-                          child: GestureDetector(
-                              onTap: () {
-                                final currentPath = GoRouter.of(context)
-                                    .routerDelegate
-                                    .currentConfiguration
-                                    .fullPath;
-                                String userId = encodeBookingId(
-                                    dashboardController
-                                        .dashbaordData.value!.user!.id
-                                        .toString());
-                                if (kIsWeb) {
-                                  BookingDetailWidgets()
-                                      .openPhotogrpapherProfile(
-                                    dashboardController
-                                        .dashbaordData.value!.user!.id
-                                        .toString(),
-                                    context,
-                                  );
-                                } else {
-                                  GoRouter.of(context).go(
-                                      '$currentPath/${AppRoutes.photographerProfileScreen}/$userId');
-                                }
-                              },
-                              child: SvgPicture.asset(
-                                'assets/icons/visiblity.svg',
-                                height: 25,
-                                width: 27,
-                              )),
-                        )
-                      : SizedBox()
-                  : SizedBox(),
-            )
-          ],
-        ),
+        appBar: AppBar(),
         body: Consumer<ProfileP>(builder: (context, ProfileP user, child) {
           if (user.isLoading == true) {
             return Shimmer.fromColors(

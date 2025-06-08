@@ -59,7 +59,7 @@ class RequestCard {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                image(avatar, 25),
+                defaultUserNyoko(),
                 const SizedBox(
                   width: 10,
                 ),

@@ -3,7 +3,8 @@ import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/navigation/web-app-bar.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
-import 'package:nyoko/notifications/screens/notifications/notification_tabs.dart';
+
+import '../../tabs/notification_tab.dart';
 
 class NotificationsScreenWeb extends StatelessWidget {
   NotificationsScreenWeb({super.key});
@@ -19,10 +20,7 @@ class NotificationsScreenWeb extends StatelessWidget {
           right: AlignmentConstants.getHorizontalPaddingWeb(context),
           top: 60,
         ),
-        child: NotificationTabs(
-          isWeb: true,
-          notificationController: notificationController,
-        ),
+        child: NotificationTab(isWeb: true),
       ),
     );
   }

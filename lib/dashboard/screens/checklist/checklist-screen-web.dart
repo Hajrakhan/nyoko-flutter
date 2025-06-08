@@ -9,13 +9,13 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/navigation/web-app-bar.dart';
+import 'package:nyoko/Utils/reused-widgets/custom-dialogue.dart';
 import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/becomeaph/become-photo-controller.dart';
 import 'package:nyoko/becomeaph/widgets/become-photo-widgets.dart';
 import 'package:nyoko/becomeaph/widgets/Update-profile.dart';
 import 'package:nyoko/becomeaph/widgets/add-package.dart';
-import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
 import 'package:nyoko/becomeaph/widgets/portfolio-uplaod.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/dashboard/dashboard-controller.dart';
@@ -248,40 +248,6 @@ class _BecomePhotographerScreenState extends State<ChecklistScreenWeb> {
                                 ],
                               ),
                             ),
-                            if (isSwitched == true)
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Container(
-                                    width: MediaQuery.of(context).size.width *
-                                        0.31,
-                                    padding:
-                                        EdgeInsets.symmetric(horizontal: 20),
-                                    height: 40,
-                                    child: BookingDetailWidgets.actionButton(
-                                        title: "View Profile",
-                                        icon: const Icon(Icons.visibility,
-                                            color: ColorConsts
-                                                .kHeadingsAndLogosColor,
-                                            size: 20),
-                                        color: const Color.fromRGBO(
-                                            52, 199, 89, 1),
-                                        onPressed: () {
-                                          if (kIsWeb) {
-                                            BookingDetailWidgets()
-                                                .openPhotogrpapherProfile(
-                                                    dashboardController
-                                                        .dashbaordData
-                                                        .value!
-                                                        .user!
-                                                        .id
-                                                        .toString(),
-                                                    context);
-                                          }
-                                        }),
-                                  ),
-                                ],
-                              )
                           ],
                         )
                     ],

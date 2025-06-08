@@ -16,9 +16,8 @@ import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
-import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
+import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
@@ -61,12 +60,6 @@ class CreateBookingController extends GetxController {
         bookingModel.photographer!.id,
         packageDetailId: bookingModel.bookingItemId!.id);
 
-    if (profileController.loading.value == false) {
-      selectedPkg!.value = profileController
-          .photographerProfile.value.bookingItems!
-          .where((element) => element.id == bookingModel.bookingItemId!.id)
-          .first;
-    }
     DateTime today = DateTime.now();
 
     startDateTime.value = bookingModel.startDate!;
@@ -259,51 +252,6 @@ class CreateBookingController extends GetxController {
       error.value = errorMessage;
       isError.value = true;
       debugPrint("Error in createPackage: $errorMessage");
-    } finally {
-      EasyLoading.dismiss();
-    }
-  }
-
-  cancelARevision(messageId, context, index) async {
-    MessagingController chatController = Get.find();
-    try {
-      int status = await Bookings().updateRevisionStatus(messageId, "rejected");
-      if (status == 200) {
-        chatController.messagesPagingController.value.itemList![index].type =
-            "revision_rejected";
-        chatController.messagesPagingController.refresh();
-
-        showSnackBar(SuccessMessage.revisionReuqestCancelled, true, context);
-      }
-    } catch (e) {
-      EasyLoading.dismiss();
-      String errorMessage = parseError(e);
-      showSnackBar(errorMessage, false, context);
-    } finally {
-      EasyLoading.dismiss();
-    }
-  }
-
-  acceptARevison(messageId, model, context, index) async {
-    try {
-      MessagingController chatController = Get.find();
-      chatController.messagesPagingController.value.itemList![index].type =
-          "revision_accepted";
-      chatController.messagesPagingController.refresh();
-
-      int status = await Bookings().revisePackage(model.toMap());
-      EasyLoading.dismiss();
-
-      if (status == 200) {
-        int status =
-            await Bookings().updateRevisionStatus(messageId, "accepted");
-
-        showSnackBar(SuccessMessage.revisionReuqestAccepted, true, context);
-      }
-    } catch (e) {
-      EasyLoading.dismiss();
-      String errorMessage = parseError(e);
-      showSnackBar(errorMessage, false, context);
     } finally {
       EasyLoading.dismiss();
     }

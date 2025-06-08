@@ -5,7 +5,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/common.dart';
-import 'package:nyoko/settings/account_settings/payment/widgets/income/withdrawcard.dart';
+import 'package:nyoko/settings/account_settings/widgets/withdraw.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:shimmer/shimmer.dart';

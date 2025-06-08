@@ -31,15 +31,13 @@ import 'package:nyoko/packages/packages-controller.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
+import 'package:nyoko/settings/profile/tabs/portfolio-tab.dart';
 import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
-import 'package:nyoko/settings/profile/widgets/portfolio_element.dart';
 import 'package:nyoko/settings/profile/widgets/portfolio_upload_btton.dart';
 import 'package:nyoko/settings/profile/widgets/profilewidgets.dart';
 import 'package:onboarding/onboarding.dart';
 
 import 'package:shimmer/shimmer.dart';
-
-import '../../settings/profile/tabs/portfolio-tab.dart';
 
 class BecomePhotographerScreenApp extends StatefulWidget {
   const BecomePhotographerScreenApp({

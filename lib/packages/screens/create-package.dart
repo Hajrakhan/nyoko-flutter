@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-
-import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
+import 'package:nyoko/Utils/reused-widgets/custom-dialogue.dart';
 
 import 'package:nyoko/packages/widgets/create-pkg-form.dart';
 

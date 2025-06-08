@@ -8,6 +8,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/notification.dart';
@@ -42,86 +43,99 @@ class NotificationTab extends StatelessWidget {
   }
 
   Widget web(context) {
-    return Obx(() => notificationController.notifications.isNotEmpty
-        ? Column(
-            children: [
-              Padding(
-                padding: EdgeInsets.only(
-                    left: MediaQuery.of(context).size.width * 0.08,
-                    right: 0,
-                    bottom: 10),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          WebReusedWidgets.headingWidget("Notifications"),
+          Obx(() => notificationController.notifications.isNotEmpty
+              ? Expanded(
+                  child: Column(
                   children: [
-                    getButton(
-                        notificationController.readAllNotifications,
-                        'Read all',
-                        ColorConsts.kAcceptButtonColor,
-                        Icons.check_circle),
-                    getButton(
-                        notificationController.deleteNotifications,
-                        'Delete all',
-                        ColorConsts.kCancelButtonColor,
-                        Icons.delete),
+                    Padding(
+                      padding: EdgeInsets.only(
+                          left: MediaQuery.of(context).size.width * 0.08,
+                          right: 0,
+                          bottom: 10),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          getButton(
+                              notificationController.readAllNotifications,
+                              'Read all',
+                              ColorConsts.kAcceptButtonColor,
+                              Icons.check_circle),
+                          getButton(
+                              notificationController.deleteNotifications,
+                              'Delete all',
+                              ColorConsts.kCancelButtonColor,
+                              Icons.delete),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: RawScrollbar(
+                        thumbColor: ColorConsts.kCardsColor,
+                        radius: Radius.circular(20),
+                        thumbVisibility: true,
+                        controller: yourScrollController,
+                        thickness: 10,
+                        trackVisibility: true,
+                        child: ListView(
+                          controller: yourScrollController,
+                          padding: EdgeInsets.zero,
+                          children: [
+                            if (notificationController
+                                .todayNotifications.isNotEmpty)
+                              _buildSection(
+                                  'Today',
+                                  notificationController.todayNotifications,
+                                  context),
+
+                            if (notificationController
+                                .oldNotifications.isNotEmpty)
+                              _buildSection(
+                                  'Old Notifications',
+                                  notificationController.oldNotifications,
+                                  context),
+
+                            // if (notificationController
+                            //     .thisWeekNotifications.isNotEmpty)
+                            //   _buildSection(
+                            //       'This Week',
+                            //       notificationController.thisWeekNotifications,
+                            //       context),
+                            // if (notificationController
+                            //     .thisMonthNotifications.isNotEmpty)
+                            //   _buildSection(
+                            //       'This Month',
+                            //       notificationController.thisMonthNotifications,
+                            //       context),
+
+                            // if (notificationController
+                            //     .thisYearNotifications.isNotEmpty)
+                            //   _buildSection(
+                            //       'This Year',
+                            //       notificationController.thisYearNotifications,
+                            //       context),
+                            // if (notificationController
+                            //     .previousYearsNotifications.isNotEmpty)
+                            //   _buildSection(
+                            // 'Earlier',
+                            // notificationController.previousYearsNotifications,
+                            // context),
+                          ],
+                        ),
+                      ),
+                    ),
                   ],
-                ),
-              ),
-              Expanded(
-                flex: 1,
-                child: RawScrollbar(
-                  thumbColor: ColorConsts.kCardsColor,
-                  radius: Radius.circular(20),
-                  thumbVisibility: true,
-                  controller: yourScrollController,
-                  thickness: 10,
-                  trackVisibility: true,
-                  child: ListView(
-                    controller: yourScrollController,
-                    padding: EdgeInsets.zero,
-                    children: [
-                      if (notificationController.todayNotifications.isNotEmpty)
-                        _buildSection('Today',
-                            notificationController.todayNotifications, context),
-
-                      if (notificationController.oldNotifications.isNotEmpty)
-                        _buildSection('Old Notifications',
-                            notificationController.oldNotifications, context),
-
-                      // if (notificationController
-                      //     .thisWeekNotifications.isNotEmpty)
-                      //   _buildSection(
-                      //       'This Week',
-                      //       notificationController.thisWeekNotifications,
-                      //       context),
-                      // if (notificationController
-                      //     .thisMonthNotifications.isNotEmpty)
-                      //   _buildSection(
-                      //       'This Month',
-                      //       notificationController.thisMonthNotifications,
-                      //       context),
-
-                      // if (notificationController
-                      //     .thisYearNotifications.isNotEmpty)
-                      //   _buildSection(
-                      //       'This Year',
-                      //       notificationController.thisYearNotifications,
-                      //       context),
-                      // if (notificationController
-                      //     .previousYearsNotifications.isNotEmpty)
-                      //   _buildSection(
-                      // 'Earlier',
-                      // notificationController.previousYearsNotifications,
-                      // context),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          )
-        : nothingFound(
-            'You don\'t have any new notifications yet, but when you do, you\'ll see them here.',
-            true,
-            context));
+                ))
+              : nothingFound(
+                  'You don\'t have any new notifications yet, but when you do, you\'ll see them here.',
+                  true,
+                  context))
+        ]);
   }
 
   Widget _buildSection(
@@ -139,6 +153,8 @@ class NotificationTab extends StatelessWidget {
             children: notifications.map((notification) {
               return notificationTile(notification, context, () {
                 if (notification.type == 'approval_request_approved') {
+                  Notifications().markNotificationAsRead(notification.id);
+
                   if (AuthController().isVerifiedPhotographer) {
                     GoRouter.of(context)
                         .replace('/${AppRoutes.dashbaordScreen}');

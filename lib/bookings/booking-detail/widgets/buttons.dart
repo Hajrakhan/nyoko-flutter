@@ -6,18 +6,22 @@ import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:nyoko/bookings/booking-detail/widgets/action_widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
+import 'package:nyoko/bookings/booking-detail/widgets/create-booking-widgets.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/bookings/create-booking/screens/create-booking-widgets.dart';
 import 'package:nyoko/bookings/create-booking/screens/revise-booking.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/bookings/photovault/screens/external-linkk-screen.dart';
+import 'package:nyoko/bookings/booking-detail/screens/external-linkk-screen.dart';
 import 'package:path/path.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:nyoko/Utils/functions/web-functions.dart'
@@ -46,6 +50,54 @@ class BookingButtons {
           )));
     }
   }
+
+  Widget reviseButton(context, isWeb) {
+    BookingDetailController bookingDetailController = Get.find();
+
+    return SizedBox(
+        width: MediaQuery.of(context).size.width,
+        child: BookingDetailWidgets.actionButton(
+            isWeb: isWeb,
+            title: 'Revise Booking Request',
+            icon: const Icon(
+              Icons.edit,
+              color: ColorConsts.kExtraColor,
+            ),
+            color: ColorConsts.kExtraColor,
+            onPressed: () {
+              CreateBookingController createBookingController =
+                  Get.put(CreateBookingController());
+              createBookingController
+                  .initialize(bookingDetailController.selectedBooking!.value);
+              if (isWeb) {
+                return CreateBookingWidgets().reviseBooking(
+                    context: context,
+                    chatId: null,
+                    bookingModel:
+                        bookingDetailController.selectedBooking!.value);
+              } else {
+                Navigator.of(context).push(MaterialPageRoute(
+                    builder: (context) => ReviseBookingScreen(
+                        chatId: null,
+                        bookingModel:
+                            bookingDetailController.selectedBooking!.value)));
+              }
+            }));
+  }
+
+  // /UPLOAD BUTTON LOADING SHIMMER
+  Widget uploadButtonShimmer(context) => Shimmer.fromColors(
+        baseColor: Colors.grey.withOpacity(0.5),
+        highlightColor: Colors.grey.withOpacity(0.3),
+        child: Container(
+          width: MediaQuery.of(context).size.width,
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: ColorConsts.kCardsColor,
+          ),
+        ),
+      );
 
   Widget seeLinkedPhotosButton(context, isWeb) {
     BookingDetailController bookingDetailController = Get.find();
@@ -209,40 +261,6 @@ class BookingButtons {
             }));
   }
 
-  Widget reviseButton(context, isWeb) {
-    BookingDetailController bookingDetailController = Get.find();
-
-    return SizedBox(
-        width: MediaQuery.of(context).size.width,
-        child: BookingDetailWidgets.actionButton(
-            isWeb: isWeb,
-            title: 'Revise Booking Request',
-            icon: const Icon(
-              Icons.edit,
-              color: ColorConsts.kExtraColor,
-            ),
-            color: ColorConsts.kExtraColor,
-            onPressed: () {
-              CreateBookingController createBookingController =
-                  Get.put(CreateBookingController());
-              createBookingController
-                  .initialize(bookingDetailController.selectedBooking!.value);
-              if (isWeb) {
-                return CreateBookingWidgets().reviseBooking(
-                    context: context,
-                    chatId: null,
-                    bookingModel:
-                        bookingDetailController.selectedBooking!.value);
-              } else {
-                Navigator.of(context).push(MaterialPageRoute(
-                    builder: (context) => ReviseBookingScreen(
-                        chatId: null,
-                        bookingModel:
-                            bookingDetailController.selectedBooking!.value)));
-              }
-            }));
-  }
-
   Widget buttonShimmer(context) => Shimmer.fromColors(
         baseColor: ColorConsts.kBackgroundColor,
         highlightColor: ColorConsts.kBodyTextColor,
@@ -254,5 +272,25 @@ class BookingButtons {
             color: ColorConsts.kBackgroundColor,
           ),
         ),
+      );
+
+  Widget viewButton(context, isWeb, bookingId) => Expanded(
+        child: BookingDetailWidgets.actionButton(
+            fill: false,
+            isWeb: isWeb,
+            title: "View Photos",
+            icon: const Icon(Icons.visibility,
+                color: ColorConsts.kHighlightColor, size: 20),
+            color: ColorConsts.kHighlightColor,
+            onPressed: () {
+              String bookingId1 = encodeBookingId(bookingId.toString());
+              final currentPath = GoRouter.of(context)
+                  .routerDelegate
+                  .currentConfiguration
+                  .fullPath
+                  .replaceFirst(':id', bookingId1);
+              GoRouter.of(context)
+                  .go('$currentPath/${AppRoutes.viewPhotosScreen}/$bookingId1');
+            }),
       );
 }

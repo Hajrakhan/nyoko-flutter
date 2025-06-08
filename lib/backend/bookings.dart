@@ -9,6 +9,7 @@ import 'package:nyoko/backend/dispute.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/models/portfolio-images.dart';
+import 'package:nyoko/models/quote.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 import 'package:nyoko/Utils/functions/facebook_pixel.dart'
@@ -596,6 +597,25 @@ class Bookings {
         };
       }
     } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  Future<Map<String, dynamic>> createQuote(
+      CreateQuoteModel quote, bool isAuthenticated) async {
+    try {
+      final response = await ApiWrapper.post('/booking/create-quote/',
+          body: quote.toJson(), isauthenticated: isAuthenticated);
+      bool newUser =
+          json.decode(utf8.decode(response.bodyBytes))['new_user'] as bool;
+      Map<String, dynamic> responseBody = {
+        'status': response.statusCode,
+        'new_user': newUser,
+      };
+
+      return responseBody;
+    } catch (e) {
+      debugPrint(e.toString());
       throw Exception(e);
     }
   }

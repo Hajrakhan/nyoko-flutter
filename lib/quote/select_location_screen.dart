@@ -11,7 +11,8 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/env_file.dart';
 import 'package:nyoko/Utils/functions/autocompletetextfieldplaces.dart';
 import 'package:nyoko/models/prediction.dart';
-import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
+
+import '../bookings/create-booking/controller/create-booking-controller.dart';
 
 typedef OnLocationSelected = void Function(
   String location,
@@ -19,32 +20,36 @@ typedef OnLocationSelected = void Function(
 );
 
 // ignore: must_be_immutable
-class MessagesMapScreen extends StatefulWidget {
+class MapScreen extends StatefulWidget {
   final OnLocationSelected? onLocationSelected;
   LatLng? myLocation;
   String? location;
-  Widget? widget1;
+  bool? isMapDragged;
 
-  MessagesMapScreen({
-    Key? key,
-    this.onLocationSelected,
-    this.myLocation,
-    this.location,
-    this.widget1,
-  }) : super(key: key);
+  MapScreen(
+      {Key? key,
+      this.onLocationSelected,
+      this.myLocation,
+      this.location,
+      this.isMapDragged})
+      : super(key: key);
 
   @override
-  State<MessagesMapScreen> createState() => _MapScreenState();
+  State<MapScreen> createState() => _MapScreenState();
 }
 
-class _MapScreenState extends State<MessagesMapScreen> {
+class _MapScreenState extends State<MapScreen> {
   Completer<GoogleMapController> _controller = Completer<GoogleMapController>();
+  //input field controller
   bool serviceEnabled = false;
-  MessagingController messagingController = Get.find();
+  CreateBookingController createBookingController = Get.find();
 
   //my location
   @override
   void initState() {
+    if (widget.location != null) {
+      createBookingController.searchController.text = widget.location!;
+    }
     super.initState();
   }
 
@@ -53,48 +58,21 @@ class _MapScreenState extends State<MessagesMapScreen> {
     return GestureDetector(
       onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
       child: Scaffold(
-        appBar: AppBar(
-          leading: Container(
-            padding: EdgeInsets.only(
-              top: 13,
-            ),
-            child: InkWell(
-                onTap: () {
-                  messagingController.searchController.text = "";
-                  FocusManager.instance.primaryFocus?.unfocus();
-                  Navigator.of(context).pop();
-                },
-                child: Text(
-                  "Cancel",
-                  style:
-                      AppStyles.bodySemiBold(color: ColorConsts.kBodyTextColor),
-                )),
-          ),
-          title: const Text(
-            "Send Location",
-            style: TextStyle(
-              fontFamily: kFontFamily,
-              fontSize: 18,
-              letterSpacing: -0.7,
-              color: ColorConsts.kBodyTextColor,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
+        appBar: AppBar(),
         body: SingleChildScrollView(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
+              SizedBox(
                 height: 70,
                 width: MediaQuery.of(context).size.width,
                 child: autoCompleteTextField(),
               ),
+              //map
               Stack(children: [
                 Container(
-                  height: MediaQuery.of(context).size.height * 0.57,
+                  height: MediaQuery.of(context).size.height * 0.53,
                   width: MediaQuery.of(context).size.width,
                   color: ColorConsts.kCardsColor,
                   child: Stack(
@@ -118,7 +96,7 @@ class _MapScreenState extends State<MessagesMapScreen> {
                           FocusManager.instance.primaryFocus?.unfocus();
                           // Make center of the map as the picked location
                           setState(() {
-                            widget.myLocation = messagingController
+                            widget.myLocation = createBookingController
                                     .searchController.text.isNotEmpty
                                 ? LatLng(
                                     position.target.latitude,
@@ -127,74 +105,74 @@ class _MapScreenState extends State<MessagesMapScreen> {
                                 : widget.myLocation;
                           });
                         },
-                        onCameraMoveStarted: () {
-                          // widget.isMapDragged = true;
-                        },
+                        // onCameraMoveStarted: () {
+                        //   isMapDragged = true;
+                        // },
                         onCameraIdle: () async {
                           FocusManager.instance.primaryFocus?.unfocus();
                           //user dragged map
-                          // if (widget.isMapDragged!) {
-                          final GoogleMapController controller =
-                              await _controller.future;
+                          if (widget.isMapDragged!) {
+                            final GoogleMapController controller =
+                                await _controller.future;
 
-                          final LatLng latLng = await controller.getLatLng(
-                            ScreenCoordinate(
-                              x: (Get.size.width * 0.5).floor(),
-                              y: ((Get.size.height) * 0.70 / 2).floor(),
-                            ),
-                          );
-                          if (!kIsWeb) {
-                            final List<Placemark> placemarks =
-                                await placemarkFromCoordinates(
-                                    latLng.latitude, latLng.longitude);
+                            final LatLng latLng = await controller.getLatLng(
+                              ScreenCoordinate(
+                                x: (Get.size.width * 0.5).floor(),
+                                y: ((Get.size.height) * 0.70 / 2).floor(),
+                              ),
+                            );
+                            if (!kIsWeb) {
+                              final List<Placemark> placemarks =
+                                  await placemarkFromCoordinates(
+                                      latLng.latitude, latLng.longitude);
 
-                            String address = '';
-                            if (placemarks.first.street != null &&
-                                placemarks.first.street!.isNotEmpty) {
-                              address += '${placemarks.first.street!}, ';
+                              String address = '';
+                              if (placemarks.first.street != null &&
+                                  placemarks.first.street!.isNotEmpty) {
+                                address += '${placemarks.first.street!}, ';
+                              }
+
+                              if (placemarks.first.subLocality != null &&
+                                  placemarks.first.subLocality!.isNotEmpty) {
+                                address += '${placemarks.first.subLocality!}, ';
+                              }
+
+                              if (placemarks.first.locality != null &&
+                                  placemarks.first.locality!.isNotEmpty) {
+                                address += '${placemarks.first.locality!}, ';
+                              }
+
+                              if (placemarks.first.administrativeArea != null &&
+                                  placemarks
+                                      .first.administrativeArea!.isNotEmpty) {
+                                address +=
+                                    '${placemarks.first.administrativeArea!}, ';
+                              }
+
+                              if (placemarks.first.country != null) {
+                                address += placemarks.first.country!;
+                              }
+                              // if between , two names are same, remove one
+                              List<String> addressList = address.split(', ');
+                              addressList = addressList.toSet().toList();
+                              setState(() {
+                                // ignore: unnecessary_null_comparison
+                                createBookingController
+                                    .searchController.text = placemarks.first !=
+                                        ""
+                                    ? '${placemarks.first.street},${placemarks.first.locality},${placemarks.first.name}'
+                                    : '';
+                              });
                             }
-
-                            if (placemarks.first.subLocality != null &&
-                                placemarks.first.subLocality!.isNotEmpty) {
-                              address += '${placemarks.first.subLocality!}, ';
-                            }
-
-                            if (placemarks.first.locality != null &&
-                                placemarks.first.locality!.isNotEmpty) {
-                              address += '${placemarks.first.locality!}, ';
-                            }
-
-                            if (placemarks.first.administrativeArea != null &&
-                                placemarks
-                                    .first.administrativeArea!.isNotEmpty) {
-                              address +=
-                                  '${placemarks.first.administrativeArea!}, ';
-                            }
-
-                            if (placemarks.first.country != null) {
-                              address += placemarks.first.country!;
-                            }
-                            // if between , two names are same, remove one
-                            List<String> addressList = address.split(', ');
-                            addressList = addressList.toSet().toList();
-                            setState(() {
-                              // ignore: unnecessary_null_comparison
-                              messagingController
-                                  .searchController.text = placemarks.first !=
-                                      ""
-                                  ? '${placemarks.first.street},${placemarks.first.locality},${placemarks.first.name}'
-                                  : '';
-                            });
+                            //location changed programatically
+                          } else {
+                            print('map dreagged enabled');
+                            widget.isMapDragged = true;
                           }
-                          //location changed programatically
-                          // } else {
-                          //   print('map dreagged enabled');
-                          //   widget.isMapDragged = true;
-                          // }
                         },
                         onMapCreated: (GoogleMapController controller) {
                           setState(() {
-                            messagingController.mapController = controller;
+                            createBookingController.mapController = controller;
                             controller.moveCamera(
                               CameraUpdate.newCameraPosition(
                                 CameraPosition(
@@ -207,6 +185,8 @@ class _MapScreenState extends State<MessagesMapScreen> {
                           _controller.complete(controller);
                         },
                       ),
+
+                      //pick icon in center
                       Positioned(
                         top: MediaQuery.of(context).size.width * 0.5 - 25,
                         left: MediaQuery.of(context).size.width * 0.5 - 25,
@@ -240,9 +220,37 @@ class _MapScreenState extends State<MessagesMapScreen> {
               const SizedBox(
                 height: 20,
               ),
-              Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  child: widget.widget1!),
+              //Confirm button
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: SizedBox(
+                  height: 50,
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      widget.onLocationSelected!(
+                        createBookingController.searchController.text,
+                        widget.myLocation!,
+                      );
+                      Navigator.of(context).pop();
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: ColorConsts.kHeadingsAndLogosColor,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    child: const Text(
+                      'Select Location',
+                      style: TextStyle(
+                        color: ColorConsts.kBackgroundColor,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
               const SizedBox(height: 20)
             ],
           ),
@@ -252,8 +260,7 @@ class _MapScreenState extends State<MessagesMapScreen> {
   }
 
   autoCompleteTextField() => GooglePlaceAutoCompleteTextField(
-        textEditingController: messagingController.searchController,
-
+        textEditingController: createBookingController.searchController,
         googleAPIKey: envConsts().GOOGLE_MAP_API_KEY, showError: false,
         inputDecoration: InputDecoration(
           contentPadding:
@@ -267,9 +274,9 @@ class _MapScreenState extends State<MessagesMapScreen> {
               color: ColorConsts.kInputFieldColor,
             ),
           ),
-          hintText: messagingController.searchController.text == ""
+          hintText: createBookingController.searchController.text == ""
               ? 'Search Location'
-              : messagingController.searchController.text,
+              : createBookingController.searchController.text,
           hintStyle: AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor),
           prefixIcon: const Icon(
             Icons.search,
@@ -283,51 +290,51 @@ class _MapScreenState extends State<MessagesMapScreen> {
             ),
           ),
         ),
-        boxDecoration: const BoxDecoration(border: null),
+        boxDecoration: BoxDecoration(
+          // color: ColorConsts.kCardsColor,
+          border: Border.all(color: ColorConsts.kBackgroundColor),
+        ),
         debounceTime: 500, // default 600 ms,
         isLatLngRequired: true, // if you required coordinates from place detail
         getPlaceDetailWithLatLng: (Prediction prediction) async {
-          messagingController.mapController?.animateCamera(
+          widget.isMapDragged = false;
+          createBookingController.mapController?.animateCamera(
               CameraUpdate.newCameraPosition(CameraPosition(
                   target: LatLng(double.parse(prediction.lat!),
                       double.parse(prediction.lng!)),
                   zoom: 17)));
-          messagingController.myLocation.value = LatLng(
-              double.parse(prediction.lat!), double.parse(prediction.lng!));
 
           FocusManager.instance.primaryFocus?.unfocus();
 
           setState(() {
-            messagingController.searchController.text = prediction.description!;
+            createBookingController.searchController.text =
+                prediction.description!;
           });
         }, // this callback is called when isLatLngRzequired is true
 
         //if user searched the location then it would take that location, if he drags it, it would detect location from the map.
         itemClick: (Prediction prediction) {
-          messagingController.searchController.text = prediction.description!;
+          widget.isMapDragged = false;
+          createBookingController.searchController.text =
+              prediction.description!;
           FocusManager.instance.primaryFocus?.unfocus();
-
-          messagingController.searchController.selection =
+          createBookingController.searchController.selection =
               TextSelection.fromPosition(
                   TextPosition(offset: prediction.description!.length));
         },
-
         // if we want to make custom list item builder
         itemBuilder: (context, index, Prediction prediction) {
           return Container(
               decoration: BoxDecoration(
-                color: ColorConsts.kBackgroundColor,
+                color: ColorConsts.kCardsColor.withOpacity(0.8),
               ),
               padding: const EdgeInsets.all(0),
+              margin: const EdgeInsets.symmetric(horizontal: 10),
               child: ListTile(
-                minLeadingWidth: 8,
                 contentPadding: const EdgeInsets.all(0),
-                leading: const Padding(
-                  padding: EdgeInsets.only(left: 5),
-                  child: Icon(
-                    Icons.location_on_outlined,
-                    color: ColorConsts.kCancelButtonColor,
-                  ),
+                leading: const Icon(
+                  Icons.location_on_outlined,
+                  color: ColorConsts.kCancelButtonColor,
                 ),
                 title: Text(
                   prediction.description!,

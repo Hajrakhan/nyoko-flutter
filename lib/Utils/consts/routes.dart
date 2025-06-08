@@ -9,6 +9,8 @@ class AppRoutes {
   static const String becomePhotographerScreen = 'become-photographer';
   static String forgotPassword = 'forgot-password';
   static const profileScreen = 'profile';
+  static const likedPhotos = 'liked-photos';
+
   static const feedbackScreen = 'feedback';
 
   static const dashbaordScreen = 'dashboard';
@@ -82,4 +84,6 @@ class AppRoutes {
   static String privacyPolicyScreen = 'privacy-policy';
 
   static const leaderBoardScreen = 'leaderboard';
+
+  static const quoteScreen = 'create_quote';
 }

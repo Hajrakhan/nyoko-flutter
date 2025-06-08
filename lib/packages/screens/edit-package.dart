@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
+import 'package:nyoko/Utils/reused-widgets/custom-dialogue.dart';
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/packages/widgets/edit-package-form.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';

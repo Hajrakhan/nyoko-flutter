@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -8,12 +7,9 @@ import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/models/portfolio-images.dart';
-import 'package:nyoko/packages/widgets/packageslider.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/widgets/about-section.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/rating-widget.dart';
-import 'package:nyoko/homescreen/photogrpaher.dart/reviews/widgets/reviewSection-app.dart';
-import 'package:nyoko/splash/auth_controller.dart';
 import 'package:transparent_image/transparent_image.dart';
 
 import '../../../homescreen/photogrpaher.dart/reviews/screens/reviews_screen.dart';
@@ -26,105 +22,7 @@ class ProfileShow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-        child: AuthController().isVerifiedPhotographer == true
-            ? photographerProfile(context)
-            : userProfile(context));
-  }
-
-  Widget photographerProfile(context) {
-    return Obx(() => Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(
-              height: 20,
-            ),
-            profileController.error.value != ""
-                ? Container(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: InfoWidget(
-                      content: profileController.error.value,
-                      type: profileController.isError.value == true
-                          ? AppString.error
-                          : AppString.success,
-                    ),
-                  )
-                : const SizedBox.shrink(),
-            profileController.isLoading.value == true
-                ? Container(
-                    height: 200,
-                  )
-                : profileController.portflio.isNotEmpty
-                    ? PortfolioScroll(
-                        portflio: profileController.portflio,
-                      )
-                    : profileController.profile.value.coverImage == "" ||
-                            profileController.profile.value.coverImage == null
-                        ? defaultCoverImage(height: 200)
-                        : Container(
-                            height: 200,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(
-                                  AlignmentConstants.borderRadius),
-                              image: DecorationImage(
-                                image: CachedNetworkImageProvider(
-                                  profileController.profile.value.coverImage!,
-                                ),
-                                fit: BoxFit.cover,
-                              ),
-                            ),
-                          ),
-            const SizedBox(height: 30),
-            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              profileWidget(
-                context: context,
-                rating: profileController.photographerProfile.value.totalRating!
-                    .toStringAsFixed(1),
-                totalReviews:
-                    profileController.photographerProfile.value.totalReviews,
-                imageUrl: profileController.profile.value.profileImage!,
-                name:
-                    '${profileController.profile.value.firstName} ${profileController.profile.value.lastName}',
-                location: profileController.profile.value.homeLocation,
-              ),
-              ProfileWidgets.about(profileController.profile.value.about),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  //if you are a photographer
-                  AuthController().isVerifiedPhotographer
-                      ? ProfileHeading.app('Packages')
-                      : const SizedBox(),
-
-                  profileController
-                          .photographerProfile.value.bookingItems!.isNotEmpty
-                      ? PackagesSlider(
-                          photoshootDetailId: null,
-                          chatId: 0,
-                          photographerFullProfile:
-                              profileController.photographerProfile.value)
-                      : const Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Text("You don't have any packages",
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                    color: ColorConsts.kBodyTextColor,
-                                    fontFamily: 'Poppins',
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 12)),
-                          ],
-                        ),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                ],
-              )
-            ]),
-          ],
-        ));
+    return SingleChildScrollView(child: userProfile(context));
   }
 
   Widget userProfile(context) {

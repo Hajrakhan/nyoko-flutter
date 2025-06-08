@@ -15,11 +15,10 @@ import 'package:nyoko/auth/message.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/photovault.dart';
 import 'package:nyoko/backend/raiting.dart';
-import 'package:nyoko/Utils/eliminated-functionality/photovault-controller.dart';
-import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/common.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
 import 'package:nyoko/models/deliverable.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/proposal.dart';
@@ -73,6 +72,7 @@ class BookingDetailController extends GetxController {
   }
 
   getDeliverables(id) async {
+    print("getDeliverables");
     isLinkLoading.value = true;
     PhotovaultBackend photovaultBackend = PhotovaultBackend();
     folderName = await photovaultBackend.getFolder(bookingId);
@@ -153,6 +153,8 @@ class BookingDetailController extends GetxController {
       BookingReviwsData.postReview(review).then((value) => {
             if (value == 201)
               {
+                Get.find<ReviewsController>()
+                    .fetchReviewsByBookingId(selectedBooking!.value.id ?? 0),
                 selectedBooking!.refresh(),
                 EasyLoading.dismiss(),
                 reviewController.clear()
