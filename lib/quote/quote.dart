@@ -46,6 +46,9 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
   LatLng? _selectedLatLng;
   String _errorMessage = '';
   String _errorType = 'error';
+  String _usageType = 'Personal';
+  final TextEditingController _additionalDescriptionController =
+      TextEditingController();
 
   final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
@@ -295,13 +298,6 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
                       ),
                     ],
                   ),
-                  Text(
-                    'Step ${currentStep + 1} of $totalSteps',
-                    style: const TextStyle(
-                      color: ColorConsts.kBodyTextColor,
-                      fontSize: 15,
-                    ),
-                  ),
                 ],
               ),
               const SizedBox(height: 18),
@@ -333,9 +329,9 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
                   fontWeight: FontWeight.w400,
                 ),
               ),
-              const SizedBox(height: 32),
+              const SizedBox(height: 20),
               // Step content
-              Expanded(child: _buildStepContent(totalSteps)),
+              _buildStepContent(totalSteps)
             ],
           ),
         ),
@@ -360,7 +356,7 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
               fontWeight: FontWeight.w500,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 5),
           DropdownButtonFormField<int>(
             value: selectedCategoryIndex,
             dropdownColor: ColorConsts.kCardsColor,
@@ -368,17 +364,17 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
               filled: true,
               fillColor: ColorConsts.kCardsColor,
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(7),
                 borderSide: BorderSide.none,
               ),
               contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 0),
             ),
             hint: const Text(
               'Select a category',
-              style: TextStyle(color: ColorConsts.kBodyTextColor, fontSize: 16),
+              style: TextStyle(color: ColorConsts.kBodyTextColor, fontSize: 12),
             ),
-            style: const TextStyle(color: ColorConsts.kTextColor, fontSize: 16),
+            style: const TextStyle(color: ColorConsts.kTextColor, fontSize: 12),
             icon: const Icon(Icons.keyboard_arrow_down_rounded,
                 color: ColorConsts.kTextColor),
             items: List.generate(controller.categories.length, (index) {
@@ -395,7 +391,127 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
             },
             validator: (val) => val == null ? 'Required' : null,
           ),
+          const SizedBox(height: 20),
+
+          // Business/Personal Toggle
+          Text(
+            'Is this for business or personal use?',
+            style: TextStyle(
+              color: ColorConsts.kTextColor,
+              fontSize: 15,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  icon: Icon(Icons.business,
+                      color: _usageType == 'Business'
+                          ? ColorConsts.kHighlightColor
+                          : ColorConsts.kTextColor),
+                  label: Text('Business',
+                      style: TextStyle(
+                          fontSize: 12,
+                          color: _usageType == 'Business'
+                              ? ColorConsts.kHighlightColor
+                              : ColorConsts.kTextColor)),
+                  style: OutlinedButton.styleFrom(
+                    side: BorderSide(
+                        color: _usageType == 'Business'
+                            ? ColorConsts.kHighlightColor
+                            : ColorConsts.kCardsColor,
+                        width: 2),
+                    backgroundColor: _usageType == 'Business'
+                        ? ColorConsts.kCardsColor.withOpacity(0.15)
+                        : Colors.transparent,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14)),
+                  ),
+                  onPressed: () {
+                    setState(() {
+                      _usageType = 'Business';
+                    });
+                  },
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: OutlinedButton.icon(
+                  icon: Icon(Icons.person,
+                      color: _usageType == 'Personal'
+                          ? ColorConsts.kHighlightColor
+                          : ColorConsts.kTextColor),
+                  label: Text('Personal',
+                      style: TextStyle(
+                          fontSize: 12,
+                          color: _usageType == 'Personal'
+                              ? ColorConsts.kHighlightColor
+                              : ColorConsts.kTextColor)),
+                  style: OutlinedButton.styleFrom(
+                    side: BorderSide(
+                        color: _usageType == 'Personal'
+                            ? ColorConsts.kHighlightColor
+                            : ColorConsts.kCardsColor,
+                        width: 2),
+                    backgroundColor: _usageType == 'Personal'
+                        ? ColorConsts.kCardsColor.withOpacity(0.15)
+                        : Colors.transparent,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14)),
+                  ),
+                  onPressed: () {
+                    setState(() {
+                      _usageType = 'Personal';
+                    });
+                  },
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 20),
+
+          // Additional Description
+          Text(
+            'Additional Description (Optional)',
+            style: TextStyle(
+              color: ColorConsts.kTextColor,
+              fontSize: 15,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          const SizedBox(height: 8),
+          TextFormField(
+            controller: _additionalDescriptionController,
+            maxLines: 3,
+            maxLength: 500,
+            style: TextStyle(color: ColorConsts.kTextColor, fontSize: 15),
+            decoration: InputDecoration(
+              hintText: 'Tell us more about your photography needs...',
+              hintStyle:
+                  TextStyle(color: ColorConsts.kBodyTextColor, fontSize: 12),
+              filled: true,
+              fillColor: ColorConsts.kCardsColor,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(7),
+                borderSide: BorderSide.none,
+              ),
+              contentPadding:
+                  EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Share any specific requirements, preferences, or details about your photography needs',
+            style: TextStyle(
+              color: ColorConsts.kBodyTextColor,
+              fontSize: 13,
+            ),
+          ),
           const Spacer(),
+
           _StepperButtons(
             currentStep: currentStep,
             canGoNext: !_isLoading &&

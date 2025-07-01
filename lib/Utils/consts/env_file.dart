@@ -7,7 +7,9 @@ class envConsts {
   String BASE_URL = "https://api.nyoko.com/api/";
   String appUrl = "https://nyoko.com/";
 
+
   String WSS_URL = "wss://api.nyoko.com";
+
   String API_VERSION = "v1";
   String GOOGLE_MAP_API_KEY = "AIzaSyBPeksKlYPwV5r7Xp84EifVReCnqvG6VAE";
   String UX_CAM_APP_KEY = "4t9g1rl7mcoryff";
