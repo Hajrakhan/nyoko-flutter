@@ -28,8 +28,8 @@ class SettingController extends GetxController {
 
   bool get isLogedIn => authController.isAuth;
 
-  String termsAndConditionsUrl = 'https://nyoko.com/terms-and-conditions';
-  String privacyPolicyUrl = 'https://nyoko.com/privacy-policy';
+  String termsAndConditionsUrl = 'https://qpcdoha.com/terms-and-conditions';
+  String privacyPolicyUrl = 'https://qpcdoha.com/privacy-policy';
   ChatControllerGetx chatControllerGetx = Get.find();
 
   //contact us
