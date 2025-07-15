@@ -22,7 +22,7 @@ import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 String deactivateText =
     "Your data will be retained for 30 days after account deactivation. After this period, it will be permanently deleted if you don't log in to your account.";
 String deleteText =
-    "When you delete your Nyoko account, you won't be able to retrieve it in the future. Your profile will be permanently deleted.";
+    "When you delete your QPC account, you won't be able to retrieve it in the future. Your profile will be permanently deleted.";
 
 class DeleteAccount extends StatefulWidget {
   DeleteAccount({
@@ -94,7 +94,7 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
         ),
         const SizedBox(height: 20),
         const Text(
-          "If you want to take a break from Nyoko, you can temporarily deactivate this account. If you want to permanently delete your account, let us know.",
+          "If you want to take a break from QPC, you can temporarily deactivate this account. If you want to permanently delete your account, let us know.",
           maxLines: 3,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(

@@ -2,6 +2,9 @@ class AppIcons {
   //bottombar
   static String homeIcon = 'assets/icons/home.png';
   static String photoshootIcon = 'assets/icons/booking.png';
+  static String appLogo = 'assets/icons/logo1.jpg';
+  static String appLogo2 = 'assets/icons/logo.jpg';
+
   static String chatIcon2 = 'assets/icons/chat.png';
   static String dashboardIcon = 'assets/icons/dashboard.png';
 

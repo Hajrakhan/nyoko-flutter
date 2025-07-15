@@ -129,7 +129,7 @@ class BookingDetailWidgets {
                   text: 'Photoshoot with ',
                   style: AppStyles.bodyLarge(lineHeight: 1)),
               TextSpan(
-                  text: " Nyoko",
+                  text: " QPC",
                   style: AppStyles.bodyLargeBold(),
                   recognizer: TapGestureRecognizer()..onTap = () {}),
             ], style: AppStyles.bodyLargeBold()),

@@ -20,7 +20,7 @@ The credentials and endpoints are configured in the `.env` file. If the `.env` f
 
 ```bash
  # .env
- APP_NAME = "Nyoko"
+ APP_NAME = "QPC"
  APP_VERSION = "0.1"
  BASE_URL = "http://127.0.0.1:8000/api/"
  API_VERSION = "v1"

@@ -1,12 +1,11 @@
 // ignore_for_file: camel_case_types, non_constant_identifier_names
 
 class envConsts {
-  String APP_NAME = "Nyoko";
+  String APP_NAME = "QPC";
   String APP_VERSION = "0.1";
 
   String BASE_URL = "https://api.nyoko.com/api/";
   String appUrl = "https://nyoko.com/";
-
 
   String WSS_URL = "wss://api.nyoko.com";
 

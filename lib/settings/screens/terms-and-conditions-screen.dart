@@ -143,6 +143,10 @@ class TermsAndConditionsScreenWidget extends StatelessWidget {
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
+                            TextSpan(text: "LEGAL ENTITY\n\n"),
+                            TextSpan(
+                                text:
+                                    "QPC is operated by Nyoko. Any references to 'we', 'our', or 'us' in this document refer to Nyoko, the legal entity responsible for the operation of QPC. All legal agreements, including user data handling and service usage, are entered into with Nyoko.\n\n"),
                             TextSpan(text: "AGREEMENT TO OUR LEGAL TERMS\n\n"),
                             TextSpan(
                               text: "Nyoko Inc (",
