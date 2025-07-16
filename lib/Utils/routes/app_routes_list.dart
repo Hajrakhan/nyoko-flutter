@@ -264,6 +264,21 @@ class AppRouteList {
         },
       );
 
+  bookNow(_shellNavigatorKey) => GoRoute(
+        parentNavigatorKey: _shellNavigatorKey,
+        path: '/${AppRoutes.bookNow}',
+        redirect: (context, state) {
+          if (kIsWeb && state.fullPath == '/${AppRoutes.likedPhotos}') {
+            js.WebFunctions().openUrl('/${AppRoutes.likedPhotos}');
+          } else {
+            return redirectToLogin(state);
+          }
+        },
+        builder: (_, __) {
+          return LikedPhotos();
+        },
+      );
+
   deleteAccount(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
       path: AppRoutes.deleteAccountScreen,

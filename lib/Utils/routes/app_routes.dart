@@ -112,6 +112,7 @@ GoRouter appRoutes = GoRouter(
               AppRouteList().checklistScreen(_shellNavigatorKey),
             ]),
         AppRouteList().likedPhotos(_shellNavigatorKey),
+        AppRouteList().bookNow(_shellNavigatorKey),
         GoRoute(
           path: '/${AppRoutes.photoshootsScreen}',
           redirect: (context, state) => redirectToLogin(state),
