@@ -14,10 +14,10 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
-    if (kIsWeb) {
-      return HomeScreenWeb();
-    } else {
-      return HomeScreenMap();
-    }
+    // if (kIsWeb) {
+    // return HomeScreenWeb();
+    // } else {
+    return HomeScreenMap();
+    // }
   }
 }

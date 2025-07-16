@@ -194,7 +194,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                 location: location,
                                 onTap: () async {
                                   GoRouter.of(context)
-                                      .go('home/location/${location.slug}');
+                                      .go('/home/location/${location.slug}');
                                 },
                               );
                             },
@@ -236,7 +236,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                   location: _selectedLocation!,
                                   onTap: () async {
                                     GoRouter.of(context).go(
-                                        'location/${_selectedLocation!.slug}');
+                                        '/home/location/${_selectedLocation!.slug}');
                                   },
                                 ),
                               ),
