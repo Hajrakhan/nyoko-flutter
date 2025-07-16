@@ -83,6 +83,7 @@ GoRouter appRoutes = GoRouter(
             AppRouteList().quoteScreen(
               _shellNavigatorKey,
             ),
+            AppRouteList().locationDetailScreen(_shellNavigatorKey),
           ],
         ),
         GoRoute(
@@ -109,7 +110,6 @@ GoRouter appRoutes = GoRouter(
               AppRouteList().leaderBoardScreen(_shellNavigatorKey),
               AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
               AppRouteList().checklistScreen(_shellNavigatorKey),
-              AppRouteList().locationDetailScreen(_shellNavigatorKey),
             ]),
         AppRouteList().likedPhotos(_shellNavigatorKey),
         GoRoute(

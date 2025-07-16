@@ -210,8 +210,8 @@ class AppRouteList {
       parentNavigatorKey: _shellNavigatorKey,
       builder: (_, __) => LeaderBoardScreen());
   locationDetailScreen(_shellNavigatorKey) => GoRoute(
-        parentNavigatorKey: _shellNavigatorKey,
         path: AppRoutes.locationDetailScreen,
+        parentNavigatorKey: _shellNavigatorKey,
         builder: (context, state) {
           final slug = state.pathParameters['slug']!;
           return LocationDetailScreen(slug: slug);
