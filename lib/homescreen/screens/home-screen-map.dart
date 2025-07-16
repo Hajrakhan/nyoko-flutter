@@ -58,6 +58,9 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
 
   final HomeController controller = Get.put(HomeController());
 
+  // --- New state for selected location ---
+  ExploreLocation? _selectedLocation;
+
   @override
   void initState() {
     super.initState();
@@ -85,8 +88,19 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
               icon: _cameraIcon!,
               infoWindow: InfoWindow(
                   title: entry.value.name, snippet: entry.value.address),
+              onTap: () {
+                setState(() {
+                  _selectedLocation = entry.value;
+                });
+              },
             ))
         .toSet();
+  }
+
+  void _dismissLocationCard() {
+    setState(() {
+      _selectedLocation = null;
+    });
   }
 
   @override
@@ -121,6 +135,8 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                 } else {
                   _mapController = null;
                 }
+                // Dismiss card when switching
+                _selectedLocation = null;
               });
             },
             totalLocations: locations.length,
@@ -137,28 +153,32 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
           children: [
             Positioned.fill(
               child: _selectedSegment == 0
-                  ? GoogleMap(
-                      key: _mapKey,
-                      mapType: MapType.normal,
-                      initialCameraPosition: locations.isNotEmpty
-                          ? CameraPosition(
-                              target: LatLng(locations.first.latitude,
-                                  locations.first.longitude),
-                              zoom: 14)
-                          : _initialCameraPosition,
-                      markers: _buildMarkers(locations),
-                      onMapCreated: (controllerMap) async {
-                        _mapController = controllerMap;
-                        _controller.complete(controllerMap);
-                        await controllerMap.setMapStyle(_darkMapStyle);
-                      },
-                      myLocationEnabled: false,
-                      myLocationButtonEnabled: false,
-                      zoomControlsEnabled: false,
-                      buildingsEnabled: false,
-                      mapToolbarEnabled: false,
-                      scrollGesturesEnabled: true,
-                      zoomGesturesEnabled: true,
+                  ? GestureDetector(
+                      onTap: _dismissLocationCard,
+                      behavior: HitTestBehavior.translucent,
+                      child: GoogleMap(
+                        key: _mapKey,
+                        mapType: MapType.normal,
+                        initialCameraPosition: locations.isNotEmpty
+                            ? CameraPosition(
+                                target: LatLng(locations.first.latitude,
+                                    locations.first.longitude),
+                                zoom: 14)
+                            : _initialCameraPosition,
+                        markers: _buildMarkers(locations),
+                        onMapCreated: (controllerMap) async {
+                          _mapController = controllerMap;
+                          _controller.complete(controllerMap);
+                          await controllerMap.setMapStyle(_darkMapStyle);
+                        },
+                        myLocationEnabled: false,
+                        myLocationButtonEnabled: false,
+                        zoomControlsEnabled: false,
+                        buildingsEnabled: false,
+                        mapToolbarEnabled: false,
+                        scrollGesturesEnabled: true,
+                        zoomGesturesEnabled: true,
+                      ),
                     )
                   : locations.isEmpty
                       ? const Center(child: Text('No locations found'))
@@ -180,6 +200,71 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                           ),
                         ),
             ),
+            if (_selectedSegment == 0 && _selectedLocation != null)
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 32,
+                child: Center(
+                  child: GestureDetector(
+                    onTap: () {}, // Optionally handle tap on card
+                    child: Dismissible(
+                      key: ValueKey(_selectedLocation!.id),
+                      direction: DismissDirection.down,
+                      onDismissed: (_) => _dismissLocationCard(),
+                      child: Container(
+                        constraints: const BoxConstraints(maxWidth: 400),
+                        margin: const EdgeInsets.symmetric(horizontal: 24),
+                        child: Material(
+                          color: Colors.transparent,
+                          child: Stack(
+                            children: [
+                              Container(
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(16),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withOpacity(0.25),
+                                      blurRadius: 24,
+                                      spreadRadius: 2,
+                                      offset: const Offset(0, 8),
+                                    ),
+                                  ],
+                                ),
+                                child: LocationCard(
+                                  location: _selectedLocation!,
+                                  onTap: () async {
+                                    GoRouter.of(context).go(
+                                        'location/${_selectedLocation!.slug}');
+                                  },
+                                ),
+                              ),
+                              Positioned(
+                                top: 20, // moved further down
+                                right: 30, // moved further left
+                                child: GestureDetector(
+                                  onTap: _dismissLocationCard,
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      color: ColorConsts.kBackgroundColor
+                                          .withOpacity(0.8),
+                                      shape: BoxShape.circle,
+                                    ),
+                                    padding: const EdgeInsets.all(4),
+                                    child: Icon(Icons.close,
+                                        size: 18,
+                                        color: ColorConsts.kTextColor),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
           ],
         );
       }),
