@@ -34,6 +34,7 @@ import 'package:nyoko/settings/screens/feedback.dart';
 import 'package:nyoko/settings/screens/invite.dart';
 import 'package:nyoko/settings/screens/privacypolicy.dart';
 import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
+import 'package:nyoko/location/screen/location.dart';
 
 import '../../auth/screens/signup_screen.dart';
 
@@ -208,6 +209,14 @@ class AppRouteList {
       path: AppRoutes.leaderBoardScreen,
       parentNavigatorKey: _shellNavigatorKey,
       builder: (_, __) => LeaderBoardScreen());
+  locationDetailScreen(_shellNavigatorKey) => GoRoute(
+        parentNavigatorKey: _shellNavigatorKey,
+        path: AppRoutes.locationDetailScreen,
+        builder: (context, state) {
+          final slug = state.pathParameters['slug']!;
+          return LocationDetailScreen(slug: slug);
+        },
+      );
 
   accountScreen(_shellNavigatorKey, String path) => GoRoute(
           parentNavigatorKey: _shellNavigatorKey,

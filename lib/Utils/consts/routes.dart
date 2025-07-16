@@ -86,4 +86,5 @@ class AppRoutes {
   static const leaderBoardScreen = 'leaderboard';
 
   static const quoteScreen = 'create_quote';
+  static const locationDetailScreen = 'location/:slug';
 }
