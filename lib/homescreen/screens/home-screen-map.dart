@@ -98,6 +98,36 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(56),
+        child: Obx(() {
+          final locations = controller.mapLocations;
+          final String? eid =
+              locations.isNotEmpty ? locations.first.id.toString() : null;
+          if (eid != null) {
+            // ignore: avoid_print
+            print('First ExploreLocation eid: $eid');
+          }
+          return _ExploreAppBar(
+            selectedSegment: _selectedSegment,
+            onSwitch: () {
+              setState(() {
+                _selectedSegment = _selectedSegment == 0 ? 1 : 0;
+                if (_selectedSegment == 0) {
+                  _mapKey = UniqueKey();
+                  _mapController = null;
+                  _controller = Completer<GoogleMapController>();
+                } else {
+                  _mapController = null;
+                }
+              });
+            },
+            totalLocations: locations.length,
+            city: 'Doha',
+          );
+        }),
+      ),
       body: Obx(() {
         if (controller.mapLocationsLoading.value) {
           return const Center(child: CircularProgressIndicator());
@@ -150,26 +180,6 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                           ),
                         ),
             ),
-            Positioned(
-              left: 40,
-              right: 40,
-              bottom: 32,
-              child: _SegmentedControl(
-                selectedSegment: _selectedSegment,
-                onChanged: (int value) {
-                  setState(() {
-                    _selectedSegment = value;
-                    if (_selectedSegment == 0) {
-                      _mapKey = UniqueKey();
-                      _mapController = null;
-                      _controller = Completer<GoogleMapController>();
-                    } else {
-                      _mapController = null;
-                    }
-                  });
-                },
-              ),
-            ),
           ],
         );
       }),
@@ -177,89 +187,91 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
   }
 }
 
-class _SegmentedControl extends StatelessWidget {
-  final int selectedSegment;
-  final ValueChanged<int> onChanged;
+class _ExploreAppBar extends StatelessWidget {
+  final int selectedSegment; // 0: Map, 1: List
+  final VoidCallback onSwitch;
+  final int totalLocations;
+  final String city;
 
-  const _SegmentedControl({
+  const _ExploreAppBar({
     Key? key,
     required this.selectedSegment,
-    required this.onChanged,
+    required this.onSwitch,
+    required this.totalLocations,
+    required this.city,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return DecoratedBox(
+    final bool isMap = selectedSegment == 0;
+    return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        color: ColorConsts.kBackgroundColor,
+        color: Colors.transparent,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.08),
-            blurRadius: 6,
+            color: Colors.black.withValues(alpha: 0.2),
+            blurRadius: 8,
             offset: const Offset(0, 2),
           ),
         ],
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(8),
-        child: CupertinoSlidingSegmentedControl<int>(
-          backgroundColor: ColorConsts.kBackgroundColor,
-          thumbColor: ColorConsts.kHighlightColor,
-          groupValue: selectedSegment,
-          children: {
-            0: _SegmentButton(
-              icon: Icons.map,
-              label: 'Map',
-              selected: selectedSegment == 0,
-            ),
-            1: _SegmentButton(
-              icon: Icons.list,
-              label: 'List',
-              selected: selectedSegment == 1,
-            ),
-          },
-          onValueChanged: (int? value) {
-            if (value != null) onChanged(value);
-          },
-        ),
-      ),
-    );
-  }
-}
-
-class _SegmentButton extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final bool selected;
-
-  const _SegmentButton({
-    Key? key,
-    required this.icon,
-    required this.label,
-    required this.selected,
-  }) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    final Color textColor =
-        selected ? ColorConsts.kTextColor : ColorConsts.kBodyTextColor;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 18, color: textColor),
-          const SizedBox(width: 4),
-          Text(
-            label,
-            style: TextStyle(
-              fontWeight: FontWeight.w600,
-              fontSize: 13,
-              color: textColor,
-            ),
+      child: SafeArea(
+        bottom: false,
+        child: Container(
+          height: 56,
+          margin: const EdgeInsets.symmetric(horizontal: 10),
+          decoration: BoxDecoration(
+            color: ColorConsts.kCardsColor,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [
+              BoxShadow(
+                color: ColorConsts.kBackgroundColor.withOpacity(0.5),
+                blurRadius: 12,
+                offset: const Offset(0, 4),
+              ),
+            ],
           ),
-        ],
+          child: Row(
+            children: [
+              const SizedBox(width: 8),
+              IconButton.outlined(
+                style: TextButton.styleFrom(
+                  foregroundColor: ColorConsts.kTextColor,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
+                  minimumSize: const Size(0, 40),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                onPressed: onSwitch,
+                icon: Icon(
+                  isMap ? Icons.list : Icons.map_rounded,
+                  size: 22,
+                  color: ColorConsts.kTextColor,
+                ),
+              ),
+              const Spacer(),
+              Text(
+                city,
+                style: const TextStyle(
+                  color: ColorConsts.kTextColor,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 17,
+                ),
+              ),
+              const Spacer(),
+              Padding(
+                padding: const EdgeInsets.only(right: 16.0),
+                child: Text(
+                  '$totalLocations locations',
+                  style: const TextStyle(
+                    color: ColorConsts.kBodyTextColor,
+                    fontSize: 15,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
