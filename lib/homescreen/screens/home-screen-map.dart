@@ -225,7 +225,7 @@ class _ExploreAppBar extends StatelessWidget {
             borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
-                color: ColorConsts.kBackgroundColor.withOpacity(0.5),
+                color: ColorConsts.kBackgroundColor.withOpacity(0.8),
                 blurRadius: 12,
                 offset: const Offset(0, 4),
               ),
