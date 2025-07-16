@@ -8,12 +8,10 @@ import 'package:nyoko/Utils/routes/app_routes_list.dart';
 import 'package:nyoko/Utils/navigation/bottombarnew.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings_screen-app.dart';
-import 'package:nyoko/dashboard/screens/calender/calander.dart';
 import 'package:nyoko/dashboard/screens/dashboard/dashboard.dart';
 import 'package:nyoko/homescreen/screens/home_screen.dart';
 import 'package:nyoko/notifications/screens/notifications/notifications.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/settings/screens/account/account-screen.dart';
 import 'package:nyoko/settings/screens/settings-screen.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/splash/splash_screen.dart';
@@ -111,6 +109,7 @@ GoRouter appRoutes = GoRouter(
               AppRouteList().leaderBoardScreen(_shellNavigatorKey),
               AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
               AppRouteList().checklistScreen(_shellNavigatorKey),
+              AppRouteList().locationDetailScreen(_shellNavigatorKey),
             ]),
         AppRouteList().likedPhotos(_shellNavigatorKey),
         GoRoute(

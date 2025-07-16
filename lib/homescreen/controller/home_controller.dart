@@ -9,6 +9,7 @@ import 'package:nyoko/models/user.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
 import 'package:nyoko/backend/photovault.dart';
 import 'package:nyoko/models/publicportfolio.dart';
+import 'package:nyoko/homescreen/models/mapLocation.dart';
 
 class HomeController extends GetxController {
   int pageSize = 5;
@@ -25,6 +26,10 @@ class HomeController extends GetxController {
   RxInt publicImagesPage = 1.obs;
   RxBool publicImagesLoading = false.obs;
   RxBool publicImagesHasMore = true.obs;
+
+  // Map Locations State
+  RxList<ExploreLocation> mapLocations = <ExploreLocation>[].obs;
+  RxBool mapLocationsLoading = false.obs;
 
   Future<void> fetchPublicImages({bool reset = false}) async {
     if (publicImagesLoading.value) return;
@@ -50,6 +55,18 @@ class HomeController extends GetxController {
     publicImagesLoading.value = false;
   }
 
+  Future<void> fetchMapLocations() async {
+    mapLocationsLoading.value = true;
+    try {
+      final locations = await SearchData().getAllLocations();
+      mapLocations.assignAll(locations);
+    } catch (e) {
+      mapLocations.clear();
+    } finally {
+      mapLocationsLoading.value = false;
+    }
+  }
+
   Future<bool?>? bookmarkUser(photographerId) async {
     int? response = await UserData().bookmarkUser(photographerId);
 
@@ -66,6 +83,7 @@ class HomeController extends GetxController {
       fetchPublicImages(reset: true);
     });
     fetchPublicImages(reset: true);
+    fetchMapLocations();
     super.onInit();
   }
 
