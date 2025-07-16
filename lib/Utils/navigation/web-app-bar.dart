@@ -94,8 +94,8 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                         0
                                 ? true
                                 : false),
-                        actionButton('Saved', () {
-                          GoRouter.of(context).go('/${AppRoutes.likedPhotos}');
+                        actionButton('Book', () {
+                          GoRouter.of(context).go('/${AppRoutes.bookNow}');
                         }, 3, anyNew: false),
                         Theme(
                           data: Theme.of(context).copyWith(
