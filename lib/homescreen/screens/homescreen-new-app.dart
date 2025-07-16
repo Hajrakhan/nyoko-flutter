@@ -14,6 +14,7 @@ import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/Utils/widgets/fullscreen-image-viewer.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:nyoko/models/portfolio-images.dart';
+import 'package:nyoko/homescreen/widgets/image_grid_view.dart';
 
 class HomeScreenAppNew extends StatefulWidget {
   const HomeScreenAppNew({super.key});
@@ -32,7 +33,8 @@ class _HomeScreenAppNewState extends State<HomeScreenAppNew> {
     return Scaffold(
       backgroundColor: ColorConsts.kBackgroundColor,
       body: SafeArea(
-        child: SingleChildScrollView(
+          child: Stack(children: [
+        SingleChildScrollView(
           controller: _scrollController,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -67,7 +69,7 @@ class _HomeScreenAppNewState extends State<HomeScreenAppNew> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 28),
+                const SizedBox(height: 20),
                 // Main Heading
                 const Text(
                   'Bring Your Vision to Life',
@@ -79,72 +81,19 @@ class _HomeScreenAppNewState extends State<HomeScreenAppNew> {
                     height: 1.2,
                   ),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 6),
                 // Subheading
                 const Text(
-                  "Capture your vision, story, and memories with Nyoko's handpicked creatives.",
+                  "Capture your vision, story, and memories with QPC's handpicked creatives.",
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: ColorConsts.kBodyTextColor,
-                    fontSize: 15,
+                    fontSize: 14,
                     fontWeight: FontWeight.w400,
                   ),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 20),
 
-                // Buttons (full width, stacked)
-                SizedBox(
-                  width: double.infinity,
-                  child: Column(
-                    children: [
-                      ElevatedButton.icon(
-                        onPressed: () {
-                          if (_exploreKey.currentContext != null) {
-                            Scrollable.ensureVisible(
-                              _exploreKey.currentContext!,
-                              duration: const Duration(milliseconds: 500),
-                              curve: Curves.easeInOut,
-                            );
-                          }
-                        },
-                        icon: const Icon(Icons.camera_alt_outlined,
-                            color: ColorConsts.kTextColor),
-                        label: const Text('EXPLORE CATEGORIES'),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor:
-                              ColorConsts.kTextColor.withOpacity(0.08),
-                          foregroundColor: ColorConsts.kTextColor,
-                          minimumSize: const Size.fromHeight(48),
-                          textStyle: const TextStyle(
-                              fontWeight: FontWeight.w600, fontSize: 15),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 14),
-                      ElevatedButton(
-                        onPressed: () {
-                          GoRouter.of(context).go(
-                              "/${AppRoutes.homeScreen}/${AppRoutes.quoteScreen}");
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: ColorConsts.kHighlightColor,
-                          foregroundColor: ColorConsts.kTextColor,
-                          minimumSize: const Size.fromHeight(48),
-                          textStyle: const TextStyle(
-                              fontWeight: FontWeight.w600, fontSize: 15),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                        ),
-                        child: const Text('GET A QUOTE'),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 32),
-                // Features (vertical cards)
                 const Column(
                   children: [
                     _FeatureCard(
@@ -153,7 +102,7 @@ class _HomeScreenAppNewState extends State<HomeScreenAppNew> {
                       subtitle: 'Handpicked creatives. Quality-first approach.',
                       iconColor: ColorConsts.kHighlightColor,
                     ),
-                    SizedBox(height: 16),
+                    SizedBox(height: 10),
                     _FeatureCard(
                       icon: Icons.access_time,
                       title: 'On-Demand Booking',
@@ -161,7 +110,7 @@ class _HomeScreenAppNewState extends State<HomeScreenAppNew> {
                           'Get matched for a shoot in as little as an hour.',
                       iconColor: ColorConsts.kPendingButtonColor,
                     ),
-                    SizedBox(height: 16),
+                    SizedBox(height: 10),
                     _FeatureCard(
                       icon: Icons.favorite_border,
                       title: 'Personalised Support',
@@ -170,12 +119,12 @@ class _HomeScreenAppNewState extends State<HomeScreenAppNew> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 36),
+                const SizedBox(height: 20),
                 // Beta Launch Guarantee Section
                 Container(
                   width: double.infinity,
                   padding:
-                      const EdgeInsets.symmetric(vertical: 28, horizontal: 16),
+                      const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
                       colors: [
@@ -199,7 +148,7 @@ class _HomeScreenAppNewState extends State<HomeScreenAppNew> {
                         child: const Icon(Icons.lock,
                             color: ColorConsts.kExtraColor, size: 24),
                       ),
-                      const SizedBox(width: 14),
+                      const SizedBox(width: 10),
                       const Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -323,197 +272,45 @@ class _HomeScreenAppNewState extends State<HomeScreenAppNew> {
                 ),
                 const SizedBox(height: 28),
                 // Public Portfolio Images Grid
-                Obx(() {
-                  if (controller.publicImages.isEmpty &&
-                      controller.publicImagesLoading.value) {
-                    // Shimmer loading for grid
-                    return GridView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        crossAxisSpacing: 14,
-                        mainAxisSpacing: 14,
-                        childAspectRatio: 0.85,
-                      ),
-                      itemCount: 6,
-                      itemBuilder: (context, index) {
-                        return Shimmer.fromColors(
-                          baseColor: Colors.grey[300]!,
-                          highlightColor: Colors.grey[100]!,
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                          ),
-                        );
-                      },
-                    );
-                  }
-                  if (controller.publicImages.isEmpty) {
-                    return const Center(child: Text('No images found.'));
-                  }
-                  return Column(
-                    children: [
-                      GridView.builder(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          crossAxisSpacing: 14,
-                          mainAxisSpacing: 14,
-                          childAspectRatio: 0.85,
-                        ),
-                        itemCount: controller.publicImages.length,
-                        itemBuilder: (context, index) {
-                          final img = controller.publicImages[index];
-                          final images = controller.publicImages
-                              .map((image) => PortfolioImage(
-                                    id: image.id,
-                                    file: image.thumbnail.isNotEmpty
-                                        ? image.thumbnail
-                                        : image.file,
-                                    thumbnail: image.thumbnail,
-                                  ))
-                              .toList();
-                          return GestureDetector(
-                            onTap: () {
-                              Navigator.of(context).push(MaterialPageRoute(
-                                  builder: (context) =>
-                                      PhotographerPortfolioImageView(
-                                        currentIndex: index,
-                                        images: images,
-                                      )));
-                              // showFullscreenImageViewer(
-                              //   context: context,
-                              //   initialIndex: index,
-                              //   images: images,
-                              // );
-                            },
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(16),
-                              child: Stack(
-                                fit: StackFit.expand,
-                                children: [
-                                  CachedNetworkImage(
-                                    imageUrl: img.file,
-                                    fit: BoxFit.cover,
-                                    placeholder: (context, url) => Container(
-                                      color: Colors.grey[200],
-                                      child: const Center(
-                                        child: CircularProgressIndicator(),
-                                      ),
-                                    ),
-                                    errorWidget: (context, url, error) =>
-                                        Container(
-                                      color: Colors.grey[200],
-                                      child: const Icon(Icons.broken_image,
-                                          size: 40, color: Colors.grey),
-                                    ),
-                                  ),
-                                  // Category label
-                                  Positioned(
-                                    left: 8,
-                                    top: 8,
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 10, vertical: 4),
-                                      decoration: BoxDecoration(
-                                        color: Colors.black.withOpacity(0.6),
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                      child: Text(
-                                        img.category.name,
-                                        style: const TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 11,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  // Bookmark button
-                                  Positioned(
-                                    top: 8,
-                                    right: 8,
-                                    child: GestureDetector(
-                                      onTap: () async {
-                                        final isLoggedIn =
-                                            Get.find<AuthController>()
-                                                .isLoggedIn
-                                                .value;
-                                        if (!isLoggedIn) {
-                                          GoRouter.of(context)
-                                              .go('/${AppRoutes.loginScreen}');
-                                          return;
-                                        }
-                                        int status = await PhotovaultBackend()
-                                            .bookmarkPicture(img.id);
-                                        if (status == 201 || status == 200) {
-                                          img.isBookmarked = !img.isBookmarked;
-                                          controller.publicImages.refresh();
-                                        } else {
-                                          EasyLoading.showError(
-                                              'Failed to update favorite. Please try again.');
-                                        }
-                                      },
-                                      child: Container(
-                                        decoration: BoxDecoration(
-                                          color: Colors.white.withOpacity(0.8),
-                                          shape: BoxShape.circle,
-                                        ),
-                                        padding: const EdgeInsets.all(4),
-                                        child: Icon(
-                                          img.isBookmarked
-                                              ? Icons.favorite
-                                              : Icons.favorite_border,
-                                          color: ColorConsts.kHighlightColor,
-                                          size: 22,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                      const SizedBox(height: 18),
-                      if (controller.publicImagesHasMore.value)
-                        controller.publicImagesLoading.value
-                            ? const Center(child: CircularProgressIndicator())
-                            : SizedBox(
-                                width: 160,
-                                child: ElevatedButton(
-                                  onPressed: () {
-                                    controller.fetchPublicImages();
-                                  },
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor:
-                                        ColorConsts.kHighlightColor,
-                                    foregroundColor: ColorConsts.kTextColor,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(30),
-                                    ),
-                                    textStyle: const TextStyle(
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 15),
-                                  ),
-                                  child: const Text('Load More'),
-                                ),
-                              ),
-                    ],
-                  );
-                }),
+                Obx(() => ImageGridView(
+                      images: controller.publicImages,
+                      isLoading: controller.publicImagesLoading.value,
+                      hasMore: controller.publicImagesHasMore.value,
+                      onLoadMore: () => controller.fetchPublicImages(),
+                      showBookmarkButton: true,
+                      showCategoryLabel: true,
+                      emptyMessage: 'No images found.',
+                    )),
               ],
             ),
           ),
         ),
-      ),
+        Positioned(
+          bottom: 0,
+          left: 20,
+          right: 20,
+          child: Container(
+              color: ColorConsts.kBackgroundColor,
+              padding: EdgeInsets.only(top: 5),
+              child: ElevatedButton(
+                onPressed: () {
+                  GoRouter.of(context)
+                      .go("/${AppRoutes.homeScreen}/${AppRoutes.quoteScreen}");
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: ColorConsts.kHighlightColor,
+                  foregroundColor: ColorConsts.kTextColor,
+                  minimumSize: const Size.fromHeight(48),
+                  textStyle: const TextStyle(
+                      fontWeight: FontWeight.w600, fontSize: 15),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+                ),
+                child: const Text('GET A QUOTE'),
+              )),
+        ),
+      ])),
     );
   }
 }
@@ -535,10 +332,10 @@ class _FeatureCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 16),
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
       decoration: BoxDecoration(
         color: ColorConsts.kCardsColor,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(15),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.08),
@@ -548,17 +345,17 @@ class _FeatureCard extends StatelessWidget {
         ],
       ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Container(
-            padding: const EdgeInsets.all(8),
+            padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
               color: iconColor.withOpacity(0.15),
               shape: BoxShape.circle,
             ),
-            child: Icon(icon, color: iconColor, size: 28),
+            child: Icon(icon, color: iconColor, size: 24),
           ),
-          const SizedBox(width: 14),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -571,12 +368,12 @@ class _FeatureCard extends StatelessWidget {
                     fontSize: 15,
                   ),
                 ),
-                const SizedBox(height: 5),
+                const SizedBox(height: 4),
                 Text(
                   subtitle,
                   style: const TextStyle(
                     color: ColorConsts.kBodyTextColor,
-                    fontSize: 13,
+                    fontSize: 12,
                   ),
                 ),
               ],

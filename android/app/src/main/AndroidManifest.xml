@@ -14,7 +14,7 @@
 
     <!-- Notifications -->
 
-    <application android:label="nyoko" android:name="${applicationName}" android:icon="@drawable/app_icon" android:usesCleartextTraffic="true">
+    <application android:label="QPC" android:name="${applicationName}" android:icon="@drawable/app_icon" android:usesCleartextTraffic="true">
 
 
         <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop" android:theme="@style/LaunchTheme" android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode" android:hardwareAccelerated="true" android:windowSoftInputMode="adjustResize">

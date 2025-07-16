@@ -34,6 +34,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
             Padding(
               padding: EdgeInsets.only(
                 bottom: 5,
+                top: 5,
                 left: AlignmentConstants.getHorizontalPaddingWeb(context),
                 right: AlignmentConstants.getHorizontalPaddingWeb(context),
               ),
@@ -60,8 +61,14 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                             GoRouter.of(context).go('/${AppRoutes.homeScreen}');
                           }
                         },
-                        child: Text(AppString.appName,
-                            style: WebStyles.h4BoldInter())),
+                        child: SizedBox(
+                          height: 90,
+                          width: 120,
+                          child: Image.asset(
+                            AppIcons.appLogo,
+                            fit: BoxFit.contain,
+                          ),
+                        )),
                     const SizedBox(
                       width: 20,
                     ),

@@ -138,6 +138,10 @@ class _PrivacyPolicyScreenWidgetState extends State<PrivacyPolicyScreenWidget> {
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
+                            TextSpan(text: "LEGAL ENTITY\n\n"),
+                            TextSpan(
+                                text:
+                                    "QPC is operated by Nyoko. Any references to 'we', 'our', or 'us' in this document refer to Nyoko, the legal entity responsible for the operation of QPC. All legal agreements, including user data handling and service usage, are entered into with Nyoko.\n\n"),
                             TextSpan(
                               text:
                                   "This privacy notice for Nyoko Inc (doing business as Nyoko) (",
@@ -186,7 +190,7 @@ class _PrivacyPolicyScreenWidgetState extends State<PrivacyPolicyScreenWidget> {
                         ),
                       ),
                       buildBulletPoint(
-                          "Visit our website at https://nyoko.com, or any website of ours that links to this privacy notice"),
+                          "Visit our website at https://qpcdoha.com, or any website of ours that links to this privacy notice"),
                       buildBulletPoint(
                           "Download and use our mobile application Nyoko, or any other application of ours that links to this privacy notice"),
                       buildBulletPoint(

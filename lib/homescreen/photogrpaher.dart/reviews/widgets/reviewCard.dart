@@ -5,6 +5,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import 'package:readmore/readmore.dart';
 
 import '../../../../Utils/consts/color_consts.dart';
@@ -28,41 +29,25 @@ Widget reviewCard(Review review, bool asPhotographer) {
           children: [
             Row(
               children: [
-                if (asPhotographer == true)
-                  review.userId!.profilePhoto == null
-                      ? defaultUserIcon(
-                          size: 35,
-                        )
-                      : CircleAvatar(
-                          radius: 35,
-                          backgroundImage: NetworkImage(review
-                                  .userId!.profilePhoto ??
-                              'https://www.pngitem.com/pimgs/m/146-1468479_my-profile-icon-blank-profile-picture-circle-hd.png'),
-                        )
-                else
-                  review.photographerId!.profilePhoto == null
-                      ? defaultUserIcon(
-                          size: 35,
-                        )
-                      : CircleAvatar(
-                          radius: 35,
-                          backgroundImage: NetworkImage(review
-                                  .photographerId!.profilePhoto ??
-                              'https://www.pngitem.com/pimgs/m/146-1468479_my-profile-icon-blank-profile-picture-circle-hd.png'),
-                        ),
+                defaultUserIcon(
+                  size: 35,
+                ),
                 const SizedBox(
                   width: 10,
                 ),
                 SizedBox(
-                  width: 150,
+                  width: 120,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       Text(
-                        asPhotographer == true
-                            ? '${review.userId!.firstName}'.capitalize!
-                            : '${review.photographerId!.firstName}'.capitalize!,
+                        AuthController().getMyId() == review.userId!.id
+                            ? asPhotographer == true
+                                ? '${review.userId!.firstName}'.capitalize!
+                                : '${review.photographerId!.firstName}'
+                                    .capitalize!
+                            : "QPC",
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
