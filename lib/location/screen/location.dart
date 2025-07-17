@@ -248,8 +248,8 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                           ),
                         const SizedBox(height: 28),
                         Divider(
-                          color: ColorConsts.kBodyTextColor
-                              .withValues(alpha: 0.15),
+                          // color: ColorConsts.kBodyTextColor
+                          // .withValues(alpha: 0.15),/
                           thickness: 1,
                         ),
                         const SizedBox(height: 24),
@@ -277,14 +277,14 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                               width: double.infinity,
                               height: 80,
                               decoration: BoxDecoration(
-                                color: ColorConsts.kCardsColor
-                                    .withValues(alpha: 0.7),
+                                // color: ColorConsts.kCardsColor
+                                //     .withValues(alpha: 0.7),
                                 borderRadius: BorderRadius.circular(16),
-                                border: Border.all(
-                                  color: ColorConsts.kBodyTextColor
-                                      .withValues(alpha: 0.10),
-                                ),
+                                // border: Border.all(
+                                //   color: ColorConsts.kBodyTextColor
+                                //       .withValues(alpha: 0.10),
                               ),
+                              // ),
                               alignment: Alignment.center,
                               child: const Text(
                                 'No nearby locations yet.',
@@ -356,10 +356,10 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
               bottom: 0,
               child: Container(
                 decoration: BoxDecoration(
-                  color: ColorConsts.kBackgroundColor.withValues(alpha: 0.98),
+                  // color: ColorConsts.kBackgroundColor.withValues(alpha: 0.98),
                   boxShadow: [
                     BoxShadow(
-                      color: ColorConsts.kBodyTextColor.withValues(alpha: 0.10),
+                      // color: ColorConsts.kBodyTextColor.withValues(alpha: 0.10),
                       blurRadius: 16,
                       offset: const Offset(0, -4),
                     ),
@@ -374,8 +374,8 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: ColorConsts.kBodyTextColor,
                       elevation: 4,
-                      shadowColor:
-                          ColorConsts.kBodyTextColor.withValues(alpha: 0.15),
+                      // shadowColor:
+                      // ColorConsts.kBodyTextColor.withValues(alpha: 0.15),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
                       ),

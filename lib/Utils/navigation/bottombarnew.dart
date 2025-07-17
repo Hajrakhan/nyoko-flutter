@@ -125,15 +125,11 @@ class LayoutScaffold1 extends StatelessWidget {
           children: [
             !AuthController().isVerifiedPhotographer && indexNo == 2
                 ? Container(
+                    decoration: BoxDecoration(
+                        shape: BoxShape.circle, color: ColorConsts.kCardsColor),
                     padding:
-                        const EdgeInsets.symmetric(vertical: 5, horizontal: 6),
-                    child: SvgPicture.asset(
-                      AppIcons.savedPhotosIcon,
-                      fit: BoxFit.contain,
-                      color: bottombarController.selectedIndex.value == indexNo
-                          ? selectedColor
-                          : unselectedColor,
-                    ))
+                        const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+                    child: Icon(Icons.add, size: 30, color: Colors.black))
                 : Container(
                     padding:
                         const EdgeInsets.symmetric(vertical: 5, horizontal: 6),
@@ -163,7 +159,9 @@ class LayoutScaffold1 extends StatelessWidget {
                   ))
           ],
         ),
-        label: title);
+        label: (!AuthController().isVerifiedPhotographer && indexNo == 2)
+            ? ""
+            : title);
   }
 
   List<MyCustomBottomNavBarItem> getItem() {
