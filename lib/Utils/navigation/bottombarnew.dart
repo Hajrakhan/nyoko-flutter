@@ -70,7 +70,7 @@ class LayoutScaffold1 extends StatelessWidget {
               ? 0
               : location == '/photoshoots'
                   ? 1
-                  : location == '/${AppRoutes.likedPhotos}'
+                  : location == '/${AppRoutes.bookNow}'
                       ? 2
                       : location == '/${AppRoutes.notificationScreen}'
                           ? 3
@@ -194,9 +194,9 @@ class LayoutScaffold1 extends StatelessWidget {
         ),
         if (!AuthController().isVerifiedPhotographer)
           customNavBarItem(
-              initialLocation: '/${AppRoutes.likedPhotos}',
+              initialLocation: '/home/${AppRoutes.quoteScreen}',
               AppIcons.chatIcon2,
-              "Saved",
+              "Book",
               2,
               anyNew: false),
         customNavBarItem(
@@ -230,9 +230,9 @@ class LayoutScaffold1 extends StatelessWidget {
           1,
         ),
         customNavBarItem(
-            initialLocation: '/${AppRoutes.likedPhotos}',
+            initialLocation: '/${AppRoutes.bookNow}',
             AppIcons.chatIcon2,
-            "Saved",
+            "Book",
             2,
             anyNew: false),
         customNavBarItem(

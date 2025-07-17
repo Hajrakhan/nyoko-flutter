@@ -1,22 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/icons.dart';
-import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/widgets/show-images.dart';
+import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/backend/photovault.dart';
 import 'package:nyoko/backend/user.dart';
-import 'package:nyoko/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/homescreen/controller/home_controller.dart';
-import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
-import 'package:nyoko/settings/profile/controller/porfolio_controller.dart';
-import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
-import 'package:nyoko/settings/profile/widgets/portfolio_upload_btton.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
 class LikedPhotos extends StatefulWidget {
@@ -54,9 +44,9 @@ class _LikedPhotosState extends State<LikedPhotos> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: ColorConsts.kBackgroundColor,
+      appBar: AppBar(leading: backButton(context)),
       body: Container(
         padding: const EdgeInsets.only(
-          top: AlignmentConstants.topPadding,
           left: AlignmentConstants.horizontalPadding,
           right: AlignmentConstants.horizontalPadding,
         ),

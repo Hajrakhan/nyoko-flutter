@@ -111,7 +111,6 @@ GoRouter appRoutes = GoRouter(
               AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
               AppRouteList().checklistScreen(_shellNavigatorKey),
             ]),
-        AppRouteList().likedPhotos(_shellNavigatorKey),
         AppRouteList().bookNow(_shellNavigatorKey),
         GoRoute(
           path: '/${AppRoutes.photoshootsScreen}',
@@ -136,6 +135,8 @@ GoRouter appRoutes = GoRouter(
               return NoTransitionPage(child: SettingScreen());
             },
             routes: [
+              AppRouteList()
+                  .likedPhotos(_shellNavigatorKey, AppRoutes.likedPhotos),
               AppRouteList().profileScreen(
                   _shellNavigatorKey, '${AppRoutes.profileScreen}/:index'),
               AppRouteList()
@@ -171,6 +172,8 @@ GoRouter appRoutes = GoRouter(
             .packagesScreen(_shellNavigatorKey, '/${AppRoutes.packagesScreen}'),
         AppRouteList()
             .feedbackScreen(_shellNavigatorKey, '/${AppRoutes.feedbackScreen}'),
+        AppRouteList()
+            .likedPhotos(_shellNavigatorKey, '/${AppRoutes.likedPhotos}'),
         AppRouteList()
             .calenderScreen(_shellNavigatorKey, '/${AppRoutes.calenderScreen}'),
         AppRouteList()
