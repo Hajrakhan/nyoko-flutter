@@ -1,6 +1,6 @@
 # Installation , Configuration and Customization of Project
 
-## Requirements
+## Requirement
 
 - [Flutter](https://flutter.dev/docs/get-started/install)
 - [Android Studio](https://developer.android.com/studio)
