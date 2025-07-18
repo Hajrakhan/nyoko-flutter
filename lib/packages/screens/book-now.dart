@@ -93,7 +93,7 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
   bool get isLoggedIn => authController.isUserLoggedIn;
 
   int _currentPackagePage = 0; // Add this to the _RequestQuoteScreenState class
-
+  int? get locationId => widget.locationId;
   // integrate with backend
   Future<void> _createQuote(int package) async {
     setState(() => _isLoading = true);
@@ -169,17 +169,6 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
     Future.delayed(const Duration(seconds: 2), () {
       if (mounted) GoRouter.of(context).go("/${AppRoutes.homeScreen}");
     });
-  }
-
-  @override
-  void initState() {
-    // TODO: implement initState
-    if (isLoggedIn) {
-      setState(() {
-        currentStep = 2;
-      });
-    }
-    super.initState();
   }
 
   @override
