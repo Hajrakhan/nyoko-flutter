@@ -127,7 +127,6 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
         lat: createBookingController.myLocation.value.latitude.toString(),
         lng: createBookingController.myLocation.value.longitude.toString(),
         funnelPackage: package,
-        mapLocation: locationId,
       );
       Map<String, dynamic> response =
           await Bookings().createQuote(quote, isLoggedIn);
