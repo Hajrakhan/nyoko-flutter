@@ -8,7 +8,7 @@
 - [VS Code](https://code.visualstudio.com/download)
 - [Git](https://git-scm.com/downloads)
 
-## Installation
+## Installations
 
 - Clone the repo
 - Run `flutter pub get` in terminal
