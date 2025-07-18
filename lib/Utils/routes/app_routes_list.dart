@@ -261,8 +261,14 @@ class AppRouteList {
             return redirectToLogin(state);
           }
         },
-        builder: (_, __) {
-          return BooknowScreen();
+        builder: (_, state) {
+          int? locationId;
+          if (state.extra != null &&
+              state.extra is Map &&
+              (state.extra as Map).containsKey('locationId')) {
+            locationId = (state.extra as Map)['locationId'] as int?;
+          }
+          return BooknowScreen(locationId: locationId);
         },
       );
 

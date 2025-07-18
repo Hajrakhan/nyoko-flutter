@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import '../../Utils/consts/color_consts.dart';
 
@@ -72,7 +73,7 @@ class ExploreAppBar extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(
-                        isMap ? Icons.explore : Icons.location_on_rounded,
+                        isMap ? Icons.location_on_outlined : CupertinoIcons.map,
                         size: 22,
                         color: ColorConsts.kTextColor,
                       ),
@@ -80,7 +81,7 @@ class ExploreAppBar extends StatelessWidget {
                         width: 10,
                       ),
                       Text(
-                        isMap ? "Explore" : "Map",
+                        isMap ? "Locations" : "Map",
                         style: const TextStyle(
                           color: ColorConsts.kTextColor,
                           fontWeight: FontWeight.w600,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import '../controller/location_controller.dart';
 import '../../Utils/consts/color_consts.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -381,7 +382,8 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                       ),
                     ),
                     onPressed: () {
-                      GoRouter.of(context).go('/home/create_quote/');
+                      GoRouter.of(context).go('/${AppRoutes.bookNow}/',
+                          extra: {"locationId": int.parse(location.id)});
                     },
                     child: const Text(
                       'Book Photoshoot',

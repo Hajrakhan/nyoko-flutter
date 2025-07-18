@@ -192,7 +192,7 @@ class LayoutScaffold1 extends StatelessWidget {
         ),
         if (!AuthController().isVerifiedPhotographer)
           customNavBarItem(
-              initialLocation: '/home/${AppRoutes.quoteScreen}',
+              initialLocation: '/${AppRoutes.bookNow}',
               AppIcons.chatIcon2,
               "Book",
               2,

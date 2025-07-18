@@ -25,6 +25,7 @@ class LocationCard extends StatefulWidget {
 class _LocationCardState extends State<LocationCard> {
   int _currentIndex = 0;
   late final PageController _pageController;
+  bool isFavorite = false;
 
   @override
   void initState() {
@@ -190,6 +191,40 @@ class _LocationCardState extends State<LocationCard> {
                             ),
                           ),
                         ),
+                      // Favorite button
+                      Positioned(
+                        top: 12,
+                        right: 12,
+                        child: GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              isFavorite = !isFavorite;
+                            });
+                          },
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: Colors.black.withOpacity(0.18),
+                              shape: BoxShape.circle,
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withOpacity(0.10),
+                                  blurRadius: 6,
+                                  offset: const Offset(0, 2),
+                                ),
+                              ],
+                            ),
+                            padding: const EdgeInsets.all(8),
+                            child: Icon(
+                              isFavorite
+                                  ? Icons.favorite
+                                  : Icons.favorite_border,
+                              color:
+                                  isFavorite ? Colors.redAccent : Colors.white,
+                              size: 22,
+                            ),
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 )

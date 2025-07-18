@@ -11,6 +11,8 @@ class CreateQuoteModel {
   final String? lat;
   final String? lng;
   final String? price;
+  final int? funnelPackage;
+  final int? mapLocation;
 
   CreateQuoteModel({
     required this.category,
@@ -23,6 +25,8 @@ class CreateQuoteModel {
     this.lat,
     this.lng,
     this.price,
+    this.funnelPackage,
+    this.mapLocation,
   });
 
   Map<String, dynamic> toJson() {
@@ -37,6 +41,8 @@ class CreateQuoteModel {
       'lat': lat,
       'lng': lng,
       'price': price,
+      'funnel_package': funnelPackage,
+      'map_location': mapLocation
     };
   }
 }

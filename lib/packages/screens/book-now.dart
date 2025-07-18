@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
@@ -18,7 +20,8 @@ import 'package:localstorage/localstorage.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class BooknowScreen extends StatefulWidget {
-  const BooknowScreen({super.key});
+  final int? locationId;
+  const BooknowScreen({super.key, this.locationId});
 
   @override
   State<BooknowScreen> createState() => _RequestQuoteScreenState();
@@ -89,8 +92,10 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
   ];
   bool get isLoggedIn => authController.isUserLoggedIn;
 
+  int? get locationId => widget.locationId;
+
   // integrate with backend
-  Future<void> _createQuote() async {
+  Future<void> _createQuote(int package) async {
     setState(() => _isLoading = true);
     try {
       String email;
@@ -112,7 +117,8 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
       final endDate =
           startDate?.add(Duration(hours: _selectedDuration!.inHours));
       final quote = CreateQuoteModel(
-        category: controller.categories[selectedCategoryIndex!].id,
+        category:
+            controller.categories.firstWhere((cat) => cat.name == 'Travel').id,
         customerEmail: email,
         phoneNumber: phoneNumber,
         startDate: startDate?.toIso8601String(),
@@ -120,6 +126,8 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
         location: createBookingController.location.value,
         lat: createBookingController.myLocation.value.latitude.toString(),
         lng: createBookingController.myLocation.value.longitude.toString(),
+        funnelPackage: package,
+        mapLocation: locationId,
       );
       Map<String, dynamic> response =
           await Bookings().createQuote(quote, isLoggedIn);
@@ -159,7 +167,7 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
       _showSuccess = true;
     });
     Future.delayed(const Duration(seconds: 2), () {
-      if (mounted) Navigator.of(context).pop();
+      if (mounted) GoRouter.of(context).go("/${AppRoutes.homeScreen}");
     });
   }
 
@@ -207,115 +215,118 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              // Top bar with back and title
-              Padding(
-                padding: EdgeInsets.only(bottom: 12, top: 20),
-                child: Text(
-                  "Embrace the journey, Cherish the Memories",
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                // Top bar with back and title
+                const Padding(
+                  padding: EdgeInsets.only(bottom: 12, top: 20),
+                  child: Text(
+                    "Embrace the journey, Cherish the Memories",
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+
+                const Text(
+                  "From iconic landmarks to hidden gems, we capture the spirit of every destination. Relive the laughter, the wonder, and the beauty of your travels through our lens. Let us turn your adventures into timeless photographs that tell your unique story.",
                   style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
+                    fontSize: 12,
                   ),
                   textAlign: TextAlign.center,
                 ),
-              ),
-
-              Text(
-                "From iconic landmarks to hidden gems, we capture the spirit of every destination. Relive the laughter, the wonder, and the beauty of your travels through our lens. Let us turn your adventures into timeless photographs that tell your unique story.",
-                style: TextStyle(
-                  fontSize: 12,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              // Progress bar
-              if (steps.length > 1)
-                Padding(
-                    padding: EdgeInsets.symmetric(vertical: 12, horizontal: 5),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: steps.map((e) {
-                        final isCompleted = e.number! < currentStep;
-                        final isCurrent = e.number == currentStep;
-                        return Column(
-                          children: [
-                            AnimatedContainer(
-                              duration: const Duration(milliseconds: 300),
-                              width: 40,
-                              height: 40,
-                              decoration: BoxDecoration(
-                                color: isCompleted
-                                    ? Colors.green
-                                    : (isCurrent
-                                        ? Colors.grey.shade200
-                                        : Colors.grey.shade800),
-                                shape: BoxShape.circle,
-                                boxShadow: [
-                                  if (!isCompleted)
-                                    BoxShadow(
-                                      color: Colors.black26,
-                                      blurRadius: 4,
-                                    )
-                                ],
-                              ),
-                              child: Center(
-                                child: isCompleted
-                                    ? Icon(Icons.check,
-                                        color: Colors.white, size: 20)
-                                    : Text(
-                                        "${e.number! + 1}",
-                                        style: TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                          color: isCurrent
-                                              ? Colors.black
-                                              : Colors.grey.shade400,
+                // Progress bar
+                if (steps.length > 1)
+                  Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 12, horizontal: 5),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: steps.map((e) {
+                          final isCompleted = e.number! < currentStep;
+                          final isCurrent = e.number == currentStep;
+                          return Column(
+                            children: [
+                              AnimatedContainer(
+                                duration: const Duration(milliseconds: 300),
+                                width: 40,
+                                height: 40,
+                                decoration: BoxDecoration(
+                                  color: isCompleted
+                                      ? Colors.green
+                                      : (isCurrent
+                                          ? Colors.grey.shade200
+                                          : Colors.grey.shade800),
+                                  shape: BoxShape.circle,
+                                  boxShadow: [
+                                    if (!isCompleted)
+                                      BoxShadow(
+                                        color: Colors.black26,
+                                        blurRadius: 4,
+                                      )
+                                  ],
+                                ),
+                                child: Center(
+                                  child: isCompleted
+                                      ? Icon(Icons.check,
+                                          color: Colors.white, size: 20)
+                                      : Text(
+                                          "${e.number! + 1}",
+                                          style: TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            color: isCurrent
+                                                ? Colors.black
+                                                : Colors.grey.shade400,
+                                          ),
                                         ),
-                                      ),
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            // Step Label
-                            Column(children: [
-                              Text(
-                                e.title!,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.bold,
-                                  color: isCurrent
-                                      ? Colors.grey.shade200
-                                      : Colors.grey.shade400,
                                 ),
                               ),
-                            ])
-                          ],
-                        );
-                      }).toList(),
-                    )),
-              if (steps.length > 1)
-                Padding(
-                    padding: EdgeInsets.symmetric(vertical: 12),
-                    child: LinearProgressIndicator(
-                      value: (currentStep + 1) / totalSteps,
-                      backgroundColor: ColorConsts.kCardsColor,
-                      valueColor: const AlwaysStoppedAnimation<Color>(
-                          ColorConsts.kHighlightColor),
-                      minHeight: 6,
-                      borderRadius: BorderRadius.circular(6),
-                    )),
+                              const SizedBox(height: 8),
+                              // Step Label
+                              Column(children: [
+                                Text(
+                                  e.title!,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.bold,
+                                    color: isCurrent
+                                        ? Colors.grey.shade200
+                                        : Colors.grey.shade400,
+                                  ),
+                                ),
+                              ])
+                            ],
+                          );
+                        }).toList(),
+                      )),
+                if (steps.length > 1)
+                  Padding(
+                      padding: EdgeInsets.symmetric(vertical: 12),
+                      child: LinearProgressIndicator(
+                        value: (currentStep + 1) / totalSteps,
+                        backgroundColor: ColorConsts.kCardsColor,
+                        valueColor: const AlwaysStoppedAnimation<Color>(
+                            ColorConsts.kHighlightColor),
+                        minHeight: 6,
+                        borderRadius: BorderRadius.circular(6),
+                      )),
 
-              //   // Step content
-              if (steps.length > 1)
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Text("Step ${currentStep + 1} of ${steps.length}"),
-                  ],
-                ),
-              const SizedBox(height: 12),
-              SingleChildScrollView(child: _buildStepCard(totalSteps, steps))
-            ],
+                //   // Step content
+                if (steps.length > 1)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Text("Step ${currentStep + 1} of ${steps.length}"),
+                    ],
+                  ),
+                const SizedBox(height: 12),
+                SingleChildScrollView(child: _buildStepCard(totalSteps, steps))
+              ],
+            ),
           ),
         ),
       ),
@@ -323,6 +334,9 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
   }
 
   Widget _buildStepCard(int totalSteps, List<StepModel> steps) {
+    if (steps.isEmpty || currentStep < 0 || currentStep >= steps.length) {
+      return const Text("No step available");
+    }
     return Container(
         margin: const EdgeInsets.symmetric(vertical: 20, horizontal: 15),
         padding: const EdgeInsets.all(16),
@@ -340,7 +354,7 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
           children: [
             // Step title and subtitle
             Text(
-              steps[currentStep].h1!,
+              steps[currentStep].h1 ?? "",
               style: const TextStyle(
                 color: ColorConsts.kHeadingsAndLogosColor,
                 fontWeight: FontWeight.w700,
@@ -499,7 +513,7 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
     int _activePage = 0;
 
     return SizedBox(
-        height: MediaQuery.of(context).size.height * 0.4,
+        height: MediaQuery.of(context).size.height * 0.47,
         child: PageView.builder(
           controller: PageController(viewportFraction: 0.8),
           itemCount: travelPackages.length,
@@ -618,7 +632,9 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
                             minimumSize: Size(0, 48),
                             textStyle: TextStyle(fontWeight: FontWeight.bold),
                           ),
-                          onPressed: () {},
+                          onPressed: () {
+                            _createQuote(pkg["id"]);
+                          },
                           child: Text("Book Now"),
                         ),
                       )
@@ -639,16 +655,8 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
       return const SizedBox.shrink();
     }
     if (isLoggedIn) {
-      switch (currentStep) {
-        case 0:
-          return _buildPhoneInput(totalSteps);
-        case 1:
-          return _buildEmailInput(totalSteps);
-        case 2:
-          return _buildStep3(totalSteps);
-        default:
-          return const SizedBox.shrink();
-      }
+      // Only show the package step for logged-in users
+      return _buildStep3(totalSteps);
     } else {
       switch (currentStep) {
         case 0:
@@ -657,7 +665,6 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
           return _buildEmailInput(totalSteps);
         case 2:
           return _buildStep3(totalSteps);
-
         default:
           return const SizedBox.shrink();
       }
@@ -667,6 +674,7 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
 
 final List<Map<String, dynamic>> travelPackages = [
   {
+    "id": 1,
     "name": "Snapshot",
     "price": "500 QAR",
     "description": "A clean, elegant photo session at a single destination.",
@@ -680,6 +688,7 @@ final List<Map<String, dynamic>> travelPackages = [
     "idealFor": "Perfect for quick, memorable travel documentation."
   },
   {
+    "id": 2,
     "name": "Storyline",
     "price": "1,000 QAR",
     "description": "A hybrid package: photo-first, with video to add magic.",
@@ -694,6 +703,7 @@ final List<Map<String, dynamic>> travelPackages = [
     "idealFor": "Great for creators, couples, and milestone trips."
   },
   {
+    "id": 3,
     "name": "Odyssey",
     "price": "1,800 QAR",
     "description": "A full-blown travel film shot across iconic spots.",
