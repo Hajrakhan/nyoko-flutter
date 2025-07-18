@@ -199,8 +199,8 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                       borderRadius: BorderRadius.circular(16),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: Colors.black
-                                              .withValues(alpha: 0.25),
+                                          // color: Colors.black
+                                          //     .withValues(alpha: 0.25),
                                           blurRadius: 24,
                                           spreadRadius: 2,
                                           offset: const Offset(0, 8),
@@ -223,8 +223,8 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                       onTap: _dismissLocationCard,
                                       child: Container(
                                         decoration: BoxDecoration(
-                                          color: ColorConsts.kBackgroundColor
-                                              .withValues(alpha: 0.8),
+                                          // color: ColorConsts.kBackgroundColor
+                                          //     .withValues(alpha: 0.8),
                                           shape: BoxShape.circle,
                                         ),
                                         padding: const EdgeInsets.all(4),
