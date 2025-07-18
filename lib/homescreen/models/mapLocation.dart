@@ -10,6 +10,7 @@ class ExploreLocation {
   final double longitude;
   final bool isFeatured;
   final List<FileModel> images;
+  final bool liked;
 
   ExploreLocation({
     required this.id,
@@ -21,6 +22,7 @@ class ExploreLocation {
     required this.longitude,
     required this.isFeatured,
     required this.images,
+    this.liked = false,
   });
 
   factory ExploreLocation.fromJson(Map<String, dynamic> json) =>
@@ -37,6 +39,7 @@ class ExploreLocation {
                 ?.map((e) => FileModel.fromMap(e as Map<String, dynamic>))
                 .toList() ??
             [],
+        liked: json['liked'] ?? false,
       );
 
   Map<String, dynamic> toJson() => {
@@ -49,5 +52,6 @@ class ExploreLocation {
         'longitude': longitude,
         'is_featured': isFeatured,
         'images': images.map((e) => e.toMap()).toList(),
+        'liked': liked,
       };
 }

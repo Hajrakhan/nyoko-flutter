@@ -126,7 +126,8 @@ class SearchData {
   /// Get all locations
   Future<List<ExploreLocation>> getAllLocations() async {
     try {
-      final response = await ApiWrapper.get('/files/map-locations/');
+      final response =
+          await ApiWrapper.get('/files/map-locations/', isauthenticated: true);
       if (response.statusCode == 200) {
         final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));
         return data.map((e) => ExploreLocation.fromJson(e)).toList();
@@ -137,6 +138,25 @@ class SearchData {
     } catch (e) {
       debugPrint('Error fetching all locations: $e');
       return [];
+    }
+  }
+
+  /// Like a location by map_location_id
+  Future<bool> likeLocation(String mapLocationId) async {
+    try {
+      final response = await ApiWrapper.post(
+        '/files/map-locations/like',
+        body: {'map_location_id': mapLocationId},
+      );
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        return true;
+      } else {
+        debugPrint('Failed to like location: \\${response.statusCode}');
+        return false;
+      }
+    } catch (e) {
+      debugPrint('Error liking location: \\${e.toString()}');
+      return false;
     }
   }
 }

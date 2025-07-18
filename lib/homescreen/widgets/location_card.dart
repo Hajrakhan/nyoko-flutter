@@ -5,17 +5,20 @@ import 'dart:ui';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:nyoko/backend/search.dart';
 
 class LocationCard extends StatefulWidget {
   final ExploreLocation location;
   final VoidCallback onTap;
   final bool animateOnBuild;
+  final void Function(bool liked)? onLikeChanged;
 
   const LocationCard({
     Key? key,
     required this.location,
     required this.onTap,
     this.animateOnBuild = true,
+    this.onLikeChanged,
   }) : super(key: key);
 
   @override
@@ -25,12 +28,15 @@ class LocationCard extends StatefulWidget {
 class _LocationCardState extends State<LocationCard> {
   int _currentIndex = 0;
   late final PageController _pageController;
-  bool isFavorite = false;
+  late bool isFavorite;
+  bool _likeLoading = false;
+  final SearchData _searchData = SearchData();
 
   @override
   void initState() {
     super.initState();
     _pageController = PageController();
+    isFavorite = widget.location.liked;
   }
 
   @override
@@ -194,13 +200,31 @@ class _LocationCardState extends State<LocationCard> {
                       // Favorite button
                       Positioned(
                         top: 12,
-                        right: 12,
+                        left: 12, // changed from right: 12 to left: 12
                         child: GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              isFavorite = !isFavorite;
-                            });
-                          },
+                          onTap: _likeLoading
+                              ? null
+                              : () async {
+                                  setState(() {
+                                    isFavorite = !isFavorite;
+                                    _likeLoading = true;
+                                  });
+                                  // Optimistic update, call backend
+                                  final backendResult =
+                                      await _likeOrUnlikeLocation(isFavorite);
+                                  if (!backendResult) {
+                                    // Revert if failed
+                                    setState(() {
+                                      isFavorite = !isFavorite;
+                                    });
+                                  }
+                                  setState(() {
+                                    _likeLoading = false;
+                                  });
+                                  if (widget.onLikeChanged != null) {
+                                    widget.onLikeChanged!(isFavorite);
+                                  }
+                                },
                           child: Container(
                             decoration: BoxDecoration(
                               color: Colors.black.withOpacity(0.18),
@@ -263,6 +287,14 @@ class _LocationCardState extends State<LocationCard> {
       },
       child: card,
     );
+  }
+
+  Future<bool> _likeOrUnlikeLocation(bool like) async {
+    try {
+      return await _searchData.likeLocation(widget.location.id);
+    } catch (_) {
+      return false;
+    }
   }
 }
 
