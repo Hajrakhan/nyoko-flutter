@@ -10,7 +10,7 @@
 
 ## Installation
 
-- Clone the repo
+- Clone the repo s
 - Run `flutter pub get` in terminal
 - Run `flutter run` to run the app
 
