@@ -143,6 +143,10 @@ class TermsAndConditionsScreenWidget extends StatelessWidget {
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
+                            TextSpan(text: "LEGAL ENTITY\n\n"),
+                            TextSpan(
+                                text:
+                                    "QPC is operated by Nyoko. Any references to 'we', 'our', or 'us' in this document refer to Nyoko, the legal entity responsible for the operation of QPC. All legal agreements, including user data handling and service usage, are entered into with Nyoko.\n\n"),
                             TextSpan(text: "AGREEMENT TO OUR LEGAL TERMS\n\n"),
                             TextSpan(
                               text: "Nyoko Inc (",
@@ -184,7 +188,7 @@ class TermsAndConditionsScreenWidget extends StatelessWidget {
                         height: 20,
                       ),
                       Text(
-                          'Our practices regarding the collection and utilization of personal data is provided in Nyoko’s privacy policy that can be found at  https://nyoko.com/privacy-policy.',
+                          'Our practices regarding the collection and utilization of personal data is provided in Nyoko’s privacy policy that can be found at  https://qpcdoha.com/privacy-policy.',
                           style: WebStyles.h8(
                               ColorConsts.kHeadingsAndLogosColor,
                               letterspacing: 0.4)),
@@ -789,7 +793,7 @@ class TermsAndConditionsScreenWidget extends StatelessWidget {
                   WebStyles.h6Bold(color: ColorConsts.kHeadingsAndLogosColor)),
           const SizedBox(height: 10),
           Text(
-              'We care about data privacy and security. Please review our Privacy Policy: https://nyoko.com/privacy-policy. By using the Services, you agree to be bound by our Privacy Policy, which is incorporated into these Legal Terms. Please be advised the Services are hosted in Qatar. If you access the Services from any other region of the world with laws or other requirements governing personal data collection, use, or disclosure that differ from applicable laws in Qatar, then through your continued use of the Services, you are transferring your data to Qatar, and you expressly consent to have your data transferred to and processed in Qatar.',
+              'We care about data privacy and security. Please review our Privacy Policy: https://qpcdoha.com/privacy-policy. By using the Services, you agree to be bound by our Privacy Policy, which is incorporated into these Legal Terms. Please be advised the Services are hosted in Qatar. If you access the Services from any other region of the world with laws or other requirements governing personal data collection, use, or disclosure that differ from applicable laws in Qatar, then through your continued use of the Services, you are transferring your data to Qatar, and you expressly consent to have your data transferred to and processed in Qatar.',
               style: WebStyles.h8(ColorConsts.kHeadingsAndLogosColor)),
           const SizedBox(height: 20),
         ]));

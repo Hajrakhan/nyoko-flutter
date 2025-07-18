@@ -7,6 +7,7 @@ import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:nyoko/splash/auth_controller.dart';
+import 'package:nyoko/homescreen/models/mapLocation.dart';
 
 import 'package:nyoko/Utils/functions/web-functions.dart'
     if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
@@ -85,6 +86,77 @@ class SearchData {
       }
     } catch (e) {
       rethrow;
+    }
+  }
+
+  /// Get a single location by slug
+  Future<ExploreLocation?> getLocationBySlug(String slug) async {
+    try {
+      final response = await ApiWrapper.get('/files/map-locations/$slug/');
+      if (response.statusCode == 200) {
+        final data = json.decode(utf8.decode(response.bodyBytes));
+        return ExploreLocation.fromJson(data);
+      } else {
+        debugPrint('Failed to fetch location by slug: ${response.statusCode}');
+        return null;
+      }
+    } catch (e) {
+      debugPrint('Error fetching location by slug: $e');
+      return null;
+    }
+  }
+
+  /// Get nearby locations by id
+  Future<List<ExploreLocation>> getNearbyLocations(String id) async {
+    try {
+      final response = await ApiWrapper.get('/files/map-locations/$id/nearby/');
+      if (response.statusCode == 200) {
+        final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));
+        return data.map((e) => ExploreLocation.fromJson(e)).toList();
+      } else {
+        debugPrint('Failed to fetch nearby locations: ${response.statusCode}');
+        return [];
+      }
+    } catch (e) {
+      debugPrint('Error fetching nearby locations: $e');
+      return [];
+    }
+  }
+
+  /// Get all locations
+  Future<List<ExploreLocation>> getAllLocations() async {
+    try {
+      final response =
+          await ApiWrapper.get('/files/map-locations/', isauthenticated: true);
+      if (response.statusCode == 200) {
+        final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));
+        return data.map((e) => ExploreLocation.fromJson(e)).toList();
+      } else {
+        debugPrint('Failed to fetch all locations: ${response.statusCode}');
+        return [];
+      }
+    } catch (e) {
+      debugPrint('Error fetching all locations: $e');
+      return [];
+    }
+  }
+
+  /// Like a location by map_location_id
+  Future<bool> likeLocation(String mapLocationId) async {
+    try {
+      final response = await ApiWrapper.post(
+        '/files/map-locations/like',
+        body: {'map_location_id': mapLocationId},
+      );
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        return true;
+      } else {
+        debugPrint('Failed to like location: \\${response.statusCode}');
+        return false;
+      }
+    } catch (e) {
+      debugPrint('Error liking location: \\${e.toString()}');
+      return false;
     }
   }
 }

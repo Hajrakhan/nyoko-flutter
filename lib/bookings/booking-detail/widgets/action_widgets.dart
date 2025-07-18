@@ -87,7 +87,7 @@ class ActionButtons {
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
         Text(
-          'You can either attach an external link or upload photos directly through Nyoko.',
+          "You can add a link from Google Drive or another source.",
           style: AppStyles.smallBody(ColorConsts.kBodyTextColor),
         ),
         const SizedBox(

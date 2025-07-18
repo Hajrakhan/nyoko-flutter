@@ -2,7 +2,7 @@ name: nyoko
 description: A new Flutter project.
 publish_to: "none"
 
-version: 1.5.0+1
+version: 1.8.0+2
 
 environment:
   sdk: ">=2.18.4 <3.0.0"
@@ -84,7 +84,6 @@ dependencies:
   url_strategy: ^0.3.0
   share_plus: ^10.1.4
 
-
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -95,6 +94,7 @@ flutter:
 
   assets:
     - assets/
+
     - assets/icons/
     - assets/charts/
     - assets/onboard/

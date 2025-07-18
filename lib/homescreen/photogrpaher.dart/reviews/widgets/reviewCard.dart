@@ -47,7 +47,7 @@ Widget reviewCard(Review review, bool asPhotographer) {
                                 ? '${review.userId!.firstName}'.capitalize!
                                 : '${review.photographerId!.firstName}'
                                     .capitalize!
-                            : "Nyoko",
+                            : "QPC",
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(

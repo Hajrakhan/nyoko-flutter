@@ -15,6 +15,7 @@ import 'package:nyoko/dashboard/screens/calender/calander.dart';
 import 'package:nyoko/dashboard/screens/checklist/checklist.dart';
 import 'package:nyoko/dashboard/screens/rank/leaderboard.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
+import 'package:nyoko/packages/screens/book-now.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/packages/screens/package-detail/view-package.dart';
 import 'package:nyoko/packages/screens/packages-screen.dart';
@@ -34,6 +35,7 @@ import 'package:nyoko/settings/screens/feedback.dart';
 import 'package:nyoko/settings/screens/invite.dart';
 import 'package:nyoko/settings/screens/privacypolicy.dart';
 import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
+import 'package:nyoko/location/screen/location.dart';
 
 import '../../auth/screens/signup_screen.dart';
 
@@ -208,6 +210,14 @@ class AppRouteList {
       path: AppRoutes.leaderBoardScreen,
       parentNavigatorKey: _shellNavigatorKey,
       builder: (_, __) => LeaderBoardScreen());
+  locationDetailScreen(_shellNavigatorKey) => GoRoute(
+        path: AppRoutes.locationDetailScreen,
+        parentNavigatorKey: _shellNavigatorKey,
+        builder: (context, state) {
+          final slug = state.pathParameters['slug']!;
+          return LocationDetailScreen(slug: slug);
+        },
+      );
 
   accountScreen(_shellNavigatorKey, String path) => GoRoute(
           parentNavigatorKey: _shellNavigatorKey,
@@ -240,18 +250,25 @@ class AppRouteList {
           );
         },
       );
-  likedPhotos(_shellNavigatorKey) => GoRoute(
+
+  bookNow(_shellNavigatorKey) => GoRoute(
         parentNavigatorKey: _shellNavigatorKey,
-        path: '/${AppRoutes.likedPhotos}',
+        path: '/${AppRoutes.bookNow}',
         redirect: (context, state) {
-          if (kIsWeb && state.fullPath == '/${AppRoutes.likedPhotos}') {
-            js.WebFunctions().openUrl('/${AppRoutes.likedPhotos}');
+          if (kIsWeb && state.fullPath == '/${AppRoutes.bookNow}') {
+            js.WebFunctions().openUrl('/${AppRoutes.bookNow}');
           } else {
             return redirectToLogin(state);
           }
         },
-        builder: (_, __) {
-          return LikedPhotos();
+        builder: (_, state) {
+          int? locationId;
+          if (state.extra != null &&
+              state.extra is Map &&
+              (state.extra as Map).containsKey('locationId')) {
+            locationId = (state.extra as Map)['locationId'] as int?;
+          }
+          return BooknowScreen(locationId: locationId);
         },
       );
 
@@ -287,6 +304,21 @@ class AppRouteList {
       parentNavigatorKey: _shellNavigatorKey,
       redirect: (context, state) => redirect(context),
       builder: (_, __) => InviteScreen());
+
+  likedPhotos(_shellNavigatorKey, String path) => GoRoute(
+        parentNavigatorKey: _shellNavigatorKey,
+        path: path,
+        redirect: (context, state) {
+          if (kIsWeb && state.fullPath == '/${AppRoutes.likedPhotos}') {
+            js.WebFunctions().openUrl('/${AppRoutes.likedPhotos}');
+          } else {
+            return redirectToLogin(state);
+          }
+        },
+        builder: (_, __) {
+          return LikedPhotos();
+        },
+      );
 
   privacyPolicyScreen(_shellNavigatorKey, String path) => GoRoute(
       path: path,

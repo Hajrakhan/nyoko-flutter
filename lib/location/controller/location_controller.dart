@@ -1,0 +1,35 @@
+import 'package:get/get.dart';
+import '../../homescreen/models/mapLocation.dart';
+import '../../backend/search.dart';
+
+class LocationController extends GetxController {
+  Rx<ExploreLocation?> location = Rx<ExploreLocation?>(null);
+  RxBool isLoading = false.obs;
+  RxList<ExploreLocation> nearbyLocations = <ExploreLocation>[].obs;
+  RxBool isNearbyLoading = false.obs;
+
+  Future<void> fetchLocationBySlug(String slug) async {
+    isLoading.value = true;
+    try {
+      final result = await SearchData().getLocationBySlug(slug);
+      location.value = result;
+      if (result != null) {
+        fetchNearbyLocations(result.id);
+      } else {
+        nearbyLocations.clear();
+      }
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  Future<void> fetchNearbyLocations(String id) async {
+    isNearbyLoading.value = true;
+    try {
+      final result = await SearchData().getNearbyLocations(id);
+      nearbyLocations.assignAll(result);
+    } finally {
+      isNearbyLoading.value = false;
+    }
+  }
+}

@@ -84,7 +84,7 @@ class _HomeScreenAppNewState extends State<HomeScreenAppNew> {
                 const SizedBox(height: 6),
                 // Subheading
                 const Text(
-                  "Capture your vision, story, and memories with Nyoko's handpicked creatives.",
+                  "Capture your vision, story, and memories with QPC's handpicked creatives.",
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: ColorConsts.kBodyTextColor,

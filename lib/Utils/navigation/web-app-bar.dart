@@ -34,6 +34,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
             Padding(
               padding: EdgeInsets.only(
                 bottom: 5,
+                top: 5,
                 left: AlignmentConstants.getHorizontalPaddingWeb(context),
                 right: AlignmentConstants.getHorizontalPaddingWeb(context),
               ),
@@ -60,8 +61,14 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                             GoRouter.of(context).go('/${AppRoutes.homeScreen}');
                           }
                         },
-                        child: Text(AppString.appName,
-                            style: WebStyles.h4BoldInter())),
+                        child: SizedBox(
+                          height: 90,
+                          width: 120,
+                          child: Image.asset(
+                            AppIcons.appLogo,
+                            fit: BoxFit.contain,
+                          ),
+                        )),
                     const SizedBox(
                       width: 20,
                     ),
@@ -87,8 +94,8 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                         0
                                 ? true
                                 : false),
-                        actionButton('Saved', () {
-                          GoRouter.of(context).go('/${AppRoutes.likedPhotos}');
+                        actionButton('Book', () {
+                          GoRouter.of(context).go('/${AppRoutes.bookNow}');
                         }, 3, anyNew: false),
                         Theme(
                           data: Theme.of(context).copyWith(
@@ -141,16 +148,22 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                             .go('/${AppRoutes.accountScreen}');
                                       }),
                                   const PopupMenuDivider(),
-                                  if (AuthController().isVerifiedPhotographer)
-                                    popupMenuItem(
-                                        text: 'Packages',
-                                        iconPath: AppIcons.packagesIcon,
-                                        onPressed: () {
-                                          GoRouter.of(context).go(
-                                              '/${AppRoutes.packagesScreen}');
-                                        }),
-                                  if (AuthController().isVerifiedPhotographer)
-                                    const PopupMenuDivider(),
+                                  AuthController().isVerifiedPhotographer
+                                      ? popupMenuItem(
+                                          text: 'Packages',
+                                          iconPath: AppIcons.packagesIcon,
+                                          onPressed: () {
+                                            GoRouter.of(context).go(
+                                                '/${AppRoutes.packagesScreen}');
+                                          })
+                                      : popupMenuItem(
+                                          text: "Saved",
+                                          icon: Icons.favorite_border_outlined,
+                                          onPressed: () {
+                                            GoRouter.of(context).go(
+                                                '/${AppRoutes.likedPhotos}');
+                                          }),
+                                  const PopupMenuDivider(),
                                   popupMenuItem(
                                       text: 'Feedback',
                                       iconPath: AppIcons.feedbackIcon,
@@ -234,8 +247,8 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                           },
                           2,
                         ),
-                        actionButton('Saved', () {
-                          GoRouter.of(context).go('/${AppRoutes.likedPhotos}');
+                        actionButton('Book', () {
+                          GoRouter.of(context).go('/${AppRoutes.bookNow}');
                         }, 3, anyNew: false),
                         loginSignup(context)
                       ],

@@ -119,16 +119,24 @@ class SettingScreen extends StatelessWidget {
                 },
               ),
               divider(),
-              if (AuthController().isVerifiedPhotographer)
-                settingTile(
-                  title: 'Packages',
-                  iconPath: AppIcons.calenderIcon,
-                  onTap: () {
-                    GoRouter.of(context).go(
-                        '/${AppRoutes.settinScreen}/${AppRoutes.packagesScreen}');
-                  },
-                ),
-              if (AuthController().isVerifiedPhotographer) divider(),
+              AuthController().isVerifiedPhotographer
+                  ? settingTile(
+                      title: 'Packages',
+                      iconPath: AppIcons.calenderIcon,
+                      onTap: () {
+                        GoRouter.of(context).go(
+                            '/${AppRoutes.settinScreen}/${AppRoutes.packagesScreen}');
+                      },
+                    )
+                  : settingTile(
+                      title: 'Saved',
+                      icon: Icons.favorite_border_outlined,
+                      onTap: () {
+                        GoRouter.of(context).go(
+                            '/${AppRoutes.settinScreen}/${AppRoutes.likedPhotos}');
+                      },
+                    ),
+              divider(),
               settingTile(
                 title: 'Account',
                 iconPath: AppIcons.settingsIcon,

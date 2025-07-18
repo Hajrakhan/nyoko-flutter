@@ -109,7 +109,7 @@ class _MyAppState extends State<MyApp> {
                   rootNavigatorKey.currentContext!, false);
             }
           } else if (isAppLink(uri)) {
-            String url = uri.replaceFirst('https://nyoko.com', "");
+            String url = uri.replaceFirst('https://qpcdoha.com', "");
 
             GoRouter.of(
               rootNavigatorKey.currentContext!,
@@ -198,7 +198,7 @@ class _MyAppState extends State<MyApp> {
             }
           } else {
             String url =
-                message.data['uri'].replaceFirst('https://nyoko.com', "");
+                message.data['uri'].replaceFirst('https://qpcdoha.com', "");
             GoRouter.of(rootNavigatorKey.currentContext!)
                 .push('/${AppRoutes.notificationScreen}$url');
           }

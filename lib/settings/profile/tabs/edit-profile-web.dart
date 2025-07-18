@@ -507,7 +507,7 @@ Future<bool?> checkForPermissions(context) async {
         context: context,
         builder: (BuildContext context) => CupertinoAlertDialog(
           content: const Text(
-            "Nyoko doesn't have access to your photos or videos. To enable access, tap Settings and turn on Photos.",
+            "QPC doesn't have access to your photos or videos. To enable access, tap Settings and turn on Photos.",
             style: TextStyle(
                 fontSize: 14,
                 fontFamily: kFontFamily,

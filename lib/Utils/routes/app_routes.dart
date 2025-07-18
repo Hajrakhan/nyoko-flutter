@@ -8,12 +8,10 @@ import 'package:nyoko/Utils/routes/app_routes_list.dart';
 import 'package:nyoko/Utils/navigation/bottombarnew.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings_screen-app.dart';
-import 'package:nyoko/dashboard/screens/calender/calander.dart';
 import 'package:nyoko/dashboard/screens/dashboard/dashboard.dart';
 import 'package:nyoko/homescreen/screens/home_screen.dart';
 import 'package:nyoko/notifications/screens/notifications/notifications.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/settings/screens/account/account-screen.dart';
 import 'package:nyoko/settings/screens/settings-screen.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/splash/splash_screen.dart';
@@ -85,6 +83,7 @@ GoRouter appRoutes = GoRouter(
             AppRouteList().quoteScreen(
               _shellNavigatorKey,
             ),
+            AppRouteList().locationDetailScreen(_shellNavigatorKey),
           ],
         ),
         GoRoute(
@@ -112,7 +111,7 @@ GoRouter appRoutes = GoRouter(
               AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
               AppRouteList().checklistScreen(_shellNavigatorKey),
             ]),
-        AppRouteList().likedPhotos(_shellNavigatorKey),
+        AppRouteList().bookNow(_shellNavigatorKey),
         GoRoute(
           path: '/${AppRoutes.photoshootsScreen}',
           redirect: (context, state) => redirectToLogin(state),
@@ -136,6 +135,8 @@ GoRouter appRoutes = GoRouter(
               return NoTransitionPage(child: SettingScreen());
             },
             routes: [
+              AppRouteList()
+                  .likedPhotos(_shellNavigatorKey, AppRoutes.likedPhotos),
               AppRouteList().profileScreen(
                   _shellNavigatorKey, '${AppRoutes.profileScreen}/:index'),
               AppRouteList()
@@ -171,6 +172,8 @@ GoRouter appRoutes = GoRouter(
             .packagesScreen(_shellNavigatorKey, '/${AppRoutes.packagesScreen}'),
         AppRouteList()
             .feedbackScreen(_shellNavigatorKey, '/${AppRoutes.feedbackScreen}'),
+        AppRouteList()
+            .likedPhotos(_shellNavigatorKey, '/${AppRoutes.likedPhotos}'),
         AppRouteList()
             .calenderScreen(_shellNavigatorKey, '/${AppRoutes.calenderScreen}'),
         AppRouteList()
@@ -241,7 +244,7 @@ String? redirect(BuildContext context) {
 setMetaTags() {
   MetaSEO meta = MetaSEO();
   // Add meta SEO data for the web app
-  meta.ogTitle(ogTitle: 'Nyoko - Book Photographers in Qatar');
+  meta.ogTitle(ogTitle: 'QPC - Book Photographers in Qatar');
   meta.description(
       description:
           'Find and book professional photographers in Qatar for weddings, events, portraits, and more. Instant booking, reliable service, and top-rated photographers near you.');

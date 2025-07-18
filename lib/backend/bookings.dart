@@ -607,7 +607,7 @@ class Bookings {
       final response = await ApiWrapper.post('/booking/create-quote/',
           body: quote.toJson(), isauthenticated: isAuthenticated);
       bool newUser =
-          json.decode(utf8.decode(response.bodyBytes))['new_user'] as bool;
+          (json.decode(utf8.decode(response.bodyBytes))['new_user'] as bool);
       Map<String, dynamic> responseBody = {
         'status': response.statusCode,
         'new_user': newUser,
