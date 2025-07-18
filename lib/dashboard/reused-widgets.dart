@@ -65,7 +65,7 @@ class DashboardReusedWidgets {
                 child: cardContainer(
                   isWeb: isWeb,
                   title: 'Packages',
-                  svgIcon: 'assets/icons/dashboard_rank.svg',
+                  svgIcon: 'assets/icons/dashboard-package.svg',
                   text: dashboardCOntroller.dashbaordData.value?.packages!
                       .toString(),
                   onTap: () async {

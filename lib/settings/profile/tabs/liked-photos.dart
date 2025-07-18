@@ -214,15 +214,6 @@ class _LikedPhotosState extends State<LikedPhotos> {
                   },
                 ),
                 const SizedBox(height: 32),
-                Padding(
-                  padding: const EdgeInsets.only(left: 4),
-                  child: Text(
-                    "What you might like",
-                    style: AppStyles.bodyBold(
-                        color: ColorConsts.kHeadingsAndLogosColor),
-                  ),
-                ),
-                const SizedBox(height: 16),
               ],
             ),
           ),
