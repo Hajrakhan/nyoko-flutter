@@ -64,14 +64,13 @@ class DashboardReusedWidgets {
                 flex: isWeb ? 15 : 20,
                 child: cardContainer(
                   isWeb: isWeb,
-                  title: 'Rank',
+                  title: 'Packages',
                   svgIcon: 'assets/icons/dashboard_rank.svg',
-                  text: dashboardCOntroller.dashbaordData.value?.ranking != null
-                      ? '${dashboardCOntroller.dashbaordData.value?.ranking}'
-                      : '0',
+                  text: dashboardCOntroller.dashbaordData.value?.packages!
+                      .toString(),
                   onTap: () async {
                     GoRouter.of(context).go(
-                        '/${AppRoutes.dashbaordScreen}/${AppRoutes.leaderBoardScreen}');
+                        '/${AppRoutes.dashbaordScreen}/${AppRoutes.packagesScreen}');
 
                     // Navigator.of(context, rootNavigator: true).push(
                     //     MaterialPageRoute(
