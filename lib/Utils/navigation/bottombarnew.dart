@@ -125,11 +125,17 @@ class LayoutScaffold1 extends StatelessWidget {
           children: [
             !AuthController().isVerifiedPhotographer && indexNo == 2
                 ? Container(
-                    decoration: BoxDecoration(
-                        shape: BoxShape.circle, color: ColorConsts.kCardsColor),
+                    decoration: const BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Color.fromRGBO(32, 31, 31, 1)),
                     padding:
                         const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
-                    child: Icon(Icons.add, size: 30, color: Colors.black))
+                    child: Icon(Icons.add,
+                        size: 30,
+                        color:
+                            bottombarController.selectedIndex.value == indexNo
+                                ? ColorConsts.kBodyTextColor
+                                : Colors.black))
                 : Container(
                     padding:
                         const EdgeInsets.symmetric(vertical: 5, horizontal: 6),
