@@ -172,6 +172,8 @@ class Auth {
       if (response.statusCode == 200) {
         storage.setItem(
             'id', json.decode(utf8.decode(response.bodyBytes))['id']);
+        storage.setItem(
+            'phone', json.decode(utf8.decode(response.bodyBytes))['phone']);
         storage.setItem('username',
             json.decode(utf8.decode(response.bodyBytes))['username']);
         storage.setItem(
