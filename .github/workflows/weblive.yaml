@@ -58,6 +58,18 @@ jobs:
           script: |
             sudo tee /etc/nginx/sites-available/nyoko <<EOF
             server {
+                listen 80;
+                server_name nyoko.com www.nyoko.com;
+                return 301 https://qpcdoha.com$request_uri;
+            }
+            server {
+                listen 443 ssl;
+                server_name nyoko.com www.nyoko.com;
+                ssl_certificate     /etc/letsencrypt/live/nyoko.com/fullchain.pem;
+                ssl_certificate_key /etc/letsencrypt/live/nyoko.com/privkey.pem;
+                return 301 https://qpcdoha.com$request_uri;
+            }
+            server {
                 listen 80 default_server;
 
                 server_name qpcdoha.com;
@@ -95,8 +107,8 @@ jobs:
                 # Next.js static files (_next/static)
                 location /_next/static {
                     proxy_pass http://localhost:3000/_next/static;
-                    proxy_cache_bypass \$http_upgrade;
-                    proxy_set_header Host \$host;
+                    proxy_cache_bypass $http_upgrade;
+                    proxy_set_header Host $host;
                     expires 365d;
                     access_log off;
                 }
@@ -104,8 +116,8 @@ jobs:
                 # Next.js static files (static)
                 location /static {
                     proxy_pass http://localhost:3000/static;
-                    proxy_cache_bypass \$http_upgrade;
-                    proxy_set_header Host \$host;
+                    proxy_cache_bypass $http_upgrade;
+                    proxy_set_header Host $host;
                     expires 365d;
                     access_log off;
                 }
@@ -118,21 +130,21 @@ jobs:
                     
                     proxy_pass http://localhost:3000;
                     proxy_http_version 1.1;
-                    proxy_set_header Upgrade \$http_upgrade;
+                    proxy_set_header Upgrade $http_upgrade;
                     proxy_set_header Connection 'upgrade';
-                    proxy_set_header Host \$host;
-                    proxy_set_header X-Real-IP \$remote_addr;
-                    proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
-                    proxy_set_header X-Forwarded-Proto \$scheme;
-                    proxy_set_header X-Forwarded-Host \$host;
-                    proxy_set_header X-Forwarded-Server \$host;
-                    proxy_cache_bypass \$http_upgrade;
+                    proxy_set_header Host $host;
+                    proxy_set_header X-Real-IP $remote_addr;
+                    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                    proxy_set_header X-Forwarded-Proto $scheme;
+                    proxy_set_header X-Forwarded-Host $host;
+                    proxy_set_header X-Forwarded-Server $host;
+                    proxy_cache_bypass $http_upgrade;
                 }
 
                 # Flutter fallback location
                 location @flutter {
                     root /var/www/nyoko;
-                    try_files \$uri \$uri/ /index.html =404;
+                    try_files $uri $uri/ /index.html =404;
                     index index.html;
                     
                     expires off;
@@ -149,13 +161,13 @@ jobs:
                 location ~ /.well-known/assetlinks.json {
                     root /var/www/nyoko;
                     default_type application/json;
-                    try_files \$uri \$uri/ /assetlinks.json;
+                    try_files $uri $uri/ /assetlinks.json;
                 }
                 
-                location ~ /\.well-known/apple-app-site-association {
+                location ~ /.well-known/apple-app-site-association {
                     root /var/www/nyoko;
                     default_type application/json;
-                    try_files \$uri \$uri/ /apple-app-site-association.json;
+                    try_files $uri $uri/ /apple-app-site-association.json;
                 }
             }
             EOF
