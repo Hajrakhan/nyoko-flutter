@@ -124,10 +124,11 @@ class SearchData {
   }
 
   /// Get all locations
-  Future<List<ExploreLocation>> getAllLocations() async {
+  Future<List<ExploreLocation>> getAllLocations(String search) async {
     try {
-      final response =
-          await ApiWrapper.get('/files/map-locations/', isauthenticated: true);
+      final response = await ApiWrapper.get(
+          '/files/map-locations/?search=$search',
+          isauthenticated: false);
       if (response.statusCode == 200) {
         final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));
         return data.map((e) => ExploreLocation.fromJson(e)).toList();

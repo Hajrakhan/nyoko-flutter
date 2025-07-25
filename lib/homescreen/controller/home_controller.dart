@@ -16,6 +16,8 @@ class HomeController extends GetxController {
 
   late TabController tabController;
   List<SearchedUserModel>? allSearchedUsers;
+  Rx<TextEditingController> searchController = TextEditingController().obs;
+
   Rx<BookmarkedUserModel> bookmarkedUsers = BookmarkedUserModel().obs;
   RxBool isLoading = false.obs;
   RxList<BookingCatagory> categories = <BookingCatagory>[].obs;
@@ -55,10 +57,10 @@ class HomeController extends GetxController {
     publicImagesLoading.value = false;
   }
 
-  Future<void> fetchMapLocations() async {
+  Future<void> fetchMapLocations(String search) async {
     mapLocationsLoading.value = true;
     try {
-      final locations = await SearchData().getAllLocations();
+      final locations = await SearchData().getAllLocations(search);
       mapLocations.assignAll(locations);
     } catch (e) {
       mapLocations.clear();
@@ -83,7 +85,7 @@ class HomeController extends GetxController {
       fetchPublicImages(reset: true);
     });
     fetchPublicImages(reset: true);
-    fetchMapLocations();
+    fetchMapLocations("");
     super.onInit();
   }
 
