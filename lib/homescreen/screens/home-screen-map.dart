@@ -427,31 +427,13 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
         debounceTime: 500, // default 600 ms,
         isLatLngRequired: true, // if you required coordinates from place detail
         getPlaceDetailWithLatLng: (Prediction prediction) async {
-          // createBookingController.mapController?.animateCamera(
-          //     CameraUpdate.newCameraPosition(CameraPosition(
-          //         target: LatLng(double.parse(prediction.lat!),
-          //             double.parse(prediction.lng!)),
-          //         zoom: 17)));
-
           FocusManager.instance.primaryFocus?.unfocus();
-
-          // setState(() {
-          // createBookingController.searchController.text =
-          //     prediction.description!;
-          // });
         }, // this callback is called when isLatLngRzequired is true
 
         //if user searched the location then it would take that location, if he drags it, it would detect location from the map.
         itemClick: (Prediction prediction) {
           controller.searchController.value.text = prediction.description!;
           controller.fetchMapLocations(prediction.description!);
-          // widget.isMapDragged = false;
-          // createBookingController.searchController.text =
-          //     prediction.description!;
-          // FocusManager.instance.primaryFocus?.unfocus();
-          // createBookingController.searchController.selection =
-          //     TextSelection.fromPosition(
-          //         TextPosition(offset: prediction.description!.length));
         },
         // if we want to make custom list item builder
         itemBuilder: (context, index, Prediction prediction) {
