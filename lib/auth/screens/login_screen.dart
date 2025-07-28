@@ -32,7 +32,7 @@ class LoginScreen extends StatelessWidget {
         extendBodyBehindAppBar: true,
         extendBody: true,
         body: LayoutBuilder(builder: (context, constraints) {
-          if (constraints.maxWidth > 600) {
+          if (constraints.maxWidth > 900) {
             // Use a wider layout for larger screens
             return web(context);
           } else {

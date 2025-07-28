@@ -172,7 +172,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                           padding: const EdgeInsets.only(
                             top: 20,
                           ),
-                          height: MediaQuery.of(context).size.height - 200,
+                          height: MediaQuery.of(context).size.height - 220,
                           width: MediaQuery.of(context).size.width,
                           child: GestureDetector(
                             onTap: _dismissLocationCard,

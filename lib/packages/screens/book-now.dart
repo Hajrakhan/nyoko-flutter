@@ -153,8 +153,7 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
       setState(() => _isLoading = false);
       debugPrint(response.toString());
       if (response['status'] == 201) {
-       
-          _showSuccessScreen();
+        _showSuccessScreen();
       } else {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -445,7 +444,7 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
 
   Widget _buildDateAndTimeInput(int totalSteps, List<StepModel> steps) {
     return Container(
-        height: 300,
+        height: 320,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Text(
             'When would you like the shoot?',
