@@ -19,7 +19,7 @@ class LeaderBoardScreen extends StatelessWidget {
         extendBodyBehindAppBar: true,
         extendBody: true,
         body: LayoutBuilder(builder: (context, constraints) {
-          if (constraints.maxWidth > 600) {
+          if (constraints.maxWidth > 900) {
             return LeaderboardScreenWeb();
           } else {
             return LeaderboardAppScreen();

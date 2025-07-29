@@ -120,31 +120,6 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
   Widget build(BuildContext context) {
     return Scaffold(
       extendBodyBehindAppBar: true,
-
-      // appBar: PreferredSize(
-      //   preferredSize: const Size.fromHeight(56),
-      //   child: Obx(() {
-      //     final locations = controller.mapLocations;
-      //     final String? eid =
-      //         locations.isNotEmpty ? locations.first.id.toString() : null;
-      //     if (eid != null) {
-      //       // ignore: avoid_print
-      //       print('First ExploreLocation eid: $eid');
-      //     }
-      //     return ExploreAppBar(
-      //       selectedSegment: _selectedSegment,
-      //       onSwitch: () {
-      //         setState(() {
-      //           _selectedSegment = _selectedSegment == 0 ? 1 : 0;
-      //           // Dismiss card when switching
-      //           _selectedLocation = null;
-      //         });
-      //       },
-      //       totalLocations: locations.length,
-      //       city: 'Doha',
-      //     );
-      //   }),
-      // ),
       body: Obx(() {
         if (controller.mapLocationsLoading.value) {
           return const Center(child: CircularProgressIndicator());
@@ -160,7 +135,8 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                     padding: const EdgeInsets.only(
                       top: 50,
                     ),
-                    child: Column(children: [
+                    child: SingleChildScrollView(
+                        child: Column(children: [
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 20),
                         height: 70,
@@ -172,7 +148,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                           padding: const EdgeInsets.only(
                             top: 20,
                           ),
-                          height: MediaQuery.of(context).size.height - 200,
+                          height: MediaQuery.of(context).size.height - 220,
                           width: MediaQuery.of(context).size.width,
                           child: GestureDetector(
                             onTap: _dismissLocationCard,
@@ -291,7 +267,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                           ),
                         ),
                       ])
-                    ])),
+                    ]))),
                 if (_selectedLocation != null)
                   Positioned(
                     left: 0,

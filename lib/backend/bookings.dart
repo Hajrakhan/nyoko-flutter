@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:http/http.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/functions/api.dart';
+import 'package:nyoko/Utils/functions/parse_error.dart';
 import 'package:nyoko/backend/dispute.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
@@ -606,6 +607,13 @@ class Bookings {
     try {
       final response = await ApiWrapper.post('/booking/create-quote/',
           body: quote.toJson(), isauthenticated: isAuthenticated);
+      if (response.statusCode == 400) {
+        var decodedJson = json.decode(response.body);
+        print(decodedJson);
+        if (decodedJson.containsKey("error")) {
+          throw Exception(decodedJson["error"]);
+        }
+      }
       bool newUser =
           (json.decode(utf8.decode(response.bodyBytes))['new_user'] as bool);
       Map<String, dynamic> responseBody = {
@@ -615,8 +623,9 @@ class Bookings {
 
       return responseBody;
     } catch (e) {
+      String error = parseError(e);
       debugPrint(e.toString());
-      throw Exception(e);
+      throw Exception(error);
     }
   }
 }

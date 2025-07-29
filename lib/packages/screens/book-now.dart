@@ -4,11 +4,13 @@ import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/parse_error.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/create-booking/widgets/select-location-screen.dart';
 import 'package:nyoko/bookings/create-booking/widgets/timerangepick.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/homescreen/widgets/package_slider_web.dart';
@@ -67,7 +69,7 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
   List<StepModel> stepsList = [
     StepModel(
       number: 0,
-      title: "Email Address",
+      title: "Email",
       description: "Enter your email address",
       h1: "What's your email address?",
       b1: "We'll use this to send you updates about your request",
@@ -76,7 +78,7 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
     ),
     StepModel(
       number: 1,
-      title: "Mobile Number ",
+      title: "Phone ",
       description: "Enter your contact number",
       h1: "What's your mobile number?",
       b1: "We'll use this to contact you about your photography session",
@@ -153,22 +155,19 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
       setState(() => _isLoading = false);
       debugPrint(response.toString());
       if (response['status'] == 201) {
-       
-          _showSuccessScreen();
+        _showSuccessScreen();
       } else {
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-                content: Text('Failed to send quote. Please try again.')),
-          );
+          showSnackBar(
+              'Failed to send quote. Please try again.', false, context);
         }
       }
     } catch (e) {
       setState(() => _isLoading = false);
+      String error = parseError(e);
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: ${e.toString()}')),
-        );
+        showSnackBar(error, false, context);
+        currentStep = 0;
       }
     }
   }
@@ -382,14 +381,16 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
           ],
         ),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             // Step title and subtitle
             Text(
               steps[currentStep].h1 ?? "",
+              textAlign: TextAlign.center,
               style: const TextStyle(
                 color: ColorConsts.kHeadingsAndLogosColor,
                 fontWeight: FontWeight.w700,
-                fontSize: 20,
+                fontSize: 16,
               ),
             ),
             const SizedBox(height: 4),
@@ -398,7 +399,7 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
               textAlign: TextAlign.center,
               style: const TextStyle(
                 color: ColorConsts.kBodyTextColor,
-                fontSize: 14,
+                fontSize: 12,
                 fontWeight: FontWeight.w400,
               ),
             ),
@@ -445,7 +446,7 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
 
   Widget _buildDateAndTimeInput(int totalSteps, List<StepModel> steps) {
     return Container(
-        height: 300,
+        height: 320,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Text(
             'When would you like the shoot?',

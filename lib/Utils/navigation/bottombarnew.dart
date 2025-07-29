@@ -82,7 +82,7 @@ class LayoutScaffold1 extends StatelessWidget {
         resizeToAvoidBottomInset: false,
         extendBodyBehindAppBar: true,
         extendBody: true,
-        bottomNavigationBar: size < 600
+        bottomNavigationBar: size < 900
             ? Obx(() {
                 isPhotographer = AuthController().isVerifiedPhotographer;
                 return BottomNavigationBar(
