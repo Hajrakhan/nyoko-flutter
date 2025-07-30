@@ -48,6 +48,7 @@ class AppRoutes {
   static const photoshootDetailHistoryScreen = 'photoshoot-detail-hisory';
 
   static const viewPhotosScreen = 'view-photo-screen';
+  static const viewDrivePhotos = 'view-drive-screen';
 
   static const uploadPhotosScreen = 'upload-screen';
 

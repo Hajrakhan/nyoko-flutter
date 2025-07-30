@@ -30,6 +30,7 @@ class BookingDetailController extends GetxController {
   final TextEditingController reviewController = TextEditingController();
   RxBool isError = false.obs;
   ScrollController yourScrollController = ScrollController();
+  Map<String, dynamic>? selectedFolder;
 
   RxString error = "".obs;
   Rx<ProposalModel> proposal = ProposalModel().obs;
@@ -60,6 +61,7 @@ class BookingDetailController extends GetxController {
     isError.value = false;
     error.value = "";
     ratingSelected.value = 0;
+    selectedFolder = null;
   }
 
   setSelectedBooking(BookingModel booking) {

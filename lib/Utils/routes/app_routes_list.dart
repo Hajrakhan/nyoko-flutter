@@ -10,6 +10,7 @@ import 'package:nyoko/auth/screens/reset_password_screen.dart';
 import 'package:nyoko/becomeaph/onboarding.dart';
 import 'package:nyoko/becomeaph/screens/becomePhotographer.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:nyoko/bookings/booking-detail/screens/drive-file=screen.dart';
 import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
 import 'package:nyoko/dashboard/screens/calender/calander.dart';
 import 'package:nyoko/dashboard/screens/checklist/checklist.dart';
@@ -140,7 +141,14 @@ class AppRouteList {
             AppRouteList()
                 .feedbackScreen(_shellNavigatorKey, AppRoutes.feedbackScreen),
             AppRouteList().photoshootHistoryDetailScreen(_shellNavigatorKey),
+            // AppRouteList().viewDrivePhotos(_shellNavigatorKey),
           ]);
+
+  //  viewDrivePhotos(_shellNavigatorKey) => GoRoute(
+  //   path: AppRoutes.bookingsHistory,
+  //   redirect: (context, state) => redirect(context),
+  //   builder: (_, __) => DriveFilesScreen(),
+  //   );
 
   photoshootHistoryDetailScreen(_shellNavigatorKey) => GoRoute(
         parentNavigatorKey: _shellNavigatorKey,
