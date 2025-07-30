@@ -6,8 +6,10 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:http/http.dart' as http;
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/bookings/booking-detail/screens/drive-file=screen.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'dart:convert';
 
 import 'package:url_launcher/url_launcher.dart';
@@ -119,7 +121,10 @@ class _AlbumCardState extends State<AlbumCard> {
 
     final data = jsonDecode(response.body);
     final List files = data['files'];
-
+    setState(() {
+      driveFiles = List<Map<String, dynamic>>.from(files);
+      imagesLoading = false;
+    });
     // Make each file public
     for (var file in files) {
       await http.post(
@@ -157,6 +162,20 @@ class _AlbumCardState extends State<AlbumCard> {
 
       // TODO: Call your backend to attach link with booking
       print("Attach $newFolderUrl to booking ${widget.bookingId}");
+      int status = await Bookings().attachALink(widget.bookingId, newFolderUrl);
+      if (status == 200) {
+        showSnackBar(
+          "Photos copied to your drive",
+          true,
+          context,
+        );
+      } else {
+        showSnackBar(
+          "Failed to copy photos to your drive, Try again later",
+          false,
+          context,
+        );
+      }
 
       setState(() {
         copySuccess = true;

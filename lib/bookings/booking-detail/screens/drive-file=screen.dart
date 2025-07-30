@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
+import 'package:nyoko/models/portfolio-images.dart';
+import 'package:shimmer/shimmer.dart';
 
 class DriveFilesScreen extends StatelessWidget {
   final List<dynamic> driveFiles;
@@ -27,19 +30,37 @@ class DriveFilesScreen extends StatelessWidget {
           crossAxisSpacing: 10,
           itemBuilder: (context, index) {
             final file = driveFiles[index];
-            return CachedNetworkImage(
-              imageUrl: file["thumbnailLink"],
-              fit: BoxFit.cover,
-              placeholder: (context, url) => Container(
-                color: Colors.grey[200],
-                child: const Center(child: CircularProgressIndicator()),
-              ),
-              errorWidget: (context, url, error) => Container(
-                color: Colors.grey[200],
-                child: const Icon(Icons.broken_image,
-                    size: 40, color: Colors.grey),
-              ),
-            );
+            return InkWell(
+                onTap: () {
+                  Navigator.of(context).push(MaterialPageRoute(
+                      builder: (context) => PhotographerPortfolioImageView(
+                            currentIndex: index,
+                            images: driveFiles
+                                .map((e) =>
+                                    PortfolioImage(file: e["thumbnailLink"]))
+                                .toList(),
+                          )));
+                },
+                child: CachedNetworkImage(
+                  imageUrl: file["thumbnailLink"],
+                  fit: BoxFit.cover,
+                  placeholder: (context, url) => Shimmer.fromColors(
+                    baseColor: Colors.black,
+                    highlightColor: Colors.grey,
+                    child: Container(
+                      height: 200,
+                      width: 200,
+                      decoration: const BoxDecoration(
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                  errorWidget: (context, url, error) => Container(
+                    color: Colors.grey[200],
+                    child: const Icon(Icons.broken_image,
+                        size: 40, color: Colors.grey),
+                  ),
+                ));
           },
         ),
       ),
