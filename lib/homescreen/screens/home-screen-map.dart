@@ -70,6 +70,8 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
 
   @override
   void initState() {
+    controller.searchController.value.text = "";
+    controller.fetchMapLocations("");
     super.initState();
     _loadCustomMarker();
   }
@@ -388,6 +390,18 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
             Icons.search,
             color: ColorConsts.kHeadingsAndLogosColor,
           ),
+          suffixIcon: controller.searchController.value.text.isNotEmpty
+              ? GestureDetector(
+                  onTap: () {
+                    controller.searchController.value.text = "";
+                    controller.fetchMapLocations("");
+                  },
+                  child: const Icon(
+                    Icons.close,
+                    color: ColorConsts.kBodyTextColor,
+                  ),
+                )
+              : null,
           border: OutlineInputBorder(
             borderRadius:
                 BorderRadius.circular(AlignmentConstants.borderRadius),
@@ -407,9 +421,15 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
         }, // this callback is called when isLatLngRzequired is true
 
         //if user searched the location then it would take that location, if he drags it, it would detect location from the map.
+        onSubmitted: (value) {
+          controller.searchController.value.text = value;
+          controller.fetchMapLocations(value);
+          FocusManager.instance.primaryFocus?.unfocus();
+        },
         itemClick: (Prediction prediction) {
           controller.searchController.value.text = prediction.description!;
           controller.fetchMapLocations(prediction.description!);
+          FocusManager.instance.primaryFocus?.unfocus();
         },
         // if we want to make custom list item builder
         itemBuilder: (context, index, Prediction prediction) {
@@ -418,7 +438,6 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                 color: ColorConsts.kCardsColor.withOpacity(0.8),
               ),
               padding: const EdgeInsets.all(0),
-              margin: const EdgeInsets.symmetric(horizontal: 10),
               child: ListTile(
                 contentPadding: const EdgeInsets.all(0),
                 leading: const Icon(
