@@ -25,7 +25,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, constraints) {
-      if (constraints.maxWidth > 600) {
+      if (constraints.maxWidth > 900) {
         return NotificationsScreenWeb();
       } else {
         return NotificationAppScreen();

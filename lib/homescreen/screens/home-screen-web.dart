@@ -14,7 +14,7 @@ class HomeScreenWeb extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MediaQuery.of(context).size.width > 600
+    return MediaQuery.of(context).size.width > 900
         ? web(context)
         : app(context);
   }

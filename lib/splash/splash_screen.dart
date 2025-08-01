@@ -64,7 +64,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, constraints) {
-      if (constraints.maxWidth > 600) {
+      if (constraints.maxWidth > 900) {
         return splashScreenWeb(context);
       } else {
         return splashScreen();

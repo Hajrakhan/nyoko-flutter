@@ -257,8 +257,6 @@ class AppRouteList {
         redirect: (context, state) {
           if (kIsWeb && state.fullPath == '/${AppRoutes.bookNow}') {
             js.WebFunctions().openUrl('/${AppRoutes.bookNow}');
-          } else {
-            return redirectToLogin(state);
           }
         },
         builder: (_, state) {
