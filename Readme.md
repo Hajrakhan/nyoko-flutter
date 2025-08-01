@@ -1,6 +1,6 @@
 # Installation , Configuration and Customization of Project
 
-## Requirements
+## Requirement
 
 - [Flutter](https://flutter.dev/docs/get-started/install)
 - [Android Studio](https://developer.android.com/studio)
@@ -8,7 +8,7 @@
 - [VS Code](https://code.visualstudio.com/download)
 - [Git](https://git-scm.com/downloads)
 
-## Installation
+## Installations
 
 - Clone the repo s
 - Run `flutter pub get` in terminal

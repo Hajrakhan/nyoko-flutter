@@ -4,10 +4,10 @@ class envConsts {
   String APP_NAME = "QPC";
   String APP_VERSION = "0.1";
 
-  String BASE_URL = "https://stage.nyoko.com/api/";
-  String appUrl = "https://nyoko.com/";
+  String BASE_URL = "https://api.nyoko.com/api/";
+  String appUrl = "https://qpcdoha.com/";
 
-  String WSS_URL = "wss://stage.nyoko.com";
+  String WSS_URL = "wss://api.nyoko.com";
 
   String API_VERSION = "v1";
   String GOOGLE_MAP_API_KEY = "AIzaSyBPeksKlYPwV5r7Xp84EifVReCnqvG6VAE";
