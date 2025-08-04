@@ -1,12 +1,16 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:http/http.dart' as http;
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/backend/bookings.dart';
+import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/drive-file=screen.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
@@ -39,6 +43,7 @@ class _AlbumCardState extends State<AlbumCard> {
   bool copying = false;
   bool copySuccess = false;
   String? copyError;
+  BookingDetailController bookingDetailController = Get.find();
 
   List<Map<String, dynamic>> driveFiles = [];
   GoogleSignInAccount? _user;
@@ -88,12 +93,6 @@ class _AlbumCardState extends State<AlbumCard> {
         googleLoggedIn = true;
       });
     }
-  }
-
-  String? extractFolderId(String url) {
-    final regex = RegExp(r'/folders/([a-zA-Z0-9-_]+)');
-    final match = regex.firstMatch(url);
-    return match?.group(1);
   }
 
   Future<void> fetchDriveFilesAndMakePublic(
@@ -218,7 +217,8 @@ class _AlbumCardState extends State<AlbumCard> {
         'Content-Type': 'application/json',
       },
       body: jsonEncode({
-        'parents': [folderId]
+        'parents': [folderId],
+        'copied': true
       }),
     );
     print(response.body);
@@ -254,27 +254,106 @@ class _AlbumCardState extends State<AlbumCard> {
                     },
                     color: ColorConsts.kHighlightColor)),
             const SizedBox(width: 10),
-            if (widget.bookingStatus == "Delivered")
-              BookingDetailWidgets.actionButton(
-                  fill: false,
-                  color: Colors.green,
-                  onPressed: copying ? () {} : handleCopyToDrive,
-                  icon: const Icon(Icons.copy, size: 15),
-                  title: copying
-                      ? "Saving..."
-                      : copySuccess
-                          ? "Saved!"
-                          : "Copy to Drive"),
+            Expanded(
+                child: BookingDetailWidgets.actionButton(
+                    fill: false,
+                    icon: const Icon(Icons.share,
+                        color: ColorConsts.kExtraColor, size: 16),
+                    title: "Share Link",
+                    onPressed: () {
+                      showDialog(
+                          context: context,
+                          builder: (context1) => AlertDialog(
+                                backgroundColor: Colors.black,
+                                title: Text("Share Link"),
+                                content: Container(
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                        color: ColorConsts.kCardsColor,
+                                        width: 0.5),
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Container(
+                                        width:
+                                            MediaQuery.of(context).size.width *
+                                                0.5,
+                                        height: 80,
+                                        child: Text(
+                                          "https://nyoko.com/photos/${bookingDetailController.bookingId}",
+                                          maxLines: 4,
+                                        ),
+                                      ),
+                                      IconButton(
+                                          onPressed: () {
+                                            Clipboard.setData(ClipboardData(
+                                                text: widget.url!));
+                                            showSnackBar(
+                                                SuccessMessage
+                                                    .copiedToClipboard,
+                                                true,
+                                                context);
+                                            Navigator.of(context1).pop();
+                                          },
+                                          icon: Icon(Icons.copy,
+                                              color: Colors.white))
+                                    ],
+                                  ),
+                                ),
+                              ));
+                    },
+                    color: ColorConsts.kExtraColor)),
           ],
         ),
+        const SizedBox(width: 10),
+        if (widget.bookingStatus == "Delivered")
+          BookingDetailWidgets.actionButton(
+              fill: false,
+              color: Colors.green,
+              onPressed: copying ? () {} : handleCopyToDrive,
+              icon: const Icon(Icons.copy, size: 15),
+              title: copying
+                  ? "Saving..."
+                  : copySuccess
+                      ? "Saved!"
+                      : "Copy to Drive"),
         if (_user != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 8.0),
-            child: Text("Logged in as: ${_user!.email}"),
+          Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 8.0),
+                child: Text("Logged in as: ${_user!.email}"),
+              ),
+              InkWell(
+                onTap: () async {
+                  signIn();
+                },
+                child: Padding(
+                  padding: EdgeInsets.only(top: 8.0),
+                  child: Text("Switch account",
+                      style: TextStyle(
+                        color: ColorConsts.kHighlightColor,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        decoration: TextDecoration.underline,
+                        decorationColor: ColorConsts.kHighlightColor,
+                      )),
+                ),
+              )
+            ],
           ),
         if (copyError != null)
           Text(copyError!, style: const TextStyle(color: Colors.red)),
       ],
     );
   }
+}
+
+String? extractFolderId(String url) {
+  final regex = RegExp(r'/folders/([a-zA-Z0-9-_]+)');
+  final match = regex.firstMatch(url);
+  return match?.group(1);
 }

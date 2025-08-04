@@ -16,6 +16,8 @@ class AppRoutes {
 
   static const dashbaordScreen = 'dashboard';
   static const photoshootsScreen = 'photoshoots';
+  static const photos = 'photos/:id';
+
   static const photographerProfileScreen = 'photographer-profile';
   static const settinScreen = 'settings';
   static String initialRoute = '/';

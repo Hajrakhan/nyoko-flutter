@@ -15,7 +15,12 @@ class DriveFilesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Drive Files"),
+        centerTitle: false,
+        title: const Text("Photos",
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w600,
+            )),
         backgroundColor: ColorConsts.kBackgroundColor,
       ),
       backgroundColor: ColorConsts.kBackgroundColor,
