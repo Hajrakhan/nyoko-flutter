@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/navigation/footer.dart';
 import 'package:nyoko/Utils/navigation/web-app-bar.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
@@ -57,88 +58,113 @@ class _PhotoshootScreenWebState extends State<PhotoshootScreenWeb> {
             child: SingleChildScrollView(
               controller: yourScrollController,
               child: Container(
-                padding: EdgeInsets.only(
-                  top: 50,
-                  left: AlignmentConstants.getHorizontalPaddingWeb(context),
-                  right: AlignmentConstants.getHorizontalPaddingWeb(context),
-                ),
-                child: Obx(() {
-                  return Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  padding: EdgeInsets.only(
+                    top: 50,
+                  ),
+                  child: Column(
                     children: [
-                      SizedBox(
-                        width: width1,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            WebReusedWidgets.headingWidget("Bookings"),
-                            Container(
-                                padding: const EdgeInsets.only(top: 45),
-                                height:
-                                    MediaQuery.of(context).size.height * 0.4,
-                                child: Column(
+                      Obx(() {
+                        return Container(
+                            padding: EdgeInsets.only(
+                              left: AlignmentConstants.getHorizontalPaddingWeb(
+                                  context),
+                              right: AlignmentConstants.getHorizontalPaddingWeb(
+                                  context),
+                            ),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                SizedBox(
+                                  width: width1,
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.start,
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      inActiveTab('Active Bookings', 0),
-                                      inActiveTab('Past Bookings', 1),
-                                      inActiveTab('Cancelled Bookings', 2),
-                                    ])),
-                          ],
-                        ),
-                      ),
-                      SizedBox(
-                        width:
-                            AlignmentConstants.getHorizontalPaddingWeb(context),
-                      ),
-                      photoshootController.isLoading.value == true
-                          ? loading(context)
-                          : photoshootController.selectedIndex.value == 0
-                              ? photoshootController.pendingBookings.isEmpty
-                                  ? NoPhotoshoot(
-                                      index: 1,
-                                      isWeb: true,
-                                    )
-                                  : Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        itemGrid(
-                                            context,
-                                            AppString.photoshootHeading1,
-                                            photoshootController
-                                                .pendingBookings),
-                                        const SizedBox(
-                                          height: 20,
-                                        )
-                                      ],
-                                    )
-                              : photoshootController.selectedIndex.value == 1
-                                  ? photoshootController.pastBookings.isEmpty
-                                      ? NoPhotoshoot(
-                                          index: 2,
-                                          isWeb: true,
-                                        )
-                                      : itemGrid(
-                                          context,
-                                          AppString.photoshootHeading2,
-                                          photoshootController.pastBookings)
-                                  : photoshootController
-                                          .cancelledBookings.isEmpty
-                                      ? NoPhotoshoot(
-                                          index: 3,
-                                          isWeb: true,
-                                        )
-                                      : itemGrid(
-                                          context,
-                                          AppString.photoshootHeading3,
-                                          photoshootController
-                                              .cancelledBookings)
+                                      WebReusedWidgets.headingWidget(
+                                          "Bookings"),
+                                      Container(
+                                          padding:
+                                              const EdgeInsets.only(top: 45),
+                                          height: MediaQuery.of(context)
+                                                  .size
+                                                  .height *
+                                              0.65,
+                                          child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                inActiveTab(
+                                                    'Active Bookings', 0),
+                                                inActiveTab('Past Bookings', 1),
+                                                inActiveTab(
+                                                    'Cancelled Bookings', 2),
+                                              ])),
+                                    ],
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: AlignmentConstants
+                                      .getHorizontalPaddingWeb(context),
+                                ),
+                                photoshootController.isLoading.value == true
+                                    ? loading(context)
+                                    : photoshootController.selectedIndex.value ==
+                                            0
+                                        ? photoshootController
+                                                .pendingBookings.isEmpty
+                                            ? NoPhotoshoot(
+                                                index: 1,
+                                                isWeb: true,
+                                              )
+                                            : Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  itemGrid(
+                                                      context,
+                                                      AppString
+                                                          .photoshootHeading1,
+                                                      photoshootController
+                                                          .pendingBookings),
+                                                  const SizedBox(
+                                                    height: 20,
+                                                  )
+                                                ],
+                                              )
+                                        : photoshootController
+                                                    .selectedIndex.value ==
+                                                1
+                                            ? photoshootController
+                                                    .pastBookings.isEmpty
+                                                ? NoPhotoshoot(
+                                                    index: 2,
+                                                    isWeb: true,
+                                                  )
+                                                : itemGrid(
+                                                    context,
+                                                    AppString
+                                                        .photoshootHeading2,
+                                                    photoshootController
+                                                        .pastBookings)
+                                            : photoshootController
+                                                    .cancelledBookings.isEmpty
+                                                ? NoPhotoshoot(
+                                                    index: 3,
+                                                    isWeb: true,
+                                                  )
+                                                : itemGrid(
+                                                    context,
+                                                    AppString
+                                                        .photoshootHeading3,
+                                                    photoshootController
+                                                        .cancelledBookings)
+                              ],
+                            ));
+                      }),
+                      FooterComponent()
                     ],
-                  );
-                }),
-              ),
+                  )),
             ),
           ),
         ));
