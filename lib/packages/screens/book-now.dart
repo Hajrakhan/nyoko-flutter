@@ -127,18 +127,23 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
         await storage.ready;
         email = storage.getItem('email') ?? '';
         final dynamic storedPhone = storage.getItem('phone');
-        phoneNumber =
-            storedPhone is String && storedPhone.isNotEmpty ? storedPhone : '';
+        phoneNumber = storedPhone is String && storedPhone.isNotEmpty
+            ? storedPhone
+            : '00000000';
       } else {
         email = _emailController.text;
         phoneNumber = _phoneController.text;
       }
       final startDate = _selectedDate;
-      final endDate =
-          startDate?.add(Duration(hours: _selectedDuration!.inHours));
+      final endDate = _selectedDuration != null
+          ? startDate?.add(Duration(hours: _selectedDuration!.inHours))
+          : _selectedDate;
       final quote = CreateQuoteModel(
-        category:
-            controller.categories.firstWhere((cat) => cat.name == 'Travel').id,
+        category: controller.categories
+                    .firstWhereOrNull((cat) => cat.name == 'Travel') !=
+                null
+            ? controller.categories.firstWhere((cat) => cat.name == 'Travel').id
+            : 3,
         customerEmail: email,
         phoneNumber: phoneNumber,
         startDate: startDate?.toIso8601String(),
@@ -192,6 +197,8 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
   @override
   void initState() {
     // TODO: implement initState
+    controller.searchController.value.text = "";
+    createBookingController.reset();
     if (isLoggedIn) {
       setState(() {
         currentStep = 0; // Start at the first visible step for logged-in users
