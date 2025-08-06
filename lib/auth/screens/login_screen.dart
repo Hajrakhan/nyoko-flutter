@@ -297,9 +297,12 @@ class LoginScreen extends StatelessWidget {
                         ),
                       ),
                     controller.getError != ""
-                        ? InfoWidget(
-                            content: ValidationErrors.invalidEmailPassword,
-                            type: AppString.error,
+                        ? Padding(
+                            padding: EdgeInsets.only(top: 8),
+                            child: InfoWidget(
+                              content: ValidationErrors.invalidEmailPassword,
+                              type: AppString.error,
+                            ),
                           )
                         : const SizedBox.shrink(),
                     const SizedBox(

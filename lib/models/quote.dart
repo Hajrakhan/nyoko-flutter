@@ -1,6 +1,6 @@
 class CreateQuoteModel {
   //required
-  final int category;
+  final int? category;
   final String customerEmail;
   //optional
   final String? phoneNumber;
@@ -15,7 +15,7 @@ class CreateQuoteModel {
   final int? mapLocation;
 
   CreateQuoteModel({
-    required this.category,
+    this.category,
     required this.customerEmail,
     this.phoneNumber,
     this.startDate,
