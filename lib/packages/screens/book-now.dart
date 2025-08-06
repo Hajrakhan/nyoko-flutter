@@ -139,11 +139,7 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
           ? startDate?.add(Duration(hours: _selectedDuration!.inHours))
           : _selectedDate;
       final quote = CreateQuoteModel(
-        category: controller.categories
-                    .firstWhereOrNull((cat) => cat.name == 'Travel') !=
-                null
-            ? controller.categories.firstWhere((cat) => cat.name == 'Travel').id
-            : 3,
+        category: 3,
         customerEmail: email,
         phoneNumber: phoneNumber,
         startDate: startDate?.toIso8601String(),

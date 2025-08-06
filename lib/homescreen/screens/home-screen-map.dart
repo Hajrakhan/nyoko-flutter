@@ -370,6 +370,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
   autoCompleteTextField() => GooglePlaceAutoCompleteTextField(
         textEditingController: controller.searchController.value,
         googleAPIKey: envConsts().GOOGLE_MAP_API_KEY, showError: false,
+        countries: ["qa"],
         inputDecoration: InputDecoration(
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
