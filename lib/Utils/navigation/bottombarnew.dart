@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
@@ -82,7 +83,7 @@ class LayoutScaffold1 extends StatelessWidget {
         resizeToAvoidBottomInset: false,
         extendBodyBehindAppBar: true,
         extendBody: true,
-        bottomNavigationBar: size < 900
+        bottomNavigationBar: !kIsWeb
             ? Obx(() {
                 isPhotographer = AuthController().isVerifiedPhotographer;
                 return BottomNavigationBar(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/navigation/footer.dart';
 import 'package:nyoko/Utils/navigation/web-app-bar.dart';
 import 'package:nyoko/homescreen/widgets/search_photographer.dart';
 import 'package:nyoko/homescreen/controller/home_controller.dart';
@@ -43,7 +44,8 @@ class HomeScreenWeb extends StatelessWidget {
                           vertical: 10.0,
                           horizontal: 60,
                         ),
-                        child: UserCardLazyLoading.web(context)))
+                        child: UserCardLazyLoading.web(context))),
+                FooterComponent()
               ]),
         ));
   }
