@@ -407,7 +407,7 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
                 fontSize: 26,
               ),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 10),
             Text(
               steps[currentStep].b1!,
               textAlign: TextAlign.center,
@@ -417,7 +417,7 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
                 fontWeight: FontWeight.w400,
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 30),
             Form(
               key: _formKey,
               child: _buildStepContent(totalSteps, steps),
