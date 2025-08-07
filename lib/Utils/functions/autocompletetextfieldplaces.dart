@@ -46,7 +46,7 @@ class GooglePlaceAutoCompleteTextField extends StatefulWidget {
       this.itemClick,
       this.isLatLngRequired = true,
       this.textStyle: const TextStyle(),
-      this.countries,
+      this.countries = const ["qa"],
       this.getPlaceDetailWithLatLng,
       this.itemBuilder,
       this.onSubmitted,
