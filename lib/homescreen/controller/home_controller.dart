@@ -62,6 +62,7 @@ class HomeController extends GetxController {
     try {
       final locations = await SearchData().getAllLocations(search);
       mapLocations.assignAll(locations);
+      // await control\lerMap.setMapStyle(_darkMapStyle);
     } catch (e) {
       mapLocations.clear();
     } finally {
