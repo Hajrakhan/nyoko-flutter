@@ -9,6 +9,7 @@ class FileModel {
     this.details,
     this.featured,
     this.tags,
+    this.metaData,
   });
 
   final int? id;
@@ -18,6 +19,7 @@ class FileModel {
   final String? details;
   final bool? featured;
   final String? tags;
+  final Map<String, dynamic>? metaData;
 
   factory FileModel.fromJson(String str) => FileModel.fromMap(json.decode(str));
 
@@ -31,6 +33,7 @@ class FileModel {
         details: json["details"] ?? "",
         featured: json["featured"] ?? false,
         tags: json["tags"] ?? "",
+        metaData: json["metadata"],
       );
 
   Map<String, dynamic> toMap() => {
@@ -41,5 +44,6 @@ class FileModel {
         "details": details,
         "featured": featured,
         "tags": tags,
+        "metaData": metaData,
       };
 }
