@@ -31,7 +31,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
   Key _mapKey = UniqueKey();
   static const CameraPosition _initialCameraPosition = CameraPosition(
     target: LatLng(25.2854, 51.5310), // Doha, Qatar
-    zoom: 13, // or 14
+    zoom: 6, // or 14
   );
 
   final String _darkMapStyle = '''
@@ -78,7 +78,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
 
   Future<void> _loadCustomMarker() async {
     final icon = await BitmapDescriptor.asset(
-      const ImageConfiguration(size: Size(48, 48)),
+      const ImageConfiguration(size: Size(68, 68)),
       'assets/icons/camera_marker.png',
     );
     setState(() {
@@ -120,6 +120,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
 
   @override
   Widget build(BuildContext context) {
+    final isTablet = MediaQuery.of(context).size.shortestSide >= 600;
     return Scaffold(
       extendBodyBehindAppBar: true,
       body: Obx(() {
@@ -141,7 +142,8 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
             // Map/List switch - always visible
             Container(
               height: 56,
-              margin: const EdgeInsets.symmetric(horizontal: 10),
+              margin: EdgeInsets.symmetric(
+                  horizontal: 10, vertical: isTablet ? 20 : 0),
               decoration: BoxDecoration(
                 color: ColorConsts.kBackgroundColor,
                 borderRadius: BorderRadius.circular(16),
@@ -165,8 +167,11 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                       });
                     },
                     child: Container(
-                      height: 40,
-                      width: 130,
+                      padding: EdgeInsets.symmetric(
+                          horizontal: isTablet ? 20 : 10,
+                          vertical: isTablet ? 10 : 10),
+                      height: isTablet ? 60 : 40,
+                      width: isTablet ? 190 : 130,
                       decoration: BoxDecoration(
                         color: ColorConsts.kBackgroundColor,
                         borderRadius: BorderRadius.circular(10),
@@ -190,16 +195,16 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                             _selectedSegment == 0
                                 ? Icons.location_on_outlined
                                 : CupertinoIcons.map,
-                            size: 22,
+                            size: isTablet ? 30 : 22,
                             color: ColorConsts.kTextColor,
                           ),
                           const SizedBox(width: 10),
                           Text(
                             _selectedSegment == 0 ? "Locations" : "Map",
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: ColorConsts.kTextColor,
                               fontWeight: FontWeight.w600,
-                              fontSize: 15,
+                              fontSize: isTablet ? 22 : 15,
                             ),
                           )
                         ],
@@ -211,10 +216,10 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                     padding: const EdgeInsets.only(right: 16.0),
                     child: Text(
                       '${locations.length} locations',
-                      style: const TextStyle(
-                        color: ColorConsts.kBodyTextColor,
-                        fontSize: 15,
-                      ),
+                      style: TextStyle(
+                          color: ColorConsts.kBodyTextColor,
+                          fontSize: isTablet ? 22 : 15,
+                          fontWeight: FontWeight.bold),
                     ),
                   ),
                 ],
@@ -241,7 +246,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                 ? CameraPosition(
                                     target: LatLng(locations.first.latitude,
                                         locations.first.longitude),
-                                    zoom: 14)
+                                    zoom: 2)
                                 : _initialCameraPosition,
                             markers: _buildMarkers(locations),
                             onMapCreated: (controllerMap) async {
@@ -332,20 +337,42 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                   // List view
                   locations.isEmpty
                       ? const Center(child: Text('No locations found'))
-                      : ListView.builder(
-                          padding: const EdgeInsets.only(bottom: 100, top: 16),
-                          itemCount: locations.length,
-                          itemBuilder: (context, index) {
-                            final location = locations[index];
-                            return LocationCard(
-                              location: location,
-                              onTap: () async {
-                                GoRouter.of(context)
-                                    .go('/home/location/${location.slug}');
+                      : MediaQuery.of(context).size.width > 300
+                          ? GridView.builder(
+                              gridDelegate:
+                                  const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2,
+                                childAspectRatio: 2.166,
+                              ),
+                              padding: const EdgeInsets.only(
+                                  bottom: 100, top: 16, left: 22, right: 22),
+                              itemCount: locations.length,
+                              itemBuilder: (context, index) {
+                                final location = locations[index];
+                                return LocationCard(
+                                  location: location,
+                                  onTap: () async {
+                                    GoRouter.of(context)
+                                        .go('/home/location/${location.slug}');
+                                  },
+                                );
                               },
-                            );
-                          },
-                        ),
+                            )
+                          : ListView.builder(
+                              padding:
+                                  const EdgeInsets.only(bottom: 100, top: 16),
+                              itemCount: locations.length,
+                              itemBuilder: (context, index) {
+                                final location = locations[index];
+                                return LocationCard(
+                                  location: location,
+                                  onTap: () async {
+                                    GoRouter.of(context)
+                                        .go('/home/location/${location.slug}');
+                                  },
+                                );
+                              },
+                            ),
                 ],
               ),
             ),
@@ -357,99 +384,110 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
     );
   }
 
-  autoCompleteTextField() => GooglePlaceAutoCompleteTextField(
-        textEditingController: controller.searchController.value,
-        googleAPIKey: envConsts().GOOGLE_MAP_API_KEY, showError: false,
-        countries: ["qa"],
-        inputDecoration: InputDecoration(
-          contentPadding:
-              const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
-          fillColor: ColorConsts.kInputFieldColor,
-          filled: true,
-          focusedBorder: OutlineInputBorder(
-            borderRadius:
-                BorderRadius.circular(AlignmentConstants.borderRadius),
-            borderSide: const BorderSide(
-              color: ColorConsts.kInputFieldColor,
-            ),
-          ),
-          hintText: controller.searchController.value.text == ""
-              ? 'Search Location'
-              : controller.searchController.value.text,
-          hintStyle: AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor),
-          prefixIcon: const Icon(
-            Icons.search,
-            color: ColorConsts.kHeadingsAndLogosColor,
-          ),
-          suffixIcon: controller.searchController.value.text.isNotEmpty
-              ? GestureDetector(
-                  onTap: () {
-                    controller.searchController.value.text = "";
-                    controller.fetchMapLocations("");
-                  },
-                  child: const Icon(
-                    Icons.close,
-                    color: ColorConsts.kBodyTextColor,
-                  ),
-                )
-              : null,
-          border: OutlineInputBorder(
-            borderRadius:
-                BorderRadius.circular(AlignmentConstants.borderRadius),
-            borderSide: const BorderSide(
-              color: ColorConsts.kInputFieldColor,
-            ),
-          ),
-        ),
-        boxDecoration: BoxDecoration(
-          // color: ColorConsts.kCardsColor,
-          border: Border.all(color: ColorConsts.kBackgroundColor),
-        ),
-        debounceTime: 500, // default 600 ms,
-        isLatLngRequired: true, // if you required coordinates from place detail
-        getPlaceDetailWithLatLng: (Prediction prediction) async {
-          FocusManager.instance.primaryFocus?.unfocus();
-        }, // this callback is called when isLatLngRzequired is true
+  autoCompleteTextField() {
+    final isTablet = MediaQuery.of(context).size.shortestSide >= 600;
+    final fontSize = isTablet ? 20.0 : 16.0;
+    final padding = isTablet ? 24.0 : 16.0;
+    final verticalPadding = isTablet ? 20.0 : 16.0;
 
-        //if user searched the location then it would take that location, if he drags it, it would detect location from the map.
-        onSubmitted: (value) {
-          controller.searchController.value.text = value;
-          controller.fetchMapLocations(value);
-          FocusManager.instance.primaryFocus?.unfocus();
-        },
-        itemClick: (Prediction prediction) {
-          controller.searchController.value.text = prediction.description!;
-          controller.fetchMapLocations(prediction.description!);
-          FocusManager.instance.primaryFocus?.unfocus();
-        },
-        // if we want to make custom list item builder
-        itemBuilder: (context, index, Prediction prediction) {
-          return Container(
-              decoration: BoxDecoration(
-                color: ColorConsts.kCardsColor.withOpacity(0.8),
+    return GooglePlaceAutoCompleteTextField(
+      textEditingController: controller.searchController.value,
+      googleAPIKey: envConsts().GOOGLE_MAP_API_KEY, showError: false,
+      countries: ["qa"],
+      inputDecoration: InputDecoration(
+        contentPadding: EdgeInsets.symmetric(
+            horizontal: padding, vertical: verticalPadding),
+        fillColor: ColorConsts.kInputFieldColor,
+        filled: true,
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+          borderSide: const BorderSide(
+            color: ColorConsts.kInputFieldColor,
+          ),
+        ),
+        hintText: controller.searchController.value.text == ""
+            ? 'Search Location'
+            : controller.searchController.value.text,
+        hintStyle: isTablet
+            ? TextStyle(
+                color: Colors.white,
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
+                fontFamily: kFontFamily)
+            : AppStyles.smallBodySemiBold(ColorConsts.kHeadingsAndLogosColor),
+        prefixIcon: const Icon(
+          Icons.search,
+          color: ColorConsts.kHeadingsAndLogosColor,
+        ),
+        suffixIcon: controller.searchController.value.text.isNotEmpty
+            ? GestureDetector(
+                onTap: () {
+                  controller.searchController.value.text = "";
+                  controller.fetchMapLocations("");
+                },
+                child: const Icon(
+                  Icons.close,
+                  color: ColorConsts.kBodyTextColor,
+                ),
+              )
+            : null,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+          borderSide: const BorderSide(
+            color: ColorConsts.kInputFieldColor,
+          ),
+        ),
+      ),
+      boxDecoration: BoxDecoration(
+        // color: ColorConsts.kCardsColor,
+        border: Border.all(color: ColorConsts.kBackgroundColor),
+      ),
+      debounceTime: 500, // default 600 ms,
+      isLatLngRequired: true, // if you required coordinates from place detail
+      getPlaceDetailWithLatLng: (Prediction prediction) async {
+        FocusManager.instance.primaryFocus?.unfocus();
+      }, // this callback is called when isLatLngRzequired is true
+
+      //if user searched the location then it would take that location, if he drags it, it would detect location from the map.
+      onSubmitted: (value) {
+        controller.searchController.value.text = value;
+        controller.fetchMapLocations(value);
+        FocusManager.instance.primaryFocus?.unfocus();
+      },
+      itemClick: (Prediction prediction) {
+        controller.searchController.value.text = prediction.description!;
+        controller.fetchMapLocations(prediction.description!);
+        FocusManager.instance.primaryFocus?.unfocus();
+      },
+      // if we want to make custom list item builder
+      itemBuilder: (context, index, Prediction prediction) {
+        return Container(
+            decoration: BoxDecoration(
+              color: ColorConsts.kCardsColor.withOpacity(0.8),
+            ),
+            padding: const EdgeInsets.all(0),
+            child: ListTile(
+              contentPadding: const EdgeInsets.all(0),
+              leading: const Icon(
+                Icons.location_on_outlined,
+                color: ColorConsts.kCancelButtonColor,
               ),
-              padding: const EdgeInsets.all(0),
-              child: ListTile(
-                contentPadding: const EdgeInsets.all(0),
-                leading: const Icon(
-                  Icons.location_on_outlined,
-                  color: ColorConsts.kCancelButtonColor,
+              title: Text(
+                prediction.description!,
+                style: const TextStyle(
+                  color: ColorConsts.kBodyTextColor,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w400,
+                  fontFamily: kFontFamily,
+                  letterSpacing: 1,
                 ),
-                title: Text(
-                  prediction.description!,
-                  style: const TextStyle(
-                    color: ColorConsts.kBodyTextColor,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w400,
-                    fontFamily: kFontFamily,
-                    letterSpacing: 1,
-                  ),
-                ),
-              ));
-        },
-        // want to show close icon
-        isCrossBtnShown: false,
-      );
+              ),
+            ));
+      },
+      // want to show close icon
+      isCrossBtnShown: false,
+    );
+  }
 }
 
 class _ExploreAppBar extends StatelessWidget {

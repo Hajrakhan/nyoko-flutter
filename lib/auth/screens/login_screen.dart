@@ -45,7 +45,7 @@ class LoginScreen extends StatelessWidget {
   Widget web(context) {
     return Center(
       child: Container(
-          width: AlignmentConstants.formWidth,
+          width: MediaQuery.of(context).size.width * 0.6,
           child: SingleChildScrollView(
             child: Obx(() => Form(
                   key: formKey,
@@ -61,6 +61,7 @@ class LoginScreen extends StatelessWidget {
                       ),
                       if (Get.find<AuthController>().redirectAfterLogin != "")
                         Container(
+                          margin: EdgeInsets.only(bottom: 20),
                           width: MediaQuery.of(context).size.width,
                           padding: const EdgeInsets.symmetric(
                               vertical: 8, horizontal: 10),
@@ -107,7 +108,7 @@ class LoginScreen extends StatelessWidget {
                                     "This page requires you to be signed in",
                                     style: TextStyle(
                                       fontFamily: kFontFamily,
-                                      fontSize: 12,
+                                      fontSize: 16,
                                       fontWeight: FontWeight.w600,
                                       color: Color.fromARGB(255, 238, 238, 238),
                                     ),
@@ -130,17 +131,24 @@ class LoginScreen extends StatelessWidget {
                         children: [
                           Text(
                             AppString.recievedInvite,
-                            style: WebStyles.h8(
-                              ColorConsts.kBodyTextColor,
+                            style: WebStyles.h5Bold(
+                              color: ColorConsts.kBodyTextColor,
                             ),
                           ),
                           GestureDetector(
                             onTap: () => controller.signup(context),
                             child: Text(
                               AppString.signupHere,
-                              style: WebStyles.h8SemiBoldUnderlined(
-                                  ColorConsts.kHeadingsAndLogosColor, true,
-                                  letterspacing: 8),
+                              style: TextStyle(
+                                fontSize: 18,
+                                decoration: TextDecoration.underline,
+                                decorationColor:
+                                    ColorConsts.kHeadingsAndLogosColor,
+                                fontWeight: FontWeight.w600,
+                                fontFamily: kFontFamily,
+                                color: ColorConsts.kHeadingsAndLogosColor,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
                           ),
                         ],
@@ -198,11 +206,15 @@ class LoginScreen extends StatelessWidget {
                         onTap: () => controller.forgetPassword(context),
                         child: Text(
                           AppString.forgetPassword,
-                          style: WebStyles.h8SemiBoldUnderlined(
-                              ColorConsts.kHeadingsAndLogosColor
-                                  .withOpacity(0.88),
-                              fontWeight: FontWeight.bold,
-                              true),
+                          style: TextStyle(
+                            fontSize: 18,
+                            decoration: TextDecoration.underline,
+                            decorationColor: ColorConsts.kHeadingsAndLogosColor,
+                            fontWeight: FontWeight.w600,
+                            fontFamily: kFontFamily,
+                            color: ColorConsts.kHeadingsAndLogosColor,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                       ),
                     ],

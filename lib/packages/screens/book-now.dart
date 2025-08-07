@@ -23,15 +23,15 @@ import 'package:nyoko/backend/bookings.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
-class BooknowScreen extends StatefulWidget {
+class BooknowScreenMobile extends StatefulWidget {
   final int? locationId;
-  const BooknowScreen({super.key, this.locationId});
+  const BooknowScreenMobile({super.key, this.locationId});
 
   @override
-  State<BooknowScreen> createState() => _RequestQuoteScreenState();
+  State<BooknowScreenMobile> createState() => _RequestQuoteScreenState();
 }
 
-class _RequestQuoteScreenState extends State<BooknowScreen> {
+class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
   final HomeController controller = Get.put(HomeController());
   PageController pageController = PageController();
 
@@ -242,128 +242,132 @@ class _RequestQuoteScreenState extends State<BooknowScreen> {
     final totalSteps = steps.length;
 
     return Scaffold(
-      resizeToAvoidBottomInset: false,
-      backgroundColor: ColorConsts.kBackgroundColor,
-      body: SafeArea(
-          child: Padding(
-        padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 0),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              // Top bar with back and title
-              const Padding(
-                padding: EdgeInsets.only(bottom: 12, top: 20),
-                child: Text(
-                  "Embrace the journey, Cherish the Memories",
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-              ),
+        resizeToAvoidBottomInset: false,
+        backgroundColor: ColorConsts.kBackgroundColor,
+        body: buildBody(context, steps, totalSteps));
+  }
 
-              const Text(
-                "From iconic landmarks to hidden gems, we capture the spirit of every destination. Relive the laughter, the wonder, and the beauty of your travels through our lens. Let us turn your adventures into timeless photographs that tell your unique story.",
+  Widget buildBody(
+      BuildContext context, List<StepModel> steps, int totalSteps) {
+    return SafeArea(
+        child: Padding(
+      padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 0),
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            // Top bar with back and title
+            const Padding(
+              padding: EdgeInsets.only(bottom: 12, top: 20),
+              child: Text(
+                "Embrace the journey, Cherish the Memories",
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
                 ),
                 textAlign: TextAlign.center,
               ),
-              // Progress bar
+            ),
 
-              Padding(
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 12, horizontal: 5),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: steps.map((e) {
-                      final isCompleted = isLoggedIn
-                          ? e.number! < currentStep + 2
-                          : e.number! < currentStep;
-                      final isCurrent = isLoggedIn
-                          ? e.number! == currentStep + 2
-                          : e.number == currentStep;
-                      return Column(
-                        children: [
-                          AnimatedContainer(
-                            duration: const Duration(milliseconds: 300),
-                            width: 40,
-                            height: 40,
-                            decoration: BoxDecoration(
-                              color: isCompleted
-                                  ? Colors.green
-                                  : (isCurrent
-                                      ? Colors.grey.shade200
-                                      : Colors.grey.shade800),
-                              shape: BoxShape.circle,
-                              boxShadow: [
-                                if (!isCompleted)
-                                  BoxShadow(
-                                    color: Colors.black26,
-                                    blurRadius: 4,
-                                  )
-                              ],
-                            ),
-                            child: Center(
-                              child: isCompleted
-                                  ? Icon(Icons.check,
-                                      color: Colors.white, size: 20)
-                                  : Text(
-                                      "${steps.indexOf(e) + 1}",
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        color: isCurrent
-                                            ? Colors.black
-                                            : Colors.grey.shade400,
-                                      ),
+            const Text(
+              "From iconic landmarks to hidden gems, we capture the spirit of every destination. Relive the laughter, the wonder, and the beauty of your travels through our lens. Let us turn your adventures into timeless photographs that tell your unique story.",
+              style: TextStyle(
+                fontSize: 12,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            // Progress bar
+
+            Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 12, horizontal: 5),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: steps.map((e) {
+                    final isCompleted = isLoggedIn
+                        ? e.number! < currentStep + 2
+                        : e.number! < currentStep;
+                    final isCurrent = isLoggedIn
+                        ? e.number! == currentStep + 2
+                        : e.number == currentStep;
+                    return Column(
+                      children: [
+                        AnimatedContainer(
+                          duration: const Duration(milliseconds: 300),
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: isCompleted
+                                ? Colors.green
+                                : (isCurrent
+                                    ? Colors.grey.shade200
+                                    : Colors.grey.shade800),
+                            shape: BoxShape.circle,
+                            boxShadow: [
+                              if (!isCompleted)
+                                BoxShadow(
+                                  color: Colors.black26,
+                                  blurRadius: 4,
+                                )
+                            ],
+                          ),
+                          child: Center(
+                            child: isCompleted
+                                ? Icon(Icons.check,
+                                    color: Colors.white, size: 20)
+                                : Text(
+                                    "${steps.indexOf(e) + 1}",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      color: isCurrent
+                                          ? Colors.black
+                                          : Colors.grey.shade400,
                                     ),
+                                  ),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        // Step Label
+                        Column(children: [
+                          Text(
+                            e.title!,
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                              color: isCurrent
+                                  ? Colors.grey.shade200
+                                  : Colors.grey.shade400,
                             ),
                           ),
-                          const SizedBox(height: 8),
-                          // Step Label
-                          Column(children: [
-                            Text(
-                              e.title!,
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.bold,
-                                color: isCurrent
-                                    ? Colors.grey.shade200
-                                    : Colors.grey.shade400,
-                              ),
-                            ),
-                          ])
-                        ],
-                      );
-                    }).toList(),
-                  )),
+                        ])
+                      ],
+                    );
+                  }).toList(),
+                )),
 
-              Padding(
-                  padding: EdgeInsets.symmetric(vertical: 12),
-                  child: LinearProgressIndicator(
-                    value: (currentStep + 1) / totalSteps,
-                    backgroundColor: ColorConsts.kCardsColor,
-                    valueColor: const AlwaysStoppedAnimation<Color>(
-                        ColorConsts.kHighlightColor),
-                    minHeight: 6,
-                    borderRadius: BorderRadius.circular(6),
-                  )),
+            Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: LinearProgressIndicator(
+                  value: (currentStep + 1) / totalSteps,
+                  backgroundColor: ColorConsts.kCardsColor,
+                  valueColor: const AlwaysStoppedAnimation<Color>(
+                      ColorConsts.kHighlightColor),
+                  minHeight: 6,
+                  borderRadius: BorderRadius.circular(6),
+                )),
 
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Text("Step ${currentStep + 1} of $totalSteps"),
-                ],
-              ),
-              const SizedBox(height: 12),
-              _buildStepCard(totalSteps, steps)
-            ],
-          ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Text("Step ${currentStep + 1} of $totalSteps"),
+              ],
+            ),
+            const SizedBox(height: 12),
+            _buildStepCard(totalSteps, steps)
+          ],
         ),
-      )),
-    );
+      ),
+    ));
   }
 
   Widget _buildStepCard(int totalSteps, List<StepModel> steps) {

@@ -35,7 +35,7 @@ class LayoutScaffold1 extends StatelessWidget {
 
   void _goOtherTab(BuildContext context, int index) {
     GoRouter router = GoRouter.of(context);
-    String location = getItem()[index].initialLocation;
+    String location = getItem(true)[index].initialLocation;
 
     if (index == bottombarController.selectedIndex.value) {
       router.go('$location?refresh=${DateTime.now().millisecondsSinceEpoch}');
@@ -47,6 +47,7 @@ class LayoutScaffold1 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isTablet = MediaQuery.of(context).size.shortestSide >= 600;
     double size = MediaQuery.of(context).size.width;
     if (Get.find<AuthController>().isLoggedIn.value == true) {
       ChatControllerGetx chatController = Get.find();
@@ -87,10 +88,14 @@ class LayoutScaffold1 extends StatelessWidget {
             ? Obx(() {
                 isPhotographer = AuthController().isVerifiedPhotographer;
                 return BottomNavigationBar(
-                    selectedLabelStyle: labelStyle(
-                      selectedColor,
-                    ),
-                    unselectedLabelStyle: labelStyle(unselectedColor),
+                    selectedLabelStyle: isTablet
+                        ? labelStyleWeb(selectedColor)
+                        : labelStyle(
+                            selectedColor,
+                          ),
+                    unselectedLabelStyle: isTablet
+                        ? labelStyleWeb(unselectedColor)
+                        : labelStyle(unselectedColor),
                     backgroundColor: ColorConsts.kBackgroundColor,
                     currentIndex: bottombarController.selectedIndex.value,
                     // currentIndex:
@@ -100,7 +105,7 @@ class LayoutScaffold1 extends StatelessWidget {
                     onTap: (int index) {
                       _goOtherTab(context, index);
                     },
-                    items: getItem());
+                    items: getItem(isTablet));
               })
             : null,
         body: SafeArea(
@@ -111,15 +116,21 @@ class LayoutScaffold1 extends StatelessWidget {
 
   TextStyle labelStyle(Color? color) {
     return TextStyle(
-      color: color!,
       fontSize: 11.5,
       fontWeight: FontWeight.w500,
     );
   }
 
+  TextStyle labelStyleWeb(Color? color) {
+    return TextStyle(
+      fontSize: 18,
+      fontWeight: FontWeight.w600,
+    );
+  }
+
   MyCustomBottomNavBarItem customNavBarItem(
       String assetName, String title, indexNo,
-      {bool anyNew = false, required String initialLocation}) {
+      {bool anyNew = false, required String initialLocation, bool? isTablet}) {
     return MyCustomBottomNavBarItem(
         initialLocation: initialLocation,
         icon: Stack(
@@ -132,7 +143,7 @@ class LayoutScaffold1 extends StatelessWidget {
                     padding:
                         const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
                     child: Icon(Icons.add,
-                        size: 30,
+                        size: isTablet! ? 40 : 30,
                         color:
                             bottombarController.selectedIndex.value == indexNo
                                 ? ColorConsts.kBodyTextColor
@@ -142,6 +153,8 @@ class LayoutScaffold1 extends StatelessWidget {
                         const EdgeInsets.symmetric(vertical: 5, horizontal: 6),
                     child: Image.asset(
                       assetName,
+                      width: 40,
+                      height: isTablet! ? 40 : 30,
                       fit: BoxFit.contain,
                       color: bottombarController.selectedIndex.value == indexNo
                           ? selectedColor
@@ -171,7 +184,7 @@ class LayoutScaffold1 extends StatelessWidget {
             : title);
   }
 
-  List<MyCustomBottomNavBarItem> getItem() {
+  List<MyCustomBottomNavBarItem> getItem(bool isTablet) {
     if (Get.find<AuthController>().isLoggedIn.value == true) {
       ChatControllerGetx chatController = Get.find();
 
@@ -182,6 +195,7 @@ class LayoutScaffold1 extends StatelessWidget {
                 AppIcons.dashboardIcon,
                 "Home",
                 0,
+                isTablet: isTablet,
               )
             : customNavBarItem(
                 initialLocation: '/${AppRoutes.homeScreen}',
@@ -190,12 +204,14 @@ class LayoutScaffold1 extends StatelessWidget {
                     : AppIcons.homeIcon,
                 "Home",
                 0,
+                isTablet: isTablet,
               ),
         customNavBarItem(
           initialLocation: '/${AppRoutes.photoshootsScreen}',
           AppIcons.photoshootIcon,
           "Bookings",
           1,
+          isTablet: isTablet,
         ),
         if (!AuthController().isVerifiedPhotographer)
           customNavBarItem(
@@ -203,22 +219,27 @@ class LayoutScaffold1 extends StatelessWidget {
               AppIcons.chatIcon2,
               "Book",
               2,
+              isTablet: isTablet,
               anyNew: false),
         customNavBarItem(
-            initialLocation: '/${AppRoutes.notificationScreen}',
-            AppIcons.notificationsIcon,
-            "Alerts",
-            !AuthController().isVerifiedPhotographer ? 3 : 2,
-            anyNew: chatController.newNotificationCount > 0 ||
-                    chatController.haveNewNotificationsOnOtherSide > 0
-                ? true
-                : false),
+          initialLocation: '/${AppRoutes.notificationScreen}',
+          AppIcons.notificationsIcon,
+          "Alerts",
+          !AuthController().isVerifiedPhotographer ? 3 : 2,
+          anyNew: chatController.newNotificationCount > 0 ||
+                  chatController.haveNewNotificationsOnOtherSide > 0
+              ? true
+              : false,
+          isTablet: isTablet,
+        ),
         customNavBarItem(
-            initialLocation: '/${AppRoutes.settinScreen}',
-            AppIcons.profileIconpng,
-            "Profile",
-            !AuthController().isVerifiedPhotographer ? 4 : 3,
-            anyNew: false),
+          initialLocation: '/${AppRoutes.settinScreen}',
+          AppIcons.profileIconpng,
+          "Profile",
+          !AuthController().isVerifiedPhotographer ? 4 : 3,
+          anyNew: false,
+          isTablet: isTablet,
+        ),
       ];
     } else {
       return [
@@ -226,18 +247,21 @@ class LayoutScaffold1 extends StatelessWidget {
           initialLocation: '/${AppRoutes.homeScreen}',
           AppIcons.homeIcon,
           "Home",
+          isTablet: isTablet,
           0,
         ),
         customNavBarItem(
           initialLocation: '/${AppRoutes.photoshootsScreen}',
           AppIcons.photoshootIcon,
           "Bookings",
+          isTablet: isTablet,
           1,
         ),
         customNavBarItem(
             initialLocation: '/${AppRoutes.bookNow}',
             AppIcons.chatIcon2,
             "Book",
+            isTablet: isTablet,
             2,
             anyNew: false),
         customNavBarItem(
@@ -245,12 +269,14 @@ class LayoutScaffold1 extends StatelessWidget {
             AppIcons.notificationsIcon,
             "Alerts",
             3,
+            isTablet: isTablet,
             anyNew: false),
         customNavBarItem(
             initialLocation: '/${AppRoutes.settinScreen}',
             AppIcons.profileIconpng,
             "Profile",
             4,
+            isTablet: isTablet,
             anyNew: false),
       ];
     }

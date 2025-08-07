@@ -57,6 +57,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    bool isTablet = MediaQuery.of(context).size.shortestSide >= 600;
     return Scaffold(
       backgroundColor: ColorConsts.kBackgroundColor,
       body: Obx(() {
@@ -133,7 +134,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                       children: [
                         SizedBox(
                           width: double.infinity,
-                          height: 360,
+                          height: isTablet ? 500 : 360,
                           child: PageView.builder(
                             controller: _pageController,
                             itemCount: location.images.length,
@@ -144,55 +145,19 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                             },
                             itemBuilder: (context, index) {
                               final img = location.images[index];
-                              return Stack(
-                                children: [
-                                  Image.network(
-                                    img.file ?? '',
-                                    width: double.infinity,
-                                    height: 360,
-                                    fit: BoxFit.cover,
-                                    errorBuilder:
-                                        (context, error, stackTrace) =>
-                                            Container(
-                                      height: 360,
-                                      color: ColorConsts.kBodyTextColor,
-                                      child: const Icon(
-                                          Icons.image_not_supported,
-                                          size: 48,
-                                          color:
-                                              ColorConsts.kCancelButtonColor),
-                                    ),
-                                  ),
-                                  // Credit overlay
-                                  if (img.metaData != null &&
-                                      img.metaData!['credit'] != null &&
-                                      img.metaData!['credit']
-                                          .toString()
-                                          .isNotEmpty)
-                                    Positioned(
-                                      bottom: 8,
-                                      right: 8,
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 8,
-                                          vertical: 4,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: Colors.black.withOpacity(0.7),
-                                          borderRadius:
-                                              BorderRadius.circular(4),
-                                        ),
-                                        child: Text(
-                                          '© ${img.metaData!['credit']}',
-                                          style: const TextStyle(
-                                            color: Colors.white,
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w500,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                ],
+                              return Image.network(
+                                img.file ?? '',
+                                width: double.infinity,
+                                height: isTablet ? 500 : 360,
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) =>
+                                    Container(
+                                  height: 360,
+                                  color: ColorConsts.kBodyTextColor,
+                                  child: const Icon(Icons.image_not_supported,
+                                      size: 48,
+                                      color: ColorConsts.kCancelButtonColor),
+                                ),
                               );
                             },
                           ),
@@ -247,8 +212,8 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                       children: [
                         Text(
                           location.name,
-                          style: const TextStyle(
-                            fontSize: 28,
+                          style: TextStyle(
+                            fontSize: isTablet ? 36 : 28,
                             fontWeight: FontWeight.bold,
                             color: ColorConsts.kTextColor,
                             letterSpacing: -0.5,
@@ -258,15 +223,14 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                         Row(
                           children: [
                             const Icon(Icons.location_on,
-                                color: ColorConsts.kBottonBarBackgroundColor,
-                                size: 20),
+                                color: ColorConsts.kBodyTextColor, size: 20),
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
                                 location.address,
-                                style: const TextStyle(
-                                  color: ColorConsts.kBottonBarBackgroundColor,
-                                  fontSize: 16,
+                                style: TextStyle(
+                                  color: ColorConsts.kBodyTextColor,
+                                  fontSize: isTablet ? 20 : 16,
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
@@ -277,9 +241,9 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                         if ((location.description?.isNotEmpty ?? false))
                           Text(
                             location.description!,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: ColorConsts.kTextColor,
-                              fontSize: 16,
+                              fontSize: isTablet ? 20 : 16,
                               height: 1.5,
                             ),
                           ),
@@ -333,21 +297,44 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                               ),
                             );
                           }
-                          return ListView.separated(
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            padding: EdgeInsets.zero,
-                            separatorBuilder: (_, __) => SizedBox.shrink(),
-                            itemCount: controller.nearbyLocations.length,
-                            itemBuilder: (context, index) {
-                              final loc = controller.nearbyLocations[index];
-                              return LocationCard(
-                                location: loc,
-                                onTap: () {},
-                                animateOnBuild: false,
-                              );
-                            },
-                          );
+                          return !isTablet
+                              ? ListView.separated(
+                                  shrinkWrap: true,
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  padding: EdgeInsets.zero,
+                                  separatorBuilder: (_, __) =>
+                                      SizedBox.shrink(),
+                                  itemCount: controller.nearbyLocations.length,
+                                  itemBuilder: (context, index) {
+                                    final loc =
+                                        controller.nearbyLocations[index];
+                                    return LocationCard(
+                                      location: loc,
+                                      onTap: () {},
+                                      animateOnBuild: false,
+                                    );
+                                  },
+                                )
+                              : GridView.builder(
+                                  shrinkWrap: true,
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  padding: EdgeInsets.zero,
+                                  gridDelegate:
+                                      const SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 2,
+                                    childAspectRatio: 2.156,
+                                  ),
+                                  itemCount: controller.nearbyLocations.length,
+                                  itemBuilder: (context, index) {
+                                    final loc =
+                                        controller.nearbyLocations[index];
+                                    return LocationCard(
+                                      location: loc,
+                                      onTap: () {},
+                                      animateOnBuild: false,
+                                    );
+                                  },
+                                );
                         }),
                         const SizedBox(
                             height: 100), // For spacing above the button

@@ -16,6 +16,7 @@ import 'package:nyoko/dashboard/screens/checklist/checklist.dart';
 import 'package:nyoko/dashboard/screens/rank/leaderboard.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
 import 'package:nyoko/packages/screens/book-now.dart';
+import 'package:nyoko/packages/screens/book.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/packages/screens/package-detail/view-package.dart';
 import 'package:nyoko/packages/screens/packages-screen.dart';
@@ -266,7 +267,7 @@ class AppRouteList {
               (state.extra as Map).containsKey('locationId')) {
             locationId = (state.extra as Map)['locationId'] as int?;
           }
-          return BooknowScreen(locationId: locationId);
+          return BookNowScreen(locationId: locationId);
         },
       );
 
