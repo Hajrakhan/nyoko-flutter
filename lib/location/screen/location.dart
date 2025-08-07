@@ -386,7 +386,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                           extra: {"locationId": int.parse(location.id)});
                     },
                     child: const Text(
-                      'Book Photoshoot',
+                      'Capture Memories Here',
                       style: TextStyle(
                         color: ColorConsts.kBackgroundColor,
                         fontSize: 19,
