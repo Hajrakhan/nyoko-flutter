@@ -393,7 +393,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                     // List view
                     locations.isEmpty
                         ? const Center(child: Text('No locations found'))
-                        : MediaQuery.of(context).size.width > 300
+                        : MediaQuery.of(context).size.width > 600
                             ? GridView.builder(
                                 gridDelegate:
                                     const SliverGridDelegateWithFixedCrossAxisCount(
