@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_svg/svg.dart';
@@ -85,33 +87,39 @@ class LayoutScaffold1 extends StatelessWidget {
         extendBodyBehindAppBar: true,
         extendBody: true,
         bottomNavigationBar: !kIsWeb
-            ? Obx(() {
-                isPhotographer = AuthController().isVerifiedPhotographer;
-                return BottomNavigationBar(
-                    selectedLabelStyle: isTablet
-                        ? labelStyleWeb(selectedColor)
-                        : labelStyle(
-                            selectedColor,
-                          ),
-                    unselectedLabelStyle: isTablet
-                        ? labelStyleWeb(unselectedColor)
-                        : labelStyle(unselectedColor),
-                    backgroundColor: ColorConsts.kBackgroundColor,
-                    currentIndex: bottombarController.selectedIndex.value,
-                    // currentIndex:
-                    type: BottomNavigationBarType.fixed,
-                    selectedItemColor: selectedColor,
-                    unselectedItemColor: unselectedColor,
-                    onTap: (int index) {
-                      _goOtherTab(context, index);
-                    },
-                    items: getItem(isTablet));
-              })
-            : null,
+            ? bodyWidget(isTablet, context)
+            : size < 800
+                ? bodyWidget(isTablet, context)
+                : null,
         body: SafeArea(
             top: false,
             bottom: MediaQuery.of(context).viewInsets.bottom > 0 ? false : true,
             child: child));
+  }
+
+  Widget bodyWidget(bool isTablet, context) {
+    return Obx(() {
+      isPhotographer = AuthController().isVerifiedPhotographer;
+      return BottomNavigationBar(
+          selectedLabelStyle: isTablet
+              ? labelStyleWeb(selectedColor)
+              : labelStyle(
+                  selectedColor,
+                ),
+          unselectedLabelStyle: isTablet
+              ? labelStyleWeb(unselectedColor)
+              : labelStyle(unselectedColor),
+          backgroundColor: ColorConsts.kBackgroundColor,
+          currentIndex: bottombarController.selectedIndex.value,
+          // currentIndex:
+          type: BottomNavigationBarType.fixed,
+          selectedItemColor: selectedColor,
+          unselectedItemColor: unselectedColor,
+          onTap: (int index) {
+            _goOtherTab(context, index);
+          },
+          items: getItem(isTablet));
+    });
   }
 
   TextStyle labelStyle(Color? color) {
@@ -142,25 +150,42 @@ class LayoutScaffold1 extends StatelessWidget {
                         color: Color.fromRGBO(32, 31, 31, 1)),
                     padding:
                         const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
-                    child: Icon(Icons.add,
-                        size: isTablet! ? 40 : 30,
-                        color:
-                            bottombarController.selectedIndex.value == indexNo
-                                ? ColorConsts.kBodyTextColor
-                                : Colors.black))
+                    child: isTablet!
+                        ? Icon(Icons.add,
+                            size: 40,
+                            color: bottombarController.selectedIndex.value ==
+                                    indexNo
+                                ? selectedColor
+                                : unselectedColor)
+                        : Icon(Icons.add,
+                            color: bottombarController.selectedIndex.value ==
+                                    indexNo
+                                ? selectedColor
+                                : unselectedColor))
                 : Container(
                     padding:
                         const EdgeInsets.symmetric(vertical: 5, horizontal: 6),
-                    child: Image.asset(
-                      assetName,
-                      width: 40,
-                      height: isTablet! ? 40 : 30,
-                      fit: BoxFit.contain,
-                      color: bottombarController.selectedIndex.value == indexNo
-                          ? selectedColor
-                          : unselectedColor,
-                      colorBlendMode: BlendMode.srcATop,
-                    ),
+                    child: isTablet!
+                        ? Image.asset(
+                            assetName,
+                            width: 40,
+                            height: 40,
+                            fit: BoxFit.contain,
+                            color: bottombarController.selectedIndex.value ==
+                                    indexNo
+                                ? selectedColor
+                                : unselectedColor,
+                            colorBlendMode: BlendMode.srcATop,
+                          )
+                        : Image.asset(
+                            assetName,
+                            fit: BoxFit.contain,
+                            color: bottombarController.selectedIndex.value ==
+                                    indexNo
+                                ? selectedColor
+                                : unselectedColor,
+                            colorBlendMode: BlendMode.srcATop,
+                          ),
                   ),
             if (anyNew)
               Positioned(
