@@ -310,7 +310,10 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                                         controller.nearbyLocations[index];
                                     return LocationCard(
                                       location: loc,
-                                      onTap: () {},
+                                      onTap: () {
+                                        GoRouter.of(context)
+                                            .go('/home/location/${loc.slug}');
+                                      },
                                       animateOnBuild: false,
                                     );
                                   },
