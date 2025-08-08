@@ -32,14 +32,9 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
   bool _isMapReady = false;
   bool _isMapCreated = false;
   static const CameraPosition _initialCameraPosition = CameraPosition(
-<<<<<<< HEAD
     target:
         LatLng(25.281997503328135, 51.5314921608459), // Custom Doha location
     zoom: 12, // Zoomed out a bit for better overview
-=======
-    target: LatLng(25.2854, 51.5310), // Doha, Qatar
-    zoom: 12, // or 14
->>>>>>> 7531412c (changes in search home screen)
   );
 
   final String _darkMapStyle = '''
@@ -244,78 +239,6 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                               blurRadius: 8,
                               offset: const Offset(0, 2),
                             ),
-<<<<<<< HEAD
-                          )
-                        ],
-                      ),
-                    ),
-                  ),
-                  const Spacer(),
-                  Padding(
-                    padding: const EdgeInsets.only(right: 16.0),
-                    child: Text(
-                      '${locations.length} locations',
-                      style: TextStyle(
-                          color: ColorConsts.kBodyTextColor,
-                          fontSize: isTablet ? 22 : 15,
-                          fontWeight: FontWeight.bold),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            // Content area with IndexedStack
-            Expanded(
-              child: IndexedStack(
-                index: _selectedSegment,
-                children: [
-                  // Map view
-                  Stack(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.only(top: 20),
-                        height: MediaQuery.of(context).size.height - 220,
-                        width: MediaQuery.of(context).size.width,
-                        child: GestureDetector(
-                          onTap: _dismissLocationCard,
-                          behavior: HitTestBehavior.translucent,
-                          child: GoogleMap(
-                            key: _mapKey,
-                            mapType: MapType.normal,
-                            initialCameraPosition: _initialCameraPosition,
-                            markers: _buildMarkers(locations),
-                            onMapCreated: (controllerMap) async {
-                              if (!_isMapCreated && !_controller.isCompleted) {
-                                _isMapCreated = true;
-                                _mapController = controllerMap;
-                                _controller.complete(controllerMap);
-                                // ignore: deprecated_member_use
-                                await controllerMap.setMapStyle(_darkMapStyle);
-
-                                // Set map ready without triggering rebuild
-                                _isMapReady = true;
-
-                                // Auto-select location if locations are already loaded
-                                final locations = controller.mapLocations;
-                                if (locations.isNotEmpty &&
-                                    _selectedLocation == null) {
-                                  // Small delay to ensure map is fully ready
-                                  Future.delayed(
-                                      const Duration(milliseconds: 200), () {
-                                    _autoSelectLocationWithId(38);
-                                  });
-                                }
-                              }
-                            },
-                            myLocationEnabled: false,
-                            myLocationButtonEnabled: false,
-                            zoomControlsEnabled: false,
-                            buildingsEnabled: false,
-                            mapToolbarEnabled: false,
-                            scrollGesturesEnabled: true,
-                            zoomGesturesEnabled: true,
-                          ),
-=======
                           ],
                         ),
                         child: Row(
@@ -338,7 +261,6 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                               ),
                             )
                           ],
->>>>>>> 7531412c (changes in search home screen)
                         ),
                       ),
                     ),
