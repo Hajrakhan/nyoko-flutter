@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/notifications/controller/notification_controller.dart';
@@ -26,7 +27,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, constraints) {
       if (constraints.maxWidth > 900) {
-        return NotificationsScreenWeb();
+        return kIsWeb ? NotificationsScreenWeb() : NotificationAppScreen();
       } else {
         return NotificationAppScreen();
       }
