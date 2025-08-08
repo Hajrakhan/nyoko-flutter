@@ -296,19 +296,31 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                             behavior: HitTestBehavior.translucent,
                             child: GoogleMap(
                               mapType: MapType.normal,
-                              initialCameraPosition: locations.isNotEmpty
-                                  ? CameraPosition(
-                                      target: LatLng(locations.first.latitude,
-                                          locations.first.longitude),
-                                      zoom: 12)
-                                  : _initialCameraPosition,
+                              initialCameraPosition: _initialCameraPosition,
                               markers: _buildMarkers(locations),
                               onMapCreated: (controllerMap) async {
                                 await controllerMap.setMapStyle(_darkMapStyle);
+                                if (!_isMapCreated &&
+                                    !_controller.isCompleted) {
+                                  _isMapCreated = true;
+                                  _mapController = controllerMap;
+                                  _controller.complete(controllerMap);
+                                  // ignore: deprecated_member_use
 
-                                _mapController = controllerMap;
-                                _controller.complete(controllerMap);
-                                // ignore: deprecated_member_use
+                                  // Set map ready without triggering rebuild
+                                  _isMapReady = true;
+
+                                  // Auto-select location if locations are already loaded
+                                  final locations = controller.mapLocations;
+                                  if (locations.isNotEmpty &&
+                                      _selectedLocation == null) {
+                                    // Small delay to ensure map is fully ready
+                                    Future.delayed(
+                                        const Duration(milliseconds: 200), () {
+                                      _autoSelectLocationWithId(38);
+                                    });
+                                  }
+                                }
                               },
                               myLocationEnabled: false,
                               myLocationButtonEnabled: false,
