@@ -29,9 +29,12 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
   GoogleMapController? _mapController;
   Completer<GoogleMapController> _controller = Completer<GoogleMapController>();
   Key _mapKey = UniqueKey();
+  bool _isMapReady = false;
+  bool _isMapCreated = false;
   static const CameraPosition _initialCameraPosition = CameraPosition(
-    target: LatLng(25.2854, 51.5310), // Doha, Qatar
-    zoom: 6, // or 14
+    target:
+        LatLng(25.281997503328135, 51.5314921608459), // Custom Doha location
+    zoom: 12, // Zoomed out a bit for better overview
   );
 
   final String _darkMapStyle = '''
@@ -74,6 +77,51 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
     controller.fetchMapLocations("");
     super.initState();
     _loadCustomMarker();
+
+    // Listen for when locations are loaded and auto-select location with ID 38
+    ever(controller.mapLocations, (locations) {
+      if (locations.isNotEmpty && _selectedLocation == null) {
+        // Delay to ensure map is ready
+        Future.delayed(const Duration(milliseconds: 100), () {
+          if (_isMapReady) {
+            _autoSelectLocationWithId(38);
+          }
+        });
+      }
+    });
+  }
+
+  void _autoSelectLocationWithId(int locationId) {
+    final locations = controller.mapLocations;
+
+    ExploreLocation? targetLocation;
+
+    try {
+      targetLocation = locations.firstWhere(
+        (location) => location.id == locationId.toString(),
+      );
+    } catch (e) {
+      return; // Don't select anything if the specific ID is not found
+    }
+
+    if (targetLocation != null) {
+      // Ensure we're in the correct widget context
+      if (mounted) {
+        setState(() {
+          _selectedLocation = targetLocation;
+        });
+
+        // Animate camera to the selected location
+        if (_mapController != null) {
+          _mapController!.animateCamera(
+            CameraUpdate.newLatLngZoom(
+              LatLng(targetLocation.latitude, targetLocation.longitude),
+              16, // Closer zoom for selected location
+            ),
+          );
+        }
+      }
+    }
   }
 
   Future<void> _loadCustomMarker() async {
@@ -115,6 +163,9 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
   @override
   void dispose() {
     _mapController?.dispose();
+    _controller = Completer<GoogleMapController>();
+    _isMapCreated = false;
+    _isMapReady = false;
     super.dispose();
   }
 
@@ -241,19 +292,32 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                           onTap: _dismissLocationCard,
                           behavior: HitTestBehavior.translucent,
                           child: GoogleMap(
+                            key: _mapKey,
                             mapType: MapType.normal,
-                            initialCameraPosition: locations.isNotEmpty
-                                ? CameraPosition(
-                                    target: LatLng(locations.first.latitude,
-                                        locations.first.longitude),
-                                    zoom: 2)
-                                : _initialCameraPosition,
+                            initialCameraPosition: _initialCameraPosition,
                             markers: _buildMarkers(locations),
                             onMapCreated: (controllerMap) async {
-                              _mapController = controllerMap;
-                              _controller.complete(controllerMap);
-                              // ignore: deprecated_member_use
-                              await controllerMap.setMapStyle(_darkMapStyle);
+                              if (!_isMapCreated && !_controller.isCompleted) {
+                                _isMapCreated = true;
+                                _mapController = controllerMap;
+                                _controller.complete(controllerMap);
+                                // ignore: deprecated_member_use
+                                await controllerMap.setMapStyle(_darkMapStyle);
+
+                                // Set map ready without triggering rebuild
+                                _isMapReady = true;
+
+                                // Auto-select location if locations are already loaded
+                                final locations = controller.mapLocations;
+                                if (locations.isNotEmpty &&
+                                    _selectedLocation == null) {
+                                  // Small delay to ensure map is fully ready
+                                  Future.delayed(
+                                      const Duration(milliseconds: 200), () {
+                                    _autoSelectLocationWithId(38);
+                                  });
+                                }
+                              }
                             },
                             myLocationEnabled: false,
                             myLocationButtonEnabled: false,
