@@ -1,4 +1,5 @@
 import 'package:nyoko/models/file.dart';
+import 'package:nyoko/models/portfolio-images.dart';
 
 class ExploreLocation {
   final String id;
@@ -9,7 +10,7 @@ class ExploreLocation {
   final double latitude;
   final double longitude;
   final bool isFeatured;
-  final List<FileModel> images;
+  final List<PortfolioImage> images;
   final bool liked;
 
   ExploreLocation({
@@ -36,7 +37,7 @@ class ExploreLocation {
         longitude: (double.parse(json['longitude'])).toDouble(),
         isFeatured: json['is_featured'] as bool,
         images: (json['images'] as List<dynamic>?)
-                ?.map((e) => FileModel.fromMap(e as Map<String, dynamic>))
+                ?.map((e) => PortfolioImage.fromMap(e as Map<String, dynamic>))
                 .toList() ??
             [],
         liked: json['liked'] ?? false,

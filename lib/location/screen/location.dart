@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
 import '../controller/location_controller.dart';
 import '../../Utils/consts/color_consts.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -145,20 +146,31 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                             },
                             itemBuilder: (context, index) {
                               final img = location.images[index];
-                              return Image.network(
-                                img.file ?? '',
-                                width: double.infinity,
-                                height: isTablet ? 500 : 360,
-                                fit: BoxFit.cover,
-                                errorBuilder: (context, error, stackTrace) =>
-                                    Container(
-                                  height: 360,
-                                  color: ColorConsts.kBodyTextColor,
-                                  child: const Icon(Icons.image_not_supported,
-                                      size: 48,
-                                      color: ColorConsts.kCancelButtonColor),
-                                ),
-                              );
+                              return InkWell(
+                                  onTap: () {
+                                    Navigator.of(context).push(
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                PhotographerPortfolioMobile(
+                                                    images: location.images)));
+                                  },
+                                  child: Image.network(
+                                    img.file ?? '',
+                                    width: double.infinity,
+                                    height: isTablet ? 500 : 360,
+                                    fit: BoxFit.cover,
+                                    errorBuilder:
+                                        (context, error, stackTrace) =>
+                                            Container(
+                                      height: 360,
+                                      color: ColorConsts.kBodyTextColor,
+                                      child: const Icon(
+                                          Icons.image_not_supported,
+                                          size: 48,
+                                          color:
+                                              ColorConsts.kCancelButtonColor),
+                                    ),
+                                  ));
                             },
                           ),
                         ),
