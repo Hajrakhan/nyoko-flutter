@@ -64,11 +64,12 @@ class PhotographerPortfolioImageView extends StatelessWidget {
       appBar: AppBar(),
       body: Container(
         // color: Colors.black.withOpacity(0.8),
-        padding: const EdgeInsets.only(top: 20),
+        // padding: const EdgeInsets.only(top: 20),
         child: Column(
           children: [
             Container(
-              height: MediaQuery.of(context).size.height * 0.71,
+              color: Colors.red,
+              height: MediaQuery.of(context).size.height * 0.6,
               child: PageView.builder(
                 controller: pageController,
                 itemCount: images.length,

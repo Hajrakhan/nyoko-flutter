@@ -6,6 +6,7 @@ class AppRoutes {
   static const String createProposal = "create-proposal";
   static const String viewProposal = "/view-proposal";
   static const String bookNow = "book";
+  static const String shootsScreen = "shoots";
 
   static const String becomePhotographerScreen = 'become-photographer';
   static String forgotPassword = 'forgot-password';

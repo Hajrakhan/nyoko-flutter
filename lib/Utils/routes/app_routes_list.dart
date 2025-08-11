@@ -22,6 +22,7 @@ import 'package:nyoko/packages/screens/package-detail/view-package.dart';
 import 'package:nyoko/packages/screens/packages-screen.dart';
 import 'package:nyoko/packages/screens/portfolio-view-screen.dart';
 import 'package:nyoko/quote/quote.dart';
+import 'package:nyoko/screens/shoots/shoots-screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
@@ -323,6 +324,20 @@ class AppRouteList {
         },
         builder: (_, __) {
           return LikedPhotos();
+        },
+      );
+  shootsScreen(_shellNavigatorKey, String path) => GoRoute(
+        parentNavigatorKey: _shellNavigatorKey,
+        path: path,
+        redirect: (context, state) {
+          if (kIsWeb && state.fullPath == '/${AppRoutes.shootsScreen}') {
+            js.WebFunctions().openUrl('/${AppRoutes.shootsScreen}');
+          } else {
+            return redirectToLogin(state);
+          }
+        },
+        builder: (_, __) {
+          return UserProfileScreen();
         },
       );
 

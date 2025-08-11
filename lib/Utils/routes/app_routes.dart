@@ -147,6 +147,8 @@ GoRouter appRoutes = GoRouter(
             routes: [
               AppRouteList()
                   .likedPhotos(_shellNavigatorKey, AppRoutes.likedPhotos),
+              AppRouteList()
+                  .shootsScreen(_shellNavigatorKey, AppRoutes.shootsScreen),
               AppRouteList().profileScreen(
                   _shellNavigatorKey, '${AppRoutes.profileScreen}/:index'),
               AppRouteList()

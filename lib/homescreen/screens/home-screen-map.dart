@@ -119,6 +119,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: ColorConsts.kBackgroundColor,
       extendBodyBehindAppBar: true,
       body: Obx(() {
         if (controller.mapLocationsLoading.value) {
