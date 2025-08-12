@@ -30,6 +30,7 @@ class BookingDetailController extends GetxController {
   final TextEditingController reviewController = TextEditingController();
   RxBool isError = false.obs;
   ScrollController yourScrollController = ScrollController();
+  Map<String, dynamic>? selectedFolder;
 
   RxString error = "".obs;
   Rx<ProposalModel> proposal = ProposalModel().obs;
@@ -60,6 +61,7 @@ class BookingDetailController extends GetxController {
     isError.value = false;
     error.value = "";
     ratingSelected.value = 0;
+    selectedFolder = null;
   }
 
   setSelectedBooking(BookingModel booking) {
@@ -80,6 +82,15 @@ class BookingDetailController extends GetxController {
       linkController.value.text = folderName!.externalLink!;
     }
     isLinkLoading.value = false;
+    return folderName;
+  }
+
+  getDeliverables2(id) async {
+    print("getDeliverables");
+    isLinkLoading.value = true;
+    PhotovaultBackend photovaultBackend = PhotovaultBackend();
+    folderName = await photovaultBackend.getFolder(id);
+    return folderName;
   }
 
   String get bookingStatus => selectedBooking!.value.bookingStatus!.name;

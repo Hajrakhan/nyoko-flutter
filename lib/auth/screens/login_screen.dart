@@ -12,6 +12,7 @@ import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
+import 'package:nyoko/auth/widgets/login-with-google.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
@@ -379,7 +380,7 @@ class LoginScreen extends StatelessWidget {
                         },
                         context: context),
                     const SizedBox(
-                      height: 48,
+                      height: 30,
                     ),
                     GestureDetector(
                       onTap: () => controller.forgetPassword(context),
@@ -389,6 +390,10 @@ class LoginScreen extends StatelessWidget {
                             ColorConsts.kHeadingsAndLogosColor, true),
                       ),
                     ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    LoginWithGoogle(),
                   ],
                 ),
               ),

@@ -176,6 +176,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
   Widget build(BuildContext context) {
     final isTablet = MediaQuery.of(context).size.shortestSide >= 600;
     return Scaffold(
+      backgroundColor: ColorConsts.kBackgroundColor,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         title: SizedBox(

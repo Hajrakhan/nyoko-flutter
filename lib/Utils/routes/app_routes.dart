@@ -7,6 +7,7 @@ import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/routes/app_routes_list.dart';
 import 'package:nyoko/Utils/navigation/bottombarnew.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
+import 'package:nyoko/bookings/booking-detail/screens/photosScreen.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings_screen-app.dart';
 import 'package:nyoko/dashboard/screens/dashboard/dashboard.dart';
 import 'package:nyoko/homescreen/screens/home_screen.dart';
@@ -113,6 +114,15 @@ GoRouter appRoutes = GoRouter(
             ]),
         AppRouteList().bookNow(_shellNavigatorKey),
         GoRoute(
+          path: '/${AppRoutes.photos}',
+          redirect: (context, state) => redirectToLogin(state),
+          parentNavigatorKey: _shellNavigatorKey,
+          pageBuilder: (context, state) {
+            return NoTransitionPage(child: PhotosScreen(id: 3010));
+          },
+          routes: [],
+        ),
+        GoRoute(
           path: '/${AppRoutes.photoshootsScreen}',
           redirect: (context, state) => redirectToLogin(state),
           parentNavigatorKey: _shellNavigatorKey,
@@ -137,6 +147,8 @@ GoRouter appRoutes = GoRouter(
             routes: [
               AppRouteList()
                   .likedPhotos(_shellNavigatorKey, AppRoutes.likedPhotos),
+              AppRouteList()
+                  .shootsScreen(_shellNavigatorKey, AppRoutes.shootsScreen),
               AppRouteList().profileScreen(
                   _shellNavigatorKey, '${AppRoutes.profileScreen}/:index'),
               AppRouteList()

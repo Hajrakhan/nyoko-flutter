@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:http/http.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
@@ -256,6 +257,16 @@ class Auth {
     print("loging out");
     String deviceToken = storage.getItem('device_token') ?? '';
     print(deviceToken);
+    final GoogleSignIn _googleSignIn = GoogleSignIn(
+      scopes: [
+        'email',
+        'https://www.googleapis.com/auth/drive',
+        'https://www.googleapis.com/auth/drive.readonly',
+      ],
+    );
+
+    final account = await _googleSignIn.signOut();
+    print(account);
 
     if (deviceToken.isNotEmpty) {
       print("inside if $deviceToken");

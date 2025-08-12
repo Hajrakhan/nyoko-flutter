@@ -93,7 +93,7 @@ class PhotovaultBackend {
   Future<DeliverableModel?> getFolder(bookingId) async {
     try {
       final response = await ApiWrapper.get('/files/get-dilivry/$bookingId/',
-          isauthenticated: true);
+          isauthenticated: false);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
 
