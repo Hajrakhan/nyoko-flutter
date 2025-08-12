@@ -76,7 +76,7 @@ class LayoutScaffold1 extends StatelessWidget {
                   ? 1
                   : location == '/${AppRoutes.bookNow}'
                       ? 2
-                      : location == '/${AppRoutes.notificationScreen}'
+                      : location == '/${AppRoutes.userFeedRoute}'
                           ? 3
                           : location == '/${AppRoutes.settinScreen}'
                               ? 4
@@ -249,7 +249,7 @@ class LayoutScaffold1 extends StatelessWidget {
         customNavBarItem(
           initialLocation: '/${AppRoutes.notificationScreen}',
           AppIcons.notificationsIcon,
-          "Alerts",
+          "Feed",
           !AuthController().isVerifiedPhotographer ? 3 : 2,
           anyNew: chatController.newNotificationCount > 0 ||
                   chatController.haveNewNotificationsOnOtherSide > 0

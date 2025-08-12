@@ -3,6 +3,7 @@
 import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:get/get.dart';
@@ -10,6 +11,7 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/env_file.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/autocompletetextfieldplaces.dart';
 import 'package:nyoko/models/prediction.dart';
 import '../../Utils/consts/color_consts.dart';
@@ -175,6 +177,32 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
     final isTablet = MediaQuery.of(context).size.shortestSide >= 600;
     return Scaffold(
       extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        title: SizedBox(
+          width: 80,
+          child: Image.asset(
+            AppIcons.appLogo,
+            fit: BoxFit.contain,
+          ),
+        ),
+        centerTitle: false,
+        actions: [
+          Padding(
+              padding: const EdgeInsets.only(right: 20),
+              child: InkWell(
+                  onTap: () {
+                    GoRouter.of(context).go('/${AppRoutes.notificationScreen}');
+                  },
+                  child: Image.asset(
+                    AppIcons.notificationsIcon,
+                    width: 22,
+                    height: 22,
+                    fit: BoxFit.contain,
+                    color: ColorConsts.kBodyTextColor,
+                    colorBlendMode: BlendMode.srcATop,
+                  ))),
+        ],
+      ),
       body: Obx(() {
         if (controller.mapLocationsLoading.value) {
           return const Center(child: CircularProgressIndicator());
@@ -183,7 +211,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
         return Column(
           children: [
             // Top spacing
-            const SizedBox(height: 50),
+            const SizedBox(height: 120),
             // Search bar - always visible
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -195,8 +223,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
             if (controller.showMap.value)
               Container(
                 height: 56,
-                margin: EdgeInsets.symmetric(
-                    horizontal: 10, vertical: isTablet ? 20 : 0),
+                margin: EdgeInsets.symmetric(vertical: isTablet ? 20 : 0),
                 decoration: BoxDecoration(
                   color: ColorConsts.kBackgroundColor,
                   borderRadius: BorderRadius.circular(16),
@@ -456,7 +483,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
     final isTablet = MediaQuery.of(context).size.shortestSide >= 600;
     final fontSize = isTablet ? 20.0 : 16.0;
     final padding = isTablet ? 24.0 : 16.0;
-    final verticalPadding = isTablet ? 20.0 : 16.0;
+    final verticalPadding = isTablet ? 20.0 : 12.0;
 
     return GooglePlaceAutoCompleteTextField(
       textEditingController: controller.searchController.value,
@@ -465,14 +492,13 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
       onChange: (value) {
         controller.showMap.value = false;
       },
-
       inputDecoration: InputDecoration(
         contentPadding: EdgeInsets.symmetric(
             horizontal: padding, vertical: verticalPadding),
         fillColor: ColorConsts.kInputFieldColor,
         filled: true,
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+          borderRadius: BorderRadius.circular(15),
           borderSide: const BorderSide(
             color: ColorConsts.kInputFieldColor,
           ),
@@ -505,7 +531,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
               )
             : null,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+          borderRadius: BorderRadius.circular(15),
           borderSide: const BorderSide(
             color: ColorConsts.kInputFieldColor,
           ),

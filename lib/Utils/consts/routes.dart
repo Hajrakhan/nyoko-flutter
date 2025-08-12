@@ -3,6 +3,9 @@ class AppRoutes {
 
 //adminHome
 
+//bottom bar
+  static const String userFeedRoute = 'user-feed';
+
   static const String createProposal = "create-proposal";
   static const String viewProposal = "/view-proposal";
   static const String bookNow = "book";
