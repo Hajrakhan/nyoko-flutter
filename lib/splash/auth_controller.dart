@@ -143,6 +143,11 @@ class AuthController extends GetxController {
     return storage.getItem('id');
   }
 
+  String get getUsername {
+    LocalStorage storage = LocalStorage('nyoko');
+    return storage.getItem('username');
+  }
+
   bool get isAuth {
     return Auth.storage.getItem('token') != null;
   }

@@ -1,9 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:get/get_state_manager/src/simple/get_view.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:nyoko/screens/user-profile/settings-drawer.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/settings/profile/controller/user-profile-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 // Mock album model
 class Album {
@@ -51,11 +60,14 @@ class UserProfileScreen extends StatefulWidget {
 
 class _UserProfileScreenState extends State<UserProfileScreen> {
   ProfileController profileController = ProfileController();
+  UserProfileController userProfileController =
+      Get.put(UserProfileController());
 
   @override
   void initState() {
     // TODO: implement initState
     profileController.getProfile();
+    userProfileController.getMapUploads();
     super.initState();
   }
 
@@ -65,11 +77,33 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
         length: 3,
         child: Scaffold(
           appBar: AppBar(
+            title: SizedBox(
+              width: 80,
+              child: Image.asset(
+                AppIcons.appLogo,
+                fit: BoxFit.contain,
+              ),
+            ),
             centerTitle: false,
             backgroundColor: Colors.transparent,
             elevation: 0,
-            leading: backButton((context)),
+            actions: [
+              Padding(
+                  padding: EdgeInsets.only(right: 20),
+                  child: Builder(
+                    builder: (context) => IconButton(
+                      onPressed: () {
+                        Scaffold.of(context).openEndDrawer();
+                      },
+                      icon: Icon(
+                        Icons.menu,
+                        color: ColorConsts.kBodyTextColor,
+                      ),
+                    ),
+                  ))
+            ],
           ),
+          endDrawer: buildDrawer(context),
           backgroundColor: Colors.black,
           body: Padding(
             padding: const EdgeInsets.only(top: 20, left: 12, right: 12),
@@ -88,30 +122,62 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                                         .profile.value.profileImage!)
                                     : null,
                             backgroundColor: Colors.grey[800],
-                            child:
-                                profileController.profile.value.profileImage ==
-                                        null
-                                    ? const Icon(Icons.person,
-                                        size: 40, color: Colors.white54)
-                                    : null,
+                            child: (profileController
+                                            .profile.value.profileImage ==
+                                        null ||
+                                    profileController
+                                            .profile.value.profileImage ==
+                                        "")
+                                ? const Icon(Icons.person, color: Colors.white)
+                                : null, // optional for placeholder background
                           ),
                           const SizedBox(width: 16),
                           Expanded(
                             child: Column(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "${profileController.profile.value.firstName ?? ""} ${profileController.profile.value.lastName ?? ""}",
+                                  "${profileController.profile.value.firstName ?? ""} ${profileController.profile.value.lastName ?? ""}"
+                                      .capitalize!,
                                   style: const TextStyle(
                                       fontSize: 20,
                                       fontWeight: FontWeight.bold,
                                       color: Colors.white),
                                 ),
+                                if (profileController.profile.value.about != "")
+                                  Padding(
+                                      padding:
+                                          EdgeInsets.symmetric(vertical: 2),
+                                      child: Text(
+                                        profileController.profile.value.about ??
+                                            "",
+                                        maxLines: 1,
+                                        style: const TextStyle(
+                                            color: Colors.white70,
+                                            fontSize: 11),
+                                      )),
                                 const SizedBox(height: 4),
-                                Text(
-                                  profileController.profile.value.about ?? "",
-                                  style: const TextStyle(color: Colors.white70),
-                                ),
+                                InkWell(
+                                  onTap: () {
+                                    GoRouter.of(context).go(
+                                        "/${AppRoutes.profileScreen}/${encodeBookingId("1")}");
+                                  },
+                                  child: Container(
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 10, vertical: 5),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(7),
+                                      border: Border.all(
+                                          color: ColorConsts.kBodyTextColor
+                                              .withOpacity(0.6),
+                                          width: 1),
+                                    ),
+                                    child: const Text(
+                                      "Edit Profile",
+                                    ),
+                                  ),
+                                )
                               ],
                             ),
                           ),
@@ -154,15 +220,15 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                Expanded(
-                  child: TabBarView(
-                    children: [
-                      AlbumGrid(albums: mockAlbums),
-                      AlbumGrid(albums: mockAlbums.sublist(0, 2)),
-                      AlbumGrid(albums: mockAlbums.sublist(1)),
-                    ],
-                  ),
-                ),
+                // Expanded(
+                //   child: TabBarView(
+                //     children: [
+                //       AlbumGrid(albums: mockAlbums),
+                //       AlbumGrid(albums: mockAlbums.sublist(0, 2)),
+                //       AlbumGrid(albums: mockAlbums.sublist(1)),
+                //     ],
+                //   ),
+                // ),
               ],
             ),
           ),

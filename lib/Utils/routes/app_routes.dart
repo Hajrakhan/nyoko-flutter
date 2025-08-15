@@ -10,9 +10,10 @@ import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/photosScreen.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings_screen-app.dart';
 import 'package:nyoko/dashboard/screens/dashboard/dashboard.dart';
-import 'package:nyoko/homescreen/screens/home_screen.dart';
+import 'package:nyoko/screens/map-screens/map_screen.dart';
 import 'package:nyoko/notifications/screens/notifications/notifications.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/screens/feed-screen/feed-screen.dart';
 import 'package:nyoko/settings/screens/settings-screen.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/splash/splash_screen.dart';
@@ -80,6 +81,23 @@ GoRouter appRoutes = GoRouter(
           pageBuilder: (BuildContext context, state) {
             return NoTransitionPage(child: HomeScreen(key: UniqueKey()));
           },
+          routes: [],
+        ),
+        GoRoute(
+          path: '/${AppRoutes.mapScreen}',
+          parentNavigatorKey: _shellNavigatorKey,
+          redirect: (context, state) {
+            final path = state.uri.toString();
+
+            if (kIsWeb && state.fullPath == '/map-view') {
+              js.WebFunctions().openUrl('/map-view');
+            }
+
+            return null;
+          },
+          pageBuilder: (BuildContext context, state) {
+            return NoTransitionPage(child: MapScreen(key: UniqueKey()));
+          },
           routes: [
             AppRouteList().quoteScreen(
               _shellNavigatorKey,
@@ -137,37 +155,10 @@ GoRouter appRoutes = GoRouter(
             ),
           ],
         ),
-        GoRoute(
-            parentNavigatorKey: _shellNavigatorKey,
-            redirect: (context, state) => redirectToLogin(state),
-            path: '/${AppRoutes.settinScreen}',
-            pageBuilder: (context, state) {
-              return NoTransitionPage(child: SettingScreen());
-            },
-            routes: [
-              AppRouteList()
-                  .likedPhotos(_shellNavigatorKey, AppRoutes.likedPhotos),
-              AppRouteList()
-                  .shootsScreen(_shellNavigatorKey, AppRoutes.shootsScreen),
-              AppRouteList().profileScreen(
-                  _shellNavigatorKey, '${AppRoutes.profileScreen}/:index'),
-              AppRouteList()
-                  .accountScreen(_shellNavigatorKey, AppRoutes.accountScreen),
-              AppRouteList().termsAndConditions(
-                  _shellNavigatorKey, AppRoutes.termsAndConditions),
-              AppRouteList().sendinviteScreen(
-                  _shellNavigatorKey, AppRoutes.sendinviteScreen),
-              AppRouteList().privacyPolicyScreen(
-                  _shellNavigatorKey, AppRoutes.privacyPolicyScreen),
-              AppRouteList()
-                  .packagesScreen(_shellNavigatorKey, AppRoutes.packagesScreen),
-              AppRouteList()
-                  .feedbackScreen(_shellNavigatorKey, AppRoutes.feedbackScreen),
-              AppRouteList().becomPhotographer(
-                  _shellNavigatorKey, AppRoutes.becomePhotographerScreen),
-              AppRouteList().onBoardAsPhotographerScreen(
-                  _shellNavigatorKey, AppRoutes.onBoardAsPhotographerScreen)
-            ]),
+        AppRouteList()
+            .settingScreen(_shellNavigatorKey, '/${AppRoutes.settinScreen}'),
+        AppRouteList().userProfileScreen(
+            _shellNavigatorKey, '/${AppRoutes.userProfileRoute}'),
         AppRouteList().becomPhotographer(
             _shellNavigatorKey, '/${AppRoutes.becomePhotographerScreen}'),
         AppRouteList().onBoardAsPhotographerScreen(

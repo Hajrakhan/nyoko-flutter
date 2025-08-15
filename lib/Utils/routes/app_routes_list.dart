@@ -23,7 +23,7 @@ import 'package:nyoko/packages/screens/package-detail/view-package.dart';
 import 'package:nyoko/packages/screens/packages-screen.dart';
 import 'package:nyoko/packages/screens/portfolio-view-screen.dart';
 import 'package:nyoko/quote/quote.dart';
-import 'package:nyoko/screens/shoots/shoots-screen.dart';
+import 'package:nyoko/screens/user-profile/user-profile.dart';
 import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
@@ -37,6 +37,7 @@ import 'package:nyoko/settings/screens/account/account-screen.dart';
 import 'package:nyoko/settings/screens/feedback.dart';
 import 'package:nyoko/settings/screens/invite.dart';
 import 'package:nyoko/settings/screens/privacypolicy.dart';
+import 'package:nyoko/settings/screens/settings-screen.dart';
 import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
 import 'package:nyoko/location/screen/location.dart';
 
@@ -46,6 +47,36 @@ import 'package:nyoko/Utils/functions/web-functions.dart'
     if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
 
 class AppRouteList {
+  settingScreen(_shellNavigatorKey, String path) => GoRoute(
+          parentNavigatorKey: _shellNavigatorKey,
+          redirect: (context, state) => redirectToLogin(state),
+          path: path,
+          pageBuilder: (context, state) {
+            return NoTransitionPage(child: SettingScreen());
+          },
+          routes: [
+            AppRouteList()
+                .likedPhotos(_shellNavigatorKey, AppRoutes.likedPhotos),
+            AppRouteList().profileScreen(
+                _shellNavigatorKey, '${AppRoutes.profileScreen}/:index'),
+            AppRouteList()
+                .accountScreen(_shellNavigatorKey, AppRoutes.accountScreen),
+            AppRouteList().termsAndConditions(
+                _shellNavigatorKey, AppRoutes.termsAndConditions),
+            AppRouteList().sendinviteScreen(
+                _shellNavigatorKey, AppRoutes.sendinviteScreen),
+            AppRouteList().privacyPolicyScreen(
+                _shellNavigatorKey, AppRoutes.privacyPolicyScreen),
+            AppRouteList()
+                .packagesScreen(_shellNavigatorKey, AppRoutes.packagesScreen),
+            AppRouteList()
+                .feedbackScreen(_shellNavigatorKey, AppRoutes.feedbackScreen),
+            AppRouteList().becomPhotographer(
+                _shellNavigatorKey, AppRoutes.becomePhotographerScreen),
+            AppRouteList().onBoardAsPhotographerScreen(
+                _shellNavigatorKey, AppRoutes.onBoardAsPhotographerScreen)
+          ]);
+
   //AUTH
   calenderScreen(_shellNavigatorKey, String path) => GoRoute(
           path: path,
@@ -327,20 +358,41 @@ class AppRouteList {
           return LikedPhotos();
         },
       );
-  shootsScreen(_shellNavigatorKey, String path) => GoRoute(
-        parentNavigatorKey: _shellNavigatorKey,
-        path: path,
-        redirect: (context, state) {
-          if (kIsWeb && state.fullPath == '/${AppRoutes.shootsScreen}') {
-            js.WebFunctions().openUrl('/${AppRoutes.shootsScreen}');
-          } else {
-            return redirectToLogin(state);
-          }
-        },
-        builder: (_, __) {
-          return UserProfileScreen();
-        },
-      );
+  userProfileScreen(_shellNavigatorKey, String path) => GoRoute(
+          parentNavigatorKey: _shellNavigatorKey,
+          path: path,
+          redirect: (context, state) {
+            if (kIsWeb && state.fullPath == '/${AppRoutes.userProfileRoute}') {
+              js.WebFunctions().openUrl('/${AppRoutes.userProfileRoute}');
+            } else {
+              return redirectToLogin(state);
+            }
+          },
+          builder: (_, __) {
+            return UserProfileScreen();
+          },
+          routes: [
+            AppRouteList()
+                .likedPhotos(_shellNavigatorKey, AppRoutes.likedPhotos),
+            AppRouteList().profileScreen(
+                _shellNavigatorKey, '${AppRoutes.profileScreen}/:index'),
+            AppRouteList()
+                .accountScreen(_shellNavigatorKey, AppRoutes.accountScreen),
+            AppRouteList().termsAndConditions(
+                _shellNavigatorKey, AppRoutes.termsAndConditions),
+            AppRouteList().sendinviteScreen(
+                _shellNavigatorKey, AppRoutes.sendinviteScreen),
+            AppRouteList().privacyPolicyScreen(
+                _shellNavigatorKey, AppRoutes.privacyPolicyScreen),
+            AppRouteList()
+                .packagesScreen(_shellNavigatorKey, AppRoutes.packagesScreen),
+            AppRouteList()
+                .feedbackScreen(_shellNavigatorKey, AppRoutes.feedbackScreen),
+            AppRouteList().becomPhotographer(
+                _shellNavigatorKey, AppRoutes.becomePhotographerScreen),
+            AppRouteList().onBoardAsPhotographerScreen(
+                _shellNavigatorKey, AppRoutes.onBoardAsPhotographerScreen)
+          ]);
 
   privacyPolicyScreen(_shellNavigatorKey, String path) => GoRoute(
       path: path,

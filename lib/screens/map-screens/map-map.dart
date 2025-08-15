@@ -15,10 +15,10 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/autocompletetextfieldplaces.dart';
 import 'package:nyoko/models/prediction.dart';
 import '../../Utils/consts/color_consts.dart';
-import '../controller/home_controller.dart';
-import '../models/mapLocation.dart';
-import '../widgets/location_card.dart';
-import '../widgets/explore_app_bar.dart';
+import '../../homescreen/controller/home_controller.dart';
+import '../../homescreen/models/mapLocation.dart';
+import '../../homescreen/widgets/location_card.dart';
+import '../../homescreen/widgets/explore_app_bar.dart';
 
 class HomeScreenMap extends StatefulWidget {
   const HomeScreenMap({super.key});
@@ -194,7 +194,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                   onTap: () {
                     GoRouter.of(context).go('/${AppRoutes.notificationScreen}');
                   },
-                  child: Image.asset(
+                  child: SvgPicture.asset(
                     AppIcons.notificationsIcon,
                     width: 22,
                     height: 22,
@@ -212,7 +212,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
         return Column(
           children: [
             // Top spacing
-            const SizedBox(height: 120),
+            const SizedBox(height: 80),
             // Search bar - always visible
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 20),

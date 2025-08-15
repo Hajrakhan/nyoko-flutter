@@ -27,6 +27,21 @@ class Profile {
     }
   }
 
+  static Future<ProfileModel> getMapUploads() async {
+    try {
+      final response = await ApiWrapper.get(
+          '/files/map-location-image-submission-upload',
+          isauthenticated: true);
+      if (response.statusCode == 200) {
+        profile = ProfileModel.fromJson(utf8.decode(response.bodyBytes));
+        return profile!;
+      }
+      return profile!;
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
   //switch the profile
   static Future<String> switchProfile() async {
     try {

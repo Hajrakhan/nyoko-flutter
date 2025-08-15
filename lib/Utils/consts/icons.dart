@@ -1,23 +1,24 @@
 class AppIcons {
   //bottombar
-  static String homeIcon = 'assets/icons/home.png';
-  static String photoshootIcon = 'assets/icons/booking.png';
+  static String homeIcon = 'assets/icons/home.svg';
+  static String photoshootIcon = 'assets/icons/booking.svg';
+  static String profileIconsvg = 'assets/icons/profile.svg';
+  static String locationIconsvg = 'assets/icons/map.svg';
+  static String plusIconsvg = 'assets/icons/plus.svg';
+
+  static String notificationsIcon = 'assets/icons/notification.svg';
+
+  static String dashboardIcon = 'assets/icons/dashboard.svg';
+
   static String appLogo = 'assets/icons/logo1.jpg';
   static String appLogo2 = 'assets/icons/logo.jpg';
-
-  static String chatIcon2 = 'assets/icons/chat.png';
-  static String dashboardIcon = 'assets/icons/dashboard.png';
 
   static String packagesIcon = 'assets/icons/packages.svg';
   static String savedPhotosIcon = 'assets/icons/favourite.svg';
 
   static String rankingIcon = 'assets/icons/ranking.svg';
   static String roundedTickIcon = 'assets/icons/roundedTick.svg';
-  static String notificationsIcon = 'assets/icons/notification.png';
   static String calenderIconColored = 'assets/icons/calender_colored.svg';
-
-  static String profileIconpng = 'assets/icons/profile.png';
-  static String profileIconsvg = 'assets/icons/profile.svg';
 
 //settings
 
@@ -59,7 +60,7 @@ class AppIcons {
   static String successIcon = 'assets/icons/success.svg';
 
   //user profileIcon
-  static String shareWithMeIcon = 'assets/icons/share_with_me.svg';
+  static String shareWithMeIcon = 'assets/icons/shared_with_me.svg';
   static String myShootsIcon = 'assets/icons/my_shoots.svg';
   static String mapUploadsIcon = 'assets/icons/map_uploads.svg';
 }
