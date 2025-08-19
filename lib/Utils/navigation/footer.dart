@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -66,221 +67,227 @@ class FooterComponent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(children: [
-      Container(
-        decoration: BoxDecoration(
-          color: Colors.black,
-          border: Border(
-            top: BorderSide(color: ColorConsts.kCardsColor),
-          ),
-        ),
-        width: double.infinity,
-        padding: EdgeInsets.only(
-          bottom: 12,
-          top: 24,
-          left: MediaQuery.of(context).size.width * 0.045,
-          right: MediaQuery.of(context).size.width * 0.2,
-        ),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1600),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  // Company Info spans 2 on sm and 2 on lg
-                  Container(
-                    width: MediaQuery.of(context).size.width * 0.3,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+    return !kIsWeb
+        ? SizedBox()
+        : Column(children: [
+            Container(
+              decoration: BoxDecoration(
+                color: Colors.black,
+                border: Border(
+                  top: BorderSide(color: ColorConsts.kCardsColor),
+                ),
+              ),
+              width: double.infinity,
+              padding: EdgeInsets.only(
+                bottom: 12,
+                top: 24,
+                left: MediaQuery.of(context).size.width * 0.045,
+                right: MediaQuery.of(context).size.width * 0.2,
+              ),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 1600),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        // Logo
-                        Row(
-                          children: [
-                            Image.asset(
-                              'assets/icons/logo1.jpg',
-                              height: 70,
-                              fit: BoxFit.contain,
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 12),
-                        const Text(
-                          'See Qatar through the Eyes of Photographers.',
-                          style: TextStyle(
-                            color: Colors.grey,
-                            fontSize: 16,
+                        // Company Info spans 2 on sm and 2 on lg
+                        Container(
+                          width: MediaQuery.of(context).size.width * 0.3,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // Logo
+                              Row(
+                                children: [
+                                  Image.asset(
+                                    'assets/icons/logo1.jpg',
+                                    height: 70,
+                                    fit: BoxFit.contain,
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 12),
+                              const Text(
+                                'See Qatar through the Eyes of Photographers.',
+                                style: TextStyle(
+                                  color: Colors.grey,
+                                  fontSize: 16,
+                                ),
+                              ),
+                              const SizedBox(height: 16),
+                              Row(
+                                children: [
+                                  GestureDetector(
+                                    onTap: () => _launchUrl(_instagramUrl),
+                                    child: Container(
+                                      padding: const EdgeInsets.all(8),
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      child: SvgPicture.string(
+                                        _instagramSvg,
+                                        height: 20,
+                                        width: 20,
+                                        colorFilter: const ColorFilter.mode(
+                                            Colors.grey, BlendMode.srcIn),
+                                      ),
+                                    ),
+                                  ),
+                                  GestureDetector(
+                                    onTap: () => _launchUrl(_linkedinUrl),
+                                    child: Container(
+                                      padding: const EdgeInsets.all(8),
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      child: SvgPicture.string(
+                                        _linkedinSvg,
+                                        height: 20,
+                                        width: 20,
+                                        colorFilter: const ColorFilter.mode(
+                                            Colors.grey, BlendMode.srcIn),
+                                      ),
+                                    ),
+                                  ),
+                                  GestureDetector(
+                                    onTap: () => _launchUrl(_whatsappUrl),
+                                    child: Container(
+                                      padding: const EdgeInsets.all(8),
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      child: SvgPicture.string(
+                                        _whatsappSvg,
+                                        height: 20,
+                                        width: 20,
+                                        colorFilter: const ColorFilter.mode(
+                                            Colors.grey, BlendMode.srcIn),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              )
+                            ],
                           ),
                         ),
-                        const SizedBox(height: 16),
-                        Row(
-                          children: [
-                            GestureDetector(
-                              onTap: () => _launchUrl(_instagramUrl),
-                              child: Container(
-                                padding: const EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(12),
+                        //  Links
+                        Container(
+                            width: MediaQuery.of(context).size.width * 0.3,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                SizedBox(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      const Text(
+                                        'Quick Links',
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 18,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 15),
+                                      _FooterLink(
+                                          label: 'Privacy Policy',
+                                          href: _privacyPolicy),
+                                      const SizedBox(height: 10),
+                                      _FooterLink(
+                                          label: 'Terms & Conditions',
+                                          href: _terms),
+                                    ],
+                                  ),
                                 ),
-                                child: SvgPicture.string(
-                                  _instagramSvg,
-                                  height: 20,
-                                  width: 20,
-                                  colorFilter: const ColorFilter.mode(
-                                      Colors.grey, BlendMode.srcIn),
+                                // Support
+                                SizedBox(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      const Text(
+                                        'Support',
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 18,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 15),
+                                      _FooterLink(
+                                          label: 'Contact Us', href: _feedback),
+                                      _FooterLink(
+                                          label: 'Feedback', href: _feedback),
+                                    ],
+                                  ),
                                 ),
-                              ),
-                            ),
-                            GestureDetector(
-                              onTap: () => _launchUrl(_linkedinUrl),
-                              child: Container(
-                                padding: const EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: SvgPicture.string(
-                                  _linkedinSvg,
-                                  height: 20,
-                                  width: 20,
-                                  colorFilter: const ColorFilter.mode(
-                                      Colors.grey, BlendMode.srcIn),
-                                ),
-                              ),
-                            ),
-                            GestureDetector(
-                              onTap: () => _launchUrl(_whatsappUrl),
-                              child: Container(
-                                padding: const EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: SvgPicture.string(
-                                  _whatsappSvg,
-                                  height: 20,
-                                  width: 20,
-                                  colorFilter: const ColorFilter.mode(
-                                      Colors.grey, BlendMode.srcIn),
-                                ),
-                              ),
-                            ),
-                          ],
-                        )
+                              ],
+                            ))
                       ],
                     ),
+                    // }),
+
+                    // Bottom bar
+                    const SizedBox(height: 32),
+                  ],
+                ),
+              ),
+            ),
+            Container(
+              decoration: const BoxDecoration(
+                border: Border(
+                  top: BorderSide(color: Color.fromRGBO(255, 255, 255, 0.1)),
+                ),
+              ),
+              padding: EdgeInsets.only(
+                top: 12,
+                bottom: 24,
+                left: MediaQuery.of(context).size.width * 0.045,
+                right: MediaQuery.of(context).size.width * 0.045,
+              ),
+              child: Flex(
+                direction: Axis.horizontal,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const Expanded(
+                    child: Text(
+                      '© 2025 NYOKO for Photography. All rights reserved.',
+                      style: TextStyle(
+                        color: Colors.grey,
+                        fontSize: 12,
+                      ),
+                    ),
                   ),
-                  //  Links
-                  Container(
-                      width: MediaQuery.of(context).size.width * 0.3,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          SizedBox(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Text(
-                                  'Quick Links',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 18,
-                                  ),
-                                ),
-                                const SizedBox(height: 15),
-                                _FooterLink(
-                                    label: 'Privacy Policy',
-                                    href: _privacyPolicy),
-                                const SizedBox(height: 10),
-                                _FooterLink(
-                                    label: 'Terms & Conditions', href: _terms),
-                              ],
-                            ),
-                          ),
-                          // Support
-                          SizedBox(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Text(
-                                  'Support',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 18,
-                                  ),
-                                ),
-                                const SizedBox(height: 15),
-                                _FooterLink(
-                                    label: 'Contact Us', href: _feedback),
-                                _FooterLink(label: 'Feedback', href: _feedback),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ))
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      TextButton(
+                        onPressed: () {
+                          GoRouter.of(context).go('/feedback');
+                          // navigate to feedback route in-app
+                        },
+                        style: TextButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 8),
+                          backgroundColor: Colors.transparent,
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(6)),
+                        ),
+                        child: const Text(
+                          'Contact',
+                          style: TextStyle(color: Colors.grey, fontSize: 14),
+                        ),
+                      ),
+                    ],
+                  ),
                 ],
               ),
-              // }),
-
-              // Bottom bar
-              const SizedBox(height: 32),
-            ],
-          ),
-        ),
-      ),
-      Container(
-        decoration: const BoxDecoration(
-          border: Border(
-            top: BorderSide(color: Color.fromRGBO(255, 255, 255, 0.1)),
-          ),
-        ),
-        padding: EdgeInsets.only(
-          top: 12,
-          bottom: 24,
-          left: MediaQuery.of(context).size.width * 0.045,
-          right: MediaQuery.of(context).size.width * 0.045,
-        ),
-        child: Flex(
-          direction: Axis.horizontal,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            const Expanded(
-              child: Text(
-                '© 2025 NYOKO for Photography. All rights reserved.',
-                style: TextStyle(
-                  color: Colors.grey,
-                  fontSize: 12,
-                ),
-              ),
-            ),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextButton(
-                  onPressed: () {
-                    GoRouter.of(context).go('/feedback');
-                    // navigate to feedback route in-app
-                  },
-                  style: TextButton.styleFrom(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    backgroundColor: Colors.transparent,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(6)),
-                  ),
-                  child: const Text(
-                    'Contact',
-                    style: TextStyle(color: Colors.grey, fontSize: 14),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      )
-    ]);
+            )
+          ]);
   }
 }
 

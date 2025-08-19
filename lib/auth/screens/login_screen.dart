@@ -12,6 +12,7 @@ import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
+import 'package:nyoko/auth/widgets/login-with-google.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
@@ -45,7 +46,7 @@ class LoginScreen extends StatelessWidget {
   Widget web(context) {
     return Center(
       child: Container(
-          width: AlignmentConstants.formWidth,
+          width: MediaQuery.of(context).size.width * 0.6,
           child: SingleChildScrollView(
             child: Obx(() => Form(
                   key: formKey,
@@ -61,6 +62,7 @@ class LoginScreen extends StatelessWidget {
                       ),
                       if (Get.find<AuthController>().redirectAfterLogin != "")
                         Container(
+                          margin: EdgeInsets.only(bottom: 20),
                           width: MediaQuery.of(context).size.width,
                           padding: const EdgeInsets.symmetric(
                               vertical: 8, horizontal: 10),
@@ -107,7 +109,7 @@ class LoginScreen extends StatelessWidget {
                                     "This page requires you to be signed in",
                                     style: TextStyle(
                                       fontFamily: kFontFamily,
-                                      fontSize: 12,
+                                      fontSize: 16,
                                       fontWeight: FontWeight.w600,
                                       color: Color.fromARGB(255, 238, 238, 238),
                                     ),
@@ -130,17 +132,24 @@ class LoginScreen extends StatelessWidget {
                         children: [
                           Text(
                             AppString.recievedInvite,
-                            style: WebStyles.h8(
-                              ColorConsts.kBodyTextColor,
+                            style: WebStyles.h5Bold(
+                              color: ColorConsts.kBodyTextColor,
                             ),
                           ),
                           GestureDetector(
                             onTap: () => controller.signup(context),
                             child: Text(
                               AppString.signupHere,
-                              style: WebStyles.h8SemiBoldUnderlined(
-                                  ColorConsts.kHeadingsAndLogosColor, true,
-                                  letterspacing: 8),
+                              style: TextStyle(
+                                fontSize: 18,
+                                decoration: TextDecoration.underline,
+                                decorationColor:
+                                    ColorConsts.kHeadingsAndLogosColor,
+                                fontWeight: FontWeight.w600,
+                                fontFamily: kFontFamily,
+                                color: ColorConsts.kHeadingsAndLogosColor,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
                           ),
                         ],
@@ -198,11 +207,15 @@ class LoginScreen extends StatelessWidget {
                         onTap: () => controller.forgetPassword(context),
                         child: Text(
                           AppString.forgetPassword,
-                          style: WebStyles.h8SemiBoldUnderlined(
-                              ColorConsts.kHeadingsAndLogosColor
-                                  .withOpacity(0.88),
-                              fontWeight: FontWeight.bold,
-                              true),
+                          style: TextStyle(
+                            fontSize: 18,
+                            decoration: TextDecoration.underline,
+                            decorationColor: ColorConsts.kHeadingsAndLogosColor,
+                            fontWeight: FontWeight.w600,
+                            fontFamily: kFontFamily,
+                            color: ColorConsts.kHeadingsAndLogosColor,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                       ),
                     ],
@@ -367,7 +380,7 @@ class LoginScreen extends StatelessWidget {
                         },
                         context: context),
                     const SizedBox(
-                      height: 48,
+                      height: 30,
                     ),
                     GestureDetector(
                       onTap: () => controller.forgetPassword(context),
@@ -377,6 +390,10 @@ class LoginScreen extends StatelessWidget {
                             ColorConsts.kHeadingsAndLogosColor, true),
                       ),
                     ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    LoginWithGoogle(),
                   ],
                 ),
               ),

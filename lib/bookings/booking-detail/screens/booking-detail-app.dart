@@ -7,6 +7,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
+import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
@@ -23,10 +24,10 @@ class BookingDetailApp extends StatelessWidget {
   final BookingModel? bookingModel;
 
   BookingDetailApp({super.key, required this.bookingId, this.bookingModel});
+  BookingDetailController bookingDetailController = Get.find();
 
   @override
   Widget build(BuildContext context) {
-    BookingDetailController bookingDetailController = Get.find();
     return Obx(() => Scaffold(
           resizeToAvoidBottomInset: kIsWeb ? false : true,
           appBar: getAppBar(context),

@@ -1,16 +1,16 @@
 import 'dart:convert';
 
 class PortfolioImage {
-  PortfolioImage({
-    this.id,
-    this.user,
-    this.type,
-    this.file,
-    this.thumbnail,
-    this.details,
-    this.featured,
-    this.tags,
-  });
+  PortfolioImage(
+      {this.id,
+      this.user,
+      this.type,
+      this.file,
+      this.thumbnail,
+      this.details,
+      this.featured,
+      this.tags,
+      this.metaData});
 
   int? id;
   int? user;
@@ -20,6 +20,7 @@ class PortfolioImage {
   String? details;
   bool? featured;
   String? tags;
+  final Map<String, dynamic>? metaData;
 
   factory PortfolioImage.fromJson(String str) =>
       PortfolioImage.fromMap(json.decode(str));
@@ -35,6 +36,7 @@ class PortfolioImage {
         details: json["details"],
         featured: json["featured"],
         tags: json["tags"],
+        metaData: json["metadata"],
       );
 
   Map<String, dynamic> toMap() => {

@@ -4,7 +4,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/buttons.dart';
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:nyoko/bookings/booking-detail/widgets/view-photos-widget.dart';
 
 import 'common-widgets.dart';
 
@@ -28,7 +28,17 @@ class ActionButtons {
                         : const EdgeInsets.symmetric(
                             vertical: 15,
                           ),
-                    child: BookingDetailCommonWidgets.smallHeading('ACTIONS')),
+                    child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          BookingDetailCommonWidgets.smallHeading('ACTIONS'),
+                          if (bookingDetailController.bookingStatus ==
+                                  'Delivered' ||
+                              bookingDetailController.bookingStatus ==
+                                  'Confirmed')
+                            const Text(
+                                "Please make sure to save the album to your own Google Drive before completing the booking, as the shared files may be removed afterward.")
+                        ])),
                 if (bookingDetailController.bookingStatus == 'Pending')
                   ActionButtons().pending(context: context, isWeb: isWeb!),
                 if (bookingDetailController.bookingStatus == 'Delivered')
@@ -233,8 +243,13 @@ class ActionButtons {
                     ])
                   : Container(
                       width: isWeb ? getButtonWidth(context) : double.infinity,
-                      child: BookingButtons()
-                          .seeLinkedPhotosButton(context, isWeb)),
+                      child: AlbumCard(
+                          bookingId: bookingid,
+                          bookingStatus: bookingDetailController.bookingStatus,
+                          loading: bookingDetailController.isLinkLoading.value,
+                          url:
+                              bookingDetailController.folderName!.externalLink),
+                    ),
           ],
         );
       }

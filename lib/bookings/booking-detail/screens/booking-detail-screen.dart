@@ -1,4 +1,5 @@
 // ignore: must_be_immutable
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
@@ -37,25 +38,18 @@ class _ViewBookingDetailScreenState extends State<ViewBookingDetailScreen> {
   }
 
   @override
-  void didChangeDependencies() {
-    // TODO: implement didChangeDependencies
-    BookingDetailController bookingDetailController =
-        Get.put(BookingDetailController());
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (ModalRoute.of(context)?.isCurrent ?? false) {
-        bookingDetailController.getBookingByIdBe(widget.bookingId);
-      }
-    });
-    super.didChangeDependencies();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, constraints) {
       if (constraints.maxWidth > 900) {
-        return BookingDetailWeb(
+        return 
+        kIsWeb?
+        BookingDetailWeb(
           bookingId: widget.bookingId,
-        );
+        ):
+        BookingDetailApp(
+          bookingId: widget.bookingId,
+        )
+        ;
       } else {
         return BookingDetailApp(
           bookingId: widget.bookingId,

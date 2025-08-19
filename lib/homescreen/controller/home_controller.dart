@@ -13,6 +13,7 @@ import 'package:nyoko/homescreen/models/mapLocation.dart';
 
 class HomeController extends GetxController {
   int pageSize = 5;
+  RxBool showMap = true.obs;
 
   late TabController tabController;
   List<SearchedUserModel>? allSearchedUsers;
@@ -62,6 +63,7 @@ class HomeController extends GetxController {
     try {
       final locations = await SearchData().getAllLocations(search);
       mapLocations.assignAll(locations);
+      // await control\lerMap.setMapStyle(_darkMapStyle);
     } catch (e) {
       mapLocations.clear();
     } finally {

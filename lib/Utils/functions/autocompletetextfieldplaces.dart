@@ -35,7 +35,7 @@ class GooglePlaceAutoCompleteTextField extends StatefulWidget {
   FocusNode? focusNode;
   // PlaceType? placeType;
   Function? onSubmitted;
-
+  Function? onChange;
   String? language;
 
   GooglePlaceAutoCompleteTextField(
@@ -46,7 +46,7 @@ class GooglePlaceAutoCompleteTextField extends StatefulWidget {
       this.itemClick,
       this.isLatLngRequired = true,
       this.textStyle: const TextStyle(),
-      this.countries,
+      this.countries = const ["qa"],
       this.getPlaceDetailWithLatLng,
       this.itemBuilder,
       this.onSubmitted,
@@ -57,6 +57,7 @@ class GooglePlaceAutoCompleteTextField extends StatefulWidget {
       this.containerHorizontalPadding,
       this.containerVerticalPadding,
       this.focusNode,
+      this.onChange,
       // this.placeType,
       this.language = 'en'});
 
@@ -106,6 +107,7 @@ class _GooglePlaceAutoCompleteTextFieldState
                 controller: widget.textEditingController,
                 focusNode: widget.focusNode ?? FocusNode(),
                 onChanged: (string) {
+                  widget.onChange!(string);
                   subject.add(string);
                   if (widget.isCrossBtnShown) {
                     isCrossBtn = string.isNotEmpty ? true : false;

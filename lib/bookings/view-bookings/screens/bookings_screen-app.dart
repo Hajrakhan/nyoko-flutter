@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings-screen-web.dart';
 import 'package:nyoko/bookings/view-bookings/screens/bookings-screen.dart';
@@ -7,7 +8,7 @@ class PhotoshootScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, constraints) {
       if (constraints.maxWidth > 900) {
-        return PhotoshootScreenWeb();
+        return kIsWeb ? PhotoshootScreenWeb() : PhotoshootScreenApp();
       } else {
         return PhotoshootScreenApp();
       }

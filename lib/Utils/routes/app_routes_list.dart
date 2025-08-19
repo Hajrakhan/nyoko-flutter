@@ -10,17 +10,20 @@ import 'package:nyoko/auth/screens/reset_password_screen.dart';
 import 'package:nyoko/becomeaph/onboarding.dart';
 import 'package:nyoko/becomeaph/screens/becomePhotographer.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:nyoko/bookings/booking-detail/screens/drive-file=screen.dart';
 import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
 import 'package:nyoko/dashboard/screens/calender/calander.dart';
 import 'package:nyoko/dashboard/screens/checklist/checklist.dart';
 import 'package:nyoko/dashboard/screens/rank/leaderboard.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
 import 'package:nyoko/packages/screens/book-now.dart';
+import 'package:nyoko/packages/screens/book.dart';
 import 'package:nyoko/packages/screens/create-package.dart';
 import 'package:nyoko/packages/screens/package-detail/view-package.dart';
 import 'package:nyoko/packages/screens/packages-screen.dart';
 import 'package:nyoko/packages/screens/portfolio-view-screen.dart';
 import 'package:nyoko/quote/quote.dart';
+import 'package:nyoko/screens/shoots/shoots-screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
@@ -140,7 +143,14 @@ class AppRouteList {
             AppRouteList()
                 .feedbackScreen(_shellNavigatorKey, AppRoutes.feedbackScreen),
             AppRouteList().photoshootHistoryDetailScreen(_shellNavigatorKey),
+            // AppRouteList().viewDrivePhotos(_shellNavigatorKey),
           ]);
+
+  //  viewDrivePhotos(_shellNavigatorKey) => GoRoute(
+  //   path: AppRoutes.bookingsHistory,
+  //   redirect: (context, state) => redirect(context),
+  //   builder: (_, __) => DriveFilesScreen(),
+  //   );
 
   photoshootHistoryDetailScreen(_shellNavigatorKey) => GoRoute(
         parentNavigatorKey: _shellNavigatorKey,
@@ -266,7 +276,7 @@ class AppRouteList {
               (state.extra as Map).containsKey('locationId')) {
             locationId = (state.extra as Map)['locationId'] as int?;
           }
-          return BooknowScreen(locationId: locationId);
+          return BookNowScreen(locationId: locationId);
         },
       );
 
@@ -315,6 +325,20 @@ class AppRouteList {
         },
         builder: (_, __) {
           return LikedPhotos();
+        },
+      );
+  shootsScreen(_shellNavigatorKey, String path) => GoRoute(
+        parentNavigatorKey: _shellNavigatorKey,
+        path: path,
+        redirect: (context, state) {
+          if (kIsWeb && state.fullPath == '/${AppRoutes.shootsScreen}') {
+            js.WebFunctions().openUrl('/${AppRoutes.shootsScreen}');
+          } else {
+            return redirectToLogin(state);
+          }
+        },
+        builder: (_, __) {
+          return UserProfileScreen();
         },
       );
 

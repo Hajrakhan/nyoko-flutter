@@ -57,4 +57,9 @@ class AppIcons {
   //error
   static String errorIcon = 'assets/icons/error.svg';
   static String successIcon = 'assets/icons/success.svg';
+
+  //user profileIcon
+  static String shareWithMeIcon = 'assets/icons/share_with_me.svg';
+  static String myShootsIcon = 'assets/icons/my_shoots.svg';
+  static String mapUploadsIcon = 'assets/icons/map_uploads.svg';
 }

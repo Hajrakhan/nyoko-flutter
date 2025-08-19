@@ -77,12 +77,14 @@ class _SplashScreenState extends State<SplashScreen> {
       resizeToAvoidBottomInset: false,
       body: Center(
         child: Container(
+          height: 200,
+          width: 200,
           decoration: const BoxDecoration(
-              //   image: DecorationImage(
-              //     image: AssetImage('assets/splash.gif'),
-              //     fit: BoxFit.fitWidth,
-              //   ),
-              ),
+            image: DecorationImage(
+              image: AssetImage('assets/icons/logo1.jpg'),
+              fit: BoxFit.fitWidth,
+            ),
+          ),
         ),
       ),
     );
@@ -94,10 +96,10 @@ class _SplashScreenState extends State<SplashScreen> {
         body: Center(
           child: SizedBox(
             width: MediaQuery.of(context).size.width * 0.3,
-            // child: const Image(
-            //   fit: BoxFit.fill,
-            //   image: AssetImage('assets/splash_web.gif'),
-            // ),
+            child: const Image(
+              fit: BoxFit.fill,
+              image: AssetImage('assets/icons/logo1.jpg'),
+            ),
           ),
         ));
   }

@@ -22,6 +22,7 @@ import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/text_consts/photoshoot_detail_action_text.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:nyoko/bookings/booking-detail/widgets/attach-linkk-widget.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/bookings/create-booking/widgets/location-view-screen.dart';
 import 'package:nyoko/bookings/dispute/dispute-screen.dart';
@@ -389,8 +390,15 @@ class BookingDetailWidgets {
                             thickness: 5, color: ColorConsts.other),
                       ),
                     ),
-                    attachALinkWidget(
-                        context, bookingId, bookingStatus, isWeb, context),
+                    AttachLinkStatefulWidget(
+                      context: context,
+                      bookingId: bookingId.toString(),
+                      bookingStatus: bookingStatus,
+                      isWeb: isWeb,
+                      screenContext: context,
+                    ),
+                    // attachALinkWidget(
+                    // context, bookingId, bookingStatus, isWeb, context),
                     AlignmentConstants().bottomPaddingConst(context1)
                   ],
                 ));

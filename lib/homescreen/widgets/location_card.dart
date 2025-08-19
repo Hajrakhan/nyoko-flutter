@@ -79,25 +79,64 @@ class _LocationCardState extends State<LocationCard> {
                           onPageChanged: (i) =>
                               setState(() => _currentIndex = i),
                           itemBuilder: (context, index) {
-                            return CachedNetworkImage(
-                              imageUrl: imageUrls[index],
-                              fit: BoxFit.cover,
-                              width: double.infinity,
-                              height: 210,
-                              placeholder: (context, url) => Shimmer.fromColors(
-                                baseColor: Colors.grey[300]!,
-                                highlightColor: Colors.grey[100]!,
-                                child: Container(
+                            final img = widget.location.images[index];
+                            return Stack(
+                              children: [
+                                CachedNetworkImage(
+                                  imageUrl: imageUrls[index],
+                                  fit: BoxFit.cover,
                                   width: double.infinity,
                                   height: 210,
-                                  color: Colors.grey[300],
+                                  placeholder: (context, url) =>
+                                      Shimmer.fromColors(
+                                    baseColor: Colors.grey[300]!,
+                                    highlightColor: Colors.grey[100]!,
+                                    child: Container(
+                                      width: double.infinity,
+                                      height: 210,
+                                      color: Colors.grey[300],
+                                    ),
+                                  ),
+                                  errorWidget: (context, url, error) =>
+                                      Container(
+                                    color: Colors.grey[200],
+                                    child: const Icon(Icons.image_not_supported,
+                                        size: 48, color: Colors.grey),
+                                  ),
                                 ),
-                              ),
-                              errorWidget: (context, url, error) => Container(
-                                color: Colors.grey[200],
-                                child: const Icon(Icons.image_not_supported,
-                                    size: 48, color: Colors.grey),
-                              ),
+                                // Credit overlay
+                                if (img.metaData != null &&
+                                    img.metaData!['credit'] != null &&
+                                    img.metaData!['credit']
+                                        .toString()
+                                        .isNotEmpty)
+                                  Positioned(
+                                    top: 8,
+                                    left: 0,
+                                    right: 0,
+                                    child: Center(
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 8,
+                                          vertical: 4,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: Colors.black.withOpacity(0.4),
+                                          borderRadius:
+                                              BorderRadius.circular(4),
+                                        ),
+                                        child: Text(
+                                          '© ${img.metaData!['credit']}',
+                                          style: const TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 11,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                              ],
                             );
                           },
                         ),
