@@ -99,7 +99,8 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                     ? true
                                     : false),
                             actionButton('Shoot', () {
-                              GoRouter.of(context).go('/${AppRoutes.bookNow}');
+                              GoRouter.of(context)
+                                  .go('/${AppRoutes.addScreenRoute}');
                             }, 3, anyNew: false),
                             Theme(
                               data: Theme.of(context).copyWith(
@@ -255,7 +256,8 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                               2,
                             ),
                             actionButton('Shoot', () {
-                              GoRouter.of(context).go('/${AppRoutes.bookNow}');
+                              GoRouter.of(context)
+                                  .go('/${AppRoutes.addScreenRoute}');
                             }, 3, anyNew: false),
                             loginSignup(context)
                           ],

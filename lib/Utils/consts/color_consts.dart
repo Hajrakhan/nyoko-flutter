@@ -9,6 +9,7 @@ class ColorConsts {
   static const Color other = Color(0xff2D2D2D);
   static const Color blackColor = Color(0xff2F2F2F);
   static const Color popupColor = Color(0xff131313);
+  static const Color blueColor = Color(0xff4F95A7);
 
 //Text colors
   static const Color kTextColor = Color(0xFFFFFFFF);

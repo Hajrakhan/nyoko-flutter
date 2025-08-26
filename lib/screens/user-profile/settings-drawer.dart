@@ -18,12 +18,12 @@ import '../../Utils/consts/icons.dart';
 Widget buildDrawer(BuildContext context) {
   final settingController = Get.find<SettingController>();
   final chatController = Get.find<ChatControllerGetx>();
-  final photographerController = Get.put(PhotographerController());
+  // ignore: non_constant_identifier_names
+  ProfileController profileController = Get.put(ProfileController());
 
   WidgetsBinding.instance.addPostFrameCallback((_) {
     if (ModalRoute.of(context)?.isCurrent ?? false) {
-      photographerController
-          .getPhotographerProfileById(AuthController().getMyId());
+      profileController.getProfile();
     }
   });
 
@@ -58,8 +58,8 @@ Widget buildDrawer(BuildContext context) {
 
           // ===== PROFILE HEADER =====
           Obx(() {
-            final loading = photographerController.loading.value;
-            final profile = photographerController.photographerProfile.value;
+            final loading = profileController.isProfileLoadin.value;
+            final profile = profileController.profile.value;
             return Container(
               padding: const EdgeInsets.all(16),
               decoration: const BoxDecoration(
@@ -87,14 +87,14 @@ Widget buildDrawer(BuildContext context) {
                       children: [
                         CircleAvatar(
                           radius: 28,
-                          backgroundImage: profile.profilePhoto != null &&
-                                  profile.profilePhoto!.isNotEmpty
-                              ? NetworkImage(profile.profilePhoto!)
+                          backgroundImage: profile.profileImage != null &&
+                                  profile.profileImage!.isNotEmpty
+                              ? NetworkImage(profile.profileImage!)
                               : null,
                           backgroundColor: Colors.grey,
 
-                          child: (profile.profilePhoto == null ||
-                                  profile.profilePhoto!.isEmpty)
+                          child: (profile.profileImage == null ||
+                                  profile.profileImage!.isEmpty)
                               ? const Icon(Icons.person, color: Colors.white)
                               : null, // optional for placeholder background
                         ),
@@ -125,34 +125,11 @@ Widget buildDrawer(BuildContext context) {
                                 ),
                                 child: GestureDetector(
                                   onTap: () async {
-                                    if (profile.dataVerified == true) {
-                                      settingController.switchProfile(
-                                          context, false);
-                                    } else {
-                                      await settingController
-                                          .isProfileSubmittedForApproval();
-                                      if (settingController
-                                              .isAbleToRequest.value ==
-                                          "not approved") {
-                                        Navigator.of(context).push(
-                                            MaterialPageRoute(
-                                                builder: (context) =>
-                                                    const ProfileInReviewApp()));
-                                      } else if (settingController
-                                              .isAbleToRequest.value ==
-                                          'approved') {
-                                        print(
-                                            ProfileController().ableToRequest);
-                                      } else {
-                                        GoRouter.of(context).go(
-                                            '/${AppRoutes.userProfileRoute}/${AppRoutes.onBoardAsPhotographerScreen}');
-                                      }
-                                    }
+                                    GoRouter.of(context).go(
+                                        '/${AppRoutes.userProfileRoute}/${AppRoutes.profileScreen}/${encodeBookingId(1.toString())}');
                                   },
                                   child: Text(
-                                    profile.dataVerified == true
-                                        ? 'Switch Account'
-                                        : 'Become a Photographer',
+                                    "Edit Profile",
                                     style: TextStyle(
                                       color: ColorConsts.kHeadingsAndLogosColor,
                                       fontSize: 12,
@@ -174,9 +151,31 @@ Widget buildDrawer(BuildContext context) {
           Expanded(
             child: ListView(
               children: [
-                _drawerTile(context, 'Profile', AppIcons.profileIconsvg, () {
-                  GoRouter.of(context).go(
-                      '/${AppRoutes.userProfileRoute}/${AppRoutes.profileScreen}/${encodeBookingId(0.toString())}');
+                Obx(() {
+                  final profile = profileController.profile.value;
+                  return _drawerTile(
+                      context,
+                      profile.dataVerified == true
+                          ? 'Switch Account'
+                          : 'Become a Photographer',
+                      AppIcons.profileIconsvg, () async {
+                    if (profile.dataVerified == true) {
+                      settingController.switchProfile(context, false);
+                    } else {
+                      await settingController.isProfileSubmittedForApproval();
+                      if (settingController.isAbleToRequest.value ==
+                          "not approved") {
+                        Navigator.of(context).push(MaterialPageRoute(
+                            builder: (context) => const ProfileInReviewApp()));
+                      } else if (settingController.isAbleToRequest.value ==
+                          'approved') {
+                        print(ProfileController().ableToRequest);
+                      } else {
+                        GoRouter.of(context).go(
+                            '/${AppRoutes.userProfileRoute}/${AppRoutes.onBoardAsPhotographerScreen}');
+                      }
+                    }
+                  });
                 }),
                 _drawerTile(
                   context,

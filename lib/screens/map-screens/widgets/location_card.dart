@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../Utils/consts/color_consts.dart';
-import '../models/mapLocation.dart';
+import '../../../Utils/consts/color_consts.dart';
+import '../../../homescreen/models/mapLocation.dart';
 import 'dart:ui';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:cached_network_image/cached_network_image.dart';

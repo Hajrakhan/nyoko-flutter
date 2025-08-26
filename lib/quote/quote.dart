@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nyoko/backend/add-services.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/create-booking-widgets.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/create-booking/widgets/create-reused-web-widgets.dart';
@@ -137,7 +138,7 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
         lng: createBookingController.myLocation.value.longitude.toString(),
       );
       Map<String, dynamic> response =
-          await Bookings().createQuote(quote, isLoggedIn);
+          await AddServices().createQuote(quote, isLoggedIn);
       setState(() => _isLoading = false);
       debugPrint(response.toString());
       if (response['status'] == 201) {

@@ -14,6 +14,8 @@ import 'package:nyoko/backend/transactions.dart';
 import 'package:nyoko/common.dart';
 
 import 'package:nyoko/models/currency.dart';
+import 'package:nyoko/models/my-shoots.dart';
+import 'package:nyoko/models/my-submissions.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/models/transection.dart';
@@ -22,15 +24,24 @@ import 'package:nyoko/settings/profile/tabs/edit-profile-tab.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 class UserProfileController extends GetxController {
-  Rx<ProfileModel> profile = ProfileModel().obs;
+  Rx<MySubmissionsModel> mapUploads = MySubmissionsModel().obs;
+  Rx<MyShootsModel> myShoots = MyShootsModel().obs;
+
   RxBool isLoading = false.obs;
   RxString error = "".obs;
 
   RxBool isError = false.obs;
   getMapUploads() async {
     isLoading.value = true;
-    profile.value = await Profile.getMapUploads();
-    profile.refresh();
+    mapUploads.value = await Profile.getMapUploads();
+    mapUploads.refresh();
+    isLoading.value = false;
+  }
+
+  getMyShoots() async {
+    isLoading.value = true;
+    myShoots.value = await Profile.getMyShoots();
+    myShoots.refresh();
     isLoading.value = false;
   }
 

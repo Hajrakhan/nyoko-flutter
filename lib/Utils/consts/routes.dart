@@ -6,11 +6,14 @@ class AppRoutes {
 //bottom bar
   static const homeScreen = 'home';
   static const mapScreen = 'map-view';
+  static const getInTouchScreen = 'get-in-touch';
+  static const addPhotoScreen = 'add-photo';
 
   static const String createProposal = "create-proposal";
   static const String viewProposal = "/view-proposal";
-  static const String bookNow = "book";
+  static const String addScreenRoute = "add";
   static const String userProfileRoute = "user-profile";
+  static const String bookScreenRoute = "book";
 
   static const String becomePhotographerScreen = 'become-photographer';
   static String forgotPassword = 'forgot-password';

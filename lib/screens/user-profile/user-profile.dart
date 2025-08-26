@@ -1,4 +1,6 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
@@ -9,6 +11,9 @@ import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:nyoko/common.dart';
+import 'package:nyoko/models/my-shoots.dart';
+import 'package:nyoko/models/my-submissions.dart';
 import 'package:nyoko/screens/user-profile/settings-drawer.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/controller/user-profile-controller.dart';
@@ -68,6 +73,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
     // TODO: implement initState
     profileController.getProfile();
     userProfileController.getMapUploads();
+    userProfileController.getMyShoots();
     super.initState();
   }
 
@@ -160,8 +166,9 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                                 const SizedBox(height: 4),
                                 InkWell(
                                   onTap: () {
+                                    profileController.initializeController();
                                     GoRouter.of(context).go(
-                                        "/${AppRoutes.profileScreen}/${encodeBookingId("1")}");
+                                        "/${AppRoutes.userProfileRoute}/${AppRoutes.profileScreen}/${encodeBookingId("1")}");
                                   },
                                   child: Container(
                                     padding: EdgeInsets.symmetric(
@@ -198,37 +205,40 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                       Tab(
                         icon: SvgPicture.asset(
                           AppIcons.mapUploadsIcon,
-                          height: 25,
-                          width: 27,
+                          height: 24,
+                          width: 22,
                         ),
                       ),
                       Tab(
-                        icon: SvgPicture.asset(
-                          AppIcons.myShootsIcon,
-                          height: 25,
-                          width: 27,
-                        ),
+                        icon: SvgPicture.asset(AppIcons.myShootsIcon,
+                            height: 22, width: 22),
                       ),
                       Tab(
                         icon: SvgPicture.asset(
                           AppIcons.shareWithMeIcon,
-                          height: 25,
-                          width: 27,
+                          height: 22,
+                          width: 22,
                         ),
                       ),
                     ],
                   ),
                 ),
                 const SizedBox(height: 12),
-                // Expanded(
-                //   child: TabBarView(
-                //     children: [
-                //       AlbumGrid(albums: mockAlbums),
-                //       AlbumGrid(albums: mockAlbums.sublist(0, 2)),
-                //       AlbumGrid(albums: mockAlbums.sublist(1)),
-                //     ],
-                //   ),
-                // ),
+                Obx(() => Expanded(
+                      child: TabBarView(
+                        children: [
+                          AlbumGrid(
+                              submissionList: userProfileController
+                                      .mapUploads.value.results ??
+                                  []),
+                          AlbumGrid1(
+                              albums: userProfileController
+                                      .myShoots.value.results ??
+                                  []),
+                          AlbumGrid3(albums: mockAlbums.sublist(1)),
+                        ],
+                      ),
+                    )),
               ],
             ),
           ),
@@ -236,9 +246,49 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
   }
 }
 
-class AlbumGrid extends StatelessWidget {
+class AlbumGrid1 extends StatelessWidget {
+  final List<MyShoots> albums;
+  const AlbumGrid1({super.key, required this.albums});
+
+  @override
+  Widget build(BuildContext context) {
+    if (albums.isEmpty) {
+      return const Center(child: Text("No albums found"));
+    }
+    return ListView.builder(
+        itemCount: albums.length,
+        itemBuilder: (context, item) {
+          return Container(
+            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+            margin: EdgeInsets.symmetric(vertical: 10),
+            decoration: BoxDecoration(
+              color: ColorConsts.kCardsColor,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(2),
+                  decoration: BoxDecoration(
+                    color: ColorConsts.kCardsColor,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(Icons.file_copy_rounded,
+                      color: ColorConsts.kBodyTextColor),
+                ),
+                SizedBox(width: 10),
+                Text(
+                    "${albums[item].bookingDate!.day} ${monthNameShort(albums[item].bookingDate!.month)} ${albums[item].bookingDate!.year}")
+              ],
+            ),
+          );
+        });
+  }
+}
+
+class AlbumGrid3 extends StatelessWidget {
   final List<Album> albums;
-  const AlbumGrid({super.key, required this.albums});
+  const AlbumGrid3({super.key, required this.albums});
 
   @override
   Widget build(BuildContext context) {
@@ -303,6 +353,38 @@ class AlbumGrid extends StatelessWidget {
               ),
             ],
           ),
+        );
+      },
+    );
+  }
+}
+
+class AlbumGrid extends StatelessWidget {
+  final List<MySubmissionList> submissionList;
+  const AlbumGrid({super.key, required this.submissionList});
+
+  @override
+  Widget build(BuildContext context) {
+    if (submissionList.isEmpty) {
+      return const Center(child: Text("No uploads found"));
+    }
+    return MasonryGridView.builder(
+      shrinkWrap: true,
+      gridDelegate: SliverSimpleGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2, // Number of columns
+      ),
+      itemCount: submissionList.length,
+      mainAxisSpacing: 10, // Vertical spacing
+      crossAxisSpacing: 10, // Horizontal spacing
+      itemBuilder: (context, index) {
+        final album = submissionList[index];
+
+        return ClipRRect(
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+          child: CachedNetworkImage(
+              imageUrl: album.file.file,
+              fit: BoxFit.cover,
+              width: double.infinity),
         );
       },
     );

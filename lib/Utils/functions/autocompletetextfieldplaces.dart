@@ -57,9 +57,14 @@ class GooglePlaceAutoCompleteTextField extends StatefulWidget {
       this.containerHorizontalPadding,
       this.containerVerticalPadding,
       this.focusNode,
-      this.onChange,
+      this.onChange = _defaultOnChange,
       // this.placeType,
       this.language = 'en'});
+
+  static void _defaultOnChange(String value) {
+    // do nothing or fallback
+    print("Default handler: $value");
+  }
 
   @override
   _GooglePlaceAutoCompleteTextFieldState createState() =>

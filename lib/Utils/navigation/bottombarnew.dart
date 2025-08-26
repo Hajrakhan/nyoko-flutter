@@ -74,7 +74,7 @@ class LayoutScaffold1 extends StatelessWidget {
               ? 0
               : location == '/${AppRoutes.mapScreen}'
                   ? 1
-                  : location == '/${AppRoutes.bookNow}'
+                  : location == '/${AppRoutes.addScreenRoute}'
                       ? 2
                       : location == '/${AppRoutes.photoshootsScreen}'
                           ? 3
@@ -251,7 +251,7 @@ class LayoutScaffold1 extends StatelessWidget {
           1,
           anyNew: false),
       customNavBarItem(
-          initialLocation: '/${AppRoutes.bookNow}',
+          initialLocation: '/${AppRoutes.addScreenRoute}',
           AppIcons.plusIconsvg,
           "",
           isTablet: isTablet,

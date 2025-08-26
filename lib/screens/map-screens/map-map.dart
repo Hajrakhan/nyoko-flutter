@@ -14,10 +14,11 @@ import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/autocompletetextfieldplaces.dart';
 import 'package:nyoko/models/prediction.dart';
+import 'package:nyoko/screens/common-widgets/appbar-with-notification.dart';
 import '../../Utils/consts/color_consts.dart';
 import '../../homescreen/controller/home_controller.dart';
 import '../../homescreen/models/mapLocation.dart';
-import '../../homescreen/widgets/location_card.dart';
+import 'widgets/location_card.dart';
 import '../../homescreen/widgets/explore_app_bar.dart';
 
 class HomeScreenMap extends StatefulWidget {
@@ -178,32 +179,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
     return Scaffold(
       backgroundColor: ColorConsts.kBackgroundColor,
       extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        title: SizedBox(
-          width: 80,
-          child: Image.asset(
-            AppIcons.appLogo,
-            fit: BoxFit.contain,
-          ),
-        ),
-        centerTitle: false,
-        actions: [
-          Padding(
-              padding: const EdgeInsets.only(right: 20),
-              child: InkWell(
-                  onTap: () {
-                    GoRouter.of(context).go('/${AppRoutes.notificationScreen}');
-                  },
-                  child: SvgPicture.asset(
-                    AppIcons.notificationsIcon,
-                    width: 22,
-                    height: 22,
-                    fit: BoxFit.contain,
-                    color: ColorConsts.kBodyTextColor,
-                    colorBlendMode: BlendMode.srcATop,
-                  ))),
-        ],
-      ),
+      appBar: appBarWithNotification(context),
       body: Obx(() {
         if (controller.mapLocationsLoading.value) {
           return const Center(child: CircularProgressIndicator());

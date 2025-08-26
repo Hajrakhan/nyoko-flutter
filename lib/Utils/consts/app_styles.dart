@@ -11,11 +11,23 @@ class AppStyles {
         color: Color.fromRGBO(238, 238, 238, 1),
       );
   static TextStyle headingSemiBold(
-          {Color color = ColorConsts.kHeadingsAndLogosColor}) =>
+          {Color color = ColorConsts.kHeadingsAndLogosColor,
+          double letterSpacing = 0.0}) =>
       TextStyle(
           color: color,
           fontSize: 22,
           fontWeight: FontWeight.w600,
+          letterSpacing: letterSpacing,
+          fontFamily: kFontFamily);
+
+  static TextStyle h20Bold(
+          {Color color = ColorConsts.kHeadingsAndLogosColor,
+          double letterSpacing = 0.0}) =>
+      TextStyle(
+          color: color,
+          letterSpacing: letterSpacing,
+          fontSize: 22,
+          fontWeight: FontWeight.bold,
           fontFamily: kFontFamily);
 
   static TextStyle bodyLarge(

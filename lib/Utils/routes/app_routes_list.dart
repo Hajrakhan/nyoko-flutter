@@ -23,6 +23,9 @@ import 'package:nyoko/packages/screens/package-detail/view-package.dart';
 import 'package:nyoko/packages/screens/packages-screen.dart';
 import 'package:nyoko/packages/screens/portfolio-view-screen.dart';
 import 'package:nyoko/quote/quote.dart';
+import 'package:nyoko/screens/add/add-screen.dart';
+import 'package:nyoko/screens/add/screens/contact-us.dart';
+import 'package:nyoko/screens/add/screens/post-now.dart';
 import 'package:nyoko/screens/user-profile/user-profile.dart';
 import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';
 import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
@@ -292,12 +295,59 @@ class AppRouteList {
         },
       );
 
-  bookNow(_shellNavigatorKey) => GoRoute(
+  addScreen(_shellNavigatorKey) => GoRoute(
+          parentNavigatorKey: _shellNavigatorKey,
+          path: '/${AppRoutes.addScreenRoute}',
+          redirect: (context, state) {
+            if (kIsWeb && state.fullPath == '/${AppRoutes.addScreenRoute}') {
+              js.WebFunctions().openUrl('/${AppRoutes.addScreenRoute}');
+            }
+          },
+          builder: (_, state) {
+            int? locationId;
+            if (state.extra != null &&
+                state.extra is Map &&
+                (state.extra as Map).containsKey('locationId')) {
+              locationId = (state.extra as Map)['locationId'] as int?;
+            }
+            return AddScreen();
+          },
+          routes: [
+            AppRouteList().bookScreen(_shellNavigatorKey),
+            AppRouteList().getInTouchScreen(_shellNavigatorKey),
+            AppRouteList().addPhoto(_shellNavigatorKey)
+          ]);
+
+  addPhoto(_shellNavigatorKey) => GoRoute(
         parentNavigatorKey: _shellNavigatorKey,
-        path: '/${AppRoutes.bookNow}',
+        path: '${AppRoutes.addPhotoScreen}',
         redirect: (context, state) {
-          if (kIsWeb && state.fullPath == '/${AppRoutes.bookNow}') {
-            js.WebFunctions().openUrl('/${AppRoutes.bookNow}');
+          if (kIsWeb && state.fullPath == '/${AppRoutes.addPhotoScreen}') {
+            js.WebFunctions().openUrl('/${AppRoutes.addPhotoScreen}');
+          }
+        },
+        builder: (_, state) {
+          return PostNowScreen();
+        },
+      );
+  getInTouchScreen(_shellNavigatorKey) => GoRoute(
+        parentNavigatorKey: _shellNavigatorKey,
+        path: '${AppRoutes.getInTouchScreen}',
+        redirect: (context, state) {
+          if (kIsWeb && state.fullPath == '/${AppRoutes.getInTouchScreen}') {
+            js.WebFunctions().openUrl('/${AppRoutes.getInTouchScreen}');
+          }
+        },
+        builder: (_, state) {
+          return GetInTouchScreen();
+        },
+      );
+  bookScreen(_shellNavigatorKey) => GoRoute(
+        parentNavigatorKey: _shellNavigatorKey,
+        path: '${AppRoutes.bookScreenRoute}',
+        redirect: (context, state) {
+          if (kIsWeb && state.fullPath == '/${AppRoutes.bookScreenRoute}') {
+            js.WebFunctions().openUrl('/${AppRoutes.bookScreenRoute}');
           }
         },
         builder: (_, state) {

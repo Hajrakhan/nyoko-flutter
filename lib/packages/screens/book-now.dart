@@ -7,6 +7,7 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/parse_error.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
+import 'package:nyoko/backend/add-services.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/create-booking/widgets/select-location-screen.dart';
 import 'package:nyoko/bookings/create-booking/widgets/timerangepick.dart';
@@ -152,7 +153,7 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
         funnelPackage: package,
       );
       Map<String, dynamic> response =
-          await Bookings().createQuote(quote, isLoggedIn);
+          await AddServices().createQuote(quote, isLoggedIn);
       setState(() => _isLoading = false);
       debugPrint(response.toString());
       if (response['status'] == 201) {
