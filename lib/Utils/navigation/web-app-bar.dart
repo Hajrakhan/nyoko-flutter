@@ -120,165 +120,16 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                     : false,
                                 iconPath: AppIcons.notificationsIcon,
                                 iconSize: 30),
-                            Theme(
-                              data: Theme.of(context).copyWith(
-                                dividerTheme: const DividerThemeData(
-                                  color: Colors.black,
-                                ),
-                              ),
-                              child: SizedBox(
-                                height: 60,
-                                child: PopupMenuButton<int>(
-                                  offset: const Offset(0, 60),
-                                  color: ColorConsts.kCardsColor,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(
-                                        AlignmentConstants.borderRadius),
-                                  ),
-                                  itemBuilder: (BuildContext context) {
-                                    return [
-                                      if (ProfileController().ableToRequest ==
-                                          false)
-                                        popupMenuItem(
-                                            text: 'Switch Account',
-                                            iconPath: AppIcons.switchAccount,
-                                            onPressed: () {
-                                              settingController.switchProfile(
-                                                  context, true);
-                                            }),
-                                      if (ProfileController().ableToRequest ==
-                                          true)
-                                        popupMenuItem(
-                                            text: 'Become a Photographer',
-                                            iconPath: AppIcons.switchAccount,
-                                            onPressed: () async {
-                                              await settingController
-                                                  .isProfileSubmittedForApproval();
-
-                                              if (settingController
-                                                      .isAbleToRequest.value ==
-                                                  "not approved") {
-                                                return showDialog(
-                                                    context: context,
-                                                    builder: (context) {
-                                                      return CustomDialog(
-                                                          width: MediaQuery.of(
-                                                                      context)
-                                                                  .size
-                                                                  .width *
-                                                              0.4,
-                                                          widget: Padding(
-                                                              padding:
-                                                                  const EdgeInsets
-                                                                      .only(
-                                                                      top:
-                                                                          40.0),
-                                                              child: MessageBecomePhotographer()
-                                                                  .profileInReview(
-                                                                context,
-                                                                true,
-                                                              )));
-                                                    });
-                                              } else {
-                                                GoRouter.of(context).go(
-                                                    '/${AppRoutes.settinScreen}/${AppRoutes.onBoardAsPhotographerScreen}');
-                                              }
-                                            }),
-                                      if (Get.find<AuthController>()
-                                          .isLoggedIn
-                                          .value)
-                                        const PopupMenuDivider(),
-                                      popupMenuItem(
-                                          text: 'Account',
-                                          iconPath: AppIcons.settingsIcon,
-                                          onPressed: () {
-                                            Get.delete<AccountController>();
-                                            GoRouter.of(context).go(
-                                                '/${AppRoutes.accountScreen}');
-                                          }),
-                                      const PopupMenuDivider(),
-                                      AuthController().isVerifiedPhotographer
-                                          ? popupMenuItem(
-                                              text: 'Packages',
-                                              iconPath: AppIcons.packagesIcon,
-                                              onPressed: () {
-                                                GoRouter.of(context).go(
-                                                    '/${AppRoutes.packagesScreen}');
-                                              })
-                                          : popupMenuItem(
-                                              text: "Saved",
-                                              icon: Icons
-                                                  .favorite_border_outlined,
-                                              onPressed: () {
-                                                GoRouter.of(context).go(
-                                                    '/${AppRoutes.likedPhotos}');
-                                              }),
-                                      const PopupMenuDivider(),
-                                      popupMenuItem(
-                                          text: 'Feedback',
-                                          iconPath: AppIcons.feedbackIcon,
-                                          onPressed: () {
-                                            settingController.clearFeilds();
-                                            GoRouter.of(context).go(
-                                                '/${AppRoutes.feedbackScreen}');
-                                          }),
-                                      const PopupMenuDivider(),
-                                      popupMenuItem(
-                                          text: 'Invite Others',
-                                          iconPath: AppIcons.inviteIcon,
-                                          onPressed: () {
-                                            settingController.clearFeilds();
-                                            GoRouter.of(context).go(
-                                                '/${AppRoutes.sendinviteScreen}');
-                                          }),
-                                      const PopupMenuDivider(),
-                                      popupMenuItem(
-                                          text: 'Privacy Policy',
-                                          iconPath: AppIcons.privacyPolicyIcon,
-                                          onPressed: () {
-                                            GoRouter.of(context).go(
-                                                '/${AppRoutes.privacyPolicyScreen}');
-                                          }),
-                                      const PopupMenuDivider(),
-                                      popupMenuItem(
-                                          text: 'Terms and conditions',
-                                          iconPath:
-                                              AppIcons.termsandconditionsIcon,
-                                          onPressed: () {
-                                            GoRouter.of(context).go(
-                                                '/${AppRoutes.termsAndConditions}');
-                                          }),
-                                      const PopupMenuDivider(),
-                                      popupMenuItem(
-                                          text: 'Logout',
-                                          iconPath: AppIcons.logoutIcon,
-                                          onPressed: () async {
-                                            Get.find<AuthController>()
-                                                .isLoggedIn
-                                                .value = false;
-
-                                            await AuthController()
-                                                .logout(context);
-                                          }),
-                                    ];
-                                  },
-                                  child: Container(
-                                    alignment: Alignment.center,
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 6, vertical: 10),
-                                    child: Stack(children: [
-                                      Container(
-                                        child: SvgPicture.asset(
-                                          AppIcons.profileIconsvg,
-                                          width: 24,
-                                          height: 24,
-                                          fit: BoxFit.contain,
-                                          color: ColorConsts.kBodyTextColor,
-                                          colorBlendMode: BlendMode.srcATop,
-                                        ),
-                                      ),
-                                    ]),
-                                  ),
+                            profileButton(
+                              context,
+                              Container(
+                                child: SvgPicture.asset(
+                                  AppIcons.profileIconsvg,
+                                  width: 24,
+                                  height: 24,
+                                  fit: BoxFit.contain,
+                                  color: ColorConsts.kBodyTextColor,
+                                  colorBlendMode: BlendMode.srcATop,
                                 ),
                               ),
                             )
@@ -287,20 +138,40 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                             actionButton('Bookings', () {
                               GoRouter.of(context)
                                   .go('/${AppRoutes.photoshootsScreen}');
-                            }, 1),
-                            actionButton(
-                              'Notifications',
-                              () {
-                                GoRouter.of(context)
-                                    .go('/${AppRoutes.notificationScreen}');
-                              },
-                              2,
-                            ),
-                            actionButton('Calender', () {
+                            }, 1, iconPath: AppIcons.photoshootIcon),
+                            actionButton('Notifications', () {
                               GoRouter.of(context)
-                                  .go('/${AppRoutes.calenderScreen}');
-                            }, 3, anyNew: false),
-                            loginSignup(context)
+                                  .go('/${AppRoutes.notificationScreen}');
+                            }, 2,
+                                iconPath: AppIcons.notificationsIcon,
+                                iconSize: 24),
+                            Get.find<AuthController>().isLoggedIn.value == true
+                                ? profileButton(
+                                    context,
+                                    Row(
+                                      children: [
+                                        SvgPicture.asset(
+                                          AppIcons.profileIconsvg!,
+                                          width: 22,
+                                          height: 22,
+                                          fit: BoxFit.cover,
+                                        ),
+                                        SizedBox(width: 10),
+                                        Container(
+                                          child: Text("Profile",
+                                              style: settingController
+                                                          .isSelected.value ==
+                                                      3
+                                                  ? WebStyles.h6Bold(
+                                                      color: ColorConsts
+                                                          .kHeadingsAndLogosColor)
+                                                  : WebStyles.h6(
+                                                      color: ColorConsts
+                                                          .kBodyTextColor)),
+                                        ),
+                                      ],
+                                    ))
+                                : loginSignup(context)
                           ],
                   ),
                 ),
@@ -311,6 +182,133 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ),
               ],
             ));
+  }
+
+  Widget profileButton(context, Widget w) {
+    return Theme(
+      data: Theme.of(context).copyWith(
+        dividerTheme: const DividerThemeData(
+          color: Colors.black,
+        ),
+      ),
+      child: SizedBox(
+        height: 60,
+        child: PopupMenuButton<int>(
+          offset: const Offset(0, 60),
+          color: ColorConsts.kCardsColor,
+          shape: RoundedRectangleBorder(
+            borderRadius:
+                BorderRadius.circular(AlignmentConstants.borderRadius),
+          ),
+          itemBuilder: (BuildContext context) {
+            return [
+              if (ProfileController().ableToRequest == false)
+                popupMenuItem(
+                    text: 'Switch Account',
+                    iconPath: AppIcons.switchAccount,
+                    onPressed: () {
+                      settingController.switchProfile(context, true);
+                    }),
+              if (ProfileController().ableToRequest == true)
+                popupMenuItem(
+                    text: 'Become a Photographer',
+                    iconPath: AppIcons.switchAccount,
+                    onPressed: () async {
+                      await settingController.isProfileSubmittedForApproval();
+
+                      if (settingController.isAbleToRequest.value ==
+                          "not approved") {
+                        return showDialog(
+                            context: context,
+                            builder: (context) {
+                              return CustomDialog(
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.4,
+                                  widget: Padding(
+                                      padding: const EdgeInsets.only(top: 40.0),
+                                      child: MessageBecomePhotographer()
+                                          .profileInReview(
+                                        context,
+                                        true,
+                                      )));
+                            });
+                      } else {
+                        GoRouter.of(context).go(
+                            '/${AppRoutes.settinScreen}/${AppRoutes.onBoardAsPhotographerScreen}');
+                      }
+                    }),
+              if (Get.find<AuthController>().isLoggedIn.value)
+                const PopupMenuDivider(),
+              popupMenuItem(
+                  text: 'Account',
+                  iconPath: AppIcons.settingsIcon,
+                  onPressed: () {
+                    Get.delete<AccountController>();
+                    GoRouter.of(context).go('/${AppRoutes.accountScreen}');
+                  }),
+              const PopupMenuDivider(),
+              AuthController().isVerifiedPhotographer
+                  ? popupMenuItem(
+                      text: 'Packages',
+                      iconPath: AppIcons.packagesIcon,
+                      onPressed: () {
+                        GoRouter.of(context).go('/${AppRoutes.packagesScreen}');
+                      })
+                  : popupMenuItem(
+                      text: "Saved",
+                      icon: Icons.favorite_border_outlined,
+                      onPressed: () {
+                        GoRouter.of(context).go('/${AppRoutes.likedPhotos}');
+                      }),
+              const PopupMenuDivider(),
+              popupMenuItem(
+                  text: 'Feedback',
+                  iconPath: AppIcons.feedbackIcon,
+                  onPressed: () {
+                    settingController.clearFeilds();
+                    GoRouter.of(context).go('/${AppRoutes.feedbackScreen}');
+                  }),
+              const PopupMenuDivider(),
+              popupMenuItem(
+                  text: 'Invite Others',
+                  iconPath: AppIcons.inviteIcon,
+                  onPressed: () {
+                    settingController.clearFeilds();
+                    GoRouter.of(context).go('/${AppRoutes.sendinviteScreen}');
+                  }),
+              const PopupMenuDivider(),
+              popupMenuItem(
+                  text: 'Privacy Policy',
+                  iconPath: AppIcons.privacyPolicyIcon,
+                  onPressed: () {
+                    GoRouter.of(context)
+                        .go('/${AppRoutes.privacyPolicyScreen}');
+                  }),
+              const PopupMenuDivider(),
+              popupMenuItem(
+                  text: 'Terms and conditions',
+                  iconPath: AppIcons.termsandconditionsIcon,
+                  onPressed: () {
+                    GoRouter.of(context).go('/${AppRoutes.termsAndConditions}');
+                  }),
+              const PopupMenuDivider(),
+              popupMenuItem(
+                  text: 'Logout',
+                  iconPath: AppIcons.logoutIcon,
+                  onPressed: () async {
+                    Get.find<AuthController>().isLoggedIn.value = false;
+
+                    await AuthController().logout(context);
+                  }),
+            ];
+          },
+          child: Container(
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+              child: w),
+        ),
+      ),
+    );
   }
 
   Widget getButton(context) {
