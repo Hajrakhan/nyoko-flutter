@@ -26,8 +26,8 @@ PreferredSizeWidget appBarWithNotification(context) {
               },
               child: SvgPicture.asset(
                 AppIcons.notificationsIcon,
-                width: 25,
-                height: 25,
+                width: 30,
+                height: 30,
                 fit: BoxFit.contain,
                 color: ColorConsts.kBodyTextColor,
                 colorBlendMode: BlendMode.srcATop,

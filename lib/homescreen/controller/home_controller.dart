@@ -32,8 +32,10 @@ class HomeController extends GetxController {
 
   // Map Locations State
   RxList<ExploreLocation> mapLocations = <ExploreLocation>[].obs;
-  RxBool mapLocationsLoading = false.obs;
+  RxList<ExploreLocation> mapSearchLocations = <ExploreLocation>[].obs;
 
+  RxBool mapLocationsLoading = false.obs;
+  RxBool mapSearchLocationsLoading = false.obs;
   Future<void> fetchPublicImages({bool reset = false}) async {
     if (publicImagesLoading.value) return;
     if (reset) {
@@ -68,6 +70,19 @@ class HomeController extends GetxController {
       mapLocations.clear();
     } finally {
       mapLocationsLoading.value = false;
+    }
+  }
+
+  Future<void> searchLocation(String search) async {
+    mapSearchLocationsLoading.value = true;
+    try {
+      final locations = await SearchData().getAllLocations(search);
+      mapSearchLocations.assignAll(locations);
+      // await control\lerMap.setMapStyle(_darkMapStyle);
+    } catch (e) {
+      mapSearchLocations.clear();
+    } finally {
+      mapSearchLocationsLoading.value = false;
     }
   }
 

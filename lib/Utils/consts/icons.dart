@@ -5,6 +5,7 @@ class AppIcons {
   static String profileIconsvg = 'assets/icons/profile.svg';
   static String locationIconsvg = 'assets/icons/map.svg';
   static String plusIconsvg = 'assets/icons/plus.svg';
+  static String businesssvg = 'assets/icons/business.svg';
 
   static String notificationsIcon = 'assets/icons/notification.svg';
 

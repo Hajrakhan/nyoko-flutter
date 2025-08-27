@@ -313,14 +313,17 @@ class AppRouteList {
             return AddScreen();
           },
           routes: [
-            AppRouteList().bookScreen(_shellNavigatorKey),
-            AppRouteList().getInTouchScreen(_shellNavigatorKey),
-            AppRouteList().addPhoto(_shellNavigatorKey)
+            AppRouteList()
+                .bookScreen(_shellNavigatorKey, '${AppRoutes.bookScreenRoute}'),
+            AppRouteList().getInTouchScreen(
+                _shellNavigatorKey, '${AppRoutes.getInTouchScreen}'),
+            AppRouteList()
+                .addPhoto(_shellNavigatorKey, '${AppRoutes.addPhotoScreen}')
           ]);
 
-  addPhoto(_shellNavigatorKey) => GoRoute(
+  addPhoto(_shellNavigatorKey, String path) => GoRoute(
         parentNavigatorKey: _shellNavigatorKey,
-        path: '${AppRoutes.addPhotoScreen}',
+        path: path,
         redirect: (context, state) {
           if (kIsWeb && state.fullPath == '/${AppRoutes.addPhotoScreen}') {
             js.WebFunctions().openUrl('/${AppRoutes.addPhotoScreen}');
@@ -330,9 +333,9 @@ class AppRouteList {
           return PostNowScreen();
         },
       );
-  getInTouchScreen(_shellNavigatorKey) => GoRoute(
+  getInTouchScreen(_shellNavigatorKey, String path) => GoRoute(
         parentNavigatorKey: _shellNavigatorKey,
-        path: '${AppRoutes.getInTouchScreen}',
+        path: path,
         redirect: (context, state) {
           if (kIsWeb && state.fullPath == '/${AppRoutes.getInTouchScreen}') {
             js.WebFunctions().openUrl('/${AppRoutes.getInTouchScreen}');
@@ -342,9 +345,9 @@ class AppRouteList {
           return GetInTouchScreen();
         },
       );
-  bookScreen(_shellNavigatorKey) => GoRoute(
+  bookScreen(_shellNavigatorKey, String route) => GoRoute(
         parentNavigatorKey: _shellNavigatorKey,
-        path: '${AppRoutes.bookScreenRoute}',
+        path: route,
         redirect: (context, state) {
           if (kIsWeb && state.fullPath == '/${AppRoutes.bookScreenRoute}') {
             js.WebFunctions().openUrl('/${AppRoutes.bookScreenRoute}');
