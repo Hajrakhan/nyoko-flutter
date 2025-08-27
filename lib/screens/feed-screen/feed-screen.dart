@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/backend/feed-service.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -133,8 +134,6 @@ class _FeedScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    _fetchFeed();
-
     return Scaffold(
       backgroundColor: ColorConsts.kBackgroundColor,
       appBar: appBarWithNotification(context),
@@ -343,128 +342,144 @@ class _FeedScreenState extends State<HomeScreen> {
   }
 }
 
-class FeedItemWidget extends StatelessWidget {
+class FeedItemWidget extends StatefulWidget {
   final FeedItem item;
 
   const FeedItemWidget({super.key, required this.item});
 
   @override
+  State<FeedItemWidget> createState() => _FeedItemWidgetState();
+}
+
+class _FeedItemWidgetState extends State<FeedItemWidget> {
+  late bool isBookmarked;
+
+  @override
+  void initState() {
+    super.initState();
+    isBookmarked = widget.item.isBookmarked ?? false;
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Align(
-        alignment: Alignment.centerLeft, // or center if you want
-        child: IntrinsicWidth(
-          child: Container(
-            decoration: BoxDecoration(
-              color: ColorConsts.kCardsColor,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: ColorConsts.kCardsColor.withOpacity(0.2),
-              ),
-            ),
+    return Container(
+      decoration: BoxDecoration(
+        color: ColorConsts.kCardsColor,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: ColorConsts.kCardsColor.withOpacity(0.2),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Image with bookmark
+          ClipRRect(
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+            child: _buildImage(),
+          ),
+
+          // Content
+          Padding(
+            padding: const EdgeInsets.all(12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Image
-                ClipRRect(
-                  borderRadius:
-                      const BorderRadius.vertical(top: Radius.circular(12)),
-                  child: _buildImage(),
-                ),
-
-                // Content
-                Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _buildHeader(),
-                      const SizedBox(height: 8),
-                      _buildFooter(),
-                    ],
-                  ),
-                ),
+                _buildHeader(),
+                const SizedBox(height: 8),
+                _buildFooter(),
               ],
             ),
           ),
-        ));
-  }
-
-  Widget _buildImage() {
-    if (item.image == null) {
-      return Container(
-        color: ColorConsts.kCardsColor,
-        child: const Center(
-          child: Icon(
-            Icons.image_not_supported,
-            color: ColorConsts.kBodyTextColor,
-            size: 32,
-          ),
-        ),
-      );
-    }
-
-    return CachedNetworkImage(
-      imageUrl: item.image!.file,
-      fit: BoxFit.contain, // keeps aspect ratio, no crop/stretch
-      placeholder: (context, url) => Container(
-        color: ColorConsts.kCardsColor,
-        child: const Center(
-          child: CircularProgressIndicator(
-            color: ColorConsts.blueColor,
-            strokeWidth: 2,
-          ),
-        ),
-      ),
-      errorWidget: (context, url, error) => Container(
-        color: ColorConsts.kCardsColor,
-        child: const Center(
-          child: Icon(
-            Icons.error_outline,
-            color: ColorConsts.kCancelButtonColor,
-          ),
-        ),
+        ],
       ),
     );
   }
 
+  Widget _buildImage() {
+    return Stack(
+      children: [
+        CachedNetworkImage(
+          imageUrl: widget.item.image?.file ?? "",
+          width: double.infinity,
+          fit: BoxFit.cover,
+          placeholder: (context, url) => Container(
+            height: 200,
+            color: ColorConsts.kCardsColor,
+            child: const Center(
+              child: CircularProgressIndicator(
+                color: ColorConsts.blueColor,
+                strokeWidth: 2,
+              ),
+            ),
+          ),
+          errorWidget: (context, url, error) => Container(
+            height: 200,
+            color: ColorConsts.kCardsColor,
+            child: const Center(
+              child: Icon(
+                Icons.error_outline,
+                color: ColorConsts.kCancelButtonColor,
+              ),
+            ),
+          ),
+        ),
+
+        // Bookmark Icon
+        if (AuthController().isLoggedIn.value)
+          Positioned(
+            top: 8,
+            right: 8,
+            child: IconButton(
+              icon: Icon(
+                isBookmarked ? Icons.favorite : Icons.favorite_border,
+                color: Colors.white,
+              ),
+              onPressed: () async {
+                setState(() {
+                  isBookmarked = !isBookmarked;
+                });
+                int status = await FeedService()
+                    .bookmarkFeedItem(widget.item.id, widget.item.type.name);
+              },
+            ),
+          ),
+      ],
+    );
+  }
+
   Widget _buildHeader() {
+    // keep your same code here...
     return Row(
       children: [
-        // User Avatar
-        if (item.user != null) ...[
+        if (widget.item.user != null) ...[
           CircleAvatar(
             radius: 12,
             backgroundColor: ColorConsts.kCardsColor,
-            backgroundImage: item.user!.profilePhoto.isNotEmpty
-                ? CachedNetworkImageProvider(item.user!.profilePhoto)
+            backgroundImage: widget.item.user!.profilePhoto.isNotEmpty
+                ? CachedNetworkImageProvider(widget.item.user!.profilePhoto)
                 : null,
-            child: item.user!.profilePhoto.isEmpty
-                ? Icon(
-                    Icons.person,
-                    size: 16,
-                    color: ColorConsts.kBodyTextColor,
-                  )
+            child: widget.item.user!.profilePhoto.isEmpty
+                ? Icon(Icons.person,
+                    size: 16, color: ColorConsts.kBodyTextColor)
                 : null,
           ),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              "${item.user!.firstName} ${item.user!.lastName}",
+              "${widget.item.user!.firstName} ${widget.item.user!.lastName}",
               style:
                   AppStyles.h10Bold(color: ColorConsts.kHeadingsAndLogosColor),
               overflow: TextOverflow.ellipsis,
             ),
           ),
-        ] else if (item.location != null) ...[
-          Icon(
-            Icons.location_on,
-            size: 16,
-            color: ColorConsts.kBodyTextColor,
-          ),
+        ] else if (widget.item.location != null) ...[
+          const Icon(Icons.location_on,
+              size: 16, color: ColorConsts.kBodyTextColor),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              item.location!.name,
+              widget.item.location!.name,
               style:
                   AppStyles.h10Bold(color: ColorConsts.kHeadingsAndLogosColor),
               overflow: TextOverflow.ellipsis,
@@ -488,7 +503,8 @@ class FeedItemWidget extends StatelessWidget {
           child: Text(
             _getFooterText(),
             style: AppStyles.h10(
-                color: ColorConsts.kBodyTextColor.withOpacity(0.7)),
+              color: ColorConsts.kBodyTextColor.withOpacity(0.7),
+            ),
             overflow: TextOverflow.ellipsis,
           ),
         ),
@@ -497,13 +513,13 @@ class FeedItemWidget extends StatelessWidget {
   }
 
   IconData _getFooterIcon() {
-    switch (item.type) {
-      case FeedItemType.newImage:
-      case FeedItemType.featuredImage:
+    switch (widget.item.type) {
+      case FeedItemType.new_image:
+      case FeedItemType.featured_image:
         return Icons.update;
-      case FeedItemType.approvedSubmission:
+      case FeedItemType.approved_submission:
         return Icons.location_on;
-      case FeedItemType.newLocation:
+      case FeedItemType.new_location:
         return Icons.add_location;
       default:
         return Icons.info_outline;
@@ -511,16 +527,16 @@ class FeedItemWidget extends StatelessWidget {
   }
 
   String _getFooterText() {
-    switch (item.type) {
-      case FeedItemType.newImage:
-      case FeedItemType.featuredImage:
-        return item.title;
-      case FeedItemType.approvedSubmission:
-        return item.location?.name ?? "Location";
-      case FeedItemType.newLocation:
+    switch (widget.item.type) {
+      case FeedItemType.new_image:
+      case FeedItemType.featured_image:
+        return widget.item.title;
+      case FeedItemType.approved_submission:
+        return widget.item.location?.name ?? "Location";
+      case FeedItemType.new_location:
         return "New Location Added";
       default:
-        return item.description;
+        return widget.item.description;
     }
   }
 }
@@ -640,10 +656,10 @@ class FeedSubmission {
 }
 
 enum FeedItemType {
-  newImage,
-  approvedSubmission,
-  newLocation,
-  featuredImage,
+  new_image,
+  approved_submission,
+  new_location,
+  featured_image
 }
 
 class FeedItem {
@@ -657,25 +673,28 @@ class FeedItem {
   final Map<String, dynamic> metadata;
   final FeedLocation? location;
   final FeedSubmission? submission;
+  bool? isBookmarked;
 
-  FeedItem({
-    required this.id,
-    required this.type,
-    required this.title,
-    required this.description,
-    this.image,
-    this.user,
-    required this.dateCreated,
-    required this.metadata,
-    this.location,
-    this.submission,
-  });
+  FeedItem(
+      {required this.id,
+      required this.type,
+      required this.title,
+      required this.description,
+      this.image,
+      this.user,
+      required this.dateCreated,
+      required this.metadata,
+      this.location,
+      this.submission,
+      this.isBookmarked});
 
   factory FeedItem.fromJson(Map<String, dynamic> json) {
     return FeedItem(
       id: json['id']?.toString() ?? '',
+      isBookmarked: json['is_bookmarked'] ?? false,
       type: _parseFeedItemType(json['type']),
       title: json['title'] ?? '',
+
       description: json['description'] ?? '',
       image: json['image'] != null ? FeedImage.fromJson(json['image']) : null,
       user: json['user'] != null ? FeedUser.fromJson(json['user']) : null,
@@ -693,15 +712,15 @@ class FeedItem {
   static FeedItemType _parseFeedItemType(String? type) {
     switch (type) {
       case 'new_image':
-        return FeedItemType.newImage;
+        return FeedItemType.new_image;
       case 'approved_submission':
-        return FeedItemType.approvedSubmission;
+        return FeedItemType.approved_submission;
       case 'new_location':
-        return FeedItemType.newLocation;
+        return FeedItemType.new_location;
       case 'featured_image':
-        return FeedItemType.featuredImage;
+        return FeedItemType.featured_image;
       default:
-        return FeedItemType.newImage;
+        return FeedItemType.new_image;
     }
   }
 }

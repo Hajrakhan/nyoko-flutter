@@ -44,4 +44,14 @@ class FeedService {
       throw Exception('Feed fetch failed');
     }
   }
+
+  Future<int> bookmarkFeedItem(String id, String type) async {
+    try {
+      var response = await ApiWrapper.post('/files/bookmark-feed/',
+          isauthenticated: true, body: {'id': id, "type": type});
+      return response.statusCode;
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
 }
