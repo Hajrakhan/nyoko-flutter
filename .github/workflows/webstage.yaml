@@ -28,8 +28,12 @@ jobs:
         with:
           flutter-version: 3.24.1
 
-      - name: Clear Flutter Cache
-        run: flutter clean
+      - name: Clean flutter cache   # 👈 Add here
+        run: |
+          flutter clean
+          flutter pub cache repair
+          flutter pub get
+
 
       - name: Get dependencies
         run: flutter pub get
