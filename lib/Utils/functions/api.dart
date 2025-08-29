@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 // import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
+import 'package:image_picker/image_picker.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:nyoko/Utils/consts/env_file.dart';
 import 'package:web_socket_channel/status.dart' as status;
@@ -424,6 +425,55 @@ class ApiWrapper {
       var bodyMap = Map<String, String>.from(body);
       request.fields.addAll(bodyMap);
     }
+    request.headers.addAll(headers);
+    return await request.send();
+  }
+
+  // Upload multiple images for map location submission
+  static Future<http.StreamedResponse> uploadMapLocationImages(
+    String path, {
+    required List<XFile> imageFiles,
+    Map<String, String>? headers,
+    Map<String, dynamic>? body,
+    bool isauthenticated = false,
+  }) async {
+    var request =
+        http.MultipartRequest('POST', Uri.parse(_baseUrl! + _version! + path));
+
+    // Set headers based on authentication
+    if (isauthenticated) {
+      final LocalStorage storage = LocalStorage('nyoko');
+      final token = storage.getItem('token');
+      headers = {
+        'Content-Type': 'multipart/form-data',
+        'Authorization': 'Bearer $token',
+        'Connection': 'keep-alive'
+      };
+    } else {
+      headers = {
+        'Content-Type': 'multipart/form-data',
+        'Connection': 'keep-alive'
+      };
+    }
+
+    // Add all image files
+    for (var imageFile in imageFiles) {
+      request.files.add(await http.MultipartFile.fromPath(
+        'files', // Field name as expected by the API
+        imageFile.path,
+        contentType: MediaType('image', 'jpeg'),
+      ));
+    }
+
+    // Add other form fields
+    if (body != null) {
+      body.forEach((key, value) {
+        if (value != null) {
+          request.fields[key] = value.toString();
+        }
+      });
+    }
+
     request.headers.addAll(headers);
     return await request.send();
   }

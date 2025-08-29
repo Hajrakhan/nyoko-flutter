@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
@@ -9,11 +8,11 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
-import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/bookings/create-booking/widgets/select-location-screen.dart';
-import 'package:nyoko/Utils/functions/autocompletetextfieldplaces.dart';
-import 'package:nyoko/models/prediction.dart';
+import 'package:nyoko/splash/auth_controller.dart';
+import 'package:http/http.dart' as http;
 
 class PostNowScreen extends StatefulWidget {
   const PostNowScreen({super.key});
@@ -27,8 +26,12 @@ class _PostNowScreenState extends State<PostNowScreen> {
   bool isLocationModalOpen = false;
   bool isUploading = false;
   String locationError = "";
+  String emailError = "";
+  bool isAuthenticated = false;
+  String email = "";
   CreateBookingController createBookingController =
       Get.put(CreateBookingController());
+  AuthController authController = Get.find<AuthController>();
 
   // Upload queue
   List<UploadQueueItem> uploadQueue = [];
@@ -38,6 +41,9 @@ class _PostNowScreenState extends State<PostNowScreen> {
     createBookingController.searchController.text = "";
     createBookingController.myLocation.value = LatLng(25.271252, 51.527233);
     createBookingController.location.value = "";
+
+    // Check authentication status
+    isAuthenticated = authController.isUserLoggedIn;
 
     super.initState();
   }
@@ -55,7 +61,8 @@ class _PostNowScreenState extends State<PostNowScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Step Indicator Header
-              if (currentStep <= 2) _buildStepIndicator(),
+              if (currentStep <= (isAuthenticated ? 2 : 3))
+                _buildStepIndicator(),
               const SizedBox(height: 20),
               // Header
               _buildHeader(),
@@ -112,6 +119,20 @@ class _PostNowScreenState extends State<PostNowScreen> {
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
+                // Third step indicator for non-authenticated users
+                if (!isAuthenticated) ...[
+                  const SizedBox(width: 8),
+                  Container(
+                    width: 32,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      color: currentStep >= 3
+                          ? ColorConsts.blueColor
+                          : Colors.grey[600],
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
@@ -128,7 +149,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (currentStep <= 3) ...[
+        if (currentStep <= (isAuthenticated ? 3 : 4)) ...[
           if (currentStep <= 2)
             Text(
               "Post a Photo on the Map",
@@ -152,6 +173,8 @@ class _PostNowScreenState extends State<PostNowScreen> {
       case 2:
         return _buildImageUploadStep();
       case 3:
+        return isAuthenticated ? _buildSuccessStep() : _buildEmailStep();
+      case 4:
         return _buildSuccessStep();
       default:
         return const SizedBox.shrink();
@@ -325,7 +348,9 @@ class _PostNowScreenState extends State<PostNowScreen> {
                 const SizedBox(width: 16),
                 Expanded(
                   child: ElevatedButton(
-                    onPressed: _handleSubmit,
+                    onPressed: (uploadQueue.isEmpty || isUploading)
+                        ? null
+                        : (isAuthenticated ? _handleSubmit : _handleNext),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.grey[300],
                       foregroundColor: Colors.black,
@@ -334,10 +359,30 @@ class _PostNowScreenState extends State<PostNowScreen> {
                         borderRadius: BorderRadius.circular(15),
                       ),
                     ),
-                    child: Text(
-                      "Submit",
-                      style: AppStyles.bodyBold(color: Colors.black),
-                    ),
+                    child: isUploading
+                        ? Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const SizedBox(
+                                width: 20,
+                                height: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  valueColor: AlwaysStoppedAnimation<Color>(
+                                      Colors.black),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                "Uploading...",
+                                style: AppStyles.bodyBold(color: Colors.black),
+                              ),
+                            ],
+                          )
+                        : Text(
+                            isAuthenticated ? "Submit" : "Next",
+                            style: AppStyles.bodyBold(color: Colors.black),
+                          ),
                   ),
                 ),
               ],
@@ -520,6 +565,117 @@ class _PostNowScreenState extends State<PostNowScreen> {
     );
   }
 
+  Widget _buildEmailStep() {
+    return Container(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          // Email Input
+          Container(
+            decoration: BoxDecoration(
+              color: ColorConsts.kCardsColor,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: emailError.isNotEmpty
+                    ? ColorConsts.kCancelButtonColor
+                    : Colors.white.withOpacity(0.1),
+              ),
+            ),
+            padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 10),
+            child: TextFormField(
+              keyboardType: TextInputType.emailAddress,
+              style: TextStyle(
+                color: ColorConsts.kTextColor,
+                fontSize: 16,
+              ),
+              decoration: InputDecoration(
+                hintText: "Enter your email address",
+                hintStyle: TextStyle(
+                  color: ColorConsts.kBodyTextColor,
+                  fontSize: 16,
+                ),
+                border: InputBorder.none,
+                prefixIcon: Icon(
+                  Icons.email_outlined,
+                  color: ColorConsts.kBodyTextColor,
+                ),
+              ),
+              onChanged: (value) {
+                setState(() {
+                  email = value;
+                  emailError = "";
+                });
+              },
+            ),
+          ),
+
+          // Error message
+          if (emailError.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Padding(
+              padding: EdgeInsets.only(left: 4),
+              child: Text(
+                emailError,
+                style: AppStyles.h10(color: ColorConsts.kCancelButtonColor),
+              ),
+            )
+          ],
+
+          const SizedBox(height: 30),
+
+          // Navigation Buttons
+          Container(
+            width: double.infinity,
+            constraints: const BoxConstraints(maxWidth: 400),
+            child: Row(
+              children: [
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: _handlePrevious,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.transparent,
+                      foregroundColor: ColorConsts.kHeadingsAndLogosColor,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15),
+                        side:
+                            const BorderSide(color: ColorConsts.kBodyTextColor),
+                      ),
+                    ),
+                    child: Text(
+                      "Previous",
+                      style: AppStyles.bodyBold(),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: _handleSubmit,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.grey[300],
+                      foregroundColor: Colors.black,
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                    ),
+                    child: Text(
+                      "Submit",
+                      style: AppStyles.bodyBold(color: Colors.black),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 32),
+        ],
+      ),
+    );
+  }
+
   Widget _buildSuccessStep() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 22),
@@ -573,26 +729,32 @@ class _PostNowScreenState extends State<PostNowScreen> {
         return "Choose a location on map";
       case 2:
         return "Upload Pictures of that location";
+      case 3:
+        return isAuthenticated ? "" : "Enter your email address";
       default:
         return "";
     }
   }
 
   void _handleNext() {
-    // if (currentStep == 1) {
-    //   if (selectedLocation.isEmpty) {
-    //     setState(() {
-    //       locationError = "Please select a location on the map";
-    //     });
-    //     return;
-    //   } else {
-    //     setState(() {
-    //       locationError = "";
-    //     });
-    //   }
-    // }
+    // Validate location on step 1
+    if (currentStep == 1) {
+      if (createBookingController.location.value.isEmpty) {
+        setState(() {
+          locationError = "Please select a location on the map";
+        });
+        return;
+      } else {
+        setState(() {
+          locationError = "";
+        });
+      }
+    }
 
-    if (currentStep < 3) {
+    // Determine max steps based on authentication
+    int maxSteps = isAuthenticated ? 3 : 4;
+
+    if (currentStep < maxSteps) {
       setState(() {
         currentStep++;
       });
@@ -706,11 +868,103 @@ class _PostNowScreenState extends State<PostNowScreen> {
   }
 
   void _handleSubmit() async {
-    // Here you would implement the actual submission logic
-    // For now, we'll just move to the success step
+    // Validate email for non-authenticated users
+    if (!isAuthenticated) {
+      if (email.isEmpty || !_isValidEmail(email)) {
+        setState(() {
+          emailError = "Please enter a valid email address";
+        });
+        return;
+      } else {
+        setState(() {
+          emailError = "";
+        });
+      }
+    }
+
+    if (uploadQueue.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+            content: Text("Please select at least one image to upload.")),
+      );
+      return;
+    }
+
     setState(() {
-      currentStep = 3;
+      isUploading = true;
     });
+
+    try {
+      // Prepare image files from upload queue
+      List<XFile> imageFiles = uploadQueue
+          .where((item) => item.file != null)
+          .map((item) => item.file!)
+          .toList();
+
+      // Prepare request body
+      Map<String, dynamic> requestBody = {
+        'location_name': createBookingController.location.value,
+        'location_latitude':
+            createBookingController.myLocation.value.latitude.toString(),
+        'location_longitude':
+            createBookingController.myLocation.value.longitude.toString(),
+      };
+
+      // Add customer_email based on authentication status
+      if (isAuthenticated) {
+        String userEmail = authController.getUserEmail;
+        if (userEmail.isNotEmpty) {
+          requestBody['customer_email'] = userEmail;
+        }
+      } else {
+        requestBody['customer_email'] = email;
+      }
+
+      // Generate location_id if needed (similar to NextJS implementation)
+      String locationId =
+          '${createBookingController.myLocation.value.latitude}-${createBookingController.myLocation.value.longitude}';
+      requestBody['location_id'] = locationId;
+
+      print("Submitting with data: $requestBody");
+      print("Number of images: ${imageFiles.length}");
+
+      // Make the API call
+      http.StreamedResponse response = await ApiWrapper.uploadMapLocationImages(
+        '/files/map-location-image-submission/upload/',
+        imageFiles: imageFiles,
+        body: requestBody,
+        isauthenticated: isAuthenticated,
+      );
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        // Success - move to success step
+        setState(() {
+          currentStep = isAuthenticated ? 3 : 4;
+        });
+      } else {
+        // Handle error response
+        String responseBody = await response.stream.bytesToString();
+        print("Error response: $responseBody");
+        throw Exception(
+            "Failed to submit images. Status: ${response.statusCode}");
+      }
+    } catch (error) {
+      print("Upload error: $error");
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text("Failed to upload images: ${error.toString()}"),
+          backgroundColor: Colors.red,
+        ),
+      );
+    } finally {
+      setState(() {
+        isUploading = false;
+      });
+    }
+  }
+
+  bool _isValidEmail(String email) {
+    return RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(email);
   }
 }
 

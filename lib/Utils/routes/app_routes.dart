@@ -135,17 +135,19 @@ GoRouter appRoutes = GoRouter(
             .bookScreen(_shellNavigatorKey, '/${AppRoutes.bookScreenRoute}'),
         AppRouteList().getInTouchScreen(
             _shellNavigatorKey, '/${AppRoutes.getInTouchScreen}'),
+        AppRouteList().viewImagesScreen(
+            _shellNavigatorKey, '/${AppRoutes.viewImageScreen}/:id'),
         AppRouteList()
             .addPhoto(_shellNavigatorKey, '/${AppRoutes.addPhotoScreen}'),
-        GoRoute(
-          path: '/${AppRoutes.photos}',
-          redirect: (context, state) => redirectToLogin(state),
-          parentNavigatorKey: _shellNavigatorKey,
-          pageBuilder: (context, state) {
-            return NoTransitionPage(child: PhotosScreen(id: 3010));
-          },
-          routes: [],
-        ),
+        // GoRoute(
+        //   path: '/${AppRoutes.photos}',
+        //   redirect: (context, state) => redirectToLogin(state),
+        //   parentNavigatorKey: _shellNavigatorKey,
+        //   pageBuilder: (context, state) {
+        //     return NoTransitionPage(child: PhotosScreen(id: 3010));
+        //   },
+        //   routes: [],
+        // ),
         GoRoute(
           path: '/${AppRoutes.photoshootsScreen}',
           redirect: (context, state) => redirectToLogin(state),

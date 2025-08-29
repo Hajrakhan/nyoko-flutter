@@ -283,7 +283,7 @@ class _AlbumCardState extends State<AlbumCard> {
                                                 0.5,
                                         height: 80,
                                         child: Text(
-                                          "https://nyoko.com/photos/${bookingDetailController.bookingId}",
+                                          "https://nyoko.com/${AppRoutes.viewImageScreen}/${bookingDetailController.bookingId}",
                                           maxLines: 4,
                                         ),
                                       ),

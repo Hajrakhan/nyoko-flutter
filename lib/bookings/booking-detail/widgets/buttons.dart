@@ -283,7 +283,7 @@ class BookingButtons {
                 color: ColorConsts.kHighlightColor, size: 20),
             color: ColorConsts.kHighlightColor,
             onPressed: () {
-              String bookingId1 = encodeBookingId(bookingId.toString());
+              String bookingId1 = bookingId.toString();
               final currentPath = GoRouter.of(context)
                   .routerDelegate
                   .currentConfiguration

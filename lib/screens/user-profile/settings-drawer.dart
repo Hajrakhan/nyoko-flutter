@@ -179,40 +179,36 @@ Widget buildDrawer(BuildContext context) {
                 }),
                 _drawerTile(
                   context,
-                  AuthController().isVerifiedPhotographer
-                      ? 'Packages'
-                      : 'Saved',
-                  AuthController().isVerifiedPhotographer
-                      ? AppIcons.calenderIcon
-                      : Icons.favorite_border_outlined,
+                  'Saved',
+                  Icons.favorite_border_outlined,
                   () {
                     GoRouter.of(context).go(
-                        '/${AppRoutes.settinScreen}/${AuthController().isVerifiedPhotographer ? AppRoutes.packagesScreen : AppRoutes.likedPhotos}');
+                        "/${AppRoutes.userProfileRoute}/${AppRoutes.likedPhotos}");
                   },
                 ),
                 _drawerTile(context, 'Account', AppIcons.settingsIcon, () {
                   GoRouter.of(context).go(
-                      '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}');
+                      '/${AppRoutes.userProfileRoute}/${AppRoutes.accountScreen}');
                 }),
                 _drawerTile(context, 'Feedback', AppIcons.feedbackIcon, () {
                   settingController.clearFeilds();
                   GoRouter.of(context).go(
-                      '/${AppRoutes.settinScreen}/${AppRoutes.feedbackScreen}');
+                      '/${AppRoutes.userProfileRoute}/${AppRoutes.feedbackScreen}');
                 }),
                 _drawerTile(context, 'Invite Others', AppIcons.inviteIcon, () {
                   settingController.clearFeilds();
                   GoRouter.of(context).go(
-                      '/${AppRoutes.settinScreen}/${AppRoutes.sendinviteScreen}');
+                      '/${AppRoutes.userProfileRoute}/${AppRoutes.sendinviteScreen}');
                 }),
                 _drawerTile(
                     context, 'Privacy Policy', AppIcons.privacyPolicyIcon, () {
                   GoRouter.of(context).go(
-                      '/${AppRoutes.settinScreen}/${AppRoutes.privacyPolicyScreen}');
+                      '/${AppRoutes.userProfileRoute}/${AppRoutes.privacyPolicyScreen}');
                 }),
                 _drawerTile(context, 'Terms and Conditions',
                     AppIcons.termsandconditionsIcon, () {
                   GoRouter.of(context).go(
-                      '/${AppRoutes.settinScreen}/${AppRoutes.termsAndConditions}');
+                      '/${AppRoutes.userProfileRoute}/${AppRoutes.termsAndConditions}');
                 }),
                 if (settingController.isLogedIn)
                   _drawerTile(context, 'Logout', AppIcons.logoutIcon, () async {

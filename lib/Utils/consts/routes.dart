@@ -5,6 +5,8 @@ class AppRoutes {
 
 //bottom bar
   static const homeScreen = 'home';
+  static const viewImageScreen = 'view-images';
+
   static const mapScreen = 'map-view';
   static const getInTouchScreen = 'get-in-touch';
   static const addPhotoScreen = 'add-photo';
@@ -24,7 +26,7 @@ class AppRoutes {
 
   static const dashbaordScreen = 'dashboard';
   static const photoshootsScreen = 'photoshoots';
-  static const photos = 'photos/:id';
+  // static const photos = 'photos/:id';
 
   static const photographerProfileScreen = 'photographer-profile';
   static const settinScreen = 'settings';

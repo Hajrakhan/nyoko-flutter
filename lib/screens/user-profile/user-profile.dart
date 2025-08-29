@@ -119,24 +119,30 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                     ? Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          CircleAvatar(
-                            radius: 40,
-                            backgroundImage:
-                                profileController.profile.value.profileImage !=
+                          InkWell(
+                              onTap: () {
+                                GoRouter.of(context).go(
+                                    '/${AppRoutes.userProfileRoute}/${AppRoutes.sendinviteScreen}');
+                              },
+                              child: CircleAvatar(
+                                radius: 40,
+                                backgroundImage: profileController
+                                            .profile.value.profileImage !=
                                         null
                                     ? NetworkImage(profileController
                                         .profile.value.profileImage!)
                                     : null,
-                            backgroundColor: Colors.grey[800],
-                            child: (profileController
-                                            .profile.value.profileImage ==
-                                        null ||
-                                    profileController
-                                            .profile.value.profileImage ==
-                                        "")
-                                ? const Icon(Icons.person, color: Colors.white)
-                                : null, // optional for placeholder background
-                          ),
+                                backgroundColor: Colors.grey[800],
+                                child: (profileController
+                                                .profile.value.profileImage ==
+                                            null ||
+                                        profileController
+                                                .profile.value.profileImage ==
+                                            "")
+                                    ? const Icon(Icons.person,
+                                        color: Colors.white)
+                                    : null, // optional for placeholder background
+                              )),
                           const SizedBox(width: 16),
                           Expanded(
                             child: Column(
@@ -258,30 +264,36 @@ class AlbumGrid1 extends StatelessWidget {
     return ListView.builder(
         itemCount: albums.length,
         itemBuilder: (context, item) {
-          return Container(
-            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-            margin: EdgeInsets.symmetric(vertical: 10),
-            decoration: BoxDecoration(
-              color: ColorConsts.kCardsColor,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(2),
-                  decoration: BoxDecoration(
-                    color: ColorConsts.kCardsColor,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(Icons.file_copy_rounded,
-                      color: ColorConsts.kBodyTextColor),
+          return InkWell(
+              onTap: () {
+                GoRouter.of(context).go(
+                    '/${AppRoutes.userProfileRoute}/${AppRoutes.viewImageScreen}/${albums[item].booking.id.toString()}');
+              },
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+                margin: EdgeInsets.symmetric(vertical: 10),
+                decoration: BoxDecoration(
+                  color: ColorConsts.kCardsColor,
+                  borderRadius: BorderRadius.circular(12),
                 ),
-                SizedBox(width: 10),
-                Text(
-                    "${albums[item].bookingDate!.day} ${monthNameShort(albums[item].bookingDate!.month)} ${albums[item].bookingDate!.year}")
-              ],
-            ),
-          );
+                child: Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(2),
+                      decoration: BoxDecoration(
+                        color: ColorConsts.kCardsColor,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Icon(Icons.file_copy_rounded,
+                          color: ColorConsts.kBodyTextColor),
+                    ),
+                    SizedBox(width: 10),
+                    Text(
+                        "${albums[item].bookingDate!.day} ${monthNameShort(albums[item].bookingDate!.month)} ${albums[item].bookingDate!.year}")
+                  ],
+                ),
+              ));
         });
   }
 }

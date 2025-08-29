@@ -11,6 +11,7 @@ import 'package:nyoko/becomeaph/onboarding.dart';
 import 'package:nyoko/becomeaph/screens/becomePhotographer.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/drive-file=screen.dart';
+import 'package:nyoko/bookings/booking-detail/screens/photosScreen.dart';
 import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
 import 'package:nyoko/dashboard/screens/calender/calander.dart';
 import 'package:nyoko/dashboard/screens/checklist/checklist.dart';
@@ -50,6 +51,44 @@ import 'package:nyoko/Utils/functions/web-functions.dart'
     if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
 
 class AppRouteList {
+  userProfileScreen(_shellNavigatorKey, String path) => GoRoute(
+          parentNavigatorKey: _shellNavigatorKey,
+          path: path,
+          redirect: (context, state) {
+            if (kIsWeb && state.fullPath == '/${AppRoutes.userProfileRoute}') {
+              js.WebFunctions().openUrl('/${AppRoutes.userProfileRoute}');
+            } else {
+              return redirectToLogin(state);
+            }
+          },
+          pageBuilder: (_, __) {
+            return NoTransitionPage(child: UserProfileScreen());
+          },
+          routes: [
+            AppRouteList().viewImagesScreen(
+                _shellNavigatorKey, '${AppRoutes.viewImageScreen}/:id'),
+            AppRouteList()
+                .likedPhotos(_shellNavigatorKey, AppRoutes.likedPhotos),
+            AppRouteList().profileScreen(
+                _shellNavigatorKey, '${AppRoutes.profileScreen}/:index'),
+            AppRouteList()
+                .accountScreen(_shellNavigatorKey, AppRoutes.accountScreen),
+            AppRouteList().termsAndConditions(
+                _shellNavigatorKey, AppRoutes.termsAndConditions),
+            AppRouteList().sendinviteScreen(
+                _shellNavigatorKey, AppRoutes.sendinviteScreen),
+            AppRouteList().privacyPolicyScreen(
+                _shellNavigatorKey, AppRoutes.privacyPolicyScreen),
+            AppRouteList()
+                .packagesScreen(_shellNavigatorKey, AppRoutes.packagesScreen),
+            AppRouteList()
+                .feedbackScreen(_shellNavigatorKey, AppRoutes.feedbackScreen),
+            AppRouteList().becomPhotographer(
+                _shellNavigatorKey, AppRoutes.becomePhotographerScreen),
+            AppRouteList().onBoardAsPhotographerScreen(
+                _shellNavigatorKey, AppRoutes.onBoardAsPhotographerScreen)
+          ]);
+
   settingScreen(_shellNavigatorKey, String path) => GoRoute(
           parentNavigatorKey: _shellNavigatorKey,
           redirect: (context, state) => redirectToLogin(state),
@@ -411,41 +450,21 @@ class AppRouteList {
           return LikedPhotos();
         },
       );
-  userProfileScreen(_shellNavigatorKey, String path) => GoRoute(
-          parentNavigatorKey: _shellNavigatorKey,
-          path: path,
-          redirect: (context, state) {
-            if (kIsWeb && state.fullPath == '/${AppRoutes.userProfileRoute}') {
-              js.WebFunctions().openUrl('/${AppRoutes.userProfileRoute}');
-            } else {
-              return redirectToLogin(state);
-            }
-          },
-          builder: (_, __) {
-            return UserProfileScreen();
-          },
-          routes: [
-            AppRouteList()
-                .likedPhotos(_shellNavigatorKey, AppRoutes.likedPhotos),
-            AppRouteList().profileScreen(
-                _shellNavigatorKey, '${AppRoutes.profileScreen}/:index'),
-            AppRouteList()
-                .accountScreen(_shellNavigatorKey, AppRoutes.accountScreen),
-            AppRouteList().termsAndConditions(
-                _shellNavigatorKey, AppRoutes.termsAndConditions),
-            AppRouteList().sendinviteScreen(
-                _shellNavigatorKey, AppRoutes.sendinviteScreen),
-            AppRouteList().privacyPolicyScreen(
-                _shellNavigatorKey, AppRoutes.privacyPolicyScreen),
-            AppRouteList()
-                .packagesScreen(_shellNavigatorKey, AppRoutes.packagesScreen),
-            AppRouteList()
-                .feedbackScreen(_shellNavigatorKey, AppRoutes.feedbackScreen),
-            AppRouteList().becomPhotographer(
-                _shellNavigatorKey, AppRoutes.becomePhotographerScreen),
-            AppRouteList().onBoardAsPhotographerScreen(
-                _shellNavigatorKey, AppRoutes.onBoardAsPhotographerScreen)
-          ]);
+  viewImagesScreen(_shellNavigatorKey, String path) => GoRoute(
+        parentNavigatorKey: _shellNavigatorKey,
+        path: path,
+        redirect: (context, state) {
+          if (kIsWeb && state.fullPath == '/${AppRoutes.viewImageScreen}') {
+            js.WebFunctions().openUrl('/${AppRoutes.viewImageScreen}');
+          } else {
+            return redirectToLogin(state);
+          }
+        },
+        builder: (context, state) {
+          int id = int.parse(state.pathParameters['id']!);
+          return PhotosScreen(id: id);
+        },
+      );
 
   privacyPolicyScreen(_shellNavigatorKey, String path) => GoRoute(
       path: path,

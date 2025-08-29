@@ -41,14 +41,13 @@ class _AlbumCardState extends State<PhotosScreen> {
   GoogleSignInAccount? _user;
   GoogleSignInAuthentication? _auth;
 
-  final GoogleSignIn _googleSignIn = GoogleSignIn(
+  GoogleSignIn _googleSignIn = GoogleSignIn(
     scopes: [
       'email',
+      'https://www.googleapis.com/auth/drive.file',
       'https://www.googleapis.com/auth/drive',
-      'https://www.googleapis.com/auth/drive.readonly',
     ],
   );
-
   @override
   void initState() {
     super.initState();
@@ -226,13 +225,22 @@ class _AlbumCardState extends State<PhotosScreen> {
   @override
   Widget build(BuildContext context) {
     if (!googleLoggedIn) {
-      return BookingDetailWidgets.actionButton(
-          icon: Icon(
-            Icons.login,
-          ),
-          title: "Login with Google Drive",
-          onPressed: signIn,
-          color: Colors.grey);
+      return Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Expanded(
+              child: Container(
+                  padding: EdgeInsets.symmetric(horizontal: 22),
+                  height: 55,
+                  child: BookingDetailWidgets.actionButton(
+                      icon: Icon(
+                        Icons.login,
+                      ),
+                      title: "Login with Google Drive",
+                      onPressed: signIn,
+                      color: Colors.grey)))
+        ],
+      );
     }
 
     return Column(

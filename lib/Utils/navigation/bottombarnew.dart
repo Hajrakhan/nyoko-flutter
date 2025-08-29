@@ -56,32 +56,35 @@ class LayoutScaffold1 extends StatelessWidget {
       chatController.getUnreadMessagesCount();
     }
 
-    if (AuthController().isVerifiedPhotographer) {
-      bottombarController.selectedIndex.value =
-          location == '/${AppRoutes.dashbaordScreen}'
-              ? 0
-              : location == '/photoshoots'
-                  ? 1
-                  : location == '/${AppRoutes.notificationScreen}'
-                      ? 2
-                      : location == '/${AppRoutes.settinScreen}'
-                          ? 3
-                          : bottombarController.selectedIndex.value;
-    } else {
-      bottombarController.selectedIndex.value =
-          location == '/${AppRoutes.homeScreen}' ||
-                  location == '/${AppRoutes.dashbaordScreen}'
-              ? 0
-              : location == '/${AppRoutes.mapScreen}'
-                  ? 1
-                  : location == '/${AppRoutes.addScreenRoute}'
-                      ? 2
-                      : location == '/${AppRoutes.photoshootsScreen}'
-                          ? 3
-                          : location == '/${AppRoutes.userProfileRoute}'
-                              ? 4
-                              : bottombarController.selectedIndex.value;
-    }
+    // Use WidgetsBinding to update selectedIndex after build completes
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (AuthController().isVerifiedPhotographer) {
+        bottombarController.selectedIndex.value =
+            location == '/${AppRoutes.dashbaordScreen}'
+                ? 0
+                : location == '/photoshoots'
+                    ? 1
+                    : location == '/${AppRoutes.notificationScreen}'
+                        ? 2
+                        : location == '/${AppRoutes.settinScreen}'
+                            ? 3
+                            : bottombarController.selectedIndex.value;
+      } else {
+        bottombarController.selectedIndex.value =
+            location == '/${AppRoutes.homeScreen}' ||
+                    location == '/${AppRoutes.dashbaordScreen}'
+                ? 0
+                : location == '/${AppRoutes.mapScreen}'
+                    ? 1
+                    : location == '/${AppRoutes.addScreenRoute}'
+                        ? 2
+                        : location == '/${AppRoutes.photoshootsScreen}'
+                            ? 3
+                            : location == '/${AppRoutes.userProfileRoute}'
+                                ? 4
+                                : bottombarController.selectedIndex.value;
+      }
+    });
     return Scaffold(
         resizeToAvoidBottomInset: false,
         extendBodyBehindAppBar: true,
