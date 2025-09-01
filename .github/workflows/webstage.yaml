@@ -39,7 +39,7 @@ jobs:
 
       - name: Build Release Web
 
-        run: flutter build web --release --web-renderer html --dart-define-from-file=env
+        run: flutter build web --release
 
       - name: Deploy to Digital Ocean
         uses: appleboy/scp-action@master
