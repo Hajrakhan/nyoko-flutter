@@ -26,14 +26,13 @@ jobs:
       - name: Install Flutter
         uses: subosito/flutter-action@v1
         with:
-          flutter-version: 3.24.1
+          flutter-version: 3.35.1
 
-      - name: Clean flutter cache   # 👈 Add here
+      - name: Clean flutter cache # 👈 Add here
         run: |
           flutter clean
           flutter pub cache repair
           flutter pub get
-
 
       - name: Get dependencies
         run: flutter pub get
