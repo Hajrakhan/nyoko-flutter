@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
+import 'package:nyoko/models/deliverable.dart';
 
 class MyShootsModel {
   MyShootsModel({
@@ -43,7 +44,7 @@ class MyShootsModel {
 class MyShoots {
   MyShoots({
     required this.id,
-    required this.booking,
+    this.booking,
     this.bookingDate,
     this.bookingStatus,
     this.bookingTitle,
@@ -58,17 +59,18 @@ class MyShoots {
     this.photographerName,
     this.totalFiles,
     this.totalSizeMb,
+    this.deliverable,
     this.uploadToken,
   });
 
   int id;
-  BookingModel booking;
+  BookingModel? booking;
   DateTime? bookingDate;
   String? bookingStatus;
   String? bookingTitle;
   String? clientName;
   bool? copied;
-  String? dateCreated;
+  DateTime? dateCreated;
   String? downloadLink;
   String? downloadUrl;
   bool? downloadable;
@@ -78,6 +80,7 @@ class MyShoots {
   int? totalFiles;
   int? totalSizeMb;
   String? uploadToken;
+  DeliverableModel? deliverable;
 
   factory MyShoots.fromJson(String str) => MyShoots.fromMap(json.decode(str));
 
@@ -85,7 +88,12 @@ class MyShoots {
 
   factory MyShoots.fromMap(Map<String, dynamic> json) => MyShoots(
         id: json["id"] ?? 0,
-        booking: BookingModel.fromMap(json["booking"]),
+        booking: json["booking"] == null
+            ? null
+            : BookingModel.fromMap(json["booking"]),
+        deliverable: json["deliverable"] == null
+            ? null
+            : DeliverableModel.fromMap(json["deliverable"]),
         bookingDate: json["booking_date"] != null
             ? DateTime.parse(json["booking_date"])
             : null,
@@ -93,21 +101,24 @@ class MyShoots {
         bookingTitle: json["booking_title"] ?? "",
         clientName: json["client_name"] ?? "",
         copied: json["copied"] ?? false,
-        dateCreated: json["date_created"] ?? "",
+        dateCreated: json["date_created"] != null
+            ? DateTime.parse(json["date_created"])
+            : null,
         downloadLink: json["download_link"] ?? "",
         downloadUrl: json["download_url"] ?? "",
         downloadable: json["downloadable"] ?? false,
         externalLink: json["external_link"] ?? "",
         folder: json["folder"] ?? "",
         photographerName: json["photographer_name"] ?? "",
-        totalFiles: json["totalFiles"] ?? "",
-        totalSizeMb: json["total_size_mb"] ?? "",
-        uploadToken: json["upload_token"] ?? "",
+        totalFiles: json["totalFiles"] == null ? null : json["totalFiles"],
+        totalSizeMb:
+            json["total_size_mb"] == null ? null : json["total_size_mb"],
+        uploadToken: json["upload_token"] == null ? null : json["upload_token"],
       );
 
   Map<String, dynamic> toMap() => {
         "id": id,
-        "booking": booking.toMap(),
+        "booking": booking!.toMap(),
         "booking_date": bookingDate,
         "booking_status": bookingStatus,
         "booking_title": bookingTitle,

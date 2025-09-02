@@ -269,10 +269,20 @@ class AlbumGrid1 extends StatelessWidget {
     return ListView.builder(
         itemCount: albums.length,
         itemBuilder: (context, item) {
+          int? bookingId;
+          DateTime? bookingDate;
+          if (albums[item].booking != null) {
+            bookingId = albums[item].booking!.id!;
+            bookingDate = albums[item].bookingDate!;
+          } else if (albums[item].deliverable != null) {
+            bookingId = albums[item].deliverable!.id!;
+            bookingDate = albums[item].dateCreated!;
+          }
+
           return InkWell(
               onTap: () {
                 GoRouter.of(context).go(
-                    '/${AppRoutes.userProfileRoute}/${AppRoutes.viewImageScreen}/${albums[item].booking.id.toString()}');
+                    '/${AppRoutes.userProfileRoute}/${AppRoutes.viewImageScreen}/${bookingId!}');
               },
               child: Container(
                 padding:
@@ -295,7 +305,7 @@ class AlbumGrid1 extends StatelessWidget {
                     ),
                     SizedBox(width: 10),
                     Text(
-                        "${albums[item].bookingDate!.day} ${monthNameShort(albums[item].bookingDate!.month)} ${albums[item].bookingDate!.year}")
+                        "${bookingDate!.day} ${monthNameShort(bookingDate.month)} ${bookingDate.year}")
                   ],
                 ),
               ));
@@ -394,14 +404,20 @@ class AlbumGrid extends StatelessWidget {
       mainAxisSpacing: 10, // Vertical spacing
       crossAxisSpacing: 10, // Horizontal spacing
       itemBuilder: (context, index) {
-        final album = submissionList[index];
+        final album = submissionList[0];
 
         return ClipRRect(
           borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
-          child: CachedNetworkImage(
-              imageUrl: album.file.file,
-              fit: BoxFit.cover,
-              width: double.infinity),
+          child: album.file!.file == null
+              ? Icon(Icons.broken_image)
+              : CachedNetworkImage(
+                  imageUrl: album.file.file,
+                  fit: BoxFit.cover,
+                  width: double.infinity,
+                  errorWidget: (context, error, stackTrace) {
+                    return const Icon(Icons.broken_image);
+                  },
+                ),
         );
       },
     );

@@ -190,7 +190,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
         return Column(
           children: [
             // Top spacing
-            const SizedBox(height: 80),
+            const SizedBox(height: kToolbarHeight + 80),
             // Search bar - always visible
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 20),
