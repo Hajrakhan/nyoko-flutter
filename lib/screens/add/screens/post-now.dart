@@ -33,8 +33,8 @@ class _PostNowScreenState extends State<PostNowScreen> {
       Get.put(CreateBookingController());
   AuthController authController = Get.find<AuthController>();
 
-  // Upload queue
-  List<UploadQueueItem> uploadQueue = [];
+  // Selected images (max 5)
+  List<XFile> selectedImages = [];
   @override
   void initState() {
     // TODO: implement initState
@@ -305,7 +305,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
         children: [
           // Image Grid
 
-          uploadQueue.isEmpty
+          selectedImages.isEmpty
               ? Container(
                   width: double.infinity,
                   constraints: const BoxConstraints(maxWidth: 400),
@@ -348,7 +348,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
                 const SizedBox(width: 16),
                 Expanded(
                   child: ElevatedButton(
-                    onPressed: (uploadQueue.isEmpty || isUploading)
+                    onPressed: (selectedImages.isEmpty || isUploading)
                         ? null
                         : (isAuthenticated ? _handleSubmit : _handleNext),
                     style: ElevatedButton.styleFrom(
@@ -396,7 +396,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
 
   Widget _buildUploadButton() {
     return GestureDetector(
-      onTap: isUploading ? null : _pickImages,
+      onTap: (isUploading || selectedImages.length >= 5) ? null : _pickImages,
       child: Container(
         width: double.infinity,
         height: 200,
@@ -421,7 +421,11 @@ class _PostNowScreenState extends State<PostNowScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              isUploading ? "Uploading..." : "Upload Pictures by clicking here",
+              isUploading
+                  ? "Uploading..."
+                  : selectedImages.length < 5
+                      ? "Upload Pictures by clicking here (${selectedImages.length}/5)"
+                      : "Maximum 5 images selected",
               style: AppStyles.h10(color: ColorConsts.kBodyTextColor),
               textAlign: TextAlign.center,
             ),
@@ -445,19 +449,23 @@ class _PostNowScreenState extends State<PostNowScreen> {
         mainAxisSpacing: 12,
         childAspectRatio: 1,
       ),
-      itemCount: uploadQueue.length + 1, // +1 for upload button
+      itemCount: selectedImages.length +
+          (selectedImages.length < 5
+              ? 1
+              : 0), // +1 for upload button if less than 5 images
       itemBuilder: (context, index) {
-        if (index == 0) {
+        if (index == 0 && selectedImages.length < 5) {
           return _buildUploadButton();
         }
 
-        final item = uploadQueue[index - 1];
-        return _buildImageItem(item);
+        final imageIndex = selectedImages.length < 5 ? index - 1 : index;
+        final image = selectedImages[imageIndex];
+        return _buildImageItem(image, imageIndex);
       },
     );
   }
 
-  Widget _buildImageItem(UploadQueueItem item) {
+  Widget _buildImageItem(XFile image, int index) {
     return Container(
       decoration: BoxDecoration(
         color: Colors.grey[700],
@@ -465,101 +473,38 @@ class _PostNowScreenState extends State<PostNowScreen> {
       ),
       child: Stack(
         children: [
-          // Image or status
-          if (item.status == "success" && item.file != null)
-            ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: Image.file(
-                File(item.file!.path),
-                width: double.infinity,
-                height: double.infinity,
-                fit: BoxFit.cover,
-              ),
-            )
-          else
-            Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  if (item.status == "pending")
-                    Text(
-                      "Pending...",
-                      style: AppStyles.h10(color: ColorConsts.kBodyTextColor),
-                    )
-                  else if (item.status == "uploading") ...[
-                    Text(
-                      "Uploading...",
-                      style: AppStyles.h10(color: ColorConsts.kBodyTextColor),
-                    ),
-                    const SizedBox(height: 8),
-                    Container(
-                      width: 32,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: Colors.grey[600],
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                      child: LinearProgressIndicator(
-                        value: item.progress / 100,
-                        backgroundColor: Colors.transparent,
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                            ColorConsts.blueColor),
-                      ),
-                    ),
-                  ] else if (item.status == "error")
-                    Text(
-                      "✗ Failed",
-                      style:
-                          AppStyles.h10(color: ColorConsts.kCancelButtonColor),
-                    ),
-                ],
-              ),
+          // Image
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: Image.file(
+              File(image.path),
+              width: double.infinity,
+              height: double.infinity,
+              fit: BoxFit.cover,
             ),
-
-          // Success indicator
-          if (item.status == "success")
-            Positioned(
-              bottom: 4,
-              left: 4,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                decoration: BoxDecoration(
-                  color: ColorConsts.kAcceptButtonColor,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                child: const Text(
-                  "✓",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 10,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ),
+          ),
 
           // Remove button
-          if (item.status != "success")
-            Positioned(
-              top: 4,
-              right: 4,
-              child: GestureDetector(
-                onTap: () => _removeFromQueue(item.id),
-                child: Container(
-                  width: 24,
-                  height: 24,
-                  decoration: BoxDecoration(
-                    color: ColorConsts.kCancelButtonColor,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: const Icon(
-                    Icons.close,
-                    color: Colors.white,
-                    size: 16,
-                  ),
+          Positioned(
+            top: 4,
+            right: 4,
+            child: GestureDetector(
+              onTap: () => _removeSelectedImage(index),
+              child: Container(
+                width: 24,
+                height: 24,
+                decoration: BoxDecoration(
+                  color: ColorConsts.kCancelButtonColor,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(
+                  Icons.close,
+                  color: Colors.white,
+                  size: 16,
                 ),
               ),
             ),
+          ),
         ],
       ),
     );
@@ -779,17 +724,27 @@ class _PostNowScreenState extends State<PostNowScreen> {
 
       if (images != null) {
         setState(() {
-          for (var image in images) {
-            uploadQueue.add(UploadQueueItem(
-              id: DateTime.now().millisecondsSinceEpoch.toString(),
-              file: image,
-              status: "pending",
-              progress: 0,
-            ));
+          // Calculate how many more images we can add (max 5 total)
+          int remainingSlots = 5 - selectedImages.length;
+          int imagesToAdd =
+              images.length > remainingSlots ? remainingSlots : images.length;
+
+          // Add images up to the limit
+          for (int i = 0; i < imagesToAdd; i++) {
+            selectedImages.add(images[i]);
+          }
+
+          // Show message if some images were not added due to limit
+          if (images.length > remainingSlots) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                    "Only $imagesToAdd images were added. Maximum 5 images allowed."),
+                backgroundColor: Colors.orange,
+              ),
+            );
           }
         });
-
-        _processUploadQueue();
       }
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -798,72 +753,9 @@ class _PostNowScreenState extends State<PostNowScreen> {
     }
   }
 
-  void _removeFromQueue(String id) {
+  void _removeSelectedImage(int index) {
     setState(() {
-      uploadQueue.removeWhere((item) => item.id == id);
-    });
-  }
-
-  void _processUploadQueue() async {
-    if (uploadQueue.isEmpty || isUploading) return;
-
-    setState(() {
-      isUploading = true;
-    });
-
-    final pendingItems =
-        uploadQueue.where((item) => item.status == "pending").toList();
-
-    for (final item in pendingItems) {
-      try {
-        // Update status to uploading
-        setState(() {
-          final index = uploadQueue.indexWhere((qItem) => qItem.id == item.id);
-          if (index != -1) {
-            uploadQueue[index] = uploadQueue[index].copyWith(
-              status: "uploading",
-              progress: 0,
-            );
-          }
-        });
-
-        // Simulate upload progress
-        for (int i = 0; i <= 100; i += 10) {
-          await Future.delayed(const Duration(milliseconds: 100));
-          setState(() {
-            final index =
-                uploadQueue.indexWhere((qItem) => qItem.id == item.id);
-            if (index != -1) {
-              uploadQueue[index] = uploadQueue[index].copyWith(progress: i);
-            }
-          });
-        }
-
-        // Mark as success
-        setState(() {
-          final index = uploadQueue.indexWhere((qItem) => qItem.id == item.id);
-          if (index != -1) {
-            uploadQueue[index] = uploadQueue[index].copyWith(
-              status: "success",
-              progress: 100,
-            );
-          }
-        });
-      } catch (error) {
-        setState(() {
-          final index = uploadQueue.indexWhere((qItem) => qItem.id == item.id);
-          if (index != -1) {
-            uploadQueue[index] = uploadQueue[index].copyWith(
-              status: "error",
-              error: error.toString(),
-            );
-          }
-        });
-      }
-    }
-
-    setState(() {
-      isUploading = false;
+      selectedImages.removeAt(index);
     });
   }
 
@@ -882,7 +774,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
       }
     }
 
-    if (uploadQueue.isEmpty) {
+    if (selectedImages.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
             content: Text("Please select at least one image to upload.")),
@@ -895,11 +787,8 @@ class _PostNowScreenState extends State<PostNowScreen> {
     });
 
     try {
-      // Prepare image files from upload queue
-      List<XFile> imageFiles = uploadQueue
-          .where((item) => item.file != null)
-          .map((item) => item.file!)
-          .toList();
+      // Use selected images directly
+      List<XFile> imageFiles = selectedImages;
 
       // Prepare request body
       Map<String, dynamic> requestBody = {
@@ -965,37 +854,5 @@ class _PostNowScreenState extends State<PostNowScreen> {
 
   bool _isValidEmail(String email) {
     return RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(email);
-  }
-}
-
-class UploadQueueItem {
-  final String id;
-  final XFile? file;
-  final String status; // "pending", "uploading", "success", "error"
-  final int progress;
-  final String? error;
-
-  UploadQueueItem({
-    required this.id,
-    this.file,
-    required this.status,
-    required this.progress,
-    this.error,
-  });
-
-  UploadQueueItem copyWith({
-    String? id,
-    XFile? file,
-    String? status,
-    int? progress,
-    String? error,
-  }) {
-    return UploadQueueItem(
-      id: id ?? this.id,
-      file: file ?? this.file,
-      status: status ?? this.status,
-      progress: progress ?? this.progress,
-      error: error ?? this.error,
-    );
   }
 }
