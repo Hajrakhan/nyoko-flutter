@@ -432,9 +432,18 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
             ),
           ),
         ),
-
+        // Container(
+        //   height: 200,
+        //   color: ColorConsts.kCardsColor,
+        //   child: const Center(
+        //     child: Icon(
+        //       Icons.error_outline,
+        //       color: ColorConsts.kCancelButtonColor,
+        //     ),
+        //   ),
+        // ),
         // Bookmark Icon
-        if (AuthController().isLoggedIn.value)
+        if (Get.find<AuthController>().isLoggedIn.value == true)
           Positioned(
             top: 8,
             right: 8,
