@@ -404,7 +404,7 @@ class AlbumGrid extends StatelessWidget {
       mainAxisSpacing: 10, // Vertical spacing
       crossAxisSpacing: 10, // Horizontal spacing
       itemBuilder: (context, index) {
-        final album = submissionList[0];
+        final album = submissionList[index];
 
         return ClipRRect(
           borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
