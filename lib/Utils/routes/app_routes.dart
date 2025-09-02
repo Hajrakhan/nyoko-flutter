@@ -81,7 +81,10 @@ GoRouter appRoutes = GoRouter(
           pageBuilder: (BuildContext context, state) {
             return NoTransitionPage(child: HomeScreen(key: UniqueKey()));
           },
-          routes: [],
+          routes: [
+            AppRouteList().locationDetailScreen(_shellNavigatorKey),
+          ],
+          // routes: [AppRouteList().locationDetailScreen(_shellNavigatorKey)],
         ),
         GoRoute(
           path: '/${AppRoutes.mapScreen}',

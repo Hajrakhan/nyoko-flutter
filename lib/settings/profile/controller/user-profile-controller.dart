@@ -26,6 +26,7 @@ import 'package:nyoko/splash/auth_controller.dart';
 class UserProfileController extends GetxController {
   Rx<MySubmissionsModel> mapUploads = MySubmissionsModel().obs;
   Rx<MyShootsModel> myShoots = MyShootsModel().obs;
+  Rx<MyShootsModel> sharedWithMe = MyShootsModel().obs;
 
   RxBool isLoading = false.obs;
   RxString error = "".obs;
@@ -42,6 +43,13 @@ class UserProfileController extends GetxController {
     isLoading.value = true;
     myShoots.value = await Profile.getMyShoots();
     myShoots.refresh();
+    isLoading.value = false;
+  }
+
+  getSharedWithMe() async {
+    isLoading.value = true;
+    sharedWithMe.value = await Profile.getSharedWithMe();
+    sharedWithMe.refresh();
     isLoading.value = false;
   }
 

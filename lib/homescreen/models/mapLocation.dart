@@ -5,8 +5,8 @@ class ExploreLocation {
   final String id;
   final String slug;
   final String name;
-  final String description;
-  final String address;
+  final String? description;
+  final String? address;
   final double latitude;
   final double longitude;
   final bool isFeatured;
@@ -17,8 +17,8 @@ class ExploreLocation {
     required this.id,
     required this.slug,
     required this.name,
-    required this.description,
-    required this.address,
+    this.description,
+    this.address,
     required this.latitude,
     required this.longitude,
     required this.isFeatured,
@@ -31,8 +31,8 @@ class ExploreLocation {
         id: json['id'].toString(),
         slug: json['slug'] as String,
         name: json['name'] as String,
-        description: json['description'] as String,
-        address: json['address'] as String,
+        description: json['description'] ?? "",
+        address: json['address'] ?? "",
         latitude: (double.parse(json['latitude'])).toDouble(),
         longitude: (double.parse(json['longitude'])).toDouble(),
         isFeatured: json['is_featured'] as bool,

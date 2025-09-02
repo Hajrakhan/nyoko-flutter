@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/backend/feed-service.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -370,29 +372,35 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
           color: ColorConsts.kCardsColor.withOpacity(0.2),
         ),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Image with bookmark
-          ClipRRect(
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
-            child: _buildImage(),
-          ),
+      child: InkWell(
+          onTap: () {
+            GoRouter.of(context)
+                .go("/home/location/${widget.item.location?.slug}");
+          },
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Image with bookmark
+              ClipRRect(
+                borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(12)),
+                child: _buildImage(),
+              ),
 
-          // Content
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _buildHeader(),
-                const SizedBox(height: 8),
-                _buildFooter(),
-              ],
-            ),
-          ),
-        ],
-      ),
+              // Content
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildHeader(),
+                    const SizedBox(height: 8),
+                    _buildFooter(),
+                  ],
+                ),
+              ),
+            ],
+          )),
     );
   }
 

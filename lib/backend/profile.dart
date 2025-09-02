@@ -45,6 +45,39 @@ class Profile {
     }
   }
 
+  static Future<MyShootsModel> getSharedWithMe() async {
+    try {
+      final response =
+          await ApiWrapper.get("/files/shared-with-me/", isauthenticated: true);
+      if (response.statusCode == 200) {
+        MyShootsModel mySubmissions =
+            MyShootsModel.fromJson(utf8.decode(response.bodyBytes));
+        return mySubmissions;
+      }
+      throw Exception("Failed to get shared with me");
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  static Future<MyShootsModel> addShared(int deliverableid) async {
+    try {
+      final response = await ApiWrapper.post(
+        "/files/add-shared/",
+        body: {'deliverable_id': deliverableid},
+        isauthenticated: true,
+      );
+      if (response.statusCode == 200) {
+        MyShootsModel mySubmissions =
+            MyShootsModel.fromJson(utf8.decode(response.bodyBytes));
+        return mySubmissions;
+      }
+      throw Exception("Failed to get shared with me");
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
   static Future<MyShootsModel> getMyShoots() async {
     try {
       final response =

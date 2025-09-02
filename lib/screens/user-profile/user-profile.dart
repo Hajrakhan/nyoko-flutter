@@ -74,6 +74,8 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
     profileController.getProfile();
     userProfileController.getMapUploads();
     userProfileController.getMyShoots();
+    userProfileController.getSharedWithMe();
+
     super.initState();
   }
 
@@ -241,7 +243,10 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                               albums: userProfileController
                                       .myShoots.value.results ??
                                   []),
-                          AlbumGrid3(albums: mockAlbums.sublist(1)),
+                          AlbumGrid1(
+                              albums: userProfileController
+                                      .sharedWithMe.value.results ??
+                                  []),
                         ],
                       ),
                     )),

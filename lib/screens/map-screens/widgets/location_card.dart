@@ -198,7 +198,7 @@ class _LocationCardState extends State<LocationCard> {
                                 const SizedBox(width: 4),
                                 Expanded(
                                   child: Text(
-                                    widget.location.address,
+                                    widget.location.address ?? "",
                                     style: const TextStyle(
                                       color: Colors.white70,
                                       fontSize: 13,

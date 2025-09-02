@@ -239,7 +239,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
-                                location.address,
+                                location.address ?? "",
                                 style: TextStyle(
                                   color: ColorConsts.kBodyTextColor,
                                   fontSize: isTablet ? 20 : 16,
