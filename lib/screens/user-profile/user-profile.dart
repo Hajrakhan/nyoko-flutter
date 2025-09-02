@@ -12,8 +12,10 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/common.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
 import 'package:nyoko/models/my-shoots.dart';
 import 'package:nyoko/models/my-submissions.dart';
+import 'package:nyoko/models/portfolio-images.dart';
 import 'package:nyoko/screens/user-profile/settings-drawer.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/controller/user-profile-controller.dart';
@@ -406,18 +408,29 @@ class AlbumGrid extends StatelessWidget {
       itemBuilder: (context, index) {
         final album = submissionList[index];
 
-        return ClipRRect(
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
-          child: album.file!.file == null
-              ? Icon(Icons.broken_image)
-              : CachedNetworkImage(
-                  imageUrl: album.file.file,
-                  fit: BoxFit.cover,
-                  width: double.infinity,
-                  errorWidget: (context, error, stackTrace) {
-                    return const Icon(Icons.broken_image);
-                  },
-                ),
+        return GestureDetector(
+          onTap: () {
+            Navigator.of(context).push(MaterialPageRoute(
+                builder: (context) => PhotographerPortfolioImageView(
+                      currentIndex: index,
+                      images: submissionList
+                          .map((e) => PortfolioImage(file: e.file.file))
+                          .toList(),
+                    )));
+          },
+          child: ClipRRect(
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+            child: album.file!.file == null
+                ? Icon(Icons.broken_image)
+                : CachedNetworkImage(
+                    imageUrl: album.file.file,
+                    fit: BoxFit.cover,
+                    width: double.infinity,
+                    errorWidget: (context, error, stackTrace) {
+                      return const Icon(Icons.broken_image);
+                    },
+                  ),
+          ),
         );
       },
     );

@@ -185,6 +185,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
     return Container(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           GestureDetector(
             onTap: () async {
@@ -607,7 +608,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
                       ),
                     ),
                     child: Text(
-                      "Submit",
+                      isUploading ? "Uploading..." : "Submit",
                       style: AppStyles.bodyBold(color: Colors.black),
                     ),
                   ),

@@ -604,7 +604,7 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
 
   Widget _buildLocationStep(int totalSteps, [List<StepModel>? stepsOverride]) {
     return Container(
-        height: 220,
+        height: 245,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           GestureDetector(
             onTap: () async {
