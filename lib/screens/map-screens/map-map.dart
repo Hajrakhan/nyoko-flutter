@@ -201,7 +201,8 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
             if (controller.showMap.value)
               Container(
                 height: 56,
-                margin: EdgeInsets.symmetric(vertical: isTablet ? 20 : 0),
+                margin: EdgeInsets.symmetric(
+                    vertical: isTablet ? 20 : 0, horizontal: 20),
                 decoration: BoxDecoration(
                   color: ColorConsts.kBackgroundColor,
                   borderRadius: BorderRadius.circular(16),
@@ -215,7 +216,6 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                 ),
                 child: Row(
                   children: [
-                    const SizedBox(width: 8),
                     GestureDetector(
                       onTap: () {
                         setState(() {
@@ -227,9 +227,9 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                       child: Container(
                         padding: EdgeInsets.symmetric(
                             horizontal: isTablet ? 20 : 10,
-                            vertical: isTablet ? 10 : 10),
-                        height: isTablet ? 60 : 40,
-                        width: isTablet ? 190 : 130,
+                            vertical: isTablet ? 10 : 7),
+                        // height: isTablet ? 60 : 40,
+                        // width: isTablet ? 190 : 130,
                         decoration: BoxDecoration(
                           color: ColorConsts.kBackgroundColor,
                           borderRadius: BorderRadius.circular(10),
@@ -256,7 +256,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                               size: isTablet ? 30 : 22,
                               color: ColorConsts.kTextColor,
                             ),
-                            const SizedBox(width: 10),
+                            const SizedBox(width: 8),
                             Text(
                               _selectedSegment == 0 ? "Locations" : "Map",
                               style: TextStyle(
@@ -270,15 +270,12 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                       ),
                     ),
                     const Spacer(),
-                    Padding(
-                      padding: const EdgeInsets.only(right: 16.0),
-                      child: Text(
-                        '${locations.length} locations',
-                        style: TextStyle(
-                            color: ColorConsts.kBodyTextColor,
-                            fontSize: isTablet ? 22 : 15,
-                            fontWeight: FontWeight.bold),
-                      ),
+                    Text(
+                      '${locations.length} locations',
+                      style: TextStyle(
+                          color: ColorConsts.kBodyTextColor,
+                          fontSize: isTablet ? 22 : 15,
+                          fontWeight: FontWeight.bold),
                     ),
                   ],
                 ),
@@ -292,49 +289,43 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                     // Map view
                     Stack(
                       children: [
-                        Container(
-                          padding: const EdgeInsets.only(top: 20),
-                          height: MediaQuery.of(context).size.height - 220,
-                          width: MediaQuery.of(context).size.width,
-                          child: GestureDetector(
-                            onTap: _dismissLocationCard,
-                            behavior: HitTestBehavior.translucent,
-                            child: GoogleMap(
-                              mapType: MapType.normal,
-                              initialCameraPosition: _initialCameraPosition,
-                              markers: _buildMarkers(locations),
-                              onMapCreated: (controllerMap) async {
-                                await controllerMap.setMapStyle(_darkMapStyle);
-                                if (!_isMapCreated &&
-                                    !_controller.isCompleted) {
-                                  _isMapCreated = true;
-                                  _mapController = controllerMap;
-                                  _controller.complete(controllerMap);
-                                  // ignore: deprecated_member_use
+                        GestureDetector(
+                          onTap: _dismissLocationCard,
+                          behavior: HitTestBehavior.translucent,
+                          child: GoogleMap(
+                            mapType: MapType.normal,
+                            initialCameraPosition: _initialCameraPosition,
+                            markers: _buildMarkers(locations),
+                            onMapCreated: (controllerMap) async {
+                              await controllerMap.setMapStyle(_darkMapStyle);
+                              if (!_isMapCreated && !_controller.isCompleted) {
+                                _isMapCreated = true;
+                                _mapController = controllerMap;
+                                _controller.complete(controllerMap);
+                                // ignore: deprecated_member_use
 
-                                  // Set map ready without triggering rebuild
-                                  _isMapReady = true;
+                                // Set map ready without triggering rebuild
+                                _isMapReady = true;
 
-                                  // Auto-select location if locations are already loaded
-                                  final locations = controller.mapLocations;
-                                  if (locations.isNotEmpty &&
-                                      _selectedLocation == null) {
-                                    // Small delay to ensure map is fully ready
-                                    Future.delayed(
-                                        const Duration(milliseconds: 200), () {
-                                      _autoSelectLocationWithId(38);
-                                    });
-                                  }
+                                // Auto-select location if locations are already loaded
+                                final locations = controller.mapLocations;
+                                if (locations.isNotEmpty &&
+                                    _selectedLocation == null) {
+                                  // Small delay to ensure map is fully ready
+                                  Future.delayed(
+                                      const Duration(milliseconds: 200), () {
+                                    _autoSelectLocationWithId(38);
+                                  });
                                 }
-                              },
-                              myLocationEnabled: false,
-                              myLocationButtonEnabled: false,
-                              zoomControlsEnabled: false,
-                              buildingsEnabled: false,
-                              mapToolbarEnabled: false,
-                              scrollGesturesEnabled: true,
-                              zoomGesturesEnabled: true,
-                            ),
+                              }
+                            },
+                            myLocationEnabled: false,
+                            myLocationButtonEnabled: false,
+                            zoomControlsEnabled: false,
+                            buildingsEnabled: false,
+                            mapToolbarEnabled: false,
+                            scrollGesturesEnabled: true,
+                            zoomGesturesEnabled: true,
                           ),
                         ),
                         if (_selectedLocation != null)
