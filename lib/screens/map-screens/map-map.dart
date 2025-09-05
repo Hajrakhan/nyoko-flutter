@@ -3,6 +3,7 @@
 import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:get/get.dart';
@@ -226,7 +227,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
             // Categories list - horizontal scroll
 
             Container(
-                height: 50,
+                height: 35,
                 margin: const EdgeInsets.only(top: 12, bottom: 8),
                 child: Obx(
                   () => controller.showMap.value
@@ -245,12 +246,13 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                   margin: const EdgeInsets.only(right: 12),
                                   child: GestureDetector(
                                     onTap: () {
-                                      setState(() {
-                                        _selectedCategoryId.value = "";
-                                      });
+                                      EasyLoading.show(status: "Loading");
+                                      _selectedCategoryId.value = "";
                                       // Show all locations
+
                                       controller.fetchMapLocations("",
                                           categoryId: "");
+                                      EasyLoading.dismiss();
                                     },
                                     child: Container(
                                       padding: const EdgeInsets.symmetric(
@@ -259,7 +261,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                         color: isSelected
                                             ? ColorConsts.blueColor
                                             : ColorConsts.kInputFieldColor,
-                                        borderRadius: BorderRadius.circular(15),
+                                        borderRadius: BorderRadius.circular(25),
                                         border: Border.all(
                                           color: isSelected
                                               ? ColorConsts.blueColor
@@ -288,7 +290,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                               color: isSelected
                                                   ? Colors.white
                                                   : ColorConsts.kTextColor,
-                                              fontSize: 14,
+                                              fontSize: 12,
                                               fontWeight: FontWeight.w600,
                                             ),
                                           ),
@@ -308,6 +310,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                 child: GestureDetector(
                                   onTap: () {
                                     // setState(() {
+                                    EasyLoading.show(status: "Loading");
                                     _selectedCategoryId.value = category.id!;
                                     // });
                                     // TODO: Filter locations by selected category
@@ -316,16 +319,17 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                       "",
                                       categoryId: _selectedCategoryId.value,
                                     );
+                                    EasyLoading.dismiss();
                                   },
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(
-                                        horizontal: 14, vertical: 4),
+                                        horizontal: 14, vertical: 1),
                                     decoration: BoxDecoration(
                                       color: _selectedCategoryId.value ==
                                               category.id
                                           ? ColorConsts.blueColor
                                           : ColorConsts.kInputFieldColor,
-                                      borderRadius: BorderRadius.circular(15),
+                                      borderRadius: BorderRadius.circular(25),
                                       border: Border.all(
                                         color: _selectedCategoryId.value ==
                                                 category.id
@@ -346,7 +350,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                             child: Icon(
                                               _getCategoryIcon(
                                                   category.name ?? ''),
-                                              size: 16,
+                                              size: 11,
                                               color:
                                                   _selectedCategoryId.value ==
                                                           category.id
@@ -361,7 +365,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                                     category.id
                                                 ? Colors.white
                                                 : ColorConsts.kTextColor,
-                                            fontSize: 14,
+                                            fontSize: 12,
                                             fontWeight: FontWeight.w500,
                                           ),
                                         ),
@@ -472,7 +476,8 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                         // Map view
                         Stack(
                           children: [
-                            GestureDetector(
+                            Positioned.fill(
+                                child: GestureDetector(
                               onTap: _dismissLocationCard,
                               behavior: HitTestBehavior.translucent,
                               child: GoogleMap(
@@ -513,7 +518,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                 scrollGesturesEnabled: true,
                                 zoomGesturesEnabled: true,
                               ),
-                            ),
+                            )),
                             if (_selectedLocation != null)
                               Positioned(
                                 left: 0,
@@ -586,6 +591,14 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                   ),
                                 ),
                               ),
+                            Positioned(
+                              bottom: 0,
+                              child: Container(
+                                color: ColorConsts.kBackgroundColor,
+                                height: 2,
+                                width: MediaQuery.of(context).size.width,
+                              ),
+                            )
                           ],
                         ),
                         // List view
