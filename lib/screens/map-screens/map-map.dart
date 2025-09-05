@@ -237,97 +237,31 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                               1, // +1 for "All" option
                           itemBuilder: (context, index) {
                             // First item is "All"
-                            if (index == 0) {
-                              final isSelected =
-                                  _selectedCategoryId.value == "";
-                              return Container(
-                                margin: const EdgeInsets.only(right: 12),
-                                child: GestureDetector(
-                                  onTap: () {
-                                    setState(() {
-                                      _selectedCategoryId.value = "";
-                                    });
-                                    // Show all locations
-                                    controller.fetchMapLocations("",
-                                        categoryId: "");
-                                  },
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 16, vertical: 8),
-                                    decoration: BoxDecoration(
-                                      color: isSelected
-                                          ? ColorConsts.blueColor
-                                          : ColorConsts.kInputFieldColor,
-                                      borderRadius: BorderRadius.circular(25),
-                                      border: Border.all(
-                                        color: isSelected
-                                            ? ColorConsts.blueColor
-                                            : ColorConsts.kTextColor
-                                                .withValues(alpha: 0.2),
-                                        width: 1,
-                                      ),
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Container(
-                                          margin:
-                                              const EdgeInsets.only(right: 6),
-                                          child: Icon(
-                                            Icons.apps,
-                                            size: 16,
-                                            color: isSelected
-                                                ? Colors.white
-                                                : ColorConsts.kTextColor,
-                                          ),
-                                        ),
-                                        Text(
-                                          'All',
-                                          style: TextStyle(
-                                            color: isSelected
-                                                ? Colors.white
-                                                : ColorConsts.kTextColor,
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              );
-                            }
-
-                            // Category items
-                            final category =
-                                controller.mapLocationCategories[index - 1];
-
-                            return Obx(() => Container(
+                            return Obx(() {
+                              if (index == 0) {
+                                final isSelected =
+                                    _selectedCategoryId.value == "";
+                                return Container(
                                   margin: const EdgeInsets.only(right: 12),
                                   child: GestureDetector(
                                     onTap: () {
-                                      // setState(() {
-                                      _selectedCategoryId.value = category.id!;
-                                      // });
-                                      // TODO: Filter locations by selected category
-                                      // For now, we'll just refresh the current locations
-                                      controller.fetchMapLocations(
-                                        "",
-                                        categoryId: _selectedCategoryId.value,
-                                      );
+                                      setState(() {
+                                        _selectedCategoryId.value = "";
+                                      });
+                                      // Show all locations
+                                      controller.fetchMapLocations("",
+                                          categoryId: "");
                                     },
                                     child: Container(
                                       padding: const EdgeInsets.symmetric(
-                                          horizontal: 16, vertical: 8),
+                                          horizontal: 14, vertical: 4),
                                       decoration: BoxDecoration(
-                                        color: _selectedCategoryId.value ==
-                                                category.id
+                                        color: isSelected
                                             ? ColorConsts.blueColor
                                             : ColorConsts.kInputFieldColor,
-                                        borderRadius: BorderRadius.circular(25),
+                                        borderRadius: BorderRadius.circular(15),
                                         border: Border.all(
-                                          color: _selectedCategoryId.value ==
-                                                  category.id
+                                          color: isSelected
                                               ? ColorConsts.blueColor
                                               : ColorConsts.kTextColor
                                                   .withValues(alpha: 0.2),
@@ -337,39 +271,106 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                       child: Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          if (category.icon != null &&
-                                              category.icon!.isNotEmpty)
-                                            Container(
-                                              margin: const EdgeInsets.only(
-                                                  right: 6),
-                                              child: Icon(
-                                                _getCategoryIcon(
-                                                    category.name ?? ''),
-                                                size: 16,
-                                                color: _selectedCategoryId
-                                                            .value ==
-                                                        category.id
-                                                    ? Colors.white
-                                                    : ColorConsts.kTextColor,
-                                              ),
+                                          Container(
+                                            margin:
+                                                const EdgeInsets.only(right: 6),
+                                            child: Icon(
+                                              Icons.apps,
+                                              size: 16,
+                                              color: isSelected
+                                                  ? Colors.white
+                                                  : ColorConsts.kTextColor,
                                             ),
+                                          ),
                                           Text(
-                                            category.name ?? 'Category',
+                                            'All',
                                             style: TextStyle(
-                                              color:
-                                                  _selectedCategoryId.value ==
-                                                          category.id
-                                                      ? Colors.white
-                                                      : ColorConsts.kTextColor,
+                                              color: isSelected
+                                                  ? Colors.white
+                                                  : ColorConsts.kTextColor,
                                               fontSize: 14,
-                                              fontWeight: FontWeight.w500,
+                                              fontWeight: FontWeight.w600,
                                             ),
                                           ),
                                         ],
                                       ),
                                     ),
                                   ),
-                                ));
+                                );
+                              }
+                              final category =
+                                  controller.mapLocationCategories[index - 1];
+
+                              // Category items
+
+                              return Container(
+                                margin: const EdgeInsets.only(right: 12),
+                                child: GestureDetector(
+                                  onTap: () {
+                                    // setState(() {
+                                    _selectedCategoryId.value = category.id!;
+                                    // });
+                                    // TODO: Filter locations by selected category
+                                    // For now, we'll just refresh the current locations
+                                    controller.fetchMapLocations(
+                                      "",
+                                      categoryId: _selectedCategoryId.value,
+                                    );
+                                  },
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 14, vertical: 4),
+                                    decoration: BoxDecoration(
+                                      color: _selectedCategoryId.value ==
+                                              category.id
+                                          ? ColorConsts.blueColor
+                                          : ColorConsts.kInputFieldColor,
+                                      borderRadius: BorderRadius.circular(15),
+                                      border: Border.all(
+                                        color: _selectedCategoryId.value ==
+                                                category.id
+                                            ? ColorConsts.blueColor
+                                            : ColorConsts.kTextColor
+                                                .withValues(alpha: 0.2),
+                                        width: 1,
+                                      ),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        if (category.icon != null &&
+                                            category.icon!.isNotEmpty)
+                                          Container(
+                                            margin:
+                                                const EdgeInsets.only(right: 6),
+                                            child: Icon(
+                                              _getCategoryIcon(
+                                                  category.name ?? ''),
+                                              size: 16,
+                                              color:
+                                                  _selectedCategoryId.value ==
+                                                          category.id
+                                                      ? Colors.white
+                                                      : ColorConsts.kTextColor,
+                                            ),
+                                          ),
+                                        Text(
+                                          category.name ?? 'Category',
+                                          style: TextStyle(
+                                            color: _selectedCategoryId.value ==
+                                                    category.id
+                                                ? Colors.white
+                                                : ColorConsts.kTextColor,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              );
+                            });
                           },
                         )
                       : SizedBox(),
@@ -464,189 +465,151 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                 : SizedBox()),
             // Content area with IndexedStack
             Obx(() => controller.showMap.value
-                ? controller.mapLocationsLoading.value
-                    ? Center(child: CircularProgressIndicator())
-                    : Expanded(
-                        child: IndexedStack(
-                          index: _selectedSegment,
+                ? Expanded(
+                    child: IndexedStack(
+                      index: _selectedSegment,
+                      children: [
+                        // Map view
+                        Stack(
                           children: [
-                            // Map view
-                            Stack(
-                              children: [
-                                GestureDetector(
-                                  onTap: _dismissLocationCard,
-                                  behavior: HitTestBehavior.translucent,
-                                  child: GoogleMap(
-                                    mapType: MapType.normal,
-                                    initialCameraPosition:
-                                        _initialCameraPosition,
-                                    markers:
-                                        _buildMarkers(controller.mapLocations),
-                                    onMapCreated: (controllerMap) async {
-                                      await controllerMap
-                                          .setMapStyle(_darkMapStyle);
-                                      if (!_isMapCreated &&
-                                          !_controller.isCompleted) {
-                                        _isMapCreated = true;
-                                        _mapController = controllerMap;
-                                        _controller.complete(controllerMap);
-                                        // ignore: deprecated_member_use
+                            GestureDetector(
+                              onTap: _dismissLocationCard,
+                              behavior: HitTestBehavior.translucent,
+                              child: GoogleMap(
+                                mapType: MapType.normal,
+                                initialCameraPosition: _initialCameraPosition,
+                                markers: _buildMarkers(controller.mapLocations),
+                                onMapCreated: (controllerMap) async {
+                                  await controllerMap
+                                      .setMapStyle(_darkMapStyle);
+                                  if (!_isMapCreated &&
+                                      !_controller.isCompleted) {
+                                    _isMapCreated = true;
+                                    _mapController = controllerMap;
+                                    _controller.complete(controllerMap);
+                                    // ignore: deprecated_member_use
 
-                                        // Set map ready without triggering rebuild
-                                        _isMapReady = true;
+                                    // Set map ready without triggering rebuild
+                                    _isMapReady = true;
 
-                                        // Auto-select location if locations are already loaded
-                                        final locations =
-                                            controller.mapLocations;
-                                        if (locations.isNotEmpty &&
-                                            _selectedLocation == null) {
-                                          // Small delay to ensure map is fully ready
-                                          Future.delayed(
-                                              const Duration(milliseconds: 200),
-                                              () {
-                                            _autoSelectLocationWithId(38);
-                                          });
-                                        }
-                                      }
-                                    },
-                                    myLocationEnabled: false,
-                                    myLocationButtonEnabled: false,
-                                    zoomControlsEnabled: false,
-                                    buildingsEnabled: false,
-                                    mapToolbarEnabled: false,
-                                    scrollGesturesEnabled: true,
-                                    zoomGesturesEnabled: true,
-                                  ),
-                                ),
-                                if (_selectedLocation != null)
-                                  Positioned(
-                                    left: 0,
-                                    right: 0,
-                                    bottom: 32,
-                                    child: Center(
-                                      child: GestureDetector(
-                                        onTap: () {},
-                                        child: Dismissible(
-                                          key: ValueKey(_selectedLocation!.id),
-                                          direction: DismissDirection.down,
-                                          onDismissed: (_) =>
-                                              _dismissLocationCard(),
-                                          child: Container(
-                                            constraints: const BoxConstraints(
-                                                maxWidth: 400),
-                                            margin: const EdgeInsets.symmetric(
-                                                horizontal: 24),
-                                            child: Material(
-                                              color: Colors.transparent,
-                                              child: Stack(
-                                                children: [
-                                                  Container(
-                                                    decoration: BoxDecoration(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              16),
-                                                      boxShadow: [
-                                                        BoxShadow(
-                                                          blurRadius: 24,
-                                                          spreadRadius: 2,
-                                                          offset: const Offset(
-                                                              0, 8),
-                                                        ),
-                                                      ],
+                                    // Auto-select location if locations are already loaded
+                                    final locations = controller.mapLocations;
+                                    if (locations.isNotEmpty &&
+                                        _selectedLocation == null) {
+                                      // Small delay to ensure map is fully ready
+                                      Future.delayed(
+                                          const Duration(milliseconds: 200),
+                                          () {
+                                        _autoSelectLocationWithId(38);
+                                      });
+                                    }
+                                  }
+                                },
+                                myLocationEnabled: false,
+                                myLocationButtonEnabled: false,
+                                zoomControlsEnabled: false,
+                                buildingsEnabled: false,
+                                mapToolbarEnabled: false,
+                                scrollGesturesEnabled: true,
+                                zoomGesturesEnabled: true,
+                              ),
+                            ),
+                            if (_selectedLocation != null)
+                              Positioned(
+                                left: 0,
+                                right: 0,
+                                bottom: 32,
+                                child: Center(
+                                  child: GestureDetector(
+                                    onTap: () {},
+                                    child: Dismissible(
+                                      key: ValueKey(_selectedLocation!.id),
+                                      direction: DismissDirection.down,
+                                      onDismissed: (_) =>
+                                          _dismissLocationCard(),
+                                      child: Container(
+                                        constraints:
+                                            const BoxConstraints(maxWidth: 400),
+                                        margin: const EdgeInsets.symmetric(
+                                            horizontal: 24),
+                                        child: Material(
+                                          color: Colors.transparent,
+                                          child: Stack(
+                                            children: [
+                                              Container(
+                                                decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.circular(16),
+                                                  boxShadow: [
+                                                    BoxShadow(
+                                                      blurRadius: 24,
+                                                      spreadRadius: 2,
+                                                      offset:
+                                                          const Offset(0, 8),
                                                     ),
-                                                    child: LocationCard(
-                                                      location:
-                                                          _selectedLocation!,
-                                                      onTap: () async {
-                                                        GoRouter.of(context).go(
-                                                            '/home/location/${_selectedLocation!.slug}');
-                                                      },
-                                                      animateOnBuild: false,
-                                                    ),
-                                                  ),
-                                                  Positioned(
-                                                    top: 20,
-                                                    right: 30,
-                                                    child: GestureDetector(
-                                                      onTap:
-                                                          _dismissLocationCard,
-                                                      child: Container(
-                                                        decoration:
-                                                            const BoxDecoration(
-                                                          shape:
-                                                              BoxShape.circle,
-                                                        ),
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .all(4),
-                                                        child: const Icon(
-                                                            Icons.close,
-                                                            size: 18,
-                                                            color: ColorConsts
-                                                                .kTextColor),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
+                                                  ],
+                                                ),
+                                                child: LocationCard(
+                                                  location: _selectedLocation!,
+                                                  onTap: () async {
+                                                    GoRouter.of(context).go(
+                                                        '/home/location/${_selectedLocation!.slug}');
+                                                  },
+                                                  animateOnBuild: false,
+                                                ),
                                               ),
-                                            ),
+                                              Positioned(
+                                                top: 20,
+                                                right: 30,
+                                                child: GestureDetector(
+                                                  onTap: _dismissLocationCard,
+                                                  child: Container(
+                                                    decoration:
+                                                        const BoxDecoration(
+                                                      shape: BoxShape.circle,
+                                                    ),
+                                                    padding:
+                                                        const EdgeInsets.all(4),
+                                                    child: const Icon(
+                                                        Icons.close,
+                                                        size: 18,
+                                                        color: ColorConsts
+                                                            .kTextColor),
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
                                           ),
                                         ),
                                       ),
                                     ),
                                   ),
-                              ],
-                            ),
-                            // List view
-                            controller.mapLocations.isEmpty
-                                ? const Center(
-                                    child: Text('No locations found'))
-                                : MediaQuery.of(context).size.width > 600
-                                    ? GridView.builder(
-                                        gridDelegate:
-                                            const SliverGridDelegateWithFixedCrossAxisCount(
-                                          crossAxisCount: 2,
-                                          childAspectRatio: 2.166,
-                                        ),
-                                        padding: const EdgeInsets.only(
-                                            bottom: 100,
-                                            top: 16,
-                                            left: 22,
-                                            right: 22),
-                                        itemCount:
-                                            controller.mapLocations.length,
-                                        itemBuilder: (context, index) {
-                                          final location =
-                                              controller.mapLocations[index];
-                                          return LocationCard(
-                                            location: location,
-                                            onTap: () async {
-                                              GoRouter.of(context).go(
-                                                  '/home/location/${location.slug}');
-                                            },
-                                          );
-                                        },
-                                      )
-                                    : ListView.builder(
-                                        padding: const EdgeInsets.only(
-                                            bottom: 100, top: 16),
-                                        itemCount:
-                                            controller.mapLocations.length,
-                                        itemBuilder: (context, index) {
-                                          final location =
-                                              controller.mapLocations[index];
-                                          return LocationCard(
-                                            location: location,
-                                            onTap: () async {
-                                              GoRouter.of(context).go(
-                                                  '/home/location/${location.slug}');
-                                            },
-                                          );
-                                        },
-                                      ),
+                                ),
+                              ),
                           ],
                         ),
-                      )
+                        // List view
+                        controller.mapLocations.isEmpty
+                            ? const Center(child: Text('No locations found'))
+                            : Obx(() => ListView.builder(
+                                  padding: const EdgeInsets.only(
+                                      bottom: 100, top: 16),
+                                  itemCount: controller.mapLocations.length,
+                                  itemBuilder: (context, index) {
+                                    final location =
+                                        controller.mapLocations[index];
+                                    return LocationCard(
+                                      location: location,
+                                      onTap: () async {
+                                        GoRouter.of(context).go(
+                                            '/home/location/${location.slug}');
+                                      },
+                                    );
+                                  },
+                                )),
+                      ],
+                    ),
+                  )
                 : SizedBox())
           ],
         )
