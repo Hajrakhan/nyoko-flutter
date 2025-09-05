@@ -4,6 +4,7 @@ import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
+import 'package:nyoko/homescreen/models/map-location-category.dart';
 import 'package:nyoko/models/bookmark.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
@@ -32,6 +33,9 @@ class HomeController extends GetxController {
 
   // Map Locations State
   RxList<ExploreLocation> mapLocations = <ExploreLocation>[].obs;
+  RxList<MapLocationCategory> mapLocationCategories =
+      <MapLocationCategory>[].obs;
+
   RxList<ExploreLocation> mapSearchLocations = <ExploreLocation>[].obs;
 
   RxBool mapLocationsLoading = false.obs;
@@ -60,11 +64,20 @@ class HomeController extends GetxController {
     publicImagesLoading.value = false;
   }
 
-  Future<void> fetchMapLocations(String search) async {
+  fetchLocationAndCategories() async {
+    final locationCategories = await SearchData().getAllLocationCategories();
+    mapLocationCategories.assignAll(locationCategories);
+    fetchMapLocations("", categoryId: "");
+  }
+
+  Future<void> fetchMapLocations(String search,
+      {required String categoryId}) async {
     mapLocationsLoading.value = true;
     try {
-      final locations = await SearchData().getAllLocations(search);
+      final locations =
+          await SearchData().getAllLocations(search, categoryId: categoryId);
       mapLocations.assignAll(locations);
+
       // await control\lerMap.setMapStyle(_darkMapStyle);
     } catch (e) {
       mapLocations.clear();
@@ -76,7 +89,8 @@ class HomeController extends GetxController {
   Future<void> searchLocation(String search) async {
     mapSearchLocationsLoading.value = true;
     try {
-      final locations = await SearchData().getAllLocations(search);
+      final locations =
+          await SearchData().getAllLocations(search, categoryId: "");
       mapSearchLocations.assignAll(locations);
       // await control\lerMap.setMapStyle(_darkMapStyle);
     } catch (e) {
@@ -102,7 +116,7 @@ class HomeController extends GetxController {
       fetchPublicImages(reset: true);
     });
     fetchPublicImages(reset: true);
-    fetchMapLocations("");
+    fetchLocationAndCategories();
     super.onInit();
   }
 
