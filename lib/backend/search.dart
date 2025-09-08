@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/functions/api.dart';
+import 'package:nyoko/homescreen/models/map-location-category.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
 import 'package:nyoko/models/user.dart';
@@ -36,6 +37,23 @@ class SearchData {
       return [];
     } catch (e) {
       debugPrint('Error searching users: $e');
+      return [];
+    }
+  }
+
+  Future<List<MapLocationCategory>> getAllLocationCategories() async {
+    try {
+      final response = await ApiWrapper.get('/files/map-location-categories/',
+          isauthenticated: false);
+      if (response.statusCode == 200) {
+        final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));
+        return data.map((e) => MapLocationCategory.fromJson(e)).toList();
+      } else {
+        debugPrint('Failed to fetch all locations: ${response.statusCode}');
+        return [];
+      }
+    } catch (e) {
+      debugPrint('Error fetching all locations: $e');
       return [];
     }
   }
@@ -124,11 +142,15 @@ class SearchData {
   }
 
   /// Get all locations
-  Future<List<ExploreLocation>> getAllLocations(String search) async {
+  Future<List<ExploreLocation>> getAllLocations(String search,
+      {String? categoryId}) async {
     try {
-      final response = await ApiWrapper.get(
-          '/files/map-locations/?search=$search',
-          isauthenticated: false);
+      String url = '/files/map-locations/?search=$search';
+      if (categoryId != "") {
+        url += '&category_id=$categoryId';
+      }
+      final response = await ApiWrapper.get(url, isauthenticated: false);
+
       if (response.statusCode == 200) {
         final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));
         return data.map((e) => ExploreLocation.fromJson(e)).toList();

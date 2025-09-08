@@ -4,12 +4,18 @@ class AppRoutes {
 //adminHome
 
 //bottom bar
-  static const String userFeedRoute = 'user-feed';
+  static const homeScreen = 'home';
+  static const viewImageScreen = 'view-images';
+
+  static const mapScreen = 'map-view';
+  static const getInTouchScreen = 'get-in-touch';
+  static const addPhotoScreen = 'add-photo';
 
   static const String createProposal = "create-proposal";
   static const String viewProposal = "/view-proposal";
-  static const String bookNow = "book";
-  static const String shootsScreen = "shoots";
+  static const String addScreenRoute = "add";
+  static const String userProfileRoute = "user-profile";
+  static const String bookScreenRoute = "book";
 
   static const String becomePhotographerScreen = 'become-photographer';
   static String forgotPassword = 'forgot-password';
@@ -20,7 +26,7 @@ class AppRoutes {
 
   static const dashbaordScreen = 'dashboard';
   static const photoshootsScreen = 'photoshoots';
-  static const photos = 'photos/:id';
+  // static const photos = 'photos/:id';
 
   static const photographerProfileScreen = 'photographer-profile';
   static const settinScreen = 'settings';
@@ -47,7 +53,6 @@ class AppRoutes {
   static const checklistScreen = 'checklist';
 
   static const exploreScreen = 'explore';
-  static const homeScreen = 'home';
   static const searchScreen = 'searched/:searched';
   static const String calenderScreen = 'calender';
   static const photoshootDetailScreen = 'photoshoot-details';

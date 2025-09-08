@@ -601,31 +601,4 @@ class Bookings {
       throw Exception(e);
     }
   }
-
-  Future<Map<String, dynamic>> createQuote(
-      CreateQuoteModel quote, bool isAuthenticated) async {
-    try {
-      final response = await ApiWrapper.post('/booking/create-quote/',
-          body: quote.toJson(), isauthenticated: isAuthenticated);
-      if (response.statusCode == 400) {
-        var decodedJson = json.decode(response.body);
-        print(decodedJson);
-        if (decodedJson.containsKey("error")) {
-          throw Exception(decodedJson["error"]);
-        }
-      }
-      bool newUser =
-          (json.decode(utf8.decode(response.bodyBytes))['new_user'] as bool);
-      Map<String, dynamic> responseBody = {
-        'status': response.statusCode,
-        'new_user': newUser,
-      };
-
-      return responseBody;
-    } catch (e) {
-      String error = parseError(e);
-      debugPrint(e.toString());
-      throw Exception(error);
-    }
-  }
 }

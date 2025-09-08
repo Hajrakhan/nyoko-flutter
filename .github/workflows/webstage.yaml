@@ -26,17 +26,20 @@ jobs:
       - name: Install Flutter
         uses: subosito/flutter-action@v1
         with:
-          flutter-version: 3.24.1
+          flutter-version: 3.35.1
 
-      - name: Clear Flutter Cache
-        run: flutter clean
+      - name: Clean flutter cache # 👈 Add here
+        run: |
+          flutter clean
+          flutter pub cache repair
+          flutter pub get
 
       - name: Get dependencies
         run: flutter pub get
 
       - name: Build Release Web
 
-        run: flutter build web --release --web-renderer html --dart-define-from-file=env
+        run: flutter build web --release
 
       - name: Deploy to Digital Ocean
         uses: appleboy/scp-action@master

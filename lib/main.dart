@@ -41,7 +41,7 @@ Future<void> main() async {
   // Wrap everything in a single zone
   final LocalStorage storage = LocalStorage('nyoko');
   if (kIsWeb) {
-    MetaSEO().config();
+    // MetaSEO().config();
   }
   runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized();

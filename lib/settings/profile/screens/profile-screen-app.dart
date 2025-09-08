@@ -23,6 +23,7 @@ class ProfileScreenApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     bool isVefiedPhotographer = AuthController().isVerifiedPhotographer;
+
     return Scaffold(
         resizeToAvoidBottomInset: true,
         appBar: AppBar(

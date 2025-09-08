@@ -5,6 +5,8 @@ import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/models/currency.dart';
 import 'package:nyoko/models/dashboard-data.dart';
+import 'package:nyoko/models/my-shoots.dart';
+import 'package:nyoko/models/my-submissions.dart';
 import 'package:nyoko/models/profile.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
@@ -22,6 +24,70 @@ class Profile {
         return profile!;
       }
       return profile!;
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  static Future<MySubmissionsModel> getMapUploads() async {
+    try {
+      final response = await ApiWrapper.get(
+          "/files/map-location-image-submission/my-submissions/",
+          isauthenticated: true);
+      if (response.statusCode == 200) {
+        MySubmissionsModel mySubmissions =
+            MySubmissionsModel.fromJson(utf8.decode(response.bodyBytes));
+        return mySubmissions;
+      }
+      throw Exception("Failed to get map uploads");
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  static Future<MyShootsModel> getSharedWithMe() async {
+    try {
+      final response =
+          await ApiWrapper.get("/files/shared-with-me/", isauthenticated: true);
+      if (response.statusCode == 200) {
+        MyShootsModel mySubmissions =
+            MyShootsModel.fromJson(utf8.decode(response.bodyBytes));
+        return mySubmissions;
+      }
+      throw Exception("Failed to get shared with me");
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  static Future<MyShootsModel> addShared(int deliverableid) async {
+    try {
+      final response = await ApiWrapper.post(
+        "/files/add-shared/",
+        body: {'deliverable_id': deliverableid},
+        isauthenticated: true,
+      );
+      if (response.statusCode == 200) {
+        MyShootsModel mySubmissions =
+            MyShootsModel.fromJson(utf8.decode(response.bodyBytes));
+        return mySubmissions;
+      }
+      throw Exception("Failed to get shared with me");
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  static Future<MyShootsModel> getMyShoots() async {
+    try {
+      final response =
+          await ApiWrapper.get("/files/user-album/", isauthenticated: true);
+      if (response.statusCode == 200) {
+        MyShootsModel mySubmissions =
+            MyShootsModel.fromJson(utf8.decode(response.bodyBytes));
+        return mySubmissions;
+      }
+      throw Exception("Failed to get map uploads");
     } catch (e) {
       throw Exception(e);
     }

@@ -6,7 +6,7 @@ import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer-
 import '../controller/location_controller.dart';
 import '../../Utils/consts/color_consts.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-import '../../homescreen/widgets/location_card.dart';
+import '../../screens/map-screens/widgets/location_card.dart';
 import 'package:shimmer/shimmer.dart';
 
 class LocationDetailScreen extends StatefulWidget {
@@ -239,7 +239,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
-                                location.address,
+                                location.address ?? "",
                                 style: TextStyle(
                                   color: ColorConsts.kBodyTextColor,
                                   fontSize: isTablet ? 20 : 16,
@@ -420,7 +420,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                       ),
                     ),
                     onPressed: () {
-                      GoRouter.of(context).go('/${AppRoutes.bookNow}/',
+                      GoRouter.of(context).go('/${AppRoutes.addScreenRoute}/',
                           extra: {"locationId": int.parse(location.id)});
                     },
                     child: const Text(

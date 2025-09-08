@@ -294,45 +294,45 @@ class _AttachLinkStatefulWidgetState extends State<AttachLinkStatefulWidget> {
                 ],
               ),
               divider(),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  _currentUser == null
-                      ? BookingDetailWidgets.actionButton(
-                          icon: Icon(Icons.login),
-                          title: "Login with Google Drive",
-                          onPressed: _handleSignIn,
-                          color: Colors.grey)
-                      : Column(
-                          children: [
-                            Text("Logged in as: ${_currentUser!.email}"),
-                            const SizedBox(
-                              height: 20,
-                            ),
-                            BookingDetailWidgets.actionButton(
-                              icon: Icon(Icons.upload),
-                              title: "Pick Google Drive Folder",
-                              onPressed: _pickDriveFolder,
-                              color: Colors.blue,
-                            ),
-                            if (bookingDetailController.selectedFolder != null)
-                              Padding(
-                                  padding: EdgeInsets.only(top: 10),
-                                  child: Text(
-                                    "Selected Folder: ${bookingDetailController.selectedFolder!['name']}",
-                                    style: TextStyle(color: Colors.blue),
-                                  )),
-                            const SizedBox(
-                              height: 10,
-                            ),
-                            TextButton(
-                              onPressed: _handleSignOut,
-                              child: Text("Logout"),
-                            ),
-                          ],
-                        ),
-                ],
-              ),
+              // Row(
+              //   mainAxisAlignment: MainAxisAlignment.center,
+              //   children: [
+              //     _currentUser == null
+              //         ? BookingDetailWidgets.actionButton(
+              //             icon: Icon(Icons.login),
+              //             title: "Login with Google Drive",
+              //             onPressed: _handleSignIn,
+              //             color: Colors.grey)
+              //         : Column(
+              //             children: [
+              //               Text("Logged in as: ${_currentUser!.email}"),
+              //               const SizedBox(
+              //                 height: 20,
+              //               ),
+              //               BookingDetailWidgets.actionButton(
+              //                 icon: Icon(Icons.upload),
+              //                 title: "Pick Google Drive Folder",
+              //                 onPressed: _pickDriveFolder,
+              //                 color: Colors.blue,
+              //               ),
+              //               if (bookingDetailController.selectedFolder != null)
+              //                 Padding(
+              //                     padding: EdgeInsets.only(top: 10),
+              //                     child: Text(
+              //                       "Selected Folder: ${bookingDetailController.selectedFolder!['name']}",
+              //                       style: TextStyle(color: Colors.blue),
+              //                     )),
+              //               const SizedBox(
+              //                 height: 10,
+              //               ),
+              //               TextButton(
+              //                 onPressed: _handleSignOut,
+              //                 child: Text("Logout"),
+              //               ),
+              //             ],
+              //           ),
+              //   ],
+              // ),
               SizedBox(height: 40),
             ],
           ),

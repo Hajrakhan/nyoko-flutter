@@ -137,16 +137,6 @@ class SettingScreen extends StatelessWidget {
                       },
                     ),
               divider(),
-              if (!AuthController().isVerifiedPhotographer)
-                settingTile(
-                  title: 'Shoots',
-                  iconPath: AppIcons.myShootsIcon,
-                  onTap: () {
-                    GoRouter.of(context).go(
-                        '/${AppRoutes.settinScreen}/${AppRoutes.shootsScreen}');
-                  },
-                ),
-              if (!AuthController().isVerifiedPhotographer) divider(),
               settingTile(
                 title: 'Account',
                 iconPath: AppIcons.settingsIcon,

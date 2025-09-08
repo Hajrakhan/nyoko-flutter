@@ -4,6 +4,7 @@ import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/backend/user.dart';
 import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
+import 'package:nyoko/homescreen/models/map-location-category.dart';
 import 'package:nyoko/models/bookmark.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:nyoko/homescreen/models/searchedUser.dart';
@@ -32,8 +33,13 @@ class HomeController extends GetxController {
 
   // Map Locations State
   RxList<ExploreLocation> mapLocations = <ExploreLocation>[].obs;
-  RxBool mapLocationsLoading = false.obs;
+  RxList<MapLocationCategory> mapLocationCategories =
+      <MapLocationCategory>[].obs;
 
+  RxList<ExploreLocation> mapSearchLocations = <ExploreLocation>[].obs;
+
+  RxBool mapLocationsLoading = false.obs;
+  RxBool mapSearchLocationsLoading = false.obs;
   Future<void> fetchPublicImages({bool reset = false}) async {
     if (publicImagesLoading.value) return;
     if (reset) {
@@ -58,16 +64,39 @@ class HomeController extends GetxController {
     publicImagesLoading.value = false;
   }
 
-  Future<void> fetchMapLocations(String search) async {
+  fetchLocationAndCategories() async {
+    final locationCategories = await SearchData().getAllLocationCategories();
+    mapLocationCategories.assignAll(locationCategories);
+    fetchMapLocations("", categoryId: "");
+  }
+
+  Future<void> fetchMapLocations(String search,
+      {required String categoryId}) async {
     mapLocationsLoading.value = true;
     try {
-      final locations = await SearchData().getAllLocations(search);
+      final locations =
+          await SearchData().getAllLocations(search, categoryId: categoryId);
       mapLocations.assignAll(locations);
+
       // await control\lerMap.setMapStyle(_darkMapStyle);
     } catch (e) {
       mapLocations.clear();
     } finally {
       mapLocationsLoading.value = false;
+    }
+  }
+
+  Future<void> searchLocation(String search) async {
+    mapSearchLocationsLoading.value = true;
+    try {
+      final locations =
+          await SearchData().getAllLocations(search, categoryId: "");
+      mapSearchLocations.assignAll(locations);
+      // await control\lerMap.setMapStyle(_darkMapStyle);
+    } catch (e) {
+      mapSearchLocations.clear();
+    } finally {
+      mapSearchLocationsLoading.value = false;
     }
   }
 
@@ -87,7 +116,7 @@ class HomeController extends GetxController {
       fetchPublicImages(reset: true);
     });
     fetchPublicImages(reset: true);
-    fetchMapLocations("");
+    fetchLocationAndCategories();
     super.onInit();
   }
 

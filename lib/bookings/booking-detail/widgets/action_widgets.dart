@@ -1,11 +1,18 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:nyoko/bookings/booking-detail/screens/external-linkk-screen.dart';
+import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/buttons.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/view-photos-widget.dart';
 
+import 'package:nyoko/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'common-widgets.dart';
 
 class ActionButtons {
@@ -230,28 +237,16 @@ class ActionButtons {
       if (bookingDetailController.isLinkLoading.value == true) {
         return BookingButtons().buttonShimmer(context);
       } else {
-        return Column(
-          children: [
-            if (bookingDetailController.folderName!.externalLink != null)
-              isWeb!
-                  ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      Container(
-                        width: ActionButtons().getButtonWidth(context),
-                        child: BookingButtons()
-                            .seeLinkedPhotosButton(context, isWeb),
-                      )
-                    ])
-                  : Container(
-                      width: isWeb ? getButtonWidth(context) : double.infinity,
-                      child: AlbumCard(
-                          bookingId: bookingid,
-                          bookingStatus: bookingDetailController.bookingStatus,
-                          loading: bookingDetailController.isLinkLoading.value,
-                          url:
-                              bookingDetailController.folderName!.externalLink),
-                    ),
-          ],
-        );
+        return bookingDetailController.folderName!.externalLink != null
+            ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Container(
+                  width: !isWeb!
+                      ? MediaQuery.of(context).size.width * 0.9
+                      : ActionButtons().getButtonWidth(context),
+                  child: BookingButtons().seeLinkedPhotosButton(context, isWeb),
+                )
+              ])
+            : SizedBox();
       }
     });
   }

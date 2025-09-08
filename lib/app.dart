@@ -235,7 +235,7 @@ class _MyAppState extends State<MyApp> {
       ..radius = 6.0
       ..progressColor = ColorConsts.kHeadingsAndLogosColor
       ..backgroundColor = Colors.transparent
-      ..boxShadow = <BoxShadow>[]
+      // ..boxShadow = <BoxShadow>[]
       ..textColor = ColorConsts.kHeadingsAndLogosColor
       ..maskColor = Colors.black.withOpacity(0.5)
       ..userInteractions = false
@@ -346,7 +346,7 @@ class _MyAppState extends State<MyApp> {
             dayForegroundColor:
                 WidgetStateProperty.all(ColorConsts.kHeadingsAndLogosColor),
           ),
-          dialogTheme: DialogTheme(
+          dialogTheme: DialogThemeData(
             backgroundColor: ColorConsts.kHeadingsAndLogosColor,
             elevation: 10,
             titleTextStyle: Theme.of(context)

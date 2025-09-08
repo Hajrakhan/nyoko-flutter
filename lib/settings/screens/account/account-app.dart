@@ -54,8 +54,11 @@ class AccountScreenApp extends StatelessWidget {
                   icon: Icons.email_outlined,
                   onTap: () {
                     Get.delete<AccountController>();
-                    GoRouter.of(context).go(
-                        '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}/${AppRoutes.changeEmailScreen}');
+                    AuthController().isVerifiedPhotographer
+                        ? GoRouter.of(context).go(
+                            '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}/${AppRoutes.changeEmailScreen}')
+                        : GoRouter.of(context).go(
+                            '/${AppRoutes.userProfileRoute}/${AppRoutes.accountScreen}/${AppRoutes.changeEmailScreen}');
                   }),
               divider(),
               settingTile(
@@ -63,9 +66,11 @@ class AccountScreenApp extends StatelessWidget {
                   icon: Icons.lock_outlined,
                   onTap: () {
                     Get.delete<AccountController>();
-
-                    GoRouter.of(context).go(
-                        '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}/${AppRoutes.changepasswordScreen}');
+                    AuthController().isVerifiedPhotographer
+                        ? GoRouter.of(context).go(
+                            '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}/${AppRoutes.changepasswordScreen}')
+                        : GoRouter.of(context).go(
+                            '/${AppRoutes.userProfileRoute}/${AppRoutes.accountScreen}/${AppRoutes.changepasswordScreen}');
                   }),
               divider(),
               settingTile(
@@ -73,8 +78,12 @@ class AccountScreenApp extends StatelessWidget {
                   icon: Icons.delete,
                   onTap: () {
                     Get.delete<AccountController>();
-                    GoRouter.of(context).go(
-                        '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}/${AppRoutes.deleteAccountScreen}');
+
+                    AuthController().isVerifiedPhotographer
+                        ? GoRouter.of(context).go(
+                            '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}/${AppRoutes.deleteAccountScreen}')
+                        : GoRouter.of(context).go(
+                            '/${AppRoutes.userProfileRoute}/${AppRoutes.accountScreen}/${AppRoutes.deleteAccountScreen}');
                   }),
               divider(),
               AlignmentConstants().bottomPaddingConst(context)

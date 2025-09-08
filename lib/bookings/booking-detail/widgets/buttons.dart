@@ -103,7 +103,7 @@ class BookingButtons {
     BookingDetailController bookingDetailController = Get.find();
     return BookingDetailWidgets.actionButton(
         title: "See Linked Photos",
-        isWeb: isWeb,
+        isWeb: true,
         fill: true,
         icon: const Icon(Icons.link_outlined,
             color: ColorConsts.kHighlightColor, size: 15),
@@ -283,7 +283,7 @@ class BookingButtons {
                 color: ColorConsts.kHighlightColor, size: 20),
             color: ColorConsts.kHighlightColor,
             onPressed: () {
-              String bookingId1 = encodeBookingId(bookingId.toString());
+              String bookingId1 = bookingId.toString();
               final currentPath = GoRouter.of(context)
                   .routerDelegate
                   .currentConfiguration

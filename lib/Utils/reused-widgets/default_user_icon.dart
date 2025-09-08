@@ -51,8 +51,8 @@ Widget defaultCoverImage(
         borderRadius: BorderRadius.all(
           Radius.circular(AlignmentConstants.borderRadius),
         ),
-        child: SvgPicture.asset(
-          'assets/icons/appicon.svg', // Replace with your asset path
+        child: Image.asset(
+          'assets/icons/logo1.jpg', // Replace with your asset path
           fit: BoxFit.cover,
         ),
       ));

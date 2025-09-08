@@ -69,6 +69,7 @@ class ProfileController extends GetxController {
     profile.value = await Profile.getProfile();
     profile.refresh();
     isProfileLoadin.value = false;
+    initializeController();
   }
 
   getFullProfile() async {
@@ -83,6 +84,8 @@ class ProfileController extends GetxController {
     if (AuthController().isVerifiedPhotographer == true) {
       await portfolioController.getPortfolioBe();
     }
+    initializeController();
+
     isLoading.value = false;
   }
 

@@ -10,6 +10,7 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/backend/bookings.dart';
+import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:nyoko/bookings/booking-detail/screens/drive-file=screen.dart';
 import 'package:nyoko/bookings/booking-detail/widgets/booking-detail-widgets.dart';
@@ -41,18 +42,19 @@ class _AlbumCardState extends State<PhotosScreen> {
   GoogleSignInAccount? _user;
   GoogleSignInAuthentication? _auth;
 
-  final GoogleSignIn _googleSignIn = GoogleSignIn(
+  GoogleSignIn _googleSignIn = GoogleSignIn(
     scopes: [
       'email',
+      'https://www.googleapis.com/auth/drive.file',
       'https://www.googleapis.com/auth/drive',
-      'https://www.googleapis.com/auth/drive.readonly',
     ],
   );
-
   @override
   void initState() {
     super.initState();
-
+    bookingDetailController.getDeliverables2(widget.id).then((value) {
+      if (bookingDetailController.folderName != null) _autoFetch();
+    });
     _googleSignIn.onCurrentUserChanged.listen((account) async {
       final auth = await account?.authentication;
       setState(() {
@@ -74,6 +76,8 @@ class _AlbumCardState extends State<PhotosScreen> {
   }
 
   Future<void> _autoFetch() async {
+    Profile.addShared(bookingDetailController.folderName!.id!);
+
     if (_auth != null && driveFiles.isEmpty) {
       await fetchDriveFilesAndMakePublic(
           bookingDetailController.folderName!.externalLink!,
@@ -226,13 +230,22 @@ class _AlbumCardState extends State<PhotosScreen> {
   @override
   Widget build(BuildContext context) {
     if (!googleLoggedIn) {
-      return BookingDetailWidgets.actionButton(
-          icon: Icon(
-            Icons.login,
-          ),
-          title: "Login with Google Drive",
-          onPressed: signIn,
-          color: Colors.grey);
+      return Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Expanded(
+              child: Container(
+                  padding: EdgeInsets.symmetric(horizontal: 22),
+                  height: 55,
+                  child: BookingDetailWidgets.actionButton(
+                      icon: Icon(
+                        Icons.login,
+                      ),
+                      title: "Login with Google Drive",
+                      onPressed: signIn,
+                      color: Colors.grey)))
+        ],
+      );
     }
 
     return Column(
