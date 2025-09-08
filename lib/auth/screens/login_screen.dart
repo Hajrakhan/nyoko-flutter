@@ -9,10 +9,8 @@ import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
-import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
-import 'package:nyoko/auth/widgets/login-with-google.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
@@ -393,7 +391,7 @@ class LoginScreen extends StatelessWidget {
                     const SizedBox(
                       height: 10,
                     ),
-                    LoginWithGoogle(),
+                    // LoginWithGoogle(),
                   ],
                 ),
               ),

@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:flutter_svg/svg.dart';
@@ -11,6 +12,9 @@ import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/bookings/booking-detail/screens/external-linkk-screen.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/common.dart';
 import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
 import 'package:nyoko/models/my-shoots.dart';
@@ -20,6 +24,9 @@ import 'package:nyoko/screens/user-profile/settings-drawer.dart';
 import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/settings/profile/controller/user-profile-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
+
+import 'package:nyoko/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
 
 // Mock album model
 class Album {
@@ -283,8 +290,19 @@ class AlbumGrid1 extends StatelessWidget {
 
           return InkWell(
               onTap: () {
-                GoRouter.of(context).go(
-                    '/${AppRoutes.userProfileRoute}/${AppRoutes.viewImageScreen}/${bookingId!}');
+                // GoRouter.of(context).go(
+                //     '/${AppRoutes.userProfileRoute}/${AppRoutes.viewImageScreen}/${bookingId!}');
+                if (kIsWeb) {
+                  try {
+                    js.WebFunctions().open(albums[item].externalLink!);
+                  } catch (e) {
+                    showSnackBar(ValidationErrors.invalidUrl, false, context);
+                  }
+                } else {
+                  Navigator.of(context).push(MaterialPageRoute(
+                      builder: (context) =>
+                          ExternalLinkScreen(albums[item].externalLink!)));
+                }
               },
               child: Container(
                 padding:
