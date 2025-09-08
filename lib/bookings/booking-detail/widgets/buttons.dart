@@ -103,7 +103,7 @@ class BookingButtons {
     BookingDetailController bookingDetailController = Get.find();
     return BookingDetailWidgets.actionButton(
         title: "See Linked Photos",
-        isWeb: isWeb,
+        isWeb: true,
         fill: true,
         icon: const Icon(Icons.link_outlined,
             color: ColorConsts.kHighlightColor, size: 15),

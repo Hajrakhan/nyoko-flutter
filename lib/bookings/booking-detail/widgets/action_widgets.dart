@@ -237,17 +237,16 @@ class ActionButtons {
       if (bookingDetailController.isLinkLoading.value == true) {
         return BookingButtons().buttonShimmer(context);
       } else {
-        return Column(
-          children: [
-            if (bookingDetailController.folderName!.externalLink != null)
-              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        return bookingDetailController.folderName!.externalLink != null
+            ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Container(
-                  width: ActionButtons().getButtonWidth(context),
+                  width: !isWeb!
+                      ? MediaQuery.of(context).size.width * 0.9
+                      : ActionButtons().getButtonWidth(context),
                   child: BookingButtons().seeLinkedPhotosButton(context, isWeb),
                 )
               ])
-          ],
-        );
+            : SizedBox();
       }
     });
   }
