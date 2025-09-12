@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart' show TapGestureRecognizer;
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -37,6 +38,8 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
   int maxAllowedCategories = 3;
   @override
   void initState() {
+    controller.emailController.value.text = "";
+    controller.nameController.value.text = "";
     // TODO: implement initState
     super.initState();
   }
@@ -181,23 +184,33 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
                   });
                 },
                 child: Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                    decoration: BoxDecoration(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: isSelected
+                        ? ColorConsts.kBodyTextColor
+                        : Colors.transparent,
+                    border: Border.all(color: Colors.grey.shade500),
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Image.asset(
+                      'assets/category-icons/${cat.icon}',
+                      width: 14,
                       color: isSelected
-                          ? ColorConsts.kBodyTextColor
-                          : Colors.transparent,
-                      border: Border.all(color: Colors.grey.shade500),
-                      borderRadius: BorderRadius.circular(30),
+                          ? Colors.black
+                          : Colors
+                              .white, // 👈 works only if the PNG is single-color (acts like a tint)
                     ),
-                    child:
-
-                        // Icon()
-                        Text(
+                    SizedBox(width: 4),
+                    Text(
                       cat.name!,
                       style: TextStyle(
+                          fontSize: 12,
                           color: isSelected ? Colors.black : Colors.white),
-                    )),
+                    )
+                  ]),
+                ),
               );
             }),
           ),

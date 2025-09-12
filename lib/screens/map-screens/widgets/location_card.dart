@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import '../../../Utils/consts/color_consts.dart';
 import '../../../not-used-screen/homescreen/models/mapLocation.dart';
 import 'dart:ui';
@@ -12,14 +14,16 @@ class LocationCard extends StatefulWidget {
   final ExploreLocation location;
   final VoidCallback onTap;
   final bool animateOnBuild;
+  bool? smallCard;
   final void Function(bool liked)? onLikeChanged;
 
-  const LocationCard({
+  LocationCard({
     Key? key,
     required this.location,
     required this.onTap,
     this.animateOnBuild = true,
     this.onLikeChanged,
+    this.smallCard = false,
   }) : super(key: key);
 
   @override
@@ -70,7 +74,7 @@ class _LocationCardState extends State<LocationCard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
-            height: 200,
+            height: widget.smallCard! ? 120 : 200,
             width: double.infinity,
             child: PageView.builder(
               controller: _pageController,
@@ -150,52 +154,53 @@ class _LocationCardState extends State<LocationCard> {
                           ),
                         ),
                       ),
-
-                    Positioned(
-                      top: 12,
-                      right: 12,
-                      child: GestureDetector(
-                        onTap: _likeLoading
-                            ? null
-                            : () async {
-                                setState(() {
-                                  isFavorite = !isFavorite;
-                                  _likeLoading = true;
-                                });
-                                // Optimistic update, call backend
-                                final backendResult =
-                                    await _likeOrUnlikeLocation(isFavorite);
-                                if (!backendResult) {
-                                  // Revert if failed
+                    if (Get.find<AuthController>().isLoggedIn.value &&
+                        !widget.smallCard! == false)
+                      Positioned(
+                        top: 12,
+                        right: 12,
+                        child: GestureDetector(
+                          onTap: _likeLoading
+                              ? null
+                              : () async {
                                   setState(() {
                                     isFavorite = !isFavorite;
+                                    _likeLoading = true;
                                   });
-                                }
-                                setState(() {
-                                  _likeLoading = false;
-                                });
-                                if (widget.onLikeChanged != null) {
-                                  widget.onLikeChanged!(isFavorite);
-                                }
-                              },
-                        child: Container(
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: Colors.black.withOpacity(0.5),
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            widget.location.liked
-                                ? Icons.favorite
-                                : Icons.favorite_border,
-                            color: widget.location.liked
-                                ? Colors.red
-                                : Colors.white,
-                            size: 20,
+                                  // Optimistic update, call backend
+                                  final backendResult =
+                                      await _likeOrUnlikeLocation(isFavorite);
+                                  if (!backendResult) {
+                                    // Revert if failed
+                                    setState(() {
+                                      isFavorite = !isFavorite;
+                                    });
+                                  }
+                                  setState(() {
+                                    _likeLoading = false;
+                                  });
+                                  if (widget.onLikeChanged != null) {
+                                    widget.onLikeChanged!(isFavorite);
+                                  }
+                                },
+                          child: Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: Colors.black.withOpacity(0.5),
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(
+                              isFavorite
+                                  ? Icons.favorite
+                                  : Icons.favorite_border,
+                              color: widget.location.liked
+                                  ? Colors.red
+                                  : Colors.white,
+                              size: 20,
+                            ),
                           ),
                         ),
                       ),
-                    ),
                   ],
                 );
               },
@@ -203,7 +208,7 @@ class _LocationCardState extends State<LocationCard> {
           ),
           // Content
           Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -221,7 +226,9 @@ class _LocationCardState extends State<LocationCard> {
                     ),
                     const SizedBox(width: 4),
                     SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.7,
+                      width: widget.smallCard!
+                          ? MediaQuery.of(context).size.width * 0.4
+                          : MediaQuery.of(context).size.width * 0.7,
                       child: Text(
                         widget.location.address ?? "",
                         maxLines: 2,

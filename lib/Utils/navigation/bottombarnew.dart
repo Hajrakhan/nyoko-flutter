@@ -200,7 +200,7 @@ class LayoutScaffold1 extends StatelessWidget {
           anyNew: false),
       customNavBarItem(
         initialLocation: '/${AppRoutes.recomendedScreen}',
-        AppIcons.photoshootIcon,
+        AppIcons.starIconsvg,
         "",
         isTablet: isTablet,
         3,

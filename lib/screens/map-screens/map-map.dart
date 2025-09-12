@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:get/get.dart';
@@ -157,41 +158,6 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
     setState(() {
       _selectedLocation = null;
     });
-  }
-
-  IconData _getCategoryIcon(String categoryName) {
-    switch (categoryName.toLowerCase()) {
-      case 'restaurant':
-      case 'food':
-        return Icons.restaurant;
-      case 'hotel':
-      case 'accommodation':
-        return Icons.hotel;
-      case 'tourist':
-      case 'attraction':
-        return Icons.attractions;
-      case 'beach':
-        return Icons.beach_access;
-      case 'museum':
-        return Icons.museum;
-      case 'park':
-        return Icons.park;
-      case 'shopping':
-      case 'mall':
-        return Icons.shopping_bag;
-      case 'entertainment':
-        return Icons.local_activity;
-      case 'sport':
-      case 'sports':
-        return Icons.sports;
-      case 'nature':
-        return Icons.nature;
-      case 'historic':
-      case 'historical':
-        return Icons.account_balance;
-      default:
-        return Icons.location_on;
-    }
   }
 
   @override
@@ -365,22 +331,17 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                               children: [
                                                 if (category.icon != null &&
                                                     category.icon!.isNotEmpty)
-                                                  Container(
-                                                    margin:
-                                                        const EdgeInsets.only(
-                                                            right: 6),
-                                                    child: Icon(
-                                                      _getCategoryIcon(
-                                                          category.name ?? ''),
-                                                      size: 11,
-                                                      color: _selectedCategoryId
-                                                                  .value ==
-                                                              category.id
-                                                          ? Colors.white
-                                                          : ColorConsts
-                                                              .kTextColor,
-                                                    ),
+                                                  Image.asset(
+                                                    'assets/category-icons/${category.icon}',
+                                                    width: 14,
+                                                    color: _selectedCategoryId
+                                                                .value ==
+                                                            category.id
+                                                        ? Colors.black
+                                                        : Colors
+                                                            .white, // 👈 works only if the PNG is single-color (acts like a tint)
                                                   ),
+                                                SizedBox(width: 4),
                                                 Text(
                                                   category.name ?? 'Category',
                                                   style: TextStyle(
@@ -600,18 +561,23 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                                             GoRouter.of(context)
                                                                 .go('/home/location/${_selectedLocation!.slug}');
                                                           },
+                                                          smallCard: true,
                                                           animateOnBuild: false,
                                                         ),
                                                       ),
                                                       Positioned(
-                                                        top: 20,
-                                                        right: 30,
+                                                        top: 10,
+                                                        right: 10,
                                                         child: GestureDetector(
                                                           onTap:
                                                               _dismissLocationCard,
                                                           child: Container(
                                                             decoration:
-                                                                const BoxDecoration(
+                                                                BoxDecoration(
+                                                              color: Colors
+                                                                  .black
+                                                                  .withOpacity(
+                                                                      0.5),
                                                               shape: BoxShape
                                                                   .circle,
                                                             ),
@@ -787,11 +753,13 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                   itemCount: controller.mapSearchLocations.length,
                   itemBuilder: (context, index) {
                     final location = controller.mapSearchLocations[index];
+
                     return InkWell(
                         onTap: () {
                           controller.searchController.value.text =
                               location.name;
                           controller.mapLocations.value = [location];
+                          _selectedLocation = location;
                           controller.mapLocationsLoading.value = false;
                           controller.mapSearchLocations.clear();
                           controller.mapSearchLocationsLoading.value = false;

@@ -7,14 +7,11 @@ import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/routes/app_routes_list.dart';
 import 'package:nyoko/Utils/navigation/bottombarnew.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/screens/photosScreen.dart';
 import 'package:nyoko/not-used-screen/bookings/view-bookings/screens/bookings_screen-app.dart';
-import 'package:nyoko/not-used-screen/dashboard/screens/dashboard/dashboard.dart';
 import 'package:nyoko/screens/map-screens/map_screen.dart';
 import 'package:nyoko/screens/notifications/screens/notifications/notifications.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/screens/feed-screen/feed-screen.dart';
-import 'package:nyoko/screens/settings/screens/settings-screen.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/splash/splash_screen.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
@@ -108,11 +105,9 @@ GoRouter appRoutes = GoRouter(
             AppRouteList().locationDetailScreen(_shellNavigatorKey),
           ],
         ),
-
         AppRouteList().addScreen(_shellNavigatorKey),
         AppRouteList().recomendationScreen(
             _shellNavigatorKey, '/${AppRoutes.recomendedScreen}'),
-
         AppRouteList()
             .bookScreen(_shellNavigatorKey, '/${AppRoutes.bookScreenRoute}'),
         AppRouteList().getInTouchScreen(
@@ -121,38 +116,6 @@ GoRouter appRoutes = GoRouter(
             _shellNavigatorKey, '/${AppRoutes.viewImageScreen}/:id'),
         AppRouteList()
             .addPhoto(_shellNavigatorKey, '/${AppRoutes.addPhotoScreen}'),
-        // GoRoute(
-        //   path: '/${AppRoutes.photos}',
-        //   redirect: (context, state) => redirectToLogin(state),
-        //   parentNavigatorKey: _shellNavigatorKey,
-        //   pageBuilder: (context, state) {
-        //     return NoTransitionPage(child: PhotosScreen(id: 3010));
-        //   },
-        //   routes: [],
-        // ),
-        GoRoute(
-          path: '/${AppRoutes.photoshootsScreen}',
-          redirect: (context, state) => redirectToLogin(state),
-          parentNavigatorKey: _shellNavigatorKey,
-          pageBuilder: (context, state) {
-            return NoTransitionPage(child: PhotoshootScreen());
-          },
-          routes: [
-            AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
-            AppRouteList().loginScreen(
-              _shellNavigatorKey,
-              AppRoutes.loginScreen,
-            ),
-          ],
-        ),
-        AppRouteList()
-            .settingScreen(_shellNavigatorKey, '/${AppRoutes.settinScreen}'),
-        AppRouteList().userProfileScreen(
-            _shellNavigatorKey, '/${AppRoutes.userProfileRoute}'),
-        AppRouteList().becomPhotographer(
-            _shellNavigatorKey, '/${AppRoutes.becomePhotographerScreen}'),
-        AppRouteList().onBoardAsPhotographerScreen(
-            _shellNavigatorKey, '/${AppRoutes.onBoardAsPhotographerScreen}'),
         AppRouteList().profileScreen(
             _shellNavigatorKey, '/${AppRoutes.profileScreen}/:index'),
         AppRouteList().termsAndConditions(
@@ -167,8 +130,6 @@ GoRouter appRoutes = GoRouter(
             .feedbackScreen(_shellNavigatorKey, '/${AppRoutes.feedbackScreen}'),
         AppRouteList()
             .likedPhotos(_shellNavigatorKey, '/${AppRoutes.likedPhotos}'),
-        AppRouteList()
-            .calenderScreen(_shellNavigatorKey, '/${AppRoutes.calenderScreen}'),
         AppRouteList()
             .accountScreen(_shellNavigatorKey, '/${AppRoutes.accountScreen}'),
         GoRoute(

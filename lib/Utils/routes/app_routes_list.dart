@@ -86,61 +86,10 @@ class AppRouteList {
                 .packagesScreen(_shellNavigatorKey, AppRoutes.packagesScreen),
             AppRouteList()
                 .feedbackScreen(_shellNavigatorKey, AppRoutes.feedbackScreen),
-            AppRouteList().becomPhotographer(
-                _shellNavigatorKey, AppRoutes.becomePhotographerScreen),
-            AppRouteList().onBoardAsPhotographerScreen(
-                _shellNavigatorKey, AppRoutes.onBoardAsPhotographerScreen)
-          ]);
-
-  settingScreen(_shellNavigatorKey, String path) => GoRoute(
-          parentNavigatorKey: _shellNavigatorKey,
-          redirect: (context, state) => redirectToLogin(state),
-          path: path,
-          pageBuilder: (context, state) {
-            return NoTransitionPage(child: SettingScreen());
-          },
-          routes: [
-            AppRouteList()
-                .likedPhotos(_shellNavigatorKey, AppRoutes.likedPhotos),
-            AppRouteList().profileScreen(
-                _shellNavigatorKey, '${AppRoutes.profileScreen}/:index'),
-            AppRouteList()
-                .accountScreen(_shellNavigatorKey, AppRoutes.accountScreen),
-            AppRouteList().termsAndConditions(
-                _shellNavigatorKey, AppRoutes.termsAndConditions),
-            AppRouteList().sendinviteScreen(
-                _shellNavigatorKey, AppRoutes.sendinviteScreen),
-            AppRouteList().privacyPolicyScreen(
-                _shellNavigatorKey, AppRoutes.privacyPolicyScreen),
-            AppRouteList()
-                .packagesScreen(_shellNavigatorKey, AppRoutes.packagesScreen),
-            AppRouteList()
-                .feedbackScreen(_shellNavigatorKey, AppRoutes.feedbackScreen),
-            AppRouteList().becomPhotographer(
-                _shellNavigatorKey, AppRoutes.becomePhotographerScreen),
-            AppRouteList().onBoardAsPhotographerScreen(
-                _shellNavigatorKey, AppRoutes.onBoardAsPhotographerScreen)
           ]);
 
   //AUTH
-  calenderScreen(_shellNavigatorKey, String path) => GoRoute(
-          path: path,
-          parentNavigatorKey: _shellNavigatorKey,
-          pageBuilder: (context, state) {
-            return const NoTransitionPage(child: CalenderScreen());
-          },
-          routes: [
-            AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
-          ]);
-  becomPhotographer(_shellNavigatorKey, String path) => GoRoute(
-      path: path,
-      parentNavigatorKey: _shellNavigatorKey,
-      builder: (_, __) => BecomePhotographerScreen());
-  onBoardAsPhotographerScreen(_shellNavigatorKey, String path) => GoRoute(
-      parentNavigatorKey: _shellNavigatorKey,
-      path: path,
-      redirect: (context, state) => redirect(context),
-      builder: (_, __) => const OnboardasPhotographer());
+
   loginScreen(_shellNavigatorKey, String path) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
       path: path,
