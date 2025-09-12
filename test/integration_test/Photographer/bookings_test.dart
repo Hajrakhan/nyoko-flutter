@@ -7,7 +7,7 @@ import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/backend/bookings.dart';
 import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/backend/profile.dart';
-import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
+import 'package:nyoko/not-used-screen/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/models/packages.dart';
 import 'dart:math';

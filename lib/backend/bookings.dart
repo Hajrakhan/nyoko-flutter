@@ -7,7 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/Utils/functions/parse_error.dart';
 import 'package:nyoko/backend/dispute.dart';
-import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
+import 'package:nyoko/not-used-screen/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/models/portfolio-images.dart';
 import 'package:nyoko/models/quote.dart';

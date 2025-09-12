@@ -1,0 +1,480 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/navigation/bottombarnew.dart';
+import 'package:nyoko/Utils/reused-widgets/custom-dialogue.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/functions/validators.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/backend/profile.dart';
+import 'package:nyoko/backend/user.dart';
+import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:nyoko/screens/settings/profile/widgets/inpurfeild.dart';
+import 'package:nyoko/screens/settings/widgets/buttons.dart';
+import 'package:nyoko/splash/auth_controller.dart';
+import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
+
+String deactivateText =
+    "Your data will be retained for 30 days after account deactivation. After this period, it will be permanently deleted if you don't log in to your account.";
+String deleteText =
+    "When you delete your QPC account, you won't be able to retrieve it in the future. Your profile will be permanently deleted.";
+
+class DeleteAccount extends StatefulWidget {
+  DeleteAccount({
+    Key? key,
+  }) : super(key: key);
+  @override
+  State<DeleteAccount> createState() => _DeleteAccountState();
+}
+
+class _DeleteAccountState extends State<DeleteAccount> {
+  BottombarController bottombarController = Get.find();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        appBar: AppBar(leading: backButton(context)),
+        body: Container(
+          width: MediaQuery.of(context).size.width,
+          child: SingleChildScrollView(
+              padding: const EdgeInsets.only(
+                  left: AlignmentConstants.horizontalPadding,
+                  right: AlignmentConstants.horizontalPadding),
+              child: DeleteAccountWidget(
+                isWeb: false,
+              )),
+        ));
+  }
+}
+
+class DeleteAccountWidget extends StatefulWidget {
+  bool isWeb;
+  DeleteAccountWidget({Key? key, required this.isWeb}) : super(key: key);
+
+  @override
+  State<DeleteAccountWidget> createState() => _DeleteAccountWidgetState();
+}
+
+class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
+  AuthController authController = Get.find();
+  final yourScrollController = ScrollController();
+
+  bool? isError1;
+  final TextEditingController _passController = TextEditingController();
+
+  final _formKey = GlobalKey<FormState>();
+
+  String? error = "";
+  int _selectedValue = 0;
+
+  bool? isError;
+  bool showPassword = false;
+
+  String? error1 = "";
+
+  @override
+  Widget build(BuildContext context) {
+    double width = MediaQuery.of(context).size.width;
+    return Form(
+      key: _formKey,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const SizedBox(height: 20),
+        const Text(
+          "We're Sorry to See You Go",
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+              color: ColorConsts.kHeadingsAndLogosColor,
+              fontSize: 22,
+              fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 20),
+        const Text(
+          "If you want to take a break from QPC, you can temporarily deactivate this account. If you want to permanently delete your account, let us know.",
+          maxLines: 3,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            overflow: TextOverflow.ellipsis,
+            fontSize: 14,
+            color: ColorConsts.kBodyTextColor,
+            fontFamily: kFontFamily,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: 10),
+        error != ""
+            ? InfoWidget(
+                content: error,
+                type: isError == true ? AppString.error : AppString.success,
+              )
+            : const SizedBox.shrink(),
+        Container(
+          width: double.infinity,
+          margin: const EdgeInsets.symmetric(
+              vertical: AlignmentConstants.spaceBetweenCards),
+          padding: EdgeInsets.all(widget.isWeb ? 20 : 10),
+          decoration: BoxDecoration(
+            color: ColorConsts.kCardsColor,
+            borderRadius:
+                BorderRadius.circular(AlignmentConstants.borderRadius),
+          ),
+          child: InkWell(
+            onTap: () {
+              setState(() {
+                _selectedValue = 1;
+              });
+            },
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Deactivate account', style: AppStyles.bodyBold()),
+                    Text(
+                      'Deactivating account is temporary.',
+                      style: AppStyles.h10LightBold(),
+                    ),
+                    SizedBox(
+                      width: widget.isWeb ? width * 0.25 : width * 0.7,
+                      child: Text(deactivateText,
+                          maxLines: 8,
+                          overflow: TextOverflow.ellipsis,
+                          style:
+                              AppStyles.h10(color: ColorConsts.kBodyTextColor)),
+                    ),
+                  ],
+                ),
+                Theme(
+                    data: ThemeData(
+                      //here change to your color
+                      unselectedWidgetColor: Colors.white,
+                    ),
+                    child: Radio(
+                      activeColor: ColorConsts.kTextColor,
+                      value: 1,
+                      groupValue: _selectedValue,
+                      onChanged: (value) {
+                        setState(() {
+                          _selectedValue = value!;
+                        });
+                      },
+                    )),
+              ],
+            ),
+          ),
+        ),
+        Container(
+          width: double.infinity,
+          margin: const EdgeInsets.symmetric(
+              vertical: AlignmentConstants.spaceBetweenCards),
+          padding: EdgeInsets.all(widget.isWeb ? 20 : 10),
+          decoration: BoxDecoration(
+            color: ColorConsts.kCardsColor,
+            borderRadius:
+                BorderRadius.circular(AlignmentConstants.borderRadius),
+          ),
+          child: InkWell(
+            onTap: () {
+              setState(() {
+                _selectedValue = 2;
+              });
+            },
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Delete account', style: AppStyles.bodyBold()),
+                    Text(
+                      'Deleting account is permanent.',
+                      style: AppStyles.h10LightBold(),
+                    ),
+                    Container(
+                      width: widget.isWeb ? width * 0.25 : width * 0.7,
+                      child: Text(deleteText,
+                          maxLines: 8,
+                          overflow: TextOverflow.ellipsis,
+                          style:
+                              AppStyles.h10(color: ColorConsts.kBodyTextColor)),
+                    ),
+                  ],
+                ),
+                Theme(
+                    data: ThemeData(
+                      //here change to your color
+                      unselectedWidgetColor: Colors.white,
+                    ),
+                    child: Radio(
+                      activeColor: ColorConsts.kTextColor,
+                      value: 2,
+                      groupValue: _selectedValue,
+                      onChanged: (value) {
+                        setState(() {
+                          _selectedValue = value!;
+                        });
+                      },
+                    )),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 20),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: SettingButtons.cancelBtnCommon(
+                isWeb: widget.isWeb,
+                text: 'Cancel',
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+              ),
+            ),
+            SizedBox(
+              width: widget.isWeb ? 30 : 10,
+            ),
+            Expanded(
+                child: SettingButtons.submitBtnCommon(
+              isWeb: widget.isWeb,
+              text: "Continue",
+              onPressed: () {
+                if (_selectedValue == 0) {
+                  setState(() {
+                    error = 'Please select one option';
+                    isError = true;
+                  });
+                } else {
+                  setState(() {
+                    isError = false;
+                    error = "";
+                  });
+                  if (widget.isWeb) {
+                    return showDialog(
+                        context: context,
+                        builder: (context1) {
+                          return CustomDialog(
+                              width: MediaQuery.of(context).size.width * 0.4,
+                              widget: Padding(
+                                  padding: const EdgeInsets.only(top: 40.0),
+                                  child: RawScrollbar(
+                                      thumbColor: ColorConsts.kCardsColor,
+                                      radius: const Radius.circular(20),
+                                      thumbVisibility: true,
+                                      controller: yourScrollController,
+                                      thickness: 10,
+                                      trackVisibility: true,
+                                      child: SingleChildScrollView(
+                                          controller: yourScrollController,
+                                          child: Padding(
+                                            padding: const EdgeInsets.only(
+                                                left: 15, right: 15),
+                                            child: onOptionSelect(widget.isWeb,
+                                                context1, context),
+                                          )))));
+                        });
+                  } else {
+                    _passController.text = "";
+                    error1 = "";
+                    error = "";
+                    return showModalBottomSheet(
+                        isScrollControlled: true,
+                        context: context,
+                        constraints: BoxConstraints(),
+                        backgroundColor: ColorConsts.kCardsColor,
+                        shape: const RoundedRectangleBorder(
+                          // <-- SEE HERE
+                          borderRadius: BorderRadius.vertical(
+                            top: Radius.circular(20),
+                          ),
+                        ),
+                        builder: (context1) {
+                          return onOptionSelect(
+                              widget.isWeb, context1, context);
+                        }).then((value) => setState(() {}));
+                  }
+                }
+              },
+            ))
+          ],
+        ),
+      ]),
+    );
+  }
+
+  Widget onOptionSelect(isWeb, bottomBarContext1, navigationContext) {
+    return StatefulBuilder(
+        builder: (BuildContext context, StateSetter setState) {
+      return Container(
+        padding: EdgeInsets.only(
+            bottom: kIsWeb ? 0 : MediaQuery.of(context).viewInsets.bottom,
+            left: 20,
+            right: 20),
+        decoration: BoxDecoration(
+          color: isWeb ? Colors.transparent : ColorConsts.kCardsColor,
+          borderRadius: const BorderRadius.all(
+            Radius.circular(20),
+          ),
+        ),
+        width: MediaQuery.of(context).size.width,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              if (!isWeb)
+                Center(
+                  child: Container(
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.only(top: 7),
+                    width: 40,
+                    child:
+                        const Divider(thickness: 5, color: ColorConsts.other),
+                  ),
+                ),
+              Container(
+                  padding:
+                      EdgeInsets.only(top: widget.isWeb ? 0 : 15, bottom: 15),
+                  child: Text(
+                    _selectedValue == 1
+                        ? 'Are you sure you want to deactivate this account?'
+                        : 'Are you sure you want to delete this account?',
+                    style: AppStyles.bodyBold(),
+                  )),
+              Text(
+                  '${_selectedValue == 1 ? deactivateText : deleteText} Please enter your password below to perform this action.',
+                  style: widget.isWeb
+                      ? WebStyles.h9(ColorConsts.kBodyTextColor,
+                          letterspacing: 0.5)
+                      : AppStyles.h10()),
+              const SizedBox(
+                height: 20,
+              ),
+              error1 != ""
+                  ? Container(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: InfoWidget(
+                        content: error1!,
+                        type: isError1 == true
+                            ? AppString.error
+                            : AppString.success,
+                      ),
+                    )
+                  : const SizedBox.shrink(),
+              Padding(
+                padding: EdgeInsets.only(top: widget.isWeb ? 0 : 20),
+                child: inputField(
+                    context: context,
+                    isWeb: widget.isWeb,
+                    title: 'Current Password',
+                    controller: _passController,
+                    inputType: TextInputType.text,
+                    obscureText: !showPassword,
+                    maxLines: 1,
+                    trailingIcon: IconButton(
+                      icon: Icon(
+                        showPassword ? Icons.visibility : Icons.visibility_off,
+                        color: ColorConsts.kHeadingsAndLogosColor,
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          showPassword = !showPassword;
+                        });
+                      },
+                    ),
+                    validator: Validators.passwordValidation),
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              Row(
+                children: [
+                  Expanded(
+                    child: SettingButtons.cancelBtnCommon(
+                        text: "Cancel",
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                        }),
+                  ),
+                  SizedBox(
+                    width: widget.isWeb ? 30 : 20,
+                  ),
+                  Expanded(
+                    child: SettingButtons.submitBtnCommon(
+                      text: "Submit",
+                      onPressed: () async {
+                        if (_passController.text == "") {
+                          setState(() {
+                            error1 = 'Enter your password';
+                            isError1 = true;
+                          });
+                        } else {
+                          String text =
+                              _selectedValue == 1 ? 'disable' : 'delete';
+
+                          await UserData()
+                              .deleteUser(_passController.text, text)
+                              .then((value) {
+                            if (value == 200) {
+                              Get.find<AuthController>().isLoggedIn.value =
+                                  false;
+                              AuthController()
+                                  .logout(navigationContext)
+                                  .then((value) => {
+                                        if (AuthController()
+                                                .isVerifiedPhotographer ==
+                                            true)
+                                          {
+                                            Profile.switchToUser(),
+                                          },
+                                      });
+                            } else if (value == 403) {
+                              if (isWeb) {
+                                Navigator.of(context).pop();
+
+                                showSnackBar(
+                                    SystemErrorMessages.activeBookingBlockError,
+                                    false,
+                                    context);
+                              } else {
+                                setState(() {
+                                  error = SystemErrorMessages
+                                      .activeBookingBlockError;
+                                  isError = true;
+                                });
+                                Navigator.of(context).pop();
+                              }
+                            } else if (value == 400) {
+                              // Navigator.of(context).pop();
+                              setState(() {
+                                error1 = ValidationErrors.wrongPassword;
+                                isError1 = true;
+                              });
+                            }
+                          });
+                        }
+                      },
+                    ),
+                  )
+                ],
+              ),
+              SizedBox(
+                height: 30,
+              ),
+              AlignmentConstants().bottomPaddingConst(context)
+            ],
+          ),
+        ),
+      );
+    });
+  }
+}

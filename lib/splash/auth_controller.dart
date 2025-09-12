@@ -8,10 +8,10 @@ import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/Utils/navigation/bottombarnew.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/backend/notifications.dart';
-import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/controller/notification_controller.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:nyoko/screens/notifications/controller/chat_controller.dart';
+import 'package:nyoko/screens/notifications/controller/notification_controller.dart';
+import 'package:nyoko/screens/settings/profile/controller/profile-controller.dart';
 
 import '../backend/auth.dart';
 
@@ -168,6 +168,7 @@ class AuthController extends GetxController {
   }
 
   bool get isVerifiedPhotographer {
+    return false;
     LocalStorage storage = LocalStorage('nyoko');
     if (storage.getItem('data_verified') != null) {
       if (storage.getItem('data_verified') &&

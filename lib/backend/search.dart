@@ -3,12 +3,12 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/functions/api.dart';
-import 'package:nyoko/homescreen/models/map-location-category.dart';
+import 'package:nyoko/not-used-screen/homescreen/models/map-location-category.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/homescreen/models/searchedUser.dart';
+import 'package:nyoko/not-used-screen/homescreen/models/searchedUser.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:nyoko/splash/auth_controller.dart';
-import 'package:nyoko/homescreen/models/mapLocation.dart';
+import 'package:nyoko/not-used-screen/homescreen/models/mapLocation.dart';
 
 import 'package:nyoko/Utils/functions/web-functions.dart'
     if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
@@ -161,6 +161,42 @@ class SearchData {
     } catch (e) {
       debugPrint('Error fetching all locations: $e');
       return [];
+    }
+  }
+
+  Future<RecommendedLocation?> getRecomendedLocations({int? limit}) async {
+    try {
+      String url = '/files/recommended-locations/?$limit';
+      final response = await ApiWrapper.get(url, isauthenticated: true);
+
+      if (response.statusCode == 200) {
+        final data = json.decode(utf8.decode(response.bodyBytes));
+        return RecommendedLocation.fromJson(data);
+      } else {
+        debugPrint('Failed to fetch all locations: ${response.statusCode}');
+        return null;
+      }
+    } catch (e) {
+      debugPrint('Error fetching all locations: $e');
+      return null;
+    }
+  }
+
+  Future<RecommendedLocation?> getLikedLocations({int? limit}) async {
+    try {
+      String url = '/files/map-locations/like';
+      final response = await ApiWrapper.get(url, isauthenticated: true);
+
+      if (response.statusCode == 200) {
+        final data = json.decode(utf8.decode(response.bodyBytes));
+        return RecommendedLocation.fromJson(data);
+      } else {
+        debugPrint('Failed to fetch all locations: ${response.statusCode}');
+        return null;
+      }
+    } catch (e) {
+      debugPrint('Error fetching all locations: $e');
+      return null;
     }
   }
 

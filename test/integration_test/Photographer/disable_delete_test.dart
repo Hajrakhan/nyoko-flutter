@@ -12,7 +12,7 @@ import 'package:nyoko/backend/chat.dart';
 import 'package:nyoko/backend/photovault.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/user.dart';
-import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
+import 'package:nyoko/not-used-screen/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/bookmark.dart';
 import 'package:nyoko/models/chat_model.dart';
 import 'package:nyoko/models/currency.dart';
@@ -24,7 +24,7 @@ import 'package:nyoko/models/transection.dart';
 import 'package:nyoko/models/updateemail.dart';
 import 'package:nyoko/models/updatepassword.dart';
 import 'package:nyoko/models/user.dart';
-import 'package:nyoko/settings/account_settings/blocked_model.dart';
+import 'package:nyoko/screens/settings/account_settings/blocked_model.dart';
 import 'dart:io';
 import 'package:nyoko/backend/search.dart';
 

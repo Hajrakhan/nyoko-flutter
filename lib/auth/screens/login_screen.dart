@@ -14,7 +14,7 @@ import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
-import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
+import 'package:nyoko/screens/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import '../../Utils/functions/validators.dart';
 

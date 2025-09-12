@@ -7,14 +7,14 @@ import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/routes/app_routes_list.dart';
 import 'package:nyoko/Utils/navigation/bottombarnew.dart';
 import 'package:nyoko/auth/controller/login_controller.dart';
-import 'package:nyoko/bookings/booking-detail/screens/photosScreen.dart';
-import 'package:nyoko/bookings/view-bookings/screens/bookings_screen-app.dart';
-import 'package:nyoko/dashboard/screens/dashboard/dashboard.dart';
+import 'package:nyoko/not-used-screen/bookings/booking-detail/screens/photosScreen.dart';
+import 'package:nyoko/not-used-screen/bookings/view-bookings/screens/bookings_screen-app.dart';
+import 'package:nyoko/not-used-screen/dashboard/screens/dashboard/dashboard.dart';
 import 'package:nyoko/screens/map-screens/map_screen.dart';
-import 'package:nyoko/notifications/screens/notifications/notifications.dart';
+import 'package:nyoko/screens/notifications/screens/notifications/notifications.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/screens/feed-screen/feed-screen.dart';
-import 'package:nyoko/settings/screens/settings-screen.dart';
+import 'package:nyoko/screens/settings/screens/settings-screen.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/splash/splash_screen.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
@@ -108,32 +108,11 @@ GoRouter appRoutes = GoRouter(
             AppRouteList().locationDetailScreen(_shellNavigatorKey),
           ],
         ),
-        GoRoute(
-            path: '/${AppRoutes.dashbaordScreen}',
-            parentNavigatorKey: _shellNavigatorKey,
-            redirect: (context, state) {
-              final path = state.uri.toString();
 
-              if (kIsWeb && state.fullPath == '/dashboard') {
-                js.WebFunctions().openUrl('/dashboard');
-              }
-
-              return null;
-            },
-            pageBuilder: (_, __) =>
-                const NoTransitionPage(child: DashboardScreen()),
-            routes: [
-              AppRouteList()
-                  .calenderScreen(_shellNavigatorKey, AppRoutes.calenderScreen),
-              AppRouteList().profileScreen(
-                  _shellNavigatorKey, '${AppRoutes.profileScreen}/:index'),
-              AppRouteList()
-                  .packagesScreen(_shellNavigatorKey, AppRoutes.packagesScreen),
-              AppRouteList().leaderBoardScreen(_shellNavigatorKey),
-              AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
-              AppRouteList().checklistScreen(_shellNavigatorKey),
-            ]),
         AppRouteList().addScreen(_shellNavigatorKey),
+        AppRouteList().recomendationScreen(
+            _shellNavigatorKey, '/${AppRoutes.recomendedScreen}'),
+
         AppRouteList()
             .bookScreen(_shellNavigatorKey, '/${AppRoutes.bookScreenRoute}'),
         AppRouteList().getInTouchScreen(

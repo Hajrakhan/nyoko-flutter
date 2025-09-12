@@ -6,6 +6,7 @@ class AppRoutes {
 //bottom bar
   static const homeScreen = 'home';
   static const viewImageScreen = 'view-images';
+  static const recomendedScreen = 'recomended';
 
   static const mapScreen = 'map-view';
   static const getInTouchScreen = 'get-in-touch';

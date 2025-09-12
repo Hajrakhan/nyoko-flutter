@@ -4,14 +4,14 @@ import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/navigation/footer.dart';
 import 'package:nyoko/Utils/navigation/web-app-bar.dart';
-import 'package:nyoko/homescreen/widgets/search_photographer.dart';
-import 'package:nyoko/homescreen/controller/home_controller.dart';
-import 'package:nyoko/homescreen/widgets/user-lazy-loading.dart';
+import 'package:nyoko/not-used-screen/homescreen/widgets/search_photographer.dart';
+import 'package:nyoko/screens/map-screens/controller/map_controller.dart';
+import 'package:nyoko/not-used-screen/homescreen/widgets/user-lazy-loading.dart';
 
 class HomeScreenWeb extends StatelessWidget {
   HomeScreenWeb({super.key});
 
-  HomeController controller = Get.put(HomeController());
+  MapController controller = Get.put(MapController());
 
   @override
   Widget build(BuildContext context) {

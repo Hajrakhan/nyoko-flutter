@@ -13,16 +13,16 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
-import 'package:nyoko/bookings/booking-detail/screens/external-linkk-screen.dart';
-import 'package:nyoko/bookings/dispute/dispute-screen.dart';
+import 'package:nyoko/not-used-screen/bookings/booking-detail/screens/external-linkk-screen.dart';
+import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/common.dart';
-import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
+import 'package:nyoko/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
 import 'package:nyoko/models/my-shoots.dart';
 import 'package:nyoko/models/my-submissions.dart';
 import 'package:nyoko/models/portfolio-images.dart';
 import 'package:nyoko/screens/user-profile/settings-drawer.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/settings/profile/controller/user-profile-controller.dart';
+import 'package:nyoko/screens/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/screens/settings/profile/controller/user-profile-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 import 'package:nyoko/Utils/functions/web-functions.dart'

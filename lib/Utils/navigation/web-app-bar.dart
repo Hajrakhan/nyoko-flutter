@@ -8,16 +8,11 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
-import 'package:nyoko/Utils/functions/encryption.dart';
-import 'package:nyoko/Utils/reused-widgets/custom-dialogue.dart';
-import 'package:nyoko/Utils/text_consts/app_strings.dart';
-import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/settings/account_settings/account_setting_controller.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/settings/setting-controller.dart';
+import 'package:nyoko/screens/notifications/controller/chat_controller.dart';
+import 'package:nyoko/screens/settings/account_settings/account_setting_controller.dart';
+import 'package:nyoko/screens/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/screens/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
-
-import 'package:nyoko/becomeaph/widgets/message.dart';
 
 class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
   SettingController settingController = Get.find();
@@ -35,35 +30,25 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
         : Obx(() => Column(
               children: [
                 Padding(
-                  padding: EdgeInsets.only(
-                    bottom: 5,
-                    top: 5,
-                    left: AlignmentConstants.getHorizontalPaddingWeb(context),
-                    right: AlignmentConstants.getHorizontalPaddingWeb(context),
-                  ),
-                  child: AppBar(
-                    automaticallyImplyLeading: false,
-                    titleSpacing: 0.0,
-                    backgroundColor: Colors.black,
-                    title: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        InkWell(
+                    padding: EdgeInsets.only(
+                      bottom: 5,
+                      top: 5,
+                      left: AlignmentConstants.getHorizontalPaddingWeb(context),
+                      right:
+                          AlignmentConstants.getHorizontalPaddingWeb(context),
+                    ),
+                    child: AppBar(
+                      automaticallyImplyLeading: false,
+                      titleSpacing: 0.0,
+                      backgroundColor: Colors.black,
+                      title: Row(
+                        children: [
+                          // Left: Logo
+                          InkWell(
                             onTap: () {
                               settingController.isSelected.value = 0;
-                              if (Get.find<AuthController>().isLoggedIn.value ==
-                                  true) {
-                                if (AuthController().isVerifiedPhotographer) {
-                                  GoRouter.of(context)
-                                      .go('/${AppRoutes.dashbaordScreen}');
-                                } else {
-                                  GoRouter.of(context)
-                                      .go('/${AppRoutes.homeScreen}');
-                                }
-                              } else {
-                                GoRouter.of(context)
-                                    .go('/${AppRoutes.homeScreen}');
-                              }
+                              GoRouter.of(context)
+                                  .go('/${AppRoutes.homeScreen}');
                             },
                             child: SizedBox(
                               height: 90,
@@ -72,109 +57,58 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                 AppIcons.appLogo,
                                 fit: BoxFit.contain,
                               ),
-                            )),
-                        const SizedBox(
-                          width: 20,
+                            ),
+                          ),
+                          const SizedBox(width: 20),
+
+                          // Center: Navigation (expanded so it stays in middle)
+                          Expanded(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                actionButton('Map View', () {
+                                  GoRouter.of(context)
+                                      .go('/${AppRoutes.mapScreen}');
+                                }, 1, iconPath: AppIcons.mapUploadsIcon),
+                                actionButton('Business', () {
+                                  GoRouter.of(context)
+                                      .go('/${AppRoutes.getInTouchScreen}');
+                                }, 1, iconPath: AppIcons.businesssvg),
+                                actionButton('Photograph', () {
+                                  GoRouter.of(context)
+                                      .go('/${AppRoutes.addPhotoScreen}');
+                                }, 1, iconPath: AppIcons.plusIconsvg),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      // Right: Notification + Profile
+                      actions: [
+                        actionButton(
+                          null,
+                          () {
+                            GoRouter.of(context)
+                                .go('/${AppRoutes.notificationScreen}');
+                          },
+                          2,
+                          anyNew: false,
+                          iconPath: AppIcons.notificationsIcon,
+                          iconSize: 30,
                         ),
-                        if (Get.find<AuthController>().isLoggedIn.value)
-                          getButton(context),
-                        if (!AuthController().isVerifiedPhotographer)
-                          Row(
-                            children: [
-                              const SizedBox(
-                                width: 30,
-                              ),
-                              actionButton('Map View', () {
-                                GoRouter.of(context)
-                                    .go('/${AppRoutes.mapScreen}');
-                              }, 1, iconPath: AppIcons.mapUploadsIcon),
-                              actionButton('Bookings', () {
-                                GoRouter.of(context)
-                                    .go('/${AppRoutes.photoshootsScreen}');
-                              }, 1, iconPath: AppIcons.photoshootIcon),
-                              actionButton('Business', () {
-                                GoRouter.of(context)
-                                    .go('/${AppRoutes.getInTouchScreen}');
-                              }, 1, iconPath: AppIcons.businesssvg),
-                              actionButton('Photograph', () {
-                                GoRouter.of(context)
-                                    .go('/${AppRoutes.addPhotoScreen}');
-                              }, 1, iconPath: AppIcons.plusIconsvg),
-                            ],
-                          )
+                        profileButton(
+                          context,
+                          SvgPicture.asset(
+                            AppIcons.profileIconsvg,
+                            width: 24,
+                            height: 24,
+                            fit: BoxFit.contain,
+                            color: ColorConsts.kBodyTextColor,
+                          ),
+                        ),
                       ],
-                    ),
-                    actions: !AuthController().isVerifiedPhotographer
-                        ? [
-                            actionButton(null, () {
-                              GoRouter.of(context)
-                                  .go('/${AppRoutes.notificationScreen}');
-                            }, 2,
-                                anyNew: Get.find<ChatControllerGetx>()
-                                                .newNotificationCount >
-                                            0 ||
-                                        Get.find<ChatControllerGetx>()
-                                                .haveNewNotificationsOnOtherSide >
-                                            0
-                                    ? true
-                                    : false,
-                                iconPath: AppIcons.notificationsIcon,
-                                iconSize: 30),
-                            profileButton(
-                              context,
-                              Container(
-                                child: SvgPicture.asset(
-                                  AppIcons.profileIconsvg,
-                                  width: 24,
-                                  height: 24,
-                                  fit: BoxFit.contain,
-                                  color: ColorConsts.kBodyTextColor,
-                                  colorBlendMode: BlendMode.srcATop,
-                                ),
-                              ),
-                            )
-                          ]
-                        : [
-                            actionButton('Bookings', () {
-                              GoRouter.of(context)
-                                  .go('/${AppRoutes.photoshootsScreen}');
-                            }, 1, iconPath: AppIcons.photoshootIcon),
-                            actionButton('Notifications', () {
-                              GoRouter.of(context)
-                                  .go('/${AppRoutes.notificationScreen}');
-                            }, 2,
-                                iconPath: AppIcons.notificationsIcon,
-                                iconSize: 24),
-                            Get.find<AuthController>().isLoggedIn.value == true
-                                ? profileButton(
-                                    context,
-                                    Row(
-                                      children: [
-                                        SvgPicture.asset(
-                                          AppIcons.profileIconsvg!,
-                                          width: 22,
-                                          height: 22,
-                                          fit: BoxFit.cover,
-                                        ),
-                                        SizedBox(width: 10),
-                                        Container(
-                                          child: Text("Profile",
-                                              style: settingController
-                                                          .isSelected.value ==
-                                                      3
-                                                  ? WebStyles.h6Bold(
-                                                      color: ColorConsts
-                                                          .kHeadingsAndLogosColor)
-                                                  : WebStyles.h6(
-                                                      color: ColorConsts
-                                                          .kBodyTextColor)),
-                                        ),
-                                      ],
-                                    ))
-                                : loginSignup(context)
-                          ],
-                  ),
-                ),
+                    )),
                 const Divider(
                   color: ColorConsts.kCardsColor,
                   thickness: 1,
@@ -202,43 +136,14 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
           ),
           itemBuilder: (BuildContext context) {
             return [
-              if (ProfileController().ableToRequest == false)
-                popupMenuItem(
-                    text: 'Switch Account',
-                    iconPath: AppIcons.switchAccount,
-                    onPressed: () {
-                      settingController.switchProfile(context, true);
-                    }),
-              if (ProfileController().ableToRequest == true)
-                popupMenuItem(
-                    text: 'Become a Photographer',
-                    iconPath: AppIcons.switchAccount,
-                    onPressed: () async {
-                      await settingController.isProfileSubmittedForApproval();
-
-                      if (settingController.isAbleToRequest.value ==
-                          "not approved") {
-                        return showDialog(
-                            context: context,
-                            builder: (context) {
-                              return CustomDialog(
-                                  width:
-                                      MediaQuery.of(context).size.width * 0.4,
-                                  widget: Padding(
-                                      padding: const EdgeInsets.only(top: 40.0),
-                                      child: MessageBecomePhotographer()
-                                          .profileInReview(
-                                        context,
-                                        true,
-                                      )));
-                            });
-                      } else {
-                        GoRouter.of(context).go(
-                            '/${AppRoutes.settinScreen}/${AppRoutes.onBoardAsPhotographerScreen}');
-                      }
-                    }),
-              if (Get.find<AuthController>().isLoggedIn.value)
-                const PopupMenuDivider(),
+              popupMenuItem(
+                  text: 'Profile',
+                  iconPath: AppIcons.profileIconsvg,
+                  onPressed: () {
+                    Get.delete<AccountController>();
+                    GoRouter.of(context).go('/${AppRoutes.userProfileRoute}');
+                  }),
+              const PopupMenuDivider(),
               popupMenuItem(
                   text: 'Account',
                   iconPath: AppIcons.settingsIcon,
@@ -247,19 +152,12 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                     GoRouter.of(context).go('/${AppRoutes.accountScreen}');
                   }),
               const PopupMenuDivider(),
-              AuthController().isVerifiedPhotographer
-                  ? popupMenuItem(
-                      text: 'Packages',
-                      iconPath: AppIcons.packagesIcon,
-                      onPressed: () {
-                        GoRouter.of(context).go('/${AppRoutes.packagesScreen}');
-                      })
-                  : popupMenuItem(
-                      text: "Saved",
-                      icon: Icons.favorite_border_outlined,
-                      onPressed: () {
-                        GoRouter.of(context).go('/${AppRoutes.likedPhotos}');
-                      }),
+              popupMenuItem(
+                  text: "Saved",
+                  icon: Icons.favorite_border_outlined,
+                  onPressed: () {
+                    GoRouter.of(context).go('/${AppRoutes.likedPhotos}');
+                  }),
               const PopupMenuDivider(),
               popupMenuItem(
                   text: 'Feedback',
@@ -306,96 +204,6 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
               alignment: Alignment.center,
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
               child: w),
-        ),
-      ),
-    );
-  }
-
-  Widget getButton(context) {
-    return AuthController().isVerifiedPhotographer
-        ? toggleButton()
-        : ElevatedButton(
-            onPressed: () async {
-              GoRouter.of(context).go('/${AppRoutes.bookScreenRoute}');
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color.fromARGB(255, 53, 50, 50),
-              padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 20),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(AlignmentConstants
-                    .borderRadius), // Adjust the radius value for roundness
-              ),
-            ),
-            child: FittedBox(
-              // Adjust text size to fit the button
-              fit: BoxFit.scaleDown,
-              child: Text(
-                'Book a Photographer',
-                style: WebStyles.h10(
-                    color: ColorConsts.kHeadingsAndLogosColor,
-                    letterSpacing: 0.9),
-              ),
-            ),
-          );
-  }
-
-  toggleButton() {
-    return PopupMenuButton<int>(
-      offset: const Offset(0, 45),
-      padding: EdgeInsets.zero,
-      color: ColorConsts.kCardsColor,
-      constraints: const BoxConstraints.expand(width: 190, height: 45),
-      itemBuilder: (BuildContext context) {
-        return [
-          PopupMenuItem<int>(
-              onTap: () {
-                settingController.isSelected.value = 4;
-                settingController.switchProfile(context, true);
-              },
-              height: 0,
-              padding: EdgeInsets.zero,
-              value: 1,
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 5),
-                alignment: Alignment.center,
-                child: Text(
-                  !AuthController().isVerifiedPhotographer
-                      ? "Photographer Mode"
-                      : "Client Mode",
-                  style: WebStyles.h10(
-                      color: ColorConsts.kHeadingsAndLogosColor,
-                      letterSpacing: 0.9),
-                ),
-              ))
-        ];
-      },
-      child: Container(
-        width: 190,
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        decoration: BoxDecoration(
-          color: ColorConsts.kCardsColor,
-          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              AuthController().isVerifiedPhotographer
-                  ? "Photographer Mode"
-                  : "Client Mode",
-              style: WebStyles.h10(
-                  color: ColorConsts.kHeadingsAndLogosColor,
-                  letterSpacing: 0.9),
-            ),
-            const SizedBox(
-              width: 5,
-            ),
-            const Icon(
-              Icons.keyboard_arrow_down,
-              size: 15,
-            )
-          ],
         ),
       ),
     );
@@ -523,21 +331,6 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
           style: WebStyles.h6(color: ColorConsts.kBodyTextColor)),
     );
   }
-
-  Widget switchAccount(context, text) => ElevatedButton(
-        onPressed: () {
-          GoRouter.of(context).go('/${AppRoutes.onBoardAsPhotographerScreen}');
-        },
-        style: ElevatedButton.styleFrom(
-          backgroundColor: const Color.fromARGB(255, 53, 50, 50),
-          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20),
-        ),
-        child: Text(
-          text,
-          style: WebStyles.h10(
-              color: ColorConsts.kHeadingsAndLogosColor, letterSpacing: 0.9),
-        ),
-      );
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight + 10);

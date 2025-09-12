@@ -12,7 +12,7 @@ import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/auth/screens/reset_password_screen.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/backend/user.dart';
-import 'package:nyoko/bookings/dispute/dispute-screen.dart';
+import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
 
 class ResetPasswordController extends GetxController {
   Rx<TextEditingController> emailController = TextEditingController().obs;

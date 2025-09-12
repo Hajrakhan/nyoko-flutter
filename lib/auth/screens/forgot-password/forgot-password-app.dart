@@ -8,7 +8,7 @@ import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
 import 'package:nyoko/auth/controller/reset_password_controller.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
-import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
+import 'package:nyoko/screens/settings/profile/widgets/inpurfeild.dart';
 
 class ForgotPasswordApp extends StatelessWidget {
   ForgotPasswordApp({super.key});

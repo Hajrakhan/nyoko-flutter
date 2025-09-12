@@ -1,0 +1,98 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:nyoko/backend/search.dart';
+import 'package:nyoko/not-used-screen/bookings/view-bookings/models/bookings.dart';
+import 'package:nyoko/not-used-screen/homescreen/models/map-location-category.dart';
+import 'package:nyoko/models/bookmark.dart';
+import 'package:nyoko/not-used-screen/homescreen/models/mapLocation.dart';
+
+class MapController extends GetxController {
+  RxBool showMap = true.obs;
+  Rx<TextEditingController> searchController = TextEditingController().obs;
+
+  Rx<BookingCatagory?> selectedCategory = Rx<BookingCatagory?>(null);
+  // Map Locations State
+  RxList<ExploreLocation> mapLocations = <ExploreLocation>[].obs;
+  Rx<RecommendedLocation> recomendedLocations = RecommendedLocation().obs;
+  Rx<RecommendedLocation> likedLocations = RecommendedLocation().obs;
+
+  RxList<MapLocationCategory> mapLocationCategories =
+      <MapLocationCategory>[].obs;
+
+  RxList<ExploreLocation> mapSearchLocations = <ExploreLocation>[].obs;
+
+  RxBool mapLocationsLoading = false.obs;
+  RxBool mapSearchLocationsLoading = false.obs;
+
+  fetchLocationAndCategories() async {
+    getFilteredCatagories();
+    fetchMapLocations("", categoryId: "");
+  }
+
+  getFilteredCatagories() async {
+    final locationCategories = await SearchData().getAllLocationCategories();
+    mapLocationCategories.assignAll(locationCategories);
+  }
+
+  Future<void> fetchMapLocations(String search,
+      {required String categoryId}) async {
+    mapLocationsLoading.value = true;
+    try {
+      final locations =
+          await SearchData().getAllLocations(search, categoryId: categoryId);
+      mapLocations.assignAll(locations);
+
+      // await control\lerMap.setMapStyle(_darkMapStyle);
+    } catch (e) {
+      mapLocations.clear();
+    } finally {
+      mapLocationsLoading.value = false;
+    }
+  }
+
+  Future<void> fetchRecomededMapLocations() async {
+    mapLocationsLoading.value = true;
+    try {
+      final locations = await SearchData().getRecomendedLocations();
+      recomendedLocations.value = locations ?? RecommendedLocation();
+      // await control\lerMap.setMapStyle(_darkMapStyle);
+    } catch (e) {
+      mapLocations.clear();
+    } finally {
+      mapLocationsLoading.value = false;
+    }
+  }
+
+  Future<void> fetchLikedMapLocations() async {
+    mapLocationsLoading.value = true;
+    try {
+      final locations = await SearchData().getLikedLocations();
+      likedLocations.value = locations ?? RecommendedLocation();
+      // await control\lerMap.setMapStyle(_darkMapStyle);
+    } catch (e) {
+      mapLocations.clear();
+    } finally {
+      mapLocationsLoading.value = false;
+    }
+  }
+
+  Future<void> searchLocation(String search) async {
+    mapSearchLocationsLoading.value = true;
+    try {
+      final locations =
+          await SearchData().getAllLocations(search, categoryId: "");
+      mapSearchLocations.assignAll(locations);
+      // await control\lerMap.setMapStyle(_darkMapStyle);
+    } catch (e) {
+      mapSearchLocations.clear();
+    } finally {
+      mapSearchLocationsLoading.value = false;
+    }
+  }
+
+  @override
+  void onInit() {
+    fetchLocationAndCategories();
+    super.onInit();
+  }
+}

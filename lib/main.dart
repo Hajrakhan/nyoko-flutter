@@ -13,8 +13,8 @@ import 'package:nyoko/Common/restart.dart';
 
 import 'package:nyoko/app.dart';
 import 'package:nyoko/backend/notifications.dart';
-import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/notifications/controller/notification_controller.dart';
+import 'package:nyoko/screens/notifications/controller/chat_controller.dart';
+import 'package:nyoko/screens/notifications/controller/notification_controller.dart';
 import 'package:url_strategy/url_strategy.dart';
 
 import 'package:nyoko/Utils/functions/web-functions.dart'

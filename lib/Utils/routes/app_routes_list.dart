@@ -7,43 +7,44 @@ import 'package:nyoko/auth/screens/forgot-password/forget_password_screen.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
 import 'package:nyoko/auth/screens/otp_verification_screen.dart';
 import 'package:nyoko/auth/screens/reset_password_screen.dart';
-import 'package:nyoko/becomeaph/onboarding.dart';
-import 'package:nyoko/becomeaph/screens/becomePhotographer.dart';
-import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
-import 'package:nyoko/bookings/booking-detail/screens/drive-file=screen.dart';
-import 'package:nyoko/bookings/booking-detail/screens/photosScreen.dart';
-import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
-import 'package:nyoko/dashboard/screens/calender/calander.dart';
-import 'package:nyoko/dashboard/screens/checklist/checklist.dart';
-import 'package:nyoko/dashboard/screens/rank/leaderboard.dart';
-import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
-import 'package:nyoko/packages/screens/book-now.dart';
-import 'package:nyoko/packages/screens/book.dart';
-import 'package:nyoko/packages/screens/create-package.dart';
-import 'package:nyoko/packages/screens/package-detail/view-package.dart';
-import 'package:nyoko/packages/screens/packages-screen.dart';
-import 'package:nyoko/packages/screens/portfolio-view-screen.dart';
-import 'package:nyoko/quote/quote.dart';
+import 'package:nyoko/not-used-screen/becomeaph/onboarding.dart';
+import 'package:nyoko/not-used-screen/becomeaph/screens/becomePhotographer.dart';
+import 'package:nyoko/not-used-screen/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:nyoko/not-used-screen/bookings/booking-detail/screens/drive-file=screen.dart';
+import 'package:nyoko/not-used-screen/bookings/booking-detail/screens/photosScreen.dart';
+import 'package:nyoko/not-used-screen/bookings/view-bookings/screens/booking-history.dart';
+import 'package:nyoko/not-used-screen/dashboard/screens/calender/calander.dart';
+import 'package:nyoko/not-used-screen/dashboard/screens/checklist/checklist.dart';
+import 'package:nyoko/not-used-screen/dashboard/screens/rank/leaderboard.dart';
+import 'package:nyoko/not-used-screen/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
+import 'package:nyoko/not-used-screen/packages/screens/book-now.dart';
+import 'package:nyoko/not-used-screen/packages/screens/book.dart';
+import 'package:nyoko/not-used-screen/packages/screens/create-package.dart';
+import 'package:nyoko/not-used-screen/packages/screens/package-detail/view-package.dart';
+import 'package:nyoko/not-used-screen/packages/screens/packages-screen.dart';
+import 'package:nyoko/not-used-screen/packages/screens/portfolio-view-screen.dart';
+import 'package:nyoko/not-used-screen/quote/quote.dart';
 import 'package:nyoko/screens/add/add-screen.dart';
 import 'package:nyoko/screens/add/screens/contact-us.dart';
 import 'package:nyoko/screens/add/screens/post-now.dart';
+import 'package:nyoko/screens/recomedation-screen/recomendation-scree.dart';
 import 'package:nyoko/screens/user-profile/user-profile.dart';
-import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';
-import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
-import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
-import 'package:nyoko/settings/account_settings/screens/revenue.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/settings/profile/screens/profile-screen.dart';
+import 'package:nyoko/screens/settings/account_settings/screens/change_email_screen.dart';
+import 'package:nyoko/screens/settings/account_settings/screens/change_password_screen.dart';
+import 'package:nyoko/screens/settings/account_settings/screens/delete_account.dart';
+import 'package:nyoko/screens/settings/account_settings/screens/revenue.dart';
+import 'package:nyoko/screens/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/screens/settings/profile/screens/profile-screen.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
-import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
-import 'package:nyoko/settings/profile/tabs/liked-photos.dart';
-import 'package:nyoko/settings/screens/account/account-screen.dart';
-import 'package:nyoko/settings/screens/feedback.dart';
-import 'package:nyoko/settings/screens/invite.dart';
-import 'package:nyoko/settings/screens/privacypolicy.dart';
-import 'package:nyoko/settings/screens/settings-screen.dart';
-import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
-import 'package:nyoko/location/screen/location.dart';
+import 'package:nyoko/not-used-screen/bookings/booking-detail/screens/booking-detail-screen.dart';
+import 'package:nyoko/screens/settings/profile/tabs/liked-photos.dart';
+import 'package:nyoko/screens/settings/screens/account/account-screen.dart';
+import 'package:nyoko/screens/settings/screens/feedback.dart';
+import 'package:nyoko/screens/settings/screens/invite.dart';
+import 'package:nyoko/screens/settings/screens/privacypolicy.dart';
+import 'package:nyoko/screens/settings/screens/settings-screen.dart';
+import 'package:nyoko/screens/settings/screens/terms-and-conditions-screen.dart';
+import 'package:nyoko/screens/location/screen/location.dart';
 
 import '../../auth/screens/signup_screen.dart';
 
@@ -65,6 +66,8 @@ class AppRouteList {
             return NoTransitionPage(child: UserProfileScreen());
           },
           routes: [
+            AppRouteList().getInTouchScreen(
+                _shellNavigatorKey, '${AppRoutes.getInTouchScreen}'),
             AppRouteList().viewImagesScreen(
                 _shellNavigatorKey, '${AppRoutes.viewImageScreen}/:id'),
             AppRouteList()
@@ -333,7 +336,22 @@ class AppRouteList {
           );
         },
       );
+  recomendationScreen(_shellNavigatorKey, String path) => GoRoute(
+        path: path,
+        parentNavigatorKey: _shellNavigatorKey,
+        redirect: (context, state) {
+          final path = state.uri.toString();
 
+          if (kIsWeb && state.fullPath == '/map-view') {
+            js.WebFunctions().openUrl('/map-view');
+          }
+
+          return null;
+        },
+        builder: (_, __) {
+          return RecomedationScreen();
+        },
+      );
   addScreen(_shellNavigatorKey) => GoRoute(
           parentNavigatorKey: _shellNavigatorKey,
           path: '/${AppRoutes.addScreenRoute}',
