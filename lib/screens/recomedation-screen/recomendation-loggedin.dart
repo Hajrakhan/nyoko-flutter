@@ -21,7 +21,6 @@ class _RecomedationLoggedInState extends State<RecomedationLoggedIn> {
   @override
   void initState() {
     // TODO: implement initState
-    homeController.mapLocations.clear();
     homeController.fetchRecomededMapLocations();
     homeController.fetchLikedMapLocations();
     super.initState();
@@ -113,7 +112,7 @@ class _RecomedationLoggedInState extends State<RecomedationLoggedIn> {
   }
 
   Widget _buildRecommendedLocations() {
-    return Obx(() => homeController.mapLocationsLoading.value
+    return Obx(() => homeController.mapRecomendedLoading.value
         ? Center(
             child: CircularProgressIndicator(
             color: ColorConsts.blueColor,
@@ -139,7 +138,7 @@ class _RecomedationLoggedInState extends State<RecomedationLoggedIn> {
   }
 
   Widget _buildSavedLocations() {
-    return Obx(() => homeController.mapLocationsLoading.value
+    return Obx(() => homeController.mapSavedLoading.value
         ? Center(
             child: CircularProgressIndicator(
             color: ColorConsts.blueColor,
@@ -152,10 +151,8 @@ class _RecomedationLoggedInState extends State<RecomedationLoggedIn> {
                 style: AppStyles.bodyLargeBold(color: Colors.white),
               ),
               const SizedBox(height: 16),
-              if (homeController.likedLocations.value.locations != null &&
-                  homeController
-                      .likedLocations.value.locations!.isNotEmpty) ...[
-                ...homeController.likedLocations.value.locations!.map(
+              if (homeController.likedLocations.isNotEmpty) ...[
+                ...homeController.likedLocations.map(
                   (location) => LocationCard(
                     location: location,
                     onTap: () async {

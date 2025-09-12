@@ -182,14 +182,14 @@ class SearchData {
     }
   }
 
-  Future<RecommendedLocation?> getLikedLocations({int? limit}) async {
+  Future<List<ExploreLocation>?> getLikedLocations({int? limit}) async {
     try {
       String url = '/files/map-locations/like';
       final response = await ApiWrapper.get(url, isauthenticated: true);
 
       if (response.statusCode == 200) {
-        final data = json.decode(utf8.decode(response.bodyBytes));
-        return RecommendedLocation.fromJson(data);
+        final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));
+        return data.map((e) => ExploreLocation.fromJson(e)).toList();
       } else {
         debugPrint('Failed to fetch all locations: ${response.statusCode}');
         return null;
@@ -203,10 +203,8 @@ class SearchData {
   /// Like a location by map_location_id
   Future<bool> likeLocation(String mapLocationId) async {
     try {
-      final response = await ApiWrapper.post(
-        '/files/map-locations/like',
-        body: {'map_location_id': mapLocationId},
-      );
+      final response = await ApiWrapper.post('/files/map-locations/like',
+          body: {'map_location_id': mapLocationId}, isauthenticated: true);
       if (response.statusCode == 200 || response.statusCode == 201) {
         return true;
       } else {

@@ -14,7 +14,7 @@ class MapController extends GetxController {
   // Map Locations State
   RxList<ExploreLocation> mapLocations = <ExploreLocation>[].obs;
   Rx<RecommendedLocation> recomendedLocations = RecommendedLocation().obs;
-  Rx<RecommendedLocation> likedLocations = RecommendedLocation().obs;
+  RxList<ExploreLocation> likedLocations = <ExploreLocation>[].obs;
 
   RxList<MapLocationCategory> mapLocationCategories =
       <MapLocationCategory>[].obs;
@@ -22,6 +22,9 @@ class MapController extends GetxController {
   RxList<ExploreLocation> mapSearchLocations = <ExploreLocation>[].obs;
 
   RxBool mapLocationsLoading = false.obs;
+  RxBool mapSavedLoading = false.obs;
+  RxBool mapRecomendedLoading = false.obs;
+
   RxBool mapSearchLocationsLoading = false.obs;
 
   fetchLocationAndCategories() async {
@@ -51,7 +54,7 @@ class MapController extends GetxController {
   }
 
   Future<void> fetchRecomededMapLocations() async {
-    mapLocationsLoading.value = true;
+    mapRecomendedLoading.value = true;
     try {
       final locations = await SearchData().getRecomendedLocations();
       recomendedLocations.value = locations ?? RecommendedLocation();
@@ -59,20 +62,20 @@ class MapController extends GetxController {
     } catch (e) {
       mapLocations.clear();
     } finally {
-      mapLocationsLoading.value = false;
+      mapRecomendedLoading.value = false;
     }
   }
 
   Future<void> fetchLikedMapLocations() async {
-    mapLocationsLoading.value = true;
+    mapSavedLoading.value = true;
     try {
       final locations = await SearchData().getLikedLocations();
-      likedLocations.value = locations ?? RecommendedLocation();
+      likedLocations.value = locations ?? [];
       // await control\lerMap.setMapStyle(_darkMapStyle);
     } catch (e) {
       mapLocations.clear();
     } finally {
-      mapLocationsLoading.value = false;
+      mapSavedLoading.value = false;
     }
   }
 
