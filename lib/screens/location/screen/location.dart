@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/backend/search.dart';
+import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
 import '../controller/location_controller.dart';
 import '../../../Utils/consts/color_consts.dart';
@@ -23,12 +25,14 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
   RxString fetchError = ''.obs;
   int _currentImageIndex = 0;
   final PageController _pageController = PageController();
+  RxBool isLiked = false.obs;
 
   @override
   void initState() {
     super.initState();
     controller = Get.put(LocationController());
     lastSlug = widget.slug;
+    isLiked.value = controller.location.value!.liked;
     _fetchLocation();
   }
 
@@ -361,85 +365,131 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
             ),
             // Sticky floating back button
             Positioned(
-              top: 36,
-              left: 16,
-              child: SafeArea(
-                child: Material(
-                  color: Colors.transparent,
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(24),
-                    onTap: () => Navigator.of(context).maybePop(),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.5),
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.15),
-                            blurRadius: 8,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
+                top: 36,
+                left: 16,
+                child: SafeArea(
+                  child: Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(24),
+                      onTap: () => GoRouter.of(context).pop(),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.black.withOpacity(0.5),
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.15),
+                              blurRadius: 8,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                        padding: const EdgeInsets.all(8),
+                        child: const Icon(Icons.arrow_back,
+                            color: Colors.white, size: 24),
                       ),
-                      padding: const EdgeInsets.all(8),
-                      child: const Icon(Icons.arrow_back,
-                          color: Colors.white, size: 24),
+                    ),
+                  ),
+                )),
+            if (isLiked.value == true)
+              Positioned(
+                top: 36,
+                right: 16,
+                child: SafeArea(
+                    child: GestureDetector(
+                  onTap: () async {
+                    final backendResult = await _likeOrUnlikeLocation(
+                        location.liked, location.id);
+                    if (!backendResult) {
+                      showSnackBar('Failed to save location', false, context);
+                    } else {
+                      isLiked.value = false;
+                      showSnackBar('Location un Saved', true, context);
+                    }
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withOpacity(0.5),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.favorite,
+                      color: Colors.red,
+                      size: 20,
+                    ),
+                  ),
+                )),
+              ),
+
+            if (isLiked.value == false)
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: Container(
+                  decoration: const BoxDecoration(
+                    // color: ColorConsts.kBackgroundColor.withValues(alpha: 0.98),
+                    boxShadow: [
+                      BoxShadow(
+                        // color: ColorConsts.kBodyTextColor.withValues(alpha: 0.10),
+                        blurRadius: 16,
+                        offset: const Offset(0, -4),
+                      ),
+                    ],
+                  ),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+                  child: SizedBox(
+                    width: double.infinity,
+                    height: 54,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: ColorConsts.kBodyTextColor,
+                        elevation: 4,
+                        // shadowColor:
+                        // ColorConsts.kBodyTextColor.withValues(alpha: 0.15),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
+                      onPressed: () async {
+                        final backendResult = await _likeOrUnlikeLocation(
+                            isLiked.value, location.id);
+                        if (!backendResult) {
+                          showSnackBar(
+                              'Failed to save location', false, context);
+                        } else {
+                          isLiked.value = true;
+                          showSnackBar('Location Saved', true, context);
+                        }
+                      },
+                      child: const Text(
+                        'Save location',
+                        style: TextStyle(
+                          color: ColorConsts.kBackgroundColor,
+                          fontSize: 19,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 0.2,
+                        ),
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-            // Positioned(
-            //   left: 0,
-            //   right: 0,
-            //   bottom: 0,
-            //   child: Container(
-            //     decoration: BoxDecoration(
-            //       // color: ColorConsts.kBackgroundColor.withValues(alpha: 0.98),
-            //       boxShadow: [
-            //         BoxShadow(
-            //           // color: ColorConsts.kBodyTextColor.withValues(alpha: 0.10),
-            //           blurRadius: 16,
-            //           offset: const Offset(0, -4),
-            //         ),
-            //       ],
-            //     ),
-            //     padding:
-            //         const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
-            //     child: SizedBox(
-            //       width: double.infinity,
-            //       height: 54,
-            //       child: ElevatedButton(
-            //         style: ElevatedButton.styleFrom(
-            //           backgroundColor: ColorConsts.kBodyTextColor,
-            //           elevation: 4,
-            //           // shadowColor:
-            //           // ColorConsts.kBodyTextColor.withValues(alpha: 0.15),
-            //           shape: RoundedRectangleBorder(
-            //             borderRadius: BorderRadius.circular(14),
-            //           ),
-            //         ),
-            //         onPressed: () {
-            //           GoRouter.of(context).go('/${AppRoutes.addScreenRoute}/',
-            //               extra: {"locationId": int.parse(location.id)});
-            //         },
-            //         child: const Text(
-            //           'Capture Memories Here',
-            //           style: TextStyle(
-            //             color: ColorConsts.kBackgroundColor,
-            //             fontSize: 19,
-            //             fontWeight: FontWeight.bold,
-            //             letterSpacing: 0.2,
-            //           ),
-            //         ),
-            //       ),
-            //     ),
-            //   ),
-            // ),
           ],
         );
       }),
     );
+  }
+
+  Future<bool> _likeOrUnlikeLocation(bool like, String id) async {
+    try {
+      return await SearchData().likeLocation(id);
+    } catch (_) {
+      return false;
+    }
   }
 }
 

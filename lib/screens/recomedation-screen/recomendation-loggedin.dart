@@ -113,10 +113,13 @@ class _RecomedationLoggedInState extends State<RecomedationLoggedIn> {
 
   Widget _buildRecommendedLocations() {
     return Obx(() => homeController.mapRecomendedLoading.value
-        ? Center(
-            child: CircularProgressIndicator(
-            color: ColorConsts.blueColor,
-          ))
+        ? Container(
+            height: MediaQuery.of(context).size.height * 0.6,
+            child: Center(
+                child: CircularProgressIndicator(
+              color: ColorConsts.blueColor,
+            )),
+          )
         : Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -139,10 +142,7 @@ class _RecomedationLoggedInState extends State<RecomedationLoggedIn> {
 
   Widget _buildSavedLocations() {
     return Obx(() => homeController.mapSavedLoading.value
-        ? Center(
-            child: CircularProgressIndicator(
-            color: ColorConsts.blueColor,
-          ))
+        ? SizedBox()
         : Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

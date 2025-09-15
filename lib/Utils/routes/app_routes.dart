@@ -83,13 +83,15 @@ GoRouter appRoutes = GoRouter(
           ],
           // routes: [AppRouteList().locationDetailScreen(_shellNavigatorKey)],
         ),
+        AppRouteList().userProfileScreen(
+            _shellNavigatorKey, '/${AppRoutes.userProfileRoute}'),
         GoRoute(
           path: '/${AppRoutes.mapScreen}',
           parentNavigatorKey: _shellNavigatorKey,
           redirect: (context, state) {
             final path = state.uri.toString();
 
-            if (kIsWeb && state.fullPath == '/map-view') {
+            if (kIsWeb && state.fullPath == '/map-s') {
               js.WebFunctions().openUrl('/map-view');
             }
 

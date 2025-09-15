@@ -41,7 +41,7 @@ class ExploreLocation {
   final double longitude;
   final bool isFeatured;
   final List<PortfolioImage> images;
-  final bool liked;
+  bool liked;
 
   ExploreLocation({
     required this.id,
