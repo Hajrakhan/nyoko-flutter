@@ -13,6 +13,7 @@ import 'package:nyoko/not-used-screen/bookings/create-booking/widgets/select-loc
 import 'package:nyoko/not-used-screen/bookings/create-booking/widgets/timerangepick.dart';
 import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/not-used-screen/homescreen/controller/old_home_controller.dart';
+import 'package:nyoko/screens/add/add-controller.dart';
 import 'package:nyoko/screens/map-screens/controller/map_controller.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/not-used-screen/homescreen/widgets/package_slider_web.dart';
@@ -34,7 +35,7 @@ class BooknowScreenMobile extends StatefulWidget {
 }
 
 class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
-  final OldHomeController controller = Get.put(OldHomeController());
+  final AddController controller = Get.put(AddController());
   PageController pageController = PageController();
 
   final AuthController authController = Get.find<AuthController>();
@@ -46,8 +47,7 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
   int? selectedCategoryIndex;
   DateTime? _selectedDate;
   Duration? _selectedDuration;
-  String _email = '';
-  String _phone = '';
+  int? selectedPackageId;
   int _resendSeconds = 60;
   bool _isResending = false;
   bool _isLoading = false;
@@ -59,6 +59,7 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
   String _errorMessage = '';
   String _errorType = 'error';
   String _usageType = 'Personal';
+
   final TextEditingController _additionalDescriptionController =
       TextEditingController();
 
@@ -67,50 +68,80 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
   final _codeController = TextEditingController();
   String? phoneError;
   String? emailError;
+  String? categoryError;
 
   List<StepModel> stepsList = [
     StepModel(
       number: 0,
-      title: "Email",
-      description: "Enter your email address",
-      h1: "What's your email address?",
-      b1: "We'll use this to send you updates about your request",
-      footer:
-          "We respect your privacy. Your email will only be used for service updates.",
+      type: "category",
+      title: "What type of service you need?",
+      description: "Select the type of photography service",
     ),
     StepModel(
       number: 1,
-      title: "Phone ",
-      description: "Enter your contact number",
-      h1: "What's your mobile number?",
-      b1: "We'll use this to contact you about your photography session",
-      footer:
-          "We respect your privacy. Your number will only be used for service updates.",
+      type: "date",
+      title: "When do you need the service?",
+      description: "Pick a date and time for your photography session.",
     ),
     StepModel(
       number: 2,
-      title: "Date & Time",
-      description: "Select date and time",
-      h1: "When do you need the service?",
-      b1: "Pick a date and time for your photography session.",
-      footer: "",
+      type: "location",
+      title: "Where do you need the service?",
+      description: "Provide the location for your session.",
+      h1: "Where do you need the service?",
     ),
     StepModel(
       number: 3,
-      title: "Location",
-      description: "Enter location",
-      h1: "Where do you need the service?",
-      b1: "Provide the location for your session.",
-      footer: "",
+      type: "package",
+      title: "Choose photography package",
+      description:
+          "Book now and save on our premium travel photography packages. Don't miss this opportunity to preserve your travel story with stunning photos and cinematic video.",
     ),
     StepModel(
       number: 4,
-      title: "Package Type",
-      description: "Choose photography package",
-      h1: "Choose Your Package",
-      b1: "Book now and save on our premium travel photography packages. Don't miss this opportunity to preserve your travel story with stunning photos and cinematic video.",
-      footer: "",
+      type: "contact",
+      title: "How can we contact you?",
+      description:
+          "Please provide your mobile number and email so we can reach you regarding your photography session.",
+      h1: "",
+      b1: "",
+      footer:
+          "We respect your privacy. Your contact details will only be used for service updates and communication.",
     ),
+
+    // StepModel(
+    //   number: 1,
+    //   title: "Phone ",
+    //   description: "Enter your contact number",
+    //   h1: "What's your mobile number?",
+    //   b1: "We'll use this to contact you about your photography session",
+    //   footer:
+    //       "We respect your privacy. Your number will only be used for service updates.",
+    // ),
+    // StepModel(
+    //   number: 2,
+    //   title: "Date & Time",
+    //   description: "Select date and time",
+    //   h1: "When do you need the service?",
+    //   b1: "Pick a date and time for your photography session.",
+    //   footer: "",
+    // ),
+    // StepModel(
+    //   number: 3,
+    //   title: "Location",
+    //   description: "Enter location",
+    //   h1: "Where do you need the service?",
+    //   b1: "Provide the location for your session.",
+    //   footer: "",
+    // ),
+    // StepModel(
+    //   number: 4,
+    //   title: "Package Type",
+    //   description: "Choose photography package",
+    //   h1: "Choose Your Package",
+    //   b1: "Book now and save on our premium travel photography packages. Don't miss this opportunity to preserve your travel story with stunning photos and cinematic video.",
+    //   footer: "",
+    // ),
   ];
 
   bool get isLoggedIn => authController.isUserLoggedIn;
@@ -152,6 +183,8 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
         lng: createBookingController.myLocation.value.longitude
             .toStringAsFixed(6),
         funnelPackage: package,
+        description: _additionalDescriptionController.text,
+        isBusiness: _usageType == 'Business' ? true : false,
       );
       Map<String, dynamic> response =
           await AddServices().createQuote(quote, isLoggedIn);
@@ -187,15 +220,25 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
   List<StepModel> get visibleStepsList {
     if (isLoggedIn) {
       // Hide the first two steps for logged-in users
-      return stepsList.sublist(2);
+      return stepsList.sublist(0, 4);
     }
     return stepsList;
   }
 
+  Widget fieldHeading(String text) => Text(
+        text!,
+        style: TextStyle(
+          color: ColorConsts.kHeadingsAndLogosColor,
+          fontSize: 14,
+          fontWeight: FontWeight.w500,
+        ),
+      );
   @override
   void initState() {
     // TODO: implement initState
     controller.searchController.value.text = "";
+    controller.selectedCategory.value.id = null;
+    controller.getAllCategories();
     createBookingController.reset();
     if (isLoggedIn) {
       setState(() {
@@ -252,103 +295,68 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
   Widget buildBody(
       BuildContext context, List<StepModel> steps, int totalSteps) {
     return SafeArea(
-        child: Padding(
-      padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 0),
       child: SingleChildScrollView(
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Top bar with back and title
-            const Padding(
-              padding: EdgeInsets.only(bottom: 12, top: 20),
-              child: Text(
-                "Embrace the journey, Cherish the Memories",
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
+            // const Padding(
+            //   padding: EdgeInsets.only(bottom: 12, top: 20),
+            //   child: Text(
+            //     "Embrace the journey, Cherish the Memories",
+            //     style: TextStyle(
+            //       fontSize: 22,
+            //       fontWeight: FontWeight.bold,
+            //     ),
+            //     textAlign: TextAlign.center,
+            //   ),
+            // ),
+
+            // const Text(
+            //   "From iconic landmarks to hidden gems, we capture the spirit of every destination. Relive the laughter, the wonder, and the beauty of your travels through our lens. Let us turn your adventures into timeless photographs that tell your unique story.",
+            //   style: TextStyle(
+            //     fontSize: 12,
+            //   ),
+            //   textAlign: TextAlign.center,
+            // ),
+            // // Progress bar
+            // const SizedBox(height: 8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                IconButton(
+                  icon: const Icon(
+                    Icons.arrow_back_ios_new_rounded,
+                    size: 20,
+                    color: ColorConsts.kHeadingsAndLogosColor,
+                  ),
+                  onPressed: () {
+                    Navigator.of(context).maybePop();
+                  },
                 ),
-                textAlign: TextAlign.center,
-              ),
+                const SizedBox(width: 4),
+                const Text(
+                  'Create New Request',
+                  style: TextStyle(
+                    color: ColorConsts.kHeadingsAndLogosColor,
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
             ),
-
-            const Text(
-              "From iconic landmarks to hidden gems, we capture the spirit of every destination. Relive the laughter, the wonder, and the beauty of your travels through our lens. Let us turn your adventures into timeless photographs that tell your unique story.",
-              style: TextStyle(
-                fontSize: 12,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            // Progress bar
-
+            const SizedBox(height: 10),
             Padding(
-                padding:
-                    const EdgeInsets.symmetric(vertical: 12, horizontal: 5),
+                padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 0),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: steps.map((e) {
-                    final isCompleted = isLoggedIn
-                        ? e.number! < currentStep + 2
-                        : e.number! < currentStep;
-                    final isCurrent = isLoggedIn
-                        ? e.number! == currentStep + 2
-                        : e.number == currentStep;
-                    return Column(
-                      children: [
-                        AnimatedContainer(
-                          duration: const Duration(milliseconds: 300),
-                          width: 40,
-                          height: 40,
-                          decoration: BoxDecoration(
-                            color: isCompleted
-                                ? Colors.green
-                                : (isCurrent
-                                    ? Colors.grey.shade200
-                                    : Colors.grey.shade800),
-                            shape: BoxShape.circle,
-                            boxShadow: [
-                              if (!isCompleted)
-                                BoxShadow(
-                                  color: Colors.black26,
-                                  blurRadius: 4,
-                                )
-                            ],
-                          ),
-                          child: Center(
-                            child: isCompleted
-                                ? Icon(Icons.check,
-                                    color: Colors.white, size: 20)
-                                : Text(
-                                    "${steps.indexOf(e) + 1}",
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      color: isCurrent
-                                          ? Colors.black
-                                          : Colors.grey.shade400,
-                                    ),
-                                  ),
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        // Step Label
-                        Column(children: [
-                          Text(
-                            e.title!,
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
-                              color: isCurrent
-                                  ? Colors.grey.shade200
-                                  : Colors.grey.shade400,
-                            ),
-                          ),
-                        ])
-                      ],
-                    );
-                  }).toList(),
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Text("Step ${currentStep + 1} of $totalSteps"),
+                  ],
                 )),
-
+            // Progress bar
             Padding(
-                padding: EdgeInsets.symmetric(vertical: 12),
+                padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 0),
                 child: LinearProgressIndicator(
                   value: (currentStep + 1) / totalSteps,
                   backgroundColor: ColorConsts.kCardsColor,
@@ -357,19 +365,37 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
                   minHeight: 6,
                   borderRadius: BorderRadius.circular(6),
                 )),
-
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Text("Step ${currentStep + 1} of $totalSteps"),
-              ],
-            ),
-            const SizedBox(height: 12),
-            _buildStepCard(totalSteps, steps)
+            const SizedBox(height: 18),
+            // Step title and subtitle
+            Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Text(
+                  steps[currentStep].title!,
+                  style: const TextStyle(
+                    color: ColorConsts.kHeadingsAndLogosColor,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 20,
+                  ),
+                )),
+            const SizedBox(height: 4),
+            Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Text(
+                  steps[currentStep].description!,
+                  style: const TextStyle(
+                    color: ColorConsts.kBodyTextColor,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                  ),
+                )),
+            const SizedBox(height: 10),
+            Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: _buildStepCard(totalSteps, steps))
           ],
         ),
       ),
-    ));
+    );
   }
 
   Widget _buildStepCard(int totalSteps, List<StepModel> steps) {
@@ -377,7 +403,9 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
       return const Text("No step available");
     }
     return Container(
-        margin: const EdgeInsets.symmetric(vertical: 20, horizontal: 15),
+        margin: const EdgeInsets.symmetric(
+          vertical: 10,
+        ),
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: Color(0xFF18181B),
@@ -393,26 +421,24 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             // Step title and subtitle
-            Text(
-              steps[currentStep].h1 ?? "",
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: ColorConsts.kHeadingsAndLogosColor,
-                fontWeight: FontWeight.w700,
-                fontSize: 16,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              steps[currentStep].b1!,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: ColorConsts.kBodyTextColor,
-                fontSize: 12,
-                fontWeight: FontWeight.w400,
-              ),
-            ),
-            const SizedBox(height: 20),
+            // Text(
+            //   steps[currentStep].h1 ?? "",
+            //   textAlign: TextAlign.center,
+            //   style: const TextStyle(
+            //     color: ColorConsts.kHeadingsAndLogosColor,
+            //     fontWeight: FontWeight.w700,
+            //     fontSize: 16,
+            //   ),
+            // ),
+            // Text(
+            //   steps[currentStep].b1!,
+            //   textAlign: TextAlign.center,
+            //   style: const TextStyle(
+            //     color: ColorConsts.kBodyTextColor,
+            //     fontSize: 12,
+            //     fontWeight: FontWeight.w400,
+            //   ),
+            // ),
             Form(
               key: _formKey,
               child: _buildStepContent(totalSteps, steps),
@@ -421,49 +447,173 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
         ));
   }
 
-  Widget _buildPhoneInput(int totalSteps, List<StepModel> steps) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text("Phone Number",
-            style: TextStyle(
-                color: Colors.grey[200], fontWeight: FontWeight.bold)),
-        SizedBox(height: 8),
-        inputField(
-            context: context,
-            prefixText: true,
-            title: TextFieldHint.phonenumberHint,
-            controller: _phoneController,
-            obscureText: false,
-            inputType: TextInputType.number,
-            validator: Validators.phoneValidation),
-        if (phoneError != null)
-          Text(phoneError!,
+  Widget _buildStep1(int totalSteps, List<StepModel> steps) {
+    return Obx(() => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (controller.bookingCategory.isEmpty)
+              const Center(child: CircularProgressIndicator())
+            else
+              fieldHeading(
+                'What type of photography service do you need?',
+              ),
+            const SizedBox(height: 8),
+            DropdownButtonFormField<int>(
+              value: selectedCategoryIndex,
+              dropdownColor: ColorConsts.kCardsColor,
+              decoration: InputDecoration(
+                filled: true,
+                fillColor: ColorConsts.kCardsColor,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(7),
+                  borderSide: BorderSide.none,
+                ),
+                contentPadding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 0),
+              ),
+              hint: const Text(
+                'Select a category',
+                style: TextStyle(
+                    color: ColorConsts.kHeadingsAndLogosColor, fontSize: 12),
+              ),
+              style:
+                  const TextStyle(color: ColorConsts.kTextColor, fontSize: 12),
+              icon: const Icon(Icons.keyboard_arrow_down_rounded,
+                  color: ColorConsts.kTextColor),
+              items: List.generate(controller.bookingCategory.length, (index) {
+                final cat = controller.bookingCategory[index];
+                return DropdownMenuItem<int>(
+                  value: index,
+                  child: Text(cat!.name!),
+                );
+              }),
+              onChanged: (val) {
+                setState(() {
+                  selectedCategoryIndex = val;
+                  controller.selectedCategory =
+                      controller.bookingCategory[val!].obs;
+                });
+              },
+              validator: (val) => val == null ? 'Required' : null,
+            ),
+            if (categoryError != null)
+              Text(categoryError!,
+                  style: TextStyle(
+                      color: ColorConsts.kCancelButtonColor, fontSize: 11)),
+            const SizedBox(height: 15),
+            fieldHeading(
+              'Is this for business or personal use?',
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    icon: Icon(Icons.business,
+                        color: _usageType == 'Business'
+                            ? ColorConsts.kHighlightColor
+                            : ColorConsts.kTextColor),
+                    label: Text('Business',
+                        style: TextStyle(
+                            fontSize: 12,
+                            color: _usageType == 'Business'
+                                ? ColorConsts.kHighlightColor
+                                : ColorConsts.kTextColor)),
+                    style: OutlinedButton.styleFrom(
+                      side: BorderSide(
+                          color: _usageType == 'Business'
+                              ? ColorConsts.kHighlightColor
+                              : ColorConsts.kCardsColor,
+                          width: 2),
+                      backgroundColor: _usageType == 'Business'
+                          ? ColorConsts.kCardsColor.withOpacity(0.15)
+                          : Colors.transparent,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14)),
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        _usageType = 'Business';
+                      });
+                    },
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    icon: Icon(Icons.person,
+                        color: _usageType == 'Personal'
+                            ? ColorConsts.kHighlightColor
+                            : ColorConsts.kTextColor),
+                    label: Text('Personal',
+                        style: TextStyle(
+                            fontSize: 12,
+                            color: _usageType == 'Personal'
+                                ? ColorConsts.kHighlightColor
+                                : ColorConsts.kTextColor)),
+                    style: OutlinedButton.styleFrom(
+                      side: BorderSide(
+                          color: _usageType == 'Personal'
+                              ? ColorConsts.kHighlightColor
+                              : ColorConsts.kCardsColor,
+                          width: 2),
+                      backgroundColor: _usageType == 'Personal'
+                          ? ColorConsts.kCardsColor.withOpacity(0.15)
+                          : Colors.transparent,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14)),
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        _usageType = 'Personal';
+                      });
+                    },
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 15),
+            fieldHeading(
+              'Additional Description (Optional)',
+            ),
+            const SizedBox(height: 8),
+            TextFormField(
+              controller: _additionalDescriptionController,
+              maxLines: 3,
+              maxLength: 500,
+              style: TextStyle(color: ColorConsts.kTextColor, fontSize: 14),
+              decoration: InputDecoration(
+                hintText: 'Tell us more about your photography needs...',
+                hintStyle: const TextStyle(
+                    color: ColorConsts.kBodyTextColor, fontSize: 12),
+                filled: true,
+                fillColor: ColorConsts.kCardsColor,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(7),
+                  borderSide: BorderSide.none,
+                ),
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              ),
+            ),
+            Text(
+              'Share any specific requirements, preferences, or details about your photography needs',
               style: TextStyle(
-                  color: ColorConsts.kCancelButtonColor, fontSize: 11)),
-        Padding(
-          padding: const EdgeInsets.only(top: 4.0, left: 4.0),
-          child: Text(
-            'Enter your 8-digit phone number (e.g., 50123521).',
-            style: AppStyles.h10(),
-          ),
-        ),
-        _buildNavigationButtons(totalSteps, steps),
-      ],
-    );
+                color: ColorConsts.kBodyTextColor,
+                fontSize: 11,
+              ),
+            ),
+            _buildNavigationButtons(totalSteps, steps),
+          ],
+        ));
   }
 
   Widget _buildDateAndTimeInput(int totalSteps, List<StepModel> steps) {
     return Container(
         height: 320,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text(
+          fieldHeading(
             'When would you like the shoot?',
-            style: TextStyle(
-              color: ColorConsts.kBodyTextColor,
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-            ),
           ),
           const SizedBox(height: 6),
           GestureDetector(
@@ -525,13 +675,8 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
             ),
           ),
           const SizedBox(height: 24),
-          const Text(
+          fieldHeading(
             'How long do you need?',
-            style: TextStyle(
-              color: ColorConsts.kBodyTextColor,
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-            ),
           ),
           const SizedBox(height: 6),
           GestureDetector(
@@ -605,8 +750,14 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
 
   Widget _buildLocationStep(int totalSteps, [List<StepModel>? stepsOverride]) {
     return Container(
-        height: 245,
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+          fieldHeading(
+            'Where would you like the shoot?',
+          ),
+          const SizedBox(height: 6),
           GestureDetector(
             onTap: () async {
               Navigator.push(
@@ -652,7 +803,7 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
                           color: createBookingController.location.value.isEmpty
                               ? ColorConsts.kBodyTextColor
                               : ColorConsts.kTextColor,
-                          fontSize: 16,
+                          fontSize: 14,
                         ),
                       ),
                     ),
@@ -671,6 +822,10 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        fieldHeading(
+          "Enter your Email Address",
+        ),
+        SizedBox(height: 8),
         inputField(
             context: context,
             title: TextFieldHint.emailFeildHint,
@@ -682,29 +837,71 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
           Text(emailError!,
               style: TextStyle(
                   color: ColorConsts.kCancelButtonColor, fontSize: 11)),
+        SizedBox(height: 12),
+        fieldHeading(
+          "Enter your Phone Number",
+        ),
+        SizedBox(height: 8),
+        inputField(
+            context: context,
+            prefixText: true,
+            title: TextFieldHint.phonenumberHint,
+            controller: _phoneController,
+            obscureText: false,
+            inputType: TextInputType.number,
+            validator: Validators.phoneValidation),
+        if (phoneError != null)
+          Text(phoneError!,
+              style: TextStyle(
+                  color: ColorConsts.kCancelButtonColor, fontSize: 11)),
+        Padding(
+          padding: const EdgeInsets.only(top: 4.0, left: 4.0),
+          child: Text(
+            'Enter your 8-digit phone number (e.g., 50123521).',
+            style: AppStyles.h10(),
+          ),
+        ),
+        SizedBox(height: 15),
         _buildNavigationButtons(totalSteps, stepsOverride!)
       ],
     );
   }
 
   void handleNext(totalSteps) {
-    final phone = _phoneController.text.trim();
-    final email = _emailController.text.trim();
     final steps = visibleStepsList;
     final stepNumber = steps[currentStep].number;
+    if (stepNumber == 0) {
+      if (controller.selectedCategory.value.id == null) {
+        setState(() => categoryError = "Please select a category");
+        return;
+      }
+      setState(() => categoryError = null);
+    }
 
-    if (!isLoggedIn && stepNumber == 0) {
+    setState(() {
+      phoneError = null;
+      emailError = null;
+      if (currentStep < totalSteps) currentStep++;
+    });
+
+    print("Current Step: $currentStep");
+  }
+
+  handleNextOnLoggeOut() {
+    final steps = visibleStepsList;
+    final stepNumber = steps[currentStep].number;
+    final phone = _phoneController.text.trim();
+    final email = _emailController.text.trim();
+    if (!isLoggedIn && stepNumber == 4) {
       if (email.isEmpty) {
-        setState(() => emailError = "Please enter your email address");
+        setState(() => emailError = "Please enter your email address ");
         return;
       }
       if (!RegExp(r'^\S+@\S+\.\S+$').hasMatch(email)) {
         setState(() => emailError = "Please enter a valid email address");
         return;
       }
-    }
 
-    if (!isLoggedIn && stepNumber == 1) {
       if (phone.isEmpty) {
         setState(() => phoneError = "Please enter your phone number");
         return;
@@ -715,24 +912,21 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
         return;
       }
     }
-    setState(() {
-      phoneError = null;
-      emailError = null;
-      if (currentStep < totalSteps) currentStep++;
-    });
-
-    print("Current Step: $currentStep");
+    _createQuote(selectedPackageId!);
   }
 
   Widget _buildNavigationButtons(int totalSteps,
       [List<StepModel>? stepsOverride]) {
     return Column(
       children: [
-        if (currentStep < totalSteps - 1)
+        if (stepsOverride![currentStep].type != "package")
           Padding(
             padding: const EdgeInsets.only(bottom: 16, top: 16),
             child: ElevatedButton(
-              onPressed: () => handleNext(totalSteps),
+              onPressed: () => currentStep == stepsList.length - 1 &&
+                      !authController.isLoggedIn.value
+                  ? handleNextOnLoggeOut()
+                  : handleNext(totalSteps),
               style: ElevatedButton.styleFrom(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
@@ -745,7 +939,11 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text("Continue", style: AppStyles.buttonLarge(Colors.black)),
+                  Text(
+                      stepsList[currentStep].type != 'contact'
+                          ? "Continue"
+                          : "Get Quote",
+                      style: AppStyles.buttonLarge(Colors.black)),
                   SizedBox(width: 8),
                   Icon(Icons.arrow_forward),
                 ],
@@ -786,8 +984,8 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
                 ),
               ),
             SizedBox(width: 8),
-            stepsOverride![currentStep].title == "Date & Time" ||
-                    stepsOverride[currentStep].title == "Location"
+            stepsOverride![currentStep].type == "location" ||
+                    stepsOverride[currentStep].type == "date"
                 ? TextButton(
                     onPressed: () => setState(() => currentStep++),
                     style: TextButton.styleFrom(
@@ -968,7 +1166,14 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
                             textStyle: TextStyle(fontWeight: FontWeight.bold),
                           ),
                           onPressed: () {
-                            _createQuote(pkg["id"]);
+                            if (authController.isLoggedIn.value) {
+                              _createQuote(pkg["id"]);
+                            } else {
+                              selectedPackageId = pkg["id"];
+                              setState(() {
+                                currentStep++;
+                              });
+                            }
                           },
                           child: Text("Book Now"),
                         ),
@@ -1039,15 +1244,16 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
     // For logged-in users, stepNumber will be offset (2, 3, 4, ...)
     switch (stepNumber) {
       case 0:
-        return _buildEmailInput(totalSteps, stepsOverride);
+        // return _buildEmailInput(totalSteps, stepsOverride);
+        return _buildStep1(totalSteps, stepsOverride!);
       case 1:
-        return _buildPhoneInput(totalSteps, stepsOverride!);
-      case 2:
         return _buildDateAndTimeInput(totalSteps, stepsOverride!);
+      case 2:
+        return _buildLocationStep(totalSteps, stepsOverride!);
       case 3:
-        return _buildLocationStep(totalSteps, stepsOverride);
-      case 4:
         return _buildPackageStep(totalSteps, stepsOverride);
+      case 4:
+        return _buildEmailInput(totalSteps, stepsOverride);
       default:
         return const SizedBox.shrink();
     }

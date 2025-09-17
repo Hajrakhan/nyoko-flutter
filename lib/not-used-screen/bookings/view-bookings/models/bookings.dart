@@ -151,12 +151,11 @@ class BookingStatus {
 }
 
 class BookingCatagory {
-  int id;
-  String name;
-  String description;
+  int? id;
+  String? name;
+  String? description;
 
-  BookingCatagory(
-      {required this.name, required this.description, required this.id});
+  BookingCatagory({this.name, this.description, this.id});
 
   factory BookingCatagory.fromJson(String str) =>
       BookingCatagory.fromMap(json.decode(str));

@@ -453,7 +453,7 @@ class PackageDetailWeb extends StatelessWidget {
                                                                           .value
                                                                           .bookingItem!
                                                                           .catagory!
-                                                                          .name,
+                                                                          .name!,
                                                                       context),
                                                                   headingBody(
                                                                       "PRICE",

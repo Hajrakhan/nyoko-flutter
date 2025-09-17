@@ -1,31 +1,27 @@
 import 'dart:convert';
-
-import 'package:firebase_analytics/firebase_analytics.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/functions/parse_error.dart';
-import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
-import 'package:nyoko/Utils/text_consts/message_texts.dart';
-import 'package:nyoko/Utils/text_consts/loading_message.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/auth/controller/login_controller.dart';
 import 'package:nyoko/backend/add-services.dart';
-import 'package:nyoko/backend/auth.dart';
-import 'package:nyoko/auth/models/signup.dart';
 import 'package:nyoko/Utils/functions/facebook_pixel.dart'
     if (dart.library.io) 'package:nyoko/Utils/functions/facebook-pixel-app.dart'
     as facebookPixel;
+import 'package:nyoko/backend/bookings.dart';
+import 'package:nyoko/not-used-screen/bookings/view-bookings/models/bookings.dart';
 
 class AddController extends GetxController {
   //SIGN UP
   Rx<TextEditingController> businessNameController =
       TextEditingController().obs;
+  Rx<BookingCatagory> selectedCategory = BookingCatagory().obs;
+
   Rx<TextEditingController> phoneNumberController = TextEditingController().obs;
+  Rx<TextEditingController> searchController = TextEditingController().obs;
+
   Rx<TextEditingController> emailController = TextEditingController().obs;
   Rx<TextEditingController> detailsControler = TextEditingController().obs;
+  RxList<BookingCatagory> bookingCategory = <BookingCatagory>[].obs;
+
   final yourScrollController = ScrollController();
 
   Rx<bool> showSuccess = true.obs;
@@ -47,6 +43,11 @@ class AddController extends GetxController {
     phoneNumberController.value.clear();
     emailController.value.clear();
     detailsControler.value.clear();
+  }
+
+  getAllCategories() async {
+    bookingCategory.value = await Bookings().getFilteredCatagories();
+    bookingCategory.refresh();
   }
 
   @override

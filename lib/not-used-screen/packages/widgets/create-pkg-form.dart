@@ -243,7 +243,7 @@ class CreatePkgForm extends StatelessWidget {
                                   .map((e) => DropdownMenuItem<BookingCatagory>(
                                         value: e,
                                         child: Text(
-                                          e.name,
+                                          e.name!,
                                           style: const TextStyle(
                                             fontSize: 15,
                                             color: Colors.white,

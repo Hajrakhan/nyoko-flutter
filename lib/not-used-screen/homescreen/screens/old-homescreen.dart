@@ -233,7 +233,7 @@ class _HomeScreenAppNewState extends State<HomeScreenAppNew> {
                                       horizontal: 6, vertical: 4),
                                   child: ChoiceChip(
                                     label: Text(
-                                      cat.name,
+                                      cat.name!,
                                       style: TextStyle(
                                         color: isSelected
                                             ? Colors.white

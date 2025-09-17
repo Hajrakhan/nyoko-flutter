@@ -84,14 +84,14 @@ class _PostNowScreenState extends State<PostNowScreen> {
       child: Row(
         children: [
           // Back button
-          // IconButton(
-          //   onPressed: () => Navigator.pop(context),
-          //   icon: const Icon(
-          //     Icons.arrow_back_ios,
-          //     color: ColorConsts.kHeadingsAndLogosColor,
-          //     size: 20,
-          //   ),
-          // ),
+          IconButton(
+            onPressed: () => Navigator.pop(context),
+            icon: const Icon(
+              Icons.arrow_back_ios,
+              color: ColorConsts.kHeadingsAndLogosColor,
+              size: 20,
+            ),
+          ),
 
           // Progress indicators
           Expanded(

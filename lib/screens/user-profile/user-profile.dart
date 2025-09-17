@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
@@ -413,18 +414,22 @@ class AlbumGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (submissionList.isEmpty) {
-      return const Center(child: Text("No uploads found"));
+      return _buildUploadButton(context);
     }
+
     return MasonryGridView.builder(
       shrinkWrap: true,
       gridDelegate: SliverSimpleGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2, // Number of columns
       ),
-      itemCount: submissionList.length,
+      itemCount: submissionList.length + 1,
       mainAxisSpacing: 10, // Vertical spacing
       crossAxisSpacing: 10, // Horizontal spacing
       itemBuilder: (context, index) {
-        final album = submissionList[index];
+        if (index == 0) {
+          return _buildUploadButton(context);
+        }
+        final album = submissionList[index - 1];
 
         return GestureDetector(
           onTap: () {
@@ -451,6 +456,45 @@ class AlbumGrid extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+
+  Widget _buildUploadButton(context) {
+    return GestureDetector(
+      onTap: () {
+        GoRouter.of(context).go('/${AppRoutes.addPhotoScreen}');
+      },
+      child: Container(
+        width: double.infinity,
+        height: 150,
+        decoration: BoxDecoration(
+          color: ColorConsts.kCardsColor,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                border: Border.all(color: ColorConsts.kBodyTextColor),
+                borderRadius: BorderRadius.circular(50),
+              ),
+              child: Icon(
+                Icons.add,
+                color: ColorConsts.kBodyTextColor,
+                size: 24,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              "Supported formats: JPG, PNG, WebP",
+              style: AppStyles.h10(color: Colors.white, letterSpacing: 0.0),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

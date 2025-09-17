@@ -136,6 +136,8 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
         location: createBookingController.location.value,
         lat: createBookingController.myLocation.value.latitude.toString(),
         lng: createBookingController.myLocation.value.longitude.toString(),
+        description: _additionalDescriptionController.text,
+        isBusiness: _usageType == 'Business' ? true : false,
       );
       Map<String, dynamic> response =
           await AddServices().createQuote(quote, isLoggedIn);
@@ -332,7 +334,7 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
               ),
               const SizedBox(height: 20),
               // Step content
-              _buildStepContent(totalSteps)
+              // _buildStepContent(totalSteps)
             ],
           ),
         ),
@@ -382,7 +384,7 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
               final cat = controller.categories[index];
               return DropdownMenuItem<int>(
                 value: index,
-                child: Text(cat.name),
+                child: Text(cat.name!),
               );
             }),
             onChanged: (val) {
@@ -595,7 +597,7 @@ class _RequestQuoteScreenState extends State<RequestQuoteScreen> {
                         color: createBookingController.location.value.isEmpty
                             ? ColorConsts.kBodyTextColor
                             : ColorConsts.kTextColor,
-                        fontSize: 16,
+                        fontSize: 12,
                       ),
                     ),
                   ),

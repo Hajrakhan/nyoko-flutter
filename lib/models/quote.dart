@@ -13,25 +13,29 @@ class CreateQuoteModel {
   final String? price;
   final int? funnelPackage;
   final int? mapLocation;
+  final String? description;
+  bool? isBusiness;
 
-  CreateQuoteModel({
-    this.category,
-    required this.customerEmail,
-    this.phoneNumber,
-    this.startDate,
-    this.endDate,
-    this.about,
-    this.location,
-    this.lat,
-    this.lng,
-    this.price,
-    this.funnelPackage,
-    this.mapLocation,
-  });
+  CreateQuoteModel(
+      {this.category,
+      required this.customerEmail,
+      this.phoneNumber,
+      this.startDate,
+      this.endDate,
+      this.about,
+      this.location,
+      this.lat,
+      this.lng,
+      this.price,
+      this.funnelPackage,
+      this.isBusiness,
+      this.mapLocation,
+      this.description});
 
   Map<String, dynamic> toJson() {
     return {
       'category': category,
+      'description': description,
       'customer_email': customerEmail,
       'phone_number': phoneNumber,
       'start_date': startDate,

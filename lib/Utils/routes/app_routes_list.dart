@@ -17,8 +17,8 @@ import 'package:nyoko/not-used-screen/dashboard/screens/calender/calander.dart';
 import 'package:nyoko/not-used-screen/dashboard/screens/checklist/checklist.dart';
 import 'package:nyoko/not-used-screen/dashboard/screens/rank/leaderboard.dart';
 import 'package:nyoko/not-used-screen/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
-import 'package:nyoko/not-used-screen/packages/screens/book-now.dart';
-import 'package:nyoko/not-used-screen/packages/screens/book.dart';
+import 'package:nyoko/screens/add/screens/book/book-now.dart';
+import 'package:nyoko/screens/add/screens/book/book.dart';
 import 'package:nyoko/not-used-screen/packages/screens/create-package.dart';
 import 'package:nyoko/not-used-screen/packages/screens/package-detail/view-package.dart';
 import 'package:nyoko/not-used-screen/packages/screens/packages-screen.dart';
@@ -66,6 +66,8 @@ class AppRouteList {
             return NoTransitionPage(child: UserProfileScreen());
           },
           routes: [
+            AppRouteList()
+                .addPhoto(_shellNavigatorKey, '${AppRoutes.addPhotoScreen}'),
             AppRouteList().getInTouchScreen(
                 _shellNavigatorKey, '${AppRoutes.getInTouchScreen}'),
             AppRouteList().viewImagesScreen(
