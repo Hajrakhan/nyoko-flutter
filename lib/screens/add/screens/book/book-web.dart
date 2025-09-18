@@ -6,22 +6,20 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/parse_error.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
+import 'package:nyoko/Utils/navigation/web-app-bar.dart';
 import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
 import 'package:nyoko/backend/add-services.dart';
 import 'package:nyoko/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/not-used-screen/bookings/create-booking/widgets/select-location-screen.dart';
 import 'package:nyoko/not-used-screen/bookings/create-booking/widgets/timerangepick.dart';
 import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/not-used-screen/homescreen/controller/old_home_controller.dart';
-import 'package:nyoko/screens/map-screens/controller/map_controller.dart';
+import 'package:nyoko/screens/add/add-controller.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/not-used-screen/homescreen/widgets/package_slider_web.dart';
 import 'package:nyoko/models/quote.dart';
 import 'package:nyoko/models/stepModel.dart';
 import 'package:nyoko/screens/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/backend/auth.dart';
-import 'package:nyoko/backend/bookings.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
@@ -34,7 +32,7 @@ class BooknowScreenWeb extends StatefulWidget {
 }
 
 class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
-  final OldHomeController controller = Get.put(OldHomeController());
+  final AddController controller = Get.put(AddController());
   PageController pageController = PageController();
 
   final AuthController authController = Get.find<AuthController>();
@@ -46,31 +44,31 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
   int? selectedCategoryIndex;
   DateTime? _selectedDate;
   Duration? _selectedDuration;
-  String _email = '';
-  String _phone = '';
-  int _resendSeconds = 60;
-  bool _isResending = false;
   bool _isLoading = false;
-  bool _isVerifying = false;
-  bool _showOtpVerification = false;
-  String _pendingEmail = '';
   bool _showSuccess = false;
-  LatLng? _selectedLatLng;
-  String _errorMessage = '';
-  String _errorType = 'error';
   String _usageType = 'Personal';
+  int? selectedPackageId;
+  String? categoryError;
   final TextEditingController _additionalDescriptionController =
       TextEditingController();
 
   final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
-  final _codeController = TextEditingController();
   String? phoneError;
   String? emailError;
 
   List<StepModel> stepsList = [
     StepModel(
       number: 0,
+      type: "category",
+      title: "Service Type",
+      description: "Select the type of photography service",
+      h1: "What type of service do you need?",
+      b1: "Choose the photography service that best fits your needs",
+      footer: "",
+    ),
+    StepModel(
+      number: 1,
       title: "Email",
       description: "Enter your email address",
       h1: "What's your email address?",
@@ -79,7 +77,7 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
           "We respect your privacy. Your email will only be used for service updates.",
     ),
     StepModel(
-      number: 1,
+      number: 2,
       title: "Phone ",
       description: "Enter your contact number",
       h1: "What's your mobile number?",
@@ -88,7 +86,8 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
           "We respect your privacy. Your number will only be used for service updates.",
     ),
     StepModel(
-      number: 2,
+      number: 3,
+      type: "date",
       title: "Date & Time",
       description: "Select date and time",
       h1: "When do you need the service?",
@@ -96,7 +95,8 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
       footer: "",
     ),
     StepModel(
-      number: 3,
+      number: 4,
+      type: "location",
       title: "Location",
       description: "Enter location",
       h1: "Where do you need the service?",
@@ -104,7 +104,7 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
       footer: "",
     ),
     StepModel(
-      number: 4,
+      number: 5,
       title: "Package Type",
       description: "Choose photography package",
       h1: "Choose Your Package",
@@ -141,7 +141,7 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
           ? startDate?.add(Duration(hours: _selectedDuration!.inHours))
           : _selectedDate;
       final quote = CreateQuoteModel(
-        category: 3,
+        category: controller.selectedCategory.value.id ?? 3,
         customerEmail: email,
         phoneNumber: phoneNumber,
         startDate: startDate?.toIso8601String(),
@@ -152,6 +152,8 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
         lng: createBookingController.myLocation.value.longitude
             .toStringAsFixed(6),
         funnelPackage: package,
+        description: _additionalDescriptionController.text,
+        isBusiness: _usageType == 'Business' ? true : false,
       );
       Map<String, dynamic> response =
           await AddServices().createQuote(quote, isLoggedIn);
@@ -186,8 +188,8 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
 
   List<StepModel> get visibleStepsList {
     if (isLoggedIn) {
-      // Hide the first two steps for logged-in users
-      return stepsList.sublist(2);
+      // Hide the email and phone steps for logged-in users
+      return [stepsList[0], ...stepsList.sublist(3)];
     }
     return stepsList;
   }
@@ -196,6 +198,8 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
   void initState() {
     // TODO: implement initState
     controller.searchController.value.text = "";
+    controller.selectedCategory.value.id = null;
+    controller.getAllCategories();
     createBookingController.reset();
     if (isLoggedIn) {
       setState(() {
@@ -246,6 +250,7 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
     return Scaffold(
         resizeToAvoidBottomInset: false,
         backgroundColor: ColorConsts.kBackgroundColor,
+        appBar: MyAppBar(),
         body: buildBody(context, steps, totalSteps));
   }
 
@@ -253,7 +258,8 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
       BuildContext context, List<StepModel> steps, int totalSteps) {
     return SafeArea(
         child: Padding(
-      padding: const EdgeInsets.symmetric(vertical: 80, horizontal: 60),
+      padding: EdgeInsets.symmetric(
+          vertical: 20, horizontal: MediaQuery.of(context).size.width * 0.3),
       child: SingleChildScrollView(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -261,30 +267,21 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
           children: [
             // Top bar with back and title
             const Padding(
-              padding: EdgeInsets.only(bottom: 12, top: 120),
+              padding: EdgeInsets.only(bottom: 20, top: 10),
               child: Text(
-                "Embrace the journey, Cherish the Memories",
+                'Create New Request',
                 style: TextStyle(
-                  fontSize: 42,
+                  fontSize: 32,
                   fontWeight: FontWeight.bold,
                 ),
                 textAlign: TextAlign.center,
               ),
             ),
 
-            const Text(
-              "From iconic landmarks to hidden gems, we capture the spirit of every destination. Relive the laughter, the wonder, and the beauty of your travels through our lens. Let us turn your adventures into timeless photographs that tell your unique story.",
-              style: TextStyle(
-                fontSize: 18,
-              ),
-              textAlign: TextAlign.center,
-            ),
             // Progress bar
-
-            const SizedBox(height: 30),
             Padding(
                 padding:
-                    const EdgeInsets.symmetric(vertical: 12, horizontal: 5),
+                    const EdgeInsets.symmetric(vertical: 10, horizontal: 5),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: steps.map((e) {
@@ -298,8 +295,8 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
                       children: [
                         AnimatedContainer(
                           duration: const Duration(milliseconds: 300),
-                          width: 50,
-                          height: 50,
+                          width: 45,
+                          height: 45,
                           decoration: BoxDecoration(
                             color: isCompleted
                                 ? Colors.green
@@ -322,7 +319,7 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
                                 : Text(
                                     "${steps.indexOf(e) + 1}",
                                     style: TextStyle(
-                                      fontSize: 16,
+                                      fontSize: 14,
                                       fontWeight: FontWeight.bold,
                                       color: isCurrent
                                           ? Colors.black
@@ -351,7 +348,7 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
                 )),
 
             Padding(
-                padding: EdgeInsets.symmetric(vertical: 12),
+                padding: EdgeInsets.symmetric(vertical: 10),
                 child: LinearProgressIndicator(
                   value: (currentStep + 1) / totalSteps,
                   backgroundColor: ColorConsts.kCardsColor,
@@ -366,12 +363,11 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
               children: [
                 Text("Step ${currentStep + 1} of $totalSteps",
                     style: TextStyle(
-                      fontSize: 14,
+                      fontSize: 12,
                       fontWeight: FontWeight.bold,
                     )),
               ],
             ),
-            const SizedBox(height: 12),
             _buildStepCard(totalSteps, steps)
           ],
         ),
@@ -384,8 +380,8 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
       return const Text("No step available");
     }
     return Container(
-        margin: const EdgeInsets.symmetric(vertical: 40, horizontal: 60),
-        padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 40),
+        margin: const EdgeInsets.symmetric(vertical: 20, horizontal: 0),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
         decoration: BoxDecoration(
           color: Color(0xFF18181B),
           borderRadius: BorderRadius.circular(7),
@@ -406,7 +402,7 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
               style: const TextStyle(
                 color: ColorConsts.kHeadingsAndLogosColor,
                 fontWeight: FontWeight.w700,
-                fontSize: 26,
+                fontSize: 18,
               ),
             ),
             const SizedBox(height: 10),
@@ -415,15 +411,231 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
               textAlign: TextAlign.center,
               style: const TextStyle(
                 color: ColorConsts.kBodyTextColor,
-                fontSize: 20,
+                fontSize: 14,
                 fontWeight: FontWeight.w400,
               ),
             ),
-            const SizedBox(height: 30),
+            const SizedBox(height: 20),
             Form(
               key: _formKey,
               child: _buildStepContent(totalSteps, steps),
             ),
+          ],
+        ));
+  }
+
+  Widget _buildCategoryStep(int totalSteps, List<StepModel> steps) {
+    return Obx(() => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (controller.bookingCategory.isEmpty)
+              const Center(child: CircularProgressIndicator())
+            else
+              const Text(
+                'What type of photography service do you need?',
+                style: TextStyle(
+                  color: ColorConsts.kHeadingsAndLogosColor,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            const SizedBox(height: 10),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(
+                horizontal: 14,
+              ),
+              decoration: BoxDecoration(
+                color: ColorConsts.kCardsColor,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(
+                    color: ColorConsts.kBodyTextColor.withOpacity(0.2)),
+              ),
+              child: DropdownButtonHideUnderline(
+                child: DropdownButton<int>(
+                  value: selectedCategoryIndex,
+                  dropdownColor: ColorConsts.kCardsColor,
+                  hint: const Text(
+                    'Select a category',
+                    style: TextStyle(
+                        color: ColorConsts.kBodyTextColor, fontSize: 14),
+                  ),
+                  style: const TextStyle(
+                      color: ColorConsts.kTextColor, fontSize: 14),
+                  icon: const Icon(Icons.keyboard_arrow_down_rounded,
+                      color: ColorConsts.kTextColor),
+                  items:
+                      List.generate(controller.bookingCategory.length, (index) {
+                    final cat = controller.bookingCategory[index];
+                    return DropdownMenuItem<int>(
+                      value: index,
+                      child: Text(cat.name!),
+                    );
+                  }),
+                  onChanged: (val) {
+                    setState(() {
+                      selectedCategoryIndex = val;
+                      controller.selectedCategory =
+                          controller.bookingCategory[val!].obs;
+                    });
+                  },
+                ),
+              ),
+            ),
+            if (categoryError != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8.0),
+                child: Text(categoryError!,
+                    style: const TextStyle(
+                        color: ColorConsts.kCancelButtonColor, fontSize: 14)),
+              ),
+            const SizedBox(height: 24),
+            const Text(
+              'Is this for business or personal use?',
+              style: TextStyle(
+                color: ColorConsts.kHeadingsAndLogosColor,
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        _usageType = 'Business';
+                      });
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      decoration: BoxDecoration(
+                        color: _usageType == 'Business'
+                            ? ColorConsts.kHighlightColor.withOpacity(0.1)
+                            : Colors.transparent,
+                        border: Border.all(
+                          color: _usageType == 'Business'
+                              ? ColorConsts.kHighlightColor
+                              : ColorConsts.kBodyTextColor.withOpacity(0.3),
+                          width: 2,
+                        ),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.business,
+                            color: _usageType == 'Business'
+                                ? ColorConsts.kHighlightColor
+                                : ColorConsts.kTextColor,
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            'Business',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w500,
+                              color: _usageType == 'Business'
+                                  ? ColorConsts.kHighlightColor
+                                  : ColorConsts.kTextColor,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        _usageType = 'Personal';
+                      });
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      decoration: BoxDecoration(
+                        color: _usageType == 'Personal'
+                            ? ColorConsts.kHighlightColor.withOpacity(0.1)
+                            : Colors.transparent,
+                        border: Border.all(
+                          color: _usageType == 'Personal'
+                              ? ColorConsts.kHighlightColor
+                              : ColorConsts.kBodyTextColor.withOpacity(0.3),
+                          width: 2,
+                        ),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.person,
+                            color: _usageType == 'Personal'
+                                ? ColorConsts.kHighlightColor
+                                : ColorConsts.kTextColor,
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            'Personal',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w500,
+                              color: _usageType == 'Personal'
+                                  ? ColorConsts.kHighlightColor
+                                  : ColorConsts.kTextColor,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 24),
+            const Text(
+              'Additional Description (Optional)',
+              style: TextStyle(
+                color: ColorConsts.kHeadingsAndLogosColor,
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Container(
+              decoration: BoxDecoration(
+                color: ColorConsts.kCardsColor,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(
+                    color: ColorConsts.kBodyTextColor.withOpacity(0.2)),
+              ),
+              child: TextFormField(
+                controller: _additionalDescriptionController,
+                maxLines: 4,
+                maxLength: 500,
+                style: const TextStyle(
+                    color: ColorConsts.kTextColor, fontSize: 16),
+                decoration: const InputDecoration(
+                  hintText: 'Tell us more about your photography needs...',
+                  hintStyle: TextStyle(
+                      color: ColorConsts.kBodyTextColor, fontSize: 16),
+                  border: InputBorder.none,
+                  contentPadding: EdgeInsets.all(16),
+                ),
+              ),
+            ),
+            const Text(
+              'Share any specific requirements, preferences, or details about your photography needs',
+              style: TextStyle(
+                color: ColorConsts.kBodyTextColor,
+                fontSize: 14,
+              ),
+            ),
+            _buildNavigationButtons(totalSteps, steps),
           ],
         ));
   }
@@ -700,7 +912,16 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
     final steps = visibleStepsList;
     final stepNumber = steps[currentStep].number;
 
-    if (!isLoggedIn && stepNumber == 0) {
+    // Category validation
+    if (stepNumber == 0) {
+      if (controller.selectedCategory.value.id == null) {
+        setState(() => categoryError = "Please select a category");
+        return;
+      }
+      setState(() => categoryError = null);
+    }
+
+    if (!isLoggedIn && stepNumber == 1) {
       if (email.isEmpty) {
         setState(() => emailError = "Please enter your email address");
         return;
@@ -711,7 +932,7 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
       }
     }
 
-    if (!isLoggedIn && stepNumber == 1) {
+    if (!isLoggedIn && stepNumber == 2) {
       if (phone.isEmpty) {
         setState(() => phoneError = "Please enter your phone number");
         return;
@@ -725,7 +946,8 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
     setState(() {
       phoneError = null;
       emailError = null;
-      if (currentStep < totalSteps) currentStep++;
+      categoryError = null;
+      if (currentStep < totalSteps - 1) currentStep++;
     });
 
     print("Current Step: $currentStep");
@@ -793,8 +1015,8 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
                 ),
               ),
             SizedBox(width: 8),
-            stepsOverride![currentStep].title == "Date & Time" ||
-                    stepsOverride[currentStep].title == "Location"
+            stepsOverride![currentStep].type == "date" ||
+                    stepsOverride[currentStep].type == "location"
                 ? TextButton(
                     onPressed: () => setState(() => currentStep++),
                     style: TextButton.styleFrom(
@@ -974,10 +1196,27 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
                             minimumSize: Size(0, 48),
                             textStyle: TextStyle(fontWeight: FontWeight.bold),
                           ),
-                          onPressed: () {
-                            _createQuote(pkg["id"]);
-                          },
-                          child: Text("Book Now"),
+                          onPressed: _isLoading
+                              ? null
+                              : () {
+                                  if (authController.isLoggedIn.value) {
+                                    _createQuote(pkg["id"]);
+                                  } else {
+                                    selectedPackageId = pkg["id"];
+                                    _createQuote(selectedPackageId!);
+                                  }
+                                },
+                          child: _isLoading
+                              ? const SizedBox(
+                                  width: 20,
+                                  height: 20,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    valueColor: AlwaysStoppedAnimation<Color>(
+                                        Colors.black),
+                                  ),
+                                )
+                              : const Text("Book Now"),
                         ),
                       ),
                     ],
@@ -1043,17 +1282,19 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
     final stepIndex = currentStep;
     final stepNumber = steps[stepIndex].number;
 
-    // For logged-in users, stepNumber will be offset (2, 3, 4, ...)
+    // Handle step content based on step number
     switch (stepNumber) {
       case 0:
-        return _buildEmailInput(totalSteps, stepsOverride);
+        return _buildCategoryStep(totalSteps, stepsOverride!);
       case 1:
-        return _buildPhoneInput(totalSteps, stepsOverride!);
+        return _buildEmailInput(totalSteps, stepsOverride);
       case 2:
-        return _buildDateAndTimeInput(totalSteps, stepsOverride!);
+        return _buildPhoneInput(totalSteps, stepsOverride!);
       case 3:
-        return _buildLocationStep(totalSteps, stepsOverride);
+        return _buildDateAndTimeInput(totalSteps, stepsOverride!);
       case 4:
+        return _buildLocationStep(totalSteps, stepsOverride);
+      case 5:
         return _buildPackageStep(totalSteps, stepsOverride);
       default:
         return const SizedBox.shrink();

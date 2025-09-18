@@ -766,7 +766,8 @@ class AlbumGrid extends StatelessWidget {
       return _buildUploadButton(
         context,
         () {
-          GoRouter.of(context).go('/${AppRoutes.addPhotoScreen}');
+          GoRouter.of(context)
+              .go('/${AppRoutes.userProfileRoute}/${AppRoutes.addPhotoScreen}');
         },
         "Supported formats: JPG, PNG, WebP",
       );
