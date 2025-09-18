@@ -477,6 +477,22 @@ class ApiWrapper {
     request.headers.addAll(headers);
     return await request.send();
   }
+
+  // Set user interests API
+  static Future<http.Response> setUserInterests({
+    required String customerEmail,
+    String? name,
+    required List<int> categoryIds,
+  }) async {
+    final body = {
+      'customer_email': customerEmail,
+      if (name != null && name.isNotEmpty) 'name': name,
+      'category_ids': categoryIds,
+    };
+
+    return await ApiWrapper.post('/files/set-user-interests/',
+        body: body, isauthenticated: false);
+  }
 }
 
 class WebSocketWrapper {

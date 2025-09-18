@@ -15,8 +15,8 @@ import 'package:nyoko/auth/controller/signup_controller.dart';
 import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/auth/models/login.dart';
 import 'package:nyoko/main.dart';
-import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/settings/setting-controller.dart';
+import 'package:nyoko/screens/notifications/controller/chat_controller.dart';
+import 'package:nyoko/screens/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 import '../../Utils/text_consts/loading_message.dart';

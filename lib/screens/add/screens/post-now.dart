@@ -9,8 +9,8 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/functions/image_picker.dart';
 import 'package:nyoko/Utils/functions/api.dart';
-import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/bookings/create-booking/widgets/select-location-screen.dart';
+import 'package:nyoko/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
+import 'package:nyoko/not-used-screen/bookings/create-booking/widgets/select-location-screen.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:http/http.dart' as http;
 

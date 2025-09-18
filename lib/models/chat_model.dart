@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
+import 'package:nyoko/not-used-screen/bookings/view-bookings/models/bookings.dart';
 
 List<ChatModel> chatMessageModelFromJson(String str) =>
     List<ChatModel>.from(json.decode(str).map((x) => ChatModel.fromJson(x)));

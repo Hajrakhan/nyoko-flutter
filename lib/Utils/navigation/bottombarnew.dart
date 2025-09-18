@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/notifications/controller/chat_controller.dart';
+import 'package:nyoko/screens/notifications/controller/chat_controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
@@ -37,7 +37,7 @@ class LayoutScaffold1 extends StatelessWidget {
 
   void _goOtherTab(BuildContext context, int index) {
     GoRouter router = GoRouter.of(context);
-    String location = getItem(true)[index].initialLocation;
+    String location = getItemForUser(true)[index].initialLocation;
 
     if (index == bottombarController.selectedIndex.value) {
       router.go('$location?refresh=${DateTime.now().millisecondsSinceEpoch}');
@@ -51,39 +51,22 @@ class LayoutScaffold1 extends StatelessWidget {
   Widget build(BuildContext context) {
     bool isTablet = MediaQuery.of(context).size.shortestSide >= 600;
     double size = MediaQuery.of(context).size.width;
-    if (Get.find<AuthController>().isLoggedIn.value == true) {
-      ChatControllerGetx chatController = Get.find();
-      chatController.getUnreadMessagesCount();
-    }
 
     // Use WidgetsBinding to update selectedIndex after build completes
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (AuthController().isVerifiedPhotographer) {
-        bottombarController.selectedIndex.value =
-            location == '/${AppRoutes.dashbaordScreen}'
-                ? 0
-                : location == '/photoshoots'
-                    ? 1
-                    : location == '/${AppRoutes.notificationScreen}'
-                        ? 2
-                        : location == '/${AppRoutes.settinScreen}'
-                            ? 3
-                            : bottombarController.selectedIndex.value;
-      } else {
-        bottombarController.selectedIndex.value =
-            location == '/${AppRoutes.homeScreen}' ||
-                    location == '/${AppRoutes.dashbaordScreen}'
-                ? 0
-                : location == '/${AppRoutes.mapScreen}'
-                    ? 1
-                    : location == '/${AppRoutes.addScreenRoute}'
-                        ? 2
-                        : location == '/${AppRoutes.photoshootsScreen}'
-                            ? 3
-                            : location == '/${AppRoutes.userProfileRoute}'
-                                ? 4
-                                : bottombarController.selectedIndex.value;
-      }
+      bottombarController.selectedIndex.value =
+          location == '/${AppRoutes.homeScreen}' ||
+                  location == '/${AppRoutes.dashbaordScreen}'
+              ? 0
+              : location == '/${AppRoutes.mapScreen}'
+                  ? 1
+                  : location == '/${AppRoutes.bookScreenRoute}'
+                      ? 2
+                      : location == '/${AppRoutes.recomendedScreen}'
+                          ? 3
+                          : location == '/${AppRoutes.userProfileRoute}'
+                              ? 4
+                              : bottombarController.selectedIndex.value;
     });
     return Scaffold(
         resizeToAvoidBottomInset: false,
@@ -123,7 +106,7 @@ class LayoutScaffold1 extends StatelessWidget {
           onTap: (int index) {
             _goOtherTab(context, index);
           },
-          items: getItem(isTablet));
+          items: getItemForUser(isTablet));
     });
   }
 
@@ -192,51 +175,6 @@ class LayoutScaffold1 extends StatelessWidget {
     );
   }
 
-  List<MyCustomBottomNavBarItem> getItem(bool isTablet) {
-    if (Get.find<AuthController>().isLoggedIn.value == true) {
-      ChatControllerGetx chatController = Get.find();
-      return !AuthController().isVerifiedPhotographer
-          ? getItemForUser(isTablet)
-          : [
-              customNavBarItem(
-                initialLocation: '/${AppRoutes.dashbaordScreen}',
-                AppIcons.dashboardIcon,
-                "Home",
-                0,
-                isTablet: isTablet,
-              ),
-              customNavBarItem(
-                initialLocation: '/${AppRoutes.photoshootsScreen}',
-                AppIcons.photoshootIcon,
-                "Bookings",
-                1,
-                isTablet: isTablet,
-              ),
-              customNavBarItem(
-                initialLocation: '/${AppRoutes.notificationScreen}',
-                AppIcons.notificationsIcon,
-                "Notifications",
-                2,
-                anyNew: chatController.newNotificationCount > 0 ||
-                        chatController.haveNewNotificationsOnOtherSide > 0
-                    ? true
-                    : false,
-                isTablet: isTablet,
-              ),
-              customNavBarItem(
-                initialLocation: '/${AppRoutes.settinScreen}',
-                AppIcons.profileIconsvg,
-                "Profile",
-                !AuthController().isVerifiedPhotographer ? 4 : 3,
-                anyNew: false,
-                isTablet: isTablet,
-              ),
-            ];
-    } else {
-      return getItemForUser(isTablet);
-    }
-  }
-
   List<MyCustomBottomNavBarItem> getItemForUser(isTablet) {
     return [
       customNavBarItem(
@@ -254,15 +192,15 @@ class LayoutScaffold1 extends StatelessWidget {
           1,
           anyNew: false),
       customNavBarItem(
-          initialLocation: '/${AppRoutes.addScreenRoute}',
+          initialLocation: '/${AppRoutes.bookScreenRoute}',
           AppIcons.plusIconsvg,
           "",
           isTablet: isTablet,
           2,
           anyNew: false),
       customNavBarItem(
-        initialLocation: '/${AppRoutes.photoshootsScreen}',
-        AppIcons.photoshootIcon,
+        initialLocation: '/${AppRoutes.recomendedScreen}',
+        AppIcons.starIconsvg,
         "",
         isTablet: isTablet,
         3,

@@ -3,12 +3,12 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/functions/api.dart';
-import 'package:nyoko/homescreen/models/map-location-category.dart';
+import 'package:nyoko/not-used-screen/homescreen/models/map-location-category.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/homescreen/models/searchedUser.dart';
+import 'package:nyoko/not-used-screen/homescreen/models/searchedUser.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:nyoko/splash/auth_controller.dart';
-import 'package:nyoko/homescreen/models/mapLocation.dart';
+import 'package:nyoko/not-used-screen/homescreen/models/mapLocation.dart';
 
 import 'package:nyoko/Utils/functions/web-functions.dart'
     if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
@@ -110,7 +110,9 @@ class SearchData {
   /// Get a single location by slug
   Future<ExploreLocation?> getLocationBySlug(String slug) async {
     try {
-      final response = await ApiWrapper.get('/files/map-locations/$slug/');
+      final response = await ApiWrapper.get('/files/map-locations/$slug/',
+          isauthenticated:
+              Get.find<AuthController>().isLoggedIn.value ? true : false);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
         return ExploreLocation.fromJson(data);
@@ -149,7 +151,9 @@ class SearchData {
       if (categoryId != "") {
         url += '&category_id=$categoryId';
       }
-      final response = await ApiWrapper.get(url, isauthenticated: false);
+      final response = await ApiWrapper.get(url,
+          isauthenticated:
+              Get.find<AuthController>().isLoggedIn.value ? true : false);
 
       if (response.statusCode == 200) {
         final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));
@@ -164,13 +168,47 @@ class SearchData {
     }
   }
 
+  Future<RecommendedLocation?> getRecomendedLocations({int? limit}) async {
+    try {
+      String url = '/files/recommended-locations/?$limit';
+      final response = await ApiWrapper.get(url, isauthenticated: true);
+
+      if (response.statusCode == 200) {
+        final data = json.decode(utf8.decode(response.bodyBytes));
+        return RecommendedLocation.fromJson(data);
+      } else {
+        debugPrint('Failed to fetch all locations: ${response.statusCode}');
+        return null;
+      }
+    } catch (e) {
+      debugPrint('Error fetching all locations: $e');
+      return null;
+    }
+  }
+
+  Future<List<ExploreLocation>?> getLikedLocations({int? limit}) async {
+    try {
+      String url = '/files/map-locations/like';
+      final response = await ApiWrapper.get(url, isauthenticated: true);
+
+      if (response.statusCode == 200) {
+        final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));
+        return data.map((e) => ExploreLocation.fromJson(e)).toList();
+      } else {
+        debugPrint('Failed to fetch all locations: ${response.statusCode}');
+        return null;
+      }
+    } catch (e) {
+      debugPrint('Error fetching all locations: $e');
+      return null;
+    }
+  }
+
   /// Like a location by map_location_id
   Future<bool> likeLocation(String mapLocationId) async {
     try {
-      final response = await ApiWrapper.post(
-        '/files/map-locations/like',
-        body: {'map_location_id': mapLocationId},
-      );
+      final response = await ApiWrapper.post('/files/map-locations/like',
+          body: {'map_location_id': mapLocationId}, isauthenticated: true);
       if (response.statusCode == 200 || response.statusCode == 201) {
         return true;
       } else {

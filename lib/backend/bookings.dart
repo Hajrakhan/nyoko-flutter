@@ -7,7 +7,8 @@ import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/Utils/functions/parse_error.dart';
 import 'package:nyoko/backend/dispute.dart';
-import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
+import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:nyoko/not-used-screen/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/models/packages.dart';
 import 'package:nyoko/models/portfolio-images.dart';
 import 'package:nyoko/models/quote.dart';
@@ -520,6 +521,28 @@ class Bookings {
           body: {'booking_id': bookingId, 'link': link}, isauthenticated: true);
       debugPrint(utf8.decode(response.bodyBytes));
       if (response.statusCode == 200) {
+        return response.statusCode;
+      } else {
+        Map<String, dynamic> map = json.decode(response.body);
+        if (map.containsKey('message')) {
+          throw Exception(map['message']); // Server-specific error message
+        } else {
+          throw Exception(
+              "An error occurred while adding the link. Please check your link and try again.");
+        }
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<int> attachADriveLink(String link, context) async {
+    try {
+      final response = await ApiWrapper.post('/files/deliverable/add/',
+          body: {'link': link}, isauthenticated: true);
+      debugPrint(utf8.decode(response.bodyBytes));
+      if (response.statusCode == 201) {
+        showSnackBar("Link Attached", true, context);
         return response.statusCode;
       } else {
         Map<String, dynamic> map = json.decode(response.body);

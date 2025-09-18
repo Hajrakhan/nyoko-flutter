@@ -3,6 +3,8 @@ class AppIcons {
   static String homeIcon = 'assets/icons/home.svg';
   static String photoshootIcon = 'assets/icons/booking.svg';
   static String profileIconsvg = 'assets/icons/profile.svg';
+  static String starIconsvg = 'assets/icons/star.svg';
+
   static String locationIconsvg = 'assets/icons/map.svg';
   static String plusIconsvg = 'assets/icons/plus.svg';
   static String businesssvg = 'assets/icons/business.svg';

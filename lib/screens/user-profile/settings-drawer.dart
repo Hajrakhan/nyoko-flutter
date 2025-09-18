@@ -6,11 +6,11 @@ import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
-import 'package:nyoko/becomeaph/widgets/message.dart';
-import 'package:nyoko/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
-import 'package:nyoko/notifications/controller/chat_controller.dart';
-import 'package:nyoko/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/settings/setting-controller.dart';
+import 'package:nyoko/not-used-screen/becomeaph/widgets/message.dart';
+import 'package:nyoko/not-used-screen/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
+import 'package:nyoko/screens/notifications/controller/chat_controller.dart';
+import 'package:nyoko/screens/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/screens/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 import '../../Utils/consts/icons.dart';
@@ -151,44 +151,52 @@ Widget buildDrawer(BuildContext context) {
           Expanded(
             child: ListView(
               children: [
-                Obx(() {
-                  final profile = profileController.profile.value;
-                  return _drawerTile(
-                      context,
-                      profile.dataVerified == true
-                          ? 'Switch Account'
-                          : 'Become a Photographer',
-                      AppIcons.profileIconsvg, () async {
-                    if (profile.dataVerified == true) {
-                      settingController.switchProfile(context, false);
-                    } else {
-                      await settingController.isProfileSubmittedForApproval();
-                      if (settingController.isAbleToRequest.value ==
-                          "not approved") {
-                        Navigator.of(context).push(MaterialPageRoute(
-                            builder: (context) => const ProfileInReviewApp()));
-                      } else if (settingController.isAbleToRequest.value ==
-                          'approved') {
-                        print(ProfileController().ableToRequest);
-                      } else {
-                        GoRouter.of(context).go(
-                            '/${AppRoutes.userProfileRoute}/${AppRoutes.onBoardAsPhotographerScreen}');
-                      }
-                    }
-                  });
-                }),
-                _drawerTile(
-                  context,
-                  'Saved',
-                  Icons.favorite_border_outlined,
-                  () {
-                    GoRouter.of(context).go(
-                        "/${AppRoutes.userProfileRoute}/${AppRoutes.likedPhotos}");
-                  },
-                ),
+                // Obx(() {
+                //   final profile = profileController.profile.value;
+                //   return _drawerTile(
+                //       context,
+                //       profile.dataVerified == true
+                //           ? 'Switch Account'
+                //           : 'Become a Photographer',
+                //       AppIcons.profileIconsvg, () async {
+                //     if (profile.dataVerified == true) {
+                //       settingController.switchProfile(context, false);
+                //     } else {
+                //       await settingController.isProfileSubmittedForApproval();
+                //       if (settingController.isAbleToRequest.value ==
+                //           "not approved") {
+                //         Navigator.of(context).push(MaterialPageRoute(
+                //             builder: (context) => const ProfileInReviewApp()));
+                //       } else if (settingController.isAbleToRequest.value ==
+                //           'approved') {
+                //         print(ProfileController().ableToRequest);
+                //       } else {
+                //         GoRouter.of(context).go(
+                //             '/${AppRoutes.userProfileRoute}/${AppRoutes.onBoardAsPhotographerScreen}');
+                //       }
+                //     }
+                //   });
+                // }),
+
+                // _drawerTile(
+                //   context,
+                //   'Saved',
+                //   Icons.favorite_border_outlined,
+                //   () {
+                //     GoRouter.of(context).go(
+                //         "/${AppRoutes.userProfileRoute}/${AppRoutes.likedPhotos}");
+                //   },
+                // ),
                 _drawerTile(context, 'Account', AppIcons.settingsIcon, () {
                   GoRouter.of(context).go(
                       '/${AppRoutes.userProfileRoute}/${AppRoutes.accountScreen}');
+                }),
+                _drawerTile(
+                    context, 'Get in Touch', Icons.business_center_outlined,
+                    () {
+                  settingController.clearFeilds();
+                  GoRouter.of(context).go(
+                      '/${AppRoutes.userProfileRoute}/${AppRoutes.getInTouchScreen}');
                 }),
                 _drawerTile(context, 'Feedback', AppIcons.feedbackIcon, () {
                   settingController.clearFeilds();

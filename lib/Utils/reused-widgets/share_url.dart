@@ -8,7 +8,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
-import 'package:nyoko/bookings/dispute/dispute-screen.dart';
+import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
 import 'package:share_plus/share_plus.dart';
 
 class ShareUrl extends StatefulWidget {

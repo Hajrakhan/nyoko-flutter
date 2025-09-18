@@ -13,7 +13,7 @@ import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
-import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
+import 'package:nyoko/screens/settings/profile/widgets/inpurfeild.dart';
 
 class ResetPassScreen extends StatelessWidget {
   Function()? onPressed;

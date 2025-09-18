@@ -21,7 +21,7 @@ import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 import 'package:nyoko/screens/add/add-controller.dart';
-import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
+import 'package:nyoko/screens/settings/profile/widgets/inpurfeild.dart';
 
 class GetInTouchScreen extends StatefulWidget {
   const GetInTouchScreen({super.key});
@@ -44,6 +44,9 @@ class _ContactUsScreenState extends State<GetInTouchScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+        appBar: AppBar(
+          leading: backButton((context)),
+        ),
         resizeToAvoidBottomInset: true,
         extendBodyBehindAppBar: true,
         extendBody: true,

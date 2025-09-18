@@ -10,7 +10,7 @@ import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
 import 'package:nyoko/auth/controller/reset_password_controller.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
-import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
+import 'package:nyoko/screens/settings/profile/widgets/inpurfeild.dart';
 
 class ForgotPasswordWeb extends StatelessWidget {
   ForgotPasswordWeb({super.key});
