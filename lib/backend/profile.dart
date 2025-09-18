@@ -80,7 +80,7 @@ class Profile {
 
   static Future<MyShootsModel> getMyShoots() async {
     try {
-      final response = await ApiWrapper.get("/files/get-all-dilivries/ ",
+      final response = await ApiWrapper.get("/files/get-all-dilivries/",
           isauthenticated: true);
       if (response.statusCode == 200) {
         MyShootsModel mySubmissions =

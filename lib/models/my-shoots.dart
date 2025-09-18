@@ -12,8 +12,8 @@ class MyShootsModel {
   });
 
   int? count;
-  int? next;
-  int? previous;
+  String? next;
+  String? previous;
   List<MyShoots>? results;
 
   factory MyShootsModel.fromJson(String str) =>

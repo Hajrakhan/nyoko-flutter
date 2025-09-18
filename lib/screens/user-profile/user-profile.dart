@@ -52,27 +52,6 @@ class Album {
       required this.photographer});
 }
 
-final mockAlbums = [
-  Album(
-      id: 1,
-      title: "Wedding Shoot",
-      date: "May 2025",
-      image: "assets/album1.jpg",
-      photographer: "Ali Studios"),
-  Album(
-      id: 2,
-      title: "Birthday Bash",
-      date: "March 2025",
-      image: "assets/album2.jpg",
-      photographer: "Fatima Clicks"),
-  Album(
-      id: 3,
-      title: "Casual Portraits",
-      date: "January 2025",
-      image: "assets/album3.jpg",
-      photographer: "LensCraft"),
-];
-
 class UserProfileScreen extends StatefulWidget {
   const UserProfileScreen({super.key});
 
@@ -234,17 +213,17 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                           width: 22,
                         ),
                       ),
-                      //       Tab(
-                      //         icon: SvgPicture.asset(AppIcons.myShootsIcon,
-                      //             height: 22, width: 22),
-                      //       ),
-                      //       Tab(
-                      //         icon: SvgPicture.asset(
-                      //           AppIcons.shareWithMeIcon,
-                      //           height: 22,
-                      //           width: 22,
-                      //         ),
-                      //       ),
+                      // Tab(
+                      //   icon: SvgPicture.asset(AppIcons.myShootsIcon,
+                      //       height: 22, width: 22),
+                      // ),
+                      // Tab(
+                      //   icon: SvgPicture.asset(
+                      //     AppIcons.shareWithMeIcon,
+                      //     height: 22,
+                      //     width: 22,
+                      //   ),
+                      // ),
                     ],
                   ),
                 ),
@@ -256,14 +235,14 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                               submissionList: userProfileController
                                       .mapUploads.value.results ??
                                   []),
-                          //           // AlbumGrid1(
-                          //           //     albums: userProfileController
-                          //           //             .myShoots.value.results ??
-                          //           //         []),
-                          //           // AlbumGrid1(
-                          //           //     albums: userProfileController
-                          //           //             .sharedWithMe.value.results ??
-                          //           //         []),
+                          // AlbumGrid1(
+                          //     albums: userProfileController
+                          //             .myShoots.value.results ??
+                          //         []),
+                          // AlbumGrid1(
+                          //     albums: userProfileController
+                          //             .sharedWithMe.value.results ??
+                          //         []),
                         ],
                       ),
                     )),
@@ -354,6 +333,7 @@ class _AlbumGrid1State extends State<AlbumGrid1> {
       _showFolderPopup = false;
       _selectedFolder = null;
     });
+    GoRouter.of(context).pop();
   }
 
   Future<void> _pickDriveFolder() async {
@@ -408,7 +388,7 @@ class _AlbumGrid1State extends State<AlbumGrid1> {
     }
   }
 
-  void _selectFolder() async {
+  void _selectFolder(context) async {
     if (_selectedFolder != null) {
       // Handle folder selection - you can modify this to attach the folder link
       final folderId = _selectedFolder!['id'];
@@ -416,10 +396,10 @@ class _AlbumGrid1State extends State<AlbumGrid1> {
       final folderLink = 'https://drive.google.com/drive/folders/$folderId';
 
       // Set the folder link in the text field
-      int status = await Bookings().attachADriveLink(folderLink);
-      if (status == 200) {
+      int status = await Bookings().attachADriveLink(folderLink, context);
+      if (status == 201) {
         showSnackBar("Selected folder: $folderName", true, context);
-
+        Navigator.of(context, rootNavigator: true).pop();
         setState(() {
           _showFolderPopup = false;
           _selectedFolder = null;
@@ -434,20 +414,6 @@ class _AlbumGrid1State extends State<AlbumGrid1> {
   }
 
   Future<void> _handleSignOut() => _googleSignIn.disconnect();
-
-  // Method to manually show the popup for testing
-  void _showPopupForTesting() {
-    setState(() {
-      _showFolderPopup = true;
-      _loadingFolders = false;
-      // Add some mock folders for testing
-      _driveFolders = [
-        {'id': '1', 'name': 'Test Folder 1'},
-        {'id': '2', 'name': 'Test Folder 2'},
-        {'id': '3', 'name': 'My Photos Folder'},
-      ];
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -571,28 +537,21 @@ class _AlbumGrid1State extends State<AlbumGrid1> {
   }
 
   void _openPopup() {
+    String error = "";
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) {
-        return AlertDialog(
-          backgroundColor: ColorConsts.popupColor,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          title: Text("Select Google Drive Folder"),
-          content: _loadingFolders
-              ? Center(child: CircularProgressIndicator())
-              : Container(
-                  color: Colors.red
-                      .withOpacity(0.8), // Changed to red for debugging
-                  child: Center(
-                    child: Container(
-                      margin: EdgeInsets.all(20),
-                      padding: EdgeInsets.all(20),
-                      constraints: BoxConstraints(
-                        maxWidth: 400,
-                        maxHeight: MediaQuery.of(context).size.height * 0.7,
-                      ),
+      builder: (context1) {
+        return StatefulBuilder(
+          builder: (context, setStateDialog) {
+            return AlertDialog(
+              backgroundColor: ColorConsts.popupColor,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12)),
+              content: _loadingFolders
+                  ? Center(child: CircularProgressIndicator())
+                  : Container(
+                      padding: const EdgeInsets.symmetric(vertical: 10),
                       decoration: BoxDecoration(
                         color: ColorConsts.popupColor,
                         borderRadius: BorderRadius.circular(12),
@@ -605,6 +564,7 @@ class _AlbumGrid1State extends State<AlbumGrid1> {
                         ],
                       ),
                       child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Row(
@@ -622,28 +582,14 @@ class _AlbumGrid1State extends State<AlbumGrid1> {
                               ),
                             ],
                           ),
-                          SizedBox(height: 20),
-                          if (_loadingFolders)
-                            Column(
-                              children: [
-                                CircularProgressIndicator(
-                                  color: ColorConsts.kHighlightColor,
-                                ),
-                                SizedBox(height: 10),
-                                Text(
-                                  'Loading folders...',
-                                  style: TextStyle(color: Colors.white),
-                                ),
-                              ],
-                            )
-                          else if (_driveFolders.isEmpty)
-                            Text(
-                              'No folders found in your Google Drive',
-                              style: TextStyle(color: Colors.white),
-                            )
+                          const SizedBox(height: 20),
+                          if (_driveFolders.isEmpty)
+                            Text('No folders found in your Google Drive',
+                                style: TextStyle(color: Colors.white))
                           else
-                            Flexible(
+                            Container(
                               child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Container(
                                     padding:
@@ -657,12 +603,12 @@ class _AlbumGrid1State extends State<AlbumGrid1> {
                                       child:
                                           DropdownButton<Map<String, dynamic>>(
                                         isExpanded: true,
-                                        dropdownColor: ColorConsts.kCardsColor,
+                                        dropdownColor: Colors.black,
                                         hint: Text(
                                           'Select a folder',
                                           style: TextStyle(
                                               color: Colors.white,
-                                              fontSize: 14),
+                                              fontSize: 12),
                                         ),
                                         value: _selectedFolder,
                                         items: _driveFolders.map((folder) {
@@ -672,56 +618,53 @@ class _AlbumGrid1State extends State<AlbumGrid1> {
                                             child: Row(
                                               children: [
                                                 Icon(Icons.folder,
-                                                    color: ColorConsts
-                                                        .kHighlightColor),
+                                                    color: Colors.blue),
                                                 SizedBox(width: 8),
                                                 Expanded(
                                                   child: Text(
                                                     folder['name'],
                                                     overflow:
                                                         TextOverflow.ellipsis,
-                                                    style: TextStyle(
-                                                        color: Colors.white),
                                                   ),
                                                 ),
                                               ],
                                             ),
                                           );
                                         }).toList(),
-                                        onChanged:
-                                            (Map<String, dynamic>? value) {
-                                          setState(() {
+                                        onChanged: (value) {
+                                          setStateDialog(() {
                                             _selectedFolder = value;
                                           });
                                         },
                                       ),
                                     ),
                                   ),
-                                  SizedBox(height: 20),
+                                  Text(error,
+                                      style: TextStyle(
+                                          color: Colors.red, fontSize: 11)),
+                                  const SizedBox(height: 20),
                                   Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceEvenly,
                                     children: [
                                       Expanded(
-                                        child: Padding(
-                                          padding: EdgeInsets.only(right: 8),
-                                          child: buttonCustom(
-                                            context: context,
-                                            title: "Cancel",
-                                            onPressed: _cancelFolderSelection,
-                                          ),
+                                        child: buttonCustom(
+                                          context: context,
+                                          title: "Cancel",
+                                          onPressed: _cancelFolderSelection,
                                         ),
                                       ),
+                                      const SizedBox(width: 8),
                                       Expanded(
-                                        child: Padding(
-                                          padding: EdgeInsets.only(left: 8),
-                                          child: buttonCustom(
-                                            context: context,
-                                            title: "Select",
-                                            onPressed: _selectedFolder != null
-                                                ? _selectFolder
-                                                : null,
-                                          ),
+                                        child: buttonCustom(
+                                          context: context,
+                                          title: "Select",
+                                          onPressed: _selectedFolder != null
+                                              ? () => _selectFolder(context1)
+                                              : () {
+                                                  setState(() {
+                                                    error =
+                                                        "Please select a folder";
+                                                  });
+                                                },
                                         ),
                                       ),
                                     ],
@@ -732,18 +675,8 @@ class _AlbumGrid1State extends State<AlbumGrid1> {
                         ],
                       ),
                     ),
-                  ),
-                ),
-          actions: [
-            TextButton(
-              onPressed: _cancelFolderSelection,
-              child: Text("Cancel"),
-            ),
-            ElevatedButton(
-              onPressed: _selectFolder,
-              child: Text("Select"),
-            ),
-          ],
+            );
+          },
         );
       },
     );
