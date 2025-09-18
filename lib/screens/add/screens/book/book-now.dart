@@ -295,47 +295,18 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
   Widget buildBody(
       BuildContext context, List<StepModel> steps, int totalSteps) {
     return SafeArea(
-      child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Top bar with back and title
-            // const Padding(
-            //   padding: EdgeInsets.only(bottom: 12, top: 20),
-            //   child: Text(
-            //     "Embrace the journey, Cherish the Memories",
-            //     style: TextStyle(
-            //       fontSize: 22,
-            //       fontWeight: FontWeight.bold,
-            //     ),
-            //     textAlign: TextAlign.center,
-            //   ),
-            // ),
-
-            // const Text(
-            //   "From iconic landmarks to hidden gems, we capture the spirit of every destination. Relive the laughter, the wonder, and the beauty of your travels through our lens. Let us turn your adventures into timeless photographs that tell your unique story.",
-            //   style: TextStyle(
-            //     fontSize: 12,
-            //   ),
-            //   textAlign: TextAlign.center,
-            // ),
-            // // Progress bar
-            // const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                IconButton(
-                  icon: const Icon(
-                    Icons.arrow_back_ios_new_rounded,
-                    size: 20,
-                    color: ColorConsts.kHeadingsAndLogosColor,
-                  ),
-                  onPressed: () {
-                    Navigator.of(context).maybePop();
-                  },
-                ),
-                const SizedBox(width: 4),
-                const Text(
+      child: GestureDetector(
+        onTap: () {
+          // Dismiss keyboard when tapping anywhere on the screen
+          FocusScope.of(context).unfocus();
+        },
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Padding(
+                padding: EdgeInsets.fromLTRB(16.0, 0, 16.0, 0),
+                child: Text(
                   'Create New Request',
                   style: TextStyle(
                     color: ColorConsts.kHeadingsAndLogosColor,
@@ -343,56 +314,56 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Padding(
-                padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Text("Step ${currentStep + 1} of $totalSteps"),
-                  ],
-                )),
-            // Progress bar
-            Padding(
-                padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 0),
-                child: LinearProgressIndicator(
-                  value: (currentStep + 1) / totalSteps,
-                  backgroundColor: ColorConsts.kCardsColor,
-                  valueColor: const AlwaysStoppedAnimation<Color>(
-                      ColorConsts.kHighlightColor),
-                  minHeight: 6,
-                  borderRadius: BorderRadius.circular(6),
-                )),
-            const SizedBox(height: 18),
-            // Step title and subtitle
-            Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Text(
-                  steps[currentStep].title!,
-                  style: const TextStyle(
-                    color: ColorConsts.kHeadingsAndLogosColor,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 20,
-                  ),
-                )),
-            const SizedBox(height: 4),
-            Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Text(
-                  steps[currentStep].description!,
-                  style: const TextStyle(
-                    color: ColorConsts.kBodyTextColor,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
-                  ),
-                )),
-            const SizedBox(height: 10),
-            Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: _buildStepCard(totalSteps, steps))
-          ],
+              ),
+              const SizedBox(height: 8),
+              Padding(
+                  padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Text("Step ${currentStep + 1} of $totalSteps"),
+                    ],
+                  )),
+              // Progress bar
+              Padding(
+                  padding: const EdgeInsets.fromLTRB(16.0, 8.0, 16.0, 0),
+                  child: LinearProgressIndicator(
+                    value: (currentStep + 1) / totalSteps,
+                    backgroundColor: ColorConsts.kCardsColor,
+                    valueColor: const AlwaysStoppedAnimation<Color>(
+                        ColorConsts.kHighlightColor),
+                    minHeight: 6,
+                    borderRadius: BorderRadius.circular(6),
+                  )),
+              const SizedBox(height: 18),
+              // Step title and subtitle
+              Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Text(
+                    steps[currentStep].title!,
+                    style: const TextStyle(
+                      color: ColorConsts.kHeadingsAndLogosColor,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 20,
+                    ),
+                  )),
+              const SizedBox(height: 4),
+              Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Text(
+                    steps[currentStep].description!,
+                    style: const TextStyle(
+                      color: ColorConsts.kBodyTextColor,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  )),
+              const SizedBox(height: 10),
+              Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: _buildStepCard(totalSteps, steps))
+            ],
+          ),
         ),
       ),
     );

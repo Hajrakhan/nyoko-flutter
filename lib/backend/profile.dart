@@ -80,8 +80,8 @@ class Profile {
 
   static Future<MyShootsModel> getMyShoots() async {
     try {
-      final response =
-          await ApiWrapper.get("/files/user-album/", isauthenticated: true);
+      final response = await ApiWrapper.get("/files/get-all-dilivries/ ",
+          isauthenticated: true);
       if (response.statusCode == 200) {
         MyShootsModel mySubmissions =
             MyShootsModel.fromJson(utf8.decode(response.bodyBytes));

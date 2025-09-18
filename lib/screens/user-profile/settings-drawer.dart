@@ -178,15 +178,15 @@ Widget buildDrawer(BuildContext context) {
                 //   });
                 // }),
 
-                _drawerTile(
-                  context,
-                  'Saved',
-                  Icons.favorite_border_outlined,
-                  () {
-                    GoRouter.of(context).go(
-                        "/${AppRoutes.userProfileRoute}/${AppRoutes.likedPhotos}");
-                  },
-                ),
+                // _drawerTile(
+                //   context,
+                //   'Saved',
+                //   Icons.favorite_border_outlined,
+                //   () {
+                //     GoRouter.of(context).go(
+                //         "/${AppRoutes.userProfileRoute}/${AppRoutes.likedPhotos}");
+                //   },
+                // ),
                 _drawerTile(context, 'Account', AppIcons.settingsIcon, () {
                   GoRouter.of(context).go(
                       '/${AppRoutes.userProfileRoute}/${AppRoutes.accountScreen}');

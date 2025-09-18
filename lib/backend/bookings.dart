@@ -535,6 +535,27 @@ class Bookings {
     }
   }
 
+  Future<int> attachADriveLink(String link) async {
+    try {
+      final response = await ApiWrapper.post('/files/deliverable/add/',
+          body: {'link': link}, isauthenticated: true);
+      debugPrint(utf8.decode(response.bodyBytes));
+      if (response.statusCode == 200) {
+        return response.statusCode;
+      } else {
+        Map<String, dynamic> map = json.decode(response.body);
+        if (map.containsKey('message')) {
+          throw Exception(map['message']); // Server-specific error message
+        } else {
+          throw Exception(
+              "An error occurred while adding the link. Please check your link and try again.");
+        }
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
   Future<List<DateTime>> getAvailability(int id, String date) async {
     try {
       final response = await ApiWrapper.get('/booking/availability/$id/$date/',

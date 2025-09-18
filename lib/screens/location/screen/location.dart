@@ -32,7 +32,6 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
     super.initState();
     controller = Get.put(LocationController());
     lastSlug = widget.slug;
-    isLiked.value = controller.location.value!.liked;
     _fetchLocation();
   }
 
@@ -55,6 +54,8 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
     fetchError.value = '';
     try {
       await controller.fetchLocationBySlug(widget.slug);
+
+      isLiked.value = controller.location.value!.liked;
     } catch (e) {
       fetchError.value = 'Failed to fetch location. Please try again.';
     }

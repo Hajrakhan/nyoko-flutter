@@ -110,7 +110,9 @@ class SearchData {
   /// Get a single location by slug
   Future<ExploreLocation?> getLocationBySlug(String slug) async {
     try {
-      final response = await ApiWrapper.get('/files/map-locations/$slug/');
+      final response = await ApiWrapper.get('/files/map-locations/$slug/',
+          isauthenticated:
+              Get.find<AuthController>().isLoggedIn.value ? true : false);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
         return ExploreLocation.fromJson(data);
@@ -149,7 +151,9 @@ class SearchData {
       if (categoryId != "") {
         url += '&category_id=$categoryId';
       }
-      final response = await ApiWrapper.get(url, isauthenticated: false);
+      final response = await ApiWrapper.get(url,
+          isauthenticated:
+              Get.find<AuthController>().isLoggedIn.value ? true : false);
 
       if (response.statusCode == 200) {
         final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));

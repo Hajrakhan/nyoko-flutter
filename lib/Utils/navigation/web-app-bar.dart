@@ -151,13 +151,13 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                     Get.delete<AccountController>();
                     GoRouter.of(context).go('/${AppRoutes.accountScreen}');
                   }),
-              const PopupMenuDivider(),
-              popupMenuItem(
-                  text: "Saved",
-                  icon: Icons.favorite_border_outlined,
-                  onPressed: () {
-                    GoRouter.of(context).go('/${AppRoutes.likedPhotos}');
-                  }),
+              // const PopupMenuDivider(),
+              // popupMenuItem(
+              //     text: "Saved",
+              //     icon: Icons.favorite_border_outlined,
+              //     onPressed: () {
+              //       GoRouter.of(context).go('/${AppRoutes.likedPhotos}');
+              //     }),
               const PopupMenuDivider(),
               popupMenuItem(
                   text: 'Feedback',
