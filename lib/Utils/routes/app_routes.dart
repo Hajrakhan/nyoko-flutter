@@ -108,6 +108,8 @@ GoRouter appRoutes = GoRouter(
           ],
         ),
         AppRouteList()
+            .addPhoto(_shellNavigatorKey, '/${AppRoutes.addPhotoScreen}'),
+        AppRouteList()
             .bookScreen(_shellNavigatorKey, '/${AppRoutes.bookScreenRoute}'),
         AppRouteList().recomendationScreen(
             _shellNavigatorKey, '/${AppRoutes.recomendedScreen}'),
