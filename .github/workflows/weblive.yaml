@@ -28,8 +28,11 @@ jobs:
         with:
           flutter-version: 3.35.2
 
-      - name: Clear Flutter Cache
-        run: flutter clean
+      - name: Clean flutter cache
+        run: |
+          flutter clean
+          flutter pub cache repair
+          flutter pub get
 
       - name: Get dependencies
         run: flutter pub get
@@ -197,6 +200,16 @@ jobs:
             sudo ln -sf /etc/nginx/sites-available/nyoko /etc/nginx/sites-enabled/
             sudo rm -f /etc/nginx/sites-enabled/default
             sudo nginx -t && sudo systemctl reload nginx
+
+      - name: Restart Nginx
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST_LIVE }}
+          username: ${{ secrets.SSH_USERNAME_LIVE }}
+          password: ${{ secrets.SSH_PASSWORD_LIVE }}
+          port: 22
+          script: |
+            service nginx restart
 
       - name: Set permissions
         uses: appleboy/ssh-action@master
