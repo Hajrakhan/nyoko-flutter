@@ -59,7 +59,7 @@ jobs:
           password: ${{ secrets.SSH_PASSWORD_LIVE }}
           port: 22
           script: |
-            sudo tee /etc/nginx/sites-available/nyoko <<EOF
+            sudo tee /etc/nginx/sites-available/nyoko <<'EOF'
             # Redirect nyoko.com to qpcdoha.com
             server {
                 listen 80;
