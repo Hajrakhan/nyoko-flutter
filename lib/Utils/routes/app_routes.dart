@@ -91,7 +91,7 @@ GoRouter appRoutes = GoRouter(
           redirect: (context, state) {
             final path = state.uri.toString();
 
-            if (kIsWeb && state.fullPath == '/map-s') {
+            if (kIsWeb && state.fullPath == '/map-view') {
               js.WebFunctions().openUrl('/map-view');
             }
 
