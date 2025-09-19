@@ -92,7 +92,8 @@ jobs:
             # Main HTTPS server for qpcdoha.com
             server {
                 client_max_body_size 20M;
-                listen 443 ssl http2;
+                listen 443 ssl;
+                http2 on;
                 
                 # SSL configuration
                 ssl_certificate     /etc/letsencrypt/live/qpcdoha.com/fullchain.pem;
