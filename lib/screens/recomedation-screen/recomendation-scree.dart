@@ -43,10 +43,12 @@ class _RecomedationScreenState extends State<RecomedationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    bool isWeb = MediaQuery.of(context).size.width > 800;
+
     return Scaffold(
         backgroundColor: ColorConsts.kBackgroundColor,
         body: isAuthenticated
-            ? RecomedationLoggedIn()
-            : RecomedationScreenLoggedOut());
+            ? RecomedationLoggedIn(isWeb: isWeb)
+            : RecomedationScreenLoggedOut(isWeb: isWeb));
   }
 }

@@ -3,13 +3,15 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/navigation/web-app-bar.dart';
 import 'package:nyoko/screens/map-screens/controller/map_controller.dart';
 import 'package:nyoko/not-used-screen/homescreen/models/mapLocation.dart';
 import 'package:nyoko/screens/map-screens/widgets/location_card.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 class RecomedationLoggedIn extends StatefulWidget {
-  const RecomedationLoggedIn({super.key});
+  bool isWeb;
+  RecomedationLoggedIn({super.key, this.isWeb = false});
 
   @override
   State<RecomedationLoggedIn> createState() => _RecomedationLoggedInState();
@@ -29,24 +31,24 @@ class _RecomedationLoggedInState extends State<RecomedationLoggedIn> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: widget.isWeb ? MyAppBar() : null,
       backgroundColor: Colors.black,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20.0),
+          padding: widget.isWeb
+              ? EdgeInsets.only(
+                  top: 30,
+                  left: MediaQuery.of(context).size.width * 0.07,
+                  right: MediaQuery.of(context).size.width * 0.07)
+              : const EdgeInsets.all(20.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Header
               _buildHeader(),
               const SizedBox(height: 24),
-
-              // Category chips
-              // _buildCategoryChips(),
-              // const SizedBox(height: 32),
-              // Recommended Locations
               _buildRecommendedLocations(),
               const SizedBox(height: 32),
-
               // Saved Locations
               _buildSavedLocations(),
             ],
@@ -120,24 +122,46 @@ class _RecomedationLoggedInState extends State<RecomedationLoggedIn> {
               color: ColorConsts.blueColor,
             )),
           )
-        : Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Text(
-              //   'Recommended Locations',
-              //   style: AppStyles.bodyLargeBold(color: Colors.white),
-              // ),
-              // const SizedBox(height: 16),
-              ...homeController.recomendedLocations.value.locations!
-                  .map((location) => LocationCard(
-                        location: location,
+        : widget.isWeb
+            ? SizedBox(
+                height: 800,
+                child: GridView.builder(
+                    itemCount: homeController
+                        .recomendedLocations.value.locations!.length,
+                    padding: const EdgeInsets.only(top: 10),
+                    gridDelegate: //auto increase the main axis count
+                        const SliverGridDelegateWithMaxCrossAxisExtent(
+                      maxCrossAxisExtent: 300,
+                      childAspectRatio: 0.3,
+                      crossAxisSpacing: 20,
+                      mainAxisSpacing: 20,
+                    ),
+                    itemBuilder: (context, index) => LocationCard(
+                        location: homeController
+                            .recomendedLocations.value.locations![index],
+                        smallCard: true,
                         onTap: () async {
-                          GoRouter.of(context)
-                              .go('/home/location/${location.slug}');
-                        },
-                      )),
-            ],
-          ));
+                          GoRouter.of(context).go(
+                              '/home/location/${homeController.recomendedLocations.value.locations![index].slug}');
+                        })))
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Text(
+                  //   'Recommended Locations',
+                  //   style: AppStyles.bodyLargeBold(color: Colors.white),
+                  // ),
+                  // const SizedBox(height: 16),
+                  ...homeController.recomendedLocations.value.locations!
+                      .map((location) => LocationCard(
+                            location: location,
+                            onTap: () async {
+                              GoRouter.of(context)
+                                  .go('/home/location/${location.slug}');
+                            },
+                          )),
+                ],
+              ));
   }
 
   Widget _buildSavedLocations() {

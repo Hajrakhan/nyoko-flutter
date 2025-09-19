@@ -291,13 +291,9 @@ class AppRouteList {
         path: path,
         parentNavigatorKey: _shellNavigatorKey,
         redirect: (context, state) {
-          final path = state.uri.toString();
-
-          if (kIsWeb && state.fullPath == '/map-view') {
-            js.WebFunctions().openUrl('/map-view');
+          if (kIsWeb && state.fullPath == '/${AppRoutes.recomendedScreen}') {
+            js.WebFunctions().openUrl('/${AppRoutes.recomendedScreen}');
           }
-
-          return null;
         },
         builder: (_, __) {
           return RecomedationScreen();

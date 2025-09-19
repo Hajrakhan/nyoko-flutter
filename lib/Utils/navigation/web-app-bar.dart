@@ -70,14 +70,14 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                   GoRouter.of(context)
                                       .go('/${AppRoutes.mapScreen}');
                                 }, 1, iconPath: AppIcons.mapUploadsIcon),
-                                actionButton('Business', () {
+                                actionButton('Recomendation', () {
                                   GoRouter.of(context)
-                                      .go('/${AppRoutes.getInTouchScreen}');
-                                }, 1, iconPath: AppIcons.businesssvg),
-                                actionButton('Photograph', () {
+                                      .go('/${AppRoutes.recomendedScreen}');
+                                }, 2, iconPath: AppIcons.starIconsvg),
+                                actionButton('Book', () {
                                   GoRouter.of(context)
-                                      .go('/${AppRoutes.addPhotoScreen}');
-                                }, 1, iconPath: AppIcons.plusIconsvg),
+                                      .go('/${AppRoutes.bookScreenRoute}');
+                                }, 3, iconPath: AppIcons.plusIconsvg),
                               ],
                             ),
                           ),
@@ -97,16 +97,30 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                           iconPath: AppIcons.notificationsIcon,
                           iconSize: 30,
                         ),
-                        profileButton(
-                          context,
-                          SvgPicture.asset(
-                            AppIcons.profileIconsvg,
-                            width: 24,
-                            height: 24,
-                            fit: BoxFit.contain,
-                            color: ColorConsts.kBodyTextColor,
-                          ),
-                        ),
+                        !Get.find<AuthController>().isLoggedIn.value
+                            ? InkWell(
+                                onTap: () => {
+                                  GoRouter.of(context)
+                                      .go('/${AppRoutes.loginScreen}'),
+                                },
+                                child: SvgPicture.asset(
+                                  AppIcons.profileIconsvg,
+                                  width: 24,
+                                  height: 24,
+                                  fit: BoxFit.contain,
+                                  color: ColorConsts.kBodyTextColor,
+                                ),
+                              )
+                            : profileButton(
+                                context,
+                                SvgPicture.asset(
+                                  AppIcons.profileIconsvg,
+                                  width: 24,
+                                  height: 24,
+                                  fit: BoxFit.contain,
+                                  color: ColorConsts.kBodyTextColor,
+                                ),
+                              ),
                       ],
                     )),
                 const Divider(
