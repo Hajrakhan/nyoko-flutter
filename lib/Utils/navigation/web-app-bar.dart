@@ -70,14 +70,18 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                   GoRouter.of(context)
                                       .go('/${AppRoutes.mapScreen}');
                                 }, 1, iconPath: AppIcons.mapUploadsIcon),
-                                actionButton('Recomendation', () {
+                                actionButton('Recomendations', () {
                                   GoRouter.of(context)
                                       .go('/${AppRoutes.recomendedScreen}');
                                 }, 2, iconPath: AppIcons.starIconsvg),
                                 actionButton('Book', () {
                                   GoRouter.of(context)
                                       .go('/${AppRoutes.bookScreenRoute}');
-                                }, 3, iconPath: AppIcons.plusIconsvg),
+                                }, 3, iconPath: AppIcons.businesssvg),
+                                actionButton('Book', () {
+                                  GoRouter.of(context)
+                                      .go('/${AppRoutes.addPhotoScreen}');
+                                }, 4, iconPath: AppIcons.plusIconsvg),
                               ],
                             ),
                           ),
