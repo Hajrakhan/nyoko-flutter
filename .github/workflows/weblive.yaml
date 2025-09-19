@@ -26,16 +26,19 @@ jobs:
       - name: Install Flutter
         uses: subosito/flutter-action@v1
         with:
-          flutter-version: 3.24.1
+          flutter-version: 3.35.2
 
-      - name: Clear Flutter Cache
-        run: flutter clean
+      - name: Clean flutter cache
+        run: |
+          flutter clean
+          flutter pub cache repair
+          flutter pub get
 
       - name: Get dependencies
         run: flutter pub get
 
       - name: Build Release Web
-        run: flutter build web --release --web-renderer html --dart-define-from-file=env
+        run: flutter build web --release
 
       - name: Deploy to Digital Ocean
         uses: appleboy/scp-action@master
@@ -56,7 +59,7 @@ jobs:
           password: ${{ secrets.SSH_PASSWORD_LIVE }}
           port: 22
           script: |
-            sudo tee /etc/nginx/sites-available/nyoko <<EOF
+            sudo tee /etc/nginx/sites-available/nyoko <<'EOF'
             # Redirect nyoko.com to qpcdoha.com
             server {
                 listen 80;
@@ -89,7 +92,8 @@ jobs:
             # Main HTTPS server for qpcdoha.com
             server {
                 client_max_body_size 20M;
-                listen 443 ssl http2;
+                listen 443 ssl;
+                http2 on;
                 
                 # SSL configuration
                 ssl_certificate     /etc/letsencrypt/live/qpcdoha.com/fullchain.pem;
@@ -197,6 +201,16 @@ jobs:
             sudo ln -sf /etc/nginx/sites-available/nyoko /etc/nginx/sites-enabled/
             sudo rm -f /etc/nginx/sites-enabled/default
             sudo nginx -t && sudo systemctl reload nginx
+
+      - name: Restart Nginx
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST_LIVE }}
+          username: ${{ secrets.SSH_USERNAME_LIVE }}
+          password: ${{ secrets.SSH_PASSWORD_LIVE }}
+          port: 22
+          script: |
+            service nginx restart
 
       - name: Set permissions
         uses: appleboy/ssh-action@master
