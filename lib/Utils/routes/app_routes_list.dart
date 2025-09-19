@@ -352,11 +352,7 @@ class AppRouteList {
   bookScreen(_shellNavigatorKey, String route) => GoRoute(
         parentNavigatorKey: _shellNavigatorKey,
         path: route,
-        redirect: (context, state) {
-          if (kIsWeb && state.fullPath == '/${AppRoutes.bookScreenRoute}') {
-            js.WebFunctions().openUrl('/${AppRoutes.bookScreenRoute}');
-          }
-        },
+        redirect: (context, state) {},
         builder: (_, state) {
           int? locationId;
           if (state.extra != null &&
