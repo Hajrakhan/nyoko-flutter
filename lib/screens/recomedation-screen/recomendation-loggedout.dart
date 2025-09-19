@@ -9,6 +9,7 @@ import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/api.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
+import 'package:nyoko/Utils/navigation/web-app-bar.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/text_field_hints.dart'
     show TextFieldHint;
@@ -20,7 +21,8 @@ import 'package:nyoko/screens/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 class RecomedationScreenLoggedOut extends StatefulWidget {
-  const RecomedationScreenLoggedOut({super.key});
+  bool isWeb;
+  RecomedationScreenLoggedOut({super.key, this.isWeb = false});
 
   @override
   State<RecomedationScreenLoggedOut> createState() =>
@@ -47,12 +49,17 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: widget.isWeb ? MyAppBar() : null,
       backgroundColor: ColorConsts.kBackgroundColor,
       body: Container(
-          padding: const EdgeInsets.only(
-              right: AlignmentConstants.horizontalPadding,
-              top: 30,
-              left: AlignmentConstants.horizontalPadding),
+          padding: widget.isWeb
+              ? EdgeInsets.symmetric(
+                  horizontal: MediaQuery.of(context).size.width * 0.2,
+                  vertical: 50)
+              : const EdgeInsets.only(
+                  right: AlignmentConstants.horizontalPadding,
+                  top: 30,
+                  left: AlignmentConstants.horizontalPadding),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -222,13 +229,15 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
           const SizedBox(height: 40),
           Container(
             width: double.infinity,
-            constraints: const BoxConstraints(maxWidth: 400),
+            // constraints: const BoxConstraints(maxWidth: 400),
             child: ElevatedButton(
               onPressed: _handleNext,
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.grey[300],
                 foregroundColor: Colors.black,
-                padding: const EdgeInsets.symmetric(vertical: 12),
+                padding: widget.isWeb
+                    ? const EdgeInsets.symmetric(vertical: 15)
+                    : const EdgeInsets.symmetric(vertical: 12),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(15),
                 ),
@@ -288,7 +297,9 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.transparent,
                       foregroundColor: ColorConsts.kHeadingsAndLogosColor,
-                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      padding: widget.isWeb
+                          ? const EdgeInsets.symmetric(vertical: 15)
+                          : const EdgeInsets.symmetric(vertical: 10),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(15),
                         side:
@@ -308,7 +319,9 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.grey[300],
                       foregroundColor: Colors.black,
-                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      padding: widget.isWeb
+                          ? const EdgeInsets.symmetric(vertical: 15)
+                          : const EdgeInsets.symmetric(vertical: 10),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(15),
                       ),

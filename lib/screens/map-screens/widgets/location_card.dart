@@ -15,6 +15,7 @@ class LocationCard extends StatefulWidget {
   final VoidCallback onTap;
   final bool animateOnBuild;
   bool? smallCard;
+  bool? isWeb;
   final void Function(bool liked)? onLikeChanged;
 
   LocationCard({
@@ -24,6 +25,7 @@ class LocationCard extends StatefulWidget {
     this.animateOnBuild = true,
     this.onLikeChanged,
     this.smallCard = false,
+    this.isWeb = false,
   }) : super(key: key);
 
   @override
@@ -229,9 +231,11 @@ class _LocationCardState extends State<LocationCard> {
                         ),
                         const SizedBox(width: 4),
                         SizedBox(
-                          width: widget.smallCard!
-                              ? MediaQuery.of(context).size.width * 0.4
-                              : MediaQuery.of(context).size.width * 0.7,
+                          width: widget.isWeb!
+                              ? MediaQuery.of(context).size.width * 0.07
+                              : widget.smallCard!
+                                  ? MediaQuery.of(context).size.width * 0.4
+                                  : MediaQuery.of(context).size.width * 0.7,
                           child: Text(
                             widget.location.address ?? "",
                             maxLines: 2,

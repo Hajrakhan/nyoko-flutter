@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
@@ -117,48 +118,93 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
 
   int _currentPackagePage = 0; // Add this to the _RequestQuoteScreenState class
   int? get locationId => widget.locationId;
+
+  // Helper method to safely get values from LocalStorage
+  String _getStorageValue(LocalStorage storage, String key,
+      {String defaultValue = ''}) {
+    try {
+      final value = storage.getItem(key);
+      if (value == null) {
+        debugPrint('Storage key "$key" returned null');
+        return defaultValue;
+      }
+      if (value is String) {
+        return value.isNotEmpty ? value : defaultValue;
+      }
+      // Convert non-string values to string
+      return value.toString().isNotEmpty ? value.toString() : defaultValue;
+    } catch (e) {
+      debugPrint('Error getting storage value for key "$key": $e');
+      return defaultValue;
+    }
+  }
+
   // integrate with backend
   Future<void> _createQuote(int package) async {
     setState(() => _isLoading = true);
     try {
+      // Web-specific null safety check
+      if (kIsWeb) {
+        debugPrint('Creating quote for web platform');
+      }
       String email;
       String phoneNumber;
       if (isLoggedIn) {
         await Auth.me(); // refresh user info
         final storage = LocalStorage('nyoko');
         await storage.ready;
-        email = storage.getItem('email') ?? '';
-        final dynamic storedPhone = storage.getItem('phone');
-        phoneNumber = storedPhone is String && storedPhone.isNotEmpty
-            ? storedPhone
-            : '00000000';
+
+        // Safely get email and phone using helper method
+        email = _getStorageValue(storage, 'email');
+        phoneNumber =
+            _getStorageValue(storage, 'phone', defaultValue: '00000000');
+
+        // Ensure we don't pass null values
+        if (email.isEmpty) {
+          throw Exception('Email not found in storage');
+        }
       } else {
-        email = _emailController.text;
-        phoneNumber = _phoneController.text;
+        email = _emailController.text.trim();
+        phoneNumber = _phoneController.text.trim();
+
+        // Validate non-empty values before proceeding
+        if (email.isEmpty || phoneNumber.isEmpty) {
+          throw Exception('Email and phone number are required');
+        }
       }
       final startDate = _selectedDate;
       final endDate = _selectedDuration != null
           ? startDate?.add(Duration(hours: _selectedDuration!.inHours))
           : _selectedDate;
+      // Ensure all required fields have valid values
+      final categoryId = controller.selectedCategory.value.id ?? 3;
+      final location = createBookingController.location.value.isNotEmpty
+          ? createBookingController.location.value
+          : 'Location not specified';
+      final description = _additionalDescriptionController.text.trim();
+
       final quote = CreateQuoteModel(
-        category: controller.selectedCategory.value.id ?? 3,
+        category: categoryId,
         customerEmail: email,
         phoneNumber: phoneNumber,
         startDate: startDate?.toIso8601String(),
         endDate: endDate?.toIso8601String(),
-        location: createBookingController.location.value,
+        location: location,
         lat: createBookingController.myLocation.value.latitude
             .toStringAsFixed(6),
         lng: createBookingController.myLocation.value.longitude
             .toStringAsFixed(6),
         funnelPackage: package,
-        description: _additionalDescriptionController.text,
-        isBusiness: _usageType == 'Business' ? true : false,
+        description: description.isNotEmpty ? description : null,
+        isBusiness: _usageType == 'Business',
       );
+      // Debug print to check quote data before sending
+      debugPrint('Quote data: ${quote.toJson()}');
+
       Map<String, dynamic> response =
           await AddServices().createQuote(quote, isLoggedIn);
       setState(() => _isLoading = false);
-      debugPrint(response.toString());
+      debugPrint('Response: ${response.toString()}');
       if (response['status'] == 201) {
         _showSuccessScreen();
       } else {
@@ -197,14 +243,20 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
   @override
   void initState() {
     // TODO: implement initState
-    controller.searchController.value.text = "";
-    controller.selectedCategory.value.id = null;
-    controller.getAllCategories();
-    createBookingController.reset();
-    if (isLoggedIn) {
-      setState(() {
-        currentStep = 0; // Start at the first visible step for logged-in users
-      });
+    try {
+      controller.searchController.value.text = "";
+      controller.selectedCategory.value.id = null;
+      controller.getAllCategories();
+      createBookingController.reset();
+      if (isLoggedIn) {
+        setState(() {
+          currentStep =
+              0; // Start at the first visible step for logged-in users
+        });
+      }
+    } catch (e) {
+      print('Error in initState: $e');
+      // Handle initialization error gracefully
     }
     super.initState();
   }
