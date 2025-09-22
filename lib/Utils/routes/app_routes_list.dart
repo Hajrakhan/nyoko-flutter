@@ -72,8 +72,6 @@ class AppRouteList {
                 _shellNavigatorKey, '${AppRoutes.getInTouchScreen}'),
             AppRouteList().viewImagesScreen(
                 _shellNavigatorKey, '${AppRoutes.viewImageScreen}/:id'),
-            AppRouteList()
-                .likedPhotos(_shellNavigatorKey, AppRoutes.likedPhotos),
             AppRouteList().profileScreen(
                 _shellNavigatorKey, '${AppRoutes.profileScreen}/:index'),
             AppRouteList()
@@ -84,8 +82,6 @@ class AppRouteList {
                 _shellNavigatorKey, AppRoutes.sendinviteScreen),
             AppRouteList().privacyPolicyScreen(
                 _shellNavigatorKey, AppRoutes.privacyPolicyScreen),
-            AppRouteList()
-                .packagesScreen(_shellNavigatorKey, AppRoutes.packagesScreen),
             AppRouteList()
                 .feedbackScreen(_shellNavigatorKey, AppRoutes.feedbackScreen),
           ]);
@@ -153,103 +149,9 @@ class AppRouteList {
       path: path,
       builder: (_, __) => PrivacyPolicy());
 
-  photoshootDetailScreen(_shellNavigatorKey) => GoRoute(
-          parentNavigatorKey: _shellNavigatorKey,
-          path: '${AppRoutes.photoshootDetailScreen}/:id',
-          redirect: (context, state) => redirect(context),
-          builder: (context, state) {
-            int bookingId =
-                int.parse(decodeBookingId(state.pathParameters['id']!)!);
-
-            return ViewBookingDetailScreen(
-              bookingId: bookingId,
-            );
-          },
-          routes: [
-            AppRouteList().bookingsHistory(_shellNavigatorKey),
-            AppRouteList()
-                .feedbackScreen(_shellNavigatorKey, AppRoutes.feedbackScreen),
-            AppRouteList().photoshootHistoryDetailScreen(_shellNavigatorKey),
-            // AppRouteList().viewDrivePhotos(_shellNavigatorKey),
-          ]);
-
-  //  viewDrivePhotos(_shellNavigatorKey) => GoRoute(
-  //   path: AppRoutes.bookingsHistory,
-  //   redirect: (context, state) => redirect(context),
-  //   builder: (_, __) => DriveFilesScreen(),
-  //   );
-
-  photoshootHistoryDetailScreen(_shellNavigatorKey) => GoRoute(
-        parentNavigatorKey: _shellNavigatorKey,
-        path: '${AppRoutes.photoshootDetailHistoryScreen}/:history-id',
-        redirect: (context, state) => redirect(context),
-        builder: (context, state) {
-          Get.delete<BookingDetailController>();
-          int bookingId =
-              int.parse(decodeBookingId(state.pathParameters['history-id']!)!);
-
-          return ViewBookingDetailScreen(
-            bookingId: bookingId,
-          );
-        },
-      );
-  bookingsHistory(_shellNavigatorKey) => GoRoute(
-          path: AppRoutes.bookingsHistory,
-          redirect: (context, state) => redirect(context),
-          builder: (_, __) => BookingHistory(),
-          routes: [
-            AppRouteList().photoshootHistoryDetailScreen(_shellNavigatorKey),
-          ]);
-  packagesScreen(_shellNavigatorKey, String path) => GoRoute(
-          path: path,
-          parentNavigatorKey: _shellNavigatorKey,
-          redirect: (context, state) => redirect(context),
-          builder: (_, __) => PackagesScreen(),
-          routes: [
-            AppRouteList().createPackageScreen(_shellNavigatorKey),
-            AppRouteList().packagesDetailScreen(_shellNavigatorKey),
-          ]);
-  packagesDetailScreen(_shellNavigatorKey) => GoRoute(
-          parentNavigatorKey: _shellNavigatorKey,
-          path: '${AppRoutes.packagesDetailScreen}/:packageDetailId',
-          redirect: (context, state) {
-            return null;
-          },
-          builder: (_, __) {
-            int id = int.parse(
-                decodeBookingId(__.pathParameters['packageDetailId']!));
-
-            return PackageDetailScreen(
-              packageId: id,
-            );
-          },
-          routes: [
-            AppRouteList().packagesPortfolioScreen(_shellNavigatorKey),
-          ]);
-
-  packagesPortfolioScreen(_shellNavigatorKey) => GoRoute(
-      parentNavigatorKey: _shellNavigatorKey,
-      path: AppRoutes.packagesPortfolioScreen,
-      builder: (_, __) {
-        return PackagePortfolio();
-      });
-  createPackageScreen(_shellNavigatorKey) => GoRoute(
-      path: AppRoutes.createPackageScreen,
-      redirect: (context, state) => redirect(context),
-      builder: (_, __) => CreatePackage());
-  checklistScreen(_shellNavigatorKey) => GoRoute(
-        path: AppRoutes.checklistScreen,
-        parentNavigatorKey: _shellNavigatorKey,
-        redirect: (context, state) => redirect(context),
-        builder: (_, __) => const ChecklistScreen(),
-      );
-  leaderBoardScreen(_shellNavigatorKey) => GoRoute(
-      path: AppRoutes.leaderBoardScreen,
-      parentNavigatorKey: _shellNavigatorKey,
-      builder: (_, __) => LeaderBoardScreen());
   locationDetailScreen(_shellNavigatorKey) => GoRoute(
         path: AppRoutes.locationDetailScreen,
-        // parentNavigatorKey: _shellNavigatorKey,
+        parentNavigatorKey: _shellNavigatorKey,
         builder: (context, state) {
           final slug = state.pathParameters['slug']!;
           return LocationDetailScreen(slug: slug);
@@ -265,13 +167,8 @@ class AppRouteList {
             AppRouteList().deleteAccount(_shellNavigatorKey),
             AppRouteList().changeEmail(_shellNavigatorKey),
             AppRouteList().changePassword(_shellNavigatorKey),
-            AppRouteList().revenueScreen(_shellNavigatorKey),
           ]);
-  revenueScreen(_shellNavigatorKey) => GoRoute(
-      path: AppRoutes.revenueScreenScreen,
-      parentNavigatorKey: _shellNavigatorKey,
-      redirect: (context, state) => redirect(context),
-      builder: (_, __) => RevenueScreen());
+
   profileScreen(_shellNavigatorKey, String path) => GoRoute(
         parentNavigatorKey: _shellNavigatorKey,
         path: path,
@@ -397,20 +294,6 @@ class AppRouteList {
       redirect: (context, state) => redirect(context),
       builder: (_, __) => InviteScreen());
 
-  likedPhotos(_shellNavigatorKey, String path) => GoRoute(
-        parentNavigatorKey: _shellNavigatorKey,
-        path: path,
-        redirect: (context, state) {
-          if (kIsWeb && state.fullPath == '/${AppRoutes.likedPhotos}') {
-            js.WebFunctions().openUrl('/${AppRoutes.likedPhotos}');
-          } else {
-            return redirectToLogin(state);
-          }
-        },
-        builder: (_, __) {
-          return LikedPhotos();
-        },
-      );
   viewImagesScreen(_shellNavigatorKey, String path) => GoRoute(
         parentNavigatorKey: _shellNavigatorKey,
         path: path,
@@ -436,4 +319,101 @@ class AppRouteList {
       path: AppRoutes.quoteScreen,
       parentNavigatorKey: _shellNavigatorKey,
       builder: (_, __) => const RequestQuoteScreen());
+
+  //noot used routes
+
+  // photoshootDetailScreen(_shellNavigatorKey) => GoRoute(
+  //         parentNavigatorKey: _shellNavigatorKey,
+  //         path: '${AppRoutes.photoshootDetailScreen}/:id',
+  //         redirect: (context, state) => redirect(context),
+  //         builder: (context, state) {
+  //           int bookingId =
+  //               int.parse(decodeBookingId(state.pathParameters['id']!)!);
+
+  //           return ViewBookingDetailScreen(
+  //             bookingId: bookingId,
+  //           );
+  //         },
+  //         routes: [
+  //           AppRouteList().bookingsHistory(_shellNavigatorKey),
+  //           AppRouteList()
+  //               .feedbackScreen(_shellNavigatorKey, AppRoutes.feedbackScreen),
+  //           AppRouteList().photoshootHistoryDetailScreen(_shellNavigatorKey),
+  //           // AppRouteList().viewDrivePhotos(_shellNavigatorKey),
+  //         ]);
+
+  // //  viewDrivePhotos(_shellNavigatorKey) => GoRoute(
+  // //   path: AppRoutes.bookingsHistory,
+  // //   redirect: (context, state) => redirect(context),
+  // //   builder: (_, __) => DriveFilesScreen(),
+  // //   );
+
+  // photoshootHistoryDetailScreen(_shellNavigatorKey) => GoRoute(
+  //       parentNavigatorKey: _shellNavigatorKey,
+  //       path: '${AppRoutes.photoshootDetailHistoryScreen}/:history-id',
+  //       redirect: (context, state) => redirect(context),
+  //       builder: (context, state) {
+  //         Get.delete<BookingDetailController>();
+  //         int bookingId =
+  //             int.parse(decodeBookingId(state.pathParameters['history-id']!)!);
+
+  //         return ViewBookingDetailScreen(
+  //           bookingId: bookingId,
+  //         );
+  //       },
+  //     );
+  // bookingsHistory(_shellNavigatorKey) => GoRoute(
+  //         path: AppRoutes.bookingsHistory,
+  //         redirect: (context, state) => redirect(context),
+  //         builder: (_, __) => BookingHistory(),
+  //         routes: [
+  //           AppRouteList().photoshootHistoryDetailScreen(_shellNavigatorKey),
+  //         ]);
+  // packagesScreen(_shellNavigatorKey, String path) => GoRoute(
+  //         path: path,
+  //         parentNavigatorKey: _shellNavigatorKey,
+  //         redirect: (context, state) => redirect(context),
+  //         builder: (_, __) => PackagesScreen(),
+  //         routes: [
+  //           AppRouteList().createPackageScreen(_shellNavigatorKey),
+  //           AppRouteList().packagesDetailScreen(_shellNavigatorKey),
+  //         ]);
+  // packagesDetailScreen(_shellNavigatorKey) => GoRoute(
+  //         parentNavigatorKey: _shellNavigatorKey,
+  //         path: '${AppRoutes.packagesDetailScreen}/:packageDetailId',
+  //         redirect: (context, state) {
+  //           return null;
+  //         },
+  //         builder: (_, __) {
+  //           int id = int.parse(
+  //               decodeBookingId(__.pathParameters['packageDetailId']!));
+
+  //           return PackageDetailScreen(
+  //             packageId: id,
+  //           );
+  //         },
+  //         routes: [
+  //           AppRouteList().packagesPortfolioScreen(_shellNavigatorKey),
+  //         ]);
+
+  // packagesPortfolioScreen(_shellNavigatorKey) => GoRoute(
+  //     parentNavigatorKey: _shellNavigatorKey,
+  //     path: AppRoutes.packagesPortfolioScreen,
+  //     builder: (_, __) {
+  //       return PackagePortfolio();
+  //     });
+  // createPackageScreen(_shellNavigatorKey) => GoRoute(
+  //     path: AppRoutes.createPackageScreen,
+  //     redirect: (context, state) => redirect(context),
+  //     builder: (_, __) => CreatePackage());
+  // checklistScreen(_shellNavigatorKey) => GoRoute(
+  //       path: AppRoutes.checklistScreen,
+  //       parentNavigatorKey: _shellNavigatorKey,
+  //       redirect: (context, state) => redirect(context),
+  //       builder: (_, __) => const ChecklistScreen(),
+  //     );
+  // leaderBoardScreen(_shellNavigatorKey) => GoRoute(
+  //     path: AppRoutes.leaderBoardScreen,
+  //     parentNavigatorKey: _shellNavigatorKey,
+  //     builder: (_, __) => LeaderBoardScreen());
 }

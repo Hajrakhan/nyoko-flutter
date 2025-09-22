@@ -9,6 +9,9 @@ import 'package:nyoko/not-used-screen/homescreen/models/mapLocation.dart';
 class MapController extends GetxController {
   RxBool showMap = true.obs;
   Rx<TextEditingController> searchController = TextEditingController().obs;
+  ExploreLocation? selectedLocation;
+  RxString selectedCategoryId = "".obs;
+  int selectedSegment = 0; // 0: Map, 1: List
 
   Rx<BookingCatagory?> selectedCategory = Rx<BookingCatagory?>(null);
   // Map Locations State

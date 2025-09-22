@@ -1,22 +1,8 @@
 import 'dart:convert';
-import 'package:flutter/foundation.dart';
-import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
-import 'package:http/http.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:nyoko/Utils/functions/api.dart';
-import 'package:nyoko/Utils/functions/parse_error.dart';
-import 'package:nyoko/backend/dispute.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/models/bookings.dart';
-import 'package:nyoko/models/packages.dart';
-import 'package:nyoko/models/portfolio-images.dart';
-import 'package:nyoko/models/quote.dart';
 import 'package:nyoko/screens/feed-screen/feed-screen.dart';
 import 'package:nyoko/splash/auth_controller.dart';
-
-import 'package:nyoko/Utils/functions/facebook_pixel.dart'
-    if (dart.library.io) 'package:nyoko/Utils/functions/facebook-pixel-app.dart'
-    as facebookPixel;
 
 class FeedService {
   //call the getBookings api on init
@@ -30,10 +16,14 @@ class FeedService {
       'page': page.toString(),
       'page_size': pageSize.toString(),
     };
-    try {
-      final response =
-          await ApiWrapper.get('/files/feed/', isauthenticated: false);
 
+    try {
+      final response = await ApiWrapper.get(
+          '/files/feed/?page_size=$pageSize&page=$page',
+          isauthenticated: Get.find<AuthController>().isLoggedIn.value);
+      print(
+        '/files/feed/?page_size=$pageSize&page=$page',
+      );
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
         return FeedResponse.fromJson(data);

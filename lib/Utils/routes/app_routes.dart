@@ -76,7 +76,7 @@ GoRouter appRoutes = GoRouter(
             return null;
           },
           pageBuilder: (BuildContext context, state) {
-            return NoTransitionPage(child: HomeScreen(key: UniqueKey()));
+            return NoTransitionPage(child: HomeScreen());
           },
           routes: [
             AppRouteList().locationDetailScreen(_shellNavigatorKey),
@@ -98,7 +98,7 @@ GoRouter appRoutes = GoRouter(
             return null;
           },
           pageBuilder: (BuildContext context, state) {
-            return NoTransitionPage(child: MapScreen(key: UniqueKey()));
+            return NoTransitionPage(child: MapScreen());
           },
           routes: [
             AppRouteList().quoteScreen(
@@ -113,8 +113,6 @@ GoRouter appRoutes = GoRouter(
             .bookScreen(_shellNavigatorKey, '/${AppRoutes.bookScreenRoute}'),
         AppRouteList().recomendationScreen(
             _shellNavigatorKey, '/${AppRoutes.recomendedScreen}'),
-        AppRouteList()
-            .bookScreen(_shellNavigatorKey, '/${AppRoutes.bookScreenRoute}'),
         AppRouteList().getInTouchScreen(
             _shellNavigatorKey, '/${AppRoutes.getInTouchScreen}'),
         AppRouteList().viewImagesScreen(
@@ -128,11 +126,7 @@ GoRouter appRoutes = GoRouter(
         AppRouteList().privacyPolicyScreen(
             _shellNavigatorKey, '/${AppRoutes.privacyPolicyScreen}'),
         AppRouteList()
-            .packagesScreen(_shellNavigatorKey, '/${AppRoutes.packagesScreen}'),
-        AppRouteList()
             .feedbackScreen(_shellNavigatorKey, '/${AppRoutes.feedbackScreen}'),
-        AppRouteList()
-            .likedPhotos(_shellNavigatorKey, '/${AppRoutes.likedPhotos}'),
         AppRouteList()
             .accountScreen(_shellNavigatorKey, '/${AppRoutes.accountScreen}'),
         GoRoute(
@@ -145,7 +139,6 @@ GoRouter appRoutes = GoRouter(
             routes: [
               AppRouteList()
                   .feedbackScreen(_shellNavigatorKey, AppRoutes.feedbackScreen),
-              AppRouteList().photoshootDetailScreen(_shellNavigatorKey),
             ]),
         AppRouteList()
             .loginScreen(_shellNavigatorKey, '/${AppRoutes.loginScreen}'),

@@ -60,7 +60,7 @@ class AppIcons {
 
   //error
   static String errorIcon = 'assets/icons/error.svg';
-  static String successIcon = 'assets/icons/success.svg';
+  static String successIcon = 'assets/icons/sucess.svg';
 
   //user profileIcon
   static String shareWithMeIcon = 'assets/icons/shared_with_me.svg';

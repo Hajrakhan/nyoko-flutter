@@ -198,9 +198,7 @@ class _LocationCardState extends State<LocationCard> {
                                   isFavorite
                                       ? Icons.favorite
                                       : Icons.favorite_border,
-                                  color: widget.location.liked
-                                      ? Colors.red
-                                      : Colors.white,
+                                  color: isFavorite ? Colors.red : Colors.white,
                                   size: 20,
                                 ),
                               ),

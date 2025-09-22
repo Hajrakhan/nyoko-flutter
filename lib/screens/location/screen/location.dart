@@ -5,6 +5,7 @@ import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import '../controller/location_controller.dart';
 import '../../../Utils/consts/color_consts.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -30,7 +31,8 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
   @override
   void initState() {
     super.initState();
-    controller = Get.put(LocationController());
+    controller = Get.put(LocationController(), tag: widget.slug);
+
     lastSlug = widget.slug;
     _fetchLocation();
   }
@@ -328,8 +330,11 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                                     return LocationCard(
                                       location: loc,
                                       onTap: () {
-                                        GoRouter.of(context)
-                                            .go('/home/location/${loc.slug}');
+                                        Navigator.of(context).push(
+                                            MaterialPageRoute(
+                                                builder: (context) =>
+                                                    LocationDetailScreen(
+                                                        slug: loc.slug)));
                                       },
                                       animateOnBuild: false,
                                     );
@@ -393,7 +398,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                     ),
                   ),
                 )),
-            if (isLiked.value == true)
+            if (Get.find<AuthController>().isLoggedIn.value == true)
               Positioned(
                 top: 36,
                 right: 16,
@@ -402,11 +407,16 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                   onTap: () async {
                     final backendResult = await _likeOrUnlikeLocation(
                         location.liked, location.id);
-                    if (!backendResult) {
-                      showSnackBar('Failed to save location', false, context);
+                    if (backendResult) {
+                      isLiked.value = !isLiked.value;
+                      if (isLiked.value == true) {
+                        showSnackBar('Location Saved', true, context);
+                      } else {
+                        showSnackBar('Location un saved', true, context);
+                      }
                     } else {
-                      isLiked.value = false;
-                      showSnackBar('Location un Saved', true, context);
+                      showSnackBar(
+                          'Failed to save location, Try again', false, context);
                     }
                   },
                   child: Container(
@@ -416,15 +426,17 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
-                      Icons.favorite,
-                      color: Colors.red,
+                      isLiked.value == false
+                          ? Icons.favorite_border
+                          : Icons.favorite,
+                      color: isLiked.value == false ? Colors.white : Colors.red,
                       size: 20,
                     ),
                   ),
                 )),
               ),
-
-            if (isLiked.value == false)
+            if (isLiked.value == false &&
+                Get.find<AuthController>().isLoggedIn.value == true)
               Positioned(
                 left: 0,
                 right: 0,

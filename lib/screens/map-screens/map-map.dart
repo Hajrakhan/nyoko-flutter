@@ -10,6 +10,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/screens/common-widgets/appbar-with-notification.dart';
+import 'package:nyoko/screens/location/screen/location.dart';
 import '../../Utils/consts/color_consts.dart';
 import 'controller/map_controller.dart';
 import '../../not-used-screen/homescreen/models/mapLocation.dart';
@@ -60,21 +61,22 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
   ''';
 
   BitmapDescriptor? _cameraIcon;
-  int _selectedSegment = 0; // 0: Map, 1: List
 
   final MapController controller = Get.put(MapController());
 
   // --- New state for selected location ---
-  ExploreLocation? _selectedLocation;
 
   // --- Category selection state ---
-  RxString _selectedCategoryId = "".obs;
 
   @override
   void initState() {
+    controller.mapLocations.clear();
     controller.searchController.value.text = "";
     controller.showMap.value = true;
     controller.mapSearchLocations.clear();
+    controller.selectedLocation = null;
+    controller.selectedCategoryId.value = "";
+    controller.selectedSegment = 0;
 
     controller.fetchLocationAndCategories();
     super.initState();
@@ -82,7 +84,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
 
     // Listen for when locations are loaded and auto-select location with ID 38
     ever(controller.mapLocations, (locations) {
-      if (locations.isNotEmpty && _selectedLocation == null) {
+      if (locations.isNotEmpty && controller.selectedLocation == null) {
         // Delay to ensure map is ready
         Future.delayed(const Duration(milliseconds: 100), () {
           if (_isMapReady) {
@@ -109,7 +111,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
     // Ensure we're in the correct widget context
     if (mounted) {
       setState(() {
-        _selectedLocation = targetLocation;
+        controller.selectedLocation = targetLocation;
       });
 
       // Animate camera to the selected location
@@ -147,7 +149,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                   title: entry.value.name, snippet: entry.value.address),
               onTap: () {
                 setState(() {
-                  _selectedLocation = entry.value;
+                  controller.selectedLocation = entry.value;
                 });
               },
             ))
@@ -156,7 +158,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
 
   void _dismissLocationCard() {
     setState(() {
-      _selectedLocation = null;
+      controller.selectedLocation = null;
     });
   }
 
@@ -209,8 +211,9 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                     // First item is "All"
                                     return Obx(() {
                                       if (index == 0) {
-                                        final isSelected =
-                                            _selectedCategoryId.value == "";
+                                        final isSelected = controller
+                                                .selectedCategoryId.value ==
+                                            "";
                                         return Container(
                                           margin:
                                               const EdgeInsets.only(right: 12),
@@ -218,7 +221,8 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                             onTap: () {
                                               EasyLoading.show(
                                                   status: "Loading");
-                                              _selectedCategoryId.value = "";
+                                              controller.selectedCategoryId
+                                                  .value = "";
                                               // Show all locations
 
                                               controller.fetchMapLocations("",
@@ -289,35 +293,53 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                         margin:
                                             const EdgeInsets.only(right: 12),
                                         child: GestureDetector(
-                                          onTap: () {
+                                          onTap: () async {
                                             // setState(() {
                                             EasyLoading.show(status: "Loading");
-                                            _selectedCategoryId.value =
-                                                category.id!;
+                                            controller.selectedCategoryId
+                                                .value = category.id!;
                                             // });
                                             // TODO: Filter locations by selected category
                                             // For now, we'll just refresh the current locations
-                                            controller.fetchMapLocations(
+                                            await controller.fetchMapLocations(
                                               "",
-                                              categoryId:
-                                                  _selectedCategoryId.value,
+                                              categoryId: controller
+                                                  .selectedCategoryId.value,
                                             );
+
+                                            if (controller.selectedLocation !=
+                                                null) {
+                                              if (controller
+                                                  .mapLocations.isNotEmpty) {
+                                                _autoSelectLocationWithId(
+                                                    int.parse(controller
+                                                        .mapLocations
+                                                        .first
+                                                        .id));
+                                              } else {
+                                                controller.selectedLocation =
+                                                    null;
+                                              }
+                                            }
+
                                             EasyLoading.dismiss();
                                           },
                                           child: Container(
                                             padding: const EdgeInsets.symmetric(
                                                 horizontal: 14, vertical: 1),
                                             decoration: BoxDecoration(
-                                              color:
-                                                  _selectedCategoryId.value ==
-                                                          category.id
-                                                      ? ColorConsts.blueColor
-                                                      : ColorConsts
-                                                          .kInputFieldColor,
+                                              color: controller
+                                                          .selectedCategoryId
+                                                          .value ==
+                                                      category.id
+                                                  ? ColorConsts.blueColor
+                                                  : ColorConsts
+                                                      .kInputFieldColor,
                                               borderRadius:
                                                   BorderRadius.circular(25),
                                               border: Border.all(
-                                                color: _selectedCategoryId
+                                                color: controller
+                                                            .selectedCategoryId
                                                             .value ==
                                                         category.id
                                                     ? ColorConsts.blueColor
@@ -334,7 +356,8 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                                   Image.asset(
                                                     'assets/category-icons/${category.icon}',
                                                     width: 14,
-                                                    color: _selectedCategoryId
+                                                    color: controller
+                                                                .selectedCategoryId
                                                                 .value ==
                                                             category.id
                                                         ? Colors.black
@@ -345,7 +368,8 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                                 Text(
                                                   category.name ?? 'Category',
                                                   style: TextStyle(
-                                                    color: _selectedCategoryId
+                                                    color: controller
+                                                                .selectedCategoryId
                                                                 .value ==
                                                             category.id
                                                         ? Colors.white
@@ -389,10 +413,12 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                 GestureDetector(
                                   onTap: () {
                                     setState(() {
-                                      _selectedSegment =
-                                          _selectedSegment == 0 ? 1 : 0;
+                                      controller.selectedSegment =
+                                          controller.selectedSegment == 0
+                                              ? 1
+                                              : 0;
                                       // Dismiss card when switching
-                                      _selectedLocation = null;
+                                      controller.selectedLocation = null;
                                     });
                                   },
                                   child: Container(
@@ -423,7 +449,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                           MainAxisAlignment.center,
                                       children: [
                                         Icon(
-                                          _selectedSegment == 0
+                                          controller.selectedSegment == 0
                                               ? Icons.location_on_outlined
                                               : CupertinoIcons.map,
                                           size: isTablet ? 30 : 22,
@@ -431,7 +457,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                         ),
                                         const SizedBox(width: 8),
                                         Text(
-                                          _selectedSegment == 0
+                                          controller.selectedSegment == 0
                                               ? "Locations"
                                               : "Map",
                                           style: TextStyle(
@@ -462,7 +488,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                     Obx(() => controller.showMap.value
                         ? Expanded(
                             child: IndexedStack(
-                              index: _selectedSegment,
+                              index: controller.selectedSegment,
                               children: [
                                 // Map view
                                 Stack(
@@ -494,7 +520,8 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                             final locations =
                                                 controller.mapLocations;
                                             if (locations.isNotEmpty &&
-                                                _selectedLocation == null) {
+                                                controller.selectedLocation ==
+                                                    null) {
                                               // Small delay to ensure map is fully ready
                                               Future.delayed(
                                                   const Duration(
@@ -513,7 +540,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                         zoomGesturesEnabled: true,
                                       ),
                                     )),
-                                    if (_selectedLocation != null)
+                                    if (controller.selectedLocation != null)
                                       Positioned(
                                         left: 0,
                                         right: 0,
@@ -522,8 +549,8 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                           child: GestureDetector(
                                             onTap: () {},
                                             child: Dismissible(
-                                              key: ValueKey(
-                                                  _selectedLocation!.id),
+                                              key: ValueKey(controller
+                                                  .selectedLocation!.id),
                                               direction: DismissDirection.down,
                                               onDismissed: (_) =>
                                                   _dismissLocationCard(),
@@ -544,22 +571,21 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                                           borderRadius:
                                                               BorderRadius
                                                                   .circular(16),
-                                                          boxShadow: [
+                                                          boxShadow: const [
                                                             BoxShadow(
                                                               blurRadius: 24,
                                                               spreadRadius: 2,
                                                               offset:
-                                                                  const Offset(
-                                                                      0, 8),
+                                                                  Offset(0, 8),
                                                             ),
                                                           ],
                                                         ),
                                                         child: LocationCard(
-                                                          location:
-                                                              _selectedLocation!,
+                                                          location: controller
+                                                              .selectedLocation!,
                                                           onTap: () async {
                                                             GoRouter.of(context)
-                                                                .go('/home/location/${_selectedLocation!.slug}');
+                                                                .go('/map-view/location/${controller.selectedLocation!.slug}');
                                                           },
                                                           smallCard: true,
                                                           animateOnBuild: false,
@@ -759,7 +785,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                           controller.searchController.value.text =
                               location.name;
                           controller.mapLocations.value = [location];
-                          _selectedLocation = location;
+                          controller.selectedLocation = location;
                           controller.mapLocationsLoading.value = false;
                           controller.mapSearchLocations.clear();
                           controller.mapSearchLocationsLoading.value = false;
