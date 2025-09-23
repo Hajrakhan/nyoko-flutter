@@ -142,7 +142,9 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                       children: [
                         SizedBox(
                           width: double.infinity,
-                          height: isTablet ? 500 : 360,
+                          height: isTablet
+                              ? 500
+                              : MediaQuery.of(context).size.height * 0.54,
                           child: PageView.builder(
                             controller: _pageController,
                             itemCount: location.images.length,
@@ -225,7 +227,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                     ),
                   Padding(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 24.0, vertical: 16),
+                        horizontal: 20.0, vertical: 12),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -238,12 +240,12 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                             letterSpacing: -0.5,
                           ),
                         ),
-                        const SizedBox(height: 10),
+                        const SizedBox(height: 6),
                         Row(
                           children: [
                             const Icon(Icons.location_on,
                                 color: ColorConsts.kBodyTextColor, size: 20),
-                            const SizedBox(width: 8),
+                            const SizedBox(width: 4),
                             Expanded(
                               child: Text(
                                 location.address ?? "",
@@ -256,23 +258,23 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                             ),
                           ],
                         ),
-                        const SizedBox(height: 18),
+                        const SizedBox(height: 12),
                         if ((location.description?.isNotEmpty ?? false))
                           Text(
                             location.description!,
                             style: TextStyle(
                               color: ColorConsts.kTextColor,
-                              fontSize: isTablet ? 20 : 16,
+                              fontSize: isTablet ? 20 : 14,
                               height: 1.5,
                             ),
                           ),
-                        const SizedBox(height: 28),
-                        Divider(
-                          // color: ColorConsts.kBodyTextColor
+                        const SizedBox(height: 15),
+                        const Divider(
+                          color: ColorConsts.kBodyTextColor,
                           // .withValues(alpha: 0.15),/
-                          thickness: 1,
+                          thickness: 0.4,
                         ),
-                        const SizedBox(height: 24),
+                        const SizedBox(height: 15),
                         const Text(
                           'Nearby',
                           style: TextStyle(
@@ -281,7 +283,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                             color: ColorConsts.kTextColor,
                           ),
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 15),
                         Obx(() {
                           if (controller.isNearbyLoading.value) {
                             return const Center(

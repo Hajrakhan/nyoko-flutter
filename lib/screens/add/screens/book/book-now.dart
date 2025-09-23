@@ -12,17 +12,13 @@ import 'package:nyoko/not-used-screen/bookings/create-booking/controller/create-
 import 'package:nyoko/not-used-screen/bookings/create-booking/widgets/select-location-screen.dart';
 import 'package:nyoko/not-used-screen/bookings/create-booking/widgets/timerangepick.dart';
 import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/not-used-screen/homescreen/controller/old_home_controller.dart';
 import 'package:nyoko/screens/add/add-controller.dart';
-import 'package:nyoko/screens/map-screens/controller/map_controller.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/not-used-screen/homescreen/widgets/package_slider_web.dart';
 import 'package:nyoko/models/quote.dart';
 import 'package:nyoko/models/stepModel.dart';
 import 'package:nyoko/screens/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/backend/auth.dart';
-import 'package:nyoko/backend/bookings.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
@@ -36,7 +32,6 @@ class BooknowScreenMobile extends StatefulWidget {
 
 class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
   final AddController controller = Get.put(AddController());
-  PageController pageController = PageController();
 
   final AuthController authController = Get.find<AuthController>();
   CreateBookingController createBookingController =
@@ -47,17 +42,7 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
   int? selectedCategoryIndex;
   DateTime? _selectedDate;
   Duration? _selectedDuration;
-  int? selectedPackageId;
-  int _resendSeconds = 60;
-  bool _isResending = false;
-  bool _isLoading = false;
-  bool _isVerifying = false;
-  bool _showOtpVerification = false;
-  String _pendingEmail = '';
   bool _showSuccess = false;
-  LatLng? _selectedLatLng;
-  String _errorMessage = '';
-  String _errorType = 'error';
   String _usageType = 'Personal';
 
   final TextEditingController _additionalDescriptionController =
@@ -65,7 +50,6 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
 
   final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
-  final _codeController = TextEditingController();
   String? phoneError;
   String? emailError;
   String? categoryError;
@@ -92,13 +76,6 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
     ),
     StepModel(
       number: 3,
-      type: "package",
-      title: "Choose photography package",
-      description:
-          "Book now and save on our premium travel photography packages. Don't miss this opportunity to preserve your travel story with stunning photos and cinematic video.",
-    ),
-    StepModel(
-      number: 4,
       type: "contact",
       title: "How can we contact you?",
       description:
@@ -106,51 +83,15 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
       h1: "",
       b1: "",
       footer:
-          "We respect your privacy. Your contact details will only be used for service updates and communication.",
+          "We respect your privacy. Your contact details will only be used for service updates and configuration.",
     ),
-
-    // StepModel(
-    //   number: 1,
-    //   title: "Phone ",
-    //   description: "Enter your contact number",
-    //   h1: "What's your mobile number?",
-    //   b1: "We'll use this to contact you about your photography session",
-    //   footer:
-    //       "We respect your privacy. Your number will only be used for service updates.",
-    // ),
-    // StepModel(
-    //   number: 2,
-    //   title: "Date & Time",
-    //   description: "Select date and time",
-    //   h1: "When do you need the service?",
-    //   b1: "Pick a date and time for your photography session.",
-    //   footer: "",
-    // ),
-    // StepModel(
-    //   number: 3,
-    //   title: "Location",
-    //   description: "Enter location",
-    //   h1: "Where do you need the service?",
-    //   b1: "Provide the location for your session.",
-    //   footer: "",
-    // ),
-    // StepModel(
-    //   number: 4,
-    //   title: "Package Type",
-    //   description: "Choose photography package",
-    //   h1: "Choose Your Package",
-    //   b1: "Book now and save on our premium travel photography packages. Don't miss this opportunity to preserve your travel story with stunning photos and cinematic video.",
-    //   footer: "",
-    // ),
   ];
 
   bool get isLoggedIn => authController.isUserLoggedIn;
 
-  int _currentPackagePage = 0; // Add this to the _RequestQuoteScreenState class
   int? get locationId => widget.locationId;
   // integrate with backend
   Future<void> _createQuote(int package) async {
-    setState(() => _isLoading = true);
     try {
       String email;
       String phoneNumber;
@@ -182,13 +123,11 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
             .toStringAsFixed(6),
         lng: createBookingController.myLocation.value.longitude
             .toStringAsFixed(6),
-        funnelPackage: package,
         description: _additionalDescriptionController.text,
         isBusiness: _usageType == 'Business' ? true : false,
       );
       Map<String, dynamic> response =
           await AddServices().createQuote(quote, isLoggedIn);
-      setState(() => _isLoading = false);
       debugPrint(response.toString());
       if (response['status'] == 201) {
         _showSuccessScreen();
@@ -199,7 +138,6 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
         }
       }
     } catch (e) {
-      setState(() => _isLoading = false);
       String error = parseError(e);
       if (mounted) {
         showSnackBar(error, false, context);
@@ -220,13 +158,13 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
   List<StepModel> get visibleStepsList {
     if (isLoggedIn) {
       // Hide the first two steps for logged-in users
-      return stepsList.sublist(0, 4);
+      return stepsList.sublist(0, 3);
     }
     return stepsList;
   }
 
   Widget fieldHeading(String text) => Text(
-        text!,
+        text,
         style: TextStyle(
           color: ColorConsts.kHeadingsAndLogosColor,
           fontSize: 14,
@@ -455,7 +393,7 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
                 final cat = controller.bookingCategory[index];
                 return DropdownMenuItem<int>(
                   value: index,
-                  child: Text(cat!.name!),
+                  child: Text(cat.name!),
                 );
               }),
               onChanged: (val) {
@@ -863,7 +801,7 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
     final stepNumber = steps[currentStep].number;
     final phone = _phoneController.text.trim();
     final email = _emailController.text.trim();
-    if (!isLoggedIn && stepNumber == 4) {
+    if (!isLoggedIn && stepNumber == 3) {
       if (email.isEmpty) {
         setState(() => emailError = "Please enter your email address ");
         return;
@@ -883,44 +821,43 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
         return;
       }
     }
-    _createQuote(selectedPackageId!);
+    _createQuote(
+        1); // Use default package ID since package selection step is removed
   }
 
   Widget _buildNavigationButtons(int totalSteps,
       [List<StepModel>? stepsOverride]) {
     return Column(
       children: [
-        if (stepsOverride![currentStep].type != "package")
-          Padding(
-            padding: const EdgeInsets.only(bottom: 16, top: 16),
-            child: ElevatedButton(
-              onPressed: () => currentStep == stepsList.length - 1 &&
-                      !authController.isLoggedIn.value
-                  ? handleNextOnLoggeOut()
-                  : handleNext(totalSteps),
-              style: ElevatedButton.styleFrom(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
-                backgroundColor: ColorConsts.kHeadingsAndLogosColor,
-                shape: RoundedRectangleBorder(
-                  borderRadius:
-                      BorderRadius.circular(AlignmentConstants.borderRadius),
-                ),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                      stepsList[currentStep].type != 'contact'
-                          ? "Continue"
-                          : "Get Quote",
-                      style: AppStyles.buttonLarge(Colors.black)),
-                  SizedBox(width: 8),
-                  Icon(Icons.arrow_forward),
-                ],
+        Padding(
+          padding: const EdgeInsets.only(bottom: 16, top: 16),
+          child: ElevatedButton(
+            onPressed: () => currentStep == stepsList.length - 1 &&
+                    !authController.isLoggedIn.value
+                ? handleNextOnLoggeOut()
+                : handleNext(totalSteps),
+            style: ElevatedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+              backgroundColor: ColorConsts.kHeadingsAndLogosColor,
+              shape: RoundedRectangleBorder(
+                borderRadius:
+                    BorderRadius.circular(AlignmentConstants.borderRadius),
               ),
             ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                    stepsList[currentStep].type != 'contact'
+                        ? "Continue"
+                        : "Get Quote",
+                    style: AppStyles.buttonLarge(Colors.black)),
+                SizedBox(width: 8),
+                Icon(Icons.arrow_forward),
+              ],
+            ),
           ),
+        ),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -1006,198 +943,6 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
     );
   }
 
-  // Step 3: Date & Duration
-  Widget _buildPackageStep(int totalSteps, [List<StepModel>? stepsOverride]) {
-    return Column(children: [
-      SizedBox(
-        height: 470,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            PageView.builder(
-              controller: pageController,
-              itemCount: travelPackages.length,
-              onPageChanged: (index) {
-                setState(() {
-                  _currentPackagePage = index;
-                });
-              },
-              itemBuilder: (context, index) {
-                final pkg = travelPackages[index];
-                return AnimatedContainer(
-                  duration: Duration(milliseconds: 300),
-                  margin:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: pkg["highlighted"]
-                        ? Color(0xFF232323)
-                        : Color(0xFF1A1A1A),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: pkg["highlighted"] ? Colors.blue : Colors.white10,
-                      width: pkg["highlighted"] ? 2 : 1,
-                    ),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (pkg["highlighted"])
-                        Align(
-                          alignment: Alignment.topCenter,
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 4),
-                            decoration: BoxDecoration(
-                              color: Colors.blue,
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: const Text(
-                              "Most Popular",
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: Colors.white,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                        ),
-                      const SizedBox(height: 8),
-                      Center(
-                        child: Text(
-                          pkg["name"],
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Center(
-                        child: Text(
-                          pkg["description"],
-                          style:
-                              TextStyle(fontSize: 14, color: Colors.grey[400]),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        pkg["price"],
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.blue[400],
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      ...List.generate(pkg["features"].length, (i) {
-                        final feature = pkg["features"][i];
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: 6.0),
-                          child: Row(
-                            children: [
-                              Icon(
-                                feature["icon"],
-                                size: 16,
-                                color: Colors.blue[400],
-                              ),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Text(
-                                  feature["text"],
-                                  style: TextStyle(fontSize: 13),
-                                ),
-                              ),
-                            ],
-                          ),
-                        );
-                      }),
-                      if (pkg["idealFor"] != null)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 8),
-                          child: Text(
-                            pkg["idealFor"],
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontStyle: FontStyle.italic,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.blue[400],
-                            ),
-                          ),
-                        ),
-                      const Spacer(),
-                      SizedBox(
-                        width: double.infinity,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            foregroundColor: Colors.black,
-                            backgroundColor: Color(0xFFFAE100), // match brand
-                            minimumSize: Size(0, 48),
-                            textStyle: TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          onPressed: () {
-                            if (authController.isLoggedIn.value) {
-                              _createQuote(pkg["id"]);
-                            } else {
-                              selectedPackageId = pkg["id"];
-                              setState(() {
-                                currentStep++;
-                              });
-                            }
-                          },
-                          child: Text("Book Now"),
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              },
-            ),
-            // Left Arrow
-            Positioned(
-              left: 0,
-              child: IconButton(
-                icon: Icon(Icons.arrow_left,
-                    size: 40,
-                    color: _currentPackagePage > 0
-                        ? Colors.white
-                        : Colors.grey[700]),
-                onPressed: _currentPackagePage > 0
-                    ? () {
-                        pageController.previousPage(
-                            duration: Duration(milliseconds: 300),
-                            curve: Curves.easeInOut);
-                      }
-                    : null,
-              ),
-            ),
-            // Right Arrow
-            Positioned(
-              right: 0,
-              child: IconButton(
-                icon: Icon(Icons.arrow_right,
-                    size: 40,
-                    color: _currentPackagePage < travelPackages.length - 1
-                        ? Colors.white
-                        : Colors.grey[700]),
-                onPressed: _currentPackagePage < travelPackages.length - 1
-                    ? () {
-                        pageController.nextPage(
-                            duration: Duration(milliseconds: 300),
-                            curve: Curves.easeInOut);
-                      }
-                    : null,
-              ),
-            ),
-          ],
-        ),
-      ),
-      if (!authController.isLoggedIn.value)
-        _buildNavigationButtons(totalSteps, stepsOverride)
-    ]);
-  }
-
   Widget _buildStepContent(int totalSteps, [List<StepModel>? stepsOverride]) {
     final steps = stepsOverride ?? visibleStepsList;
     // Guard: if currentStep is out of range, reset to last valid step
@@ -1212,7 +957,7 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
     final stepIndex = currentStep;
     final stepNumber = steps[stepIndex].number;
 
-    // For logged-in users, stepNumber will be offset (2, 3, 4, ...)
+    // For logged-in users, stepNumber will be offset (2, 3, ...)
     switch (stepNumber) {
       case 0:
         // return _buildEmailInput(totalSteps, stepsOverride);
@@ -1222,60 +967,9 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
       case 2:
         return _buildLocationStep(totalSteps, stepsOverride!);
       case 3:
-        return _buildPackageStep(totalSteps, stepsOverride);
-      case 4:
         return _buildEmailInput(totalSteps, stepsOverride);
       default:
         return const SizedBox.shrink();
     }
   }
 }
-
-final List<Map<String, dynamic>> travelPackages = [
-  {
-    "id": 1,
-    "name": "Snapshot",
-    "price": "500 QAR",
-    "description": "A clean, elegant photo session at a single destination.",
-    "features": [
-      {"icon": Icons.image, "text": "1 hour at one location"},
-      {"icon": Icons.image, "text": "15 edited + 100 raw photos"},
-      {"icon": Icons.map, "text": "Planning and posing guidance"},
-    ],
-    "highlighted": false,
-    "icon": "pin.svg",
-    "idealFor": "Perfect for quick, memorable travel documentation."
-  },
-  {
-    "id": 2,
-    "name": "Storyline",
-    "price": "1,000 QAR",
-    "description": "A hybrid package: photo-first, with video to add magic.",
-    "features": [
-      {"icon": Icons.image, "text": "2 hours at one location"},
-      {"icon": Icons.image, "text": "30 edited + 200 raw photos"},
-      {"icon": Icons.video_camera_front, "text": "1 short-form reel"},
-      {"icon": Icons.checkroom, "text": "1–2 outfit changes"},
-    ],
-    "highlighted": true,
-    "icon": "cinema.svg",
-    "idealFor": "Great for creators, couples, and milestone trips."
-  },
-  {
-    "id": 3,
-    "name": "Odyssey",
-    "price": "1,800 QAR",
-    "description": "A full-blown travel film shot across iconic spots.",
-    "features": [
-      {"icon": Icons.image, "text": "Up to 4 hours, 2–3 locations"},
-      {"icon": Icons.image, "text": "70 edited + 300 raw photos"},
-      {"icon": Icons.movie, "text": "2–3 cinematic videos"},
-      {"icon": Icons.explore, "text": "Story-driven editing"},
-      {"icon": Icons.flight, "text": "Drone footage included"},
-      {"icon": Icons.style, "text": "Route + styling support"},
-    ],
-    "highlighted": false,
-    "icon": "crown.svg",
-    "idealFor": "Ideal for proposal trips, influencers, or memory projects."
-  },
-];
