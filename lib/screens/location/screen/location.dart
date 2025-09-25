@@ -1,11 +1,17 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/widgets/map-theme.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:nyoko/not-used-screen/homescreen/models/mapLocation.dart';
 import 'package:nyoko/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
 import 'package:nyoko/splash/auth_controller.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../controller/location_controller.dart';
 import '../../../Utils/consts/color_consts.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -22,11 +28,23 @@ class LocationDetailScreen extends StatefulWidget {
 
 class _LocationDetailScreenState extends State<LocationDetailScreen> {
   late final LocationController controller;
+
   late String lastSlug;
   RxString fetchError = ''.obs;
   int _currentImageIndex = 0;
+  BitmapDescriptor? _cameraIcon;
+  Completer<GoogleMapController> _controller = Completer<GoogleMapController>();
+  bool _isMapReady = false;
+  GoogleMapController? _mapController;
+
   final PageController _pageController = PageController();
   RxBool isLiked = false.obs;
+  CameraPosition _initialCameraPosition = const CameraPosition(
+    target:
+        LatLng(25.281997503328135, 51.5314921608459), // Custom Doha location
+    zoom: 12, // Zoomed out a bit for better overview
+  );
+  bool _isMapCreated = false;
 
   @override
   void initState() {
@@ -35,6 +53,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
 
     lastSlug = widget.slug;
     _fetchLocation();
+    _loadCustomMarker();
   }
 
   @override
@@ -56,11 +75,36 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
     fetchError.value = '';
     try {
       await controller.fetchLocationBySlug(widget.slug);
-
+      _initialCameraPosition = CameraPosition(
+          target: LatLng(controller.location.value!.latitude,
+              controller.location.value!.longitude),
+          zoom: 12);
       isLiked.value = controller.location.value!.liked;
     } catch (e) {
       fetchError.value = 'Failed to fetch location. Please try again.';
     }
+  }
+
+  Future<void> _loadCustomMarker() async {
+    final icon = await BitmapDescriptor.asset(
+      const ImageConfiguration(size: Size(48, 48)),
+      'assets/icons/camera_marker.png',
+    );
+    setState(() {
+      _cameraIcon = icon;
+    });
+  }
+
+  Set<Marker> _buildMarkers(ExploreLocation location) {
+    if (_cameraIcon == null) return {};
+    return {
+      Marker(
+        markerId: MarkerId('marker_${1}_${location.id}'),
+        position: LatLng(location.latitude, location.longitude),
+        icon: _cameraIcon!,
+        infoWindow: InfoWindow(title: location.name, snippet: location.address),
+      )
+    };
   }
 
   @override
@@ -269,6 +313,40 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                             ),
                           ),
                         const SizedBox(height: 15),
+
+                        Container(
+                          height: 200,
+                          child: Stack(
+                            children: [
+                              GoogleMap(
+                                mapType: MapType.normal,
+                                initialCameraPosition: _initialCameraPosition,
+                                markers: _buildMarkers(location),
+                                onMapCreated: (controllerMap) async {
+                                  await controllerMap.setMapStyle(darkMapStyle);
+                                  if (!_isMapCreated &&
+                                      !_controller.isCompleted) {
+                                    _isMapCreated = true;
+                                    _mapController = controllerMap;
+                                    _controller.complete(controllerMap);
+                                    // ignore: deprecated_member_use
+
+                                    // Set map ready without triggering rebuild
+                                    _isMapReady = true;
+                                  }
+                                },
+                                myLocationEnabled: false,
+                                myLocationButtonEnabled: false,
+                                zoomControlsEnabled: false,
+                                buildingsEnabled: false,
+                                mapToolbarEnabled: false,
+                                scrollGesturesEnabled: true,
+                                zoomGesturesEnabled: true,
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 15),
                         const Divider(
                           color: ColorConsts.kBodyTextColor,
                           // .withValues(alpha: 0.15),/
@@ -437,62 +515,54 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                   ),
                 )),
               ),
-            if (isLiked.value == false &&
-                Get.find<AuthController>().isLoggedIn.value == true)
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: Container(
-                  decoration: const BoxDecoration(
-                    // color: ColorConsts.kBackgroundColor.withValues(alpha: 0.98),
-                    boxShadow: [
-                      BoxShadow(
-                        // color: ColorConsts.kBodyTextColor.withValues(alpha: 0.10),
-                        blurRadius: 16,
-                        offset: const Offset(0, -4),
+
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: Container(
+                decoration: BoxDecoration(
+                  // color: ColorConsts.kBackgroundColor.withValues(alpha: 0.98),
+                  boxShadow: [
+                    BoxShadow(
+                      // color: ColorConsts.kBodyTextColor.withValues(alpha: 0.10),
+                      blurRadius: 16,
+                      offset: const Offset(0, -4),
+                    ),
+                  ],
+                ),
+                child: SizedBox(
+                  width: double.infinity,
+                  height: 50,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: ColorConsts.kBodyTextColor,
+                      elevation: 4,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
                       ),
-                    ],
-                  ),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
-                  child: SizedBox(
-                    width: double.infinity,
-                    height: 54,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: ColorConsts.kBodyTextColor,
-                        elevation: 4,
-                        // shadowColor:
-                        // ColorConsts.kBodyTextColor.withValues(alpha: 0.15),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                      ),
-                      onPressed: () async {
-                        final backendResult = await _likeOrUnlikeLocation(
-                            isLiked.value, location.id);
-                        if (!backendResult) {
-                          showSnackBar(
-                              'Failed to save location', false, context);
-                        } else {
-                          isLiked.value = true;
-                          showSnackBar('Location Saved', true, context);
-                        }
-                      },
-                      child: const Text(
-                        'Save location',
-                        style: TextStyle(
-                          color: ColorConsts.kBackgroundColor,
-                          fontSize: 19,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 0.2,
-                        ),
+                    ),
+                    onPressed: () async {
+                      String googleUrl =
+                          'https://www.google.com/maps/search/?api=1&query=${location.latitude},${location.longitude}';
+                      if (await canLaunchUrl(Uri.parse(googleUrl))) {
+                        await launchUrl(Uri.parse(googleUrl));
+                      } else {
+                        throw 'Could not open the map';
+                      }
+                    },
+                    child: const Text(
+                      'Take me there',
+                      style: TextStyle(
+                        color: ColorConsts.kBackgroundColor,
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
                 ),
               ),
+            ),
           ],
         );
       }),

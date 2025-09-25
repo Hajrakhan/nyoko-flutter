@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/gestures.dart' show TapGestureRecognizer;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -14,6 +16,7 @@ import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/text_consts/text_field_hints.dart'
     show TextFieldHint;
 import 'package:nyoko/auth/controller/signup_controller.dart';
+import 'package:nyoko/backend/auth.dart';
 import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/not-used-screen/homescreen/models/map-location-category.dart';
 import 'package:nyoko/screens/map-screens/controller/map_controller.dart';
@@ -315,7 +318,7 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
                 const SizedBox(width: 16),
                 Expanded(
                   child: ElevatedButton(
-                    onPressed: _handleSubmit,
+                    onPressed: () => _handleSubmit(context),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.grey[300],
                       foregroundColor: Colors.black,
@@ -444,7 +447,7 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
     }
   }
 
-  void _handleSubmit() async {
+  void _handleSubmit(context) async {
     // Validate form
     if (!formKey1.currentState!.validate()) {
       return;
@@ -478,13 +481,19 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
       );
 
       if (response.statusCode == 200 || response.statusCode == 201) {
+        Map<String, dynamic> data = json.decode(response.body);
+
+        await Auth.autoLogin(
+            data['tokens']['access'], data['tokens']['refresh'], context);
         // Success - move to success step
-        setState(() {
-          currentStep = 3;
-        });
+        // setState(() {
+        //   currentStep = 3;
+        // });
 
         // Show success message
         showSnackBar("Interests saved successfully!", true, context);
+        GoRouter.of(context)
+            .replace('/recomended?${DateTime.now().millisecondsSinceEpoch}');
       } else {
         // Handle API error
         showSnackBar(

@@ -28,7 +28,6 @@ class _RecomedationScreenState extends State<RecomedationScreen> {
   int currentStep = 1;
   bool isAuthenticated = false;
   MapController homeController = Get.put(MapController());
-  AuthController authController = Get.find<AuthController>();
 
   // Selected images (max 5)
   List<XFile> selectedImages = [];
@@ -36,7 +35,6 @@ class _RecomedationScreenState extends State<RecomedationScreen> {
   void initState() {
     // TODO: implement initState
     homeController.getFilteredCatagories();
-    isAuthenticated = authController.isUserLoggedIn;
 
     super.initState();
   }
@@ -47,7 +45,7 @@ class _RecomedationScreenState extends State<RecomedationScreen> {
 
     return Scaffold(
         backgroundColor: ColorConsts.kBackgroundColor,
-        body: isAuthenticated
+        body: Get.find<AuthController>().isLoggedIn.value
             ? RecomedationLoggedIn(isWeb: isWeb)
             : RecomedationScreenLoggedOut(isWeb: isWeb));
   }

@@ -832,10 +832,13 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
         Padding(
           padding: const EdgeInsets.only(bottom: 16, top: 16),
           child: ElevatedButton(
-            onPressed: () => currentStep == stepsList.length - 1 &&
-                    !authController.isLoggedIn.value
-                ? handleNextOnLoggeOut()
-                : handleNext(totalSteps),
+            onPressed: () => Get.find<AuthController>().isLoggedIn.value == true
+                ? stepsList[currentStep].type != 'location'
+                    ? handleNext(totalSteps)
+                    : handleNextOnLoggeOut()
+                : stepsList[currentStep].type != 'contact'
+                    ? handleNext(totalSteps)
+                    : handleNextOnLoggeOut(),
             style: ElevatedButton.styleFrom(
               padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
               backgroundColor: ColorConsts.kHeadingsAndLogosColor,
@@ -848,12 +851,19 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                    stepsList[currentStep].type != 'contact'
-                        ? "Continue"
-                        : "Get Quote",
+                    Get.find<AuthController>().isLoggedIn.value == true
+                        ? stepsList[currentStep].type != 'location'
+                            ? "Continue"
+                            : "Get Quote"
+                        : stepsList[currentStep].type != 'contact'
+                            ? "Continue"
+                            : "Get Quote",
                     style: AppStyles.buttonLarge(Colors.black)),
                 SizedBox(width: 8),
-                Icon(Icons.arrow_forward),
+                Icon(
+                  Icons.arrow_forward,
+                  color: Colors.black,
+                ),
               ],
             ),
           ),
@@ -892,8 +902,9 @@ class _RequestQuoteScreenState extends State<BooknowScreenMobile> {
                 ),
               ),
             SizedBox(width: 8),
-            stepsOverride![currentStep].type == "location" ||
-                    stepsOverride[currentStep].type == "date"
+            (!Get.find<AuthController>().isLoggedIn.value &&
+                        stepsOverride![currentStep].type == "location") ||
+                    stepsOverride![currentStep].type == "date"
                 ? TextButton(
                     onPressed: () => setState(() => currentStep++),
                     style: TextButton.styleFrom(
