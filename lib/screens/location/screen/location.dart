@@ -78,7 +78,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
       _initialCameraPosition = CameraPosition(
           target: LatLng(controller.location.value!.latitude,
               controller.location.value!.longitude),
-          zoom: 12);
+          zoom: 16);
       isLiked.value = controller.location.value!.liked;
     } catch (e) {
       fetchError.value = 'Failed to fetch location. Please try again.';
@@ -545,6 +545,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                     onPressed: () async {
                       String googleUrl =
                           'https://www.google.com/maps/search/?api=1&query=${location.latitude},${location.longitude}';
+                      print(googleUrl);
                       if (await canLaunchUrl(Uri.parse(googleUrl))) {
                         await launchUrl(Uri.parse(googleUrl));
                       } else {
