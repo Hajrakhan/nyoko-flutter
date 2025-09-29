@@ -94,7 +94,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
         _mapController!.animateCamera(
           CameraUpdate.newLatLngZoom(
             LatLng(targetLocation.latitude, targetLocation.longitude),
-            16, // Closer zoom for selected location
+            12, // Closer zoom for selected location
           ),
         );
       }

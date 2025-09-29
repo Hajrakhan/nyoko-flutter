@@ -83,6 +83,7 @@ GoRouter appRoutes = GoRouter(
           ],
           // routes: [AppRouteList().locationDetailScreen(_shellNavigatorKey)],
         ),
+        AppRouteList().savedLocationScreen(_shellNavigatorKey),
         AppRouteList().userProfileScreen(
             _shellNavigatorKey, '/${AppRoutes.userProfileRoute}'),
         GoRoute(
@@ -101,9 +102,6 @@ GoRouter appRoutes = GoRouter(
             return NoTransitionPage(child: MapScreen());
           },
           routes: [
-            AppRouteList().quoteScreen(
-              _shellNavigatorKey,
-            ),
             AppRouteList().locationDetailScreen(_shellNavigatorKey),
           ],
         ),
