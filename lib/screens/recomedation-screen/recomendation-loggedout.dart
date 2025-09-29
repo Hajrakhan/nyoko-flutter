@@ -76,34 +76,49 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: widget.isWeb ? MyAppBar() : null,
-      backgroundColor: ColorConsts.kBackgroundColor,
-      body: Container(
-          padding: widget.isWeb
-              ? EdgeInsets.symmetric(
-                  horizontal: MediaQuery.of(context).size.width * 0.2,
-                  vertical: 50)
-              : const EdgeInsets.only(
-                  right: AlignmentConstants.horizontalPadding,
-                  top: 30,
-                  left: AlignmentConstants.horizontalPadding),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Step Indicator Header
-              if (currentStep <= 8) _buildStepIndicator(),
-              const SizedBox(height: 30),
-              // Header
-              _buildHeader(),
-              const SizedBox(
-                height: 20,
-              ),
-              Expanded(
-                child: _buildStepContent(context),
-              ),
-            ],
-          )),
+    return WillPopScope(
+      onWillPop: () async {
+        // If user is on OTP verification step (step 8), restart from step 1
+        if (currentStep == 8) {
+          _restartFromStepOne();
+          return false; // Prevent default back navigation
+        }
+        // For other steps, allow normal back navigation
+        if (currentStep > 1) {
+          _handlePrevious();
+          return false; // Prevent default back navigation, use our custom logic
+        }
+        return true; // Allow exit if on step 1
+      },
+      child: Scaffold(
+        appBar: widget.isWeb ? MyAppBar() : null,
+        backgroundColor: ColorConsts.kBackgroundColor,
+        body: Container(
+            padding: widget.isWeb
+                ? EdgeInsets.symmetric(
+                    horizontal: MediaQuery.of(context).size.width * 0.2,
+                    vertical: 50)
+                : const EdgeInsets.only(
+                    right: AlignmentConstants.horizontalPadding,
+                    top: 30,
+                    left: AlignmentConstants.horizontalPadding),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Step Indicator Header
+                if (currentStep <= 8) _buildStepIndicator(),
+                const SizedBox(height: 30),
+                // Header
+                _buildHeader(),
+                const SizedBox(
+                  height: 20,
+                ),
+                Expanded(
+                  child: _buildStepContent(context),
+                ),
+              ],
+            )),
+      ),
     );
   }
 
@@ -997,11 +1012,50 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
   }
 
   void _handlePrevious() {
+    // If user is on OTP verification step (step 8), restart from step 1
+    if (currentStep == 8) {
+      _restartFromStepOne();
+      return;
+    }
+
     if (currentStep > 1) {
       setState(() {
         currentStep--;
       });
     }
+  }
+
+  void _restartFromStepOne() {
+    setState(() {
+      // Reset to step 1
+      currentStep = 1;
+
+      // Clear all form data
+      selectedMood = null;
+      selectedBudget = null;
+      selectedCompanion = null;
+      selectedHours = null;
+      startTime = null;
+      endTime = null;
+      specificRequests = '';
+      avoidRequests = '';
+      selectedCategory.clear();
+
+      // Clear controllers
+      controller.nameController.value.clear();
+      controller.emailController.value.clear();
+      controller.phoneNumberController.value.clear();
+      controller.otpController.value.clear();
+
+      // Reset OTP state
+      isOtpSent = false;
+      isVerifyingOtp = false;
+    });
+
+    showSnackBar(
+        "Restarted from beginning. Please fill in your preferences again.",
+        true,
+        context);
   }
 
   void _handleSubmit(context) async {

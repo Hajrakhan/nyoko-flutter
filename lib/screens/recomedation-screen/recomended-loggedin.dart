@@ -55,7 +55,7 @@ class _RecomendedLoggedInScreenState extends State<RecomendedLoggedInScreen> {
           await AuthController().logout(context);
         },
         child: Text(
-          'Saved Locations',
+          'Recomended Locations',
           style: AppStyles.h20Bold(color: Colors.white),
         ));
   }
@@ -72,10 +72,29 @@ class _RecomendedLoggedInScreenState extends State<RecomendedLoggedInScreen> {
         : Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Text(
-              //   'Recommended Locations',
-              //   style: AppStyles.bodyLargeBold(color: Colors.white),
-              // ),
+              if (homeController.recomendedLocations.value.locations!.isEmpty)
+                Padding(
+                    padding: EdgeInsets.symmetric(vertical: 24),
+                    child: Column(
+                      children: [
+                        Icon(
+                          Icons.location_on_outlined,
+                          size: 40,
+                          color: Colors.white,
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          'No Recommended Locations',
+                          style: AppStyles.mediumBody(),
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          ' Complete your interests to get personalized recommendations',
+                          style:
+                              AppStyles.smallBody(ColorConsts.kBodyTextColor),
+                        ),
+                      ],
+                    )),
               // const SizedBox(height: 16),
               ...homeController.recomendedLocations.value.locations!
                   .map((location) => LocationCard(

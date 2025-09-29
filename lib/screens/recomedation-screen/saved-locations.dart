@@ -118,6 +118,23 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
         : Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              if (homeController.likedLocations.isEmpty)
+                Padding(
+                    padding: EdgeInsets.symmetric(vertical: 24),
+                    child: Column(
+                      children: [
+                        Icon(
+                          Icons.location_on_outlined,
+                          size: 40,
+                          color: Colors.white,
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          'No Saved Locations Found',
+                          style: AppStyles.mediumBody(),
+                        ),
+                      ],
+                    )),
               ...homeController.likedLocations.map((location) => LocationCard(
                     location: location,
                     onTap: () async {
