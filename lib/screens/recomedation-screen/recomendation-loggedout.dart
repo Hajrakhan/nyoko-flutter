@@ -1120,6 +1120,13 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
         categoryIds: categoryIds,
         action: selectedMood,
         budget: selectedBudget,
+        startTime: startTime != null
+            ? "${startTime!.hour.toString().padLeft(2, '0')}:${startTime!.minute.toString().padLeft(2, '0')}:00"
+            : null,
+        endTime: endTime != null
+            ? "${endTime!.hour.toString().padLeft(2, '0')}:${endTime!.minute.toString().padLeft(2, '0')}:00"
+            : null,
+        duration: selectedHours,
         spacificInstructions:
             specificRequests.isNotEmpty ? specificRequests : null,
         caution: avoidRequests.isNotEmpty ? avoidRequests : null,

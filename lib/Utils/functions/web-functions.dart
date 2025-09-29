@@ -17,7 +17,7 @@ class WebFunctions {
   }
 
   openUrl(String url) {
-    html.window.location.href = url; // Let Next.js handle it
+    // html.window.location.href = url; // Let Next.js handle it
     return null;
   }
 
