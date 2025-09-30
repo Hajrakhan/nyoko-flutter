@@ -61,7 +61,11 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
     'Date'
   ];
 
-  final List<String> budgets = ['Free', '300', '500+', 'No limit'];
+  final List<Map<String, String>> budgets = [
+    {"icon": "\$", "text": "Low"},
+    {"icon": "\$\$", "text": "Medium"},
+    {"icon": "\$\$\$", "text": "High"},
+  ];
 
   final List<String> companions = ['Alone', 'Family', 'Friends'];
 
@@ -106,7 +110,7 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Step Indicator Header
-                if (currentStep <= 8) _buildStepIndicator(),
+                if (currentStep <= 7) _buildStepIndicator(),
                 const SizedBox(height: 30),
                 // Header
                 _buildHeader(),
@@ -142,9 +146,9 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
           Expanded(
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(8, (index) {
+              children: List.generate(7, (index) {
                 return Container(
-                  margin: EdgeInsets.only(right: index < 7 ? 4 : 0),
+                  margin: EdgeInsets.only(right: index < 6 ? 4 : 0),
                   width: 24,
                   height: 6,
                   decoration: BoxDecoration(
@@ -266,30 +270,47 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
   Widget _buildBudgetStep() {
     return Column(
       children: [
-        ...budgets.map((budget) {
-          final isSelected = selectedBudget == budget;
-          return GestureDetector(
-            onTap: () => setState(() => selectedBudget = budget),
-            child: Container(
-              width: double.infinity,
-              margin: const EdgeInsets.only(bottom: 12),
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-              decoration: BoxDecoration(
-                color: isSelected ? Colors.white : Colors.grey[900],
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: isSelected ? Colors.white : Colors.grey[700]!,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: budgets.map((budget) {
+            final isSelected = selectedBudget == budget["text"];
+            return Expanded(
+              child: GestureDetector(
+                onTap: () => setState(() => selectedBudget = budget["text"]),
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 8),
+                  padding: const EdgeInsets.symmetric(vertical: 24),
+                  decoration: BoxDecoration(
+                    color: isSelected ? Colors.white : ColorConsts.kCardsColor,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: isSelected ? Colors.white : Colors.grey[700]!,
+                    ),
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        budget["icon"]!,
+                        style: TextStyle(
+                          fontSize: 25,
+                          color: isSelected ? Colors.black : Colors.white,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        budget["text"]!,
+                        style: AppStyles.bodySemiBold(
+                          color: isSelected ? Colors.black : Colors.white,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-              child: Text(
-                budget,
-                style: AppStyles.bodyBold(
-                  color: isSelected ? Colors.black : Colors.white,
-                ),
-              ),
-            ),
-          );
-        }).toList(),
+            );
+          }).toList(),
+        ),
         const Spacer(),
         _buildNavigationButtons(),
       ],
@@ -911,7 +932,7 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
       case 1:
         return "What would you like to do?";
       case 2:
-        return "What's your budget?";
+        return "What's your budget like?";
       case 3:
         return "Who are you with?";
       case 4:
@@ -934,7 +955,7 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
       case 1:
         return "This determines your mood";
       case 2:
-        return "How much are you looking to spend?";
+        return "How much are you planning to spend per day?";
       case 3:
         return "Who will be joining you?";
       case 4:
@@ -960,7 +981,7 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
       return;
     }
 
-    if (currentStep < 8) {
+    if (currentStep < 7) {
       setState(() {
         currentStep++;
       });
