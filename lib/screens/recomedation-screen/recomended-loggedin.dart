@@ -69,42 +69,54 @@ class _RecomendedLoggedInScreenState extends State<RecomendedLoggedInScreen> {
               color: ColorConsts.blueColor,
             )),
           )
-        : Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (homeController.recomendedLocations.value.locations!.isEmpty)
-                Padding(
-                    padding: EdgeInsets.symmetric(vertical: 24),
-                    child: Column(
-                      children: [
-                        Icon(
-                          Icons.location_on_outlined,
-                          size: 40,
-                          color: Colors.white,
-                        ),
-                        const SizedBox(height: 16),
-                        Text(
-                          'No Recommended Locations',
-                          style: AppStyles.mediumBody(),
-                        ),
-                        const SizedBox(height: 16),
-                        Text(
-                          ' Complete your interests to get personalized recommendations',
-                          style:
-                              AppStyles.smallBody(ColorConsts.kBodyTextColor),
-                        ),
-                      ],
-                    )),
-              // const SizedBox(height: 16),
-              ...homeController.recomendedLocations.value.locations!
-                  .map((location) => LocationCard(
-                        location: location,
-                        onTap: () async {
-                          GoRouter.of(context)
-                              .go('/home/location/${location.slug}');
-                        },
-                      )),
-            ],
-          ));
+        : homeController.recomendedLocations.value.locations == null
+            ? notFound()
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (homeController
+                      .recomendedLocations.value.locations!.isEmpty)
+                    notFound(),
+                  // const SizedBox(height: 16),
+                  ...homeController.recomendedLocations.value.locations!
+                      .map((location) => LocationCard(
+                            location: location,
+                            onTap: () async {
+                              GoRouter.of(context)
+                                  .go('/home/location/${location.slug}');
+                            },
+                          )),
+                ],
+              ));
+  }
+
+  Widget notFound() {
+    return Container(
+        width: MediaQuery.of(context).size.width * 0.9,
+        height: MediaQuery.of(context).size.height * 0.8,
+        child: Padding(
+            padding: EdgeInsets.symmetric(vertical: 0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.location_on_outlined,
+                  size: 46,
+                  color: Colors.white,
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'No Recommended Locations',
+                  style: AppStyles.bodyBold(),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  ' Complete your interests to get personalized recommendations',
+                  style: AppStyles.smallBody(ColorConsts.kBodyTextColor),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            )));
   }
 }
