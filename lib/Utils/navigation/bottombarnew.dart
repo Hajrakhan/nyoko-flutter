@@ -60,9 +60,9 @@ class LayoutScaffold1 extends StatelessWidget {
               ? 0
               : location == '/${AppRoutes.mapScreen}'
                   ? 1
-                  : location == '/${AppRoutes.bookScreenRoute}'
+                  : location == '/${AppRoutes.recomendedScreen}'
                       ? 2
-                      : location == '/${AppRoutes.recomendedScreen}'
+                      : location == '/${AppRoutes.savedLocationScreen}'
                           ? 3
                           : location == '/${AppRoutes.userProfileRoute}'
                               ? 4
@@ -192,15 +192,15 @@ class LayoutScaffold1 extends StatelessWidget {
           1,
           anyNew: false),
       customNavBarItem(
-          initialLocation: '/${AppRoutes.bookScreenRoute}',
-          AppIcons.plusIconsvg,
+          initialLocation: '/${AppRoutes.recomendedScreen}',
+          AppIcons.starIconsvg,
           "",
           isTablet: isTablet,
           2,
           anyNew: false),
       customNavBarItem(
-        initialLocation: '/${AppRoutes.recomendedScreen}',
-        AppIcons.starIconsvg,
+        initialLocation: '/${AppRoutes.savedLocationScreen}',
+        AppIcons.savedPhotosIcon,
         "",
         isTablet: isTablet,
         3,

@@ -85,6 +85,10 @@
     </array>
   </dict>
 </array>
+<key>CFBundleLocalizations</key>
+<array>
+  <string>ar</string>
+</array>
 
 <key>GoogleService-Info</key>
 <string>GoogleService-Info.plist</string>

@@ -117,12 +117,16 @@ class Validators {
     return null;
   }
 
-  static String? phoneValidation(String? value) {
+  static String? phoneValidation(String? value, {bool required = true}) {
     if (value == null || value.trim().isEmpty) {
-      return ValidationErrors.emptyPhoneField;
+      if (required) {
+        return ValidationErrors.emptyPhoneField;
+      } else {
+        return null;
+      }
     }
 
-    final trimmedValue = value.trim();
+    final trimmedValue = value!.trim();
 
     // Check if it's exactly 8 digits and starts with 3, 5, 6, or 7
     final phoneRegex = RegExp(r'^\d{8}$');

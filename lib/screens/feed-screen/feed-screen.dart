@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/backend/feed-service.dart';
+import 'package:nyoko/screens/location/screen/location.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -375,7 +376,7 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
       child: InkWell(
           onTap: () {
             GoRouter.of(context)
-                .go("/home/location/${widget.item.location?.slug}");
+                .push("/home/location/${widget.item.location?.slug}");
           },
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -445,22 +446,29 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
         // Bookmark Icon
         if (Get.find<AuthController>().isLoggedIn.value == true)
           Positioned(
-            top: 8,
-            right: 8,
-            child: IconButton(
-              icon: Icon(
-                isBookmarked ? Icons.favorite : Icons.favorite_border,
-                color: Colors.white,
-              ),
-              onPressed: () async {
-                setState(() {
-                  isBookmarked = !isBookmarked;
-                });
-                int status = await FeedService()
-                    .bookmarkFeedItem(widget.item.id, widget.item.type.name);
-              },
-            ),
-          ),
+              top: 8,
+              right: 8,
+              child: InkWell(
+                onTap: () async {
+                  setState(() {
+                    isBookmarked = !isBookmarked;
+                  });
+                  int status = await FeedService()
+                      .bookmarkFeedItem(widget.item.id, widget.item.type.name);
+                },
+                child: Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withOpacity(0.5),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    isBookmarked ? Icons.favorite : Icons.favorite_border,
+                    color: isBookmarked ? Colors.red : Colors.white,
+                    size: 20,
+                  ),
+                ),
+              )),
       ],
     );
   }

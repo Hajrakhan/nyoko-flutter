@@ -290,7 +290,7 @@ class ApiWrapper {
         http.MultipartRequest('POST', Uri.parse(_baseUrl! + _version! + path));
 
     request.files.add(http.MultipartFile.fromBytes(
-      "cover_image"!,
+      "cover_image",
       imageBytes,
       filename: 'image_${DateTime.now().millisecondsSinceEpoch}.png',
       contentType: MediaType(
@@ -480,17 +480,74 @@ class ApiWrapper {
 
   // Set user interests API
   static Future<http.Response> setUserInterests({
-    required String customerEmail,
+    String? customerEmail,
+    String? phoneNumber,
     String? name,
     required List<int> categoryIds,
   }) async {
     final body = {
-      'customer_email': customerEmail,
+      if (customerEmail != null && customerEmail.isNotEmpty)
+        'customer_email': customerEmail,
+      if (phoneNumber != null && phoneNumber.isNotEmpty)
+        'phone_number': phoneNumber,
       if (name != null && name.isNotEmpty) 'name': name,
       'category_ids': categoryIds,
     };
 
     return await ApiWrapper.post('/files/set-user-interests/',
+        body: body, isauthenticated: false);
+  }
+
+  // Onboarding API
+  static Future<http.Response> onboarding({
+    required String customerEmail,
+    String? name,
+    String? phone,
+    required List<int> categoryIds,
+    String? action,
+    String? budget,
+    String? startDate,
+    String? endDate,
+    String? startTime,
+    String? endTime,
+    int? duration,
+    String? spacificInstructions,
+    String? caution,
+    String? withWho,
+  }) async {
+    final body = {
+      'customer_email': customerEmail,
+      if (name != null && name.isNotEmpty) 'name': name,
+      if (phone != null && phone.isNotEmpty) 'phone': phone,
+      'category_ids': categoryIds,
+      if (action != null && action.isNotEmpty) 'action': action,
+      if (budget != null && budget.isNotEmpty) 'budget': budget,
+      if (startDate != null && startDate.isNotEmpty) 'start_date': startDate,
+      if (endDate != null && endDate.isNotEmpty) 'end_date': endDate,
+      if (startTime != null && startTime.isNotEmpty) 'start_time': startTime,
+      if (endTime != null && endTime.isNotEmpty) 'end_time': endTime,
+      if (duration != null) 'duration': duration,
+      if (spacificInstructions != null && spacificInstructions.isNotEmpty)
+        'spacific_instructions': spacificInstructions,
+      if (caution != null && caution.isNotEmpty) 'caution': caution,
+      if (withWho != null && withWho.isNotEmpty) 'with_who': withWho,
+    };
+
+    return await ApiWrapper.post('/files/onboarding/',
+        body: body, isauthenticated: false);
+  }
+
+  // OTP Verification API
+  static Future<http.Response> verifyOtpOnboarding({
+    required String email,
+    required String otp,
+  }) async {
+    final body = {
+      'email': email,
+      'otp': otp,
+    };
+
+    return await ApiWrapper.post('/user/verify/otp/',
         body: body, isauthenticated: false);
   }
 }

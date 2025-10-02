@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/splash/auth_controller.dart';
-import '../../../Utils/consts/color_consts.dart';
 import '../../../not-used-screen/homescreen/models/mapLocation.dart';
 import 'dart:ui';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -198,9 +197,7 @@ class _LocationCardState extends State<LocationCard> {
                                   isFavorite
                                       ? Icons.favorite
                                       : Icons.favorite_border,
-                                  color: widget.location.liked
-                                      ? Colors.red
-                                      : Colors.white,
+                                  color: isFavorite ? Colors.red : Colors.white,
                                   size: 20,
                                 ),
                               ),

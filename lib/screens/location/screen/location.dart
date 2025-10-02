@@ -1,10 +1,17 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/widgets/map-theme.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:nyoko/not-used-screen/homescreen/models/mapLocation.dart';
 import 'package:nyoko/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
+import 'package:nyoko/splash/auth_controller.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../controller/location_controller.dart';
 import '../../../Utils/consts/color_consts.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -21,18 +28,32 @@ class LocationDetailScreen extends StatefulWidget {
 
 class _LocationDetailScreenState extends State<LocationDetailScreen> {
   late final LocationController controller;
+
   late String lastSlug;
   RxString fetchError = ''.obs;
   int _currentImageIndex = 0;
+  BitmapDescriptor? _cameraIcon;
+  Completer<GoogleMapController> _controller = Completer<GoogleMapController>();
+  bool _isMapReady = false;
+  GoogleMapController? _mapController;
+
   final PageController _pageController = PageController();
   RxBool isLiked = false.obs;
+  CameraPosition _initialCameraPosition = const CameraPosition(
+    target:
+        LatLng(25.281997503328135, 51.5314921608459), // Custom Doha location
+    zoom: 12, // Zoomed out a bit for better overview
+  );
+  bool _isMapCreated = false;
 
   @override
   void initState() {
     super.initState();
-    controller = Get.put(LocationController());
+    controller = Get.put(LocationController(), tag: widget.slug);
+
     lastSlug = widget.slug;
     _fetchLocation();
+    _loadCustomMarker();
   }
 
   @override
@@ -54,11 +75,36 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
     fetchError.value = '';
     try {
       await controller.fetchLocationBySlug(widget.slug);
-
+      _initialCameraPosition = CameraPosition(
+          target: LatLng(controller.location.value!.latitude,
+              controller.location.value!.longitude),
+          zoom: 16);
       isLiked.value = controller.location.value!.liked;
     } catch (e) {
       fetchError.value = 'Failed to fetch location. Please try again.';
     }
+  }
+
+  Future<void> _loadCustomMarker() async {
+    final icon = await BitmapDescriptor.asset(
+      const ImageConfiguration(size: Size(48, 48)),
+      'assets/icons/camera_marker.png',
+    );
+    setState(() {
+      _cameraIcon = icon;
+    });
+  }
+
+  Set<Marker> _buildMarkers(ExploreLocation location) {
+    if (_cameraIcon == null) return {};
+    return {
+      Marker(
+        markerId: MarkerId('marker_${1}_${location.id}'),
+        position: LatLng(location.latitude, location.longitude),
+        icon: _cameraIcon!,
+        infoWindow: InfoWindow(title: location.name, snippet: location.address),
+      )
+    };
   }
 
   @override
@@ -140,7 +186,9 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                       children: [
                         SizedBox(
                           width: double.infinity,
-                          height: isTablet ? 500 : 360,
+                          height: isTablet
+                              ? 500
+                              : MediaQuery.of(context).size.height * 0.54,
                           child: PageView.builder(
                             controller: _pageController,
                             itemCount: location.images.length,
@@ -223,7 +271,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                     ),
                   Padding(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 24.0, vertical: 16),
+                        horizontal: 20.0, vertical: 12),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -236,12 +284,12 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                             letterSpacing: -0.5,
                           ),
                         ),
-                        const SizedBox(height: 10),
+                        const SizedBox(height: 6),
                         Row(
                           children: [
                             const Icon(Icons.location_on,
                                 color: ColorConsts.kBodyTextColor, size: 20),
-                            const SizedBox(width: 8),
+                            const SizedBox(width: 4),
                             Expanded(
                               child: Text(
                                 location.address ?? "",
@@ -254,23 +302,57 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                             ),
                           ],
                         ),
-                        const SizedBox(height: 18),
+                        const SizedBox(height: 12),
                         if ((location.description?.isNotEmpty ?? false))
                           Text(
                             location.description!,
                             style: TextStyle(
                               color: ColorConsts.kTextColor,
-                              fontSize: isTablet ? 20 : 16,
+                              fontSize: isTablet ? 20 : 14,
                               height: 1.5,
                             ),
                           ),
-                        const SizedBox(height: 28),
-                        Divider(
-                          // color: ColorConsts.kBodyTextColor
-                          // .withValues(alpha: 0.15),/
-                          thickness: 1,
+                        const SizedBox(height: 15),
+
+                        Container(
+                          height: 200,
+                          child: Stack(
+                            children: [
+                              GoogleMap(
+                                mapType: MapType.normal,
+                                initialCameraPosition: _initialCameraPosition,
+                                markers: _buildMarkers(location),
+                                onMapCreated: (controllerMap) async {
+                                  await controllerMap.setMapStyle(darkMapStyle);
+                                  if (!_isMapCreated &&
+                                      !_controller.isCompleted) {
+                                    _isMapCreated = true;
+                                    _mapController = controllerMap;
+                                    _controller.complete(controllerMap);
+                                    // ignore: deprecated_member_use
+
+                                    // Set map ready without triggering rebuild
+                                    _isMapReady = true;
+                                  }
+                                },
+                                myLocationEnabled: false,
+                                myLocationButtonEnabled: false,
+                                zoomControlsEnabled: false,
+                                buildingsEnabled: false,
+                                mapToolbarEnabled: false,
+                                scrollGesturesEnabled: true,
+                                zoomGesturesEnabled: true,
+                              ),
+                            ],
+                          ),
                         ),
-                        const SizedBox(height: 24),
+                        const SizedBox(height: 15),
+                        const Divider(
+                          color: ColorConsts.kBodyTextColor,
+                          // .withValues(alpha: 0.15),/
+                          thickness: 0.4,
+                        ),
+                        const SizedBox(height: 15),
                         const Text(
                           'Nearby',
                           style: TextStyle(
@@ -279,7 +361,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                             color: ColorConsts.kTextColor,
                           ),
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 15),
                         Obx(() {
                           if (controller.isNearbyLoading.value) {
                             return const Center(
@@ -328,8 +410,11 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                                     return LocationCard(
                                       location: loc,
                                       onTap: () {
-                                        GoRouter.of(context)
-                                            .go('/home/location/${loc.slug}');
+                                        Navigator.of(context).push(
+                                            MaterialPageRoute(
+                                                builder: (context) =>
+                                                    LocationDetailScreen(
+                                                        slug: loc.slug)));
                                       },
                                       animateOnBuild: false,
                                     );
@@ -393,7 +478,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                     ),
                   ),
                 )),
-            if (isLiked.value == true)
+            if (Get.find<AuthController>().isLoggedIn.value == true)
               Positioned(
                 top: 36,
                 right: 16,
@@ -402,11 +487,16 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                   onTap: () async {
                     final backendResult = await _likeOrUnlikeLocation(
                         location.liked, location.id);
-                    if (!backendResult) {
-                      showSnackBar('Failed to save location', false, context);
+                    if (backendResult) {
+                      isLiked.value = !isLiked.value;
+                      if (isLiked.value == true) {
+                        showSnackBar('Location Saved', true, context);
+                      } else {
+                        showSnackBar('Location un saved', true, context);
+                      }
                     } else {
-                      isLiked.value = false;
-                      showSnackBar('Location un Saved', true, context);
+                      showSnackBar(
+                          'Failed to save location, Try again', false, context);
                     }
                   },
                   child: Container(
@@ -416,69 +506,64 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
-                      Icons.favorite,
-                      color: Colors.red,
+                      isLiked.value == false
+                          ? Icons.favorite_border
+                          : Icons.favorite,
+                      color: isLiked.value == false ? Colors.white : Colors.red,
                       size: 20,
                     ),
                   ),
                 )),
               ),
 
-            if (isLiked.value == false)
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: Container(
-                  decoration: const BoxDecoration(
-                    // color: ColorConsts.kBackgroundColor.withValues(alpha: 0.98),
-                    boxShadow: [
-                      BoxShadow(
-                        // color: ColorConsts.kBodyTextColor.withValues(alpha: 0.10),
-                        blurRadius: 16,
-                        offset: const Offset(0, -4),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: Container(
+                decoration: BoxDecoration(
+                  // color: ColorConsts.kBackgroundColor.withValues(alpha: 0.98),
+                  boxShadow: [
+                    BoxShadow(
+                      // color: ColorConsts.kBodyTextColor.withValues(alpha: 0.10),
+                      blurRadius: 16,
+                      offset: const Offset(0, -4),
+                    ),
+                  ],
+                ),
+                child: SizedBox(
+                  width: double.infinity,
+                  height: 50,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: ColorConsts.kBodyTextColor,
+                      elevation: 4,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
                       ),
-                    ],
-                  ),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
-                  child: SizedBox(
-                    width: double.infinity,
-                    height: 54,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: ColorConsts.kBodyTextColor,
-                        elevation: 4,
-                        // shadowColor:
-                        // ColorConsts.kBodyTextColor.withValues(alpha: 0.15),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                      ),
-                      onPressed: () async {
-                        final backendResult = await _likeOrUnlikeLocation(
-                            isLiked.value, location.id);
-                        if (!backendResult) {
-                          showSnackBar(
-                              'Failed to save location', false, context);
-                        } else {
-                          isLiked.value = true;
-                          showSnackBar('Location Saved', true, context);
-                        }
-                      },
-                      child: const Text(
-                        'Save location',
-                        style: TextStyle(
-                          color: ColorConsts.kBackgroundColor,
-                          fontSize: 19,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 0.2,
-                        ),
+                    ),
+                    onPressed: () async {
+                      String googleUrl =
+                          'https://www.google.com/maps/search/?api=1&query=${location.latitude},${location.longitude}';
+                      print(googleUrl);
+                      if (await canLaunchUrl(Uri.parse(googleUrl))) {
+                        await launchUrl(Uri.parse(googleUrl));
+                      } else {
+                        throw 'Could not open the map';
+                      }
+                    },
+                    child: const Text(
+                      'Take me there',
+                      style: TextStyle(
+                        color: ColorConsts.kBackgroundColor,
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
                 ),
               ),
+            ),
           ],
         );
       }),

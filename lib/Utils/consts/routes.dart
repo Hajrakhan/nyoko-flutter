@@ -5,6 +5,8 @@ class AppRoutes {
 
 //bottom bar
   static const homeScreen = 'home';
+  static const savedLocationScreen = 'saved-locations';
+
   static const viewImageScreen = 'view-images';
   static const recomendedScreen = 'recomended';
 

@@ -7,42 +7,26 @@ import 'package:nyoko/auth/screens/forgot-password/forget_password_screen.dart';
 import 'package:nyoko/auth/screens/login_screen.dart';
 import 'package:nyoko/auth/screens/otp_verification_screen.dart';
 import 'package:nyoko/auth/screens/reset_password_screen.dart';
-import 'package:nyoko/not-used-screen/becomeaph/onboarding.dart';
-import 'package:nyoko/not-used-screen/becomeaph/screens/becomePhotographer.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/controller/booking-detail-controller.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/screens/drive-file=screen.dart';
 import 'package:nyoko/not-used-screen/bookings/booking-detail/screens/photosScreen.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/screens/booking-history.dart';
-import 'package:nyoko/not-used-screen/dashboard/screens/calender/calander.dart';
-import 'package:nyoko/not-used-screen/dashboard/screens/checklist/checklist.dart';
-import 'package:nyoko/not-used-screen/dashboard/screens/rank/leaderboard.dart';
 import 'package:nyoko/not-used-screen/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
-import 'package:nyoko/screens/add/screens/book/book-now.dart';
 import 'package:nyoko/screens/add/screens/book/book.dart';
-import 'package:nyoko/not-used-screen/packages/screens/create-package.dart';
-import 'package:nyoko/not-used-screen/packages/screens/package-detail/view-package.dart';
-import 'package:nyoko/not-used-screen/packages/screens/packages-screen.dart';
-import 'package:nyoko/not-used-screen/packages/screens/portfolio-view-screen.dart';
 import 'package:nyoko/not-used-screen/quote/quote.dart';
 import 'package:nyoko/screens/add/add-screen.dart';
 import 'package:nyoko/screens/add/screens/contact-us.dart';
 import 'package:nyoko/screens/add/screens/post-now.dart';
 import 'package:nyoko/screens/recomedation-screen/recomendation-scree.dart';
+import 'package:nyoko/screens/recomedation-screen/saved-locations.dart';
 import 'package:nyoko/screens/user-profile/user-profile.dart';
 import 'package:nyoko/screens/settings/account_settings/screens/change_email_screen.dart';
 import 'package:nyoko/screens/settings/account_settings/screens/change_password_screen.dart';
 import 'package:nyoko/screens/settings/account_settings/screens/delete_account.dart';
-import 'package:nyoko/screens/settings/account_settings/screens/revenue.dart';
 import 'package:nyoko/screens/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/screens/settings/profile/screens/profile-screen.dart';
 import 'package:nyoko/Utils/functions/encryption.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/screens/booking-detail-screen.dart';
-import 'package:nyoko/screens/settings/profile/tabs/liked-photos.dart';
 import 'package:nyoko/screens/settings/screens/account/account-screen.dart';
 import 'package:nyoko/screens/settings/screens/feedback.dart';
 import 'package:nyoko/screens/settings/screens/invite.dart';
 import 'package:nyoko/screens/settings/screens/privacypolicy.dart';
-import 'package:nyoko/screens/settings/screens/settings-screen.dart';
 import 'package:nyoko/screens/settings/screens/terms-and-conditions-screen.dart';
 import 'package:nyoko/screens/location/screen/location.dart';
 
@@ -72,8 +56,6 @@ class AppRouteList {
                 _shellNavigatorKey, '${AppRoutes.getInTouchScreen}'),
             AppRouteList().viewImagesScreen(
                 _shellNavigatorKey, '${AppRoutes.viewImageScreen}/:id'),
-            AppRouteList()
-                .likedPhotos(_shellNavigatorKey, AppRoutes.likedPhotos),
             AppRouteList().profileScreen(
                 _shellNavigatorKey, '${AppRoutes.profileScreen}/:index'),
             AppRouteList()
@@ -84,8 +66,6 @@ class AppRouteList {
                 _shellNavigatorKey, AppRoutes.sendinviteScreen),
             AppRouteList().privacyPolicyScreen(
                 _shellNavigatorKey, AppRoutes.privacyPolicyScreen),
-            AppRouteList()
-                .packagesScreen(_shellNavigatorKey, AppRoutes.packagesScreen),
             AppRouteList()
                 .feedbackScreen(_shellNavigatorKey, AppRoutes.feedbackScreen),
           ]);
@@ -153,103 +133,9 @@ class AppRouteList {
       path: path,
       builder: (_, __) => PrivacyPolicy());
 
-  photoshootDetailScreen(_shellNavigatorKey) => GoRoute(
-          parentNavigatorKey: _shellNavigatorKey,
-          path: '${AppRoutes.photoshootDetailScreen}/:id',
-          redirect: (context, state) => redirect(context),
-          builder: (context, state) {
-            int bookingId =
-                int.parse(decodeBookingId(state.pathParameters['id']!)!);
-
-            return ViewBookingDetailScreen(
-              bookingId: bookingId,
-            );
-          },
-          routes: [
-            AppRouteList().bookingsHistory(_shellNavigatorKey),
-            AppRouteList()
-                .feedbackScreen(_shellNavigatorKey, AppRoutes.feedbackScreen),
-            AppRouteList().photoshootHistoryDetailScreen(_shellNavigatorKey),
-            // AppRouteList().viewDrivePhotos(_shellNavigatorKey),
-          ]);
-
-  //  viewDrivePhotos(_shellNavigatorKey) => GoRoute(
-  //   path: AppRoutes.bookingsHistory,
-  //   redirect: (context, state) => redirect(context),
-  //   builder: (_, __) => DriveFilesScreen(),
-  //   );
-
-  photoshootHistoryDetailScreen(_shellNavigatorKey) => GoRoute(
-        parentNavigatorKey: _shellNavigatorKey,
-        path: '${AppRoutes.photoshootDetailHistoryScreen}/:history-id',
-        redirect: (context, state) => redirect(context),
-        builder: (context, state) {
-          Get.delete<BookingDetailController>();
-          int bookingId =
-              int.parse(decodeBookingId(state.pathParameters['history-id']!)!);
-
-          return ViewBookingDetailScreen(
-            bookingId: bookingId,
-          );
-        },
-      );
-  bookingsHistory(_shellNavigatorKey) => GoRoute(
-          path: AppRoutes.bookingsHistory,
-          redirect: (context, state) => redirect(context),
-          builder: (_, __) => BookingHistory(),
-          routes: [
-            AppRouteList().photoshootHistoryDetailScreen(_shellNavigatorKey),
-          ]);
-  packagesScreen(_shellNavigatorKey, String path) => GoRoute(
-          path: path,
-          parentNavigatorKey: _shellNavigatorKey,
-          redirect: (context, state) => redirect(context),
-          builder: (_, __) => PackagesScreen(),
-          routes: [
-            AppRouteList().createPackageScreen(_shellNavigatorKey),
-            AppRouteList().packagesDetailScreen(_shellNavigatorKey),
-          ]);
-  packagesDetailScreen(_shellNavigatorKey) => GoRoute(
-          parentNavigatorKey: _shellNavigatorKey,
-          path: '${AppRoutes.packagesDetailScreen}/:packageDetailId',
-          redirect: (context, state) {
-            return null;
-          },
-          builder: (_, __) {
-            int id = int.parse(
-                decodeBookingId(__.pathParameters['packageDetailId']!));
-
-            return PackageDetailScreen(
-              packageId: id,
-            );
-          },
-          routes: [
-            AppRouteList().packagesPortfolioScreen(_shellNavigatorKey),
-          ]);
-
-  packagesPortfolioScreen(_shellNavigatorKey) => GoRoute(
-      parentNavigatorKey: _shellNavigatorKey,
-      path: AppRoutes.packagesPortfolioScreen,
-      builder: (_, __) {
-        return PackagePortfolio();
-      });
-  createPackageScreen(_shellNavigatorKey) => GoRoute(
-      path: AppRoutes.createPackageScreen,
-      redirect: (context, state) => redirect(context),
-      builder: (_, __) => CreatePackage());
-  checklistScreen(_shellNavigatorKey) => GoRoute(
-        path: AppRoutes.checklistScreen,
-        parentNavigatorKey: _shellNavigatorKey,
-        redirect: (context, state) => redirect(context),
-        builder: (_, __) => const ChecklistScreen(),
-      );
-  leaderBoardScreen(_shellNavigatorKey) => GoRoute(
-      path: AppRoutes.leaderBoardScreen,
-      parentNavigatorKey: _shellNavigatorKey,
-      builder: (_, __) => LeaderBoardScreen());
   locationDetailScreen(_shellNavigatorKey) => GoRoute(
         path: AppRoutes.locationDetailScreen,
-        // parentNavigatorKey: _shellNavigatorKey,
+        parentNavigatorKey: _shellNavigatorKey,
         builder: (context, state) {
           final slug = state.pathParameters['slug']!;
           return LocationDetailScreen(slug: slug);
@@ -265,13 +151,8 @@ class AppRouteList {
             AppRouteList().deleteAccount(_shellNavigatorKey),
             AppRouteList().changeEmail(_shellNavigatorKey),
             AppRouteList().changePassword(_shellNavigatorKey),
-            AppRouteList().revenueScreen(_shellNavigatorKey),
           ]);
-  revenueScreen(_shellNavigatorKey) => GoRoute(
-      path: AppRoutes.revenueScreenScreen,
-      parentNavigatorKey: _shellNavigatorKey,
-      redirect: (context, state) => redirect(context),
-      builder: (_, __) => RevenueScreen());
+
   profileScreen(_shellNavigatorKey, String path) => GoRoute(
         parentNavigatorKey: _shellNavigatorKey,
         path: path,
@@ -397,20 +278,6 @@ class AppRouteList {
       redirect: (context, state) => redirect(context),
       builder: (_, __) => InviteScreen());
 
-  likedPhotos(_shellNavigatorKey, String path) => GoRoute(
-        parentNavigatorKey: _shellNavigatorKey,
-        path: path,
-        redirect: (context, state) {
-          if (kIsWeb && state.fullPath == '/${AppRoutes.likedPhotos}') {
-            js.WebFunctions().openUrl('/${AppRoutes.likedPhotos}');
-          } else {
-            return redirectToLogin(state);
-          }
-        },
-        builder: (_, __) {
-          return LikedPhotos();
-        },
-      );
   viewImagesScreen(_shellNavigatorKey, String path) => GoRoute(
         parentNavigatorKey: _shellNavigatorKey,
         path: path,
@@ -432,8 +299,9 @@ class AppRouteList {
       parentNavigatorKey: _shellNavigatorKey,
       builder: (_, __) => PrivacyPolicy());
 
-  quoteScreen(_shellNavigatorKey) => GoRoute(
-      path: AppRoutes.quoteScreen,
+  savedLocationScreen(_shellNavigatorKey) => GoRoute(
+      path: '/${AppRoutes.savedLocationScreen}',
+      redirect: (context, state) => redirectToLogin(state),
       parentNavigatorKey: _shellNavigatorKey,
-      builder: (_, __) => const RequestQuoteScreen());
+      pageBuilder: (_, __) => NoTransitionPage(child: SavedLocationsScreen()));
 }

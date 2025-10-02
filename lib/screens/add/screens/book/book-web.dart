@@ -34,7 +34,6 @@ class BooknowScreenWeb extends StatefulWidget {
 
 class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
   final AddController controller = Get.put(AddController());
-  PageController pageController = PageController();
 
   final AuthController authController = Get.find<AuthController>();
   CreateBookingController createBookingController =
@@ -48,7 +47,6 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
   bool _isLoading = false;
   bool _showSuccess = false;
   String _usageType = 'Personal';
-  int? selectedPackageId;
   String? categoryError;
   final TextEditingController _additionalDescriptionController =
       TextEditingController();
@@ -104,19 +102,10 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
       b1: "Provide the location for your session.",
       footer: "",
     ),
-    StepModel(
-      number: 5,
-      title: "Package Type",
-      description: "Choose photography package",
-      h1: "Choose Your Package",
-      b1: "Book now and save on our premium travel photography packages. Don't miss this opportunity to preserve your travel story with stunning photos and cinematic video.",
-      footer: "",
-    ),
   ];
 
   bool get isLoggedIn => authController.isUserLoggedIn;
 
-  int _currentPackagePage = 0; // Add this to the _RequestQuoteScreenState class
   int? get locationId => widget.locationId;
 
   // Helper method to safely get values from LocalStorage
@@ -194,7 +183,6 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
             .toStringAsFixed(6),
         lng: createBookingController.myLocation.value.longitude
             .toStringAsFixed(6),
-        funnelPackage: package,
         description: description.isNotEmpty ? description : null,
         isBusiness: _usageType == 'Business',
       );
@@ -1009,30 +997,41 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
       [List<StepModel>? stepsOverride]) {
     return Column(
       children: [
-        if (currentStep < totalSteps - 1)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 16, top: 16),
-            child: ElevatedButton(
-              onPressed: () => handleNext(totalSteps),
-              style: ElevatedButton.styleFrom(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
-                backgroundColor: ColorConsts.kHeadingsAndLogosColor,
-                shape: RoundedRectangleBorder(
-                  borderRadius:
-                      BorderRadius.circular(AlignmentConstants.borderRadius),
-                ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 16, top: 16),
+          child: ElevatedButton(
+            onPressed: _isLoading ? null : (currentStep == totalSteps - 1 
+                ? () => _createQuote(1) // Use default package ID since package selection step is removed
+                : () => handleNext(totalSteps)),
+            style: ElevatedButton.styleFrom(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+              backgroundColor: ColorConsts.kHeadingsAndLogosColor,
+              shape: RoundedRectangleBorder(
+                borderRadius:
+                    BorderRadius.circular(AlignmentConstants.borderRadius),
               ),
-              child: Row(
+            ),
+            child: _isLoading ? 
+              const SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  valueColor: AlwaysStoppedAnimation<Color>(Colors.black),
+                ),
+              ) :
+              Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text("Continue", style: AppStyles.buttonLarge(Colors.black)),
+                  Text(currentStep == totalSteps - 1 ? "Get Quote" : "Continue", 
+                       style: AppStyles.buttonLarge(Colors.black)),
                   SizedBox(width: 8),
                   Icon(Icons.arrow_forward),
                 ],
               ),
-            ),
           ),
+        ),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -1118,207 +1117,6 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
     );
   }
 
-  // Step 3: Date & Duration
-  Widget _buildPackageStep(int totalSteps, [List<StepModel>? stepsOverride]) {
-    return Column(children: [
-      SizedBox(
-        height: 470,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            PageView.builder(
-              controller: pageController,
-              itemCount: travelPackages.length,
-              onPageChanged: (index) {
-                setState(() {
-                  _currentPackagePage = index;
-                });
-              },
-              itemBuilder: (context, index) {
-                final pkg = travelPackages[index];
-                return AnimatedContainer(
-                  duration: Duration(milliseconds: 300),
-                  margin:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: pkg["highlighted"]
-                        ? Color(0xFF232323)
-                        : Color(0xFF1A1A1A),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: pkg["highlighted"] ? Colors.blue : Colors.white10,
-                      width: pkg["highlighted"] ? 2 : 1,
-                    ),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (pkg["highlighted"])
-                        Align(
-                          alignment: Alignment.topCenter,
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 4),
-                            decoration: BoxDecoration(
-                              color: Colors.blue,
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: const Text(
-                              "Most Popular",
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: Colors.white,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                        ),
-                      const SizedBox(height: 8),
-                      Center(
-                        child: Text(
-                          pkg["name"],
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Center(
-                        child: Text(
-                          pkg["description"],
-                          style:
-                              TextStyle(fontSize: 14, color: Colors.grey[400]),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        pkg["price"],
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.blue[400],
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      ...List.generate(pkg["features"].length, (i) {
-                        final feature = pkg["features"][i];
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: 6.0),
-                          child: Row(
-                            children: [
-                              Icon(
-                                feature["icon"],
-                                size: 16,
-                                color: Colors.blue[400],
-                              ),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Text(
-                                  feature["text"],
-                                  style: TextStyle(fontSize: 13),
-                                ),
-                              ),
-                            ],
-                          ),
-                        );
-                      }),
-                      if (pkg["idealFor"] != null)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 8),
-                          child: Text(
-                            pkg["idealFor"],
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontStyle: FontStyle.italic,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.blue[400],
-                            ),
-                          ),
-                        ),
-                      const Spacer(),
-                      SizedBox(
-                        width: double.infinity,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            foregroundColor: Colors.black,
-                            backgroundColor: Color(0xFFFAE100), // match brand
-                            minimumSize: Size(0, 48),
-                            textStyle: TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          onPressed: _isLoading
-                              ? null
-                              : () {
-                                  if (authController.isLoggedIn.value) {
-                                    _createQuote(pkg["id"]);
-                                  } else {
-                                    selectedPackageId = pkg["id"];
-                                    _createQuote(selectedPackageId!);
-                                  }
-                                },
-                          child: _isLoading
-                              ? const SizedBox(
-                                  width: 20,
-                                  height: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    valueColor: AlwaysStoppedAnimation<Color>(
-                                        Colors.black),
-                                  ),
-                                )
-                              : const Text("Book Now"),
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              },
-            ),
-            // Left Arrow
-            Positioned(
-              left: 0,
-              child: IconButton(
-                icon: Icon(Icons.arrow_left,
-                    size: 40,
-                    color: _currentPackagePage > 0
-                        ? Colors.white
-                        : Colors.grey[700]),
-                onPressed: _currentPackagePage > 0
-                    ? () {
-                        pageController.previousPage(
-                            duration: Duration(milliseconds: 300),
-                            curve: Curves.easeInOut);
-                      }
-                    : null,
-              ),
-            ),
-            // Right Arrow
-            Positioned(
-              right: 0,
-              child: IconButton(
-                icon: Icon(Icons.arrow_right,
-                    size: 40,
-                    color: _currentPackagePage < travelPackages.length - 1
-                        ? Colors.white
-                        : Colors.grey[700]),
-                onPressed: _currentPackagePage < travelPackages.length - 1
-                    ? () {
-                        pageController.nextPage(
-                            duration: Duration(milliseconds: 300),
-                            curve: Curves.easeInOut);
-                      }
-                    : null,
-              ),
-            ),
-          ],
-        ),
-      ),
-      if (!authController.isLoggedIn.value)
-        _buildNavigationButtons(totalSteps, stepsOverride)
-    ]);
-  }
 
   Widget _buildStepContent(int totalSteps, [List<StepModel>? stepsOverride]) {
     final steps = stepsOverride ?? visibleStepsList;
@@ -1346,59 +1144,9 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
         return _buildDateAndTimeInput(totalSteps, stepsOverride!);
       case 4:
         return _buildLocationStep(totalSteps, stepsOverride);
-      case 5:
-        return _buildPackageStep(totalSteps, stepsOverride);
       default:
         return const SizedBox.shrink();
     }
   }
 }
 
-final List<Map<String, dynamic>> travelPackages = [
-  {
-    "id": 1,
-    "name": "Snapshot",
-    "price": "500 QAR",
-    "description": "A clean, elegant photo session at a single destination.",
-    "features": [
-      {"icon": Icons.image, "text": "1 hour at one location"},
-      {"icon": Icons.image, "text": "15 edited + 100 raw photos"},
-      {"icon": Icons.map, "text": "Planning and posing guidance"},
-    ],
-    "highlighted": false,
-    "icon": "pin.svg",
-    "idealFor": "Perfect for quick, memorable travel documentation."
-  },
-  {
-    "id": 2,
-    "name": "Storyline",
-    "price": "1,000 QAR",
-    "description": "A hybrid package: photo-first, with video to add magic.",
-    "features": [
-      {"icon": Icons.image, "text": "2 hours at one location"},
-      {"icon": Icons.image, "text": "30 edited + 200 raw photos"},
-      {"icon": Icons.video_camera_front, "text": "1 short-form reel"},
-      {"icon": Icons.checkroom, "text": "1–2 outfit changes"},
-    ],
-    "highlighted": true,
-    "icon": "cinema.svg",
-    "idealFor": "Great for creators, couples, and milestone trips."
-  },
-  {
-    "id": 3,
-    "name": "Odyssey",
-    "price": "1,800 QAR",
-    "description": "A full-blown travel film shot across iconic spots.",
-    "features": [
-      {"icon": Icons.image, "text": "Up to 4 hours, 2–3 locations"},
-      {"icon": Icons.image, "text": "70 edited + 300 raw photos"},
-      {"icon": Icons.movie, "text": "2–3 cinematic videos"},
-      {"icon": Icons.explore, "text": "Story-driven editing"},
-      {"icon": Icons.flight, "text": "Drone footage included"},
-      {"icon": Icons.style, "text": "Route + styling support"},
-    ],
-    "highlighted": false,
-    "icon": "crown.svg",
-    "idealFor": "Ideal for proposal trips, influencers, or memory projects."
-  },
-];
