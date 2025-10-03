@@ -136,6 +136,7 @@ class AppRouteList {
   locationDetailScreen(_shellNavigatorKey) => GoRoute(
         path: AppRoutes.locationDetailScreen,
         parentNavigatorKey: _shellNavigatorKey,
+        redirect: (context, state) => redirectToLogin(state),
         builder: (context, state) {
           final slug = state.pathParameters['slug']!;
           return LocationDetailScreen(slug: slug);

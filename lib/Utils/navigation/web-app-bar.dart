@@ -66,9 +66,9 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                actionButton('Map View', () {
+                                actionButton('Feed', () {
                                   GoRouter.of(context)
-                                      .go('/${AppRoutes.mapScreen}');
+                                      .go('/${AppRoutes.feedScreen}');
                                 }, 1, iconPath: AppIcons.mapUploadsIcon),
                                 actionButton('Recomendations', () {
                                   GoRouter.of(context)

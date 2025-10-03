@@ -10,7 +10,7 @@ class AppRoutes {
   static const viewImageScreen = 'view-images';
   static const recomendedScreen = 'recomended';
 
-  static const mapScreen = 'map-view';
+  static const feedScreen = 'feed';
   static const getInTouchScreen = 'get-in-touch';
   static const addPhotoScreen = 'add-photo';
 

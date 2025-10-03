@@ -21,8 +21,6 @@ import 'package:nyoko/screens/settings/profile/controller/porfolio_controller.da
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:shimmer/shimmer.dart';
 
-import 'create-package.dart';
-
 class PackagesScreen extends StatelessWidget {
   final RefreshController _refreshController =
       RefreshController(initialRefresh: false);
@@ -147,16 +145,7 @@ class PackagesScreen extends StatelessWidget {
                                           packagesController.packages.length <
                                               packagesLimit) {
                                         return GestureDetector(
-                                          onTap: () {
-                                            PortfolioController
-                                                portfolioController =
-                                                Get.find();
-                                            portfolioController
-                                                .getPortfolioBe();
-                                            packagesController
-                                                .resetControllers();
-                                            createPkgWeb(context);
-                                          },
+                                          onTap: () {},
                                           child: Container(
                                             decoration: BoxDecoration(
                                               color: ColorConsts.kCardsColor,

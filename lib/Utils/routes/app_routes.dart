@@ -64,19 +64,19 @@ GoRouter appRoutes = GoRouter(
       },
       routes: [
         GoRoute(
-          path: '/${AppRoutes.homeScreen}',
+          path: '/${AppRoutes.feedScreen}',
           parentNavigatorKey: _shellNavigatorKey,
           redirect: (context, state) {
             final path = state.uri.toString();
 
-            if (kIsWeb && state.fullPath == '/home') {
-              js.WebFunctions().openUrl('/home');
+            if (kIsWeb && state.fullPath == '/${{AppRoutes.feedScreen}}') {
+              js.WebFunctions().openUrl('/${AppRoutes.feedScreen}');
             }
 
             return null;
           },
           pageBuilder: (BuildContext context, state) {
-            return NoTransitionPage(child: HomeScreen());
+            return NoTransitionPage(child: FeedScreen());
           },
           routes: [
             AppRouteList().locationDetailScreen(_shellNavigatorKey),
@@ -87,13 +87,11 @@ GoRouter appRoutes = GoRouter(
         AppRouteList().userProfileScreen(
             _shellNavigatorKey, '/${AppRoutes.userProfileRoute}'),
         GoRoute(
-          path: '/${AppRoutes.mapScreen}',
+          path: '/${AppRoutes.homeScreen}',
           parentNavigatorKey: _shellNavigatorKey,
           redirect: (context, state) {
-            final path = state.uri.toString();
-
-            if (kIsWeb && state.fullPath == '/map-view') {
-              js.WebFunctions().openUrl('/map-view');
+            if (kIsWeb && state.fullPath == '/${{AppRoutes.homeScreen}}') {
+              js.WebFunctions().openUrl('/${AppRoutes.homeScreen}');
             }
 
             return null;
@@ -171,11 +169,9 @@ String? redirectToLogin(GoRouterState state) {
   }
 
   var targetRoute = state.fullPath;
-  if (state.pathParameters["photographerId"] != null) {
-    targetRoute = targetRoute!
-        .replaceAll(":photographerId", state.pathParameters["photographerId"]!);
-    Get.find<AuthController>().Uid =
-        int.parse(decodeBookingId(state.pathParameters["photographerId"]!));
+  if (state.pathParameters["slug"] != null) {
+    targetRoute =
+        targetRoute!.replaceAll(":slug", state.pathParameters["slug"]!);
   }
   Get.find<AuthController>().redirectAfterLogin = targetRoute!;
   Get.delete<LoginController>();

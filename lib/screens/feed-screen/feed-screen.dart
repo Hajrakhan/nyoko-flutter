@@ -1,30 +1,22 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/backend/feed-service.dart';
-import 'package:nyoko/screens/location/screen/location.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/screens/common-widgets/appbar-with-notification.dart';
-// import 'package:nyoko/Utils/functions/api_manager.dart';
-// import 'package:nyoko/Utils/functions/auth_service.dart';
-import 'package:nyoko/Utils/consts/env_file.dart';
 
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+class FeedScreen extends StatefulWidget {
+  const FeedScreen({super.key});
 
   @override
-  State<HomeScreen> createState() => _FeedScreenState();
+  State<FeedScreen> createState() => _FeedScreenState();
 }
 
-class _FeedScreenState extends State<HomeScreen> {
+class _FeedScreenState extends State<FeedScreen> {
   final RefreshController _refreshController = RefreshController();
   final ScrollController _scrollController = ScrollController();
 
