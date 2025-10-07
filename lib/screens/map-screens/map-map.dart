@@ -560,7 +560,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                                               .selectedLocation!,
                                                           onTap: () async {
                                                             GoRouter.of(context)
-                                                                .go('/map-view/location/${controller.selectedLocation!.slug}');
+                                                                .go('/home/location/${controller.selectedLocation!.slug}');
                                                           },
                                                           smallCard: true,
                                                           animateOnBuild: false,
@@ -628,7 +628,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                               location: location,
                                               onTap: () async {
                                                 GoRouter.of(context).go(
-                                                    '/map-view/location/${location.slug}');
+                                                    '/home/location/${location.slug}');
                                               },
                                             );
                                           },

@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/widgets/map-theme.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
@@ -17,6 +16,7 @@ import '../../../Utils/consts/color_consts.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../../map-screens/widgets/location_card.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:nyoko/screens/location/widgets/review_section.dart';
 
 class LocationDetailScreen extends StatefulWidget {
   final String slug;
@@ -350,6 +350,18 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                         const Divider(
                           color: ColorConsts.kBodyTextColor,
                           // .withValues(alpha: 0.15),/
+                          thickness: 0.4,
+                        ),
+                        const SizedBox(height: 15),
+
+                        // Reviews Section
+                        ReviewSection(
+                            locationId: location.id,
+                            googlePlacesId: location.googlePlacesId),
+
+                        const SizedBox(height: 20),
+                        const Divider(
+                          color: ColorConsts.kBodyTextColor,
                           thickness: 0.4,
                         ),
                         const SizedBox(height: 15),

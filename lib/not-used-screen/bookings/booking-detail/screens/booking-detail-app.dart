@@ -88,7 +88,6 @@ class BookingDetailApp extends StatelessWidget {
                                   bookingDetailController.dispute == true
                                       ? const SizedBox.shrink()
                                       : ActionButtons().show(context, false),
-                                  BookingDetailWidgets.reviewWidget()!,
                                   Padding(
                                     padding: const EdgeInsets.only(bottom: 20),
                                     child: Dispute(

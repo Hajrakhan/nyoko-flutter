@@ -41,7 +41,9 @@ class ExploreLocation {
   final double longitude;
   final bool isFeatured;
   final List<PortfolioImage> images;
+
   bool liked;
+  String? googlePlacesId;
 
   ExploreLocation({
     required this.id,
@@ -53,6 +55,7 @@ class ExploreLocation {
     required this.longitude,
     required this.isFeatured,
     required this.images,
+    this.googlePlacesId,
     this.liked = false,
   });
 
@@ -61,6 +64,8 @@ class ExploreLocation {
         id: json['id'].toString(),
         slug: json['slug'] as String,
         name: json['name'] as String,
+        googlePlacesId:
+            json['google_places_id'] ?? "ChIJM42zEMjdRT4Rq3oLah_EtPE",
         description: json['description'] ?? "",
         address: json['address'] ?? "",
         latitude: (double.parse(json['latitude'])).toDouble(),

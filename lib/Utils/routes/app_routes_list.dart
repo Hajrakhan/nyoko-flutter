@@ -8,7 +8,6 @@ import 'package:nyoko/auth/screens/login_screen.dart';
 import 'package:nyoko/auth/screens/otp_verification_screen.dart';
 import 'package:nyoko/auth/screens/reset_password_screen.dart';
 import 'package:nyoko/not-used-screen/bookings/booking-detail/screens/photosScreen.dart';
-import 'package:nyoko/not-used-screen/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
 import 'package:nyoko/screens/add/screens/book/book.dart';
 import 'package:nyoko/not-used-screen/quote/quote.dart';
 import 'package:nyoko/screens/add/add-screen.dart';
@@ -162,7 +161,6 @@ class AppRouteList {
           int index = int.parse(decodeBookingId(__.pathParameters['index']!));
 
           Get.delete<ProfileController>();
-          Get.delete<ReviewsController>();
 
           return ProfileScreen(
             currentIndex: index,

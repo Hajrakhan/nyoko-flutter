@@ -18,7 +18,6 @@ import 'package:nyoko/backend/raiting.dart';
 import 'package:nyoko/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
 import 'package:nyoko/not-used-screen/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/common.dart';
-import 'package:nyoko/not-used-screen/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
 import 'package:nyoko/models/deliverable.dart';
 import 'package:nyoko/models/photogapherProfile.dart';
 import 'package:nyoko/models/proposal.dart';
@@ -161,18 +160,6 @@ class BookingDetailController extends GetxController {
         rating: ratingSelected.value,
         review: reviewController.text,
       );
-      BookingReviwsData.postReview(review).then((value) => {
-            if (value == 201)
-              {
-                Get.find<ReviewsController>()
-                    .fetchReviewsByBookingId(selectedBooking!.value.id ?? 0),
-                selectedBooking!.refresh(),
-                EasyLoading.dismiss(),
-                reviewController.clear()
-              }
-            else
-              {}
-          });
     }
   }
 
