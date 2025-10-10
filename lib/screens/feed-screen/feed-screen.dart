@@ -170,7 +170,7 @@ class _FeedScreenState extends State<FeedScreen> {
           controller: _scrollController,
           slivers: [
             SliverPadding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.symmetric(vertical: 16),
               sliver: _buildFeedGrid(),
             ),
             if (isLoadingMore)
