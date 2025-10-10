@@ -53,7 +53,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                             child: SizedBox(
                               height: 90,
                               width: 120,
-                              child: Image.asset(
+                              child: SvgPicture.asset(
                                 AppIcons.appLogo,
                                 fit: BoxFit.contain,
                               ),

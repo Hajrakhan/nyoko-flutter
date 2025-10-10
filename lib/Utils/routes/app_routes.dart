@@ -188,7 +188,7 @@ String? redirect(BuildContext context) {
 setMetaTags() {
   MetaSEO meta = MetaSEO();
   // Add meta SEO data for the web app
-  meta.ogTitle(ogTitle: 'QPC - Book Photographers in Qatar');
+  meta.ogTitle(ogTitle: 'NYOKO');
   meta.description(
       description:
           'Find and book professional photographers in Qatar for weddings, events, portraits, and more. Instant booking, reliable service, and top-rated photographers near you.');

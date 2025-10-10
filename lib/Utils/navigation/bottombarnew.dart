@@ -186,7 +186,7 @@ class LayoutScaffold1 extends StatelessWidget {
       ),
       customNavBarItem(
           initialLocation: '/${AppRoutes.feedScreen}',
-          AppIcons.locationIconsvg,
+          AppIcons.feedIcon,
           "",
           isTablet: isTablet,
           1,

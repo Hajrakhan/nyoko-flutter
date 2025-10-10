@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/icons.dart';
 
 Widget defaultUserIcon(
     {double size = 30,
@@ -51,8 +52,8 @@ Widget defaultCoverImage(
         borderRadius: BorderRadius.all(
           Radius.circular(AlignmentConstants.borderRadius),
         ),
-        child: Image.asset(
-          'assets/icons/logo1.jpg', // Replace with your asset path
+        child: SvgPicture.asset(
+          AppIcons.appLogo, // Replace with your asset path
           fit: BoxFit.cover,
         ),
       ));

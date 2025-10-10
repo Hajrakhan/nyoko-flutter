@@ -145,12 +145,25 @@ class SearchData {
 
   /// Get all locations
   Future<List<ExploreLocation>> getAllLocations(String search,
-      {String? categoryId}) async {
+      {String? categoryId, String? mood}) async {
     try {
-      String url = '/files/map-locations/?search=$search';
-      if (categoryId != "") {
-        url += '&category_id=$categoryId';
+      String url = '/files/map-locations/';
+      List<String> params = [];
+
+      if (search.isNotEmpty) {
+        params.add('search=$search');
       }
+      if (categoryId != "") {
+        params.add('category_id=$categoryId');
+      }
+      if (mood != null && mood.isNotEmpty) {
+        params.add('tags=${mood.toLowerCase()}');
+      }
+
+      if (params.isNotEmpty) {
+        url += '?${params.join('&')}';
+      }
+
       final response = await ApiWrapper.get(url,
           isauthenticated:
               Get.find<AuthController>().isLoggedIn.value ? true : false);

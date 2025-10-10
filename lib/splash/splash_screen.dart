@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
+import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/splash/auth_controller.dart';
@@ -76,17 +78,12 @@ class _SplashScreenState extends State<SplashScreen> {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: Center(
-        child: Container(
-          height: 200,
-          width: 200,
-          decoration: const BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage('assets/icons/logo1.jpg'),
-              fit: BoxFit.fitWidth,
-            ),
-          ),
-        ),
-      ),
+          child: SvgPicture.asset(
+        AppIcons.appLogo,
+        height: 200,
+        width: 200,
+        fit: BoxFit.fitWidth,
+      )),
     );
   }
 
@@ -94,13 +91,11 @@ class _SplashScreenState extends State<SplashScreen> {
     return Scaffold(
         resizeToAvoidBottomInset: false,
         body: Center(
-          child: SizedBox(
-            width: MediaQuery.of(context).size.width * 0.3,
-            child: const Image(
-              fit: BoxFit.fill,
-              image: AssetImage('assets/icons/logo1.jpg'),
-            ),
-          ),
-        ));
+            child: SvgPicture.asset(
+          AppIcons.appLogo,
+          height: 200,
+          width: 200,
+          fit: BoxFit.fitWidth,
+        )));
   }
 }
