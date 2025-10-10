@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/not-used-screen/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/not-used-screen/homescreen/models/map-location-category.dart';
-import 'package:nyoko/models/bookmark.dart';
 import 'package:nyoko/not-used-screen/homescreen/models/mapLocation.dart';
 
 class MapController extends GetxController {
@@ -11,6 +10,7 @@ class MapController extends GetxController {
   Rx<TextEditingController> searchController = TextEditingController().obs;
   ExploreLocation? selectedLocation;
   RxString selectedCategoryId = "".obs;
+  RxString selectedMood = "".obs;
   int selectedSegment = 0; // 0: Map, 1: List
 
   Rx<BookingCatagory?> selectedCategory = Rx<BookingCatagory?>(null);
@@ -41,11 +41,11 @@ class MapController extends GetxController {
   }
 
   Future<void> fetchMapLocations(String search,
-      {required String categoryId}) async {
+      {required String categoryId, String? mood}) async {
     mapLocationsLoading.value = true;
     try {
-      final locations =
-          await SearchData().getAllLocations(search, categoryId: categoryId);
+      final locations = await SearchData()
+          .getAllLocations(search, categoryId: categoryId, mood: mood);
       mapLocations.assignAll(locations);
 
       // await control\lerMap.setMapStyle(_darkMapStyle);
@@ -85,8 +85,9 @@ class MapController extends GetxController {
   Future<void> searchLocation(String search) async {
     mapSearchLocationsLoading.value = true;
     try {
-      final locations =
-          await SearchData().getAllLocations(search, categoryId: "");
+      final locations = await SearchData().getAllLocations(search,
+          categoryId: "",
+          mood: selectedMood.value.isNotEmpty ? selectedMood.value : null);
       mapSearchLocations.assignAll(locations);
       // await control\lerMap.setMapStyle(_darkMapStyle);
     } catch (e) {
