@@ -138,10 +138,7 @@ class ReviewSection extends StatelessWidget {
           return const SizedBox.shrink();
         }),
 
-        const SizedBox(height: 20),
-
-        // Review Tabs
-        _buildReviewTabs(controller, isTablet),
+        // const SizedBox(height: 10),
 
         // Reviews List
         Obx(() {
@@ -235,80 +232,6 @@ class ReviewSection extends StatelessWidget {
           );
         }),
       ],
-    );
-  }
-
-  Widget _buildReviewTabs(ReviewController controller, bool isTablet) {
-    final tabs = ['all', 'app', 'google', 'tripadvisor'];
-
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: tabs.map((tab) {
-          return Obx(() {
-            final isSelected = controller.selectedTab.value == tab;
-            return Container(
-              margin: const EdgeInsets.only(right: 12),
-              child: GestureDetector(
-                onTap: () => controller.changeTab(tab),
-                child: Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: isTablet ? 20 : 16,
-                    vertical: isTablet ? 12 : 8,
-                  ),
-                  decoration: BoxDecoration(
-                    color: isSelected
-                        ? ColorConsts.blueColor
-                        : ColorConsts.kInputFieldColor,
-                    borderRadius: BorderRadius.circular(25),
-                    border: Border.all(
-                      color: isSelected
-                          ? ColorConsts.blueColor
-                          : ColorConsts.kTextColor.withValues(alpha: 0.2),
-                      width: 1,
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (tab != 'all') ...[
-                        Container(
-                          width: 16,
-                          height: 16,
-                          decoration: BoxDecoration(
-                            color: isSelected
-                                ? Colors.white
-                                : ColorConsts.kTextColor,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            _getTabIcon(tab),
-                            size: 10,
-                            color: isSelected
-                                ? ColorConsts.blueColor
-                                : Colors.white,
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                      ],
-                      Text(
-                        controller.getTabDisplayName(tab),
-                        style: TextStyle(
-                          color: isSelected
-                              ? Colors.white
-                              : ColorConsts.kTextColor,
-                          fontSize: isTablet ? 16 : 14,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            );
-          });
-        }).toList(),
-      ),
     );
   }
 

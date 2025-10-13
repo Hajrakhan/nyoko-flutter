@@ -97,9 +97,8 @@ class ReviewCard extends StatelessWidget {
           Text(
             review.text,
             style: TextStyle(
-              fontSize: isTablet ? 16 : 14,
+              fontSize: isTablet ? 14 : 12,
               color: ColorConsts.kTextColor,
-              height: 1.5,
             ),
           ),
         ],

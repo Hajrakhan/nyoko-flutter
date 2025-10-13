@@ -208,21 +208,6 @@ class ReviewController extends GetxController {
     return reviews.where((review) => review.type == type).toList();
   }
 
-  String getTabDisplayName(String tab) {
-    switch (tab) {
-      case 'all':
-        return 'All Reviews';
-      case 'app':
-        return 'App Reviews';
-      case 'google':
-        return 'Google Reviews';
-      case 'tripadvisor':
-        return 'TripAdvisor';
-      default:
-        return 'All Reviews';
-    }
-  }
-
   String getReviewTypeIcon(ReviewType type) {
     switch (type) {
       case ReviewType.google:
