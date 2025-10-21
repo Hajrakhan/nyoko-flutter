@@ -192,7 +192,9 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
               child: Column(
                 children: [
                   // Top spacing
-                  const SizedBox(height: kToolbarHeight + 30),
+                  SizedBox(
+                      height:
+                          kToolbarHeight + MediaQuery.of(context).padding.top),
                   // Search bar - always visible
                   Container(
                     width: MediaQuery.of(context).size.width,

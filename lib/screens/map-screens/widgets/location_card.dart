@@ -67,7 +67,7 @@ class _LocationCardState extends State<LocationCard> {
             color: Colors.grey.shade900,
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.3),
+                color: Colors.black.withValues(alpha: 0.3),
                 blurRadius: 8,
                 offset: const Offset(0, 4),
               ),
@@ -76,138 +76,158 @@ class _LocationCardState extends State<LocationCard> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                height: widget.smallCard! ? 120 : 200,
-                width: double.infinity,
-                child: PageView.builder(
-                  controller: _pageController,
-                  itemCount: imageUrls.length,
-                  onPageChanged: (i) => setState(() => _currentIndex = i),
-                  itemBuilder: (context, index) {
-                    final img = widget.location.images[index];
-                    return Stack(
-                      children: [
-                        ClipRRect(
-                            borderRadius: BorderRadius.only(
-                              topLeft: Radius.circular(16),
-                              topRight: Radius.circular(16),
-                            ),
-                            child: CachedNetworkImage(
-                              imageUrl: imageUrls[index],
-                              fit: BoxFit.cover,
-                              width: double.infinity,
-                              height: 210,
-                              placeholder: (context, url) => Shimmer.fromColors(
-                                baseColor: Colors.grey[300]!,
-                                highlightColor: Colors.grey[100]!,
-                                child: Container(
-                                  width: double.infinity,
-                                  height: 210,
-                                  color: Colors.grey[300],
-                                ),
-                              ),
-                              errorWidget: (context, url, error) => Container(
-                                color: Colors.grey[200],
-                                child: const Icon(Icons.image_not_supported,
-                                    size: 48, color: Colors.grey),
-                              ),
-                            )),
-                        // Credit overlay
-                        if (img.metaData != null &&
-                            img.metaData!['credit'] != null &&
-                            img.metaData!['credit'].toString().isNotEmpty)
-                          Positioned(
-                            top: 8,
-                            left: 0,
-                            right: 0,
-                            child: Center(
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 4,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: Colors.black.withOpacity(0.4),
-                                  borderRadius: BorderRadius.circular(4),
-                                ),
-                                child: Text(
-                                  '© ${img.metaData!['credit']}',
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w500,
+              imageUrls.isEmpty
+                  ? Container(
+                      height: 120,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        color: Colors.grey[800],
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: const Icon(
+                        Icons.location_on,
+                        color: Colors.grey,
+                        size: 40,
+                      ),
+                    )
+                  : SizedBox(
+                      height: widget.smallCard! ? 120 : 200,
+                      width: double.infinity,
+                      child: PageView.builder(
+                        controller: _pageController,
+                        itemCount: imageUrls.length,
+                        onPageChanged: (i) => setState(() => _currentIndex = i),
+                        itemBuilder: (context, index) {
+                          final img = widget.location.images[index];
+                          return Stack(
+                            children: [
+                              ClipRRect(
+                                  borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(16),
+                                    topRight: Radius.circular(16),
+                                  ),
+                                  child: CachedNetworkImage(
+                                    imageUrl: imageUrls[index],
+                                    fit: BoxFit.cover,
+                                    width: double.infinity,
+                                    height: 210,
+                                    placeholder: (context, url) =>
+                                        Shimmer.fromColors(
+                                      baseColor: Colors.grey[300]!,
+                                      highlightColor: Colors.grey[100]!,
+                                      child: Container(
+                                        width: double.infinity,
+                                        height: 210,
+                                        color: Colors.grey[300],
+                                      ),
+                                    ),
+                                    errorWidget: (context, url, error) =>
+                                        Container(
+                                      color: Colors.grey[200],
+                                      child: const Icon(
+                                          Icons.image_not_supported,
+                                          size: 48,
+                                          color: Colors.grey),
+                                    ),
+                                  )),
+                              // Credit overlay
+                              if (img.metaData != null &&
+                                  img.metaData!['credit'] != null &&
+                                  img.metaData!['credit'].toString().isNotEmpty)
+                                Positioned(
+                                  top: 8,
+                                  left: 0,
+                                  right: 0,
+                                  child: Center(
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                        vertical: 4,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Colors.black.withOpacity(0.4),
+                                        borderRadius: BorderRadius.circular(4),
+                                      ),
+                                      child: Text(
+                                        '© ${img.metaData!['credit']}',
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ),
-                          ),
 
-                        if (imageUrls.length > 1)
-                          Positioned(
-                            bottom: 8,
-                            right: 18,
-                            child: SmoothPageIndicator(
-                              controller: _pageController,
-                              count: imageUrls.length,
-                              effect: const ExpandingDotsEffect(
-                                dotHeight: 7,
-                                dotWidth: 7,
-                                activeDotColor: Colors.white,
-                                dotColor: Colors.white38,
-                              ),
-                            ),
-                          ),
-                        if (Get.find<AuthController>().isLoggedIn.value)
-                          Positioned(
-                            top: 12,
-                            right: widget.smallCard! == false ? 12 : null,
-                            left: widget.smallCard! == false ? null : 12,
-                            child: GestureDetector(
-                              onTap: _likeLoading
-                                  ? null
-                                  : () async {
-                                      setState(() {
-                                        isFavorite = !isFavorite;
-                                        _likeLoading = true;
-                                      });
-                                      // Optimistic update, call backend
-                                      final backendResult =
-                                          await _likeOrUnlikeLocation(
-                                              isFavorite);
-                                      if (!backendResult) {
-                                        // Revert if failed
-                                        setState(() {
-                                          isFavorite = !isFavorite;
-                                        });
-                                      }
-                                      setState(() {
-                                        _likeLoading = false;
-                                      });
-                                      if (widget.onLikeChanged != null) {
-                                        widget.onLikeChanged!(isFavorite);
-                                      }
-                                    },
-                              child: Container(
-                                padding: const EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                  color: Colors.black.withOpacity(0.5),
-                                  shape: BoxShape.circle,
+                              if (imageUrls.length > 1)
+                                Positioned(
+                                  bottom: 8,
+                                  right: 18,
+                                  child: SmoothPageIndicator(
+                                    controller: _pageController,
+                                    count: imageUrls.length,
+                                    effect: const ExpandingDotsEffect(
+                                      dotHeight: 7,
+                                      dotWidth: 7,
+                                      activeDotColor: Colors.white,
+                                      dotColor: Colors.white38,
+                                    ),
+                                  ),
                                 ),
-                                child: Icon(
-                                  isFavorite
-                                      ? Icons.favorite
-                                      : Icons.favorite_border,
-                                  color: isFavorite ? Colors.red : Colors.white,
-                                  size: 20,
+                              if (Get.find<AuthController>().isLoggedIn.value)
+                                Positioned(
+                                  top: 12,
+                                  right: widget.smallCard! == false ? 12 : null,
+                                  left: widget.smallCard! == false ? null : 12,
+                                  child: GestureDetector(
+                                    onTap: _likeLoading
+                                        ? null
+                                        : () async {
+                                            setState(() {
+                                              isFavorite = !isFavorite;
+                                              _likeLoading = true;
+                                            });
+                                            // Optimistic update, call backend
+                                            final backendResult =
+                                                await _likeOrUnlikeLocation(
+                                                    isFavorite);
+                                            if (!backendResult) {
+                                              // Revert if failed
+                                              setState(() {
+                                                isFavorite = !isFavorite;
+                                              });
+                                            }
+                                            setState(() {
+                                              _likeLoading = false;
+                                            });
+                                            if (widget.onLikeChanged != null) {
+                                              widget.onLikeChanged!(isFavorite);
+                                            }
+                                          },
+                                    child: Container(
+                                      padding: const EdgeInsets.all(8),
+                                      decoration: BoxDecoration(
+                                        color: Colors.black.withOpacity(0.5),
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: Icon(
+                                        isFavorite
+                                            ? Icons.favorite
+                                            : Icons.favorite_border,
+                                        color: isFavorite
+                                            ? Colors.red
+                                            : Colors.white,
+                                        size: 20,
+                                      ),
+                                    ),
+                                  ),
                                 ),
-                              ),
-                            ),
-                          ),
-                      ],
-                    );
-                  },
-                ),
-              ),
+                            ],
+                          );
+                        },
+                      ),
+                    ),
               // Content
               Padding(
                 padding: const EdgeInsets.all(12),

@@ -8,7 +8,10 @@ class AppRoutes {
   static const savedLocationScreen = 'saved-locations';
 
   static const viewImageScreen = 'view-images';
-  static const recomendedScreen = 'recomended';
+  static const myItinerariesScreen = 'my-itineraries';
+  static const createItineraryScreen = 'create-itinerary';
+  static const editItineraryScreen = 'edit-itinerary';
+  static const viewItineraryScreen = 'view-itinerary';
 
   static const feedScreen = 'feed';
   static const getInTouchScreen = 'get-in-touch';

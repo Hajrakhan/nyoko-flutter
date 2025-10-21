@@ -6,36 +6,36 @@ import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/functions/api.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/functions/validators.dart';
 import 'package:nyoko/Utils/navigation/web-app-bar.dart';
 import 'package:nyoko/Utils/text_consts/text_field_hints.dart'
     show TextFieldHint;
 import 'package:nyoko/auth/controller/signup_controller.dart';
 import 'package:nyoko/backend/auth.dart';
+import 'package:nyoko/backend/itinerary-services.dart';
 import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
 import 'package:nyoko/not-used-screen/homescreen/models/map-location-category.dart';
 import 'package:nyoko/screens/map-screens/controller/map_controller.dart';
 import 'package:nyoko/screens/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
-class RecomedationScreenLoggedOut extends StatefulWidget {
-  final bool isWeb;
-  const RecomedationScreenLoggedOut({super.key, this.isWeb = false});
+class CreateItineraryScreen extends StatefulWidget {
+  const CreateItineraryScreen({
+    super.key,
+  });
 
   @override
-  State<RecomedationScreenLoggedOut> createState() =>
-      _RecomedationScreenState();
+  State<CreateItineraryScreen> createState() => _RecomedationScreenState();
 }
 
-class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
+class _RecomedationScreenState extends State<CreateItineraryScreen> {
   int currentStep = 1;
   final formKey1 = GlobalKey<FormState>();
   SignupController controller = Get.put(SignupController());
   MapController homeController = Get.find();
   AuthController authController = Get.find<AuthController>();
-  RxList<MapLocationCategory?> selectedCategory =
-      RxList<MapLocationCategory?>([]);
+  Rx<MapLocationCategory?> selectedCategory = Rx<MapLocationCategory?>(null);
   int maxAllowedCategories = 3;
 
   // New step data
@@ -74,6 +74,8 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
   void initState() {
     controller.emailController.value.text = "";
     controller.nameController.value.text = "";
+    homeController.getFilteredCatagories();
+
     // TODO: implement initState
     super.initState();
   }
@@ -94,34 +96,35 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
         }
         return true; // Allow exit if on step 1
       },
-      child: Scaffold(
-        appBar: widget.isWeb ? MyAppBar() : null,
-        backgroundColor: ColorConsts.kBackgroundColor,
-        body: Container(
-            padding: widget.isWeb
-                ? EdgeInsets.symmetric(
-                    horizontal: MediaQuery.of(context).size.width * 0.2,
-                    vertical: 50)
-                : const EdgeInsets.only(
-                    right: AlignmentConstants.horizontalPadding,
-                    top: 30,
-                    left: AlignmentConstants.horizontalPadding),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Step Indicator Header
-                if (currentStep <= 7) _buildStepIndicator(),
-                const SizedBox(height: 30),
-                // Header
-                _buildHeader(),
-                const SizedBox(
-                  height: 20,
-                ),
-                Expanded(
-                  child: _buildStepContent(context),
-                ),
-              ],
-            )),
+      child: GestureDetector(
+        onTap: () {
+          // Close keyboard when tapping anywhere on the screen
+          FocusScope.of(context).unfocus();
+        },
+        child: Scaffold(
+          backgroundColor: ColorConsts.kBackgroundColor,
+          body: Container(
+              padding: EdgeInsets.only(
+                  right: AlignmentConstants.horizontalPadding,
+                  top: MediaQuery.of(context).padding.top,
+                  left: AlignmentConstants.horizontalPadding),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Step Indicator Header
+                  if (currentStep <= 7) _buildStepIndicator(),
+                  const SizedBox(height: 30),
+                  // Header
+                  _buildHeader(),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  Expanded(
+                    child: _buildStepContent(context),
+                  ),
+                ],
+              )),
+        ),
       ),
     );
   }
@@ -146,9 +149,13 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
           Expanded(
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(7, (index) {
+              children: List.generate(authController.isLoggedIn.value ? 6 : 7,
+                  (index) {
                 return Container(
-                  margin: EdgeInsets.only(right: index < 6 ? 4 : 0),
+                  margin: EdgeInsets.only(
+                      right: index < (authController.isLoggedIn.value ? 5 : 6)
+                          ? 4
+                          : 0),
                   width: 24,
                   height: 6,
                   decoration: BoxDecoration(
@@ -200,11 +207,14 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
       case 4:
         return _buildDurationStep();
       case 5:
-        return _buildSpecificsStep();
-      case 6:
         return _buildCategoryStep();
+      case 6:
+        return _buildSpecificsStep();
       case 7:
-        return _buildSignUpStep();
+        // Only show signup step for non-logged-in users
+        return authController.isLoggedIn.value
+            ? _buildSuccessStep()
+            : _buildSignUpStep();
       case 8:
         return _buildOtpVerificationStep(context);
       case 9:
@@ -244,7 +254,7 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(
-                      _getMoodIcon(mood),
+                      getMoodIcon(mood),
                       color: isSelected ? Colors.black : Colors.grey[400],
                       size: 24,
                     ),
@@ -470,96 +480,96 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
   }
 
   Widget _buildSpecificsStep() {
-    return Column(
-      children: [
-        // Specific Requests
-        Container(
-          width: double.infinity,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "Anything specific you'd like to include?",
-                style: AppStyles.bodyBold(color: Colors.white),
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                maxLines: 3,
-                onChanged: (value) => specificRequests = value,
-                style: AppStyles.body(color: Colors.white),
-                decoration: InputDecoration(
-                  hintText: "e.g., museums, restaurants, outdoor activities...",
-                  hintStyle: AppStyles.body(color: Colors.grey[400]!),
-                  filled: true,
-                  fillColor: Colors.grey[900],
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey[700]!),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey[700]!),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.white),
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          // Specific Requests
+          Container(
+            width: double.infinity,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Anything specific you'd like to include?",
+                  style: AppStyles.bodyBold(color: Colors.white),
+                ),
+                const SizedBox(height: 8),
+                TextField(
+                  maxLines: 3,
+                  onChanged: (value) => specificRequests = value,
+                  style: AppStyles.body(color: Colors.white),
+                  decoration: InputDecoration(
+                    hintText:
+                        "e.g., museums, restaurants, outdoor activities...",
+                    hintStyle: AppStyles.body(color: Colors.grey[400]!),
+                    filled: true,
+                    fillColor: Colors.grey[900],
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(color: Colors.grey[700]!),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(color: Colors.grey[700]!),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(color: Colors.white),
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-        const SizedBox(height: 24),
+          const SizedBox(height: 24),
 
-        // Avoid Requests
-        Container(
-          width: double.infinity,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "Anything you'd like to avoid?",
-                style: AppStyles.bodyBold(color: Colors.white),
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                maxLines: 3,
-                onChanged: (value) => avoidRequests = value,
-                style: AppStyles.body(color: Colors.white),
-                decoration: InputDecoration(
-                  hintText:
-                      "e.g., loud places, car-only spots, crowded areas...",
-                  hintStyle: AppStyles.body(color: Colors.grey[400]!),
-                  filled: true,
-                  fillColor: Colors.grey[900],
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey[700]!),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey[700]!),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.white),
+          // Avoid Requests
+          Container(
+            width: double.infinity,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Anything you'd like to avoid?",
+                  style: AppStyles.bodyBold(color: Colors.white),
+                ),
+                const SizedBox(height: 8),
+                TextField(
+                  maxLines: 3,
+                  onChanged: (value) => avoidRequests = value,
+                  style: AppStyles.body(color: Colors.white),
+                  decoration: InputDecoration(
+                    hintText:
+                        "e.g., loud places, car-only spots, crowded areas...",
+                    hintStyle: AppStyles.body(color: Colors.grey[400]!),
+                    filled: true,
+                    fillColor: Colors.grey[900],
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(color: Colors.grey[700]!),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(color: Colors.grey[700]!),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(color: Colors.white),
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
 
-        const Spacer(),
-        _buildNavigationButtons(),
-      ],
+          const SizedBox(height: 40),
+          _buildNavigationButtons(),
+        ],
+      ),
     );
   }
 
   Widget _buildCategoryStep() {
-    print(selectedCategory.length);
-    print(selectedCategory);
-
     return Obx(
       () => Container(
           child: Column(
@@ -572,22 +582,21 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
             children: List.generate(homeController.mapLocationCategories.length,
                 (index) {
               final cat = homeController.mapLocationCategories[index];
-              final isSelected = selectedCategory.contains(cat);
+              final isSelected = selectedCategory.value == cat;
               return GestureDetector(
                 onTap: () {
-                  print(selectedCategory.length);
                   setState(() {
                     if (isSelected) {
-                      selectedCategory.remove(cat);
+                      selectedCategory.value = null;
                     } else {
-                      if (selectedCategory.length >= maxAllowedCategories) {
+                      if (selectedCategory.value != null) {
                         showSnackBar(
                             "You can select up to $maxAllowedCategories categories",
                             false,
                             context);
                         return;
                       } else {
-                        selectedCategory.add(cat);
+                        selectedCategory.value = cat;
                       }
                     }
                   });
@@ -623,11 +632,6 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
               );
             }),
           ),
-          if (selectedCategory.length > maxAllowedCategories)
-            Text(
-              "You can select up to $maxAllowedCategories categories",
-              style: AppStyles.body(color: Colors.red),
-            ),
           const Spacer(),
           _buildNavigationButtons(),
         ],
@@ -756,6 +760,10 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
 
   Widget _buildNavigationButtons(
       {bool isLastStep = false, bool isSignUpStep = false}) {
+    // For logged-in users, step 6 is the last step
+    bool isLoggedInLastStep =
+        authController.isLoggedIn.value && currentStep == 6;
+
     return Container(
       width: double.infinity,
       child: Row(
@@ -767,9 +775,7 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.transparent,
                   foregroundColor: ColorConsts.kHeadingsAndLogosColor,
-                  padding: widget.isWeb
-                      ? const EdgeInsets.symmetric(vertical: 15)
-                      : const EdgeInsets.symmetric(vertical: 12),
+                  padding: const EdgeInsets.symmetric(vertical: 12),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(15),
                     side: const BorderSide(color: ColorConsts.kBodyTextColor),
@@ -786,15 +792,15 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
             child: ElevatedButton(
               onPressed: isLastStep
                   ? () => _handleSubmit(context)
-                  : isSignUpStep
-                      ? () => _handleSignUp(context)
-                      : _handleNext,
+                  : isLoggedInLastStep
+                      ? () => _handleSubmitForLoggedInUser(context)
+                      : isSignUpStep
+                          ? () => _handleSignUp(context)
+                          : _handleNext,
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.grey[300],
                 foregroundColor: Colors.black,
-                padding: widget.isWeb
-                    ? const EdgeInsets.symmetric(vertical: 15)
-                    : const EdgeInsets.symmetric(vertical: 12),
+                padding: const EdgeInsets.symmetric(vertical: 12),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(15),
                 ),
@@ -802,9 +808,11 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
               child: Text(
                 isLastStep
                     ? "Verify & Save"
-                    : isSignUpStep
-                        ? "Send Code"
-                        : "Continue",
+                    : isLoggedInLastStep
+                        ? "Save Preferences"
+                        : isSignUpStep
+                            ? "Send Code"
+                            : "Continue",
                 style: AppStyles.bodyBold(color: Colors.black),
               ),
             ),
@@ -812,25 +820,6 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
         ],
       ),
     );
-  }
-
-  IconData _getMoodIcon(String mood) {
-    switch (mood) {
-      case 'Relaxation':
-        return Icons.spa;
-      case 'Adventure':
-        return Icons.hiking;
-      case 'Family':
-        return Icons.family_restroom;
-      case 'Sightseeing':
-        return Icons.camera_alt;
-      case 'Exploring':
-        return Icons.explore;
-      case 'Date':
-        return Icons.favorite;
-      default:
-        return Icons.help;
-    }
   }
 
   Future<void> _selectStartTime(BuildContext context) async {
@@ -938,11 +927,13 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
       case 4:
         return "How many hours?";
       case 5:
-        return "Add any specifics";
-      case 6:
         return "Discover Things To Do";
+      case 6:
+        return "Add any specifics";
       case 7:
-        return "Sign Up to Save Your Preferences";
+        return authController.isLoggedIn.value
+            ? "Preferences Saved Successfully"
+            : "Sign Up to Save Your Preferences";
       case 8:
         return "Verify Your Contact";
       default:
@@ -961,11 +952,13 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
       case 4:
         return "This will determine if you want to do 1 thing or multiple";
       case 5:
-        return "Place to eat, place to view, or anything you'd like us to skip";
-      case 6:
         return "Select what excites you";
+      case 6:
+        return "Place to eat, place to view, or anything you'd like us to skip";
       case 7:
-        return "Enter your details to save your preferences";
+        return authController.isLoggedIn.value
+            ? "Your preferences have been saved successfully. You'll now receive personalized recommendations based on your preferences."
+            : "Enter your details to save your preferences";
       case 8:
         return "We'll send you a verification code";
       default:
@@ -981,10 +974,16 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
       return;
     }
 
-    if (currentStep < 7) {
+    // If user is logged in, skip signup and OTP steps (7 and 8)
+    int maxStep = authController.isLoggedIn.value ? 6 : 7;
+
+    if (currentStep < maxStep) {
       setState(() {
         currentStep++;
       });
+    } else if (authController.isLoggedIn.value && currentStep == 6) {
+      // If logged in and on step 6, proceed to submit directly
+      _handleSubmitForLoggedInUser(context);
     }
   }
 
@@ -1017,7 +1016,7 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
         // Optional step, no validation required
         break;
       case 6:
-        if (selectedCategory.isEmpty) {
+        if (selectedCategory.value == null) {
           return "Please select at least one category";
         }
         break;
@@ -1060,7 +1059,7 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
       endTime = null;
       specificRequests = '';
       avoidRequests = '';
-      selectedCategory.clear();
+      selectedCategory.value = null;
 
       // Clear controllers
       controller.nameController.value.clear();
@@ -1093,7 +1092,7 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
       // Verify OTP using new API
       String email = controller.emailController.value.text.trim();
       if (email.isNotEmpty) {
-        final otpResponse = await ApiWrapper.verifyOtpOnboarding(
+        final otpResponse = await ItineraryServices.verifyOtpOnboarding(
           email: email,
           otp: controller.otpController.value.text.trim(),
         );
@@ -1118,7 +1117,7 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
           // Navigate after a brief delay to show success
           Future.delayed(Duration(seconds: 2), () {
             GoRouter.of(context).replace(
-                '/recomended?${DateTime.now().millisecondsSinceEpoch}');
+                '/${AppRoutes.myItinerariesScreen}?${DateTime.now().millisecondsSinceEpoch}');
           });
         } else {
           // Handle OTP verification error
@@ -1148,6 +1147,68 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
     }
   }
 
+  void _handleSubmitForLoggedInUser(context) async {
+    try {
+      // Show loading
+      showSnackBar("Saving your preferences...", true, context);
+
+      // Call the itinerary creation API for logged-in users
+      final response = await ItineraryServices.createItinerary(
+        customerEmail: authController.getUserEmail,
+        name: authController
+            .getUsername, // User is already logged in, no need to collect name
+        phone: authController
+            .getPhone, // User is already logged in, no need to collect phone
+        category: int.parse(selectedCategory.value!.id.toString()),
+        action: selectedMood,
+        budget: selectedBudget,
+        startTime: startTime != null
+            ? "${startTime!.hour.toString().padLeft(2, '0')}:${startTime!.minute.toString().padLeft(2, '0')}:00"
+            : null,
+        endTime: endTime != null
+            ? "${endTime!.hour.toString().padLeft(2, '0')}:${endTime!.minute.toString().padLeft(2, '0')}:00"
+            : null,
+        duration: selectedHours,
+        spacificInstructions:
+            specificRequests.isNotEmpty ? specificRequests : null,
+        caution: avoidRequests.isNotEmpty ? avoidRequests : null,
+        withWho: selectedCompanion,
+      );
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        setState(() {
+          currentStep = 9; // Success step
+        });
+        showSnackBar("Preferences saved successfully!", true, context);
+
+        // Navigate after a brief delay to show success
+        Future.delayed(Duration(seconds: 2), () {
+          GoRouter.of(context)
+              .replace('/recomended?${DateTime.now().millisecondsSinceEpoch}');
+        });
+      } else {
+        // Handle API error
+        String errorMessage = "Failed to save preferences. Please try again.";
+        try {
+          Map<String, dynamic> errorData = json.decode(response.body);
+          if (errorData.containsKey('message')) {
+            errorMessage = errorData['message'];
+          }
+        } catch (e) {
+          // Use default error message if parsing fails
+        }
+        showSnackBar(errorMessage, false, context);
+      }
+    } catch (e) {
+      // Handle network or other errors
+      showSnackBar(
+          "An error occurred. Please check your connection and try again.",
+          false,
+          context);
+      print("Error in _handleSubmitForLoggedInUser: $e");
+    }
+  }
+
   void _handleSignUp(context) async {
     // Validate form
     if (!formKey1.currentState!.validate()) {
@@ -1163,7 +1224,7 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
     }
 
     // Validate categories are selected
-    if (selectedCategory.isEmpty) {
+    if (selectedCategory.value == null) {
       showSnackBar("Please select at least one category", false, context);
       return;
     }
@@ -1172,19 +1233,8 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
       // Show loading
       showSnackBar("Processing your preferences...", true, context);
 
-      // Prepare category IDs as integers
-      List<int> categoryIds = selectedCategory
-          .map((cat) => int.tryParse(cat?.id ?? '0') ?? 0)
-          .where((id) => id > 0)
-          .toList();
-
-      if (categoryIds.isEmpty) {
-        showSnackBar("Invalid categories selected", false, context);
-        return;
-      }
-
       // Call onboarding API
-      final response = await ApiWrapper.onboarding(
+      final response = await ItineraryServices.createItinerary(
         customerEmail: controller.emailController.value.text.trim(),
         name: controller.nameController.value.text.trim().isNotEmpty
             ? controller.nameController.value.text.trim()
@@ -1192,7 +1242,7 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
         phone: controller.phoneNumberController.value.text.trim().isNotEmpty
             ? controller.phoneNumberController.value.text.trim()
             : null,
-        categoryIds: categoryIds,
+        category: int.parse(selectedCategory.value!.id.toString()),
         action: selectedMood,
         budget: selectedBudget,
         startTime: startTime != null
@@ -1234,7 +1284,7 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
             // Navigate after a brief delay to show success
             Future.delayed(Duration(seconds: 2), () {
               GoRouter.of(context).replace(
-                  '/recomended?${DateTime.now().millisecondsSinceEpoch}');
+                  '/${AppRoutes.myItinerariesScreen}?${DateTime.now().millisecondsSinceEpoch}');
             });
           }
         }
@@ -1299,5 +1349,24 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
       return phone;
     }
     return "";
+  }
+}
+
+IconData getMoodIcon(String mood) {
+  switch (mood) {
+    case 'Relaxation':
+      return Icons.spa;
+    case 'Adventure':
+      return Icons.hiking;
+    case 'Family':
+      return Icons.family_restroom;
+    case 'Sightseeing':
+      return Icons.camera_alt;
+    case 'Exploring':
+      return Icons.explore;
+    case 'Date':
+      return Icons.favorite;
+    default:
+      return Icons.help;
   }
 }

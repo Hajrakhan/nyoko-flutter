@@ -41,9 +41,12 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Header
-              _buildHeader(),
+              _buildHeader('Saved Locations'),
               const SizedBox(height: 24),
               _buildSavedLocations(),
+              _buildHeader('Recomended Locations'),
+              const SizedBox(height: 24),
+              _buildRecommendedLocations(),
             ],
           ),
         ),
@@ -51,14 +54,74 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildRecommendedLocations() {
+    return Obx(() => homeController.mapRecomendedLoading.value
+        ? Container(
+            height: MediaQuery.of(context).size.height * 0.6,
+            child: Center(
+                child: CircularProgressIndicator(
+              color: ColorConsts.blueColor,
+            )),
+          )
+        : homeController.recomendedLocations.value.locations == null
+            ? notFound()
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (homeController
+                      .recomendedLocations.value.locations!.isEmpty)
+                    notFound(),
+                  // const SizedBox(height: 16),
+                  ...homeController.recomendedLocations.value.locations!
+                      .map((location) => LocationCard(
+                            location: location,
+                            onTap: () async {
+                              GoRouter.of(context)
+                                  .go('/home/location/${location.slug}');
+                            },
+                          )),
+                ],
+              ));
+  }
+
+  Widget notFound() {
+    return Container(
+        width: MediaQuery.of(context).size.width * 0.9,
+        height: MediaQuery.of(context).size.height * 0.8,
+        child: Padding(
+            padding: EdgeInsets.symmetric(vertical: 0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.location_on_outlined,
+                  size: 46,
+                  color: Colors.white,
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'No Recommended Locations',
+                  style: AppStyles.bodyBold(),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  ' Complete your interests to get personalized recommendations',
+                  style: AppStyles.smallBody(ColorConsts.kBodyTextColor),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            )));
+  }
+
+  Widget _buildHeader(String s1) {
     return InkWell(
         onTap: () async {
           Get.find<AuthController>().isLoggedIn.value = false;
           await AuthController().logout(context);
         },
         child: Text(
-          'Saved Locations',
+          s1,
           style: AppStyles.h20Bold(color: Colors.white),
         ));
   }
@@ -109,7 +172,7 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
   Widget _buildSavedLocations() {
     return Obx(() => homeController.mapSavedLoading.value
         ? Container(
-            height: MediaQuery.of(context).size.height * 0.6,
+            height: MediaQuery.of(context).size.height * 0.2,
             child: Center(
                 child: CircularProgressIndicator(
               color: ColorConsts.blueColor,
@@ -121,7 +184,7 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
               if (homeController.likedLocations.isEmpty)
                 Container(
                   width: MediaQuery.of(context).size.width * 0.9,
-                  height: MediaQuery.of(context).size.height * 0.8,
+                  height: 200,
                   child: Padding(
                       padding: EdgeInsets.symmetric(vertical: 0),
                       child: Column(

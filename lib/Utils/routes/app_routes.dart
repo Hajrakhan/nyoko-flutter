@@ -107,8 +107,8 @@ GoRouter appRoutes = GoRouter(
             .addPhoto(_shellNavigatorKey, '/${AppRoutes.addPhotoScreen}'),
         AppRouteList()
             .bookScreen(_shellNavigatorKey, '/${AppRoutes.bookScreenRoute}'),
-        AppRouteList().recomendationScreen(
-            _shellNavigatorKey, '/${AppRoutes.recomendedScreen}'),
+        AppRouteList().myItineraryScreenRoute(
+            _shellNavigatorKey, '/${AppRoutes.myItinerariesScreen}'),
         AppRouteList().getInTouchScreen(
             _shellNavigatorKey, '/${AppRoutes.getInTouchScreen}'),
         AppRouteList().viewImagesScreen(
