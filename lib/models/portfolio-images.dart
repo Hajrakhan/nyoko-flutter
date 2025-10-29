@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 class PortfolioImage {
   PortfolioImage(
@@ -28,14 +29,14 @@ class PortfolioImage {
   String toJson() => json.encode(toMap());
 
   factory PortfolioImage.fromMap(Map<String, dynamic> json) => PortfolioImage(
-        id: json["id"],
+        id: json["id"] is int? ? json["id"] : Random().nextInt(1000000) ?? 0,
         user: json["user"],
         type: json["type"],
         file: json["file"],
         thumbnail: json["thumbnail"],
         details: json["details"],
         featured: json["featured"],
-        tags: json["tags"],
+        tags: json["tags"] is String? ? json["tags"] : "",
         metaData: json["metadata"],
       );
 

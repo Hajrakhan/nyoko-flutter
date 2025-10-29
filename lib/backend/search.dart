@@ -9,6 +9,8 @@ import 'package:nyoko/not-used-screen/homescreen/models/searchedUser.dart';
 import 'package:nyoko/models/user.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/not-used-screen/homescreen/models/mapLocation.dart';
+import 'package:nyoko/Utils/consts/env_file.dart';
+import 'package:http/http.dart' as http;
 
 import 'package:nyoko/Utils/functions/web-functions.dart'
     if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
@@ -145,7 +147,14 @@ class SearchData {
 
   /// Get all locations
   Future<List<ExploreLocation>> getAllLocations(String search,
-      {String? categoryId, String? mood}) async {
+      {String? categoryId,
+      String? mood,
+      String? demographic,
+      String? type,
+      String? budget,
+      String? time,
+      String? timeOfTheDay,
+      String? googlePlaceId}) async {
     try {
       String url = '/files/map-locations/';
       List<String> params = [];
@@ -153,11 +162,62 @@ class SearchData {
       if (search.isNotEmpty) {
         params.add('search=$search');
       }
-      if (categoryId != "") {
+      if (categoryId != null && categoryId.isNotEmpty) {
         params.add('category_id=$categoryId');
       }
       if (mood != null && mood.isNotEmpty) {
         params.add('tags=${mood.toLowerCase()}');
+      }
+      if (demographic != null && demographic.isNotEmpty) {
+        params.add('demographic=${demographic.toLowerCase()}');
+      }
+      if (type != null && type.isNotEmpty) {
+        params.add('type=${type.toLowerCase()}');
+      }
+      if (budget != null && budget.isNotEmpty) {
+        params.add('budget=${budget.toLowerCase()}');
+      }
+      if (time != null && time.isNotEmpty) {
+        params.add('time=${time.toLowerCase()}');
+      }
+      if (timeOfTheDay != null && timeOfTheDay.isNotEmpty) {
+        params.add('time_of_day=${timeOfTheDay.toLowerCase()}');
+      }
+      if (googlePlaceId != null && googlePlaceId.isNotEmpty) {
+        params.add('google_places_id=${googlePlaceId}');
+      }
+      if (params.isNotEmpty) {
+        url += '?${params.join('&')}';
+      }
+
+      final response = await ApiWrapper.get(url,
+          isauthenticated:
+              Get.find<AuthController>().isLoggedIn.value ? true : false);
+
+      if (response.statusCode == 200) {
+        final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));
+        return data.map((e) => ExploreLocation.fromJson(e)).toList();
+      } else {
+        debugPrint('Failed to fetch all locations: ${response.statusCode}');
+        return [];
+      }
+    } catch (e) {
+      debugPrint('Error fetching all locations: $e');
+      return [];
+    }
+  }
+
+  /// Get all locations
+  Future<List<ExploreLocation>> getAllLocationsGoogle(
+    String search, {
+    String? item,
+  }) async {
+    try {
+      String url = '/files/map-locations/';
+      List<String> params = [];
+
+      if (search.isNotEmpty) {
+        params.add('search=$search');
       }
 
       if (params.isNotEmpty) {
@@ -231,6 +291,61 @@ class SearchData {
     } catch (e) {
       debugPrint('Error liking location: \\${e.toString()}');
       return false;
+    }
+  }
+
+  /// Fetch nearby places using Google Places API when local data is empty
+  Future<List<ExploreLocation>> searchPlacesFromGoogle({String? search}) async {
+    try {
+      final apiKey = envConsts().GOOGLE_MAP_API_KEY;
+      final url =
+          'https://maps.googleapis.com/maps/api/place/autocomplete/json?input=$search&key=${apiKey}&language=en&components=country:qa';
+
+      final response = await http.get(
+        Uri.parse(url),
+        headers: {
+          'Origin': 'http://localhost',
+          'X-Requested-With': 'XMLHttpRequest',
+        },
+      );
+
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+
+        if (data['status'] == 'OK' && data['predictions'] != null) {
+          List<dynamic> places = data['predictions'];
+          places = places.length > 10 ? places.sublist(0, 10) : places;
+
+          return places.map((place) {
+            return ExploreLocation(
+              id: place['place_id'] ??
+                  DateTime.now().millisecondsSinceEpoch.toString(),
+              slug: place['place_id'] ??
+                  DateTime.now().millisecondsSinceEpoch.toString(),
+              name: place['description'] ?? 'Unknown Place',
+              description:
+                  place['description'] ?? place['formatted_address'] ?? '',
+              address: place['vicinity'] ?? place['formatted_address'] ?? '',
+              latitude: 0.0,
+              longitude: 0.0,
+              isFeatured: false,
+              images: [],
+              googlePlacesId: place['place_id'],
+              isGooglePlace: true,
+              liked: false,
+            );
+          }).toList();
+        } else {
+          debugPrint('Google Places API error: ${data['status']}');
+          return [];
+        }
+      } else {
+        debugPrint('Failed to fetch nearby places: ${response.statusCode}');
+        return [];
+      }
+    } catch (e) {
+      debugPrint('Error fetching nearby places from Google: $e');
+      return [];
     }
   }
 }

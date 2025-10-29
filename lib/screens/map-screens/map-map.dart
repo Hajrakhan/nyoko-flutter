@@ -1,13 +1,19 @@
 // ignore_for_file: file_names
 
 import 'dart:async';
+import 'dart:math';
 import 'package:flutter/cupertino.dart';
+import 'dart:ui' as ui;
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/rendering.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/widgets/map-theme.dart';
+import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/screens/common-widgets/appbar-with-notification.dart';
 import '../../Utils/consts/color_consts.dart';
 import 'controller/map_controller.dart';
@@ -29,10 +35,18 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
   static const CameraPosition _initialCameraPosition = CameraPosition(
     target:
         LatLng(25.281997503328135, 51.5314921608459), // Custom Doha location
-    zoom: 12, // Zoomed out a bit for better overview
+    zoom: 9, // Start zoomed out to show heatmap
   );
 
   BitmapDescriptor? _cameraIcon;
+  // Cache for cluster icons keyed by bucket name
+  final Map<String, BitmapDescriptor> _clusterIconCache = {};
+  // Cache for place name icons
+  final Map<String, BitmapDescriptor> _placeNameIconCache = {};
+  // Cache for category icons
+  final Map<String, BitmapDescriptor> _categoryIconCache = {};
+  // Track icons currently being loaded to prevent duplicates
+  final Set<String> _loadingCategoryIcons = {};
 
   final MapController controller = Get.put(MapController());
 
@@ -48,6 +62,35 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
     'Sightseeing',
     'Exploring',
     'Date'
+  ];
+
+  final List<String> demographicOptions = [
+    'Little Children',
+    'Older Kids',
+    'Teens',
+    'Adults',
+  ];
+  final List<String> typeOptions = [
+    'Arcade',
+    'Beach',
+    'Restaurant',
+    'Mall',
+  ];
+  final List<String> budgetOptions = [
+    'Low',
+    'Medium',
+    'High',
+  ];
+  final List<String> timeOptions = [
+    'Quick',
+    'Half Day',
+    'Full Day',
+  ];
+  final List<String> timeOftheDayOptions = [
+    'Morning',
+    'Afternoon',
+    'Evening',
+    'Night',
   ];
 
   // --- Filter modal state ---
@@ -74,9 +117,11 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
         // Delay to ensure map is ready
         Future.delayed(const Duration(milliseconds: 100), () {
           if (_isMapReady) {
-            _autoSelectLocationWithId(38);
+            // _autoSelectLocationWithId(38);
           }
         });
+        // Pre-generate category icons for new locations
+        _preGenerateCategoryIcons();
       }
     });
   }
@@ -120,26 +165,417 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
     setState(() {
       _cameraIcon = icon;
     });
+    await _prepareClusterIcons();
+    await _prepareCategoryIcons();
+  }
+
+  Future<void> _prepareClusterIcons() async {
+    // Pre-generate common cluster icons (small/medium/large)
+    _clusterIconCache['s'] = await _createClusterIcon(
+        size: 39, color: Colors.green, textColor: Colors.black);
+    _clusterIconCache['m'] = await _createClusterIcon(
+        size: 56, color: Colors.orange, textColor: Colors.black);
+    _clusterIconCache['l'] = await _createClusterIcon(
+        size: 76, color: Colors.red, textColor: Colors.white);
+  }
+
+  Future<void> _prepareCategoryIcons() async {
+    // Pre-generate category icons for common categories
+
+    for (final category in controller.mapLocationCategories) {
+      if (category.name != null && category.icon != null) {
+        // Use lowercase for consistent caching
+        final categoryName = category.name!.toLowerCase();
+        _categoryIconCache[categoryName] = await _createCategoryIcon(
+          icon: category.icon!,
+        );
+      }
+    }
+  }
+
+  Future<BitmapDescriptor> _createClusterIcon(
+      {required double size,
+      required Color color,
+      required Color textColor,
+      int? count}) async {
+    final ui.PictureRecorder recorder = ui.PictureRecorder();
+    final Canvas canvas = Canvas(recorder);
+    final double radius = size / 2;
+
+    // Outer glow circle
+    final Paint glowPaint = Paint()
+      ..color = color.withValues(alpha: 0.35)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6);
+    canvas.drawCircle(Offset(radius, radius), radius, glowPaint);
+
+    // Solid circle
+    final Paint circlePaint = Paint()..color = color;
+    canvas.drawCircle(Offset(radius, radius), radius * 0.82, circlePaint);
+
+    // Count text
+    if (count != null && count > 0) {
+      final TextPainter textPainter = TextPainter(
+        text: TextSpan(
+          text: count.toString(),
+          style: TextStyle(
+            color: textColor,
+            fontSize: size * 0.38,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      final Offset textOffset = Offset(
+        radius - textPainter.width / 2,
+        radius - textPainter.height / 2,
+      );
+      textPainter.paint(canvas, textOffset);
+    }
+
+    final ui.Image img =
+        await recorder.endRecording().toImage(size.toInt(), size.toInt());
+    final ByteData? data = await img.toByteData(format: ui.ImageByteFormat.png);
+    return BitmapDescriptor.fromBytes(data!.buffer.asUint8List());
+  }
+
+  Future<BitmapDescriptor> _createCategoryIcon({
+    required String icon,
+  }) async {
+    try {
+      // Construct the full asset path
+      // If icon already contains the path, use it as is, otherwise prepend the path
+      final String assetPath = 'assets/map-icons/$icon';
+      final iconMap = await BitmapDescriptor.asset(
+        const ImageConfiguration(size: Size(24, 24)),
+        assetPath,
+      );
+      return iconMap;
+    } catch (e) {
+      // Fallback to default camera icon if asset loading fails
+      print('Error loading category icon: $icon - $e');
+      return _cameraIcon ?? BitmapDescriptor.defaultMarker;
+    }
   }
 
   Set<Marker> _buildMarkers(List<ExploreLocation> locations) {
     if (_cameraIcon == null) return {};
-    return locations
-        .asMap()
-        .entries
-        .map((entry) => Marker(
-              markerId: MarkerId('marker_${entry.key}_${entry.value.id}'),
-              position: LatLng(entry.value.latitude, entry.value.longitude),
-              icon: _cameraIcon!,
-              infoWindow: InfoWindow(
-                  title: entry.value.name, snippet: entry.value.address),
-              onTap: () {
-                setState(() {
-                  controller.selectedLocation = entry.value;
-                });
-              },
-            ))
-        .toSet();
+
+    // If showing heatmap, return empty markers
+    if (controller.showHeatmap.value) return {};
+
+    // Build individual markers
+    Set<Marker> markers = locations.asMap().entries.map((entry) {
+      final location = entry.value;
+      final zoom = controller.currentZoom.value;
+
+      // At zoom 18+, show place name with icon
+      final showPlaceName = zoom >= MapController.placeNameZoomThreshold;
+
+      // Get appropriate icon based on zoom level and category
+      BitmapDescriptor markerIcon;
+      if (showPlaceName) {
+        markerIcon = _getPlaceNameIcon(location);
+      } else {
+        markerIcon = _getCategoryIcon(location);
+      }
+
+      return Marker(
+        markerId: MarkerId('marker_${entry.key}_${location.id}'),
+        position: LatLng(location.latitude, location.longitude),
+        icon: markerIcon,
+        infoWindow: InfoWindow(title: location.name, snippet: location.address),
+        onTap: () {
+          setState(() {
+            controller.selectedLocation = location;
+          });
+        },
+      );
+    }).toSet();
+    return markers;
+  }
+
+  // Get place name icon (synchronous, returns cached or default)
+  BitmapDescriptor _getPlaceNameIcon(ExploreLocation location) {
+    final placeName = location.name;
+    final categoryIcon = location.category?.icon;
+    final cacheKey =
+        categoryIcon != null ? '${placeName}_${categoryIcon}' : placeName;
+
+    // If not cached, trigger async loading
+    if (!_placeNameIconCache.containsKey(cacheKey)) {
+      _buildPlaceNameIcon(location).then((icon) {
+        if (mounted) {
+          setState(() {
+            // Trigger rebuild to show new icon
+          });
+        }
+      });
+    }
+
+    return _placeNameIconCache[cacheKey] ?? _cameraIcon!;
+  }
+
+  // Get category icon (synchronous, returns cached or default)
+  BitmapDescriptor _getCategoryIcon(ExploreLocation location) {
+    if (location.category?.name != null && location.category?.icon != null) {
+      final categoryName = location.category!.name!.toLowerCase();
+      final cachedIcon = _categoryIconCache[categoryName];
+      if (cachedIcon != null) {
+        return cachedIcon;
+      }
+      // If not cached, load it asynchronously and trigger rebuild
+      _loadCategoryIconForLocation(location);
+    }
+    return _cameraIcon!;
+  }
+
+  // Load category icon for a location asynchronously
+  void _loadCategoryIconForLocation(ExploreLocation location) {
+    if (location.category?.name == null || location.category?.icon == null)
+      return;
+
+    final categoryName = location.category!.name!.toLowerCase();
+    // Don't load if already cached or currently loading
+    if (_categoryIconCache.containsKey(categoryName) ||
+        _loadingCategoryIcons.contains(categoryName)) return;
+
+    _loadingCategoryIcons.add(categoryName);
+    _createCategoryIcon(icon: location.category!.icon!).then((icon) {
+      if (mounted) {
+        _categoryIconCache[categoryName] = icon;
+        _loadingCategoryIcons.remove(categoryName);
+        setState(() {
+          // Trigger rebuild to show new icon
+        });
+      }
+    }).catchError((e) {
+      _loadingCategoryIcons.remove(categoryName);
+      print('Error loading category icon for ${location.category!.name}: $e');
+    });
+  }
+
+  // Pre-generate place name icons for all locations
+  void _preGeneratePlaceNameIcons() {
+    for (final location in controller.mapLocations) {
+      final placeName = location.name;
+      final categoryIcon = location.category?.icon;
+      final cacheKey =
+          categoryIcon != null ? '${placeName}_${categoryIcon}' : placeName;
+
+      if (!_placeNameIconCache.containsKey(cacheKey)) {
+        _buildPlaceNameIcon(location).then((icon) {
+          if (mounted) {
+            setState(() {
+              // Trigger rebuild to show new icons
+            });
+          }
+        });
+      }
+    }
+  }
+
+  // Pre-generate category icons for all locations
+  void _preGenerateCategoryIcons() {
+    for (final location in controller.mapLocations) {
+      if (location.category?.name != null && location.category?.icon != null) {
+        final categoryName = location.category!.name!.toLowerCase();
+        if (!_categoryIconCache.containsKey(categoryName) &&
+            !_loadingCategoryIcons.contains(categoryName)) {
+          _loadingCategoryIcons.add(categoryName);
+          _createCategoryIconForLocation(location).then((icon) {
+            _loadingCategoryIcons.remove(categoryName);
+            if (mounted) {
+              setState(() {
+                // Trigger rebuild to show new icons
+              });
+            }
+          }).catchError((e) {
+            _loadingCategoryIcons.remove(categoryName);
+            print(
+                'Error pre-generating category icon for ${location.category!.name}: $e');
+          });
+        }
+      }
+    }
+  }
+
+  Future<BitmapDescriptor> _createCategoryIconForLocation(
+      ExploreLocation location) async {
+    if (location.category?.name == null || location.category?.icon == null) {
+      return _cameraIcon!;
+    }
+
+    final categoryName = location.category!.name!.toLowerCase();
+    // Check if already cached
+    if (_categoryIconCache.containsKey(categoryName)) {
+      return _categoryIconCache[categoryName]!;
+    }
+
+    final icon = location.category!.icon!;
+    final uiIcon = await _createCategoryIcon(icon: icon);
+    _categoryIconCache[categoryName] = uiIcon;
+    return uiIcon;
+  }
+
+  Future<BitmapDescriptor> _buildPlaceNameIcon(ExploreLocation location) async {
+    final placeName = location.name;
+    final categoryIcon = location.category?.icon;
+
+    final cacheKey =
+        categoryIcon != null ? '${placeName}_${categoryIcon}' : placeName;
+    if (_placeNameIconCache.containsKey(cacheKey)) {
+      return _placeNameIconCache[cacheKey]!;
+    }
+
+    final ui.PictureRecorder recorder = ui.PictureRecorder();
+    final Canvas canvas = Canvas(recorder);
+
+    // Load category icon if available
+    ui.Image? categoryImage;
+    if (categoryIcon != null) {
+      try {
+        final String assetPath = 'assets/map-icons/$categoryIcon';
+        final ByteData iconData = await rootBundle.load(assetPath);
+        final Uint8List bytes = iconData.buffer.asUint8List();
+        final ui.Codec codec = await ui.instantiateImageCodec(bytes);
+        final ui.FrameInfo frameInfo = await codec.getNextFrame();
+        categoryImage = frameInfo.image;
+      } catch (e) {
+        print('Error loading category icon for place name: $e');
+      }
+    }
+
+    // 🔸 Match category icon size
+    const double iconSize = 80.0;
+    const double iconPadding = 10.0;
+    const double verticalPadding = 8.0;
+    const double horizontalPadding = 8.0;
+
+    // Text painter — increased font size for better visibility
+    final TextPainter textPainter = TextPainter(
+      text: TextSpan(
+        text: placeName,
+        style: const TextStyle(
+          color: Colors.white, // text visible without dark background
+          fontSize: 42,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    );
+    textPainter.layout();
+
+    final double textWidth = textPainter.width;
+    final double textHeight = textPainter.height;
+
+    final double totalIconWidth =
+        categoryImage != null ? iconSize + iconPadding : 0;
+    final double contentWidth = totalIconWidth + textWidth;
+    final double iconWidth = contentWidth + (horizontalPadding * 2);
+    final double iconHeight = max(iconSize, textHeight) + (verticalPadding * 2);
+
+    // Draw category icon if available
+    if (categoryImage != null) {
+      final double iconX = horizontalPadding;
+      final double iconY = (iconHeight - iconSize) / 2;
+      canvas.drawImageRect(
+        categoryImage,
+        Rect.fromLTWH(
+          0,
+          0,
+          categoryImage.width.toDouble(),
+          categoryImage.height.toDouble(),
+        ),
+        Rect.fromLTWH(iconX, iconY, iconSize, iconSize),
+        Paint(),
+      );
+    }
+
+    // Draw text (beside icon)
+    final double textX = categoryImage != null
+        ? horizontalPadding + iconSize + iconPadding
+        : horizontalPadding;
+    final double textY = (iconHeight - textHeight) / 2;
+    textPainter.paint(canvas, Offset(textX, textY));
+
+    // Convert to Bitmap
+    final ui.Image img = await recorder.endRecording().toImage(
+          iconWidth.toInt(),
+          iconHeight.toInt(),
+        );
+    final ByteData? data = await img.toByteData(format: ui.ImageByteFormat.png);
+    final BitmapDescriptor bitmap =
+        BitmapDescriptor.fromBytes(data!.buffer.asUint8List());
+
+    categoryImage?.dispose();
+
+    _placeNameIconCache[cacheKey] = bitmap;
+    return bitmap;
+  }
+
+  // Build heatmap circles with varying sizes and intensities
+  Set<Circle> _buildHeatmapCircles(List<ExploreLocation> locations) {
+    if (!controller.showHeatmap.value) return {};
+
+    // Get current zoom level for dynamic scaling
+    final double zoom = controller.currentZoom.value;
+
+    // Base zoom for reference (zoom 12 feels natural city-level)
+    const double baseZoom = 12.0;
+
+    // Calculate zoom scale factor
+    // When zoomed out (zoom < baseZoom), circles are smaller
+    // When zoomed in (zoom > baseZoom), circles are larger
+    final double zoomScale = pow(2, zoom - baseZoom).toDouble();
+
+    Set<Circle> circles = {};
+
+    for (HeatmapPoint point in controller.heatmapPoints) {
+      // Calculate color based on intensity (green -> yellow -> red)
+      Color heatmapColor = _getHeatmapColor(point.intensity);
+
+      // Scale radius based on zoom level
+      // Multiply by zoomScale: higher zoom = larger circles, lower zoom = smaller circles
+      // When zoomed in (zoom > baseZoom), zoomScale > 1, so circles expand
+      // When zoomed out (zoom < baseZoom), zoomScale < 1, so circles shrink
+      double basePointRadius = point.radius * zoomScale;
+
+      // Create more overlapping circles for Snapchat-like gradient effect
+      for (int i = 0; i < 6; i++) {
+        double circleRadius = basePointRadius * (0.1 + i * 0.15);
+
+        // Optional: Adjust opacity based on zoom for smoother transitions
+        // Fade out slightly when zoomed very far out
+        double zoomAlphaFactor = (zoom / 20.0).clamp(0.5, 1.0);
+
+        double circleAlpha =
+            (0.4 + point.intensity * 0.5) * (1.0 - i * 0.15) * zoomAlphaFactor;
+
+        circles.add(Circle(
+          circleId: CircleId(
+              'heatmap_${point.center.latitude}_${point.center.longitude}_$i'),
+          center: point.center,
+          radius: circleRadius,
+          fillColor: heatmapColor.withValues(alpha: circleAlpha),
+          strokeColor: Colors.transparent,
+          strokeWidth: 0,
+        ));
+      }
+    }
+
+    return circles;
+  }
+
+  // Get heatmap color based on intensity (Qatar heatmap palette)
+  Color _getHeatmapColor(double intensity) {
+    // Green (low) -> Yellow (mid) -> Red (high)
+    if (intensity < 0.33) {
+      return Color.lerp(Color(0xff70C4BC), Colors.yellow, intensity * 2)!;
+    } else if (intensity < 0.66) {
+      return Color.lerp(Colors.yellow, Colors.green, (intensity - 0.5) * 2)!;
+    } else {
+      return Color.lerp(Colors.yellow, Colors.red, (intensity - 0.5) * 2)!;
+    }
   }
 
   void _dismissLocationCard() {
@@ -203,12 +639,18 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                   // Selected Filters Tags
                   Obx(() => controller.showMap.value &&
                           (controller.selectedCategoryId.value.isNotEmpty ||
-                              controller.selectedMood.value.isNotEmpty)
+                              controller.selectedMood.value.isNotEmpty ||
+                              controller.selectedDemographic.value.isNotEmpty ||
+                              controller.selectedType.value.isNotEmpty ||
+                              controller.selectedBudget.value.isNotEmpty ||
+                              controller.selectedTime.value.isNotEmpty ||
+                              controller.selectedTimeOfTheDay.value.isNotEmpty)
                       ? Container(
+                          height: 30,
                           margin: const EdgeInsets.only(top: 16, bottom: 8),
-                          child: Wrap(
-                            spacing: 8,
-                            runSpacing: 8,
+                          child: ListView(
+                            scrollDirection: Axis.horizontal,
+                            padding: const EdgeInsets.symmetric(horizontal: 0),
                             children: [
                               if (controller
                                   .selectedCategoryId.value.isNotEmpty)
@@ -219,7 +661,14 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                     controller.selectedCategoryId.value = "";
                                     controller.fetchMapLocations("",
                                         categoryId: "",
-                                        mood: controller.selectedMood.value);
+                                        mood: controller.selectedMood.value,
+                                        demographic: controller
+                                            .selectedDemographic.value,
+                                        type: controller.selectedType.value,
+                                        budget: controller.selectedBudget.value,
+                                        time: controller.selectedTime.value,
+                                        timeOfTheDay: controller
+                                            .selectedTimeOfTheDay.value);
                                   },
                                 ),
                               if (controller.selectedMood.value.isNotEmpty)
@@ -230,7 +679,104 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                     controller.fetchMapLocations("",
                                         categoryId:
                                             controller.selectedCategoryId.value,
-                                        mood: "");
+                                        mood: "",
+                                        demographic: controller
+                                            .selectedDemographic.value,
+                                        type: controller.selectedType.value,
+                                        budget: controller.selectedBudget.value,
+                                        time: controller.selectedTime.value,
+                                        timeOfTheDay: controller
+                                            .selectedTimeOfTheDay.value);
+                                  },
+                                ),
+                              if (controller
+                                  .selectedDemographic.value.isNotEmpty)
+                                _buildFilterTag(
+                                  label: controller.selectedDemographic.value,
+                                  onRemove: () {
+                                    controller.selectedDemographic.value = "";
+                                    controller.fetchMapLocations("",
+                                        categoryId:
+                                            controller.selectedCategoryId.value,
+                                        mood: controller.selectedMood.value,
+                                        demographic: "",
+                                        type: controller.selectedType.value,
+                                        budget: controller.selectedBudget.value,
+                                        time: controller.selectedTime.value,
+                                        timeOfTheDay: controller
+                                            .selectedTimeOfTheDay.value);
+                                  },
+                                ),
+                              if (controller.selectedType.value.isNotEmpty)
+                                _buildFilterTag(
+                                  label: controller.selectedType.value,
+                                  onRemove: () {
+                                    controller.selectedType.value = "";
+                                    controller.fetchMapLocations("",
+                                        categoryId:
+                                            controller.selectedCategoryId.value,
+                                        mood: controller.selectedMood.value,
+                                        demographic: controller
+                                            .selectedDemographic.value,
+                                        type: "",
+                                        budget: controller.selectedBudget.value,
+                                        time: controller.selectedTime.value,
+                                        timeOfTheDay: controller
+                                            .selectedTimeOfTheDay.value);
+                                  },
+                                ),
+                              if (controller.selectedBudget.value.isNotEmpty)
+                                _buildFilterTag(
+                                  label: controller.selectedBudget.value,
+                                  onRemove: () {
+                                    controller.selectedBudget.value = "";
+                                    controller.fetchMapLocations("",
+                                        categoryId:
+                                            controller.selectedCategoryId.value,
+                                        mood: controller.selectedMood.value,
+                                        demographic: controller
+                                            .selectedDemographic.value,
+                                        type: controller.selectedType.value,
+                                        budget: "",
+                                        time: controller.selectedTime.value,
+                                        timeOfTheDay: controller
+                                            .selectedTimeOfTheDay.value);
+                                  },
+                                ),
+                              if (controller.selectedTime.value.isNotEmpty)
+                                _buildFilterTag(
+                                  label: controller.selectedTime.value,
+                                  onRemove: () {
+                                    controller.selectedTime.value = "";
+                                    controller.fetchMapLocations("",
+                                        categoryId:
+                                            controller.selectedCategoryId.value,
+                                        mood: controller.selectedMood.value,
+                                        demographic: controller
+                                            .selectedDemographic.value,
+                                        type: controller.selectedType.value,
+                                        budget: controller.selectedBudget.value,
+                                        time: "",
+                                        timeOfTheDay: controller
+                                            .selectedTimeOfTheDay.value);
+                                  },
+                                ),
+                              if (controller
+                                  .selectedTimeOfTheDay.value.isNotEmpty)
+                                _buildFilterTag(
+                                  label: controller.selectedTimeOfTheDay.value,
+                                  onRemove: () {
+                                    controller.selectedTimeOfTheDay.value = "";
+                                    controller.fetchMapLocations("",
+                                        categoryId:
+                                            controller.selectedCategoryId.value,
+                                        mood: controller.selectedMood.value,
+                                        demographic: controller
+                                            .selectedDemographic.value,
+                                        type: controller.selectedType.value,
+                                        budget: controller.selectedBudget.value,
+                                        time: controller.selectedTime.value,
+                                        timeOfTheDay: "");
                                   },
                                 ),
                             ],
@@ -327,18 +873,39 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                 child: Container(
                                   padding: EdgeInsets.all(isTablet ? 12 : 8),
                                   decoration: BoxDecoration(
-                                    color: (controller.selectedCategoryId.value
-                                                .isNotEmpty ||
-                                            controller
-                                                .selectedMood.value.isNotEmpty)
-                                        ? ColorConsts.blueColor
-                                        : ColorConsts.kInputFieldColor,
+                                    color:
+                                        (controller.selectedCategoryId.value
+                                                    .isNotEmpty ||
+                                                controller.selectedMood.value
+                                                    .isNotEmpty ||
+                                                controller.selectedDemographic
+                                                    .value.isNotEmpty ||
+                                                controller.selectedType.value
+                                                    .isNotEmpty ||
+                                                controller.selectedBudget.value
+                                                    .isNotEmpty ||
+                                                controller.selectedTime.value
+                                                    .isNotEmpty ||
+                                                controller.selectedTimeOfTheDay
+                                                    .value.isNotEmpty)
+                                            ? ColorConsts.blueColor
+                                            : ColorConsts.kInputFieldColor,
                                     borderRadius: BorderRadius.circular(10),
                                     border: Border.all(
                                       color: (controller.selectedCategoryId
                                                   .value.isNotEmpty ||
                                               controller.selectedMood.value
-                                                  .isNotEmpty)
+                                                  .isNotEmpty ||
+                                              controller.selectedDemographic
+                                                  .value.isNotEmpty ||
+                                              controller.selectedType.value
+                                                  .isNotEmpty ||
+                                              controller.selectedBudget.value
+                                                  .isNotEmpty ||
+                                              controller.selectedTime.value
+                                                  .isNotEmpty ||
+                                              controller.selectedTimeOfTheDay
+                                                  .value.isNotEmpty)
                                           ? ColorConsts.blueColor
                                           : ColorConsts.kTextColor
                                               .withValues(alpha: 0.15),
@@ -349,7 +916,17 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                         color: (controller.selectedCategoryId
                                                     .value.isNotEmpty ||
                                                 controller.selectedMood.value
-                                                    .isNotEmpty)
+                                                    .isNotEmpty ||
+                                                controller.selectedDemographic
+                                                    .value.isNotEmpty ||
+                                                controller.selectedType.value
+                                                    .isNotEmpty ||
+                                                controller.selectedBudget.value
+                                                    .isNotEmpty ||
+                                                controller.selectedTime.value
+                                                    .isNotEmpty ||
+                                                controller.selectedTimeOfTheDay
+                                                    .value.isNotEmpty)
                                             ? ColorConsts.blueColor
                                                 .withValues(alpha: 0.3)
                                             : ColorConsts.kBackgroundColor
@@ -362,12 +939,23 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                   child: Icon(
                                     Icons.tune,
                                     size: isTablet ? 24 : 20,
-                                    color: (controller.selectedCategoryId.value
-                                                .isNotEmpty ||
-                                            controller
-                                                .selectedMood.value.isNotEmpty)
-                                        ? Colors.white
-                                        : ColorConsts.kTextColor,
+                                    color:
+                                        (controller.selectedCategoryId.value
+                                                    .isNotEmpty ||
+                                                controller.selectedMood.value
+                                                    .isNotEmpty ||
+                                                controller.selectedDemographic
+                                                    .value.isNotEmpty ||
+                                                controller.selectedType.value
+                                                    .isNotEmpty ||
+                                                controller.selectedBudget.value
+                                                    .isNotEmpty ||
+                                                controller.selectedTime.value
+                                                    .isNotEmpty ||
+                                                controller.selectedTimeOfTheDay
+                                                    .value.isNotEmpty)
+                                            ? Colors.white
+                                            : ColorConsts.kTextColor,
                                   ),
                                 ),
                               ),
@@ -401,48 +989,79 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                       child: GestureDetector(
                                     onTap: _dismissLocationCard,
                                     behavior: HitTestBehavior.translucent,
-                                    child: GoogleMap(
-                                      mapType: MapType.normal,
-                                      initialCameraPosition:
-                                          _initialCameraPosition,
-                                      markers: _buildMarkers(
-                                          controller.mapLocations),
-                                      onMapCreated: (controllerMap) async {
-                                        await controllerMap
-                                            .setMapStyle(darkMapStyle);
-                                        if (!_isMapCreated &&
-                                            !_controller.isCompleted) {
-                                          _isMapCreated = true;
-                                          _mapController = controllerMap;
-                                          _controller.complete(controllerMap);
-                                          // ignore: deprecated_member_use
+                                    child: Obx(() {
+                                      // Access zoom to ensure Obx rebuilds when zoom changes
+                                      final _ = controller.currentZoom.value;
+                                      return GoogleMap(
+                                        mapType: MapType.normal,
+                                        initialCameraPosition:
+                                            _initialCameraPosition,
+                                        // Qatar-only bounds
 
-                                          // Set map ready without triggering rebuild
-                                          _isMapReady = true;
+                                        minMaxZoomPreference:
+                                            const MinMaxZoomPreference(7, 20),
+                                        markers: _buildMarkers(
+                                            controller.mapLocations),
+                                        circles: _buildHeatmapCircles(
+                                            controller.mapLocations),
+                                        onCameraMove:
+                                            (CameraPosition position) {
+                                          controller
+                                              .updateZoomLevel(position.zoom);
+                                          controller.updateMapCenter(
+                                              position.target.latitude,
+                                              position.target.longitude);
 
-                                          // Auto-select location if locations are already loaded
-                                          final locations =
-                                              controller.mapLocations;
-                                          if (locations.isNotEmpty &&
-                                              controller.selectedLocation ==
-                                                  null) {
-                                            // Small delay to ensure map is fully ready
-                                            Future.delayed(
-                                                const Duration(
-                                                    milliseconds: 200), () {
-                                              _autoSelectLocationWithId(38);
-                                            });
+                                          // Pre-generate place name icons when zooming to 18+
+                                          print(position.zoom);
+                                          if (position.zoom >=
+                                              MapController
+                                                  .placeNameZoomThreshold) {
+                                            _preGeneratePlaceNameIcons();
+                                          } else if (position.zoom >=
+                                              MapController
+                                                  .heatmapZoomThreshold) {
+                                            // Pre-generate category icons when showing individual markers
+                                            _preGenerateCategoryIcons();
                                           }
-                                        }
-                                      },
-                                      myLocationEnabled: false,
-                                      myLocationButtonEnabled: false,
-                                      zoomControlsEnabled: false,
-                                      buildingsEnabled: false,
-                                      mapToolbarEnabled: false,
-                                      scrollGesturesEnabled: true,
-                                      zoomGesturesEnabled: true,
-                                    ),
+                                        },
+                                        onMapCreated: (controllerMap) async {
+                                          await controllerMap
+                                              .setMapStyle(darkMapStyle);
+                                          if (!_isMapCreated &&
+                                              !_controller.isCompleted) {
+                                            _isMapCreated = true;
+                                            _mapController = controllerMap;
+                                            _controller.complete(controllerMap);
+                                            // ignore: deprecated_member_use
+
+                                            // Set map ready without triggering rebuild
+                                            _isMapReady = true;
+
+                                            // Auto-select location if locations are already loaded
+                                            final locations =
+                                                controller.mapLocations;
+                                            if (locations.isNotEmpty &&
+                                                controller.selectedLocation ==
+                                                    null) {
+                                              // Small delay to ensure map is fully ready
+                                              Future.delayed(
+                                                  const Duration(
+                                                      milliseconds: 200), () {
+                                                _autoSelectLocationWithId(38);
+                                              });
+                                            }
+                                          }
+                                        },
+                                        myLocationEnabled: false,
+                                        myLocationButtonEnabled: false,
+                                        zoomControlsEnabled: false,
+                                        buildingsEnabled: false,
+                                        mapToolbarEnabled: false,
+                                        scrollGesturesEnabled: true,
+                                        zoomGesturesEnabled: true,
+                                      );
+                                    }),
                                   )),
                                   if (controller.selectedLocation != null)
                                     Positioned(
@@ -587,13 +1206,17 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
               onChanged: (value) {
                 if (value.isNotEmpty) {
                   controller.showMap.value = false;
-                  controller.searchLocation(value);
+                  controller.searchLocation(value,
+                      latitude: controller.currentLatitude.value,
+                      longitude: controller.currentLongitude.value);
                 } else {
                   controller.mapLocations.clear();
                 }
               },
               onSubmitted: (value) {
-                controller.searchLocation(value);
+                controller.searchLocation(value,
+                    latitude: controller.currentLatitude.value,
+                    longitude: controller.currentLongitude.value);
                 FocusManager.instance.primaryFocus?.unfocus();
               },
               decoration: InputDecoration(
@@ -622,25 +1245,26 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                   Icons.search,
                   color: ColorConsts.kHeadingsAndLogosColor,
                 ),
-                suffixText:
-                    // suffixIcon:
-                    // Obx(() => controller.searchController.value.text.isNotEmpty
-                    //     ? GestureDetector(
-                    //         onTap: () {
-                    //           controller.searchController.value.clear();
-                    //           controller.fetchMapLocations("",
-                    //               categoryId: "", mood: controller.selectedMood.value);
-                    //           controller.mapSearchLocations.clear();
-                    //           controller.showMap.value = true;
-                    //         },
-                    //         child: const Icon(
-                    //           Icons.close,
-                    //           color: ColorConsts.kBodyTextColor,
-                    //         ),
-                    //       )
-                    //     :
+                // suffixText:
+                suffixIcon:
+                    Obx(() => controller.searchController.value.text.isNotEmpty
+                        ? GestureDetector(
+                            onTap: () {
+                              controller.searchController.value.clear();
+                              controller.fetchMapLocations("",
+                                  categoryId: "",
+                                  mood: controller.selectedMood.value);
+                              controller.mapSearchLocations.clear();
+                              controller.showMap.value = true;
+                            },
+                            child: const Icon(
+                              Icons.close,
+                              color: ColorConsts.kBodyTextColor,
+                            ),
+                          )
+                        : SizedBox()),
 
-                    '${controller.mapLocations.length} locations',
+                // '${controller.mapLocations.length} locations',
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(15),
                   borderSide: const BorderSide(
@@ -682,17 +1306,26 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                       shrinkWrap: true,
                       padding: const EdgeInsets.symmetric(
                           vertical: 10, horizontal: 0),
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: controller.mapSearchLocations.length,
+                      itemCount: controller.mapSearchLocations.length > 10
+                          ? 10
+                          : controller.mapSearchLocations.length,
                       itemBuilder: (context, index) {
                         final location = controller.mapSearchLocations[index];
 
                         return InkWell(
-                            onTap: () {
+                            onTap: () async {
                               controller.searchController.value.text =
                                   location.name;
-                              controller.mapLocations.value = [location];
-                              controller.selectedLocation = location;
+                              if (location.isGooglePlace == true) {
+                                final locations = await SearchData()
+                                    .getAllLocations("",
+                                        googlePlaceId: location.googlePlacesId);
+                                controller.mapLocations.assignAll(locations);
+                              } else {
+                                controller.mapLocations.value = [location];
+                              }
+                              controller.selectedLocation =
+                                  controller.mapLocations[0];
                               controller.mapLocationsLoading.value = false;
                               controller.mapSearchLocations.clear();
                               controller.mapSearchLocationsLoading.value =
@@ -750,6 +1383,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
     required VoidCallback onRemove,
   }) {
     return Container(
+      margin: EdgeInsets.only(right: 6),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
         color: ColorConsts.blueColor,
@@ -806,6 +1440,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
       child: Container(
         color: ColorConsts.kBackgroundColor,
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Header with status bar spacing
             Container(
@@ -841,22 +1476,24 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                       ),
                     ),
                   ),
-                  // Title
-                  Text(
-                    'Filter by',
-                    style: TextStyle(
-                      color: ColorConsts.kTextColor,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  // Reset button
+
                   GestureDetector(
                     onTap: () {
                       controller.selectedCategoryId.value = "";
                       controller.selectedMood.value = "";
+                      controller.selectedDemographic.value = "";
+                      controller.selectedType.value = "";
+                      controller.selectedBudget.value = "";
+                      controller.selectedTime.value = "";
+                      controller.selectedTimeOfTheDay.value = "";
                       controller.fetchMapLocations("",
-                          categoryId: "", mood: "");
+                          categoryId: "",
+                          mood: "",
+                          demographic: "",
+                          type: "",
+                          budget: "",
+                          time: "",
+                          timeOfTheDay: "");
                     },
                     child: Text(
                       'Reset',
@@ -866,6 +1503,28 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Filter Your Experience",
+                    style: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w700,
+                        fontFamily: kFontFamily),
+                  ),
+                  Text(
+                    "Choose what suits your mood, budget, and time.",
+                    style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w400,
+                        fontFamily: kFontFamily),
                   ),
                 ],
               ),
@@ -886,6 +1545,18 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
+                    Container(
+                      padding: EdgeInsets.only(top: 6),
+                      width: 50,
+                      decoration: BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(
+                            color: ColorConsts.kTextColor,
+                            width: 2,
+                          ),
+                        ),
+                      ),
+                    ),
                     const SizedBox(height: 12),
                     Wrap(
                       spacing: 8,
@@ -901,7 +1572,14 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                 controller.selectedCategoryId.value = "";
                                 controller.fetchMapLocations("",
                                     categoryId: "",
-                                    mood: controller.selectedMood.value);
+                                    mood: controller.selectedMood.value,
+                                    demographic:
+                                        controller.selectedDemographic.value,
+                                    type: controller.selectedType.value,
+                                    budget: controller.selectedBudget.value,
+                                    time: controller.selectedTime.value,
+                                    timeOfTheDay:
+                                        controller.selectedTimeOfTheDay.value);
                               },
                             )),
                         // Category options
@@ -922,6 +1600,16 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                     categoryId:
                                         controller.selectedCategoryId.value,
                                     mood: controller.selectedMood.value,
+                                    demographic:
+                                        controller.selectedDemographic.value,
+                                    type: controller.selectedType.value,
+                                    budget: controller.selectedBudget.value,
+                                    time: controller.selectedTime.value,
+                                    timeOfTheDay:
+                                        controller.selectedTimeOfTheDay.value,
+                                    latitude: controller.currentLatitude.value,
+                                    longitude:
+                                        controller.currentLongitude.value,
                                   );
                                 },
                               ));
@@ -950,13 +1638,25 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
+                    Container(
+                      padding: EdgeInsets.only(top: 6),
+                      width: 40,
+                      decoration: BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(
+                            color: ColorConsts.kTextColor,
+                            width: 2,
+                          ),
+                        ),
+                      ),
+                    ),
                     const SizedBox(height: 12),
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
                       children: [
                         // All mood option
-                        Obx(() => _buildModalMoodChip(
+                        Obx(() => _buildModalCategoryChip(
                               label: 'All',
                               icon: Icons.mood,
                               isSelected: controller.selectedMood.value == "",
@@ -965,12 +1665,19 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                 controller.fetchMapLocations("",
                                     categoryId:
                                         controller.selectedCategoryId.value,
-                                    mood: "");
+                                    mood: "",
+                                    demographic:
+                                        controller.selectedDemographic.value,
+                                    type: controller.selectedType.value,
+                                    budget: controller.selectedBudget.value,
+                                    time: controller.selectedTime.value,
+                                    timeOfTheDay:
+                                        controller.selectedTimeOfTheDay.value);
                               },
                             )),
                         // Mood options
                         ...moodOptions.map((mood) {
-                          return Obx(() => _buildModalMoodChip(
+                          return Obx(() => _buildModalCategoryChip(
                                 label: mood,
                                 icon: _getMoodIcon(mood),
                                 isSelected:
@@ -982,6 +1689,344 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                     categoryId:
                                         controller.selectedCategoryId.value,
                                     mood: mood,
+                                    demographic:
+                                        controller.selectedDemographic.value,
+                                    type: controller.selectedType.value,
+                                    budget: controller.selectedBudget.value,
+                                    time: controller.selectedTime.value,
+                                    timeOfTheDay:
+                                        controller.selectedTimeOfTheDay.value,
+                                  );
+                                },
+                              ));
+                        }).toList(),
+                      ],
+                    ),
+                    Container(
+                      margin: const EdgeInsets.symmetric(vertical: 12),
+                      decoration: BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(
+                            color:
+                                ColorConsts.kTextColor.withValues(alpha: 0.1),
+                            width: 1.5,
+                          ),
+                        ),
+                      ),
+                    ),
+                    // demographic Section
+                    Text(
+                      'Demographic',
+                      style: TextStyle(
+                        color: ColorConsts.kTextColor,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    Container(
+                      padding: EdgeInsets.only(top: 6),
+                      width: 40,
+                      decoration: BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(
+                            color: ColorConsts.kTextColor,
+                            width: 2,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        // All mood option
+
+                        ...demographicOptions.map((mood) {
+                          return Obx(() => _buildModalCategoryChip(
+                                label: mood,
+                                icon: null,
+                                isSelected:
+                                    controller.selectedDemographic.value ==
+                                        mood,
+                                onTap: () async {
+                                  controller.selectedDemographic.value = mood;
+                                  await controller.fetchMapLocations(
+                                    "",
+                                    categoryId:
+                                        controller.selectedCategoryId.value,
+                                    mood: controller.selectedMood.value,
+                                    demographic: mood,
+                                    type: controller.selectedType.value,
+                                    budget: controller.selectedBudget.value,
+                                    time: controller.selectedTime.value,
+                                    timeOfTheDay:
+                                        controller.selectedTimeOfTheDay.value,
+                                  );
+                                },
+                              ));
+                        }).toList(),
+                      ],
+                    ),
+                    Container(
+                      margin: const EdgeInsets.symmetric(vertical: 12),
+                      decoration: BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(
+                            color:
+                                ColorConsts.kTextColor.withValues(alpha: 0.1),
+                            width: 1.5,
+                          ),
+                        ),
+                      ),
+                    ),
+                    // Mood Section
+                    Text(
+                      'Type',
+                      style: TextStyle(
+                        color: ColorConsts.kTextColor,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    Container(
+                      padding: EdgeInsets.only(top: 6),
+                      width: 40,
+                      decoration: BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(
+                            color: ColorConsts.kTextColor,
+                            width: 2,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        // All mood option
+
+                        ...typeOptions.map((type) {
+                          return Obx(() => _buildModalCategoryChip(
+                                label: type,
+                                icon: null,
+                                isSelected:
+                                    controller.selectedType.value == type,
+                                onTap: () async {
+                                  controller.selectedType.value = type;
+                                  await controller.fetchMapLocations(
+                                    "",
+                                    categoryId:
+                                        controller.selectedCategoryId.value,
+                                    mood: controller.selectedMood.value,
+                                    demographic:
+                                        controller.selectedDemographic.value,
+                                    type: type,
+                                    budget: controller.selectedBudget.value,
+                                    time: controller.selectedTime.value,
+                                    timeOfTheDay:
+                                        controller.selectedTimeOfTheDay.value,
+                                  );
+                                },
+                              ));
+                        }).toList(),
+                      ],
+                    ),
+                    Container(
+                      margin: const EdgeInsets.symmetric(vertical: 12),
+                      decoration: BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(
+                            color:
+                                ColorConsts.kTextColor.withValues(alpha: 0.1),
+                            width: 1.5,
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    // Budget Section
+                    Text(
+                      'Budget',
+                      style: TextStyle(
+                        color: ColorConsts.kTextColor,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    Container(
+                      padding: EdgeInsets.only(top: 6),
+                      width: 40,
+                      decoration: BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(
+                            color: ColorConsts.kTextColor,
+                            width: 2,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        // Mood options
+                        ...budgetOptions.map((mood) {
+                          return Obx(() => _buildModalCategoryChip(
+                                label: mood,
+                                icon: null,
+                                isSelected:
+                                    controller.selectedBudget.value == mood,
+                                onTap: () async {
+                                  controller.selectedBudget.value = mood;
+                                  await controller.fetchMapLocations(
+                                    "",
+                                    categoryId:
+                                        controller.selectedCategoryId.value,
+                                    mood: controller.selectedMood.value,
+                                    demographic:
+                                        controller.selectedDemographic.value,
+                                    type: controller.selectedType.value,
+                                    budget: mood,
+                                    time: controller.selectedTime.value,
+                                    timeOfTheDay:
+                                        controller.selectedTimeOfTheDay.value,
+                                  );
+                                },
+                              ));
+                        }).toList(),
+                      ],
+                    ),
+                    Container(
+                      margin: const EdgeInsets.symmetric(vertical: 12),
+                      decoration: BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(
+                            color:
+                                ColorConsts.kTextColor.withValues(alpha: 0.1),
+                            width: 1.5,
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    // Time Section
+                    Text(
+                      'Time Commitment',
+                      style: TextStyle(
+                        color: ColorConsts.kTextColor,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    Container(
+                      padding: EdgeInsets.only(top: 6),
+                      width: 40,
+                      decoration: BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(
+                            color: ColorConsts.kTextColor,
+                            width: 2,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        // All mood option
+
+                        ...timeOptions.map((mood) {
+                          return Obx(() => _buildModalCategoryChip(
+                                label: mood,
+                                icon: null,
+                                isSelected:
+                                    controller.selectedTime.value == mood,
+                                onTap: () async {
+                                  controller.selectedTime.value = mood;
+                                  await controller.fetchMapLocations(
+                                    "",
+                                    categoryId:
+                                        controller.selectedCategoryId.value,
+                                    mood: controller.selectedMood.value,
+                                    demographic:
+                                        controller.selectedDemographic.value,
+                                    type: controller.selectedType.value,
+                                    budget: controller.selectedBudget.value,
+                                    time: mood,
+                                    timeOfTheDay:
+                                        controller.selectedTimeOfTheDay.value,
+                                  );
+                                },
+                              ));
+                        }).toList(),
+                      ],
+                    ),
+                    Container(
+                      margin: const EdgeInsets.symmetric(vertical: 12),
+                      decoration: BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(
+                            color:
+                                ColorConsts.kTextColor.withValues(alpha: 0.1),
+                            width: 1.5,
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    Text(
+                      'Time Of The Day',
+                      style: TextStyle(
+                        color: ColorConsts.kTextColor,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    Container(
+                      padding: EdgeInsets.only(top: 6),
+                      width: 40,
+                      decoration: BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(
+                            color: ColorConsts.kTextColor,
+                            width: 2,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        // All mood option
+
+                        ...timeOftheDayOptions.map((mood) {
+                          return Obx(() => _buildModalCategoryChip(
+                                label: mood,
+                                icon: null,
+                                isSelected:
+                                    controller.selectedTimeOfTheDay.value ==
+                                        mood,
+                                onTap: () async {
+                                  controller.selectedTimeOfTheDay.value = mood;
+                                  await controller.fetchMapLocations(
+                                    "",
+                                    categoryId:
+                                        controller.selectedCategoryId.value,
+                                    mood: controller.selectedMood.value,
+                                    demographic:
+                                        controller.selectedDemographic.value,
+                                    type: controller.selectedType.value,
+                                    budget: controller.selectedBudget.value,
+                                    time: controller.selectedTime.value,
+                                    timeOfTheDay: mood,
                                   );
                                 },
                               ));
@@ -1111,53 +2156,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
               label,
               style: TextStyle(
                 color: isSelected ? Colors.white : ColorConsts.kTextColor,
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  // Helper method to build modal mood chips
-  Widget _buildModalMoodChip({
-    required String label,
-    required IconData icon,
-    required bool isSelected,
-    required VoidCallback onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        decoration: BoxDecoration(
-          color:
-              isSelected ? ColorConsts.blueColor : ColorConsts.kInputFieldColor,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: isSelected
-                ? ColorConsts.blueColor
-                : ColorConsts.kTextColor.withValues(alpha: 0.2),
-            width: 1.5,
-          ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              icon,
-              size: 16,
-              color: isSelected ? Colors.white : ColorConsts.kTextColor,
-            ),
-            const SizedBox(width: 6),
-            Text(
-              label,
-              style: TextStyle(
-                color: isSelected ? Colors.white : ColorConsts.kTextColor,
-                fontSize: 12,
+                fontSize: 13,
                 fontWeight: FontWeight.w600,
               ),
             ),
