@@ -240,20 +240,47 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
 
   Future<BitmapDescriptor> _createCategoryIcon({
     required String icon,
+    double targetWidth = 54, // you can tune this for visual size
   }) async {
     try {
-      // Construct the full asset path
-      // If icon already contains the path, use it as is, otherwise prepend the path
       final String assetPath = 'assets/map-icons/$icon';
-      final iconMap = await BitmapDescriptor.asset(
-        const ImageConfiguration(size: Size(24, 24)),
-        assetPath,
+
+      // Load image bytes
+      final ByteData data = await rootBundle.load(assetPath);
+      final Uint8List bytes = data.buffer.asUint8List();
+
+      // Decode image
+      final ui.Codec codec = await ui.instantiateImageCodec(bytes);
+      final ui.FrameInfo frameInfo = await codec.getNextFrame();
+      final ui.Image originalImage = frameInfo.image;
+
+      // Compute proportional height
+      final double aspectRatio = originalImage.width / originalImage.height;
+      final double targetHeight = targetWidth / aspectRatio;
+
+      // Resize proportionally
+      final ui.PictureRecorder recorder = ui.PictureRecorder();
+      final Canvas canvas = Canvas(recorder);
+      final Paint paint = Paint()..isAntiAlias = true;
+
+      canvas.drawImageRect(
+        originalImage,
+        Rect.fromLTWH(0, 0, originalImage.width.toDouble(),
+            originalImage.height.toDouble()),
+        Rect.fromLTWH(0, 0, targetWidth, targetHeight),
+        paint,
       );
-      return iconMap;
+
+      final ui.Image resized = await recorder
+          .endRecording()
+          .toImage(targetWidth.toInt(), targetHeight.toInt());
+      final ByteData? resizedBytes =
+          await resized.toByteData(format: ui.ImageByteFormat.png);
+
+      return BitmapDescriptor.fromBytes(resizedBytes!.buffer.asUint8List());
     } catch (e) {
-      // Fallback to default camera icon if asset loading fails
-      print('Error loading category icon: $icon - $e');
-      return _cameraIcon ?? BitmapDescriptor.defaultMarker;
+      print('❌ Error loading category icon: $e');
+      return BitmapDescriptor.defaultMarker;
     }
   }
 
@@ -283,7 +310,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
         markerId: MarkerId('marker_${entry.key}_${location.id}'),
         position: LatLng(location.latitude, location.longitude),
         icon: markerIcon,
-        infoWindow: InfoWindow(title: location.name, snippet: location.address),
+        // infoWindow: InfoWindow(title: location.name, snippet: location.address),
         onTap: () {
           setState(() {
             controller.selectedLocation = location;
@@ -457,7 +484,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
         text: placeName,
         style: const TextStyle(
           color: Colors.white, // text visible without dark background
-          fontSize: 42,
+          fontSize: 32,
           fontWeight: FontWeight.bold,
         ),
       ),
@@ -811,7 +838,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                     controller.selectedSegment =
                                         controller.selectedSegment == 0 ? 1 : 0;
                                     // Dismiss card when switching
-                                    controller.selectedLocation = null;
+                                    // controller.selectedLocation = null;
                                   });
                                 },
                                 child: Container(
@@ -1106,7 +1133,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                                             .selectedLocation!,
                                                         onTap: () async {
                                                           GoRouter.of(context).go(
-                                                              '/home/location/${controller.selectedLocation!.slug}');
+                                                              '/home/location/${controller.selectedLocation!.slug}?place_id=${controller.selectedLocation!.googlePlacesId}');
                                                         },
                                                         smallCard: true,
                                                         animateOnBuild: false,
@@ -1172,7 +1199,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                             location: location,
                                             onTap: () async {
                                               GoRouter.of(context).go(
-                                                  '/home/location/${location.slug}');
+                                                  '/home/location/${location.slug}?place_id=${location.googlePlacesId}');
                                             },
                                           );
                                         },

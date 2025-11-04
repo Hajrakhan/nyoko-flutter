@@ -140,7 +140,9 @@ class AppRouteList {
         redirect: (context, state) => redirectToLogin(state),
         builder: (context, state) {
           final slug = state.pathParameters['slug']!;
-          return LocationDetailScreen(slug: slug);
+
+          final placeId = state.uri.queryParameters['place_id'];
+          return LocationDetailScreen(slug: slug, google_places_id: placeId!);
         },
       );
 

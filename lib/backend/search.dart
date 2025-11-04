@@ -110,9 +110,11 @@ class SearchData {
   }
 
   /// Get a single location by slug
-  Future<ExploreLocation?> getLocationBySlug(String slug) async {
+  Future<ExploreLocation?> getLocationBySlug(
+      String slug, String google_places_id) async {
     try {
-      final response = await ApiWrapper.get('/files/map-locations/$slug/',
+      final response = await ApiWrapper.get(
+          '/files/map-locations/$slug/?google_places_id=${google_places_id}',
           isauthenticated:
               Get.find<AuthController>().isLoggedIn.value ? true : false);
       if (response.statusCode == 200) {

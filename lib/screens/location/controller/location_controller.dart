@@ -8,10 +8,11 @@ class LocationController extends GetxController {
   RxList<ExploreLocation> nearbyLocations = <ExploreLocation>[].obs;
   RxBool isNearbyLoading = false.obs;
 
-  Future<void> fetchLocationBySlug(String slug) async {
+  Future<void> fetchLocationBySlug(String slug, String google_places_id) async {
     isLoading.value = true;
     try {
-      final result = await SearchData().getLocationBySlug(slug);
+      final result =
+          await SearchData().getLocationBySlug(slug, google_places_id);
       location.value = result;
       if (result != null) {
         fetchNearbyLocations(result.id);
