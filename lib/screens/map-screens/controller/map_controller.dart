@@ -2,6 +2,7 @@ import 'dart:math' as Math;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/not-used-screen/bookings/view-bookings/models/bookings.dart';
 import 'package:nyoko/not-used-screen/homescreen/models/map-location-category.dart';
@@ -36,6 +37,7 @@ class MapController extends GetxController {
   RxBool mapRecomendedLoading = false.obs;
 
   RxBool mapSearchLocationsLoading = false.obs;
+  RxBool isGettingCurrentLocation = false.obs;
 
   // Zoom and clustering state
   RxDouble currentZoom = 9.0.obs;
@@ -185,22 +187,73 @@ class MapController extends GetxController {
     currentLongitude.value = longitude;
   }
 
-  // Calculate distance between two points using Haversine formula
-  double _calculateDistance(
-      double lat1, double lon1, double lat2, double lon2) {
-    const double earthRadius = 6371000; // Earth's radius in meters
-    double dLat = _degreesToRadians(lat2 - lat1);
-    double dLon = _degreesToRadians(lon2 - lon1);
+  // Get current location with permission handling
+  Future<LatLng?> getCurrentLocation() async {
+    isGettingCurrentLocation.value = true;
+    try {
+      // Check location permission
+      bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        Get.snackbar(
+          'Location Service',
+          'Location services are disabled. Please enable location services.',
+          snackPosition: SnackPosition.BOTTOM,
+        );
+        isGettingCurrentLocation.value = false;
+        return null;
+      }
 
-    double a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-        Math.cos(_degreesToRadians(lat1)) *
-            Math.cos(_degreesToRadians(lat2)) *
-            Math.sin(dLon / 2) *
-            Math.sin(dLon / 2);
+      // Request permission
+      LocationPermission permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+        if (permission == LocationPermission.denied) {
+          Get.snackbar(
+            'Location Permission',
+            'Location permissions are denied. Please enable location permissions in settings.',
+            snackPosition: SnackPosition.BOTTOM,
+          );
+          isGettingCurrentLocation.value = false;
+          return null;
+        }
+      }
 
-    double c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    return earthRadius * c;
+      if (permission == LocationPermission.deniedForever) {
+        Get.snackbar(
+          'Location Permission',
+          'Location permissions are permanently denied. Please enable them in app settings.',
+          snackPosition: SnackPosition.BOTTOM,
+        );
+        isGettingCurrentLocation.value = false;
+        return null;
+      }
+
+      // Get current position
+      Position position = await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high,
+      );
+
+      LatLng currentLocation = LatLng(position.latitude, position.longitude);
+
+      // Update current map center
+      currentLatitude.value = position.latitude;
+      currentLongitude.value = position.longitude;
+
+      isGettingCurrentLocation.value = false;
+      return currentLocation;
+    } catch (e) {
+      debugPrint('Error getting current location: $e');
+      Get.snackbar(
+        'Error',
+        'Failed to get current location. Please try again.',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      isGettingCurrentLocation.value = false;
+      return null;
+    }
   }
+
+  // Calculate distance between two points using Haversine formula
 
   double _degreesToRadians(double degrees) {
     return degrees * (Math.pi / 180);

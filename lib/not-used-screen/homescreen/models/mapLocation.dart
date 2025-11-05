@@ -32,6 +32,19 @@ class RecommendedLocation {
               []);
 }
 
+class LocationResponse {
+  final ExploreLocation location;
+
+  LocationResponse({
+    required this.location,
+  });
+
+  factory LocationResponse.fromJson(Map<String, dynamic> json) =>
+      LocationResponse(
+        location: ExploreLocation.fromJson(json['location']),
+      );
+}
+
 class ExploreLocation {
   final String id;
   final String slug;

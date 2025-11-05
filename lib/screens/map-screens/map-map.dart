@@ -49,12 +49,8 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
   final Set<String> _loadingCategoryIcons = {};
 
   final MapController controller = Get.put(MapController());
+  LatLng? currentLocation = null;
 
-  // --- New state for selected location ---
-
-  // --- Category selection state ---
-
-  // --- Mood options ---
   final List<String> moodOptions = [
     'Relaxation',
     'Adventure',
@@ -1055,33 +1051,39 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                         onMapCreated: (controllerMap) async {
                                           await controllerMap
                                               .setMapStyle(darkMapStyle);
+                                          if (currentLocation != null) {
+                                            controllerMap.animateCamera(
+                                              CameraUpdate.newLatLngZoom(
+                                                currentLocation!,
+                                                15,
+                                              ),
+                                            );
+                                            currentLocation = null;
+                                          } else if (controller
+                                                  .selectedLocation !=
+                                              null) {
+                                            controllerMap.animateCamera(
+                                              CameraUpdate.newLatLngZoom(
+                                                LatLng(
+                                                    controller.selectedLocation!
+                                                        .latitude,
+                                                    controller.selectedLocation!
+                                                        .longitude),
+                                                15,
+                                              ),
+                                            );
+                                          }
+
                                           if (!_isMapCreated &&
                                               !_controller.isCompleted) {
                                             _isMapCreated = true;
                                             _mapController = controllerMap;
                                             _controller.complete(controllerMap);
-                                            // ignore: deprecated_member_use
-
-                                            // Set map ready without triggering rebuild
                                             _isMapReady = true;
-
-                                            // Auto-select location if locations are already loaded
-                                            final locations =
-                                                controller.mapLocations;
-                                            if (locations.isNotEmpty &&
-                                                controller.selectedLocation ==
-                                                    null) {
-                                              // Small delay to ensure map is fully ready
-                                              Future.delayed(
-                                                  const Duration(
-                                                      milliseconds: 200), () {
-                                                _autoSelectLocationWithId(38);
-                                              });
-                                            }
                                           }
                                         },
-                                        myLocationEnabled: false,
-                                        myLocationButtonEnabled: false,
+                                        myLocationEnabled: true,
+                                        myLocationButtonEnabled: true,
                                         zoomControlsEnabled: false,
                                         buildingsEnabled: false,
                                         mapToolbarEnabled: false,
@@ -1282,6 +1284,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                   categoryId: "",
                                   mood: controller.selectedMood.value);
                               controller.mapSearchLocations.clear();
+                              controller.selectedLocation = null;
                               controller.showMap.value = true;
                             },
                             child: const Icon(
@@ -1316,8 +1319,18 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                 );
               }
 
+              // Show "Use my current location" option when search field has text or when there are results
+              final hasSearchText =
+                  controller.searchController.value.text.isNotEmpty;
+              final hasResults = controller.mapSearchLocations.isNotEmpty;
+
+              if (!hasSearchText && !hasResults) {
+                return SizedBox();
+              }
+
               if (controller.mapSearchLocations.isEmpty &&
-                  !controller.showMap.value) {
+                  !controller.showMap.value &&
+                  hasSearchText) {
                 return Container(
                   height: 100,
                   child: const Center(
@@ -1325,16 +1338,82 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                   ),
                 );
               }
-              // return
 
-              return controller.mapSearchLocations.isEmpty
-                  ? SizedBox()
-                  : ListView.builder(
+              return Column(
+                children: [
+                  // "Use my current location" option at the top
+                  if (hasSearchText || hasResults)
+                    InkWell(
+                      onTap: () async {
+                        final currentLocation1 =
+                            await controller.getCurrentLocation();
+                        if (currentLocation1 != null) {
+                          // Clear search and show map first
+                          controller.searchController.value.clear();
+                          controller.mapSearchLocations.clear();
+                          controller.selectedLocation = null;
+                          FocusManager.instance.primaryFocus?.unfocus();
+                          controller.showMap.value = true;
+                          currentLocation = LatLng(currentLocation1!.latitude,
+                              currentLocation1.longitude);
+                        }
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: ColorConsts.kBackgroundColor,
+                          border: Border(
+                            bottom: BorderSide(
+                              color: ColorConsts.kBodyTextColor
+                                  .withValues(alpha: 0.1),
+                              width: 1,
+                            ),
+                          ),
+                        ),
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.my_location,
+                              color: ColorConsts.blueColor,
+                              size: 18,
+                            ),
+                            const SizedBox(width: 7),
+                            Obx(() => controller.isGettingCurrentLocation.value
+                                ? const SizedBox(
+                                    width: 16,
+                                    height: 16,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: ColorConsts.blueColor,
+                                    ),
+                                  )
+                                : Container(
+                                    width:
+                                        MediaQuery.of(context).size.width * 0.8,
+                                    child: const Text(
+                                      'Use my current location',
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        color:
+                                            ColorConsts.kHeadingsAndLogosColor,
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w500,
+                                        fontFamily: kFontFamily,
+                                      ),
+                                    ),
+                                  )),
+                          ],
+                        ),
+                      ),
+                    ),
+                  // Regular search results
+                  if (hasResults)
+                    ListView.builder(
                       shrinkWrap: true,
                       padding: const EdgeInsets.symmetric(
                           vertical: 10, horizontal: 0),
-                      itemCount: controller.mapSearchLocations.length > 10
-                          ? 10
+                      itemCount: controller.mapSearchLocations.length > 6
+                          ? 6
                           : controller.mapSearchLocations.length,
                       itemBuilder: (context, index) {
                         final location = controller.mapSearchLocations[index];
@@ -1353,6 +1432,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                               }
                               controller.selectedLocation =
                                   controller.mapLocations[0];
+
                               controller.mapLocationsLoading.value = false;
                               controller.mapSearchLocations.clear();
                               controller.mapSearchLocationsLoading.value =
@@ -1398,7 +1478,9 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                   )
                                 ])));
                       },
-                    );
+                    ),
+                ],
+              );
             }),
           ],
         ));

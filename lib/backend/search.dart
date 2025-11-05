@@ -119,7 +119,8 @@ class SearchData {
               Get.find<AuthController>().isLoggedIn.value ? true : false);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
-        return ExploreLocation.fromJson(data);
+        LocationResponse locationResponse = LocationResponse.fromJson(data);
+        return locationResponse.location;
       } else {
         debugPrint('Failed to fetch location by slug: ${response.statusCode}');
         return null;
