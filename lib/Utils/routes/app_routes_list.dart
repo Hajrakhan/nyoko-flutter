@@ -142,7 +142,8 @@ class AppRouteList {
           final slug = state.pathParameters['slug']!;
 
           final placeId = state.uri.queryParameters['place_id'];
-          return LocationDetailScreen(slug: slug, google_places_id: placeId!);
+          return LocationDetailScreen(
+              slug: slug, google_places_id: placeId ?? '');
         },
       );
 

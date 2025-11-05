@@ -173,6 +173,11 @@ String? redirectToLogin(GoRouterState state) {
     targetRoute =
         targetRoute!.replaceAll(":slug", state.pathParameters["slug"]!);
   }
+  if (state.uri.queryParameters["place_id"] != null) {
+    targetRoute =
+        targetRoute! + "?place_id=${state.uri.queryParameters["place_id"]!}";
+    // targetRoute!.replaceAll(":place_id", state.uri.queryParameters["place_id"]!);
+  }
   Get.find<AuthController>().redirectAfterLogin = targetRoute!;
   Get.delete<LoginController>();
 
