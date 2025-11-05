@@ -10,12 +10,32 @@ import 'package:nyoko/splash/auth_controller.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
+import 'package:nyoko/backend/analytics.dart';
 
 class BottombarController extends GetxController {
   RxInt selectedIndex = 0.obs;
 
   onUpdated(int index) {
+    final previousIndex = selectedIndex.value;
     selectedIndex.value = index;
+
+    // Track tab change
+    _trackTabChange(previousIndex, index);
+  }
+
+  void _trackTabChange(int fromIndex, int toIndex) {
+    try {
+      final tabNames = ['Home', 'Feed', 'Add Photo', 'Book', 'Profile'];
+
+      Analytics.trackCustomEvent('tab_change', 'navigation', metadata: {
+        'from_tab': tabNames[fromIndex],
+        'to_tab': tabNames[toIndex],
+        'from_index': fromIndex,
+        'to_index': toIndex,
+      });
+    } catch (e) {
+      print('Error tracking tab change: $e');
+    }
   }
 }
 
@@ -38,11 +58,40 @@ class LayoutScaffold1 extends StatelessWidget {
   void _goOtherTab(BuildContext context, int index) {
     GoRouter router = GoRouter.of(context);
     String location = getItemForUser(true)[index].initialLocation;
+    final previousIndex = bottombarController.selectedIndex.value;
 
     if (index == bottombarController.selectedIndex.value) {
+      // Same tab - refresh
+      try {
+        Analytics.trackCustomEvent('tab_refresh', 'navigation', metadata: {
+          'tab_name': ['Home', 'Feed', 'Add Photo', 'Book', 'Profile'][index],
+          'tab_index': index,
+          'action': 'refresh',
+        });
+      } catch (e) {
+        print('Error tracking tab refresh: $e');
+      }
       router.go('$location?refresh=${DateTime.now().millisecondsSinceEpoch}');
     } else {
+      // Different tab - track the change
       bottombarController.selectedIndex.value = index;
+      try {
+        Analytics.trackCustomEvent('tab_switch', 'navigation', metadata: {
+          'from_tab': [
+            'Home',
+            'Feed',
+            'Add Photo',
+            'Book',
+            'Profile'
+          ][previousIndex],
+          'to_tab': ['Home', 'Feed', 'Add Photo', 'Book', 'Profile'][index],
+          'from_index': previousIndex,
+          'to_index': index,
+          'action': 'switch',
+        });
+      } catch (e) {
+        print('Error tracking tab switch: $e');
+      }
       router.go(location);
     }
   }

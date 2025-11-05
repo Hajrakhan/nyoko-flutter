@@ -18,6 +18,7 @@ import 'package:nyoko/not-used-screen/homescreen/models/map-location-category.da
 import 'package:nyoko/screens/map-screens/controller/map_controller.dart';
 import 'package:nyoko/screens/settings/profile/widgets/inpurfeild.dart';
 import 'package:nyoko/splash/auth_controller.dart';
+import 'package:nyoko/backend/analytics.dart';
 
 class RecomedationScreenLoggedOut extends StatefulWidget {
   final bool isWeb;
@@ -74,7 +75,17 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
   void initState() {
     controller.emailController.value.text = "";
     controller.nameController.value.text = "";
-    // TODO: implement initState
+
+    // Track onboarding start
+    try {
+      Analytics.trackCustomEvent('onboarding_started', 'other', metadata: {
+        'platform': widget.isWeb ? 'web' : 'mobile',
+        'action': 'onboarding_started',
+      });
+    } catch (e) {
+      print('Error tracking onboarding start: $e');
+    }
+
     super.initState();
   }
 
@@ -981,6 +992,19 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
       return;
     }
 
+    // Track step completion
+    try {
+      Analytics.trackCustomEvent('onboarding_step_completed', 'other',
+          metadata: {
+            'step_number': currentStep,
+            'step_name': _getStepTitle(),
+            'step_data': _getStepData(),
+            'action': 'step_completed',
+          });
+    } catch (e) {
+      print('Error tracking onboarding step: $e');
+    }
+
     if (currentStep < 7) {
       setState(() {
         currentStep++;
@@ -1033,6 +1057,18 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
   }
 
   void _handlePrevious() {
+    // Track step navigation
+    try {
+      Analytics.trackCustomEvent('onboarding_step_navigation', 'other',
+          metadata: {
+            'from_step': currentStep,
+            'to_step': currentStep - 1,
+            'action': 'step_back',
+          });
+    } catch (e) {
+      print('Error tracking step navigation: $e');
+    }
+
     // If user is on OTP verification step (step 8), restart from step 1
     if (currentStep == 8) {
       _restartFromStepOne();
@@ -1047,6 +1083,17 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
   }
 
   void _restartFromStepOne() {
+    // Track onboarding restart
+    try {
+      Analytics.trackCustomEvent('onboarding_restarted', 'other', metadata: {
+        'restart_step': currentStep,
+        'action': 'onboarding_restarted',
+        'reason': 'otp_verification_restart',
+      });
+    } catch (e) {
+      print('Error tracking onboarding restart: $e');
+    }
+
     setState(() {
       // Reset to step 1
       currentStep = 1;
@@ -1110,6 +1157,21 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
           setState(() {
             currentStep = 9; // Success step
           });
+
+          // Track successful onboarding completion
+          try {
+            Analytics.trackCustomEvent('onboarding_completed', 'other',
+                metadata: {
+                  'completion_method': 'email_verification',
+                  'user_type': 'new_user',
+                  'total_steps': 8,
+                  'final_preferences': _getFinalPreferences(),
+                  'action': 'onboarding_completed',
+                });
+          } catch (e) {
+            print('Error tracking onboarding completion: $e');
+          }
+
           showSnackBar(
               "Email verified successfully! Your preferences have been saved.",
               true,
@@ -1229,6 +1291,21 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
             setState(() {
               currentStep = 9;
             });
+
+            // Track existing user onboarding completion
+            try {
+              Analytics.trackCustomEvent('onboarding_completed', 'other',
+                  metadata: {
+                    'completion_method': 'existing_user',
+                    'user_type': 'existing_user',
+                    'total_steps': 7,
+                    'final_preferences': _getFinalPreferences(),
+                    'action': 'onboarding_completed',
+                  });
+            } catch (e) {
+              print('Error tracking existing user onboarding completion: $e');
+            }
+
             showSnackBar("Preferences updated successfully!", true, context);
 
             // Navigate after a brief delay to show success
@@ -1263,6 +1340,12 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
 
   void _sendOtp() async {
     try {
+      // Track OTP send attempt
+      Analytics.trackCustomEvent('onboarding_otp_sent', 'other', metadata: {
+        'contact_method': _getContactMethod(),
+        'action': 'otp_sent',
+      });
+
       // Since the onboarding API already sent the OTP for new users,
       // we just need to mark it as sent
       setState(() {
@@ -1280,6 +1363,12 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
     try {
       String email = controller.emailController.value.text.trim();
       if (email.isNotEmpty) {
+        // Track OTP resend
+        Analytics.trackCustomEvent('onboarding_otp_resend', 'other', metadata: {
+          'contact_method': email,
+          'action': 'otp_resend',
+        });
+
         await controller.resendOTP();
         showSnackBar("Verification code resent", true, context);
       }
@@ -1299,5 +1388,68 @@ class _RecomedationScreenState extends State<RecomedationScreenLoggedOut> {
       return phone;
     }
     return "";
+  }
+
+  Map<String, dynamic> _getStepData() {
+    switch (currentStep) {
+      case 1:
+        return {'mood': selectedMood};
+      case 2:
+        return {'budget': selectedBudget};
+      case 3:
+        return {'companion': selectedCompanion};
+      case 4:
+        return {
+          'hours': selectedHours,
+          'start_time': startTime?.format(context),
+          'end_time': endTime?.format(context),
+        };
+      case 5:
+        return {
+          'specific_requests': specificRequests,
+          'avoid_requests': avoidRequests,
+        };
+      case 6:
+        return {
+          'selected_categories': selectedCategory
+              .map((cat) => {
+                    'id': cat?.id,
+                    'name': cat?.name,
+                  })
+              .toList(),
+          'category_count': selectedCategory.length,
+        };
+      case 7:
+        return {
+          'name': controller.nameController.value.text.trim(),
+          'email': controller.emailController.value.text.trim(),
+          'phone': controller.phoneNumberController.value.text.trim(),
+        };
+      default:
+        return {};
+    }
+  }
+
+  Map<String, dynamic> _getFinalPreferences() {
+    return {
+      'mood': selectedMood,
+      'budget': selectedBudget,
+      'companion': selectedCompanion,
+      'hours': selectedHours,
+      'start_time': startTime?.format(context),
+      'end_time': endTime?.format(context),
+      'specific_requests': specificRequests,
+      'avoid_requests': avoidRequests,
+      'selected_categories': selectedCategory
+          .map((cat) => {
+                'id': cat?.id,
+                'name': cat?.name,
+              })
+          .toList(),
+      'category_count': selectedCategory.length,
+      'name': controller.nameController.value.text.trim(),
+      'email': controller.emailController.value.text.trim(),
+      'phone': controller.phoneNumberController.value.text.trim(),
+    };
   }
 }

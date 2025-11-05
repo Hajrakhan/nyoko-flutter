@@ -1,0 +1,4 @@
+---
+alwaysApply: false
+description: use screenutil values insted of hardcode so while building screen widgets etc so they look right on al screen sizes
+---

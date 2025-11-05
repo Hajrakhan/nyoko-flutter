@@ -12,6 +12,7 @@ import 'package:meta_seo/meta_seo.dart';
 import 'package:nyoko/Common/restart.dart';
 
 import 'package:nyoko/app.dart';
+import 'package:nyoko/backend/analytics.dart';
 import 'package:nyoko/backend/notifications.dart';
 import 'package:nyoko/screens/notifications/controller/chat_controller.dart';
 import 'package:nyoko/screens/notifications/controller/notification_controller.dart';
@@ -47,6 +48,12 @@ Future<void> main() async {
     WidgetsFlutterBinding.ensureInitialized();
     // Zipy.init(key: 'ba06908f');
     await storage.ready;
+
+    // Initialize Analytics (non-blocking)
+    Analytics.initialize().catchError((e) {
+      print('Error initializing analytics: $e');
+    });
+
     AuthController authController = Get.put(AuthController());
     try {
       await authController.tryAutoLogin();

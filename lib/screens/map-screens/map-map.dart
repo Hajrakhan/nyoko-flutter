@@ -16,6 +16,7 @@ import '../../Utils/consts/color_consts.dart';
 import 'controller/map_controller.dart';
 import '../../not-used-screen/homescreen/models/mapLocation.dart';
 import 'widgets/location_card.dart';
+import 'package:nyoko/backend/analytics.dart';
 
 class HomeScreenMap extends StatefulWidget {
   const HomeScreenMap({super.key});
@@ -627,6 +628,27 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                             return LocationCard(
                                               location: location,
                                               onTap: () async {
+                                                // Track location list tap
+                                                try {
+                                                  Analytics.trackCustomEvent(
+                                                      'location_list_tap',
+                                                      'other',
+                                                      metadata: {
+                                                        'location_id':
+                                                            location.id,
+                                                        'location_name':
+                                                            location.name,
+                                                        'location_slug':
+                                                            location.slug,
+                                                        'action':
+                                                            'navigate_from_list',
+                                                        'source': 'map_screen',
+                                                      });
+                                                } catch (e) {
+                                                  print(
+                                                      'Error tracking location list tap: $e');
+                                                }
+
                                                 GoRouter.of(context).go(
                                                     '/home/location/${location.slug}');
                                               },
@@ -757,6 +779,22 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
 
                     return InkWell(
                         onTap: () {
+                          // Track search result tap
+                          try {
+                            Analytics.trackCustomEvent(
+                                'location_search_result_tap', 'search',
+                                metadata: {
+                                  'location_id': location.id,
+                                  'location_name': location.name,
+                                  'location_slug': location.slug,
+                                  'action': 'select_from_search',
+                                  'search_query':
+                                      controller.searchController.value.text,
+                                });
+                          } catch (e) {
+                            print('Error tracking search result tap: $e');
+                          }
+
                           controller.searchController.value.text =
                               location.name;
                           controller.mapLocations.value = [location];

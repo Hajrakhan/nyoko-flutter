@@ -20,6 +20,7 @@ import 'package:nyoko/screens/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 
 import '../../Utils/text_consts/loading_message.dart';
+import 'package:nyoko/backend/analytics.dart';
 
 class LoginController extends GetxController {
   Rx<TextEditingController> emailController = TextEditingController().obs;
@@ -77,6 +78,15 @@ class LoginController extends GetxController {
           );
         }
         Get.find<AuthController>().isLoggedIn.value = true;
+
+        // Link user to analytics
+        try {
+          final userId = Get.find<AuthController>().getMyId();
+          await Analytics.linkUser(userId);
+        } catch (e) {
+          print('Error linking user to analytics: $e');
+        }
+
         String redirect = Get.find<AuthController>().redirectAfterLogin!;
 
         if (redirect != "") {

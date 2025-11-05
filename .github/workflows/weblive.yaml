@@ -57,25 +57,10 @@ jobs:
           port: 22
           script: |
             sudo tee /etc/nginx/sites-available/nyoko <<EOF
-            # Redirect nyoko.com to qpcdoha.com
+            # HTTP to HTTPS redirect for nyoko.com
             server {
                 listen 80;
                 server_name nyoko.com www.nyoko.com;
-                return 301 https://qpcdoha.com$request_uri;
-            }
-
-            server {
-                listen 443 ssl;
-                server_name nyoko.com www.nyoko.com;
-                ssl_certificate     /etc/letsencrypt/live/nyoko.com/fullchain.pem;
-                ssl_certificate_key /etc/letsencrypt/live/nyoko.com/privkey.pem;
-                return 301 https://qpcdoha.com$request_uri;
-            }
-
-            # HTTP to HTTPS redirect for qpcdoha.com
-            server {
-                listen 80;
-                server_name qpcdoha.com www.qpcdoha.com;
 
                 location /.well-known/acme-challenge/ {
                     root /var/www/certbot;
@@ -86,14 +71,14 @@ jobs:
                 }
             }
 
-            # Main HTTPS server for qpcdoha.com
+            # Main HTTPS server for nyoko.com
             server {
                 client_max_body_size 20M;
                 listen 443 ssl http2;
                 
                 # SSL configuration
-                ssl_certificate     /etc/letsencrypt/live/qpcdoha.com/fullchain.pem;
-                ssl_certificate_key /etc/letsencrypt/live/qpcdoha.com/privkey.pem;
+                ssl_certificate     /etc/letsencrypt/live/nyoko.com/fullchain.pem;
+                ssl_certificate_key /etc/letsencrypt/live/nyoko.com/privkey.pem;
                 
                 # SSL security settings
                 ssl_protocols TLSv1.2 TLSv1.3;
@@ -102,7 +87,7 @@ jobs:
                 ssl_session_cache shared:SSL:10m;
                 ssl_session_timeout 10m;
 
-                server_name qpcdoha.com www.qpcdoha.com;
+                server_name nyoko.com www.nyoko.com;
                 root /var/www/nyoko;
 
                 # Security headers

@@ -17,6 +17,7 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../../map-screens/widgets/location_card.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:nyoko/screens/location/widgets/review_section.dart';
+import 'package:nyoko/backend/analytics.dart';
 
 class LocationDetailScreen extends StatefulWidget {
   final String slug;
@@ -80,6 +81,21 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
               controller.location.value!.longitude),
           zoom: 16);
       isLiked.value = controller.location.value!.liked;
+
+      // Track location view
+      try {
+        Analytics.trackCustomEvent('location_view', 'other', metadata: {
+          'location_id': controller.location.value!.id,
+          'location_name': controller.location.value!.name,
+          'location_slug': widget.slug,
+          'location_address': controller.location.value!.address,
+          'location_latitude': controller.location.value!.latitude,
+          'location_longitude': controller.location.value!.longitude,
+          'is_liked': controller.location.value!.liked,
+        });
+      } catch (e) {
+        print('Error tracking location view: $e');
+      }
     } catch (e) {
       fetchError.value = 'Failed to fetch location. Please try again.';
     }
@@ -201,6 +217,23 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                               final img = location.images[index];
                               return InkWell(
                                   onTap: () {
+                                    // Track image gallery tap
+                                    try {
+                                      Analytics.trackCustomEvent(
+                                          'location_image_gallery', 'other',
+                                          metadata: {
+                                            'location_id': location.id,
+                                            'location_name': location.name,
+                                            'image_index': index,
+                                            'total_images':
+                                                location.images.length,
+                                            'action': 'view_gallery',
+                                          });
+                                    } catch (e) {
+                                      print(
+                                          'Error tracking image gallery tap: $e');
+                                    }
+
                                     Navigator.of(context).push(
                                         MaterialPageRoute(
                                             builder: (context) =>
@@ -422,6 +455,24 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                                     return LocationCard(
                                       location: loc,
                                       onTap: () {
+                                        // Track nearby location tap
+                                        try {
+                                          Analytics.trackCustomEvent(
+                                              'nearby_location_tap', 'other',
+                                              metadata: {
+                                                'from_location_id': location.id,
+                                                'from_location_name':
+                                                    location.name,
+                                                'to_location_id': loc.id,
+                                                'to_location_name': loc.name,
+                                                'to_location_slug': loc.slug,
+                                                'action': 'navigate_to_nearby',
+                                              });
+                                        } catch (e) {
+                                          print(
+                                              'Error tracking nearby location tap: $e');
+                                        }
+
                                         Navigator.of(context).push(
                                             MaterialPageRoute(
                                                 builder: (context) =>
@@ -503,8 +554,32 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                       isLiked.value = !isLiked.value;
                       if (isLiked.value == true) {
                         showSnackBar('Location Saved', true, context);
+                        // Track location like
+                        try {
+                          Analytics.trackCustomEvent('location_like', 'other',
+                              metadata: {
+                                'location_id': location.id,
+                                'location_name': location.name,
+                                'location_slug': widget.slug,
+                                'action': 'like',
+                              });
+                        } catch (e) {
+                          print('Error tracking location like: $e');
+                        }
                       } else {
                         showSnackBar('Location un saved', true, context);
+                        // Track location unlike
+                        try {
+                          Analytics.trackCustomEvent('location_unlike', 'other',
+                              metadata: {
+                                'location_id': location.id,
+                                'location_name': location.name,
+                                'location_slug': widget.slug,
+                                'action': 'unlike',
+                              });
+                        } catch (e) {
+                          print('Error tracking location unlike: $e');
+                        }
                       }
                     } else {
                       showSnackBar(
@@ -558,6 +633,24 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                       String googleUrl =
                           'https://www.google.com/maps/search/?api=1&query=${location.latitude},${location.longitude}';
                       print(googleUrl);
+
+                      // Track navigation to location
+                      try {
+                        Analytics.trackCustomEvent(
+                            'location_navigation', 'other',
+                            metadata: {
+                              'location_id': location.id,
+                              'location_name': location.name,
+                              'location_slug': widget.slug,
+                              'action': 'take_me_there',
+                              'google_maps_url': googleUrl,
+                              'latitude': location.latitude,
+                              'longitude': location.longitude,
+                            });
+                      } catch (e) {
+                        print('Error tracking location navigation: $e');
+                      }
+
                       if (await canLaunchUrl(Uri.parse(googleUrl))) {
                         await launchUrl(Uri.parse(googleUrl));
                       } else {

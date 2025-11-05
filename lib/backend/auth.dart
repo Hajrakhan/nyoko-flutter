@@ -15,6 +15,7 @@ import 'package:nyoko/main.dart';
 import 'package:nyoko/screens/notifications/controller/chat_controller.dart';
 import 'package:nyoko/screens/settings/setting-controller.dart';
 import 'package:nyoko/splash/auth_controller.dart';
+import 'package:nyoko/backend/analytics.dart';
 
 class Auth {
   static final LocalStorage storage = LocalStorage('nyoko');
@@ -310,5 +311,8 @@ class Auth {
       );
       storage.deleteItem('device_token');
     }
+
+    // Reset analytics completely on logout
+    Analytics.resetAnalytics();
   }
 }
