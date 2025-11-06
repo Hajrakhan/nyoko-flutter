@@ -102,19 +102,15 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
     controller.selectedCategoryId.value = "";
     controller.selectedMood.value = "";
     controller.selectedSegment = 0;
-
     controller.fetchLocationAndCategories();
     super.initState();
     _loadCustomMarker();
-
     // Listen for when locations are loaded and auto-select location with ID 38
     ever(controller.mapLocations, (locations) {
       if (locations.isNotEmpty && controller.selectedLocation == null) {
         // Delay to ensure map is ready
         Future.delayed(const Duration(milliseconds: 100), () {
-          if (_isMapReady) {
-            // _autoSelectLocationWithId(38);
-          }
+          if (_isMapReady) {}
         });
         // Pre-generate category icons for new locations
         _preGenerateCategoryIcons();
@@ -154,13 +150,6 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
   }
 
   Future<void> _loadCustomMarker() async {
-    final icon = await BitmapDescriptor.asset(
-      const ImageConfiguration(size: Size(48, 48)),
-      'assets/icons/camera_marker.png',
-    );
-    setState(() {
-      _cameraIcon = icon;
-    });
     await _prepareClusterIcons();
     await _prepareCategoryIcons();
   }
@@ -1283,6 +1272,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                               controller.fetchMapLocations("",
                                   categoryId: "",
                                   mood: controller.selectedMood.value);
+
                               controller.mapSearchLocations.clear();
                               controller.selectedLocation = null;
                               controller.showMap.value = true;
@@ -1342,7 +1332,8 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
               return Column(
                 children: [
                   // "Use my current location" option at the top
-                  if (hasSearchText || hasResults)
+                  if ((hasSearchText || hasResults) &&
+                      !controller.showMap.value)
                     InkWell(
                       onTap: () async {
                         final currentLocation1 =
