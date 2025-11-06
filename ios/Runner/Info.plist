@@ -49,7 +49,9 @@
 	<key>NSCameraUsageDescription</key>
 	<string>NYOKO requires access to your photo library in order to share images in chat.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>NYOKO does not need access to your current location. However, the Google Maps Flutter package requires access to display the user's location. We have disabled this feature within the app.</string>
+	<string>QPC needs your location to display nearby spots and personalize your travel journey.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>QPC needs your location to display nearby spots and personalize your travel journey.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>NYOKO requires acess to your photo library to save images of photoshoot in your photos</string>
 	<key>NSPhotoLibraryUsageDescription</key>
