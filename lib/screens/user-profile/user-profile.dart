@@ -83,7 +83,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
           appBar: AppBar(
             title: SizedBox(
               width: 80,
-              child: Image.asset(
+              child: SvgPicture.asset(
                 AppIcons.appLogo,
                 fit: BoxFit.contain,
               ),

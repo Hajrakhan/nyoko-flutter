@@ -8,14 +8,15 @@ import 'package:nyoko/auth/screens/login_screen.dart';
 import 'package:nyoko/auth/screens/otp_verification_screen.dart';
 import 'package:nyoko/auth/screens/reset_password_screen.dart';
 import 'package:nyoko/not-used-screen/bookings/booking-detail/screens/photosScreen.dart';
-import 'package:nyoko/not-used-screen/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
 import 'package:nyoko/screens/add/screens/book/book.dart';
-import 'package:nyoko/not-used-screen/quote/quote.dart';
 import 'package:nyoko/screens/add/add-screen.dart';
 import 'package:nyoko/screens/add/screens/contact-us.dart';
 import 'package:nyoko/screens/add/screens/post-now.dart';
-import 'package:nyoko/screens/recomedation-screen/recomendation-scree.dart';
-import 'package:nyoko/screens/recomedation-screen/saved-locations.dart';
+import 'package:nyoko/screens/itinaries/screens/create-itinerary.dart';
+import 'package:nyoko/screens/itinaries/screens/edit-itinaries.dart';
+import 'package:nyoko/screens/itinaries/screens/my-itinerary.dart';
+import 'package:nyoko/screens/itinaries/screens/view-itenary.dart';
+import 'package:nyoko/screens/saved-locations/saved-locations.dart';
 import 'package:nyoko/screens/user-profile/user-profile.dart';
 import 'package:nyoko/screens/settings/account_settings/screens/change_email_screen.dart';
 import 'package:nyoko/screens/settings/account_settings/screens/change_password_screen.dart';
@@ -136,9 +137,13 @@ class AppRouteList {
   locationDetailScreen(_shellNavigatorKey) => GoRoute(
         path: AppRoutes.locationDetailScreen,
         parentNavigatorKey: _shellNavigatorKey,
+        redirect: (context, state) => redirectToLogin(state),
         builder: (context, state) {
           final slug = state.pathParameters['slug']!;
-          return LocationDetailScreen(slug: slug);
+
+          final placeId = state.uri.queryParameters['place_id'];
+          return LocationDetailScreen(
+              slug: slug, google_places_id: placeId ?? '');
         },
       );
 
@@ -161,25 +166,77 @@ class AppRouteList {
           int index = int.parse(decodeBookingId(__.pathParameters['index']!));
 
           Get.delete<ProfileController>();
-          Get.delete<ReviewsController>();
 
           return ProfileScreen(
             currentIndex: index,
           );
         },
       );
-  recomendationScreen(_shellNavigatorKey, String path) => GoRoute(
+  myItineraryScreenRoute(_shellNavigatorKey, String path) => GoRoute(
+          path: path,
+          parentNavigatorKey: _shellNavigatorKey,
+          redirect: (context, state) {
+            if (kIsWeb &&
+                state.fullPath == '/${AppRoutes.myItinerariesScreen}') {
+              js.WebFunctions().openUrl('/${AppRoutes.myItinerariesScreen}');
+            }
+          },
+          builder: (_, __) {
+            return ItineraryScreen();
+          },
+          routes: [
+            AppRouteList().createItineraryScreenRoute(
+                _shellNavigatorKey, '${AppRoutes.createItineraryScreen}'),
+            AppRouteList().editItineraryScreenRoute(_shellNavigatorKey,
+                '${AppRoutes.editItineraryScreen + "/:id"}'),
+            AppRouteList().viewItineraryScreenRoute(
+                _shellNavigatorKey, '${AppRoutes.viewItineraryScreen}/:id'),
+          ]);
+  editItineraryScreenRoute(_shellNavigatorKey, String path) => GoRoute(
         path: path,
         parentNavigatorKey: _shellNavigatorKey,
         redirect: (context, state) {
-          if (kIsWeb && state.fullPath == '/${AppRoutes.recomendedScreen}') {
-            js.WebFunctions().openUrl('/${AppRoutes.recomendedScreen}');
+          if (kIsWeb &&
+              state.fullPath == '${AppRoutes.editItineraryScreen + "/:id"}') {
+            js.WebFunctions().openUrl('${AppRoutes.editItineraryScreen}/:id');
+          }
+        },
+        builder: (_, state) {
+          return EditItinerary(
+              itineraryId: int.parse(state.pathParameters['id']!));
+        },
+      );
+
+  createItineraryScreenRoute(_shellNavigatorKey, String path) => GoRoute(
+        path: path,
+        parentNavigatorKey: _shellNavigatorKey,
+        redirect: (context, state) {
+          if (kIsWeb &&
+              state.fullPath == '/${AppRoutes.createItineraryScreen}') {
+            js.WebFunctions().openUrl('/${AppRoutes.createItineraryScreen}');
           }
         },
         builder: (_, __) {
-          return RecomedationScreen();
+          return CreateItineraryScreen();
         },
       );
+  viewItineraryScreenRoute(_shellNavigatorKey, String path) => GoRoute(
+          path: path,
+          parentNavigatorKey: _shellNavigatorKey,
+          redirect: (context, state) {
+            if (kIsWeb &&
+                state.fullPath == '${AppRoutes.viewItineraryScreen + "/:id"}') {
+              js.WebFunctions().openUrl('${AppRoutes.viewItineraryScreen}/:id');
+            }
+          },
+          builder: (_, __) {
+            return ViewItinerary(
+                itineraryId: int.parse(__.pathParameters['id']!));
+          },
+          routes: [
+            AppRouteList().editItineraryScreenRoute(_shellNavigatorKey,
+                '${AppRoutes.editItineraryScreen + "/:id"}'),
+          ]);
   addScreen(_shellNavigatorKey) => GoRoute(
           parentNavigatorKey: _shellNavigatorKey,
           path: '/${AppRoutes.addScreenRoute}',

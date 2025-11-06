@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nyoko/backend/add-services.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/widgets/create-booking-widgets.dart';
 import 'package:nyoko/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/not-used-screen/bookings/create-booking/widgets/create-reused-web-widgets.dart';
 import 'package:nyoko/not-used-screen/bookings/create-booking/widgets/timerangepick.dart';
 import 'package:nyoko/not-used-screen/homescreen/controller/old_home_controller.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';

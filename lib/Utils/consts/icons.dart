@@ -1,6 +1,8 @@
 class AppIcons {
   //bottombar
   static String homeIcon = 'assets/icons/home.svg';
+  static String feedIcon = 'assets/icons/feed-icon.svg';
+
   static String photoshootIcon = 'assets/icons/booking.svg';
   static String profileIconsvg = 'assets/icons/profile.svg';
   static String starIconsvg = 'assets/icons/star.svg';
@@ -13,8 +15,7 @@ class AppIcons {
 
   static String dashboardIcon = 'assets/icons/dashboard.svg';
 
-  static String appLogo = 'assets/icons/logo1.jpg';
-  static String appLogo2 = 'assets/icons/logo.jpg';
+  static String appLogo = 'assets/icons/NYOKO.svg';
 
   static String packagesIcon = 'assets/icons/packages.svg';
   static String savedPhotosIcon = 'assets/icons/favourite.svg';

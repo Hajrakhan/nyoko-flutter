@@ -2,7 +2,7 @@ name: nyoko
 description: A new Flutter project.
 publish_to: "none"
 
-version: 2.0.0+1
+version: 2.1.0+2
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
@@ -63,6 +63,7 @@ dependencies:
   infinite_scroll_pagination: ^4.0.0
   table_calendar: ^3.0.9
   geocoding: ^2.1.1
+  geolocator: ^12.0.0
   google_maps_flutter: ^2.9.0
   flutter_google_places_sdk: ^0.3.6
   get: ^4.6.6
@@ -95,9 +96,8 @@ flutter:
   assets:
     - assets/
     - assets/icons/
-    - assets/charts/
     - assets/category-icons/
-    - assets/onboard/
+    - assets/map-icons/
     - assets/fonts/
     - assets/fonts/inter/
     - assets/fonts/lato/

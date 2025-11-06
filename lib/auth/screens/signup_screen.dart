@@ -337,101 +337,94 @@ class SignupScreen extends StatelessWidget {
         extendBody: true,
         // resizeToAvoidBottomInset: true,
         body: Container(
-          // height: MediaQuery.of(context).size.height,
           width: MediaQuery.of(context).size.width,
-          padding: EdgeInsets.only(
-            top: 30,
-            left: 20,
-            right: 20,
-          ),
+          padding: const EdgeInsets.only(left: 20, right: 20, top: 30),
           child: SingleChildScrollView(
             controller: controller.yourScrollController,
-            child: Obx(() => Form(
-                  key: formKey1,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      const SizedBox(
-                        height: kIsWeb ? 40 : 100,
-                      ),
-                      ReusedWidgets.headingWidget(
-                        AppString.signupHeading,
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      Row(
-                        children: [
-                          ReusedWidgets.bodyWidget(
-                            title: AppString.alreadyAMember,
-                          ),
-                          GestureDetector(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                minHeight: MediaQuery.of(context).size.height,
+              ),
+              child: Center(
+                child: Obx(
+                  () => Form(
+                    key: formKey1,
+                    child: Column(
+                      mainAxisSize:
+                          MainAxisSize.min, // 👈 Important for centering
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: kIsWeb ? 40 : 0),
+                        ReusedWidgets.headingWidget(AppString.signupHeading),
+                        const SizedBox(height: 10),
+                        Row(
+                          children: [
+                            ReusedWidgets.bodyWidget(
+                              title: AppString.alreadyAMember,
+                            ),
+                            GestureDetector(
                               onTap: () {
                                 Get.delete<LoginController>();
                                 GoRouter.of(context).pushReplacement(
                                     '/${AppRoutes.loginScreen}');
                               },
-                              child: Text(AppString.signInButton,
-                                  style: AppStyles.h8SemiBoldUnderlined(
-                                      ColorConsts.kHeadingsAndLogosColor,
-                                      true))),
-                        ],
-                      ),
-                      controller.error.value != ""
-                          ? Container(
-                              padding:
-                                  const EdgeInsets.only(bottom: 10, top: 20),
-                              child: InfoWidget(
-                                content: controller.error.value,
-                                type: controller.isError.value == true
-                                    ? AppString.error
-                                    : AppString.success,
+                              child: Text(
+                                AppString.signInButton,
+                                style: AppStyles.h8SemiBoldUnderlined(
+                                  ColorConsts.kHeadingsAndLogosColor,
+                                  true,
+                                ),
                               ),
-                            )
-                          : const SizedBox.shrink(),
-                      const SizedBox(
-                        height: 15,
-                      ),
-                      inputField(
+                            ),
+                          ],
+                        ),
+                        if (controller.error.value != "")
+                          Container(
+                            padding: const EdgeInsets.only(bottom: 10, top: 20),
+                            child: InfoWidget(
+                              content: controller.error.value,
+                              type: controller.isError.value
+                                  ? AppString.error
+                                  : AppString.success,
+                            ),
+                          ),
+                        const SizedBox(height: 15),
+                        inputField(
                           context: context,
                           title: TextFieldHint.fullnameFieldHint,
                           controller: controller.nameController.value,
                           obscureText: false,
                           inputType: TextInputType.name,
-                          validator: Validators.fullNameValidation),
-                      const SizedBox(
-                        height: 15,
-                      ),
-                      inputField(
+                          validator: Validators.fullNameValidation,
+                        ),
+                        const SizedBox(height: 15),
+                        inputField(
                           context: context,
                           title: TextFieldHint.emailFeildHint,
                           controller: controller.emailController.value,
                           obscureText: false,
                           inputType: TextInputType.emailAddress,
-                          validator: Validators.validateEmail),
-                      const SizedBox(
-                        height: 15,
-                      ),
-                      inputField(
+                          validator: Validators.validateEmail,
+                        ),
+                        const SizedBox(height: 15),
+                        inputField(
                           context: context,
                           prefixText: true,
                           title: TextFieldHint.phonenumberHint,
                           controller: controller.phoneNumberController.value,
                           obscureText: false,
                           inputType: TextInputType.number,
-                          validator: Validators.phoneValidation),
-                      Padding(
-                        padding: const EdgeInsets.only(top: 4.0, left: 4.0),
-                        child: Text(
-                          'Enter your 8-digit phone number (e.g., 50123521).',
-                          style: AppStyles.h10(),
+                          validator: Validators.phoneValidation,
                         ),
-                      ),
-                      const SizedBox(
-                        height: 15,
-                      ),
-                      inputField(
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4.0, left: 4.0),
+                          child: Text(
+                            'Enter your 8-digit phone number (e.g., 50123521).',
+                            style: AppStyles.h10(),
+                          ),
+                        ),
+                        const SizedBox(height: 15),
+                        inputField(
                           context: context,
                           title: TextFieldHint.passwordFieldHint,
                           controller: controller.passwordController.value,
@@ -450,16 +443,14 @@ class SignupScreen extends StatelessWidget {
                             ),
                           ),
                           inputType: TextInputType.visiblePassword,
-                          validator: Validators.passwordValidation),
-                      const SizedBox(
-                        height: 15,
-                      ),
-                      inputField(
+                          validator: Validators.passwordValidation,
+                        ),
+                        const SizedBox(height: 15),
+                        inputField(
                           context: context,
                           title: TextFieldHint.repeatPassword,
                           controller: controller.passwordController2.value,
-                          obscureText:
-                              controller.showPass1.value ? false : true,
+                          obscureText: !controller.showPass1.value,
                           trailingIcon: GestureDetector(
                             onTap: () => controller.showPassword1(),
                             child: Padding(
@@ -474,53 +465,51 @@ class SignupScreen extends StatelessWidget {
                             ),
                           ),
                           inputType: TextInputType.visiblePassword,
-                          validator: Validators.passwordValidation),
-                      const SizedBox(
-                        height: 15,
-                      ),
-                      Text(TextFieldHint.passwordNote, style: AppStyles.h10()),
-                      const SizedBox(
-                        height: 30,
-                      ),
-                      RichText(
-                        text: TextSpan(
-                          style: AppStyles.h10SemiBold(
-                              color: ColorConsts.kTextColor),
-                          children: <TextSpan>[
-                            const TextSpan(
-                                text: 'By clicking Sign Up, you agree to our '),
-                            TextSpan(
+                          validator: Validators.passwordValidation,
+                        ),
+                        const SizedBox(height: 15),
+                        Text(TextFieldHint.passwordNote,
+                            style: AppStyles.h10()),
+                        const SizedBox(height: 30),
+                        RichText(
+                          text: TextSpan(
+                            style: AppStyles.h10SemiBold(
+                                color: ColorConsts.kTextColor),
+                            children: <TextSpan>[
+                              const TextSpan(
+                                  text:
+                                      'By clicking Sign Up, you agree to our '),
+                              TextSpan(
                                 text: AppString.termsAndConditions,
                                 style: AppStyles.linkStyle(),
                                 recognizer: TapGestureRecognizer()
                                   ..onTap = () {
                                     controller.clearController();
-
                                     GoRouter.of(context).push(
                                         '/${AppRoutes.termsAndConditions}');
-                                  }),
-                            const TextSpan(
-                                text: ' and that you have read our '),
-                            TextSpan(
+                                  },
+                              ),
+                              const TextSpan(
+                                  text: ' and that you have read our '),
+                              TextSpan(
                                 text: AppString.privacyPolicy,
                                 style: AppStyles.linkStyle(),
                                 recognizer: TapGestureRecognizer()
                                   ..onTap = () {
                                     controller.clearController();
-
                                     GoRouter.of(context).push(
                                         '/${AppRoutes.privacyPolicyScreen}');
-                                  }),
-                            const TextSpan(
+                                  },
+                              ),
+                              const TextSpan(
                                 text:
-                                    '. You may receive email notifications from us which you can opt out of anytime.')
-                          ],
+                                    '. You may receive email notifications from us which you can opt out of anytime.',
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      buttonCustom(
+                        const SizedBox(height: 20),
+                        buttonCustom(
                           context: context,
                           title: AppString.signupButton,
                           onPressed: () {
@@ -529,12 +518,16 @@ class SignupScreen extends StatelessWidget {
                             } else {
                               controller.signup(context);
                             }
-                          }),
-                      const SizedBox(height: 20),
-                      AlignmentConstants().bottomPaddingConst(context)
-                    ],
+                          },
+                        ),
+                        const SizedBox(height: 20),
+                        AlignmentConstants().bottomPaddingConst(context),
+                      ],
+                    ),
                   ),
-                )),
+                ),
+              ),
+            ),
           ),
         ));
   }

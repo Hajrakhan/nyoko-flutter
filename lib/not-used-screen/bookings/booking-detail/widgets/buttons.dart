@@ -10,14 +10,11 @@ import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/reused-widgets/button.dart';
 import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 import 'package:nyoko/Utils/text_consts/message_texts.dart';
 import 'package:nyoko/not-used-screen/bookings/booking-detail/controller/booking-detail-controller.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/widgets/action_widgets.dart';
 import 'package:nyoko/not-used-screen/bookings/booking-detail/widgets/booking-detail-widgets.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/widgets/create-booking-widgets.dart';
 import 'package:nyoko/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/not-used-screen/bookings/create-booking/screens/revise-booking.dart';
 import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
@@ -70,11 +67,6 @@ class BookingButtons {
               createBookingController
                   .initialize(bookingDetailController.selectedBooking!.value);
               if (isWeb) {
-                return CreateBookingWidgets().reviseBooking(
-                    context: context,
-                    chatId: null,
-                    bookingModel:
-                        bookingDetailController.selectedBooking!.value);
               } else {
                 Navigator.of(context).push(MaterialPageRoute(
                     builder: (context) => ReviseBookingScreen(

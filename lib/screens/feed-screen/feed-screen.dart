@@ -1,30 +1,22 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/backend/feed-service.dart';
-import 'package:nyoko/screens/location/screen/location.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:nyoko/screens/common-widgets/appbar-with-notification.dart';
-// import 'package:nyoko/Utils/functions/api_manager.dart';
-// import 'package:nyoko/Utils/functions/auth_service.dart';
-import 'package:nyoko/Utils/consts/env_file.dart';
 
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+class FeedScreen extends StatefulWidget {
+  const FeedScreen({super.key});
 
   @override
-  State<HomeScreen> createState() => _FeedScreenState();
+  State<FeedScreen> createState() => _FeedScreenState();
 }
 
-class _FeedScreenState extends State<HomeScreen> {
+class _FeedScreenState extends State<FeedScreen> {
   final RefreshController _refreshController = RefreshController();
   final ScrollController _scrollController = ScrollController();
 
@@ -32,6 +24,10 @@ class _FeedScreenState extends State<HomeScreen> {
   bool isLoading = true;
   bool isLoadingMore = false;
   String? error;
+
+  // View mode state
+  bool isGridView = true;
+  int selectedItemIndex = 0;
 
   // Pagination
   int currentPage = 1;
@@ -137,9 +133,16 @@ class _FeedScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    PreferredSizeWidget? appBar;
+    if (isGridView) {
+      appBar = appBarWithNotification(context);
+    } else {
+      appBar = _buildFeedViewAppBar();
+    }
+
     return Scaffold(
       backgroundColor: ColorConsts.kBackgroundColor,
-      appBar: appBarWithNotification(context),
+      appBar: appBar,
       body: _buildBody(),
     );
   }
@@ -153,40 +156,44 @@ class _FeedScreenState extends State<HomeScreen> {
       return _buildErrorState();
     }
 
-    return SmartRefresher(
-      controller: _refreshController,
-      onRefresh: _onRefresh,
-      enablePullDown: true,
-      enablePullUp: false, // We handle infinite scroll manually
-      header: const WaterDropHeader(
-        // backgroundColor: ColorConsts.kCardsColor,
-        waterDropColor: ColorConsts.blueColor,
-      ),
-      child: CustomScrollView(
-        controller: _scrollController,
-        slivers: [
-          SliverPadding(
-            padding: const EdgeInsets.all(16),
-            sliver: _buildFeedGrid(),
-          ),
-          if (isLoadingMore)
-            const SliverToBoxAdapter(
-              child: Padding(
-                padding: EdgeInsets.all(16),
-                child: Center(
-                  child: CircularProgressIndicator(
-                    color: ColorConsts.blueColor,
+    if (isGridView) {
+      return SmartRefresher(
+        controller: _refreshController,
+        onRefresh: _onRefresh,
+        enablePullDown: true,
+        enablePullUp: false, // We handle infinite scroll manually
+        header: const WaterDropHeader(
+          // backgroundColor: ColorConsts.kCardsColor,
+          waterDropColor: ColorConsts.blueColor,
+        ),
+        child: CustomScrollView(
+          controller: _scrollController,
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              sliver: _buildFeedGrid(),
+            ),
+            if (isLoadingMore)
+              const SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.all(16),
+                  child: Center(
+                    child: CircularProgressIndicator(
+                      color: ColorConsts.blueColor,
+                    ),
                   ),
                 ),
               ),
-            ),
-          if (!hasNext && feedItems.isNotEmpty)
-            SliverToBoxAdapter(
-              child: _buildEndOfFeed(),
-            ),
-        ],
-      ),
-    );
+            if (!hasNext && feedItems.isNotEmpty)
+              SliverToBoxAdapter(
+                child: _buildEndOfFeed(),
+              ),
+          ],
+        ),
+      );
+    } else {
+      return _buildFeedView();
+    }
   }
 
   Widget _buildLoadingState() {
@@ -255,16 +262,65 @@ class _FeedScreenState extends State<HomeScreen> {
       );
     }
 
-    return SliverList(
+    return SliverGrid(
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 3,
+        crossAxisSpacing: 2,
+        mainAxisSpacing: 2,
+        childAspectRatio: 1.0,
+      ),
       delegate: SliverChildBuilderDelegate(
         (context, index) {
-          return Padding(
-              padding: EdgeInsets.symmetric(vertical: 10),
-              child: FeedItemWidget(item: feedItems[index]));
+          return _buildGridItem(feedItems[index], index);
         },
         childCount: feedItems.length,
       ),
     );
+  }
+
+  Widget _buildGridItem(FeedItem item, int index) {
+    return GestureDetector(
+      onTap: () => _openFullScreenViewer(index),
+      child: Container(
+        color: ColorConsts.kCardsColor,
+        child: CachedNetworkImage(
+          imageUrl: item.image?.file ?? "",
+          fit: BoxFit.cover,
+          placeholder: (context, url) => Container(
+            color: ColorConsts.kCardsColor,
+            child: const Center(
+              child: CircularProgressIndicator(
+                color: ColorConsts.blueColor,
+                strokeWidth: 2,
+              ),
+            ),
+          ),
+          errorWidget: (context, url, error) => Container(
+            color: ColorConsts.kCardsColor,
+            child: const Center(
+              child: Icon(
+                Icons.error_outline,
+                color: ColorConsts.kCancelButtonColor,
+                size: 24,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _openFullScreenViewer(int initialIndex) {
+    setState(() {
+      isGridView = false;
+      selectedItemIndex = initialIndex;
+    });
+  }
+
+  void _backToGrid() {
+    setState(() {
+      isGridView = true;
+    });
   }
 
   Widget _buildEmptyState() {
@@ -341,6 +397,41 @@ class _FeedScreenState extends State<HomeScreen> {
           ),
         ],
       ),
+    );
+  }
+
+  PreferredSizeWidget _buildFeedViewAppBar() {
+    return AppBar(
+      backgroundColor: ColorConsts.kBackgroundColor,
+      elevation: 0,
+      leading: Container(
+        child: InkWell(
+          onTap: _backToGrid,
+          child: const Icon(Icons.arrow_back_ios,
+              size: 15, color: ColorConsts.kHeadingsAndLogosColor),
+        ),
+      ),
+      titleSpacing: 0,
+      title: Text(
+        'Back to Grid',
+        style: AppStyles.mediumSemiBoldBody(
+            color: ColorConsts.kHeadingsAndLogosColor),
+      ),
+      centerTitle: false,
+    );
+  }
+
+  Widget _buildFeedView() {
+    return ListView.builder(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      itemCount: feedItems.length,
+      itemBuilder: (context, index) {
+        final item = feedItems[index];
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
+          child: FeedItemWidget(item: item),
+        );
+      },
     );
   }
 }
@@ -453,7 +544,7 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
                   setState(() {
                     isBookmarked = !isBookmarked;
                   });
-                  int status = await FeedService()
+                  await FeedService()
                       .bookmarkFeedItem(widget.item.id, widget.item.type.name);
                 },
                 child: Container(
@@ -546,8 +637,6 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
         return Icons.location_on;
       case FeedItemType.new_location:
         return Icons.add_location;
-      default:
-        return Icons.info_outline;
     }
   }
 
@@ -560,8 +649,6 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
         return widget.item.location?.name ?? "Location";
       case FeedItemType.new_location:
         return "New Location Added";
-      default:
-        return widget.item.description;
     }
   }
 }

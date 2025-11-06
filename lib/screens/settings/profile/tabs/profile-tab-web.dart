@@ -9,12 +9,9 @@ import 'package:nyoko/Utils/consts/web-styles.dart';
 import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
-import 'package:nyoko/not-used-screen/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
-import 'package:nyoko/not-used-screen/homescreen/photogrpaher.dart/reviews/widgets/reviewCard.dart';
 import 'package:nyoko/not-used-screen/homescreen/widgets/package_slider_web.dart';
 import 'package:nyoko/screens/settings/profile/controller/profile-controller.dart';
 import 'package:nyoko/screens/settings/profile/widgets/about-section.dart';
-import 'package:nyoko/not-used-screen/homescreen/photogrpaher.dart/reviews/widgets/rating-widget.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:transparent_image/transparent_image.dart';
 
@@ -26,8 +23,6 @@ class ProfileShowWeb extends StatelessWidget {
   final yourScrollController = ScrollController();
   final userScrollController = ScrollController();
   final photoScrollController = ScrollController();
-
-  ReviewsController reviewController = Get.put(ReviewsController());
 
   Widget build(BuildContext context) {
     return RawScrollbar(
@@ -109,7 +104,6 @@ class ProfileShowWeb extends StatelessWidget {
                             const SizedBox(
                               height: 20,
                             ),
-                            SizedBox(width: width2, child: reviews(context)),
                             const SizedBox(
                               height: 20,
                             )
@@ -192,7 +186,6 @@ class ProfileShowWeb extends StatelessWidget {
                   context: context,
                   rating:
                       "${profileController.photographerProfile.value.totalRatingAsUser!.toStringAsFixed(1)} (${profileController.photographerProfile.value.totalReviewsAsUser})"),
-              SizedBox(width: width2, child: reviews(context)),
             ]),
           ],
         ));
@@ -246,7 +239,6 @@ class ProfileShowWeb extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: WebStyles.h4()),
                   ),
-                RatingWidgets.web(rating: rating)
               ],
             )
           ],
@@ -302,275 +294,4 @@ class ProfileShowWeb extends StatelessWidget {
       ),
     );
   }
-
-  reviews(context) {
-    reviewController.showAllReviewsPhotographer.value = false;
-    reviewController.showAllReviewsUser.value = false;
-
-    return Obx(() => Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ProfileHeading.web('Reviews'),
-            RatingWidgets.web(
-              rating: profileController
-                          .photographerProfile.value.dataVerified ==
-                      false
-                  ? "${profileController.photographerProfile.value.totalRatingAsUser!.toStringAsFixed(1)} (${profileController.photographerProfile.value.totalReviewsAsUser})"
-                  : reviewController.selectedIndex.value == 0
-                      ? "${profileController.photographerProfile.value.totalRating!.toStringAsFixed(1)} (${profileController.photographerProfile.value.totalReviews})"
-                      : "${profileController.photographerProfile.value.totalRatingAsUser!.toStringAsFixed(1)} (${profileController.photographerProfile.value.totalReviewsAsUser})",
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            Container(
-              height: reviewController.selectedIndex.value == 0
-                  ? 300 +
-                      profileController
-                              .photographerProfile.value.totalRatingAsUser!
-                              .toInt() *
-                          10
-                  : 300 +
-                      profileController.photographerProfile.value.totalRating!
-                              .toInt() *
-                          10,
-              child: ContainedTabBarView(
-                  tabBarViewProperties: const TabBarViewProperties(
-                      physics: NeverScrollableScrollPhysics()),
-                  initialIndex: reviewController.selectedIndex.value,
-                  onChange: (index) {
-                    reviewController.selectedIndex.value = index;
-                  },
-                  tabs: [
-                    if (profileController
-                            .photographerProfile.value.dataVerified ==
-                        true)
-                      SizedBox(
-                        width: MediaQuery.of(context).size.width * 0.2,
-                        child: const Tab(
-                          text: 'As a Photographer',
-                        ),
-                      ),
-                    SizedBox(
-                      width: profileController
-                                  .photographerProfile.value.dataVerified ==
-                              false
-                          ? MediaQuery.of(context).size.width * 0.3
-                          : MediaQuery.of(context).size.width * 0.2,
-                      child: const Tab(
-                        text: 'As a Client',
-                      ),
-                    ),
-                  ],
-                  tabBarProperties: TabBarProperties(
-                      background: Container(
-                        decoration: const BoxDecoration(
-                          color: ColorConsts.kCardsColor,
-                          borderRadius: BorderRadius.all(
-                              Radius.circular(AlignmentConstants.borderRadius)),
-                        ),
-                      ),
-                      padding: EdgeInsets.zero,
-                      labelPadding: const EdgeInsets.all(0.0),
-                      margin: const EdgeInsets.only(
-                          bottom: AlignmentConstants.spaceBetweenCards),
-                      indicatorColor: ColorConsts.kHeadingsAndLogosColor,
-                      indicatorPadding: const EdgeInsets.symmetric(
-                          horizontal: AlignmentConstants.indicatorPadding),
-                      labelColor: ColorConsts.kHeadingsAndLogosColor,
-                      unselectedLabelColor: ColorConsts.kBodyTextColor,
-                      labelStyle: WebStyles.h6Bold(
-                          color: ColorConsts.kHeadingsAndLogosColor),
-                      unselectedLabelStyle: WebStyles.h6()),
-                  views: [
-                    if (profileController
-                            .photographerProfile.value.dataVerified ==
-                        true)
-                      photographerReviews(),
-                    userReviews()
-                  ]),
-            ),
-            const SizedBox(
-              height: 40,
-            )
-          ],
-        ));
-  }
-
-  Widget userReviews() => profileController
-              .photographerProfile.value.reviewsAsUser ==
-          null
-      ? const SizedBox()
-      : profileController.photographerProfile.value.reviewsAsUser!.isNotEmpty
-          ? RawScrollbar(
-              thumbColor: ColorConsts.kCardsColor,
-              radius: const Radius.circular(20),
-              thumbVisibility: true,
-              controller: userScrollController,
-              thickness: 10,
-              trackVisibility: true,
-              child: ListView.builder(
-                  controller: userScrollController,
-                  padding: EdgeInsets.only(right: 20),
-                  itemCount: reviewController.showAllReviewsUser.value == true
-                      ? profileController
-                          .photographerProfile.value.reviewsAsUser!.length
-                      : profileController.photographerProfile.value
-                                  .reviewsAsUser!.length >
-                              3
-                          ? (3 + 1)
-                          : profileController
-                              .photographerProfile.value.reviewsAsUser!.length,
-                  itemBuilder: (context, i) {
-                    if (reviewController.showAllReviewsUser.value == false &&
-                        profileController.photographerProfile.value
-                                .reviewsAsUser!.length >
-                            3 &&
-                        i == 3) {
-                      return Padding(
-                        padding: const EdgeInsets.only(
-                          top: 10,
-                        ),
-                        child: GestureDetector(
-                          onTap: () async {
-                            await reviewController
-                                .fetchAllReviewsByUserId(profileController
-                                    .photographerProfile.value!.id!)
-                                .then((value) {
-                              reviewController.allReviews = value;
-
-                              profileController
-                                  .photographerProfile.value.reviewsAsUser!
-                                  .assignAll(reviewController
-                                      .allReviews!.user!.reversed
-                                      .toList());
-                              reviewController
-                                  .showAllReviewsPhotographer.value = true;
-                            });
-                            reviewController.showAllReviewsUser.value = true;
-                          },
-                          child: Container(
-                            width: double.infinity,
-                            height: 50,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(7),
-                              border: Border.all(
-                                color: ColorConsts.kHeadingsAndLogosColor,
-                                width: 1,
-                              ),
-                            ),
-                            child: Center(
-                              child: Text('Show all reviews',
-                                  style: AppStyles.bodyBold()),
-                            ),
-                          ),
-                        ),
-                      );
-                    } else {
-                      return reviewCard(
-                          profileController
-                              .photographerProfile.value.reviewsAsUser![i],
-                          false);
-                    }
-                  }),
-            )
-          : Center(
-              child: Text(
-                  ProfileController()
-                          .isMe(profileController.photographerProfile.value.id)
-                      ? "You don't have any reviews at the moment"
-                      : "This user has no reviews at the moment",
-                  style: AppStyles.h10LightBold(
-                      color: ColorConsts.kBodyTextColor)),
-            );
-
-  Widget photographerReviews() =>
-      Obx(() => profileController.photographerProfile.value.reviews != null
-          ? profileController.photographerProfile.value.reviews!.isNotEmpty
-              ? RawScrollbar(
-                  thumbColor: ColorConsts.kCardsColor,
-                  radius: const Radius.circular(20),
-                  thumbVisibility: true,
-                  controller: photoScrollController,
-                  thickness: 10,
-                  trackVisibility: true,
-                  child: ListView.builder(
-                      shrinkWrap: true,
-                      controller: photoScrollController,
-                      scrollDirection: Axis.vertical,
-                      padding: EdgeInsets.only(right: 20),
-                      itemCount:
-                          reviewController.showAllReviewsPhotographer.value ==
-                                  true
-                              ? profileController
-                                  .photographerProfile.value.reviews!.length
-                              : profileController.photographerProfile.value
-                                          .reviews!.length >
-                                      3
-                                  ? (3 + 1)
-                                  : profileController.photographerProfile.value
-                                      .reviews!.length,
-                      itemBuilder: (context, i) {
-                        if (reviewController.showAllReviewsPhotographer.value ==
-                                false &&
-                            profileController.photographerProfile.value!
-                                    .reviews!.length >
-                                3 &&
-                            i == 3) {
-                          return Padding(
-                            padding: const EdgeInsets.only(top: 10),
-                            child: GestureDetector(
-                              onTap: () async {
-                                await reviewController
-                                    .fetchAllReviewsByUserId(profileController
-                                        .photographerProfile.value!.id!)
-                                    .then((value) {
-                                  reviewController.allReviews = value;
-
-                                  profileController
-                                      .photographerProfile.value!.reviews!
-                                      .assignAll(reviewController
-                                          .allReviews!.photographer!.reversed
-                                          .toList());
-
-                                  reviewController
-                                      .showAllReviewsPhotographer.value = true;
-                                });
-                              },
-                              child: Container(
-                                width: double.infinity,
-                                height: 50,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(7),
-                                  border: Border.all(
-                                    color: ColorConsts.kHeadingsAndLogosColor,
-                                    width: 1,
-                                  ),
-                                ),
-                                child: Center(
-                                  child: Text('Show all reviews',
-                                      style: AppStyles.bodyBold()),
-                                ),
-                              ),
-                            ),
-                          );
-                        } else {
-                          return reviewCard(
-                              profileController
-                                  .photographerProfile.value!.reviews![i],
-                              true);
-                        }
-                      }),
-                )
-              : Center(
-                  child: Text(
-                      ProfileController().isMe(
-                              profileController.photographerProfile.value!.id)
-                          ? "You don't have any reviews at the moment"
-                          : "This user has no reviews at the moment",
-                      style: AppStyles.h10LightBold(
-                        color: ColorConsts.kBodyTextColor,
-                      )),
-                )
-          : SizedBox());
 }

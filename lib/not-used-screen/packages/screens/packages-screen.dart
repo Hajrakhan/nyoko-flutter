@@ -12,16 +12,12 @@ import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/Utils/navigation/web-app-bar.dart';
 import 'package:nyoko/auth/widgets/reused_widgets.dart';
 import 'package:nyoko/auth/widgets/web-resued-widget.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/not-used-screen/packages/packages-controller.dart';
-import 'package:nyoko/not-used-screen/packages/screens/package-detail/view-package.dart';
 import 'package:nyoko/not-used-screen/packages/widgets/reused-widgets.dart';
 import 'package:nyoko/screens/settings/profile/controller/porfolio_controller.dart';
 
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:shimmer/shimmer.dart';
-
-import 'create-package.dart';
 
 class PackagesScreen extends StatelessWidget {
   final RefreshController _refreshController =
@@ -147,16 +143,7 @@ class PackagesScreen extends StatelessWidget {
                                           packagesController.packages.length <
                                               packagesLimit) {
                                         return GestureDetector(
-                                          onTap: () {
-                                            PortfolioController
-                                                portfolioController =
-                                                Get.find();
-                                            portfolioController
-                                                .getPortfolioBe();
-                                            packagesController
-                                                .resetControllers();
-                                            createPkgWeb(context);
-                                          },
+                                          onTap: () {},
                                           child: Container(
                                             decoration: BoxDecoration(
                                               color: ColorConsts.kCardsColor,

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Footer equivalent to the React Tailwind version for NYOKO.
@@ -101,8 +102,8 @@ class FooterComponent extends StatelessWidget {
                               // Logo
                               Row(
                                 children: [
-                                  Image.asset(
-                                    'assets/icons/logo1.jpg',
+                                  SvgPicture.asset(
+                                    AppIcons.appLogo,
                                     height: 70,
                                     fit: BoxFit.contain,
                                   ),

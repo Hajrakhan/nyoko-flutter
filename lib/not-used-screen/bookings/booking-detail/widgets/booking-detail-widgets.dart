@@ -26,7 +26,6 @@ import 'package:nyoko/not-used-screen/bookings/booking-detail/widgets/attach-lin
 import 'package:nyoko/not-used-screen/bookings/booking-detail/widgets/common-widgets.dart';
 import 'package:nyoko/not-used-screen/bookings/create-booking/widgets/location-view-screen.dart';
 import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/not-used-screen/homescreen/photogrpaher.dart/reviews/screens/add-review-section.dart';
 import 'package:nyoko/screens/settings/widgets/buttons.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import '../../../../screens/settings/profile/widgets/inpurfeild.dart';
@@ -130,7 +129,7 @@ class BookingDetailWidgets {
                   text: 'Photoshoot with ',
                   style: AppStyles.bodyLarge(lineHeight: 1)),
               TextSpan(
-                  text: " QPC",
+                  text: " NYOKO",
                   style: AppStyles.bodyLargeBold(),
                   recognizer: TapGestureRecognizer()..onTap = () {}),
             ], style: AppStyles.bodyLargeBold()),
@@ -339,17 +338,6 @@ class BookingDetailWidgets {
             horizontal: horizontalPadding, vertical: isWeb == true ? 20 : 10),
       ),
     );
-  }
-
-  static Widget? reviewWidget() {
-    BookingDetailController bookingDetailController = Get.find();
-
-    if (bookingDetailController.bookingStatus == 'Completed' &&
-        bookingDetailController.dispute == false) {
-      return addReviewScreen();
-    } else {
-      return SizedBox();
-    }
   }
 
   static attachALinkPopup(isWeb, context, bookingId, bookingStatus) {

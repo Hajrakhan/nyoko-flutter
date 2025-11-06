@@ -190,7 +190,6 @@ class BookingDetailWeb extends StatelessWidget {
                               bookingDetailController.dispute == true
                                   ? const SizedBox.shrink()
                                   : ActionButtons().show(context, true),
-                              BookingDetailWidgets.reviewWidget()!,
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [

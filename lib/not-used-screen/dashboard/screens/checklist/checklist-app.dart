@@ -1,21 +1,15 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:nyoko/Utils/consts/app_styles.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
 import 'package:nyoko/Utils/consts/icons.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/consts/web-styles.dart';
-import 'package:nyoko/Utils/functions/encryption.dart';
 import 'package:nyoko/backend/profile.dart';
 import 'package:nyoko/backend/profile_provider.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:nyoko/not-used-screen/dashboard/dashboard-controller.dart';
 import 'package:nyoko/models/checklist.dart';
 import 'package:nyoko/not-used-screen/packages/packages-controller.dart';
-import 'package:nyoko/not-used-screen/packages/screens/create-package.dart';
 import 'package:nyoko/screens/settings/profile/screens/profile-screen.dart';
 
 import 'package:nyoko/Utils/functions/web-functions.dart'
@@ -214,19 +208,7 @@ class _ChecklistScreenState extends State<ChecklistScreenApp> {
                     const SizedBox(height: 10),
 
                     InkWell(
-                        onTap: () async {
-                          if (user.checklist?.bookingItem != true) {
-                            PackagesController packagesController =
-                                Get.put(PackagesController());
-                            packagesController.resetControllers();
-                            await Navigator.of(context).push(MaterialPageRoute(
-                                builder: (context) => CreatePackage()));
-
-                            setState(() {});
-                            Provider.of<ProfileP>(context, listen: false)
-                                .getChecklist();
-                          }
-                        },
+                        onTap: () async {},
                         child: getFields(
                             "Add a Package", user.checklist?.bookingItem)),
                     const SizedBox(height: 10),

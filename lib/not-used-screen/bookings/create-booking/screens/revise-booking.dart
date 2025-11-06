@@ -7,7 +7,6 @@ import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
 import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
 import 'package:nyoko/Utils/text_consts/app_strings.dart';
 import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/widgets/create-booking-widgets.dart';
 import 'package:nyoko/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:nyoko/not-used-screen/bookings/create-booking/widgets/timerangepick.dart';
 import 'package:nyoko/not-used-screen/bookings/view-bookings/models/bookings.dart';
@@ -539,84 +538,7 @@ Widget reviseBookingForm(BookingModel bookingModel, context, isWeb, chatId) {
                           Obx(
                             () => Expanded(
                               child: GestureDetector(
-                                onTap: () {
-                                  if (isWeb) {
-                                    CreateBookingWidgets().onLocationTapWeb(
-                                      context: context,
-                                      myLocation: createBookingController
-                                          .myLocation.value,
-                                      isMapDragged: createBookingController
-                                                  .location.value ==
-                                              ""
-                                          ? true
-                                          : false,
-                                      location: createBookingController
-                                          .location.value,
-                                      onLocationSelected: (value, myLocation) {
-                                        String lat =
-                                            myLocation.latitude.toString();
-                                        String lng =
-                                            myLocation.longitude.toString();
-                                        createBookingController.location.value =
-                                            value;
-                                        createBookingController
-                                                .myLocation.value =
-                                            LatLng(
-                                                double.parse(lat.length > 9
-                                                    ? lat.substring(0, 9)
-                                                    : lat),
-                                                double.parse(lng.length > 9
-                                                    ? lng.substring(0, 9)
-                                                    : lng));
-                                      },
-                                    );
-                                  } else {
-                                    Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) => MapScreen(
-                                                  myLocation:
-                                                      createBookingController
-                                                          .myLocation.value,
-                                                  isMapDragged:
-                                                      createBookingController
-                                                                  .location
-                                                                  .value ==
-                                                              ""
-                                                          ? true
-                                                          : false,
-                                                  location:
-                                                      createBookingController
-                                                          .location.value,
-                                                  onLocationSelected:
-                                                      (value, myLocation) {
-                                                    String lat = myLocation
-                                                        .latitude
-                                                        .toString();
-                                                    String lng = myLocation
-                                                        .longitude
-                                                        .toString();
-                                                    createBookingController
-                                                        .location.value = value;
-                                                    createBookingController
-                                                            .myLocation.value =
-                                                        LatLng(
-                                                            double.parse(lat
-                                                                        .length >
-                                                                    9
-                                                                ? lat.substring(
-                                                                    0, 9)
-                                                                : lat),
-                                                            double.parse(lng
-                                                                        .length >
-                                                                    9
-                                                                ? lng.substring(
-                                                                    0, 9)
-                                                                : lng));
-                                                  },
-                                                )));
-                                  }
-                                },
+                                onTap: () {},
                                 child: Text(
                                   createBookingController.location.value == ""
                                       ? 'Select Location'

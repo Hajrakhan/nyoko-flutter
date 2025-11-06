@@ -64,19 +64,19 @@ GoRouter appRoutes = GoRouter(
       },
       routes: [
         GoRoute(
-          path: '/${AppRoutes.homeScreen}',
+          path: '/${AppRoutes.feedScreen}',
           parentNavigatorKey: _shellNavigatorKey,
           redirect: (context, state) {
             final path = state.uri.toString();
 
-            if (kIsWeb && state.fullPath == '/home') {
-              js.WebFunctions().openUrl('/home');
+            if (kIsWeb && state.fullPath == '/${{AppRoutes.feedScreen}}') {
+              js.WebFunctions().openUrl('/${AppRoutes.feedScreen}');
             }
 
             return null;
           },
           pageBuilder: (BuildContext context, state) {
-            return NoTransitionPage(child: HomeScreen());
+            return NoTransitionPage(child: FeedScreen());
           },
           routes: [
             AppRouteList().locationDetailScreen(_shellNavigatorKey),
@@ -87,13 +87,11 @@ GoRouter appRoutes = GoRouter(
         AppRouteList().userProfileScreen(
             _shellNavigatorKey, '/${AppRoutes.userProfileRoute}'),
         GoRoute(
-          path: '/${AppRoutes.mapScreen}',
+          path: '/${AppRoutes.homeScreen}',
           parentNavigatorKey: _shellNavigatorKey,
           redirect: (context, state) {
-            final path = state.uri.toString();
-
-            if (kIsWeb && state.fullPath == '/map-view') {
-              js.WebFunctions().openUrl('/map-view');
+            if (kIsWeb && state.fullPath == '/${{AppRoutes.homeScreen}}') {
+              js.WebFunctions().openUrl('/${AppRoutes.homeScreen}');
             }
 
             return null;
@@ -109,8 +107,8 @@ GoRouter appRoutes = GoRouter(
             .addPhoto(_shellNavigatorKey, '/${AppRoutes.addPhotoScreen}'),
         AppRouteList()
             .bookScreen(_shellNavigatorKey, '/${AppRoutes.bookScreenRoute}'),
-        AppRouteList().recomendationScreen(
-            _shellNavigatorKey, '/${AppRoutes.recomendedScreen}'),
+        AppRouteList().myItineraryScreenRoute(
+            _shellNavigatorKey, '/${AppRoutes.myItinerariesScreen}'),
         AppRouteList().getInTouchScreen(
             _shellNavigatorKey, '/${AppRoutes.getInTouchScreen}'),
         AppRouteList().viewImagesScreen(
@@ -171,11 +169,14 @@ String? redirectToLogin(GoRouterState state) {
   }
 
   var targetRoute = state.fullPath;
-  if (state.pathParameters["photographerId"] != null) {
-    targetRoute = targetRoute!
-        .replaceAll(":photographerId", state.pathParameters["photographerId"]!);
-    Get.find<AuthController>().Uid =
-        int.parse(decodeBookingId(state.pathParameters["photographerId"]!));
+  if (state.pathParameters["slug"] != null) {
+    targetRoute =
+        targetRoute!.replaceAll(":slug", state.pathParameters["slug"]!);
+  }
+  if (state.uri.queryParameters["place_id"] != null) {
+    targetRoute =
+        targetRoute! + "?place_id=${state.uri.queryParameters["place_id"]!}";
+    // targetRoute!.replaceAll(":place_id", state.uri.queryParameters["place_id"]!);
   }
   Get.find<AuthController>().redirectAfterLogin = targetRoute!;
   Get.delete<LoginController>();
@@ -192,7 +193,7 @@ String? redirect(BuildContext context) {
 setMetaTags() {
   MetaSEO meta = MetaSEO();
   // Add meta SEO data for the web app
-  meta.ogTitle(ogTitle: 'QPC - Book Photographers in Qatar');
+  meta.ogTitle(ogTitle: 'NYOKO');
   meta.description(
       description:
           'Find and book professional photographers in Qatar for weddings, events, portraits, and more. Instant booking, reliable service, and top-rated photographers near you.');

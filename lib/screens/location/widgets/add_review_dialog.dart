@@ -1,0 +1,275 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/screens/location/controller/review_controller.dart';
+import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
+
+class AddReviewDialog extends StatefulWidget {
+  final String locationId;
+  final String? googlePlacesId;
+
+  const AddReviewDialog({
+    Key? key,
+    required this.locationId,
+    this.googlePlacesId,
+  }) : super(key: key);
+
+  @override
+  State<AddReviewDialog> createState() => _AddReviewDialogState();
+}
+
+class _AddReviewDialogState extends State<AddReviewDialog> {
+  final TextEditingController _reviewController = TextEditingController();
+  final ReviewController _reviewController_instance =
+      Get.find<ReviewController>();
+  int _selectedRating = 0;
+  bool _isSubmitting = false;
+
+  @override
+  void dispose() {
+    _reviewController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submitReview(context) async {
+    if (_selectedRating == 0) {
+      showSnackBar(
+        'Please select a rating',
+        false,
+        context,
+      );
+      return;
+    }
+
+    setState(() {
+      _isSubmitting = true;
+    });
+
+    try {
+      final success = await _reviewController_instance.submitReview(
+        locationId: widget.locationId,
+        rating: _selectedRating,
+        reviewText: _reviewController.text.trim().isNotEmpty
+            ? _reviewController.text.trim()
+            : null,
+      );
+
+      if (success) {
+        showSnackBar(
+          'Review submitted successfully!',
+          true,
+          context,
+        );
+        Navigator.of(context).pop();
+      } else {
+        showSnackBar(
+          _reviewController_instance.error.value.isNotEmpty
+              ? _reviewController_instance.error.value
+              : 'Failed to submit review. Please try again.',
+          false,
+          context,
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        showSnackBar(
+          'An error occurred. Please try again.',
+          false,
+          context,
+        );
+      }
+    } finally {
+      setState(() {
+        _isSubmitting = false;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isTablet = MediaQuery.of(context).size.shortestSide >= 600;
+
+    return Dialog(
+      backgroundColor: ColorConsts.popupColor,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Container(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.of(context).size.height * 0.7,
+          maxWidth: isTablet ? 500 : double.infinity,
+        ),
+        padding: EdgeInsets.all(isTablet ? 24 : 20),
+        child: SingleChildScrollView(
+            child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Header
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Add Review',
+                  style: TextStyle(
+                    fontSize: isTablet ? 24 : 20,
+                    fontWeight: FontWeight.bold,
+                    color: ColorConsts.kTextColor,
+                  ),
+                ),
+                IconButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  icon: Icon(
+                    Icons.close,
+                    color: ColorConsts.kBodyTextColor,
+                    size: isTablet ? 24 : 20,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 15),
+
+            // Rating Section
+            Text(
+              'Rating',
+              style: TextStyle(
+                fontSize: isTablet ? 18 : 16,
+                fontWeight: FontWeight.w600,
+                color: ColorConsts.kTextColor,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: List.generate(5, (index) {
+                return GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      _selectedRating = index + 1;
+                    });
+                  },
+                  child: Container(
+                    margin: const EdgeInsets.only(right: 8),
+                    child: Icon(
+                      index < _selectedRating ? Icons.star : Icons.star_border,
+                      color: index < _selectedRating
+                          ? Colors.amber
+                          : ColorConsts.kBodyTextColor.withValues(alpha: 0.3),
+                      size: isTablet ? 32 : 28,
+                    ),
+                  ),
+                );
+              }),
+            ),
+            const SizedBox(height: 15),
+
+            // Review Text Section
+            Text(
+              'Review (Optional)',
+              style: TextStyle(
+                fontSize: isTablet ? 18 : 16,
+                fontWeight: FontWeight.w600,
+                color: ColorConsts.kTextColor,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Container(
+              decoration: BoxDecoration(
+                color: ColorConsts.kInputFieldColor,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: ColorConsts.kTextColor.withValues(alpha: 0.1),
+                ),
+              ),
+              child: TextField(
+                controller: _reviewController,
+                maxLines: 4,
+                maxLength: 500,
+                style: TextStyle(
+                  fontSize: isTablet ? 16 : 14,
+                  color: ColorConsts.kTextColor,
+                ),
+                decoration: InputDecoration(
+                  hintText: 'Share your experience...',
+                  hintStyle: TextStyle(
+                    color: ColorConsts.kBodyTextColor,
+                    fontSize: isTablet ? 16 : 14,
+                  ),
+                  border: InputBorder.none,
+                  contentPadding: EdgeInsets.all(isTablet ? 16 : 12),
+                ),
+              ),
+            ),
+            const SizedBox(height: 15),
+
+            // Action Buttons
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: _isSubmitting
+                        ? null
+                        : () => Navigator.of(context).pop(),
+                    style: OutlinedButton.styleFrom(
+                      side: BorderSide(
+                        color:
+                            ColorConsts.kBodyTextColor.withValues(alpha: 0.3),
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      padding: EdgeInsets.symmetric(
+                        vertical: isTablet ? 16 : 12,
+                      ),
+                    ),
+                    child: Text(
+                      'Cancel',
+                      style: TextStyle(
+                        color: ColorConsts.kBodyTextColor,
+                        fontSize: isTablet ? 16 : 14,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed:
+                        _isSubmitting ? null : () => _submitReview(context),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: ColorConsts.blueColor,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      padding: EdgeInsets.symmetric(
+                        vertical: isTablet ? 16 : 12,
+                      ),
+                    ),
+                    child: _isSubmitting
+                        ? SizedBox(
+                            height: isTablet ? 20 : 16,
+                            width: isTablet ? 20 : 16,
+                            child: const CircularProgressIndicator(
+                              strokeWidth: 2,
+                              valueColor:
+                                  AlwaysStoppedAnimation<Color>(Colors.white),
+                            ),
+                          )
+                        : Text(
+                            'Submit Review',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: isTablet ? 16 : 14,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        )),
+      ),
+    );
+  }
+}

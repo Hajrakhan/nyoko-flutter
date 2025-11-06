@@ -53,7 +53,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                             child: SizedBox(
                               height: 90,
                               width: 120,
-                              child: Image.asset(
+                              child: SvgPicture.asset(
                                 AppIcons.appLogo,
                                 fit: BoxFit.contain,
                               ),
@@ -66,13 +66,13 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                actionButton('Map View', () {
+                                actionButton('Feed', () {
                                   GoRouter.of(context)
-                                      .go('/${AppRoutes.mapScreen}');
+                                      .go('/${AppRoutes.feedScreen}');
                                 }, 1, iconPath: AppIcons.mapUploadsIcon),
-                                actionButton('Recomendations', () {
+                                actionButton('Itineraries', () {
                                   GoRouter.of(context)
-                                      .go('/${AppRoutes.recomendedScreen}');
+                                      .go('/${AppRoutes.myItinerariesScreen}');
                                 }, 2, iconPath: AppIcons.starIconsvg),
                                 actionButton('Saved', () {
                                   GoRouter.of(context)

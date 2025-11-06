@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
 import 'package:nyoko/Utils/widgets/map-theme.dart';
 import 'package:nyoko/backend/search.dart';
 import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
@@ -17,10 +16,14 @@ import '../../../Utils/consts/color_consts.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../../map-screens/widgets/location_card.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:nyoko/screens/location/widgets/review_section.dart';
 
 class LocationDetailScreen extends StatefulWidget {
   final String slug;
-  const LocationDetailScreen({Key? key, required this.slug}) : super(key: key);
+  final String google_places_id;
+  const LocationDetailScreen(
+      {Key? key, required this.slug, required this.google_places_id})
+      : super(key: key);
 
   @override
   State<LocationDetailScreen> createState() => _LocationDetailScreenState();
@@ -74,7 +77,8 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
   void _fetchLocation() async {
     fetchError.value = '';
     try {
-      await controller.fetchLocationBySlug(widget.slug);
+      await controller.fetchLocationBySlug(
+          widget.slug, widget.google_places_id);
       _initialCameraPosition = CameraPosition(
           target: LatLng(controller.location.value!.latitude,
               controller.location.value!.longitude),
@@ -353,6 +357,18 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                           thickness: 0.4,
                         ),
                         const SizedBox(height: 15),
+
+                        // Reviews Section
+                        ReviewSection(
+                            locationId: location.id,
+                            googlePlacesId: location.googlePlacesId),
+
+                        const SizedBox(height: 20),
+                        const Divider(
+                          color: ColorConsts.kBodyTextColor,
+                          thickness: 0.4,
+                        ),
+                        const SizedBox(height: 15),
                         const Text(
                           'Nearby',
                           style: TextStyle(
@@ -414,7 +430,9 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                                             MaterialPageRoute(
                                                 builder: (context) =>
                                                     LocationDetailScreen(
-                                                        slug: loc.slug)));
+                                                        slug: loc.slug,
+                                                        google_places_id: widget
+                                                            .google_places_id)));
                                       },
                                       animateOnBuild: false,
                                     );

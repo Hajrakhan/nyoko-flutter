@@ -1,5 +1,6 @@
 import 'package:nyoko/models/file.dart';
 import 'package:nyoko/models/portfolio-images.dart';
+import 'package:nyoko/not-used-screen/homescreen/models/map-location-category.dart';
 
 class RecommendedLocation {
   int? totalCount;
@@ -31,6 +32,19 @@ class RecommendedLocation {
               []);
 }
 
+class LocationResponse {
+  final ExploreLocation location;
+
+  LocationResponse({
+    required this.location,
+  });
+
+  factory LocationResponse.fromJson(Map<String, dynamic> json) =>
+      LocationResponse(
+        location: ExploreLocation.fromJson(json['location']),
+      );
+}
+
 class ExploreLocation {
   final String id;
   final String slug;
@@ -41,18 +55,24 @@ class ExploreLocation {
   final double longitude;
   final bool isFeatured;
   final List<PortfolioImage> images;
+  bool? isGooglePlace;
+  MapLocationCategory? category;
   bool liked;
+  String? googlePlacesId;
 
   ExploreLocation({
     required this.id,
+    this.category,
     required this.slug,
     required this.name,
+    this.isGooglePlace,
     this.description,
     this.address,
     required this.latitude,
     required this.longitude,
     required this.isFeatured,
     required this.images,
+    this.googlePlacesId,
     this.liked = false,
   });
 
@@ -61,11 +81,18 @@ class ExploreLocation {
         id: json['id'].toString(),
         slug: json['slug'] as String,
         name: json['name'] as String,
+        category: MapLocationCategory.fromJson(json['category']),
+        googlePlacesId:
+            json['google_places_id'] ?? "ChIJM42zEMjdRT4Rq3oLah_EtPE",
         description: json['description'] ?? "",
         address: json['address'] ?? "",
-        latitude: (double.parse(json['latitude'])).toDouble(),
-        longitude: (double.parse(json['longitude'])).toDouble(),
-        isFeatured: json['is_featured'] as bool,
+        latitude: json['latitude'] is double
+            ? json['latitude']
+            : double.tryParse(json['latitude'].toString()) ?? 0.0,
+        longitude: json['longitude'] is double
+            ? json['longitude']
+            : double.tryParse(json['longitude'].toString()) ?? 0.0,
+        isFeatured: json['is_featured'] ?? false,
         images: (json['images'] as List<dynamic>?)
                 ?.map((e) => PortfolioImage.fromMap(e as Map<String, dynamic>))
                 .toList() ??
