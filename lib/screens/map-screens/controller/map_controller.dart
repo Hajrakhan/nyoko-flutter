@@ -45,9 +45,9 @@ class MapController extends GetxController {
   RxList<ClusterItem> clusteredMarkers = <ClusterItem>[].obs;
   RxList<HeatmapPoint> heatmapPoints = <HeatmapPoint>[].obs;
   // Qatar-specific zoom thresholds
-  static const double heatmapZoomThreshold = 11.0;
+  static const double heatmapZoomThreshold = 14.0;
   static const double placeNameZoomThreshold =
-      15.0; // show place names at zoom 18+
+      16.0; // show place names at zoom 18+
 
   // Current map center for Google Places API fallback
   RxDouble currentLatitude = 25.281997503328135.obs; // Default Doha location
@@ -251,12 +251,6 @@ class MapController extends GetxController {
       isGettingCurrentLocation.value = false;
       return null;
     }
-  }
-
-  // Calculate distance between two points using Haversine formula
-
-  double _degreesToRadians(double degrees) {
-    return degrees * (Math.pi / 180);
   }
 
   // Generate heatmap points with density-based sizing and intensity

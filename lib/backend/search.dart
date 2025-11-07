@@ -48,8 +48,8 @@ class SearchData {
       final response = await ApiWrapper.get('/files/map-location-categories/',
           isauthenticated: false);
       if (response.statusCode == 200) {
-        final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));
-        return data.map((e) => MapLocationCategory.fromJson(e)).toList();
+        final data = json.decode(utf8.decode(response.bodyBytes));
+        return MapLocationCategoryResponse.fromJson(data).categories ?? [];
       } else {
         debugPrint('Failed to fetch all locations: ${response.statusCode}');
         return [];

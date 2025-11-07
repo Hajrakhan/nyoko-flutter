@@ -1,5 +1,26 @@
 import 'package:nyoko/models/file.dart';
 import 'package:nyoko/models/portfolio-images.dart';
+import 'package:nyoko/models/review.dart';
+
+class MapLocationCategoryResponse {
+  List<MapLocationCategory>? categories;
+
+  List<Review>? reviews;
+
+  MapLocationCategoryResponse({this.categories, this.reviews});
+
+  factory MapLocationCategoryResponse.fromJson(Map<String, dynamic> json) =>
+      MapLocationCategoryResponse(
+        categories: (json['categories'] as List<dynamic>?)
+                ?.map((item) => MapLocationCategory.fromJson(item))
+                .toList() ??
+            [],
+        reviews: (json['reviews'] as List<dynamic>?)
+                ?.map((item) => Review.fromJson(item))
+                .toList() ??
+            [],
+      );
+}
 
 class MapLocationCategory {
   String? id;
