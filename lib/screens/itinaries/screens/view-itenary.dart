@@ -15,7 +15,6 @@ import 'package:nyoko/Utils/widgets/map-theme.dart';
 import 'package:nyoko/backend/itinerary-services.dart';
 import 'package:nyoko/models/itineraries.dart';
 import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/screens/itinaries/screens/create-itinerary.dart';
 import 'package:nyoko/screens/map-screens/widgets/location_card.dart';
 import 'package:nyoko/splash/auth_controller.dart';
 import 'package:nyoko/not-used-screen/homescreen/models/mapLocation.dart';
@@ -658,7 +657,7 @@ class _ViewItineraryState extends State<ViewItinerary> {
   }
 
   BitmapDescriptor _getPlaceNameIcon(ExploreLocation location) {
-    final placeName = location.name;
+    final placeName = location.name ?? '';
     final categoryIcon = location.category?.icon;
     final cacheKey =
         categoryIcon != null ? '${placeName}_${categoryIcon}' : placeName;
@@ -671,6 +670,8 @@ class _ViewItineraryState extends State<ViewItinerary> {
             // Trigger rebuild to show new icon
           });
         }
+      }).catchError((e) {
+        print('Error loading place name icon: $e');
       });
     }
 
@@ -678,105 +679,135 @@ class _ViewItineraryState extends State<ViewItinerary> {
   }
 
   Future<BitmapDescriptor> _buildPlaceNameIcon(ExploreLocation location) async {
-    final placeName = location.name;
-    final categoryIcon = location.category?.icon;
+    try {
+      final placeName = location.name ?? '';
+      final categoryIcon = location.category?.icon;
 
-    final cacheKey =
-        categoryIcon != null ? '${placeName}_${categoryIcon}' : placeName;
-    if (_placeNameIconCache.containsKey(cacheKey)) {
-      return _placeNameIconCache[cacheKey]!;
-    }
-
-    final ui.PictureRecorder recorder = ui.PictureRecorder();
-    final Canvas canvas = Canvas(recorder);
-
-    // Ensure transparent base (optional, but safe)
-    final Paint clearPaint = Paint()..blendMode = BlendMode.clear;
-    canvas.drawPaint(clearPaint);
-
-    // Load category icon if available
-    ui.Image? categoryImage;
-    if (categoryIcon != null) {
-      try {
-        final String assetPath = 'assets/map-icons/$categoryIcon';
-        final ByteData iconData = await rootBundle.load(assetPath);
-        final Uint8List bytes = iconData.buffer.asUint8List();
-        final ui.Codec codec = await ui.instantiateImageCodec(bytes);
-        final ui.FrameInfo frameInfo = await codec.getNextFrame();
-        categoryImage = frameInfo.image;
-      } catch (e) {
-        print('Error loading category icon for place name: $e');
+      // If place name is empty, return default marker
+      if (placeName.isEmpty) {
+        return _defaultMarkerIcon ?? BitmapDescriptor.defaultMarker;
       }
-    }
 
-    // Sizes and padding
-    const double iconSize = 80.0;
-    const double iconPadding = 10.0;
-    const double verticalPadding = 8.0;
-    const double horizontalPadding = 8.0;
+      final cacheKey =
+          categoryIcon != null ? '${placeName}_${categoryIcon}' : placeName;
+      if (_placeNameIconCache.containsKey(cacheKey)) {
+        return _placeNameIconCache[cacheKey]!;
+      }
 
-    // Text painter (larger and bold)
-    final TextPainter textPainter = TextPainter(
-      text: TextSpan(
-        text: placeName,
-        style: const TextStyle(
-          color:
-              Colors.black, // white text can disappear on light map backgrounds
-          fontSize: 38, // slightly bigger for visibility
-          fontWeight: FontWeight.bold,
+      final ui.PictureRecorder recorder = ui.PictureRecorder();
+      final Canvas canvas = Canvas(recorder);
+
+      // Ensure transparent base (optional, but safe)
+      final Paint clearPaint = Paint()..blendMode = BlendMode.clear;
+      canvas.drawPaint(clearPaint);
+
+      // Load category icon if available
+      ui.Image? categoryImage;
+      if (categoryIcon != null) {
+        try {
+          final String assetPath = 'assets/map-icons/$categoryIcon';
+          final ByteData iconData = await rootBundle.load(assetPath);
+          final Uint8List bytes = iconData.buffer.asUint8List();
+          final ui.Codec codec = await ui.instantiateImageCodec(bytes);
+          final ui.FrameInfo frameInfo = await codec.getNextFrame();
+          categoryImage = frameInfo.image;
+        } catch (e) {
+          print('Error loading category icon for place name: $e');
+        }
+      }
+
+      // Sizes and padding
+      const double iconSize = 80.0;
+      const double iconPadding = 10.0;
+      const double verticalPadding = 8.0;
+      const double horizontalPadding = 8.0;
+
+      // Text painter (larger and bold)
+      final TextPainter textPainter = TextPainter(
+        text: TextSpan(
+          text: placeName,
+          style: const TextStyle(
+            color:
+                Colors.black, // white text can disappear on light map backgrounds
+            fontSize: 38, // slightly bigger for visibility
+            fontWeight: FontWeight.bold,
+          ),
         ),
-      ),
-      textDirection: TextDirection.ltr,
-    );
-    textPainter.layout();
-
-    final double textWidth = textPainter.width;
-    final double textHeight = textPainter.height;
-
-    final double totalIconWidth =
-        categoryImage != null ? iconSize + iconPadding : 0;
-    final double contentWidth = totalIconWidth + textWidth;
-    final double iconWidth = contentWidth + (horizontalPadding * 2);
-    final double iconHeight =
-        iconSize > textHeight ? iconSize : textHeight + (verticalPadding * 2);
-
-    // Draw category icon
-    if (categoryImage != null) {
-      final double iconX = horizontalPadding;
-      final double iconY = (iconHeight - iconSize) / 2;
-      canvas.drawImageRect(
-        categoryImage,
-        Rect.fromLTWH(
-          0,
-          0,
-          categoryImage.width.toDouble(),
-          categoryImage.height.toDouble(),
-        ),
-        Rect.fromLTWH(iconX, iconY, iconSize, iconSize),
-        Paint(),
+        textDirection: TextDirection.ltr,
       );
-    }
+      textPainter.layout();
 
-    // Draw place name text beside icon
-    final double textX = categoryImage != null
-        ? horizontalPadding + iconSize + iconPadding
-        : horizontalPadding;
-    final double textY = (iconHeight - textHeight) / 2;
-    textPainter.paint(canvas, Offset(textX, textY));
+      final double textWidth = textPainter.width;
+      final double textHeight = textPainter.height;
 
-    // Convert to Bitmap
-    final ui.Image img = await recorder.endRecording().toImage(
-          iconWidth.toInt(),
-          iconHeight.toInt(),
+      final double totalIconWidth =
+          categoryImage != null ? iconSize + iconPadding : 0;
+      final double contentWidth = totalIconWidth + textWidth;
+      final double iconWidth = contentWidth + (horizontalPadding * 2);
+      final double iconHeight =
+          iconSize > textHeight ? iconSize : textHeight + (verticalPadding * 2);
+
+      // Validate dimensions before creating image
+      final int imageWidth = iconWidth.toInt();
+      final int imageHeight = iconHeight.toInt();
+      
+      if (imageWidth <= 0 || imageHeight <= 0 || imageWidth > 4096 || imageHeight > 4096) {
+        print('Invalid image dimensions: ${imageWidth}x${imageHeight}');
+        categoryImage?.dispose();
+        return _defaultMarkerIcon ?? BitmapDescriptor.defaultMarker;
+      }
+
+      // Draw category icon
+      if (categoryImage != null) {
+        final double iconX = horizontalPadding;
+        final double iconY = (iconHeight - iconSize) / 2;
+        canvas.drawImageRect(
+          categoryImage,
+          Rect.fromLTWH(
+            0,
+            0,
+            categoryImage.width.toDouble(),
+            categoryImage.height.toDouble(),
+          ),
+          Rect.fromLTWH(iconX, iconY, iconSize, iconSize),
+          Paint(),
         );
-    final ByteData? data = await img.toByteData(format: ui.ImageByteFormat.png);
-    final BitmapDescriptor bitmap =
-        BitmapDescriptor.fromBytes(data!.buffer.asUint8List());
+      }
 
-    categoryImage?.dispose();
-    _placeNameIconCache[cacheKey] = bitmap;
+      // Draw place name text beside icon
+      final double textX = categoryImage != null
+          ? horizontalPadding + iconSize + iconPadding
+          : horizontalPadding;
+      final double textY = (iconHeight - textHeight) / 2;
+      textPainter.paint(canvas, Offset(textX, textY));
 
-    return bitmap;
+      // Convert to Bitmap
+      final ui.Image img = await recorder.endRecording().toImage(
+            imageWidth,
+            imageHeight,
+          );
+      final ByteData? data = await img.toByteData(format: ui.ImageByteFormat.png);
+      
+      if (data == null) {
+        print('Failed to convert image to byte data');
+        img.dispose();
+        categoryImage?.dispose();
+        return _defaultMarkerIcon ?? BitmapDescriptor.defaultMarker;
+      }
+      
+      final BitmapDescriptor bitmap =
+          BitmapDescriptor.fromBytes(data.buffer.asUint8List());
+
+      img.dispose();
+      categoryImage?.dispose();
+      _placeNameIconCache[cacheKey] = bitmap;
+
+      return bitmap;
+    } catch (e, stackTrace) {
+      print('Error building place name icon: $e');
+      print('Stack trace: $stackTrace');
+      return _defaultMarkerIcon ?? BitmapDescriptor.defaultMarker;
+    }
   }
 
   IconData getMoodIcon(String mood) {

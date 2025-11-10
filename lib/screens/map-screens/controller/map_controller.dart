@@ -45,7 +45,7 @@ class MapController extends GetxController {
   RxList<ClusterItem> clusteredMarkers = <ClusterItem>[].obs;
   RxList<HeatmapPoint> heatmapPoints = <HeatmapPoint>[].obs;
   // Qatar-specific zoom thresholds
-  static const double heatmapZoomThreshold = 14.0;
+  static const double heatmapZoomThreshold = 12.0;
   static const double placeNameZoomThreshold =
       16.0; // show place names at zoom 18+
 

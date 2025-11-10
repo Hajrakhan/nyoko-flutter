@@ -16,11 +16,8 @@ class MapScreen extends StatefulWidget {
 class _HomeScreenState extends State<MapScreen> {
   @override
   Widget build(BuildContext context) {
-    // if (kIsWeb) {
-    //   return HomeScreenWeb();
+    // return Text("dssdsdsds");
+
     return HomeScreenMap();
-    // } else {
-    // return HeatmapBody();
-    // }
   }
 }

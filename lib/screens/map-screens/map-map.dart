@@ -6,7 +6,6 @@ import 'package:flutter/cupertino.dart';
 import 'dart:ui' as ui;
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform;
 import 'package:flutter/services.dart';
 import 'package:flutter/rendering.dart';
 import 'package:go_router/go_router.dart';
@@ -66,14 +65,14 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
     controller.fetchLocationAndCategories();
     super.initState();
     _loadCustomMarker();
-    // Listen for when locations are loaded and auto-select location with ID 38
+    // // Listen for when locations are loaded and auto-select location with ID 38
     ever(controller.mapLocations, (locations) {
       if (locations.isNotEmpty && controller.selectedLocation == null) {
-        // Delay to ensure map is ready
-        Future.delayed(const Duration(milliseconds: 100), () {
-          if (_isMapReady) {}
-        });
-        // Pre-generate category icons for new locations
+        // //     // Delay to ensure map is ready
+        //     Future.delayed(const Duration(milliseconds: 100), () {
+        //       if (_isMapReady) {}
+        //     });
+        //     // Pre-generate category icons for new locations
         _preGenerateCategoryIcons();
       }
     });
@@ -254,7 +253,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
 
   // Get place name icon (synchronous, returns cached or default)
   BitmapDescriptor _getPlaceNameIcon(ExploreLocation location) {
-    final placeName = location.name;
+    final placeName = location.name ?? '';
     final categoryIcon = location.category?.icon;
     final cacheKey =
         categoryIcon != null ? '${placeName}_${categoryIcon}' : placeName;
@@ -267,6 +266,8 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
             // Trigger rebuild to show new icon
           });
         }
+      }).catchError((e) {
+        print('Error loading place name icon: $e');
       });
     }
 
@@ -357,6 +358,137 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
     }
   }
 
+  Future<BitmapDescriptor> _buildPlaceNameIcon(ExploreLocation location) async {
+    try {
+      final placeName = location.name ?? '';
+      final categoryIcon = location.category?.icon;
+
+      // If place name is empty, return default marker
+      if (placeName.isEmpty) {
+        return BitmapDescriptor.defaultMarker;
+      }
+
+      final cacheKey =
+          categoryIcon != null ? '${placeName}_${categoryIcon}' : placeName;
+      if (_placeNameIconCache.containsKey(cacheKey)) {
+        return _placeNameIconCache[cacheKey]!;
+      }
+
+      final ui.PictureRecorder recorder = ui.PictureRecorder();
+      final Canvas canvas = Canvas(recorder);
+
+      // Load category icon if available
+      ui.Image? categoryImage;
+      if (categoryIcon != null) {
+        try {
+          final String assetPath = 'assets/map-icons/$categoryIcon';
+          final ByteData iconData = await rootBundle.load(assetPath);
+          final Uint8List bytes = iconData.buffer.asUint8List();
+          final ui.Codec codec = await ui.instantiateImageCodec(bytes);
+          final ui.FrameInfo frameInfo = await codec.getNextFrame();
+          categoryImage = frameInfo.image;
+        } catch (e) {
+          print('Error loading category icon for place name: $e');
+        }
+      }
+
+      // 🔸 Match category icon size
+      const double iconSize = 80.0;
+      const double iconPadding = 10.0;
+      const double verticalPadding = 8.0;
+      const double horizontalPadding = 8.0;
+
+      // Text painter — increased font size for better visibility
+      final TextPainter textPainter = TextPainter(
+        text: TextSpan(
+          text: placeName,
+          style: const TextStyle(
+            color: Colors.white, // text visible without dark background
+            fontSize: 32,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      );
+      textPainter.layout();
+
+      final double textWidth = textPainter.width;
+      final double textHeight = textPainter.height;
+
+      final double totalIconWidth =
+          categoryImage != null ? iconSize + iconPadding : 0;
+      final double contentWidth = totalIconWidth + textWidth;
+      final double iconWidth = contentWidth + (horizontalPadding * 2);
+      final double iconHeight =
+          max(iconSize, textHeight) + (verticalPadding * 2);
+
+      // Validate dimensions before creating image
+      final int imageWidth = iconWidth.toInt();
+      final int imageHeight = iconHeight.toInt();
+
+      if (imageWidth <= 0 ||
+          imageHeight <= 0 ||
+          imageWidth > 4096 ||
+          imageHeight > 4096) {
+        print('Invalid image dimensions: ${imageWidth}x${imageHeight}');
+        categoryImage?.dispose();
+        return BitmapDescriptor.defaultMarker;
+      }
+
+      // Draw category icon if available
+      if (categoryImage != null) {
+        final double iconX = horizontalPadding;
+        final double iconY = (iconHeight - iconSize) / 2;
+        canvas.drawImageRect(
+          categoryImage,
+          Rect.fromLTWH(
+            0,
+            0,
+            categoryImage.width.toDouble(),
+            categoryImage.height.toDouble(),
+          ),
+          Rect.fromLTWH(iconX, iconY, iconSize, iconSize),
+          Paint(),
+        );
+      }
+
+      // Draw text (beside icon)
+      final double textX = categoryImage != null
+          ? horizontalPadding + iconSize + iconPadding
+          : horizontalPadding;
+      final double textY = (iconHeight - textHeight) / 2;
+      textPainter.paint(canvas, Offset(textX, textY));
+
+      // Convert to Bitmap
+      final ui.Image img = await recorder.endRecording().toImage(
+            imageWidth,
+            imageHeight,
+          );
+      final ByteData? data =
+          await img.toByteData(format: ui.ImageByteFormat.png);
+
+      if (data == null) {
+        print('Failed to convert image to byte data');
+        img.dispose();
+        categoryImage?.dispose();
+        return BitmapDescriptor.defaultMarker;
+      }
+
+      final BitmapDescriptor bitmap =
+          BitmapDescriptor.fromBytes(data.buffer.asUint8List());
+
+      img.dispose();
+      categoryImage?.dispose();
+
+      _placeNameIconCache[cacheKey] = bitmap;
+      return bitmap;
+    } catch (e, stackTrace) {
+      print('Error building place name icon: $e');
+      print('Stack trace: $stackTrace');
+      return BitmapDescriptor.defaultMarker;
+    }
+  }
+
   Future<BitmapDescriptor> _createCategoryIconForLocation(
       ExploreLocation location) async {
     if (location.category?.name == null || location.category?.icon == null) {
@@ -373,102 +505,6 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
     final uiIcon = await _createCategoryIcon(icon: icon);
     _categoryIconCache[categoryName] = uiIcon;
     return uiIcon;
-  }
-
-  Future<BitmapDescriptor> _buildPlaceNameIcon(ExploreLocation location) async {
-    final placeName = location.name;
-    final categoryIcon = location.category?.icon;
-
-    final cacheKey =
-        categoryIcon != null ? '${placeName}_${categoryIcon}' : placeName;
-    if (_placeNameIconCache.containsKey(cacheKey)) {
-      return _placeNameIconCache[cacheKey]!;
-    }
-
-    final ui.PictureRecorder recorder = ui.PictureRecorder();
-    final Canvas canvas = Canvas(recorder);
-
-    // Load category icon if available
-    ui.Image? categoryImage;
-    if (categoryIcon != null) {
-      try {
-        final String assetPath = 'assets/map-icons/$categoryIcon';
-        final ByteData iconData = await rootBundle.load(assetPath);
-        final Uint8List bytes = iconData.buffer.asUint8List();
-        final ui.Codec codec = await ui.instantiateImageCodec(bytes);
-        final ui.FrameInfo frameInfo = await codec.getNextFrame();
-        categoryImage = frameInfo.image;
-      } catch (e) {
-        print('Error loading category icon for place name: $e');
-      }
-    }
-
-    // 🔸 Match category icon size
-    const double iconSize = 80.0;
-    const double iconPadding = 10.0;
-    const double verticalPadding = 8.0;
-    const double horizontalPadding = 8.0;
-
-    // Text painter — increased font size for better visibility
-    final TextPainter textPainter = TextPainter(
-      text: TextSpan(
-        text: placeName,
-        style: const TextStyle(
-          color: Colors.white, // text visible without dark background
-          fontSize: 32,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    );
-    textPainter.layout();
-
-    final double textWidth = textPainter.width;
-    final double textHeight = textPainter.height;
-
-    final double totalIconWidth =
-        categoryImage != null ? iconSize + iconPadding : 0;
-    final double contentWidth = totalIconWidth + textWidth;
-    final double iconWidth = contentWidth + (horizontalPadding * 2);
-    final double iconHeight = max(iconSize, textHeight) + (verticalPadding * 2);
-
-    // Draw category icon if available
-    if (categoryImage != null) {
-      final double iconX = horizontalPadding;
-      final double iconY = (iconHeight - iconSize) / 2;
-      canvas.drawImageRect(
-        categoryImage,
-        Rect.fromLTWH(
-          0,
-          0,
-          categoryImage.width.toDouble(),
-          categoryImage.height.toDouble(),
-        ),
-        Rect.fromLTWH(iconX, iconY, iconSize, iconSize),
-        Paint(),
-      );
-    }
-
-    // Draw text (beside icon)
-    final double textX = categoryImage != null
-        ? horizontalPadding + iconSize + iconPadding
-        : horizontalPadding;
-    final double textY = (iconHeight - textHeight) / 2;
-    textPainter.paint(canvas, Offset(textX, textY));
-
-    // Convert to Bitmap
-    final ui.Image img = await recorder.endRecording().toImage(
-          iconWidth.toInt(),
-          iconHeight.toInt(),
-        );
-    final ByteData? data = await img.toByteData(format: ui.ImageByteFormat.png);
-    final BitmapDescriptor bitmap =
-        BitmapDescriptor.fromBytes(data!.buffer.asUint8List());
-
-    categoryImage?.dispose();
-
-    _placeNameIconCache[cacheKey] = bitmap;
-    return bitmap;
   }
 
   void _dismissLocationCard() {
@@ -513,199 +549,9 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                   // Selected Filters Tags
                   FilterTags(controller: controller),
                   // Map/List switch - always visible
-                  Obx(() => controller.showMap.value
-                      ? Container(
-                          height: 56,
-                          padding: const EdgeInsets.symmetric(horizontal: 0),
-                          margin: EdgeInsets.symmetric(
-                              vertical: isTablet ? 20 : 0, horizontal: 0),
-                          decoration: BoxDecoration(
-                            color: ColorConsts.kBackgroundColor,
-                            borderRadius: BorderRadius.circular(16),
-                            boxShadow: [
-                              BoxShadow(
-                                color: ColorConsts.kBackgroundColor
-                                    .withValues(alpha: 0.8),
-                                blurRadius: 20,
-                                offset: const Offset(0, 4),
-                              ),
-                            ],
-                          ),
-                          child: Row(
-                            children: [
-                              // Map/List Toggle
-                              GestureDetector(
-                                onTap: () {
-                                  setState(() {
-                                    controller.selectedSegment =
-                                        controller.selectedSegment == 0 ? 1 : 0;
-                                    // Dismiss card when switching
-                                    // controller.selectedLocation = null;
-                                  });
-                                },
-                                child: Container(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: isTablet ? 20 : 10,
-                                      vertical: isTablet ? 10 : 7),
-                                  decoration: BoxDecoration(
-                                    color: ColorConsts.kBackgroundColor,
-                                    borderRadius: BorderRadius.circular(10),
-                                    border: Border.all(
-                                      color: ColorConsts.kTextColor
-                                          .withValues(alpha: 0.15),
-                                      width: 1.2,
-                                    ),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: ColorConsts.kBackgroundColor
-                                            .withValues(alpha: 0.12),
-                                        blurRadius: 8,
-                                        offset: const Offset(0, 2),
-                                      ),
-                                    ],
-                                  ),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Icon(
-                                        controller.selectedSegment == 0
-                                            ? Icons.location_on_outlined
-                                            : CupertinoIcons.map,
-                                        size: isTablet ? 30 : 22,
-                                        color: ColorConsts.kTextColor,
-                                      ),
-                                      const SizedBox(width: 8),
-                                      Text(
-                                        controller.selectedSegment == 0
-                                            ? "Locations"
-                                            : "Map",
-                                        style: TextStyle(
-                                          color: ColorConsts.kTextColor,
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: isTablet ? 22 : 15,
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                ),
-                              ),
+                  header(isTablet),
 
-                              const Spacer(),
-
-                              // Filter Icon
-                              GestureDetector(
-                                onTap: () {
-                                  setState(() {
-                                    _isFilterModalOpen = !_isFilterModalOpen;
-                                  });
-                                },
-                                child: Container(
-                                  padding: EdgeInsets.all(isTablet ? 12 : 8),
-                                  decoration: BoxDecoration(
-                                    color:
-                                        (controller.selectedCategoryId.value
-                                                    .isNotEmpty ||
-                                                controller.selectedMood.value
-                                                    .isNotEmpty ||
-                                                controller.selectedDemographic
-                                                    .value.isNotEmpty ||
-                                                controller.selectedType.value
-                                                    .isNotEmpty ||
-                                                controller.selectedBudget.value
-                                                    .isNotEmpty ||
-                                                controller.selectedTime.value
-                                                    .isNotEmpty ||
-                                                controller.selectedTimeOfTheDay
-                                                    .value.isNotEmpty)
-                                            ? ColorConsts.blueColor
-                                            : ColorConsts.kInputFieldColor,
-                                    borderRadius: BorderRadius.circular(10),
-                                    border: Border.all(
-                                      color: (controller.selectedCategoryId
-                                                  .value.isNotEmpty ||
-                                              controller.selectedMood.value
-                                                  .isNotEmpty ||
-                                              controller.selectedDemographic
-                                                  .value.isNotEmpty ||
-                                              controller.selectedType.value
-                                                  .isNotEmpty ||
-                                              controller.selectedBudget.value
-                                                  .isNotEmpty ||
-                                              controller.selectedTime.value
-                                                  .isNotEmpty ||
-                                              controller.selectedTimeOfTheDay
-                                                  .value.isNotEmpty)
-                                          ? ColorConsts.blueColor
-                                          : ColorConsts.kTextColor
-                                              .withValues(alpha: 0.15),
-                                      width: 1.2,
-                                    ),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: (controller.selectedCategoryId
-                                                    .value.isNotEmpty ||
-                                                controller.selectedMood.value
-                                                    .isNotEmpty ||
-                                                controller.selectedDemographic
-                                                    .value.isNotEmpty ||
-                                                controller.selectedType.value
-                                                    .isNotEmpty ||
-                                                controller.selectedBudget.value
-                                                    .isNotEmpty ||
-                                                controller.selectedTime.value
-                                                    .isNotEmpty ||
-                                                controller.selectedTimeOfTheDay
-                                                    .value.isNotEmpty)
-                                            ? ColorConsts.blueColor
-                                                .withValues(alpha: 0.3)
-                                            : ColorConsts.kBackgroundColor
-                                                .withValues(alpha: 0.12),
-                                        blurRadius: 8,
-                                        offset: const Offset(0, 2),
-                                      ),
-                                    ],
-                                  ),
-                                  child: Icon(
-                                    Icons.tune,
-                                    size: isTablet ? 24 : 20,
-                                    color:
-                                        (controller.selectedCategoryId.value
-                                                    .isNotEmpty ||
-                                                controller.selectedMood.value
-                                                    .isNotEmpty ||
-                                                controller.selectedDemographic
-                                                    .value.isNotEmpty ||
-                                                controller.selectedType.value
-                                                    .isNotEmpty ||
-                                                controller.selectedBudget.value
-                                                    .isNotEmpty ||
-                                                controller.selectedTime.value
-                                                    .isNotEmpty ||
-                                                controller.selectedTimeOfTheDay
-                                                    .value.isNotEmpty)
-                                            ? Colors.white
-                                            : ColorConsts.kTextColor,
-                                  ),
-                                ),
-                              ),
-
-                              const SizedBox(width: 12),
-
-                              // Location Count
-                              // Obx(
-                              //   () => Text(
-                              //     '${controller.mapLocations.length} locations',
-                              //     style: TextStyle(
-                              //         color: ColorConsts.kBodyTextColor,
-                              //         fontSize: isTablet ? 22 : 15,
-                              //         fontWeight: FontWeight.bold),
-                              //   ),
-                              // )
-                            ],
-                          ),
-                        )
-                      : SizedBox()),
-                  // Content area with IndexedStack
+                  // // Content area with IndexedStack
                   Obx(() => controller.showMap.value
                       ? Expanded(
                           child: IndexedStack(
@@ -730,7 +576,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                         mapType: MapType.normal,
                                         initialCameraPosition:
                                             _initialCameraPosition,
-                                        // Qatar-only bounds
+                                        //       // Qatar-only bounds
 
                                         minMaxZoomPreference:
                                             const MinMaxZoomPreference(7, 20),
@@ -792,8 +638,8 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                             _isMapReady = true;
                                           }
                                         },
-                                        myLocationEnabled: true,
-                                        myLocationButtonEnabled: true,
+                                        //       myLocationEnabled: true,
+                                        //       myLocationButtonEnabled: true,
                                         zoomControlsEnabled: false,
                                         buildingsEnabled: false,
                                         mapToolbarEnabled: false,
@@ -939,6 +785,171 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
         ],
       ),
     );
+  }
+
+  Widget header(bool isTablet) {
+    return Obx(() => controller.showMap.value
+        ? Container(
+            height: 56,
+            padding: const EdgeInsets.symmetric(horizontal: 0),
+            margin: EdgeInsets.symmetric(
+                vertical: isTablet ? 20 : 0, horizontal: 0),
+            decoration: BoxDecoration(
+              color: ColorConsts.kBackgroundColor,
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: [
+                BoxShadow(
+                  color: ColorConsts.kBackgroundColor.withValues(alpha: 0.8),
+                  blurRadius: 20,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Row(
+              children: [
+                // Map/List Toggle
+                GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      controller.selectedSegment =
+                          controller.selectedSegment == 0 ? 1 : 0;
+                      // Dismiss card when switching
+                      // controller.selectedLocation = null;
+                    });
+                  },
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                        horizontal: isTablet ? 20 : 10,
+                        vertical: isTablet ? 10 : 7),
+                    decoration: BoxDecoration(
+                      color: ColorConsts.kBackgroundColor,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: ColorConsts.kTextColor.withValues(alpha: 0.15),
+                        width: 1.2,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: ColorConsts.kBackgroundColor
+                              .withValues(alpha: 0.12),
+                          blurRadius: 8,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          controller.selectedSegment == 0
+                              ? Icons.location_on_outlined
+                              : CupertinoIcons.map,
+                          size: isTablet ? 30 : 22,
+                          color: ColorConsts.kTextColor,
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          controller.selectedSegment == 0 ? "Locations" : "Map",
+                          style: TextStyle(
+                            color: ColorConsts.kTextColor,
+                            fontWeight: FontWeight.w600,
+                            fontSize: isTablet ? 22 : 15,
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                ),
+
+                const Spacer(),
+
+                // Filter Icon
+                GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      _isFilterModalOpen = !_isFilterModalOpen;
+                    });
+                  },
+                  child: Container(
+                    padding: EdgeInsets.all(isTablet ? 12 : 8),
+                    decoration: BoxDecoration(
+                      color: (controller.selectedCategoryId.value.isNotEmpty ||
+                              controller.selectedMood.value.isNotEmpty ||
+                              controller.selectedDemographic.value.isNotEmpty ||
+                              controller.selectedType.value.isNotEmpty ||
+                              controller.selectedBudget.value.isNotEmpty ||
+                              controller.selectedTime.value.isNotEmpty ||
+                              controller.selectedTimeOfTheDay.value.isNotEmpty)
+                          ? ColorConsts.blueColor
+                          : ColorConsts.kInputFieldColor,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: (controller
+                                    .selectedCategoryId.value.isNotEmpty ||
+                                controller.selectedMood.value.isNotEmpty ||
+                                controller
+                                    .selectedDemographic.value.isNotEmpty ||
+                                controller.selectedType.value.isNotEmpty ||
+                                controller.selectedBudget.value.isNotEmpty ||
+                                controller.selectedTime.value.isNotEmpty ||
+                                controller
+                                    .selectedTimeOfTheDay.value.isNotEmpty)
+                            ? ColorConsts.blueColor
+                            : ColorConsts.kTextColor.withValues(alpha: 0.15),
+                        width: 1.2,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: (controller
+                                      .selectedCategoryId.value.isNotEmpty ||
+                                  controller.selectedMood.value.isNotEmpty ||
+                                  controller
+                                      .selectedDemographic.value.isNotEmpty ||
+                                  controller.selectedType.value.isNotEmpty ||
+                                  controller.selectedBudget.value.isNotEmpty ||
+                                  controller.selectedTime.value.isNotEmpty ||
+                                  controller
+                                      .selectedTimeOfTheDay.value.isNotEmpty)
+                              ? ColorConsts.blueColor.withValues(alpha: 0.3)
+                              : ColorConsts.kBackgroundColor
+                                  .withValues(alpha: 0.12),
+                          blurRadius: 8,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: Icon(
+                      Icons.tune,
+                      size: isTablet ? 24 : 20,
+                      color: (controller.selectedCategoryId.value.isNotEmpty ||
+                              controller.selectedMood.value.isNotEmpty ||
+                              controller.selectedDemographic.value.isNotEmpty ||
+                              controller.selectedType.value.isNotEmpty ||
+                              controller.selectedBudget.value.isNotEmpty ||
+                              controller.selectedTime.value.isNotEmpty ||
+                              controller.selectedTimeOfTheDay.value.isNotEmpty)
+                          ? Colors.white
+                          : ColorConsts.kTextColor,
+                    ),
+                  ),
+                ),
+
+                const SizedBox(width: 12),
+
+                // Location Count
+                Obx(
+                  () => Text(
+                    '${controller.mapLocations.length} locations',
+                    style: TextStyle(
+                        color: ColorConsts.kBodyTextColor,
+                        fontSize: isTablet ? 22 : 15,
+                        fontWeight: FontWeight.bold),
+                  ),
+                )
+              ],
+            ),
+          )
+        : SizedBox());
   }
 
   Widget autoCompleteTextField() {
