@@ -44,10 +44,15 @@ class _RecomendedLoggedInScreenState extends State<ItineraryListScreen> {
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                child: Obx(() => itineraryController.itineraries.isEmpty
-                    ? SizedBox()
-                    : Column(
+                child: Obx(() => itineraryController.itineraries.isNotEmpty
+                    ? Column(
                         children: _buildItineraryList(),
+                      )
+                    : Center(
+                        child: Text(
+                          "No itineraries found",
+                          style: AppStyles.body(color: Colors.white),
+                        ),
                       )),
               ),
             ),
