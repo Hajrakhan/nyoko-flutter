@@ -4,13 +4,13 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/reused-widgets/button.dart';
-import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
-import 'package:nyoko/Utils/text_consts/app_strings.dart';
-import 'package:nyoko/auth/widgets/reused_widgets.dart';
-import 'package:nyoko/not-used-screen/becomeaph/become-photo-controller.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/reused-widgets/button.dart';
+import 'package:qpc/Utils/reused-widgets/infowidget.dart';
+import 'package:qpc/Utils/text_consts/app_strings.dart';
+import 'package:qpc/auth/widgets/reused_widgets.dart';
+import 'package:qpc/not-used-screen/becomeaph/become-photo-controller.dart';
 
 class AddIdCard {
   String uploadIdCardString = 'Add your ID card';

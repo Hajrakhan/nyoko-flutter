@@ -4,12 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/screens/notifications/controller/chat_controller.dart';
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:qpc/Utils/consts/routes.dart';
+import 'package:qpc/screens/notifications/controller/chat_controller.dart';
+import 'package:qpc/splash/auth_controller.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/icons.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/icons.dart';
 
 class BottombarController extends GetxController {
   RxInt selectedIndex = 0.obs;

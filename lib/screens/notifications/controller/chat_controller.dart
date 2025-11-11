@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
-import 'package:nyoko/backend/chat.dart';
-import 'package:nyoko/models/chat_model.dart';
-import 'package:nyoko/models/unread_messages_model.dart';
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:qpc/backend/chat.dart';
+import 'package:qpc/models/chat_model.dart';
+import 'package:qpc/models/unread_messages_model.dart';
+import 'package:qpc/splash/auth_controller.dart';
 
 class ChatControllerGetx extends GetxController {
   Rx<UnreadNotifications> unreadNotifications = UnreadNotifications().obs;

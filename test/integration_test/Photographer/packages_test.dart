@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nyoko/backend/auth.dart';
-import 'package:nyoko/backend/bookings.dart';
-import 'package:nyoko/backend/portfolio.dart';
-import 'package:nyoko/models/packages.dart';
-import 'package:nyoko/models/portfolio-images.dart';
+import 'package:qpc/backend/auth.dart';
+import 'package:qpc/backend/bookings.dart';
+import 'package:qpc/backend/portfolio.dart';
+import 'package:qpc/models/packages.dart';
+import 'package:qpc/models/portfolio-images.dart';
 
 Future<Map<String, dynamic>> loadTestData() async {
   final file = File('test/integration_test/test_data.json');
@@ -79,122 +79,129 @@ void main() {
         }
       });
 
-      
-     test("Invalid name should give error", () async {
-  final CreateBookingItem data = CreateBookingItem(
-    name: "", // Invalid empty name
-    description: "",
-    price: "",
-    catagoryId: 1,
-    time: 1,
-    locations: [78],
-    photos: "",
-    coverImage: "assets/onboard1.png",
-    portfolioImages: [],
-  );
+      test("Invalid name should give error", () async {
+        final CreateBookingItem data = CreateBookingItem(
+          name: "", // Invalid empty name
+          description: "",
+          price: "",
+          catagoryId: 1,
+          time: 1,
+          locations: [78],
+          photos: "",
+          coverImage: "assets/onboard1.png",
+          portfolioImages: [],
+        );
 
-  // Expect an exception to be thrown
-  try {
-    await Bookings().createnewBookingItem(data, null);
-    fail("Booking creation should have thrown an exception due to missing name");
-  } catch (e) {
-    print("Caught Exception: $e"); // Log the exception for debugging
+        // Expect an exception to be thrown
+        try {
+          await Bookings().createnewBookingItem(data, null);
+          fail(
+              "Booking creation should have thrown an exception due to missing name");
+        } catch (e) {
+          print("Caught Exception: $e"); // Log the exception for debugging
 
-    // Validate that the correct exception is thrown
-    expect(
-      e.toString(),
-      contains("name is required"),
-      reason: "The exception message should indicate missing name",
-    );
-  }
-});
+          // Validate that the correct exception is thrown
+          expect(
+            e.toString(),
+            contains("name is required"),
+            reason: "The exception message should indicate missing name",
+          );
+        }
+      });
 
       test("Invalid description should give error", () async {
-  final CreateBookingItem data = CreateBookingItem(
-    name: "My First Package",
-    description: "", // Invalid empty description
-    price: "0",
-    catagoryId: 1,
-    time: 1,
-    locations: [78],
-    photos: "",
-    coverImage: "assets/onboard1.png",
-    portfolioImages: [],
-  );
+        final CreateBookingItem data = CreateBookingItem(
+          name: "My First Package",
+          description: "", // Invalid empty description
+          price: "0",
+          catagoryId: 1,
+          time: 1,
+          locations: [78],
+          photos: "",
+          coverImage: "assets/onboard1.png",
+          portfolioImages: [],
+        );
 
-  // Expect an exception to be thrown
-  try {
-    await Bookings().createnewBookingItem(data, null);
-    fail("Booking creation should have thrown an exception due to missing description");
-  } catch (e) {
-    print("Caught Exception: $e"); // Log the exception for debugging
+        // Expect an exception to be thrown
+        try {
+          await Bookings().createnewBookingItem(data, null);
+          fail(
+              "Booking creation should have thrown an exception due to missing description");
+        } catch (e) {
+          print("Caught Exception: $e"); // Log the exception for debugging
 
-    // Validate that the correct exception is thrown
-    expect(
-      e.toString(),
-      contains("description is required"), // Adjust based on actual API error message
-      reason: "The exception message should indicate missing description",
-    );
-  }
-});
+          // Validate that the correct exception is thrown
+          expect(
+            e.toString(),
+            contains(
+                "description is required"), // Adjust based on actual API error message
+            reason: "The exception message should indicate missing description",
+          );
+        }
+      });
 
       test("Invalid price should give error", () async {
-  final CreateBookingItem data = CreateBookingItem(
-    name: "My First Package",
-    description: "Hello World",
-    price: "", // Invalid empty price
-    catagoryId: 1,
-    time: 1,
-    locations: [78],
-    photos: "",
-    coverImage: "assets/onboard1.png",
-    portfolioImages: [],
-  );
+        final CreateBookingItem data = CreateBookingItem(
+          name: "My First Package",
+          description: "Hello World",
+          price: "", // Invalid empty price
+          catagoryId: 1,
+          time: 1,
+          locations: [78],
+          photos: "",
+          coverImage: "assets/onboard1.png",
+          portfolioImages: [],
+        );
 
-  // Expect an exception to be thrown
-  try {
-    await Bookings().createnewBookingItem(data, null);
-    fail("Booking creation should have thrown an exception due to missing price");
-  } catch (e) {
-    print("Caught Exception: $e"); // Log the exception for debugging
+        // Expect an exception to be thrown
+        try {
+          await Bookings().createnewBookingItem(data, null);
+          fail(
+              "Booking creation should have thrown an exception due to missing price");
+        } catch (e) {
+          print("Caught Exception: $e"); // Log the exception for debugging
 
-    // Validate that the correct exception is thrown
-    expect(
-      e.toString(),
-      contains("price is required"), // Adjust based on actual API error message
-      reason: "The exception message should indicate missing price",
-    );
-  }
-});
+          // Validate that the correct exception is thrown
+          expect(
+            e.toString(),
+            contains(
+                "price is required"), // Adjust based on actual API error message
+            reason: "The exception message should indicate missing price",
+          );
+        }
+      });
 
       test("Invalid location should give error", () async {
-  final CreateBookingItem data = CreateBookingItem(
-    name: "My First Package",
-    description: "Added description for price",
-    price: "100",
-    catagoryId: 1,
-    time: 1,
-    locations: [], // Invalid empty locations
-    photos: "",
-    coverImage: "assets/onboard1.png",
-    portfolioImages: [],
-  );
+        final CreateBookingItem data = CreateBookingItem(
+          name: "My First Package",
+          description: "Added description for price",
+          price: "100",
+          catagoryId: 1,
+          time: 1,
+          locations: [], // Invalid empty locations
+          photos: "",
+          coverImage: "assets/onboard1.png",
+          portfolioImages: [],
+        );
 
-  // Expect an exception to be thrown
-  try {
-    await Bookings().createnewBookingItem(data, null);
-    fail("Booking creation should have thrown an exception due to missing location IDs");
-  } catch (e) {
-    print("Caught Exception: $e"); // Log the exception for debugging
+        // Expect an exception to be thrown
+        try {
+          await Bookings().createnewBookingItem(data, null);
+          fail(
+              "Booking creation should have thrown an exception due to missing location IDs");
+        } catch (e) {
+          print("Caught Exception: $e"); // Log the exception for debugging
 
-    // Validate that the correct exception is thrown
-    expect(
-      e.toString(),
-      contains("Location IDs are required"), // Adjust based on actual API error message
-      reason: "The exception message should indicate missing location IDs",
-    );
-  }
-});
+          // Validate that the correct exception is thrown
+          expect(
+            e.toString(),
+            contains(
+                "Location IDs are required"), // Adjust based on actual API error message
+            reason:
+                "The exception message should indicate missing location IDs",
+          );
+        }
+      });
 
       test("Should Create a package for valid information", () async {
         final testData = await loadTestData();
@@ -291,7 +298,7 @@ void main() {
           print('Package ID is null');
         }
       }
-    
+
       final CreateBookingItem data = CreateBookingItem(
         name: "Test Package test case",
         description: "Test Package Description",
@@ -309,78 +316,80 @@ void main() {
     });
 
     test(
-  "Restrict package creation to a maximum of 10 booking items",
-  () async {
-    final testData = await loadTestData();
-    await Auth.logout(); // Ensure logout before starting
+      "Restrict package creation to a maximum of 10 booking items",
+      () async {
+        final testData = await loadTestData();
+        await Auth.logout(); // Ensure logout before starting
 
-    // Login with test user
-    final loginData = testData['signup'];
-    await Auth.login(loginData['email'], loginData['password'], false);
+        // Login with test user
+        final loginData = testData['signup'];
+        await Auth.login(loginData['email'], loginData['password'], false);
 
-    // Step 1: Clean existing packages
-    final packages = await Bookings().getMyPackages();
-    if (packages.isNotEmpty) {
-      await Future.wait(packages.map((package) async {
-        if (package.bookingItem?.id != null) {
-          await Bookings().deleteBookingItem(package.bookingItem!.id!);
+        // Step 1: Clean existing packages
+        final packages = await Bookings().getMyPackages();
+        if (packages.isNotEmpty) {
+          await Future.wait(packages.map((package) async {
+            if (package.bookingItem?.id != null) {
+              await Bookings().deleteBookingItem(package.bookingItem!.id!);
+            }
+          }));
+          print("Deleted existing packages.");
         }
-      }));
-      print("Deleted existing packages.");
-    }
 
-    // Step 2: Create up to 10 booking items
-    int maxItems = 10;
-    List<PortfolioImage> portfolio = await Portfolio.getPortfolio();
-    List portofilioId = portfolio.map((e) => e.id).toList();
+        // Step 2: Create up to 10 booking items
+        int maxItems = 10;
+        List<PortfolioImage> portfolio = await Portfolio.getPortfolio();
+        List portofilioId = portfolio.map((e) => e.id).toList();
 
-    for (int i = 1; i <= maxItems; i++) {
-      final CreateBookingItem data = CreateBookingItem(
-        name: "Test Package $i",
-        description: "Test Package $i Description",
-        price: "1000",
-        catagoryId: 1,
-        time: 1,
-        locations: [70],
-        photos: "Test Photos",
-        coverImage: "assets/onboard1.png",
-        portfolioImages: portofilioId,
-      );
+        for (int i = 1; i <= maxItems; i++) {
+          final CreateBookingItem data = CreateBookingItem(
+            name: "Test Package $i",
+            description: "Test Package $i Description",
+            price: "1000",
+            catagoryId: 1,
+            time: 1,
+            locations: [70],
+            photos: "Test Photos",
+            coverImage: "assets/onboard1.png",
+            portfolioImages: portofilioId,
+          );
 
-      final response = await Bookings().createnewBookingItem(data, null);
-      expect(response, 201, reason: "Package Creation Failed on iteration $i");
-    }
+          final response = await Bookings().createnewBookingItem(data, null);
+          expect(response, 201,
+              reason: "Package Creation Failed on iteration $i");
+        }
 
-    // Step 3: Attempt to create the 11th booking item, expecting an exception
-    try {
-      final CreateBookingItem extraData = CreateBookingItem(
-        name: "Test Package 11",
-        description: "Test Package 11 Description",
-        price: "1000",
-        catagoryId: 1,
-        time: 1,
-        locations: [70],
-        photos: "Test Photos",
-        coverImage: "assets/onboard1.png",
-        portfolioImages: portofilioId,
-      );
+        // Step 3: Attempt to create the 11th booking item, expecting an exception
+        try {
+          final CreateBookingItem extraData = CreateBookingItem(
+            name: "Test Package 11",
+            description: "Test Package 11 Description",
+            price: "1000",
+            catagoryId: 1,
+            time: 1,
+            locations: [70],
+            photos: "Test Photos",
+            coverImage: "assets/onboard1.png",
+            portfolioImages: portofilioId,
+          );
 
-      await Bookings().createnewBookingItem(extraData, null);
-      fail("Expected an error, but the 11th package creation succeeded."); // Force test failure if no exception is thrown
-    } catch (e) {
-      print("Caught Exception: $e"); // Debugging output
+          await Bookings().createnewBookingItem(extraData, null);
+          fail(
+              "Expected an error, but the 11th package creation succeeded."); // Force test failure if no exception is thrown
+        } catch (e) {
+          print("Caught Exception: $e"); // Debugging output
 
-      // Verify the correct exception message is thrown
-      expect(
-        e.toString(),
-        contains("You cannot add more than 10 items"),
-        reason: "Error message did not match expected validation for max items.",
-      );
-      print("Correctly rejected the 11th booking item: $e");
-    }
-  },
-  timeout: Timeout(Duration(minutes: 2)), // Set explicit timeout
-);
-
+          // Verify the correct exception message is thrown
+          expect(
+            e.toString(),
+            contains("You cannot add more than 10 items"),
+            reason:
+                "Error message did not match expected validation for max items.",
+          );
+          print("Correctly rejected the 11th booking item: $e");
+        }
+      },
+      timeout: Timeout(Duration(minutes: 2)), // Set explicit timeout
+    );
   });
 }

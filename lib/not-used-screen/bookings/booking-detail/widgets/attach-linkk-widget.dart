@@ -3,17 +3,17 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/web-styles.dart';
-import 'package:nyoko/Utils/functions/validators.dart';
-import 'package:nyoko/Utils/reused-widgets/button.dart';
-import 'package:nyoko/backend/bookings.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/controller/booking-detail-controller.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/widgets/booking-detail-widgets.dart';
-import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/screens/settings/profile/widgets/inpurfeild.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/web-styles.dart';
+import 'package:qpc/Utils/functions/validators.dart';
+import 'package:qpc/Utils/reused-widgets/button.dart';
+import 'package:qpc/backend/bookings.dart';
+import 'package:qpc/not-used-screen/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:qpc/not-used-screen/bookings/booking-detail/widgets/booking-detail-widgets.dart';
+import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qpc/screens/settings/profile/widgets/inpurfeild.dart';
 import 'package:http/http.dart' as http;
-import 'package:nyoko/screens/settings/widgets/settingTile.dart';
+import 'package:qpc/screens/settings/widgets/settingTile.dart';
 
 class AttachLinkStatefulWidget extends StatefulWidget {
   final BuildContext context;

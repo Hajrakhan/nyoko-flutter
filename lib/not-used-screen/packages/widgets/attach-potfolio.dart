@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
-import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/screens/notifications/widgets/nothing-found.dart';
-import 'package:nyoko/not-used-screen/packages/packages-controller.dart';
-import 'package:nyoko/not-used-screen/packages/widgets/packages-photo-element.dart';
-import 'package:nyoko/screens/settings/profile/controller/porfolio_controller.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/text_consts/errors/validation_errors.dart';
+import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qpc/screens/notifications/widgets/nothing-found.dart';
+import 'package:qpc/not-used-screen/packages/packages-controller.dart';
+import 'package:qpc/not-used-screen/packages/widgets/packages-photo-element.dart';
+import 'package:qpc/screens/settings/profile/controller/porfolio_controller.dart';
 
 attachPortfolio(
   context,

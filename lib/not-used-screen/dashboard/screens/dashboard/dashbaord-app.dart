@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:nyoko/Utils/reused-widgets/button.dart';
-import 'package:nyoko/Utils/text_consts/app_strings.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/widgets/loading_card.dart';
-import 'package:nyoko/Utils/functions/common_functions.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/not-used-screen/dashboard/dashboard-controller.dart';
-import 'package:nyoko/not-used-screen/dashboard/reused-widgets.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/widgets/not_found.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/widgets/request_card.dart';
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:qpc/Utils/reused-widgets/button.dart';
+import 'package:qpc/Utils/text_consts/app_strings.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/widgets/loading_card.dart';
+import 'package:qpc/Utils/functions/common_functions.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/not-used-screen/dashboard/dashboard-controller.dart';
+import 'package:qpc/not-used-screen/dashboard/reused-widgets.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/widgets/not_found.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/widgets/request_card.dart';
+import 'package:qpc/splash/auth_controller.dart';
 import 'package:shimmer/shimmer.dart';
 
 class DashboardScreenApp extends StatelessWidget {

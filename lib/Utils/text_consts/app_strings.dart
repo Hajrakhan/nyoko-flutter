@@ -11,7 +11,7 @@ class AppString {
       'To get started enter the 6-digit invite code sent to your email address.';
 
   //SIGN UP
-  static String signupHeading = "Sign up to NYOKO";
+  static String signupHeading = "Sign up to QPC";
   static String alreadyAMember = 'Already a member? ';
   static String termsAndConditions = "Terms and Conditions";
   static String privacyPolicy = 'Privacy Policy';

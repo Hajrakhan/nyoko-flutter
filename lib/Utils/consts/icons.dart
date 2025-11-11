@@ -15,7 +15,8 @@ class AppIcons {
 
   static String dashboardIcon = 'assets/icons/dashboard.svg';
 
-  static String appLogo = 'assets/icons/NYOKO.svg';
+  static String appLogo = 'assets/icons/qpc-full.jpg';
+  static String appLogoFull = 'assets/icons/qpc.jpg';
 
   static String packagesIcon = 'assets/icons/packages.svg';
   static String savedPhotosIcon = 'assets/icons/favourite.svg';

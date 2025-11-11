@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
-import 'package:nyoko/auth/widgets/reused_widgets.dart';
-import 'package:nyoko/backend/photovault.dart';
-import 'package:nyoko/backend/user.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:qpc/auth/widgets/reused_widgets.dart';
+import 'package:qpc/backend/photovault.dart';
+import 'package:qpc/backend/user.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
 class LikedPhotos extends StatefulWidget {

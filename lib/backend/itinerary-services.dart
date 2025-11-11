@@ -1,9 +1,9 @@
 import 'dart:convert';
 
-import 'package:nyoko/Utils/functions/api.dart';
+import 'package:qpc/Utils/functions/api.dart';
 import 'package:http/http.dart' as http;
-import 'package:nyoko/models/itineraries.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/models/bookings.dart';
+import 'package:qpc/models/itineraries.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/models/bookings.dart';
 
 class ItineraryServices {
   Future<List<Itinerary>> getItinieraries() async {

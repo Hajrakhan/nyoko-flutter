@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
-import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
-import 'package:nyoko/Utils/text_consts/app_strings.dart';
-import 'package:nyoko/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/not-used-screen/bookings/create-booking/widgets/timerangepick.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/common.dart';
-import 'package:nyoko/not-used-screen/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
-import 'package:nyoko/models/photogapherProfile.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/reused-widgets/default_user_icon.dart';
+import 'package:qpc/Utils/reused-widgets/infowidget.dart';
+import 'package:qpc/Utils/text_consts/app_strings.dart';
+import 'package:qpc/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
+import 'package:qpc/not-used-screen/bookings/create-booking/widgets/timerangepick.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:qpc/common.dart';
+import 'package:qpc/not-used-screen/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
+import 'package:qpc/models/photogapherProfile.dart';
 import 'package:shimmer/shimmer.dart';
 
 class CreateReusedWidget {

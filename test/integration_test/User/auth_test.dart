@@ -3,8 +3,9 @@ import 'dart:io';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nyoko/backend/auth.dart';
+import 'package:qpc/backend/auth.dart';
 import 'package:localstorage/localstorage.dart';
+
 Future<Map<String, dynamic>> loadTestData() async {
   final file = File('test/integration_test/test_data.json');
   final jsonString = await file.readAsString();
@@ -19,8 +20,8 @@ void main() {
   group('Login tests', () {
     test('login() with correct credentials should return a status code 200',
         () async {
-           final testData = await loadTestData();
-  final loginData = testData['olduser'];
+      final testData = await loadTestData();
+      final loginData = testData['olduser'];
       final response =
           await Auth.login(loginData['email'], loginData['password'], false);
       expect(response, 200, reason: 'Login Successful');
@@ -41,7 +42,7 @@ void main() {
     test('verifyToken() with valid token should return a status code 200',
         () async {
       final testData = await loadTestData();
-  final loginData = testData['olduser'];
+      final loginData = testData['olduser'];
       final response =
           await Auth.login(loginData['email'], loginData['password'], false);
       expect(response, 200, reason: 'Login Successful');
@@ -84,7 +85,7 @@ void main() {
         'refreshToken() with valid refresh token should return a status code 200',
         () async {
       final testData = await loadTestData();
-  final loginData = testData['olduser'];
+      final loginData = testData['olduser'];
       final response =
           await Auth.login(loginData['email'], loginData['password'], false);
       expect(response, 200, reason: 'Login Successful');
@@ -103,20 +104,21 @@ void main() {
     });
     //  Currently this test case is failing, need to look into this with saif
     test('refreshToken() with no refresh token should return 400', () async {
-  // Ensure no refresh token in storage
-  final LocalStorage storage = LocalStorage('nyoko');
-  await storage.deleteItem('refresh');
+      // Ensure no refresh token in storage
+      final LocalStorage storage = LocalStorage('nyoko');
+      await storage.deleteItem('refresh');
 
-  // Expect that calling refreshToken returns 400
-  final response = await Auth.refreshToken();
-  expect(response, equals(400), reason: 'Should return 400 when no refresh token is available');
-});
+      // Expect that calling refreshToken returns 400
+      final response = await Auth.refreshToken();
+      expect(response, equals(400),
+          reason: 'Should return 400 when no refresh token is available');
+    });
   });
   group('Me tests', () {
     setUp(() async {
       final testData = await loadTestData();
-  final loginData = testData['olduser'];
-          await Auth.login(loginData['email'], loginData['password'], false);
+      final loginData = testData['olduser'];
+      await Auth.login(loginData['email'], loginData['password'], false);
     });
     test('me() with valid authentication should return a status code 200',
         () async {

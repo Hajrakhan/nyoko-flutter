@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/web-styles.dart';
-import 'package:nyoko/Utils/reused-widgets/button.dart';
-import 'package:nyoko/Utils/navigation/web-app-bar.dart';
-import 'package:nyoko/Utils/reused-widgets/custom-dialogue.dart';
-import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
-import 'package:nyoko/Utils/text_consts/message_texts.dart';
-import 'package:nyoko/not-used-screen/becomeaph/become-photo-controller.dart';
-import 'package:nyoko/not-used-screen/becomeaph/widgets/become-photo-widgets.dart';
-import 'package:nyoko/not-used-screen/becomeaph/widgets/Update-profile.dart';
-import 'package:nyoko/not-used-screen/becomeaph/widgets/add-idcard.dart';
-import 'package:nyoko/not-used-screen/becomeaph/widgets/add-package.dart';
-import 'package:nyoko/not-used-screen/becomeaph/widgets/message.dart';
-import 'package:nyoko/not-used-screen/becomeaph/widgets/portfolio-uplaod.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/web-styles.dart';
+import 'package:qpc/Utils/reused-widgets/button.dart';
+import 'package:qpc/Utils/navigation/web-app-bar.dart';
+import 'package:qpc/Utils/reused-widgets/custom-dialogue.dart';
+import 'package:qpc/Utils/text_consts/errors/validation_errors.dart';
+import 'package:qpc/Utils/text_consts/message_texts.dart';
+import 'package:qpc/not-used-screen/becomeaph/become-photo-controller.dart';
+import 'package:qpc/not-used-screen/becomeaph/widgets/become-photo-widgets.dart';
+import 'package:qpc/not-used-screen/becomeaph/widgets/Update-profile.dart';
+import 'package:qpc/not-used-screen/becomeaph/widgets/add-idcard.dart';
+import 'package:qpc/not-used-screen/becomeaph/widgets/add-package.dart';
+import 'package:qpc/not-used-screen/becomeaph/widgets/message.dart';
+import 'package:qpc/not-used-screen/becomeaph/widgets/portfolio-uplaod.dart';
 
 class BecomePhotographerScreenWeb extends StatefulWidget {
   const BecomePhotographerScreenWeb({

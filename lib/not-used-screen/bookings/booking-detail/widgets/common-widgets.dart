@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/text_consts/app_strings.dart';
 
 class BookingDetailCommonWidgets {
   static card(

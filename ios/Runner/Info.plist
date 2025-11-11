@@ -12,7 +12,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>NYOKO</string>
+	<string>QPC</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -20,7 +20,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>NYOKO</string>
+	<string>QPC</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -47,15 +47,15 @@
 		<true/>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>NYOKO requires access to your photo library in order to share images in chat.</string>
+	<string>QPC requires access to your photo library in order to share images in chat.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>QPC needs your location to display nearby spots and personalize your travel journey.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>QPC needs your location to display nearby spots and personalize your travel journey.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>NYOKO requires acess to your photo library to save images of photoshoot in your photos</string>
+	<string>QPC requires acess to your photo library to save images of photoshoot in your photos</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>NYOKO requires access to your photo library in order to upload photoshoot and portfolio images.</string>
+	<string>QPC requires access to your photo library in order to upload photoshoot and portfolio images.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UIBackgroundModes</key>

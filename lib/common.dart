@@ -1,6 +1,6 @@
 import 'package:intl/intl.dart';
 import 'package:localstorage/localstorage.dart';
-import 'package:nyoko/Utils/functions/api.dart';
+import 'package:qpc/Utils/functions/api.dart';
 
 //refresh the token
 Future<int> refreshToken() async {

@@ -2,21 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:badges/badges.dart' as badges;
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
 
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/Utils/consts/web-styles.dart';
-import 'package:nyoko/auth/widgets/web-resued-widget.dart';
-import 'package:nyoko/backend/notifications.dart';
-import 'package:nyoko/common.dart';
-import 'package:nyoko/models/notification.dart';
-import 'package:nyoko/screens/notifications/controller/notification_controller.dart';
-import 'package:nyoko/screens/notifications/widgets/nothing-found.dart';
-import 'package:nyoko/screens/notifications/widgets/notification_loading.dart';
-import 'package:nyoko/screens/settings/setting-controller.dart';
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/routes.dart';
+import 'package:qpc/Utils/consts/web-styles.dart';
+import 'package:qpc/auth/widgets/web-resued-widget.dart';
+import 'package:qpc/backend/notifications.dart';
+import 'package:qpc/common.dart';
+import 'package:qpc/models/notification.dart';
+import 'package:qpc/screens/notifications/controller/notification_controller.dart';
+import 'package:qpc/screens/notifications/widgets/nothing-found.dart';
+import 'package:qpc/screens/notifications/widgets/notification_loading.dart';
+import 'package:qpc/screens/settings/setting-controller.dart';
+import 'package:qpc/splash/auth_controller.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class NotificationTab extends StatelessWidget {

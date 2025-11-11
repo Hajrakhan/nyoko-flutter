@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:nyoko/backend/search.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/models/bookings.dart';
-import 'package:nyoko/not-used-screen/homescreen/models/map-location-category.dart';
-import 'package:nyoko/not-used-screen/homescreen/models/mapLocation.dart';
+import 'package:qpc/backend/search.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/models/bookings.dart';
+import 'package:qpc/not-used-screen/homescreen/models/map-location-category.dart';
+import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
 
 class MapController extends GetxController {
   RxBool showMap = true.obs;

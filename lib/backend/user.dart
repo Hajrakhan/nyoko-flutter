@@ -1,12 +1,12 @@
 import 'dart:convert';
-import 'package:nyoko/Utils/functions/api.dart';
-import 'package:nyoko/models/availibility.dart';
-import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/models/portfolio-images.dart';
-import 'package:nyoko/models/user.dart';
-import 'package:nyoko/screens/settings/account_settings/blocked_model.dart';
-import 'package:nyoko/models/bookmark.dart';
-import 'package:nyoko/models/template.dart';
+import 'package:qpc/Utils/functions/api.dart';
+import 'package:qpc/models/availibility.dart';
+import 'package:qpc/models/photogapherProfile.dart';
+import 'package:qpc/models/portfolio-images.dart';
+import 'package:qpc/models/user.dart';
+import 'package:qpc/screens/settings/account_settings/blocked_model.dart';
+import 'package:qpc/models/bookmark.dart';
+import 'package:qpc/models/template.dart';
 
 class UserData {
   //get user data by id

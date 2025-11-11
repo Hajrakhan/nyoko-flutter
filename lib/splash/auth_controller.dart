@@ -3,15 +3,15 @@ import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:localstorage/localstorage.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/Utils/functions/api.dart';
-import 'package:nyoko/Utils/navigation/bottombarnew.dart';
-import 'package:nyoko/auth/controller/login_controller.dart';
-import 'package:nyoko/backend/notifications.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/screens/notifications/controller/chat_controller.dart';
-import 'package:nyoko/screens/notifications/controller/notification_controller.dart';
-import 'package:nyoko/screens/settings/profile/controller/profile-controller.dart';
+import 'package:qpc/Utils/consts/routes.dart';
+import 'package:qpc/Utils/functions/api.dart';
+import 'package:qpc/Utils/navigation/bottombarnew.dart';
+import 'package:qpc/auth/controller/login_controller.dart';
+import 'package:qpc/backend/notifications.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:qpc/screens/notifications/controller/chat_controller.dart';
+import 'package:qpc/screens/notifications/controller/notification_controller.dart';
+import 'package:qpc/screens/settings/profile/controller/profile-controller.dart';
 
 import '../backend/auth.dart';
 

@@ -1,12 +1,12 @@
 import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nyoko/auth/models/signup.dart';
+import 'package:qpc/auth/models/signup.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nyoko/backend/auth.dart';
+import 'package:qpc/backend/auth.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:http/http.dart' as http;
-import 'package:nyoko/backend/auth.dart';
+import 'package:qpc/backend/auth.dart';
 import 'package:faker/faker.dart';
 import 'dart:io';
 
@@ -16,6 +16,7 @@ Future<Map<String, dynamic>> loadTestData() async {
   final Map<String, dynamic> jsonData = jsonDecode(jsonString);
   return jsonData;
 }
+
 Future<void> updateJsonFileWithId(int id) async {
   try {
     // Step 1: Define the file path directly
@@ -33,7 +34,7 @@ Future<void> updateJsonFileWithId(int id) async {
     final Map<String, dynamic> jsonData = jsonDecode(jsonString);
 
     // Step 3: Ensure the passed `id` is not null
-    if (id!= null) {
+    if (id != null) {
       // Step 4: Add `id` to the signup object in JSON
       jsonData['signup']['id'] = id;
     } else {
@@ -49,6 +50,7 @@ Future<void> updateJsonFileWithId(int id) async {
     print("Error: $e");
   }
 }
+
 class Authentication {
   static const String baseUrl = 'https://stage.nyoko.com/api/v1';
 
@@ -95,7 +97,6 @@ void main() async {
   final signupData = testData['signup'];
 
   test('signUp() should sign up a user and verify OTP', () async {
-    
     // Define the signup model
     final signupModel = SignupModel(
       fullName: signupData['fullName'],
@@ -113,7 +114,7 @@ void main() async {
       String? otp = await Authentication.loginAndRetrieveOtp(username);
       if (otp != null) {
         final verifyResponse = await Auth.verifyEmail(signupModel.email, otp);
-        print (verifyResponse);
+        print(verifyResponse);
         expect(verifyResponse, 'success');
         final LocalStorage storage = LocalStorage('nyoko');
         await Auth.login(signupModel.email, signupModel.password, 'password');
@@ -142,9 +143,9 @@ void main() async {
     // Sign up the user using the Auth.signUp method
     final signUpResponse = await Auth.signUp(signupModel);
     // Check sign up response
-    expect(signUpResponse.statusCode, 400); // Ad 
+    expect(signUpResponse.statusCode, 400); // Ad
   });
-   test('signUp() should give error if email format is invalid', () async {
+  test('signUp() should give error if email format is invalid', () async {
     // Define the signup model
     final signupModel = SignupModel(
       fullName: faker.person.name(),
@@ -155,7 +156,7 @@ void main() async {
     // Sign up the user using the Auth.signUp method
     final signUpResponse = await Auth.signUp(signupModel);
     // Check sign up response
-    expect(signUpResponse.statusCode, 400); // Ad 
+    expect(signUpResponse.statusCode, 400); // Ad
   });
   test('signUp() should give error if email already exists', () async {
     // Define the signup model
@@ -168,7 +169,7 @@ void main() async {
     // Sign up the user using the Auth.signUp method
     final signUpResponse = await Auth.signUp(signupModel);
     // Check sign up response
-    expect(signUpResponse.statusCode, 400); 
+    expect(signUpResponse.statusCode, 400);
   });
   test('signUp() should give error if username already exists', () async {
     // Define the signup model
@@ -181,9 +182,10 @@ void main() async {
     // Sign up the user using the Auth.signUp method
     final signUpResponse = await Auth.signUp(signupModel);
     // Check sign up response
-    expect(signUpResponse.statusCode, 400); 
+    expect(signUpResponse.statusCode, 400);
   });
-  test('signUp() should give error if username is less than 8 digits', () async {
+  test('signUp() should give error if username is less than 8 digits',
+      () async {
     // Define the signup model
     final signupModel = SignupModel(
       fullName: faker.person.name(),
@@ -194,7 +196,7 @@ void main() async {
     // Sign up the user using the Auth.signUp method
     final signUpResponse = await Auth.signUp(signupModel);
     // Check sign up response
-    expect(signUpResponse.statusCode, 400); 
+    expect(signUpResponse.statusCode, 400);
   });
   test('signUp() should give error if password is in invalid format', () async {
     // Define the signup model
@@ -207,9 +209,9 @@ void main() async {
     // Sign up the user using the Auth.signUp method
     final signUpResponse = await Auth.signUp(signupModel);
     // Check sign up response
-    expect(signUpResponse.statusCode, 400); 
+    expect(signUpResponse.statusCode, 400);
   });
-   test('signUp() should give error in case of empty fields', () async {
+  test('signUp() should give error in case of empty fields', () async {
     // Define the signup model
     final signupModel = SignupModel(
       fullName: faker.person.name(),
@@ -220,6 +222,6 @@ void main() async {
     // Sign up the user using the Auth.signUp method
     final signUpResponse = await Auth.signUp(signupModel);
     // Check sign up response
-    expect(signUpResponse.statusCode, 400); 
+    expect(signUpResponse.statusCode, 400);
   });
 }

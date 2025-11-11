@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/icons.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/icons.dart';
 
 Widget defaultUserIcon(
     {double size = 30,
@@ -42,20 +42,17 @@ Widget defaultCoverImage(
       height: height,
       width: width,
       decoration: const BoxDecoration(
+        color: ColorConsts.kCardsColor,
         // Rounded corners
         borderRadius: BorderRadius.all(
           Radius.circular(
               AlignmentConstants.borderRadius), // Use your custom border radius
         ),
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.all(
-          Radius.circular(AlignmentConstants.borderRadius),
-        ),
-        child: SvgPicture.asset(
-          AppIcons.appLogo, // Replace with your asset path
-          fit: BoxFit.cover,
-        ),
+      child: Icon(
+        Icons.image,
+        color: ColorConsts.kHeadingsAndLogosColor.withOpacity(0.5),
+        size: 40,
       ));
 }
 

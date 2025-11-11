@@ -3,9 +3,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/consts/env_file.dart';
-import 'package:nyoko/screens/post-now/screens/book/book-now.dart';
-import 'package:nyoko/screens/post-now/screens/book/book-web.dart';
+import 'package:qpc/Utils/consts/env_file.dart';
+import 'package:qpc/screens/post-now/screens/book/book-now.dart';
+import 'package:qpc/screens/post-now/screens/book/book-web.dart';
 
 class BookNowScreen extends StatelessWidget {
   final int? locationId;

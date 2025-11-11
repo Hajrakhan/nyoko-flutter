@@ -1,19 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/web-styles.dart';
-import 'package:nyoko/Utils/navigation/footer.dart';
-import 'package:nyoko/Utils/navigation/web-app-bar.dart';
-import 'package:nyoko/Utils/text_consts/app_strings.dart';
-import 'package:nyoko/auth/widgets/web-resued-widget.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/models/bookings.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/widgets/loading_card.dart';
-import 'package:nyoko/Utils/functions/common_functions.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/widgets/not_found.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/widgets/request_card_web.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/web-styles.dart';
+import 'package:qpc/Utils/navigation/web-app-bar.dart';
+import 'package:qpc/Utils/text_consts/app_strings.dart';
+import 'package:qpc/auth/widgets/web-resued-widget.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/models/bookings.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/widgets/loading_card.dart';
+import 'package:qpc/Utils/functions/common_functions.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/widgets/not_found.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/widgets/request_card_web.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class PhotoshootScreenWeb extends StatefulWidget {
@@ -162,7 +161,6 @@ class _PhotoshootScreenWebState extends State<PhotoshootScreenWeb> {
                               ],
                             ));
                       }),
-                      FooterComponent()
                     ],
                   )),
             ),

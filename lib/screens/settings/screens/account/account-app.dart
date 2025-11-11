@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
-import 'package:nyoko/auth/widgets/reused_widgets.dart';
-import 'package:nyoko/screens/settings/account_settings/account_setting_controller.dart';
-import 'package:nyoko/screens/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/screens/settings/widgets/settingTile.dart';
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/routes.dart';
+import 'package:qpc/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:qpc/auth/widgets/reused_widgets.dart';
+import 'package:qpc/screens/settings/account_settings/account_setting_controller.dart';
+import 'package:qpc/screens/settings/profile/controller/profile-controller.dart';
+import 'package:qpc/screens/settings/widgets/settingTile.dart';
+import 'package:qpc/splash/auth_controller.dart';
 
 class AccountScreenApp extends StatelessWidget {
   const AccountScreenApp({super.key});

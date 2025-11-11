@@ -1,6 +1,6 @@
-import 'package:nyoko/Utils/functions/api.dart';
-import 'package:nyoko/models/topten.dart';
-import 'package:nyoko/models/transection.dart';
+import 'package:qpc/Utils/functions/api.dart';
+import 'package:qpc/models/topten.dart';
+import 'package:qpc/models/transection.dart';
 
 class TransactionsBe {
   static Future<TopTenModel> getTopTen() async {

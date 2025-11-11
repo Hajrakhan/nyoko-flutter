@@ -4,22 +4,22 @@ import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:localstorage/localstorage.dart';
-import 'package:nyoko/Utils/functions/image_picker.dart';
-import 'package:nyoko/Utils/functions/parse_error.dart';
-import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
-import 'package:nyoko/Utils/text_consts/message_texts.dart';
-import 'package:nyoko/backend/profile.dart';
-import 'package:nyoko/backend/search.dart';
-import 'package:nyoko/backend/transactions.dart';
-import 'package:nyoko/common.dart';
+import 'package:qpc/Utils/functions/image_picker.dart';
+import 'package:qpc/Utils/functions/parse_error.dart';
+import 'package:qpc/Utils/text_consts/errors/validation_errors.dart';
+import 'package:qpc/Utils/text_consts/message_texts.dart';
+import 'package:qpc/backend/profile.dart';
+import 'package:qpc/backend/search.dart';
+import 'package:qpc/backend/transactions.dart';
+import 'package:qpc/common.dart';
 
-import 'package:nyoko/models/currency.dart';
-import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/models/profile.dart';
-import 'package:nyoko/models/transection.dart';
-import 'package:nyoko/screens/settings/profile/controller/porfolio_controller.dart';
-import 'package:nyoko/screens/settings/profile/tabs/edit-profile-tab.dart';
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:qpc/models/currency.dart';
+import 'package:qpc/models/photogapherProfile.dart';
+import 'package:qpc/models/profile.dart';
+import 'package:qpc/models/transection.dart';
+import 'package:qpc/screens/settings/profile/controller/porfolio_controller.dart';
+import 'package:qpc/screens/settings/profile/tabs/edit-profile-tab.dart';
+import 'package:qpc/splash/auth_controller.dart';
 
 class ProfileController extends GetxController {
   var formKey = GlobalKey<FormState>();

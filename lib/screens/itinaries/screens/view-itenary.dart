@@ -6,18 +6,18 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/Utils/functions/encryption.dart';
-import 'package:nyoko/Utils/widgets/map-theme.dart';
-import 'package:nyoko/backend/itinerary-services.dart';
-import 'package:nyoko/models/itineraries.dart';
-import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/screens/map-screens/widgets/location_card.dart';
-import 'package:nyoko/splash/auth_controller.dart';
-import 'package:nyoko/not-used-screen/homescreen/models/mapLocation.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/routes.dart';
+import 'package:qpc/Utils/functions/encryption.dart';
+import 'package:qpc/Utils/widgets/map-theme.dart';
+import 'package:qpc/backend/itinerary-services.dart';
+import 'package:qpc/models/itineraries.dart';
+import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qpc/screens/map-screens/widgets/location_card.dart';
+import 'package:qpc/splash/auth_controller.dart';
+import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
 
 class ViewItinerary extends StatefulWidget {
   final int itineraryId;
@@ -727,8 +727,8 @@ class _ViewItineraryState extends State<ViewItinerary> {
         text: TextSpan(
           text: placeName,
           style: const TextStyle(
-            color:
-                Colors.black, // white text can disappear on light map backgrounds
+            color: Colors
+                .black, // white text can disappear on light map backgrounds
             fontSize: 38, // slightly bigger for visibility
             fontWeight: FontWeight.bold,
           ),
@@ -750,8 +750,11 @@ class _ViewItineraryState extends State<ViewItinerary> {
       // Validate dimensions before creating image
       final int imageWidth = iconWidth.toInt();
       final int imageHeight = iconHeight.toInt();
-      
-      if (imageWidth <= 0 || imageHeight <= 0 || imageWidth > 4096 || imageHeight > 4096) {
+
+      if (imageWidth <= 0 ||
+          imageHeight <= 0 ||
+          imageWidth > 4096 ||
+          imageHeight > 4096) {
         print('Invalid image dimensions: ${imageWidth}x${imageHeight}');
         categoryImage?.dispose();
         return _defaultMarkerIcon ?? BitmapDescriptor.defaultMarker;
@@ -786,15 +789,16 @@ class _ViewItineraryState extends State<ViewItinerary> {
             imageWidth,
             imageHeight,
           );
-      final ByteData? data = await img.toByteData(format: ui.ImageByteFormat.png);
-      
+      final ByteData? data =
+          await img.toByteData(format: ui.ImageByteFormat.png);
+
       if (data == null) {
         print('Failed to convert image to byte data');
         img.dispose();
         categoryImage?.dispose();
         return _defaultMarkerIcon ?? BitmapDescriptor.defaultMarker;
       }
-      
+
       final BitmapDescriptor bitmap =
           BitmapDescriptor.fromBytes(data.buffer.asUint8List());
 

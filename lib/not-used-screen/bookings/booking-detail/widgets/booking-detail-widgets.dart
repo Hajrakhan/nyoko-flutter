@@ -5,33 +5,33 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/Utils/consts/web-styles.dart';
-import 'package:nyoko/Utils/functions/encryption.dart';
-import 'package:nyoko/Utils/functions/parse_error.dart';
-import 'package:nyoko/Utils/functions/validators.dart';
-import 'package:nyoko/Utils/reused-widgets/custom-dialogue.dart';
-import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
-import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
-import 'package:nyoko/Utils/text_consts/app_strings.dart';
-import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
-import 'package:nyoko/Utils/text_consts/message_texts.dart';
-import 'package:nyoko/Utils/text_consts/photoshoot_detail_action_text.dart';
-import 'package:nyoko/backend/bookings.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/controller/booking-detail-controller.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/widgets/attach-linkk-widget.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/widgets/common-widgets.dart';
-import 'package:nyoko/not-used-screen/bookings/create-booking/widgets/location-view-screen.dart';
-import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/screens/settings/widgets/buttons.dart';
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/routes.dart';
+import 'package:qpc/Utils/consts/web-styles.dart';
+import 'package:qpc/Utils/functions/encryption.dart';
+import 'package:qpc/Utils/functions/parse_error.dart';
+import 'package:qpc/Utils/functions/validators.dart';
+import 'package:qpc/Utils/reused-widgets/custom-dialogue.dart';
+import 'package:qpc/Utils/reused-widgets/default_user_icon.dart';
+import 'package:qpc/Utils/reused-widgets/infowidget.dart';
+import 'package:qpc/Utils/text_consts/app_strings.dart';
+import 'package:qpc/Utils/text_consts/errors/validation_errors.dart';
+import 'package:qpc/Utils/text_consts/message_texts.dart';
+import 'package:qpc/Utils/text_consts/photoshoot_detail_action_text.dart';
+import 'package:qpc/backend/bookings.dart';
+import 'package:qpc/not-used-screen/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:qpc/not-used-screen/bookings/booking-detail/widgets/attach-linkk-widget.dart';
+import 'package:qpc/not-used-screen/bookings/booking-detail/widgets/common-widgets.dart';
+import 'package:qpc/not-used-screen/bookings/create-booking/widgets/location-view-screen.dart';
+import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qpc/screens/settings/widgets/buttons.dart';
+import 'package:qpc/splash/auth_controller.dart';
 import '../../../../screens/settings/profile/widgets/inpurfeild.dart';
 
-import 'package:nyoko/Utils/functions/web-functions.dart'
-    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
+import 'package:qpc/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:qpc/Utils/functions/random.dart' as js;
 
 class BookingDetailWidgets {
   static Widget errorCard() {

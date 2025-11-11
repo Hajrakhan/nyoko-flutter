@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/auth/controller/reset_password_controller.dart';
-import 'package:nyoko/auth/screens/forgot-password/forgot-password-app.dart';
-import 'package:nyoko/auth/screens/forgot-password/forgot-password-web.dart';
+import 'package:qpc/auth/controller/reset_password_controller.dart';
+import 'package:qpc/auth/screens/forgot-password/forgot-password-app.dart';
+import 'package:qpc/auth/screens/forgot-password/forgot-password-web.dart';
 
 class ForgotPasswordScreen extends StatelessWidget {
   ForgotPasswordScreen({super.key});

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/screens/notifications/controller/notification_controller.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/screens/notifications/controller/notification_controller.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:badges/badges.dart' as badges;
 

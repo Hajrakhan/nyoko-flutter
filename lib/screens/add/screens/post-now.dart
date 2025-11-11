@@ -4,14 +4,14 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/functions/image_picker.dart';
-import 'package:nyoko/Utils/functions/api.dart';
-import 'package:nyoko/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/not-used-screen/bookings/create-booking/widgets/select-location-screen.dart';
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/functions/image_picker.dart';
+import 'package:qpc/Utils/functions/api.dart';
+import 'package:qpc/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
+import 'package:qpc/not-used-screen/bookings/create-booking/widgets/select-location-screen.dart';
+import 'package:qpc/splash/auth_controller.dart';
 import 'package:http/http.dart' as http;
 
 class PostNowScreen extends StatefulWidget {

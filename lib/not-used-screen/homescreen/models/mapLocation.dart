@@ -1,17 +1,17 @@
-import 'package:nyoko/models/file.dart';
-import 'package:nyoko/models/portfolio-images.dart';
-import 'package:nyoko/not-used-screen/homescreen/models/map-location-category.dart';
+import 'package:qpc/models/file.dart';
+import 'package:qpc/models/portfolio-images.dart';
+import 'package:qpc/not-used-screen/homescreen/models/map-location-category.dart';
 
 class RecommendedLocation {
   int? totalCount;
-  List<int>? userInterests;
+  // List<int>? userInterests;
   int? likedCount;
   bool? userFound;
   final List<ExploreLocation>? locations;
 
   RecommendedLocation({
     this.totalCount,
-    this.userInterests,
+    // this.userInterests,
     this.likedCount,
     this.userFound,
     this.locations,
@@ -19,13 +19,13 @@ class RecommendedLocation {
 
   factory RecommendedLocation.fromJson(Map<String, dynamic> json) =>
       RecommendedLocation(
-          totalCount: json['total_count'] as int,
-          userInterests: (json['user_interests'] as List<dynamic>?)
-                  ?.map((e) => e as int)
-                  .toList() ??
-              [],
-          likedCount: json['liked_count'] as int,
-          userFound: json['user_found'] as bool,
+          totalCount: json['count'] as int,
+          // userInterests: (json['user_interests'] as List<dynamic>?)
+          //         ?.map((e) => e as int)
+          //         .toList() ??
+          //     [],
+          // likedCount: json['liked_count'] as int,
+          // userFound: json['user_found'] as bool,
           locations: (json['locations'] as List<dynamic>?)
                   ?.map((item) => ExploreLocation.fromJson(item))
                   .toList() ??

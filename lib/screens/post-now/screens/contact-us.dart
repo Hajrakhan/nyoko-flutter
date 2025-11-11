@@ -1,23 +1,23 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:qpc/Utils/reused-widgets/backbutton_icon.dart';
 
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/functions/validators.dart';
-import 'package:nyoko/Utils/text_consts/app_strings.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
-import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
-import 'package:nyoko/auth/controller/signup_controller.dart';
-import 'package:nyoko/auth/widgets/reused_widgets.dart';
-import 'package:nyoko/Utils/reused-widgets/button.dart';
-import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
-import 'package:nyoko/auth/widgets/web-resued-widget.dart';
-import 'package:nyoko/screens/itinaries/controller/add-controller.dart';
-import 'package:nyoko/screens/settings/profile/widgets/inpurfeild.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/functions/validators.dart';
+import 'package:qpc/Utils/text_consts/app_strings.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/text_consts/errors/validation_errors.dart';
+import 'package:qpc/Utils/text_consts/text_field_hints.dart';
+import 'package:qpc/auth/controller/signup_controller.dart';
+import 'package:qpc/auth/widgets/reused_widgets.dart';
+import 'package:qpc/Utils/reused-widgets/button.dart';
+import 'package:qpc/Utils/reused-widgets/infowidget.dart';
+import 'package:qpc/auth/widgets/web-resued-widget.dart';
+import 'package:qpc/screens/itinaries/controller/add-controller.dart';
+import 'package:qpc/screens/settings/profile/widgets/inpurfeild.dart';
 
 class GetInTouchScreen extends StatefulWidget {
   const GetInTouchScreen({super.key});

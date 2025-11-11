@@ -2,15 +2,15 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/backend/itinerary-services.dart';
-import 'package:nyoko/models/itineraries.dart';
-import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/screens/map-screens/widgets/location_card.dart';
-import 'package:nyoko/splash/auth_controller.dart';
-import 'package:nyoko/screens/itinaries/screens/location-picker-modal.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/backend/itinerary-services.dart';
+import 'package:qpc/models/itineraries.dart';
+import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qpc/screens/map-screens/widgets/location_card.dart';
+import 'package:qpc/splash/auth_controller.dart';
+import 'package:qpc/screens/itinaries/screens/location-picker-modal.dart';
 
 class EditItinerary extends StatefulWidget {
   final int itineraryId;

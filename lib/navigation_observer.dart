@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:nyoko/Utils/functions/facebook_pixel.dart'
-    if (dart.library.io) 'package:nyoko/Utils/functions/facebook-pixel-app.dart'
+import 'package:qpc/Utils/functions/facebook_pixel.dart'
+    if (dart.library.io) 'package:qpc/Utils/functions/facebook-pixel-app.dart'
     as facebookPixel;
 
 class GlobalRouteObserver extends NavigatorObserver {

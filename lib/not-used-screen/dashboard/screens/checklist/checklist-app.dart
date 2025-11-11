@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/icons.dart';
-import 'package:nyoko/Utils/consts/web-styles.dart';
-import 'package:nyoko/backend/profile.dart';
-import 'package:nyoko/backend/profile_provider.dart';
-import 'package:nyoko/not-used-screen/dashboard/dashboard-controller.dart';
-import 'package:nyoko/models/checklist.dart';
-import 'package:nyoko/not-used-screen/packages/packages-controller.dart';
-import 'package:nyoko/screens/settings/profile/screens/profile-screen.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/icons.dart';
+import 'package:qpc/Utils/consts/web-styles.dart';
+import 'package:qpc/backend/profile.dart';
+import 'package:qpc/backend/profile_provider.dart';
+import 'package:qpc/not-used-screen/dashboard/dashboard-controller.dart';
+import 'package:qpc/models/checklist.dart';
+import 'package:qpc/not-used-screen/packages/packages-controller.dart';
+import 'package:qpc/screens/settings/profile/screens/profile-screen.dart';
 
-import 'package:nyoko/Utils/functions/web-functions.dart'
-    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
+import 'package:qpc/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:qpc/Utils/functions/random.dart' as js;
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 

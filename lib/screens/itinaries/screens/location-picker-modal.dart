@@ -2,13 +2,13 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/backend/itinerary-services.dart';
-import 'package:nyoko/not-used-screen/homescreen/models/mapLocation.dart';
-import 'package:nyoko/screens/map-screens/controller/map_controller.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qpc/backend/itinerary-services.dart';
+import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
+import 'package:qpc/screens/map-screens/controller/map_controller.dart';
 import 'package:get/get.dart';
 
 class LocationPickerModal extends StatefulWidget {

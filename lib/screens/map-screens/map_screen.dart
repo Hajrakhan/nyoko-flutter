@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:nyoko/screens/map-screens/map-map.dart';
-import 'package:nyoko/screens/map-screens/map-scren-web.dart';
+import 'package:qpc/screens/map-screens/map-map.dart';
+import 'package:qpc/screens/map-screens/map-scren-web.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';

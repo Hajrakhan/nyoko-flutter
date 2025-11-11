@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:nyoko/not-used-screen/dashboard/dashboard-controller.dart';
-import 'package:nyoko/not-used-screen/dashboard/screens/dashboard/dashboard-web.dart';
-import 'package:nyoko/not-used-screen/dashboard/screens/dashboard/dashbaord-app.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:qpc/not-used-screen/dashboard/dashboard-controller.dart';
+import 'package:qpc/not-used-screen/dashboard/screens/dashboard/dashboard-web.dart';
+import 'package:qpc/not-used-screen/dashboard/screens/dashboard/dashbaord-app.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});

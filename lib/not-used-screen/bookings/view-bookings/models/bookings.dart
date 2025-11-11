@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:nyoko/models/user.dart';
+import 'package:qpc/models/user.dart';
 
 List<BookingModel> bookingModelFromJson(String str) {
   dynamic jsonData = json.decode(str);

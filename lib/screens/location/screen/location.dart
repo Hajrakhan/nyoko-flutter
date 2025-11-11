@@ -4,19 +4,19 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:nyoko/Utils/widgets/map-theme.dart';
-import 'package:nyoko/backend/search.dart';
-import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/not-used-screen/homescreen/models/mapLocation.dart';
-import 'package:nyoko/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:qpc/Utils/widgets/map-theme.dart';
+import 'package:qpc/backend/search.dart';
+import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
+import 'package:qpc/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
+import 'package:qpc/splash/auth_controller.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../controller/location_controller.dart';
 import '../../../Utils/consts/color_consts.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../../map-screens/widgets/location_card.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:nyoko/screens/location/widgets/review_section.dart';
+import 'package:qpc/screens/location/widgets/review_section.dart';
 
 class LocationDetailScreen extends StatefulWidget {
   final String slug;

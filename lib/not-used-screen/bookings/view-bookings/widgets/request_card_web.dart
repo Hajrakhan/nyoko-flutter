@@ -2,17 +2,17 @@ import 'package:badges/badges.dart' as badges;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/consts/icons.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/Utils/consts/web-styles.dart';
-import 'package:nyoko/Utils/functions/common_functions.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/functions/encryption.dart';
-import 'package:nyoko/Utils/text_consts/app_strings.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/screens/booking-detail-screen.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/models/bookings.dart';
+import 'package:qpc/Utils/consts/icons.dart';
+import 'package:qpc/Utils/consts/routes.dart';
+import 'package:qpc/Utils/consts/web-styles.dart';
+import 'package:qpc/Utils/functions/common_functions.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/functions/encryption.dart';
+import 'package:qpc/Utils/text_consts/app_strings.dart';
+import 'package:qpc/not-used-screen/bookings/booking-detail/screens/booking-detail-screen.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/models/bookings.dart';
 
 class RequestCardWeb extends StatelessWidget {
   final String name;

@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/backend/bookings.dart';
-import 'package:nyoko/backend/search.dart';
-import 'package:nyoko/backend/user.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/models/bookings.dart';
-import 'package:nyoko/not-used-screen/homescreen/models/map-location-category.dart';
-import 'package:nyoko/models/bookmark.dart';
-import 'package:nyoko/models/user.dart';
-import 'package:nyoko/not-used-screen/homescreen/models/searchedUser.dart';
-import 'package:nyoko/backend/photovault.dart';
-import 'package:nyoko/models/publicportfolio.dart';
-import 'package:nyoko/not-used-screen/homescreen/models/mapLocation.dart';
+import 'package:qpc/backend/bookings.dart';
+import 'package:qpc/backend/search.dart';
+import 'package:qpc/backend/user.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/models/bookings.dart';
+import 'package:qpc/not-used-screen/homescreen/models/map-location-category.dart';
+import 'package:qpc/models/bookmark.dart';
+import 'package:qpc/models/user.dart';
+import 'package:qpc/not-used-screen/homescreen/models/searchedUser.dart';
+import 'package:qpc/backend/photovault.dart';
+import 'package:qpc/models/publicportfolio.dart';
+import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
 
 class OldHomeController extends GetxController {
   int pageSize = 5;
