@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/screens/map-screens/controller/map_controller.dart';
 import 'package:qpc/splash/auth_controller.dart';
 import '../../../not-used-screen/homescreen/models/mapLocation.dart';
 import 'dart:ui';
@@ -32,6 +33,7 @@ class LocationCard extends StatefulWidget {
 }
 
 class _LocationCardState extends State<LocationCard> {
+  MapController homeController = Get.find();
   int _currentIndex = 0;
   late final PageController _pageController;
   late bool isFavorite;
@@ -204,6 +206,9 @@ class _LocationCardState extends State<LocationCard> {
                                             if (widget.onLikeChanged != null) {
                                               widget.onLikeChanged!(isFavorite);
                                             }
+
+                                            homeController
+                                                .fetchLikedMapLocations();
                                           },
                                     child: Container(
                                       padding: const EdgeInsets.all(8),

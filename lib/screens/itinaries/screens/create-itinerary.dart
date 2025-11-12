@@ -596,19 +596,7 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
               return GestureDetector(
                 onTap: () {
                   setState(() {
-                    if (isSelected) {
-                      selectedCategory.value = null;
-                    } else {
-                      if (selectedCategory.value != null) {
-                        showSnackBar(
-                            "You can select up to $maxAllowedCategories categories",
-                            false,
-                            context);
-                        return;
-                      } else {
-                        selectedCategory.value = cat;
-                      }
-                    }
+                    selectedCategory.value = cat;
                   });
                 },
                 child: Container(

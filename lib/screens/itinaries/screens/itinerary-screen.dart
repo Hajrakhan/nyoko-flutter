@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:get/get.dart';
@@ -7,6 +8,7 @@ import 'package:qpc/Utils/consts/color_consts.dart';
 import 'package:qpc/Utils/consts/routes.dart';
 import 'package:qpc/screens/itinaries/controller/itinerary-controller.dart';
 import 'package:qpc/screens/map-screens/controller/map_controller.dart';
+import 'package:shimmer/shimmer.dart';
 
 class ItineraryListScreen extends StatefulWidget {
   ItineraryListScreen({
@@ -28,11 +30,21 @@ class _RecomendedLoggedInScreenState extends State<ItineraryListScreen> {
   }
 
   @override
+  void didChangeDependencies() {
+    // TODO: implement didChangeDependencies
+    itineraryController.fetchItineraries();
+
+    super.didChangeDependencies();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
       body: SafeArea(
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.start,
           children: [
             // Header
             Padding(
@@ -48,11 +60,23 @@ class _RecomendedLoggedInScreenState extends State<ItineraryListScreen> {
                     ? Column(
                         children: _buildItineraryList(),
                       )
-                    : Center(
-                        child: Text(
-                          "No itineraries found",
-                          style: AppStyles.body(color: Colors.white),
-                        ),
+                    : Container(
+                        height: MediaQuery.of(context).size.height * 0.6,
+                        width: double.infinity,
+                        child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                Icons.folder_off,
+                                color: Colors.grey[400],
+                                size: 64,
+                              ),
+                              Text(
+                                "No itineraries found",
+                                style: AppStyles.body(color: Colors.white),
+                              ),
+                            ]),
                       )),
               ),
             ),
@@ -129,16 +153,40 @@ class _RecomendedLoggedInScreenState extends State<ItineraryListScreen> {
                           size: 50,
                         ),
                       )
-                    : Container(
-                        width: 80,
-                        height: 80,
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(8),
-                            image: DecorationImage(
-                              image: AssetImage(imageUrl),
-                              fit: BoxFit.cover,
-                            )),
+                    : ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: CachedNetworkImage(
+                          imageUrl: imageUrl,
+                          fit: BoxFit.cover,
+                          width: 90,
+                          height: 90,
+                          placeholder: (context, url) => Shimmer.fromColors(
+                            baseColor: Colors.grey[300]!,
+                            highlightColor: Colors.grey[100]!,
+                            child: Container(
+                              width: double.infinity,
+                              height: 210,
+                              color: Colors.grey[300],
+                            ),
+                          ),
+                          errorWidget: (context, url, error) => Container(
+                            color: Colors.grey[200],
+                            child: const Icon(Icons.image_not_supported,
+                                size: 48, color: Colors.grey),
+                          ),
+                        ),
                       ),
+
+                // Container(
+                //     width: 80,
+                //     height: 80,
+                //     decoration: BoxDecoration(
+                //         borderRadius: BorderRadius.circular(8),
+                //         image: DecorationImage(
+                //           image: AssetImage(imageUrl),
+                //           fit: BoxFit.cover,
+                //         )),
+                //   ),
                 const SizedBox(width: 16),
                 // Content
                 Expanded(

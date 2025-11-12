@@ -100,6 +100,7 @@ flutter:
     - assets/charts/
     - assets/category-icons/
     - assets/onboard/
+    - assets/map-icons/
     - assets/fonts/
     - assets/fonts/inter/
     - assets/fonts/lato/

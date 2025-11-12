@@ -903,8 +903,8 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                                   }
                                                 }
                                               },
-                                              myLocationEnabled: true,
-                                              myLocationButtonEnabled: true,
+                                              // myLocationEnabled: true,
+                                              // myLocationButtonEnabled: true,
                                               zoomControlsEnabled: false,
                                               buildingsEnabled: false,
                                               mapToolbarEnabled: false,
@@ -955,7 +955,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                                             .selectedLocation!,
                                                         onTap: () async {
                                                           GoRouter.of(context).go(
-                                                              '/home/location/${controller.selectedLocation!.slug}');
+                                                              '/home/location/${controller.selectedLocation!.slug}?place_id=${controller.selectedLocation!.googlePlacesId}');
                                                         },
                                                         smallCard: true,
                                                         animateOnBuild: false,
@@ -1021,7 +1021,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                             location: location,
                                             onTap: () async {
                                               GoRouter.of(context).go(
-                                                  '/home/location/${location.slug}');
+                                                  '/home/location/${location.slug}?place_id=${location.googlePlacesId}');
                                             },
                                           );
                                         },
@@ -1029,9 +1029,22 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                             ],
                           ),
                         )
-                      : SizedBox())
+                      : SizedBox()),
                 ],
-              ))
+              )),
+
+          if (_isFilterModalOpen)
+            MapFilterModal(
+              controller: controller,
+              onClose: () {
+                setState(() {
+                  _isFilterModalOpen = false;
+                });
+              },
+              onShowResults: (locationId) {
+                // _autoSelectLocationWithId(locationId);
+              },
+            ),
           // )
           // ]);
         ]));
@@ -1242,12 +1255,16 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                               controller.searchController.value.text =
                                   location.name;
                               controller.mapLocations.value = [location];
-                              controller.selectedLocation = location;
+
                               controller.mapLocationsLoading.value = false;
                               controller.mapSearchLocations.clear();
                               controller.mapSearchLocationsLoading.value =
                                   false;
-
+                              if (mounted) {
+                                setState(() {
+                                  controller.selectedLocation = location;
+                                });
+                              }
                               controller.showMap.value = true;
                               FocusManager.instance.primaryFocus?.unfocus();
                             },
