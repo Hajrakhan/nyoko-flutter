@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/screens/notifications/controller/chat_controller.dart';
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:qpc/screens/notifications/controller/chat_controller.dart';
+import 'package:qpc/splash/auth_controller.dart';
 
 class LifecycleController extends GetxController with WidgetsBindingObserver {
   @override

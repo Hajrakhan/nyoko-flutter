@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/navigation/web-app-bar.dart';
-import 'package:nyoko/not-used-screen/dashboard/screens/rank/leaderboard-app.dart';
-import 'package:nyoko/not-used-screen/dashboard/screens/rank/leaderboard-web.dart';
-import 'package:nyoko/main.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/navigation/web-app-bar.dart';
+import 'package:qpc/not-used-screen/dashboard/screens/rank/leaderboard-app.dart';
+import 'package:qpc/not-used-screen/dashboard/screens/rank/leaderboard-web.dart';
+import 'package:qpc/main.dart';
 import '../../dashboard-controller.dart';
 
 class LeaderBoardScreen extends StatelessWidget {

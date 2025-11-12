@@ -2,17 +2,17 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/web-styles.dart';
-import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
-import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
-import 'package:nyoko/Utils/text_consts/app_strings.dart';
-import 'package:nyoko/not-used-screen/homescreen/widgets/package_slider_web.dart';
-import 'package:nyoko/screens/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/screens/settings/profile/widgets/about-section.dart';
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/web-styles.dart';
+import 'package:qpc/Utils/reused-widgets/default_user_icon.dart';
+import 'package:qpc/Utils/reused-widgets/infowidget.dart';
+import 'package:qpc/Utils/text_consts/app_strings.dart';
+import 'package:qpc/not-used-screen/homescreen/widgets/package_slider_web.dart';
+import 'package:qpc/screens/settings/profile/controller/profile-controller.dart';
+import 'package:qpc/screens/settings/profile/widgets/about-section.dart';
+import 'package:qpc/splash/auth_controller.dart';
 import 'package:transparent_image/transparent_image.dart';
 
 class ProfileShowWeb extends StatelessWidget {

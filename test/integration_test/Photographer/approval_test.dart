@@ -4,18 +4,18 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:http/http.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nyoko/backend/auth.dart';
+import 'package:qpc/backend/auth.dart';
 import 'package:http/http.dart' as http;
-import 'package:nyoko/backend/bookings.dart';
-import 'package:nyoko/backend/portfolio.dart';
-import 'package:nyoko/backend/profile.dart';
-import 'package:nyoko/backend/search.dart';
-import 'package:nyoko/backend/transactions.dart';
-import 'package:nyoko/backend/user.dart';
-import 'package:nyoko/models/packages.dart';
-import 'package:nyoko/models/portfolio-images.dart';
+import 'package:qpc/backend/bookings.dart';
+import 'package:qpc/backend/portfolio.dart';
+import 'package:qpc/backend/profile.dart';
+import 'package:qpc/backend/search.dart';
+import 'package:qpc/backend/transactions.dart';
+import 'package:qpc/backend/user.dart';
+import 'package:qpc/models/packages.dart';
+import 'package:qpc/models/portfolio-images.dart';
 import 'dart:io';
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:qpc/splash/auth_controller.dart';
 
 Future<Map<String, dynamic>> loadTestData() async {
   final file = File('test/integration_test/test_data.json');

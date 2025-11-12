@@ -2,9 +2,9 @@
 
 import 'dart:convert';
 
-import 'package:nyoko/not-used-screen/bookings/view-bookings/models/bookings.dart';
-import 'package:nyoko/models/transection.dart';
-import 'package:nyoko/models/user.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/models/bookings.dart';
+import 'package:qpc/models/transection.dart';
+import 'package:qpc/models/user.dart';
 
 DeliverableModel deliverableDataFromJson(String str) =>
     DeliverableModel.fromJson(json.decode(str));

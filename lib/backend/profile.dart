@@ -1,15 +1,15 @@
 import 'dart:convert';
 
 import 'package:localstorage/localstorage.dart';
-import 'package:nyoko/Utils/functions/api.dart';
-import 'package:nyoko/Utils/text_consts/message_texts.dart';
-import 'package:nyoko/models/currency.dart';
-import 'package:nyoko/models/dashboard-data.dart';
-import 'package:nyoko/models/my-shoots.dart';
-import 'package:nyoko/models/my-submissions.dart';
-import 'package:nyoko/models/profile.dart';
-import 'package:nyoko/models/updateemail.dart';
-import 'package:nyoko/models/updatepassword.dart';
+import 'package:qpc/Utils/functions/api.dart';
+import 'package:qpc/Utils/text_consts/message_texts.dart';
+import 'package:qpc/models/currency.dart';
+import 'package:qpc/models/dashboard-data.dart';
+import 'package:qpc/models/my-shoots.dart';
+import 'package:qpc/models/my-submissions.dart';
+import 'package:qpc/models/profile.dart';
+import 'package:qpc/models/updateemail.dart';
+import 'package:qpc/models/updatepassword.dart';
 import 'dart:typed_data';
 
 class Profile {

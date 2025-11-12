@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
-import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
-import 'package:nyoko/Utils/text_consts/app_strings.dart';
-import 'package:nyoko/models/portfolio-images.dart';
-import 'package:nyoko/screens/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/screens/settings/profile/widgets/about-section.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/reused-widgets/default_user_icon.dart';
+import 'package:qpc/Utils/reused-widgets/infowidget.dart';
+import 'package:qpc/Utils/text_consts/app_strings.dart';
+import 'package:qpc/models/portfolio-images.dart';
+import 'package:qpc/screens/settings/profile/controller/profile-controller.dart';
+import 'package:qpc/screens/settings/profile/widgets/about-section.dart';
 import 'package:transparent_image/transparent_image.dart';
 
 class ProfileShow extends StatelessWidget {

@@ -1,10 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
-import 'package:nyoko/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
-import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/models/portfolio-images.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/reused-widgets/default_user_icon.dart';
+import 'package:qpc/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
+import 'package:qpc/models/photogapherProfile.dart';
+import 'package:qpc/models/portfolio-images.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:carousel_slider_plus/carousel_slider_plus.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';

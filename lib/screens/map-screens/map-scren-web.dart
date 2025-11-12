@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/navigation/footer.dart';
-import 'package:nyoko/Utils/navigation/web-app-bar.dart';
-import 'package:nyoko/not-used-screen/homescreen/widgets/search_photographer.dart';
-import 'package:nyoko/screens/map-screens/controller/map_controller.dart';
-import 'package:nyoko/not-used-screen/homescreen/widgets/user-lazy-loading.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/navigation/footer.dart';
+import 'package:qpc/Utils/navigation/web-app-bar.dart';
+import 'package:qpc/not-used-screen/homescreen/widgets/search_photographer.dart';
+import 'package:qpc/screens/map-screens/controller/map_controller.dart';
+import 'package:qpc/not-used-screen/homescreen/widgets/user-lazy-loading.dart';
 
 class HomeScreenWeb extends StatelessWidget {
   HomeScreenWeb({super.key});

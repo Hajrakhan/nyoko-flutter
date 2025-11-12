@@ -1,4 +1,4 @@
-import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:qpc/Utils/text_consts/errors/validation_errors.dart';
 
 class Validators {
   static String? validateEmail(String? value) {

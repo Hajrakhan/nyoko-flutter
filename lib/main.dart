@@ -9,18 +9,18 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:meta_seo/meta_seo.dart';
-import 'package:nyoko/Common/restart.dart';
+import 'package:qpc/Common/restart.dart';
 
-import 'package:nyoko/app.dart';
-import 'package:nyoko/backend/analytics.dart';
-import 'package:nyoko/backend/notifications.dart';
-import 'package:nyoko/screens/notifications/controller/chat_controller.dart';
-import 'package:nyoko/screens/notifications/controller/notification_controller.dart';
+import 'package:qpc/app.dart';
+import 'package:qpc/backend/analytics.dart';
+import 'package:qpc/backend/notifications.dart';
+import 'package:qpc/screens/notifications/controller/chat_controller.dart';
+import 'package:qpc/screens/notifications/controller/notification_controller.dart';
 import 'package:url_strategy/url_strategy.dart';
 
-import 'package:nyoko/Utils/functions/web-functions.dart'
-    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:qpc/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:qpc/Utils/functions/random.dart' as js;
+import 'package:qpc/splash/auth_controller.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 // ignore: depend_on_referenced_packages
 import 'package:firebase_core/firebase_core.dart';

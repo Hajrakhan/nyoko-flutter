@@ -1,4 +1,4 @@
-import 'package:nyoko/backend/analytics.dart';
+import 'package:qpc/backend/analytics.dart';
 
 class AnalyticsHelper {
   // Track common user actions

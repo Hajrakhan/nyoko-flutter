@@ -2,16 +2,16 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/functions/api.dart';
-import 'package:nyoko/not-used-screen/homescreen/models/map-location-category.dart';
-import 'package:nyoko/models/photogapherProfile.dart';
-import 'package:nyoko/not-used-screen/homescreen/models/searchedUser.dart';
-import 'package:nyoko/models/user.dart';
-import 'package:nyoko/splash/auth_controller.dart';
-import 'package:nyoko/not-used-screen/homescreen/models/mapLocation.dart';
+import 'package:qpc/Utils/functions/api.dart';
+import 'package:qpc/not-used-screen/homescreen/models/map-location-category.dart';
+import 'package:qpc/models/photogapherProfile.dart';
+import 'package:qpc/not-used-screen/homescreen/models/searchedUser.dart';
+import 'package:qpc/models/user.dart';
+import 'package:qpc/splash/auth_controller.dart';
+import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
 
-import 'package:nyoko/Utils/functions/web-functions.dart'
-    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
+import 'package:qpc/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:qpc/Utils/functions/random.dart' as js;
 
 class SearchData {
   Future<List<SearchedUserModel>> searchUser(

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/models/review.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/models/review.dart';
 
 class ReviewSummaryCard extends StatelessWidget {
   final ReviewSummary summary;

@@ -3,9 +3,9 @@
 //     final packageModel = packageModelFromMap(jsonString);
 
 import 'dart:convert';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/models/bookings.dart';
-import 'package:nyoko/models/portfolio-images.dart';
-import 'package:nyoko/models/user.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/models/bookings.dart';
+import 'package:qpc/models/portfolio-images.dart';
+import 'package:qpc/models/user.dart';
 
 class PackageModel {
   PackageModel({

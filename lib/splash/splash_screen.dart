@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/backend/notifications.dart';
-import 'package:nyoko/splash/auth_controller.dart';
-import 'package:nyoko/splash/no_connection.dart';
+import 'package:qpc/Utils/consts/routes.dart';
+import 'package:qpc/backend/notifications.dart';
+import 'package:qpc/splash/auth_controller.dart';
+import 'package:qpc/splash/no_connection.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({Key? key}) : super(key: key);

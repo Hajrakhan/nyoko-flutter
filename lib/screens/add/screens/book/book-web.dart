@@ -2,25 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/Utils/functions/parse_error.dart';
-import 'package:nyoko/Utils/functions/validators.dart';
-import 'package:nyoko/Utils/navigation/web-app-bar.dart';
-import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
-import 'package:nyoko/backend/add-services.dart';
-import 'package:nyoko/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/not-used-screen/bookings/create-booking/widgets/select-location-screen.dart';
-import 'package:nyoko/not-used-screen/bookings/create-booking/widgets/timerangepick.dart';
-import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/screens/add/add-controller.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/models/quote.dart';
-import 'package:nyoko/models/stepModel.dart';
-import 'package:nyoko/screens/settings/profile/widgets/inpurfeild.dart';
-import 'package:nyoko/splash/auth_controller.dart';
-import 'package:nyoko/backend/auth.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/routes.dart';
+import 'package:qpc/Utils/functions/parse_error.dart';
+import 'package:qpc/Utils/functions/validators.dart';
+import 'package:qpc/Utils/navigation/web-app-bar.dart';
+import 'package:qpc/Utils/text_consts/text_field_hints.dart';
+import 'package:qpc/backend/add-services.dart';
+import 'package:qpc/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
+import 'package:qpc/not-used-screen/bookings/create-booking/widgets/select-location-screen.dart';
+import 'package:qpc/not-used-screen/bookings/create-booking/widgets/timerangepick.dart';
+import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qpc/screens/add/add-controller.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/models/quote.dart';
+import 'package:qpc/models/stepModel.dart';
+import 'package:qpc/screens/settings/profile/widgets/inpurfeild.dart';
+import 'package:qpc/splash/auth_controller.dart';
+import 'package:qpc/backend/auth.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
@@ -1000,36 +1000,41 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
         Padding(
           padding: const EdgeInsets.only(bottom: 16, top: 16),
           child: ElevatedButton(
-            onPressed: _isLoading ? null : (currentStep == totalSteps - 1 
-                ? () => _createQuote(1) // Use default package ID since package selection step is removed
-                : () => handleNext(totalSteps)),
+            onPressed: _isLoading
+                ? null
+                : (currentStep == totalSteps - 1
+                    ? () => _createQuote(
+                        1) // Use default package ID since package selection step is removed
+                    : () => handleNext(totalSteps)),
             style: ElevatedButton.styleFrom(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+              padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
               backgroundColor: ColorConsts.kHeadingsAndLogosColor,
               shape: RoundedRectangleBorder(
                 borderRadius:
                     BorderRadius.circular(AlignmentConstants.borderRadius),
               ),
             ),
-            child: _isLoading ? 
-              const SizedBox(
-                width: 20,
-                height: 20,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  valueColor: AlwaysStoppedAnimation<Color>(Colors.black),
-                ),
-              ) :
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(currentStep == totalSteps - 1 ? "Get Quote" : "Continue", 
-                       style: AppStyles.buttonLarge(Colors.black)),
-                  SizedBox(width: 8),
-                  Icon(Icons.arrow_forward),
-                ],
-              ),
+            child: _isLoading
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      valueColor: AlwaysStoppedAnimation<Color>(Colors.black),
+                    ),
+                  )
+                : Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                          currentStep == totalSteps - 1
+                              ? "Get Quote"
+                              : "Continue",
+                          style: AppStyles.buttonLarge(Colors.black)),
+                      SizedBox(width: 8),
+                      Icon(Icons.arrow_forward),
+                    ],
+                  ),
           ),
         ),
         Row(
@@ -1117,7 +1122,6 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
     );
   }
 
-
   Widget _buildStepContent(int totalSteps, [List<StepModel>? stepsOverride]) {
     final steps = stepsOverride ?? visibleStepsList;
     // Guard: if currentStep is out of range, reset to last valid step
@@ -1149,4 +1153,3 @@ class _RequestQuoteScreenState extends State<BooknowScreenWeb> {
     }
   }
 }
-

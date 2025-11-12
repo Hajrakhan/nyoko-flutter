@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
-import 'package:nyoko/backend/bookings.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/models/bookings.dart';
-import 'package:nyoko/screens/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:qpc/backend/bookings.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/models/bookings.dart';
+import 'package:qpc/screens/settings/profile/controller/profile-controller.dart';
+import 'package:qpc/splash/auth_controller.dart';
 
 class PhotoshootController extends GetxController {
   List<String> get pendingBookingStatus => [

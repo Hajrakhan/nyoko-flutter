@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
 
 Widget potfolioButton2() => Container(
       padding: const EdgeInsets.symmetric(horizontal: 5),

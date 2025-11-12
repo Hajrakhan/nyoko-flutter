@@ -1,11 +1,11 @@
 // ignore: file_names
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/not-used-screen/homescreen/controller/old_home_controller.dart';
-import 'package:nyoko/not-used-screen/homescreen/widgets/image_grid_view.dart';
+import 'package:qpc/Utils/consts/routes.dart';
+import 'package:qpc/not-used-screen/homescreen/controller/old_home_controller.dart';
+import 'package:qpc/not-used-screen/homescreen/widgets/image_grid_view.dart';
 
 class HomeScreenAppNew extends StatefulWidget {
   const HomeScreenAppNew({super.key});

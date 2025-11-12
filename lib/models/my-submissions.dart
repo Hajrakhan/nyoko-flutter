@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:nyoko/models/packages.dart';
-import 'package:nyoko/models/user.dart';
-import 'package:nyoko/screens/feed-screen/feed-screen.dart';
+import 'package:qpc/models/packages.dart';
+import 'package:qpc/models/user.dart';
+import 'package:qpc/screens/feed-screen/feed-screen.dart';
 
 class MySubmissionsModel {
   MySubmissionsModel({

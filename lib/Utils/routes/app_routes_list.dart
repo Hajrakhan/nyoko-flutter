@@ -1,38 +1,38 @@
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/Utils/routes/app_routes.dart';
-import 'package:nyoko/auth/screens/forgot-password/forget_password_screen.dart';
-import 'package:nyoko/auth/screens/login_screen.dart';
-import 'package:nyoko/auth/screens/otp_verification_screen.dart';
-import 'package:nyoko/auth/screens/reset_password_screen.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/screens/photosScreen.dart';
-import 'package:nyoko/screens/add/screens/book/book.dart';
-import 'package:nyoko/not-used-screen/quote/quote.dart';
-import 'package:nyoko/screens/add/add-screen.dart';
-import 'package:nyoko/screens/add/screens/contact-us.dart';
-import 'package:nyoko/screens/add/screens/post-now.dart';
-import 'package:nyoko/screens/recomedation-screen/recomendation-scree.dart';
-import 'package:nyoko/screens/recomedation-screen/saved-locations.dart';
-import 'package:nyoko/screens/user-profile/user-profile.dart';
-import 'package:nyoko/screens/settings/account_settings/screens/change_email_screen.dart';
-import 'package:nyoko/screens/settings/account_settings/screens/change_password_screen.dart';
-import 'package:nyoko/screens/settings/account_settings/screens/delete_account.dart';
-import 'package:nyoko/screens/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/screens/settings/profile/screens/profile-screen.dart';
-import 'package:nyoko/Utils/functions/encryption.dart';
-import 'package:nyoko/screens/settings/screens/account/account-screen.dart';
-import 'package:nyoko/screens/settings/screens/feedback.dart';
-import 'package:nyoko/screens/settings/screens/invite.dart';
-import 'package:nyoko/screens/settings/screens/privacypolicy.dart';
-import 'package:nyoko/screens/settings/screens/terms-and-conditions-screen.dart';
-import 'package:nyoko/screens/location/screen/location.dart';
+import 'package:qpc/Utils/consts/routes.dart';
+import 'package:qpc/Utils/routes/app_routes.dart';
+import 'package:qpc/auth/screens/forgot-password/forget_password_screen.dart';
+import 'package:qpc/auth/screens/login_screen.dart';
+import 'package:qpc/auth/screens/otp_verification_screen.dart';
+import 'package:qpc/auth/screens/reset_password_screen.dart';
+import 'package:qpc/not-used-screen/bookings/booking-detail/screens/photosScreen.dart';
+import 'package:qpc/screens/add/screens/book/book.dart';
+import 'package:qpc/not-used-screen/quote/quote.dart';
+import 'package:qpc/screens/add/add-screen.dart';
+import 'package:qpc/screens/add/screens/contact-us.dart';
+import 'package:qpc/screens/add/screens/post-now.dart';
+import 'package:qpc/screens/recomedation-screen/recomendation-scree.dart';
+import 'package:qpc/screens/recomedation-screen/saved-locations.dart';
+import 'package:qpc/screens/user-profile/user-profile.dart';
+import 'package:qpc/screens/settings/account_settings/screens/change_email_screen.dart';
+import 'package:qpc/screens/settings/account_settings/screens/change_password_screen.dart';
+import 'package:qpc/screens/settings/account_settings/screens/delete_account.dart';
+import 'package:qpc/screens/settings/profile/controller/profile-controller.dart';
+import 'package:qpc/screens/settings/profile/screens/profile-screen.dart';
+import 'package:qpc/Utils/functions/encryption.dart';
+import 'package:qpc/screens/settings/screens/account/account-screen.dart';
+import 'package:qpc/screens/settings/screens/feedback.dart';
+import 'package:qpc/screens/settings/screens/invite.dart';
+import 'package:qpc/screens/settings/screens/privacypolicy.dart';
+import 'package:qpc/screens/settings/screens/terms-and-conditions-screen.dart';
+import 'package:qpc/screens/location/screen/location.dart';
 
 import '../../auth/screens/signup_screen.dart';
 
-import 'package:nyoko/Utils/functions/web-functions.dart'
-    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
+import 'package:qpc/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:qpc/Utils/functions/random.dart' as js;
 
 class AppRouteList {
   userProfileScreen(_shellNavigatorKey, String path) => GoRoute(

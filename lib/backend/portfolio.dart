@@ -3,8 +3,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 // ignore: implementation_imports
 import 'package:http/src/streamed_response.dart';
-import 'package:nyoko/Utils/functions/api.dart';
-import 'package:nyoko/models/portfolio-images.dart';
+import 'package:qpc/Utils/functions/api.dart';
+import 'package:qpc/models/portfolio-images.dart';
 
 class Portfolio {
   //get the portfolio

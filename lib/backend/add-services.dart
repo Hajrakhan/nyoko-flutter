@@ -4,17 +4,17 @@ import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:nyoko/Utils/functions/api.dart';
-import 'package:nyoko/Utils/functions/parse_error.dart';
-import 'package:nyoko/backend/dispute.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/models/bookings.dart';
-import 'package:nyoko/models/packages.dart';
-import 'package:nyoko/models/portfolio-images.dart';
-import 'package:nyoko/models/quote.dart';
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:qpc/Utils/functions/api.dart';
+import 'package:qpc/Utils/functions/parse_error.dart';
+import 'package:qpc/backend/dispute.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/models/bookings.dart';
+import 'package:qpc/models/packages.dart';
+import 'package:qpc/models/portfolio-images.dart';
+import 'package:qpc/models/quote.dart';
+import 'package:qpc/splash/auth_controller.dart';
 
-import 'package:nyoko/Utils/functions/facebook_pixel.dart'
-    if (dart.library.io) 'package:nyoko/Utils/functions/facebook-pixel-app.dart'
+import 'package:qpc/Utils/functions/facebook_pixel.dart'
+    if (dart.library.io) 'package:qpc/Utils/functions/facebook-pixel-app.dart'
     as facebookPixel;
 
 class AddServices {

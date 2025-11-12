@@ -3,11 +3,12 @@ import 'dart:io';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nyoko/backend/auth.dart';
-import 'package:nyoko/backend/common.dart';
-import 'package:nyoko/models/contactus.dart';
-import 'package:nyoko/models/feedback.dart';
-import 'package:nyoko/models/invite.dart';
+import 'package:qpc/backend/auth.dart';
+import 'package:qpc/backend/common.dart';
+import 'package:qpc/models/contactus.dart';
+import 'package:qpc/models/feedback.dart';
+import 'package:qpc/models/invite.dart';
+
 Future<Map<String, dynamic>> loadTestData() async {
   final file = File('test/integration_test/test_data.json');
   final jsonString = await file.readAsString();
@@ -24,8 +25,8 @@ void main() {
     setUp(() async {
       await Auth.logout();
       final testData = await loadTestData();
-  final loginData = testData['olduser'];
-          await Auth.login(loginData['email'], loginData['password'], false);
+      final loginData = testData['olduser'];
+      await Auth.login(loginData['email'], loginData['password'], false);
     });
 
     test("contactUs", () async {
@@ -53,8 +54,8 @@ void main() {
 
       expect(statusCode, 201);
     });
-    
-     test("sendFeedback with empty fields", () async {
+
+    test("sendFeedback with empty fields", () async {
       final feedbackModel = FeedbackModel(
         name: "",
         email: "",
@@ -69,9 +70,9 @@ void main() {
 
     test("sendInvite", () async {
       await Auth.logout();
-       final testData = await loadTestData();
-    final loginData = testData['olduser'];
-    await Auth.login(loginData['email'], loginData['password'], false);
+      final testData = await loadTestData();
+      final loginData = testData['olduser'];
+      await Auth.login(loginData['email'], loginData['password'], false);
       final inviteModel = InviteModel(
         email: "invitee@nyoko.com",
       );

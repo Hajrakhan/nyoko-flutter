@@ -11,30 +11,30 @@ import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:http/http.dart' as http;
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/icons.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/Utils/consts/web-styles.dart';
-import 'package:nyoko/Utils/functions/encryption.dart';
-import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
-import 'package:nyoko/Utils/reused-widgets/button.dart';
-import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
-import 'package:nyoko/backend/bookings.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/screens/external-linkk-screen.dart';
-import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/common.dart';
-import 'package:nyoko/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
-import 'package:nyoko/models/my-shoots.dart';
-import 'package:nyoko/models/my-submissions.dart';
-import 'package:nyoko/models/portfolio-images.dart';
-import 'package:nyoko/screens/user-profile/settings-drawer.dart';
-import 'package:nyoko/screens/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/screens/settings/profile/controller/user-profile-controller.dart';
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/icons.dart';
+import 'package:qpc/Utils/consts/routes.dart';
+import 'package:qpc/Utils/consts/web-styles.dart';
+import 'package:qpc/Utils/functions/encryption.dart';
+import 'package:qpc/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:qpc/Utils/reused-widgets/button.dart';
+import 'package:qpc/Utils/text_consts/errors/validation_errors.dart';
+import 'package:qpc/backend/bookings.dart';
+import 'package:qpc/not-used-screen/bookings/booking-detail/screens/external-linkk-screen.dart';
+import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qpc/common.dart';
+import 'package:qpc/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
+import 'package:qpc/models/my-shoots.dart';
+import 'package:qpc/models/my-submissions.dart';
+import 'package:qpc/models/portfolio-images.dart';
+import 'package:qpc/screens/user-profile/settings-drawer.dart';
+import 'package:qpc/screens/settings/profile/controller/profile-controller.dart';
+import 'package:qpc/screens/settings/profile/controller/user-profile-controller.dart';
+import 'package:qpc/splash/auth_controller.dart';
 
-import 'package:nyoko/Utils/functions/web-functions.dart'
-    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
+import 'package:qpc/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:qpc/Utils/functions/random.dart' as js;
 
 // Mock album model
 class Album {

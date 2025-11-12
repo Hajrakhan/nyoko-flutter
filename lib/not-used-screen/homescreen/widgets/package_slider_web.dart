@@ -1,12 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/Utils/functions/encryption.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/widgets/booking-detail-widgets.dart';
-import 'package:nyoko/models/photogapherProfile.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/routes.dart';
+import 'package:qpc/Utils/functions/encryption.dart';
+import 'package:qpc/not-used-screen/bookings/booking-detail/widgets/booking-detail-widgets.dart';
+import 'package:qpc/models/photogapherProfile.dart';
 import 'package:shimmer/shimmer.dart';
 
 class PackagesSliderWeb extends StatefulWidget {

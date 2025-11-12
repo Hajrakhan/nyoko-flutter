@@ -8,15 +8,15 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/widgets/map-theme.dart';
-import 'package:nyoko/screens/common-widgets/appbar-with-notification.dart';
-import 'package:nyoko/screens/location/screen/location.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/widgets/map-theme.dart';
+import 'package:qpc/screens/common-widgets/appbar-with-notification.dart';
+import 'package:qpc/screens/location/screen/location.dart';
 import '../../Utils/consts/color_consts.dart';
 import 'controller/map_controller.dart';
 import '../../not-used-screen/homescreen/models/mapLocation.dart';
 import 'widgets/location_card.dart';
-import 'package:nyoko/backend/analytics.dart';
+import 'package:qpc/backend/analytics.dart';
 
 class HomeScreenMap extends StatefulWidget {
   const HomeScreenMap({super.key});

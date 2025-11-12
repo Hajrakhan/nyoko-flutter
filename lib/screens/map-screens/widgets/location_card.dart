@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/splash/auth_controller.dart';
 import '../../../not-used-screen/homescreen/models/mapLocation.dart';
 import 'dart:ui';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:nyoko/backend/search.dart';
+import 'package:qpc/backend/search.dart';
 
 class LocationCard extends StatefulWidget {
   final ExploreLocation location;

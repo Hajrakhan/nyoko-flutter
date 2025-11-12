@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:nyoko/models/portfolio-images.dart';
+import 'package:qpc/models/portfolio-images.dart';
 import 'package:photo_view/photo_view.dart';
 import 'dart:convert';
 

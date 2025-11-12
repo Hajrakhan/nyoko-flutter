@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/backend/feed-service.dart';
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:qpc/backend/feed-service.dart';
+import 'package:qpc/splash/auth_controller.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/screens/common-widgets/appbar-with-notification.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/screens/common-widgets/appbar-with-notification.dart';
 
 class FeedScreen extends StatefulWidget {
   const FeedScreen({super.key});

@@ -1,15 +1,15 @@
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/text_consts/app_strings.dart';
-import 'package:nyoko/auth/widgets/reused_widgets.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/widgets/bookings_list.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/widgets/loading_card.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/functions/tab_bar_properties.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/text_consts/app_strings.dart';
+import 'package:qpc/auth/widgets/reused_widgets.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/widgets/bookings_list.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/widgets/loading_card.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/functions/tab_bar_properties.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
 
 class PhotoshootScreenApp extends StatefulWidget {
   PhotoshootScreenApp({super.key});

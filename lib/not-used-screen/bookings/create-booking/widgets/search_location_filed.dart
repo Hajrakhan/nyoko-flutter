@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/functions/autocompletetextfieldplaces.dart';
-import 'package:nyoko/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/models/prediction.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/functions/autocompletetextfieldplaces.dart';
+import 'package:qpc/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
+import 'package:qpc/models/prediction.dart';
 
 autoCompleteTextFieldWeb(bool isMapDragged, {bool isWeb = false}) {
   CreateBookingController createBookingController = Get.find();

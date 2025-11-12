@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/icons.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/Utils/functions/encryption.dart';
-import 'package:nyoko/auth/widgets/reused_widgets.dart';
-import 'package:nyoko/not-used-screen/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
-import 'package:nyoko/screens/notifications/controller/chat_controller.dart';
-import 'package:nyoko/screens/settings/profile/controller/profile-controller.dart';
-import 'package:nyoko/screens/settings/setting-controller.dart';
-import 'package:nyoko/screens/settings/widgets/settingTile.dart';
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/icons.dart';
+import 'package:qpc/Utils/consts/routes.dart';
+import 'package:qpc/Utils/functions/encryption.dart';
+import 'package:qpc/auth/widgets/reused_widgets.dart';
+import 'package:qpc/not-used-screen/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
+import 'package:qpc/screens/notifications/controller/chat_controller.dart';
+import 'package:qpc/screens/settings/profile/controller/profile-controller.dart';
+import 'package:qpc/screens/settings/setting-controller.dart';
+import 'package:qpc/screens/settings/widgets/settingTile.dart';
+import 'package:qpc/splash/auth_controller.dart';
 import 'package:shimmer/shimmer.dart';
 
 class SettingScreen extends StatelessWidget {

@@ -3,15 +3,15 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/icons.dart';
-import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
-import 'package:nyoko/Utils/text_consts/app_strings.dart';
-import 'package:nyoko/not-used-screen/becomeaph/become-photo-controller.dart';
-import 'package:nyoko/not-used-screen/packages/packages-controller.dart';
-import 'package:nyoko/screens/settings/profile/controller/profile-controller.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/icons.dart';
+import 'package:qpc/Utils/reused-widgets/infowidget.dart';
+import 'package:qpc/Utils/text_consts/app_strings.dart';
+import 'package:qpc/not-used-screen/becomeaph/become-photo-controller.dart';
+import 'package:qpc/not-used-screen/packages/packages-controller.dart';
+import 'package:qpc/screens/settings/profile/controller/profile-controller.dart';
 import 'package:shimmer/shimmer.dart';
 
 class BecomePhotographerReusedWidgets {

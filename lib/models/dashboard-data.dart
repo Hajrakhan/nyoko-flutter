@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:nyoko/models/user.dart';
+import 'package:qpc/models/user.dart';
 
 DashbaordData dashbaordDataFromJson(String str) =>
     DashbaordData.fromJson(json.decode(str));

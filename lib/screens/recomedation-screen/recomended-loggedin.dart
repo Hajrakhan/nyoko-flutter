@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/consts/app_styles.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/screens/map-screens/controller/map_controller.dart';
-import 'package:nyoko/screens/map-screens/widgets/location_card.dart';
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/screens/map-screens/controller/map_controller.dart';
+import 'package:qpc/screens/map-screens/widgets/location_card.dart';
+import 'package:qpc/splash/auth_controller.dart';
 
 class RecomendedLoggedInScreen extends StatefulWidget {
   RecomendedLoggedInScreen({

@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:nyoko/not-used-screen/bookings/view-bookings/models/bookings.dart';
-import 'package:nyoko/models/deliverable.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/models/bookings.dart';
+import 'package:qpc/models/deliverable.dart';
 
 class MyShootsModel {
   MyShootsModel({

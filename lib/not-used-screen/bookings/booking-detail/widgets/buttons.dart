@@ -7,22 +7,22 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/icons.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/Utils/reused-widgets/button.dart';
-import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
-import 'package:nyoko/Utils/text_consts/message_texts.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/controller/booking-detail-controller.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/widgets/booking-detail-widgets.dart';
-import 'package:nyoko/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:nyoko/not-used-screen/bookings/create-booking/screens/revise-booking.dart';
-import 'package:nyoko/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/screens/external-linkk-screen.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/icons.dart';
+import 'package:qpc/Utils/consts/routes.dart';
+import 'package:qpc/Utils/reused-widgets/button.dart';
+import 'package:qpc/Utils/text_consts/errors/validation_errors.dart';
+import 'package:qpc/Utils/text_consts/message_texts.dart';
+import 'package:qpc/not-used-screen/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:qpc/not-used-screen/bookings/booking-detail/widgets/booking-detail-widgets.dart';
+import 'package:qpc/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
+import 'package:qpc/not-used-screen/bookings/create-booking/screens/revise-booking.dart';
+import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qpc/not-used-screen/bookings/booking-detail/screens/external-linkk-screen.dart';
 import 'package:path/path.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:nyoko/Utils/functions/web-functions.dart'
-    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
+import 'package:qpc/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:qpc/Utils/functions/random.dart' as js;
 
 class BookingButtons {
   attachLink(bookingStatus, bookingId, context, isWeb) {

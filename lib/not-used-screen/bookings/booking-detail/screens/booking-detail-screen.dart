@@ -2,11 +2,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/controller/booking-detail-controller.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/screens/booking-detail-app.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/screens/booking-detail-web.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/models/bookings.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:qpc/not-used-screen/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:qpc/not-used-screen/bookings/booking-detail/screens/booking-detail-app.dart';
+import 'package:qpc/not-used-screen/bookings/booking-detail/screens/booking-detail-web.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/models/bookings.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
 
 class ViewBookingDetailScreen extends StatefulWidget {
   final int bookingId;

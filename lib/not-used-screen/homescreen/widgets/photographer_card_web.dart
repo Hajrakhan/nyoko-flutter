@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/Utils/consts/web-styles.dart';
-import 'package:nyoko/Utils/functions/image_loader.dart';
-import 'package:nyoko/not-used-screen/homescreen/models/searchedUser.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/web-styles.dart';
+import 'package:qpc/Utils/functions/image_loader.dart';
+import 'package:qpc/not-used-screen/homescreen/models/searchedUser.dart';
 
 class PhotographerCardWeb extends StatelessWidget {
   PhotographerCardWeb({super.key, this.user, this.onBookmark});

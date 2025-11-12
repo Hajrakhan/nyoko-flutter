@@ -1,5 +1,5 @@
-import 'package:nyoko/models/file.dart';
-import 'package:nyoko/models/portfolio-images.dart';
+import 'package:qpc/models/file.dart';
+import 'package:qpc/models/portfolio-images.dart';
 
 class MapLocationCategory {
   String? id;

@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:nyoko/Utils/functions/api.dart';
-import 'package:nyoko/models/location.dart';
+import 'package:qpc/Utils/functions/api.dart';
+import 'package:qpc/models/location.dart';
 
 class LocationData {
   //get all locations

@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
-import 'package:nyoko/screens/map-screens/controller/map_controller.dart';
-import 'package:nyoko/screens/recomedation-screen/recomended-loggedin.dart';
-import 'package:nyoko/screens/recomedation-screen/recomendation-loggedout.dart';
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/screens/map-screens/controller/map_controller.dart';
+import 'package:qpc/screens/recomedation-screen/recomended-loggedin.dart';
+import 'package:qpc/screens/recomedation-screen/recomendation-loggedout.dart';
+import 'package:qpc/splash/auth_controller.dart';
 
 class RecomedationScreen extends StatefulWidget {
   const RecomedationScreen({super.key});

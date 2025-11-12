@@ -2,11 +2,11 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/functions/api.dart';
-import 'package:nyoko/models/deliverable.dart';
-import 'package:nyoko/models/dropboxFile.dart';
-import 'package:nyoko/models/publicportfolio.dart';
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:qpc/Utils/functions/api.dart';
+import 'package:qpc/models/deliverable.dart';
+import 'package:qpc/models/dropboxFile.dart';
+import 'package:qpc/models/publicportfolio.dart';
+import 'package:qpc/splash/auth_controller.dart';
 
 class PhotovaultBackend {
   //make dilivery folder

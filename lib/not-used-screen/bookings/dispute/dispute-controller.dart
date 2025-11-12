@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
-import 'package:nyoko/backend/bookings.dart';
-import 'package:nyoko/backend/dispute.dart';
-import 'package:nyoko/not-used-screen/bookings/booking-detail/controller/booking-detail-controller.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:qpc/Utils/text_consts/errors/validation_errors.dart';
+import 'package:qpc/backend/bookings.dart';
+import 'package:qpc/backend/dispute.dart';
+import 'package:qpc/not-used-screen/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
 
 class DisputeController extends GetxController {
   RxString error = "".obs;

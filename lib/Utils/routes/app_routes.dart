@@ -3,21 +3,21 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:meta_seo/meta_seo.dart';
-import 'package:nyoko/Utils/functions/encryption.dart';
-import 'package:nyoko/Utils/routes/app_routes_list.dart';
-import 'package:nyoko/Utils/navigation/bottombarnew.dart';
-import 'package:nyoko/auth/controller/login_controller.dart';
-import 'package:nyoko/not-used-screen/bookings/view-bookings/screens/bookings_screen-app.dart';
-import 'package:nyoko/screens/map-screens/map_screen.dart';
-import 'package:nyoko/screens/notifications/screens/notifications/notifications.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/screens/feed-screen/feed-screen.dart';
-import 'package:nyoko/splash/auth_controller.dart';
-import 'package:nyoko/splash/splash_screen.dart';
+import 'package:qpc/Utils/functions/encryption.dart';
+import 'package:qpc/Utils/routes/app_routes_list.dart';
+import 'package:qpc/Utils/navigation/bottombarnew.dart';
+import 'package:qpc/auth/controller/login_controller.dart';
+import 'package:qpc/not-used-screen/bookings/view-bookings/screens/bookings_screen-app.dart';
+import 'package:qpc/screens/map-screens/map_screen.dart';
+import 'package:qpc/screens/notifications/screens/notifications/notifications.dart';
+import 'package:qpc/Utils/consts/routes.dart';
+import 'package:qpc/screens/feed-screen/feed-screen.dart';
+import 'package:qpc/splash/auth_controller.dart';
+import 'package:qpc/splash/splash_screen.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 
-import 'package:nyoko/Utils/functions/web-functions.dart'
-    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
+import 'package:qpc/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:qpc/Utils/functions/random.dart' as js;
 
 Future<bool?> internetConnection() async {
   try {

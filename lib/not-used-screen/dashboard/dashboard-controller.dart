@@ -1,10 +1,10 @@
 import 'package:get/get.dart';
-import 'package:nyoko/backend/profile.dart';
-import 'package:nyoko/backend/transactions.dart';
-import 'package:nyoko/backend/user.dart';
-import 'package:nyoko/models/checklist.dart';
-import 'package:nyoko/models/dashboard-data.dart';
-import 'package:nyoko/models/topten.dart';
+import 'package:qpc/backend/profile.dart';
+import 'package:qpc/backend/transactions.dart';
+import 'package:qpc/backend/user.dart';
+import 'package:qpc/models/checklist.dart';
+import 'package:qpc/models/dashboard-data.dart';
+import 'package:qpc/models/topten.dart';
 
 class DashboardController extends GetxController {
   RxBool isLoading = false.obs;

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
 
 class NoPhotoshoot extends StatelessWidget {
   NoPhotoshoot({super.key, this.index, this.isWeb = false});

@@ -5,22 +5,22 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nyoko/Utils/functions/encryption.dart';
-import 'package:nyoko/Utils/navigation/bottombarnew.dart';
-import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
-import 'package:nyoko/Utils/text_consts/message_texts.dart';
-import 'package:nyoko/Utils/consts/routes.dart';
-import 'package:nyoko/auth/controller/reset_password_controller.dart';
-import 'package:nyoko/auth/controller/signup_controller.dart';
-import 'package:nyoko/backend/auth.dart';
-import 'package:nyoko/auth/models/login.dart';
-import 'package:nyoko/main.dart';
-import 'package:nyoko/screens/notifications/controller/chat_controller.dart';
-import 'package:nyoko/screens/settings/setting-controller.dart';
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:qpc/Utils/functions/encryption.dart';
+import 'package:qpc/Utils/navigation/bottombarnew.dart';
+import 'package:qpc/Utils/text_consts/errors/validation_errors.dart';
+import 'package:qpc/Utils/text_consts/message_texts.dart';
+import 'package:qpc/Utils/consts/routes.dart';
+import 'package:qpc/auth/controller/reset_password_controller.dart';
+import 'package:qpc/auth/controller/signup_controller.dart';
+import 'package:qpc/backend/auth.dart';
+import 'package:qpc/auth/models/login.dart';
+import 'package:qpc/main.dart';
+import 'package:qpc/screens/notifications/controller/chat_controller.dart';
+import 'package:qpc/screens/settings/setting-controller.dart';
+import 'package:qpc/splash/auth_controller.dart';
 
 import '../../Utils/text_consts/loading_message.dart';
-import 'package:nyoko/backend/analytics.dart';
+import 'package:qpc/backend/analytics.dart';
 
 class LoginController extends GetxController {
   Rx<TextEditingController> emailController = TextEditingController().obs;

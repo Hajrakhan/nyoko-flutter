@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/consts/alignment_consts.dart';
-import 'package:nyoko/Utils/navigation/web-app-bar.dart';
-import 'package:nyoko/screens/notifications/controller/notification_controller.dart';
+import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qpc/Utils/navigation/web-app-bar.dart';
+import 'package:qpc/screens/notifications/controller/notification_controller.dart';
 
 import '../../tabs/notification_tab.dart';
 

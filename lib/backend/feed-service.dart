@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'package:get/get.dart';
-import 'package:nyoko/Utils/functions/api.dart';
-import 'package:nyoko/screens/feed-screen/feed-screen.dart';
-import 'package:nyoko/splash/auth_controller.dart';
+import 'package:qpc/Utils/functions/api.dart';
+import 'package:qpc/screens/feed-screen/feed-screen.dart';
+import 'package:qpc/splash/auth_controller.dart';
 
 class FeedService {
   //call the getBookings api on init

@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
-import 'package:nyoko/models/review.dart';
-import 'package:nyoko/Utils/functions/api.dart';
-import 'package:nyoko/Utils/consts/env_file.dart';
+import 'package:qpc/models/review.dart';
+import 'package:qpc/Utils/functions/api.dart';
+import 'package:qpc/Utils/consts/env_file.dart';
 
 class ReviewController extends GetxController {
   final RxList<Review> reviews = <Review>[].obs;
