@@ -6,10 +6,8 @@ import 'package:go_router/go_router.dart';
 import 'package:qpc/Utils/consts/alignment_consts.dart';
 import 'package:qpc/Utils/consts/color_consts.dart';
 import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/functions/api.dart';
 import 'package:qpc/Utils/consts/routes.dart';
 import 'package:qpc/Utils/functions/validators.dart';
-import 'package:qpc/Utils/navigation/web-app-bar.dart';
 import 'package:qpc/Utils/text_consts/text_field_hints.dart' show TextFieldHint;
 import 'package:qpc/auth/controller/signup_controller.dart';
 import 'package:qpc/backend/auth.dart';
@@ -1455,7 +1453,7 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
                     'name': cat?.name,
                   })
               .toList(),
-          'category_count': selectedCategory.length,
+          'category_count': selectedCategory,
         };
       case 7:
         return {
@@ -1484,7 +1482,7 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
                 'name': cat?.name,
               })
           .toList(),
-      'category_count': selectedCategory.length,
+      'category_count': selectedCategory,
       'name': controller.nameController.value.text.trim(),
       'email': controller.emailController.value.text.trim(),
       'phone': controller.phoneNumberController.value.text.trim(),

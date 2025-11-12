@@ -17,6 +17,7 @@ import 'package:qpc/Utils/widgets/map-theme.dart';
 import 'package:qpc/screens/common-widgets/appbar-with-notification.dart';
 import 'package:qpc/screens/location/screen/location.dart';
 import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/screens/map-screens/widgets/map_filter_modal.dart';
 import 'controller/map_controller.dart';
 import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
 import 'widgets/location_card.dart';
@@ -543,11 +544,10 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
     final isTablet = MediaQuery.of(context).size.shortestSide >= 600;
 
     return Scaffold(
-      backgroundColor: ColorConsts.kBackgroundColor,
-      extendBodyBehindAppBar: true,
-      appBar: _isFilterModalOpen ? null : appBarWithNotification(context),
-      body: Stack(
-        children: [
+        backgroundColor: ColorConsts.kBackgroundColor,
+        extendBodyBehindAppBar: true,
+        appBar: _isFilterModalOpen ? null : appBarWithNotification(context),
+        body: Stack(children: [
           // Main content
           Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -768,267 +768,273 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                 children: [
                                   Positioned.fill(
                                       child: GestureDetector(
-                                    onTap: _dismissLocationCard,
-                                    behavior: HitTestBehavior.translucent,
-                                    child: Obx(() {
-                                      // Access reactive values to ensure Obx rebuilds when they change
-                                      final _ = controller.currentZoom.value;
-                                      final __ = controller.showHeatmap.value;
-                                      final ___ =
-                                          controller.heatmapPoints.length;
-                                      final ____ =
-                                          controller.mapLocations.length;
-                                      // Access visible bounds to trigger rebuild when it changes
-                                      final _____ = _visibleBounds;
-                                      return GoogleMap(
-                                        mapType: MapType.normal,
-                                        initialCameraPosition:
-                                            _initialCameraPosition,
-                                        // Qatar-only bounds
+                                          onTap: _dismissLocationCard,
+                                          behavior: HitTestBehavior.translucent,
+                                          child: Obx(() {
+                                            // Access reactive values to ensure Obx rebuilds when they change
+                                            final _ =
+                                                controller.currentZoom.value;
+                                            final __ =
+                                                controller.showHeatmap.value;
+                                            final ___ =
+                                                controller.heatmapPoints.length;
+                                            final ____ =
+                                                controller.mapLocations.length;
+                                            // Access visible bounds to trigger rebuild when it changes
+                                            final _____ = _visibleBounds;
+                                            return GoogleMap(
+                                              mapType: MapType.normal,
+                                              initialCameraPosition:
+                                                  _initialCameraPosition,
+                                              // Qatar-only bounds
 
-                                        minMaxZoomPreference:
-                                            const MinMaxZoomPreference(7, 20),
-                                        markers: _buildMarkers(
-                                            controller.mapLocations),
-                                        heatmaps: _buildHeatmaps(),
-                                        onCameraMove:
-                                            (CameraPosition position) async {
-                                          controller
-                                              .updateZoomLevel(position.zoom);
-                                          controller.updateMapCenter(
-                                              position.target.latitude,
-                                              position.target.longitude);
+                                              minMaxZoomPreference:
+                                                  const MinMaxZoomPreference(
+                                                      7, 20),
+                                              markers: _buildMarkers(
+                                                  controller.mapLocations),
+                                              heatmaps: _buildHeatmaps(),
+                                              onCameraMove: (CameraPosition
+                                                  position) async {
+                                                controller.updateZoomLevel(
+                                                    position.zoom);
+                                                controller.updateMapCenter(
+                                                    position.target.latitude,
+                                                    position.target.longitude);
 
-                                          // Update visible bounds for filtering locations (throttled)
-                                          final now = DateTime.now();
-                                          if (_mapController != null &&
-                                              (_lastBoundsUpdate == null ||
-                                                  now.difference(
-                                                          _lastBoundsUpdate!) >
-                                                      _boundsUpdateInterval)) {
-                                            try {
-                                              final bounds =
-                                                  await _mapController!
-                                                      .getVisibleRegion();
-                                              setState(() {
-                                                _visibleBounds = bounds;
-                                                _lastBoundsUpdate = now;
-                                              });
-                                            } catch (e) {
-                                              // If getting bounds fails, continue without filtering
-                                              print(
-                                                  'Error getting visible bounds: $e');
-                                            }
-                                          }
+                                                // Update visible bounds for filtering locations (throttled)
+                                                final now = DateTime.now();
+                                                if (_mapController != null &&
+                                                    (_lastBoundsUpdate ==
+                                                            null ||
+                                                        now.difference(
+                                                                _lastBoundsUpdate!) >
+                                                            _boundsUpdateInterval)) {
+                                                  try {
+                                                    final bounds =
+                                                        await _mapController!
+                                                            .getVisibleRegion();
+                                                    setState(() {
+                                                      _visibleBounds = bounds;
+                                                      _lastBoundsUpdate = now;
+                                                    });
+                                                  } catch (e) {
+                                                    // If getting bounds fails, continue without filtering
+                                                    print(
+                                                        'Error getting visible bounds: $e');
+                                                  }
+                                                }
 
-                                          // Pre-generate place name icons for visible locations when zooming to 18+
-                                          if (position.zoom >=
-                                              MapController
-                                                  .placeNameZoomThreshold) {
-                                            _preGeneratePlaceNameIcons();
-                                          } else if (position.zoom >=
-                                              MapController
-                                                  .heatmapZoomThreshold) {
-                                            // Pre-generate category icons when showing individual markers
-                                            _preGenerateCategoryIcons();
-                                          }
-                                        },
-                                        onMapCreated: (controllerMap) async {
-                                          await controllerMap
-                                              .setMapStyle(darkMapStyle);
+                                                // Pre-generate place name icons for visible locations when zooming to 18+
+                                                if (position.zoom >=
+                                                    MapController
+                                                        .placeNameZoomThreshold) {
+                                                  _preGeneratePlaceNameIcons();
+                                                } else if (position.zoom >=
+                                                    MapController
+                                                        .heatmapZoomThreshold) {
+                                                  // Pre-generate category icons when showing individual markers
+                                                  _preGenerateCategoryIcons();
+                                                }
+                                              },
+                                              onMapCreated:
+                                                  (controllerMap) async {
+                                                await controllerMap
+                                                    .setMapStyle(darkMapStyle);
 
-                                          // Get initial visible bounds
-                                          try {
-                                            final bounds = await controllerMap
-                                                .getVisibleRegion();
-                                            setState(() {
-                                              _visibleBounds = bounds;
-                                            });
-                                          } catch (e) {
-                                            print(
-                                                'Error getting initial visible bounds: $e');
-                                          }
+                                                // Get initial visible bounds
+                                                try {
+                                                  final bounds =
+                                                      await controllerMap
+                                                          .getVisibleRegion();
+                                                  setState(() {
+                                                    _visibleBounds = bounds;
+                                                  });
+                                                } catch (e) {
+                                                  print(
+                                                      'Error getting initial visible bounds: $e');
+                                                }
 
-                                          if (currentLocation != null) {
-                                            controllerMap.animateCamera(
-                                              CameraUpdate.newLatLngZoom(
-                                                currentLocation!,
-                                                15,
-                                              ),
+                                                if (currentLocation != null) {
+                                                  controllerMap.animateCamera(
+                                                    CameraUpdate.newLatLngZoom(
+                                                      currentLocation!,
+                                                      15,
+                                                    ),
+                                                  );
+                                                  currentLocation = null;
+                                                } else if (controller
+                                                        .selectedLocation !=
+                                                    null) {
+                                                  controllerMap.animateCamera(
+                                                    CameraUpdate.newLatLngZoom(
+                                                      LatLng(
+                                                          controller
+                                                              .selectedLocation!
+                                                              .latitude,
+                                                          controller
+                                                              .selectedLocation!
+                                                              .longitude),
+                                                      15,
+                                                    ),
+                                                  );
+                                                }
+
+                                                if (!_isMapCreated &&
+                                                    !_controller.isCompleted) {
+                                                  _isMapCreated = true;
+                                                  _mapController =
+                                                      controllerMap;
+                                                  _controller
+                                                      .complete(controllerMap);
+                                                  _isMapReady = true;
+
+                                                  // Update visible bounds after map is ready
+                                                  try {
+                                                    final bounds =
+                                                        await controllerMap
+                                                            .getVisibleRegion();
+                                                    setState(() {
+                                                      _visibleBounds = bounds;
+                                                    });
+                                                  } catch (e) {
+                                                    print(
+                                                        'Error getting visible bounds after map ready: $e');
+                                                  }
+                                                }
+                                              },
+                                              myLocationEnabled: true,
+                                              myLocationButtonEnabled: true,
+                                              zoomControlsEnabled: false,
+                                              buildingsEnabled: false,
+                                              mapToolbarEnabled: false,
+                                              scrollGesturesEnabled: true,
+                                              zoomGesturesEnabled: true,
                                             );
-                                            currentLocation = null;
-                                          } else if (controller
-                                                  .selectedLocation !=
-                                              null) {
-                                            controllerMap.animateCamera(
-                                              CameraUpdate.newLatLngZoom(
-                                                LatLng(
-                                                    controller.selectedLocation!
-                                                        .latitude,
-                                                    controller.selectedLocation!
-                                                        .longitude),
-                                                15,
-                                              ),
-                                            );
-                                          }
-
-                                          if (!_isMapCreated &&
-                                              !_controller.isCompleted) {
-                                            _isMapCreated = true;
-                                            _mapController = controllerMap;
-                                            _controller.complete(controllerMap);
-                                            _isMapReady = true;
-
-                                            // Update visible bounds after map is ready
-                                            try {
-                                              final bounds = await controllerMap
-                                                  .getVisibleRegion();
-                                              setState(() {
-                                                _visibleBounds = bounds;
-                                              });
-                                            } catch (e) {
-                                              print(
-                                                  'Error getting visible bounds after map ready: $e');
-                                            }
-                                          }
-                                        },
-                                        myLocationEnabled: true,
-                                        myLocationButtonEnabled: true,
-                                        zoomControlsEnabled: false,
-                                        buildingsEnabled: false,
-                                        mapToolbarEnabled: false,
-                                        scrollGesturesEnabled: true,
-                                        zoomGesturesEnabled: true,
-                                      ),
-                                    )),
-                                    if (controller.selectedLocation != null)
-                                      Positioned(
-                                        left: 0,
-                                        right: 0,
-                                        bottom: 32,
-                                        child: Center(
-                                          child: GestureDetector(
-                                            onTap: () {},
-                                            child: Dismissible(
-                                              key: ValueKey(controller
-                                                  .selectedLocation!.id),
-                                              direction: DismissDirection.down,
-                                              onDismissed: (_) =>
-                                                  _dismissLocationCard(),
-                                              child: Container(
-                                                constraints:
-                                                    const BoxConstraints(
-                                                        maxWidth: 400),
-                                                margin:
-                                                    const EdgeInsets.symmetric(
-                                                        horizontal: 24),
-                                                child: Material(
-                                                  color: Colors.transparent,
-                                                  child: Stack(
-                                                    children: [
-                                                      Container(
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(16),
-                                                          boxShadow: const [
-                                                            BoxShadow(
-                                                              blurRadius: 24,
-                                                              spreadRadius: 2,
-                                                              offset:
-                                                                  Offset(0, 8),
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        child: LocationCard(
-                                                          location: controller
-                                                              .selectedLocation!,
-                                                          onTap: () async {
-                                                            GoRouter.of(context)
-                                                                .go('/home/location/${controller.selectedLocation!.slug}');
-                                                          },
-                                                          smallCard: true,
-                                                          animateOnBuild: false,
-                                                        ),
-                                                      ),
-                                                      Positioned(
-                                                        top: 10,
-                                                        right: 10,
-                                                        child: GestureDetector(
-                                                          onTap:
-                                                              _dismissLocationCard,
-                                                          child: Container(
-                                                            decoration:
-                                                                BoxDecoration(
-                                                              color: Colors
-                                                                  .black
-                                                                  .withOpacity(
-                                                                      0.5),
-                                                              shape: BoxShape
-                                                                  .circle,
-                                                            ),
-                                                            padding:
-                                                                const EdgeInsets
-                                                                    .all(4),
-                                                            child: const Icon(
-                                                                Icons.close,
-                                                                size: 18,
-                                                                color: ColorConsts
-                                                                    .kTextColor),
+                                          }))),
+                                  if (controller.selectedLocation != null)
+                                    Positioned(
+                                      left: 0,
+                                      right: 0,
+                                      bottom: 32,
+                                      child: Center(
+                                        child: GestureDetector(
+                                          onTap: () {},
+                                          child: Dismissible(
+                                            key: ValueKey(controller
+                                                .selectedLocation!.id),
+                                            direction: DismissDirection.down,
+                                            onDismissed: (_) =>
+                                                _dismissLocationCard(),
+                                            child: Container(
+                                              constraints: const BoxConstraints(
+                                                  maxWidth: 400),
+                                              margin:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 24),
+                                              child: Material(
+                                                color: Colors.transparent,
+                                                child: Stack(
+                                                  children: [
+                                                    Container(
+                                                      decoration: BoxDecoration(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(16),
+                                                        boxShadow: const [
+                                                          BoxShadow(
+                                                            blurRadius: 24,
+                                                            spreadRadius: 2,
+                                                            offset:
+                                                                Offset(0, 8),
                                                           ),
+                                                        ],
+                                                      ),
+                                                      child: LocationCard(
+                                                        location: controller
+                                                            .selectedLocation!,
+                                                        onTap: () async {
+                                                          GoRouter.of(context).go(
+                                                              '/home/location/${controller.selectedLocation!.slug}');
+                                                        },
+                                                        smallCard: true,
+                                                        animateOnBuild: false,
+                                                      ),
+                                                    ),
+                                                    Positioned(
+                                                      top: 10,
+                                                      right: 10,
+                                                      child: GestureDetector(
+                                                        onTap:
+                                                            _dismissLocationCard,
+                                                        child: Container(
+                                                          decoration:
+                                                              BoxDecoration(
+                                                            color: Colors.black
+                                                                .withOpacity(
+                                                                    0.5),
+                                                            shape:
+                                                                BoxShape.circle,
+                                                          ),
+                                                          padding:
+                                                              const EdgeInsets
+                                                                  .all(4),
+                                                          child: const Icon(
+                                                              Icons.close,
+                                                              size: 18,
+                                                              color: ColorConsts
+                                                                  .kTextColor),
                                                         ),
                                                       ),
-                                                    ],
-                                                  ),
+                                                    ),
+                                                  ],
                                                 ),
                                               ),
                                             ),
                                           ),
                                         ),
                                       ),
-                                    Positioned(
-                                      bottom: 0,
-                                      child: Container(
-                                        color: ColorConsts.kBackgroundColor,
-                                        height: 2,
-                                        width:
-                                            MediaQuery.of(context).size.width,
-                                      ),
-                                    )
-                                  ],
-                                ),
-                                // List view
-                                controller.mapLocations.isEmpty
-                                    ? const Center(
-                                        child: Text('No locations found'))
-                                    : Obx(() => ListView.builder(
-                                          padding: const EdgeInsets.only(
-                                              bottom: 100, top: 16),
-                                          itemCount:
-                                              controller.mapLocations.length,
-                                          itemBuilder: (context, index) {
-                                            final location =
-                                                controller.mapLocations[index];
-                                            return LocationCard(
-                                              location: location,
-                                              onTap: () async {
-                                                GoRouter.of(context).go(
-                                                    '/home/location/${location.slug}');
-                                              },
-                                            );
-                                          },
-                                        )),
-                              ],
-                            ),
-                          )
-                        : SizedBox())
-                  ],
-                ))
-        // )
-        // ]);
-
-        );
+                                    ),
+                                  Positioned(
+                                    bottom: 0,
+                                    child: Container(
+                                      color: ColorConsts.kBackgroundColor,
+                                      height: 2,
+                                      width: MediaQuery.of(context).size.width,
+                                    ),
+                                  )
+                                ],
+                              ),
+                              // List view
+                              controller.mapLocations.isEmpty
+                                  ? const Center(
+                                      child: Text('No locations found'))
+                                  : Obx(() => ListView.builder(
+                                        padding: const EdgeInsets.only(
+                                            bottom: 100, top: 16),
+                                        itemCount:
+                                            controller.mapLocations.length,
+                                        itemBuilder: (context, index) {
+                                          final location =
+                                              controller.mapLocations[index];
+                                          return LocationCard(
+                                            location: location,
+                                            onTap: () async {
+                                              GoRouter.of(context).go(
+                                                  '/home/location/${location.slug}');
+                                            },
+                                          );
+                                        },
+                                      )),
+                            ],
+                          ),
+                        )
+                      : SizedBox())
+                ],
+              ))
+          // )
+          // ]);
+        ]));
   }
 
   Widget autoCompleteTextField() {
@@ -1231,15 +1237,16 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                       itemBuilder: (context, index) {
                         final location = controller.mapSearchLocations[index];
 
-                    return InkWell(
-                        onTap: () {
-                          controller.searchController.value.text =
-                              location.name;
-                          controller.mapLocations.value = [location];
-                          controller.selectedLocation = location;
-                          controller.mapLocationsLoading.value = false;
-                          controller.mapSearchLocations.clear();
-                          controller.mapSearchLocationsLoading.value = false;
+                        return InkWell(
+                            onTap: () {
+                              controller.searchController.value.text =
+                                  location.name;
+                              controller.mapLocations.value = [location];
+                              controller.selectedLocation = location;
+                              controller.mapLocationsLoading.value = false;
+                              controller.mapSearchLocations.clear();
+                              controller.mapSearchLocationsLoading.value =
+                                  false;
 
                               controller.showMap.value = true;
                               FocusManager.instance.primaryFocus?.unfocus();

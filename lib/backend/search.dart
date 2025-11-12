@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
+import 'package:qpc/Utils/consts/env_file.dart';
 import 'package:qpc/Utils/functions/api.dart';
 import 'package:qpc/not-used-screen/homescreen/models/map-location-category.dart';
 import 'package:qpc/models/photogapherProfile.dart';
