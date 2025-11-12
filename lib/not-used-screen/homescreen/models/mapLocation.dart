@@ -1,16 +1,17 @@
 import 'package:qpc/models/file.dart';
 import 'package:qpc/models/portfolio-images.dart';
+import 'package:qpc/not-used-screen/homescreen/models/map-location-category.dart';
 
 class RecommendedLocation {
   int? totalCount;
-  List<int>? userInterests;
+  // List<int>? userInterests;
   int? likedCount;
   bool? userFound;
   final List<ExploreLocation>? locations;
 
   RecommendedLocation({
     this.totalCount,
-    this.userInterests,
+    // this.userInterests,
     this.likedCount,
     this.userFound,
     this.locations,
@@ -18,17 +19,30 @@ class RecommendedLocation {
 
   factory RecommendedLocation.fromJson(Map<String, dynamic> json) =>
       RecommendedLocation(
-          totalCount: json['total_count'] as int,
-          userInterests: (json['user_interests'] as List<dynamic>?)
-                  ?.map((e) => e as int)
-                  .toList() ??
-              [],
-          likedCount: json['liked_count'] as int,
-          userFound: json['user_found'] as bool,
+          totalCount: json['count'] as int,
+          // userInterests: (json['user_interests'] as List<dynamic>?)
+          //         ?.map((e) => e as int)
+          //         .toList() ??
+          //     [],
+          // likedCount: json['liked_count'] as int,
+          // userFound: json['user_found'] as bool,
           locations: (json['locations'] as List<dynamic>?)
                   ?.map((item) => ExploreLocation.fromJson(item))
                   .toList() ??
               []);
+}
+
+class LocationResponse {
+  final ExploreLocation location;
+
+  LocationResponse({
+    required this.location,
+  });
+
+  factory LocationResponse.fromJson(Map<String, dynamic> json) =>
+      LocationResponse(
+        location: ExploreLocation.fromJson(json['location']),
+      );
 }
 
 class ExploreLocation {
@@ -41,14 +55,17 @@ class ExploreLocation {
   final double longitude;
   final bool isFeatured;
   final List<PortfolioImage> images;
-
+  bool? isGooglePlace;
+  MapLocationCategory? category;
   bool liked;
   String? googlePlacesId;
 
   ExploreLocation({
     required this.id,
+    this.category,
     required this.slug,
     required this.name,
+    this.isGooglePlace,
     this.description,
     this.address,
     required this.latitude,
@@ -64,13 +81,18 @@ class ExploreLocation {
         id: json['id'].toString(),
         slug: json['slug'] as String,
         name: json['name'] as String,
+        category: MapLocationCategory.fromJson(json['category']),
         googlePlacesId:
             json['google_places_id'] ?? "ChIJM42zEMjdRT4Rq3oLah_EtPE",
         description: json['description'] ?? "",
         address: json['address'] ?? "",
-        latitude: (double.parse(json['latitude'])).toDouble(),
-        longitude: (double.parse(json['longitude'])).toDouble(),
-        isFeatured: json['is_featured'] as bool,
+        latitude: json['latitude'] is double
+            ? json['latitude']
+            : double.tryParse(json['latitude'].toString()) ?? 0.0,
+        longitude: json['longitude'] is double
+            ? json['longitude']
+            : double.tryParse(json['longitude'].toString()) ?? 0.0,
+        isFeatured: json['is_featured'] ?? false,
         images: (json['images'] as List<dynamic>?)
                 ?.map((e) => PortfolioImage.fromMap(e as Map<String, dynamic>))
                 .toList() ??

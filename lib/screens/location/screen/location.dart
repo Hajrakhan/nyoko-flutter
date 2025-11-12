@@ -21,7 +21,10 @@ import 'package:qpc/backend/analytics.dart';
 
 class LocationDetailScreen extends StatefulWidget {
   final String slug;
-  const LocationDetailScreen({Key? key, required this.slug}) : super(key: key);
+  final String google_places_id;
+  const LocationDetailScreen(
+      {Key? key, required this.slug, required this.google_places_id})
+      : super(key: key);
 
   @override
   State<LocationDetailScreen> createState() => _LocationDetailScreenState();
@@ -75,7 +78,8 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
   void _fetchLocation() async {
     fetchError.value = '';
     try {
-      await controller.fetchLocationBySlug(widget.slug);
+      await controller.fetchLocationBySlug(
+          widget.slug, widget.google_places_id);
       _initialCameraPosition = CameraPosition(
           target: LatLng(controller.location.value!.latitude,
               controller.location.value!.longitude),
@@ -477,7 +481,9 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                                             MaterialPageRoute(
                                                 builder: (context) =>
                                                     LocationDetailScreen(
-                                                        slug: loc.slug)));
+                                                        slug: loc.slug,
+                                                        google_places_id: widget
+                                                            .google_places_id)));
                                       },
                                       animateOnBuild: false,
                                     );

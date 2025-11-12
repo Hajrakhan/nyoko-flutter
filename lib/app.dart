@@ -7,7 +7,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -22,14 +21,11 @@ import 'package:qpc/Utils/consts/routes.dart';
 import 'package:qpc/Utils/functions/common_functions.dart';
 import 'package:qpc/Utils/navigation/bottombarnew.dart';
 import 'package:qpc/Utils/routes/app_routes.dart';
-import 'package:qpc/backend/profile.dart';
 import 'package:qpc/backend/profile_provider.dart';
 import 'package:qpc/main.dart';
 import 'package:qpc/screens/notifications/controller/chat_controller.dart';
 import 'package:qpc/screens/settings/setting-controller.dart';
 import 'package:qpc/splash/auth_controller.dart';
-import 'package:qpc/splash/lifecycle-controller.dart';
-import 'package:open_file_manager/open_file_manager.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:upgrader/upgrader.dart';
@@ -258,7 +254,7 @@ class _MyAppState extends State<MyApp> {
         debugShowCheckedModeBanner: false,
         navigatorObservers: [NavigatorObserver()],
         themeMode: ThemeMode.dark,
-        title: 'NYOKO',
+        title: 'QPC',
         localizationsDelegates: const [
           GlobalMaterialLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,

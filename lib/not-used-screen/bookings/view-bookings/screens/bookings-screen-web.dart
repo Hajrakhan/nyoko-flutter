@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:qpc/Utils/consts/color_consts.dart';
 import 'package:qpc/Utils/consts/web-styles.dart';
-import 'package:qpc/Utils/navigation/footer.dart';
 import 'package:qpc/Utils/navigation/web-app-bar.dart';
 import 'package:qpc/Utils/text_consts/app_strings.dart';
 import 'package:qpc/auth/widgets/web-resued-widget.dart';
@@ -162,7 +161,6 @@ class _PhotoshootScreenWebState extends State<PhotoshootScreenWeb> {
                               ],
                             ));
                       }),
-                      FooterComponent()
                     ],
                   )),
             ),

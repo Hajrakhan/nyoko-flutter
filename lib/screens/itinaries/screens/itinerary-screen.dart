@@ -1,0 +1,199 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_typeahead/flutter_typeahead.dart';
+import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/routes.dart';
+import 'package:qpc/screens/itinaries/controller/itinerary-controller.dart';
+import 'package:qpc/screens/map-screens/controller/map_controller.dart';
+
+class ItineraryListScreen extends StatefulWidget {
+  ItineraryListScreen({
+    super.key,
+  });
+
+  @override
+  State<ItineraryListScreen> createState() => _RecomendedLoggedInScreenState();
+}
+
+class _RecomendedLoggedInScreenState extends State<ItineraryListScreen> {
+  int selectedCategoryIndex = 0;
+  ItineraryController itineraryController = Get.put(ItineraryController());
+  @override
+  void initState() {
+    // TODO: implement initState
+    itineraryController.fetchItineraries();
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      body: SafeArea(
+        child: Column(
+          children: [
+            // Header
+            Padding(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
+              child: _buildHeader(),
+            ),
+            // Itinerary List
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                child: Obx(() => itineraryController.itineraries.isNotEmpty
+                    ? Column(
+                        children: _buildItineraryList(),
+                      )
+                    : Center(
+                        child: Text(
+                          "No itineraries found",
+                          style: AppStyles.body(color: Colors.white),
+                        ),
+                      )),
+              ),
+            ),
+          ],
+        ),
+      ),
+      floatingActionButton: _buildFloatingActionButtons(context),
+    );
+  }
+
+  Widget _buildHeader() {
+    return Text(
+      'My Itineraries',
+      style: AppStyles.h20Bold(color: Colors.white),
+    );
+  }
+
+  _buildItineraryList() {
+    return itineraryController.itineraries
+        .map(
+          (item) => _buildItineraryCard(
+            id: item.id,
+            tripNumber: item.name,
+            locations: item.locations.length.toString(),
+            duration: item.duration!.toString(),
+            budget: item.budget,
+            dateRange: item.dateCreated.toString(),
+            imageUrl: item.locations.isEmpty
+                ? ""
+                : item.locations.first.location.images.isEmpty
+                    ? ""
+                    : item.locations.first.location.images.first.file!,
+          ),
+        )
+        .toList();
+  }
+
+  Widget _buildItineraryCard({
+    required int id,
+    required String tripNumber,
+    required String locations,
+    required String duration,
+    required String budget,
+    required String dateRange,
+    required String imageUrl,
+  }) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 16),
+      decoration: BoxDecoration(
+        color: Colors.grey[900],
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: InkWell(
+          onTap: () {
+            GoRouter.of(context).push(
+                '/${AppRoutes.myItinerariesScreen}/${AppRoutes.viewItineraryScreen}/${id}');
+          },
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              children: [
+                // Image
+                imageUrl == ""
+                    ? Container(
+                        width: 80,
+                        decoration: BoxDecoration(
+                          color: ColorConsts.kBodyTextColor,
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                        height: 80,
+                        child: const Icon(
+                          Icons.image,
+                          color: ColorConsts.kCardsColor,
+                          size: 50,
+                        ),
+                      )
+                    : Container(
+                        width: 80,
+                        height: 80,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(8),
+                            image: DecorationImage(
+                              image: AssetImage(imageUrl),
+                              fit: BoxFit.cover,
+                            )),
+                      ),
+                const SizedBox(width: 16),
+                // Content
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        tripNumber,
+                        style: AppStyles.bodyLargeBold(color: Colors.white),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        "${locations == "0" ? "No Location" : locations == "1" ? "$locations Location " : "$locations Locations"} | ${duration == "1" ? "1 Hour" : "$duration Hours"} |",
+                        style: AppStyles.smallBody(Colors.grey[400]!),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        "Budget $budget",
+                        style: AppStyles.smallBody(Colors.grey[400]!),
+                      ),
+                      const SizedBox(height: 8),
+                      // Date button
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: Colors.grey[800],
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Text(
+                          dateRange,
+                          style: AppStyles.smallBody(Colors.white),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          )),
+    );
+  }
+
+  Widget _buildFloatingActionButtons(context) {
+    return FloatingActionButton(
+      onPressed: () {
+        GoRouter.of(context).go(
+            '/${AppRoutes.myItinerariesScreen}/${AppRoutes.createItineraryScreen}');
+      },
+      backgroundColor: Colors.white,
+      child: Icon(
+        Icons.add,
+        color: Colors.black,
+        size: 24,
+      ),
+    );
+  }
+}

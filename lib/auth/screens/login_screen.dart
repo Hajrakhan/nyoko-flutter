@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:get/get.dart';
 import 'package:qpc/Utils/consts/alignment_consts.dart';
@@ -53,8 +54,8 @@ class LoginScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       SizedBox(
-                        child: Image.asset(
-                          AppIcons.appLogo2,
+                        child: SvgPicture.asset(
+                          AppIcons.appLogo,
                           fit: BoxFit.contain,
                         ),
                       ),
@@ -245,7 +246,7 @@ class LoginScreen extends StatelessWidget {
                   children: [
                     SizedBox(
                       child: Image.asset(
-                        AppIcons.appLogo2,
+                        AppIcons.appLogoFull,
                         fit: BoxFit.contain,
                       ),
                     ),

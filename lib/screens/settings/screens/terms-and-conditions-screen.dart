@@ -727,48 +727,6 @@ class TermsAndConditionsScreenWidget extends StatelessWidget {
         ]));
   }
 
-  Widget section8Widget() {
-    return Container(
-        key: section8,
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('8. GUIDELINES FOR REVIEWS',
-              style:
-                  WebStyles.h6Bold(color: ColorConsts.kHeadingsAndLogosColor)),
-          const SizedBox(height: 10),
-          Text(
-              "We may provide you areas on the Services to leave reviews or ratings. When posting a review, you must comply with the following criteria:",
-              style: WebStyles.h8(
-                ColorConsts.kHeadingsAndLogosColor,
-              )),
-          const SizedBox(height: 10),
-          buildBulletPoint(
-              "You should have firsthand experience with the person/entity being reviewed;"),
-          buildBulletPoint(
-              "Your reviews should not contain offensive profanity, or abusive, racist, offensive, or hateful language;"),
-          buildBulletPoint(
-              "Your reviews should not contain discriminatory references based on religion, race, gender, national origin, age, marital status, sexual orientation, or disability;"),
-          buildBulletPoint(
-              "Your reviews should not contain references to illegal activity;"),
-          buildBulletPoint(
-              "You should not be affiliated with competitors if posting negative reviews;"),
-          buildBulletPoint(
-              "You should not make any conclusions as to the legality of conduct;"),
-          buildBulletPoint(
-              "You may not post any false or misleading statements; and"),
-          buildBulletPoint(
-              "You may not organize a campaign encouraging others to post reviews, whether positive or negative."),
-          buildBulletPoint(
-              "We may accept, reject, or remove reviews in our sole discretion. We have absolutely no obligation to screen reviews or to delete reviews, even if anyone considers reviews objectionable or inaccurate."),
-          buildBulletPoint(
-              "Reviews are not endorsed by us, and do not necessarily represent our opinions or the views of any of our affiliates or partners."),
-          buildBulletPoint(
-              "We do not assume liability for any review or for any claims, liabilities, or losses resulting from any review."),
-          buildBulletPoint(
-              "By posting a review, you hereby grant to us a perpetual, nonexclusive, worldwide, royalty-free, fully paid, assignable, and sublicensable right and license to reproduce, modify, translate, transmit by any means, display, perform, and/or distribute all content relating to review."),
-          const SizedBox(height: 20),
-        ]));
-  }
-
   Widget section13Widget() {
     return Container(
         key: section13,
@@ -877,6 +835,48 @@ class TermsAndConditionsScreenWidget extends StatelessWidget {
               '\n(6) you acknowledge and agree that the App Distributors are third-party beneficiaries of the terms and conditions in this mobile application license contained in these Legal Terms, and that each App Distributor will have the right (and will be deemed to have accepted the right) to enforce the terms and conditions in this mobile application license contained in these Legal Terms against you as a third-party beneficiary thereof.',
               style: WebStyles.h8(ColorConsts.kHeadingsAndLogosColor,
                   letterspacing: 0.4)),
+          const SizedBox(height: 20),
+        ]));
+  }
+
+  Widget section8Widget() {
+    return Container(
+        key: section8,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('8. GUIDELINES FOR REVIEWS',
+              style:
+                  WebStyles.h6Bold(color: ColorConsts.kHeadingsAndLogosColor)),
+          const SizedBox(height: 10),
+          Text(
+              "We may provide you areas on the Services to leave reviews or ratings. When posting a review, you must comply with the following criteria:",
+              style: WebStyles.h8(
+                ColorConsts.kHeadingsAndLogosColor,
+              )),
+          const SizedBox(height: 10),
+          buildBulletPoint(
+              "You should have firsthand experience with the person/entity being reviewed;"),
+          buildBulletPoint(
+              "Your reviews should not contain offensive profanity, or abusive, racist, offensive, or hateful language;"),
+          buildBulletPoint(
+              "Your reviews should not contain discriminatory references based on religion, race, gender, national origin, age, marital status, sexual orientation, or disability;"),
+          buildBulletPoint(
+              "Your reviews should not contain references to illegal activity;"),
+          buildBulletPoint(
+              "You should not be affiliated with competitors if posting negative reviews;"),
+          buildBulletPoint(
+              "You should not make any conclusions as to the legality of conduct;"),
+          buildBulletPoint(
+              "You may not post any false or misleading statements; and"),
+          buildBulletPoint(
+              "You may not organize a campaign encouraging others to post reviews, whether positive or negative."),
+          buildBulletPoint(
+              "We may accept, reject, or remove reviews in our sole discretion. We have absolutely no obligation to screen reviews or to delete reviews, even if anyone considers reviews objectionable or inaccurate."),
+          buildBulletPoint(
+              "Reviews are not endorsed by us, and do not necessarily represent our opinions or the views of any of our affiliates or partners."),
+          buildBulletPoint(
+              "We do not assume liability for any review or for any claims, liabilities, or losses resulting from any review."),
+          buildBulletPoint(
+              "By posting a review, you hereby grant to us a perpetual, nonexclusive, worldwide, royalty-free, fully paid, assignable, and sublicensable right and license to reproduce, modify, translate, transmit by any means, display, perform, and/or distribute all content relating to review."),
           const SizedBox(height: 20),
         ]));
   }

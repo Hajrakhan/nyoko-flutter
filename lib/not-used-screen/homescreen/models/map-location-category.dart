@@ -1,6 +1,3 @@
-import 'package:qpc/models/file.dart';
-import 'package:qpc/models/portfolio-images.dart';
-
 class MapLocationCategory {
   String? id;
   String? icon;

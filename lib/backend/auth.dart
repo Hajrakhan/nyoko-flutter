@@ -216,8 +216,6 @@ class Auth {
             json.decode(utf8.decode(response.bodyBytes))['published']);
         storage.setItem(
             'role', json.decode(utf8.decode(response.bodyBytes))['role']);
-        storage.setItem('currency',
-            json.decode(utf8.decode(response.bodyBytes))['currency']['code']);
       }
       return response.statusCode;
     } catch (e) {

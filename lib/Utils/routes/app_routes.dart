@@ -107,8 +107,8 @@ GoRouter appRoutes = GoRouter(
             .addPhoto(_shellNavigatorKey, '/${AppRoutes.addPhotoScreen}'),
         AppRouteList()
             .bookScreen(_shellNavigatorKey, '/${AppRoutes.bookScreenRoute}'),
-        AppRouteList().recomendationScreen(
-            _shellNavigatorKey, '/${AppRoutes.recomendedScreen}'),
+        AppRouteList().myItineraryScreenRoute(
+            _shellNavigatorKey, '/${AppRoutes.myItinerariesScreen}'),
         AppRouteList().getInTouchScreen(
             _shellNavigatorKey, '/${AppRoutes.getInTouchScreen}'),
         AppRouteList().viewImagesScreen(
@@ -173,6 +173,11 @@ String? redirectToLogin(GoRouterState state) {
     targetRoute =
         targetRoute!.replaceAll(":slug", state.pathParameters["slug"]!);
   }
+  if (state.uri.queryParameters["place_id"] != null) {
+    targetRoute =
+        targetRoute! + "?place_id=${state.uri.queryParameters["place_id"]!}";
+    // targetRoute!.replaceAll(":place_id", state.uri.queryParameters["place_id"]!);
+  }
   Get.find<AuthController>().redirectAfterLogin = targetRoute!;
   Get.delete<LoginController>();
 
@@ -188,7 +193,7 @@ String? redirect(BuildContext context) {
 setMetaTags() {
   MetaSEO meta = MetaSEO();
   // Add meta SEO data for the web app
-  meta.ogTitle(ogTitle: 'QPC - Book Photographers in Qatar');
+  meta.ogTitle(ogTitle: 'NYOKO');
   meta.description(
       description:
           'Find and book professional photographers in Qatar for weddings, events, portraits, and more. Instant booking, reliable service, and top-rated photographers near you.');

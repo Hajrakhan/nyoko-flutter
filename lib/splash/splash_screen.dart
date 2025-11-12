@@ -41,11 +41,7 @@ class _SplashScreenState extends State<SplashScreen> {
     } else {
       bool? isLoggedIn = await controller.tryAutoLogin();
       if (isLoggedIn == true) {
-        if (AuthController().isVerifiedPhotographer) {
-          GoRouter.of(context).go('/${AppRoutes.dashbaordScreen}');
-        } else {
-          GoRouter.of(context).go('/${AppRoutes.homeScreen}');
-        }
+        GoRouter.of(context).go('/${AppRoutes.homeScreen}');
       } else {
         GoRouter.of(context).go('/${AppRoutes.homeScreen}');
         Notifications.disconnect();
@@ -81,7 +77,7 @@ class _SplashScreenState extends State<SplashScreen> {
           width: 200,
           decoration: const BoxDecoration(
             image: DecorationImage(
-              image: AssetImage('assets/icons/logo1.jpg'),
+              image: AssetImage('assets/icons/qpc.jpg'),
               fit: BoxFit.fitWidth,
             ),
           ),
@@ -98,7 +94,7 @@ class _SplashScreenState extends State<SplashScreen> {
             width: MediaQuery.of(context).size.width * 0.3,
             child: const Image(
               fit: BoxFit.fill,
-              image: AssetImage('assets/icons/logo1.jpg'),
+              image: AssetImage('assets/icons/qpc.jpg'),
             ),
           ),
         ));

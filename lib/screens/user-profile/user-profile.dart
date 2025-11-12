@@ -69,8 +69,8 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
     // TODO: implement initState
     profileController.getProfile();
     userProfileController.getMapUploads();
-    userProfileController.getMyShoots();
-    userProfileController.getSharedWithMe();
+    // userProfileController.getMyShoots();
+    // userProfileController.getSharedWithMe();
 
     super.initState();
   }

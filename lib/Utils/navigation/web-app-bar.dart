@@ -70,9 +70,9 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                                   GoRouter.of(context)
                                       .go('/${AppRoutes.feedScreen}');
                                 }, 1, iconPath: AppIcons.mapUploadsIcon),
-                                actionButton('Recomendations', () {
+                                actionButton('Itineraries', () {
                                   GoRouter.of(context)
-                                      .go('/${AppRoutes.recomendedScreen}');
+                                      .go('/${AppRoutes.myItinerariesScreen}');
                                 }, 2, iconPath: AppIcons.starIconsvg),
                                 actionButton('Saved', () {
                                   GoRouter.of(context)
