@@ -157,7 +157,9 @@ class SearchData {
       String? budget,
       String? time,
       String? timeOfTheDay,
-      String? googlePlaceId}) async {
+      String? googlePlaceId,
+      double? latitude,
+      double? longitude}) async {
     try {
       String url = '/files/map-locations/';
       List<String> params = [];
@@ -189,16 +191,23 @@ class SearchData {
       if (googlePlaceId != null && googlePlaceId.isNotEmpty) {
         params.add('google_places_id=${googlePlaceId}');
       }
+      // if (latitude != null) {
+      //   params.add('latitude=$latitude');
+      // }
+      // if (longitude != null) {
+      //   params.add('longitude=$longitude');
+      // }
       if (params.isNotEmpty) {
         url += '?${params.join('&')}';
       }
-
+      print("url: $url");
       final response = await ApiWrapper.get(url,
           isauthenticated:
               Get.find<AuthController>().isLoggedIn.value ? true : false);
 
       if (response.statusCode == 200) {
         final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));
+        print("data: ${data.length}");
         return data.map((e) => ExploreLocation.fromJson(e)).toList();
       } else {
         debugPrint('Failed to fetch all locations: ${response.statusCode}');

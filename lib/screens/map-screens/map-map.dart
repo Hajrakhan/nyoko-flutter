@@ -15,7 +15,6 @@ import 'package:get/get.dart';
 import 'package:qpc/Utils/consts/app_styles.dart';
 import 'package:qpc/Utils/widgets/map-theme.dart';
 import 'package:qpc/screens/common-widgets/appbar-with-notification.dart';
-import 'package:qpc/screens/location/screen/location.dart';
 import 'package:qpc/Utils/consts/color_consts.dart';
 import 'package:qpc/screens/map-screens/widgets/map_filter_modal.dart';
 import 'controller/map_controller.dart';
@@ -49,6 +48,8 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
 
   final MapController controller = Get.put(MapController());
   LatLng? currentLocation = null;
+  final FocusNode _searchFocusNode = FocusNode();
+  bool _showSearchResults = false;
 
   // --- Filter modal state ---
   bool _isFilterModalOpen = false;
@@ -71,6 +72,13 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
     controller.fetchLocationAndCategories();
     super.initState();
     _loadCustomMarker();
+    _searchFocusNode.addListener(() {
+      if (_searchFocusNode.hasFocus) {
+        _showSearchOverlay();
+      } else {
+        _hideSearchOverlay();
+      }
+    });
     // Listen for when locations are loaded and auto-select location with ID 38
     ever(controller.mapLocations, (locations) {
       if (locations.isNotEmpty && controller.selectedLocation == null) {
@@ -82,6 +90,32 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
         _preGenerateCategoryIcons();
       }
     });
+  }
+
+  void _showSearchOverlay() {
+    if (!_showSearchResults) {
+      setState(() {
+        _showSearchResults = true;
+      });
+    }
+    if (controller.showMap.value) {
+      controller.showMap.value = false;
+    }
+  }
+
+  void _hideSearchOverlay() {
+    if (!mounted) return;
+    if (_showSearchResults || !controller.showMap.value) {
+      setState(() {
+        _showSearchResults = false;
+      });
+    }
+    if (!controller.showMap.value) {
+      controller.showMap.value = true;
+    }
+    if (_searchFocusNode.hasFocus) {
+      _searchFocusNode.unfocus();
+    }
   }
 
   void _autoSelectLocationWithId(int locationId) {
@@ -532,6 +566,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
 
   @override
   void dispose() {
+    _searchFocusNode.dispose();
     _mapController?.dispose();
     _controller = Completer<GoogleMapController>();
     _isMapCreated = false;
@@ -588,6 +623,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                               // Map/List Toggle
                               GestureDetector(
                                 onTap: () {
+                                  _hideSearchOverlay();
                                   setState(() {
                                     controller.selectedSegment =
                                         controller.selectedSegment == 0 ? 1 : 0;
@@ -647,6 +683,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                               // Filter Icon
                               GestureDetector(
                                 onTap: () {
+                                  _hideSearchOverlay();
                                   setState(() {
                                     _isFilterModalOpen = !_isFilterModalOpen;
                                   });
@@ -768,7 +805,10 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                 children: [
                                   Positioned.fill(
                                       child: GestureDetector(
-                                          onTap: _dismissLocationCard,
+                                          onTap: () {
+                                            _hideSearchOverlay();
+                                            _dismissLocationCard();
+                                          },
                                           behavior: HitTestBehavior.translucent,
                                           child: Obx(() {
                                             // Access reactive values to ensure Obx rebuilds when they change
@@ -866,18 +906,28 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                                 } else if (controller
                                                         .selectedLocation !=
                                                     null) {
-                                                  controllerMap.animateCamera(
-                                                    CameraUpdate.newLatLngZoom(
-                                                      LatLng(
-                                                          controller
+                                                  if (controller
                                                               .selectedLocation!
-                                                              .latitude,
-                                                          controller
+                                                              .latitude !=
+                                                          0.0 &&
+                                                      controller
                                                               .selectedLocation!
-                                                              .longitude),
-                                                      15,
-                                                    ),
-                                                  );
+                                                              .longitude !=
+                                                          0.0) {
+                                                    controllerMap.animateCamera(
+                                                      CameraUpdate
+                                                          .newLatLngZoom(
+                                                        LatLng(
+                                                            controller
+                                                                .selectedLocation!
+                                                                .latitude,
+                                                            controller
+                                                                .selectedLocation!
+                                                                .longitude),
+                                                        15,
+                                                      ),
+                                                    );
+                                                  }
                                                 }
 
                                                 if (!_isMapCreated &&
@@ -903,8 +953,8 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                                   }
                                                 }
                                               },
-                                              // myLocationEnabled: true,
-                                              // myLocationButtonEnabled: true,
+                                              myLocationEnabled: true,
+                                              myLocationButtonEnabled: true,
                                               zoomControlsEnabled: false,
                                               buildingsEnabled: false,
                                               mapToolbarEnabled: false,
@@ -1029,7 +1079,13 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                             ],
                           ),
                         )
-                      : SizedBox()),
+                      : Expanded(
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: _hideSearchOverlay,
+                            child: const SizedBox(),
+                          ),
+                        )),
                 ],
               )),
 
@@ -1061,17 +1117,20 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
           children: [
             // 🔍 Search TextField
             TextField(
+              focusNode: _searchFocusNode,
               controller: controller.searchController.value,
-              onChanged: (value) {
+              onChanged: (value) async {
+                _showSearchOverlay();
                 if (value.isNotEmpty) {
                   controller.showMap.value = false;
-                  controller.searchLocation(value,
+                  await controller.searchLocation(value,
                       latitude: controller.currentLatitude.value,
                       longitude: controller.currentLongitude.value);
                 } else {
                   controller.mapLocations.clear();
                 }
               },
+              onTap: _showSearchOverlay,
               onSubmitted: (value) {
                 controller.searchLocation(value,
                     latitude: controller.currentLatitude.value,
@@ -1105,25 +1164,25 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                   color: ColorConsts.kHeadingsAndLogosColor,
                 ),
                 // suffixText:
-                suffixIcon:
-                    Obx(() => controller.searchController.value.text.isNotEmpty
-                        ? GestureDetector(
-                            onTap: () {
-                              controller.searchController.value.clear();
-                              controller.fetchMapLocations("",
-                                  categoryId: "",
-                                  mood: controller.selectedMood.value);
+                suffixIcon: Obx(() => !controller.showMap.value ||
+                        controller.searchController.value.text.isNotEmpty
+                    ? GestureDetector(
+                        onTap: () {
+                          controller.searchController.value.clear();
+                          controller.fetchMapLocations("",
+                              categoryId: "",
+                              mood: controller.selectedMood.value);
 
-                              controller.mapSearchLocations.clear();
-                              controller.selectedLocation = null;
-                              controller.showMap.value = true;
-                            },
-                            child: const Icon(
-                              Icons.close,
-                              color: ColorConsts.kBodyTextColor,
-                            ),
-                          )
-                        : SizedBox()),
+                          controller.mapSearchLocations.clear();
+                          controller.selectedLocation = null;
+                          _hideSearchOverlay();
+                        },
+                        child: const Icon(
+                          Icons.close,
+                          color: ColorConsts.kBodyTextColor,
+                        ),
+                      )
+                    : SizedBox()),
 
                 // '${controller.mapLocations.length} locations',
                 border: OutlineInputBorder(
@@ -1150,164 +1209,195 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                 );
               }
 
-              // Show "Use my current location" option when search field has text or when there are results
               final hasSearchText =
                   controller.searchController.value.text.isNotEmpty;
               final hasResults = controller.mapSearchLocations.isNotEmpty;
+              final shouldShowPanel =
+                  _showSearchResults || !controller.showMap.value;
 
-              if (!hasSearchText && !hasResults) {
-                return SizedBox();
+              if (!shouldShowPanel) {
+                return const SizedBox();
               }
 
-              if (controller.mapSearchLocations.isEmpty &&
-                  !controller.showMap.value &&
-                  hasSearchText) {
-                return Container(
-                  height: 100,
-                  child: const Center(
-                    child: Text('No locations found'),
+              final children = <Widget>[];
+
+              children.add(
+                InkWell(
+                  onTap: () async {
+                    final currentLocation1 =
+                        await controller.getCurrentLocation();
+                    if (currentLocation1 != null) {
+                      controller.searchController.value.clear();
+                      controller.mapSearchLocations.clear();
+                      controller.selectedLocation = null;
+                      FocusManager.instance.primaryFocus?.unfocus();
+                      final LatLng newPosition = LatLng(
+                          currentLocation1.latitude,
+                          currentLocation1.longitude);
+
+                      setState(() {
+                        currentLocation = newPosition;
+                      });
+                      await controller.fetchMapLocations("",
+                          categoryId: controller.selectedCategoryId.value,
+                          mood: controller.selectedMood.value.isNotEmpty
+                              ? controller.selectedMood.value
+                              : null,
+                          demographic:
+                              controller.selectedDemographic.value.isNotEmpty
+                                  ? controller.selectedDemographic.value
+                                  : null,
+                          type: controller.selectedType.value.isNotEmpty
+                              ? controller.selectedType.value
+                              : null,
+                          budget: controller.selectedBudget.value.isNotEmpty
+                              ? controller.selectedBudget.value
+                              : null,
+                          time: controller.selectedTime.value.isNotEmpty
+                              ? controller.selectedTime.value
+                              : null,
+                          timeOfTheDay:
+                              controller.selectedTimeOfTheDay.value.isNotEmpty
+                                  ? controller.selectedTimeOfTheDay.value
+                                  : null,
+                          latitude: currentLocation1.latitude,
+                          longitude: currentLocation1.longitude);
+                      controller.showMap.value = true;
+                      if (_mapController != null) {
+                        await _mapController!.animateCamera(
+                          CameraUpdate.newLatLngZoom(newPosition, 15),
+                        );
+                      }
+                    }
+
+                    _hideSearchOverlay();
+                  },
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: ColorConsts.kBackgroundColor,
+                      border: Border(
+                        bottom: BorderSide(
+                          color:
+                              ColorConsts.kBodyTextColor.withValues(alpha: 0.1),
+                          width: 1,
+                        ),
+                      ),
+                    ),
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.my_location,
+                          color: ColorConsts.blueColor,
+                          size: 18,
+                        ),
+                        const SizedBox(width: 7),
+                        Obx(() => controller.isGettingCurrentLocation.value
+                            ? const SizedBox(
+                                width: 16,
+                                height: 16,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: ColorConsts.blueColor,
+                                ),
+                              )
+                            : Container(
+                                width: MediaQuery.of(context).size.width * 0.8,
+                                child: const Text(
+                                  'Use my current location',
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    color: ColorConsts.kHeadingsAndLogosColor,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w500,
+                                    fontFamily: kFontFamily,
+                                  ),
+                                ),
+                              )),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+
+              if (hasResults) {
+                children.add(
+                  ListView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 10, horizontal: 0),
+                    itemCount: controller.mapSearchLocations.length > 6
+                        ? 6
+                        : controller.mapSearchLocations.length,
+                    itemBuilder: (context, index) {
+                      final location = controller.mapSearchLocations[index];
+
+                      return InkWell(
+                          onTap: () {
+                            controller.searchController.value.text =
+                                location.name;
+                            controller.mapLocations.value = [location];
+
+                            controller.mapLocationsLoading.value = false;
+                            controller.mapSearchLocations.clear();
+                            controller.mapSearchLocationsLoading.value = false;
+                            if (mounted) {
+                              setState(() {
+                                controller.selectedLocation = location;
+                              });
+                            }
+                            FocusManager.instance.primaryFocus?.unfocus();
+                            _hideSearchOverlay();
+                          },
+                          child: Container(
+                              decoration: BoxDecoration(
+                                color: ColorConsts.kBackgroundColor,
+                                border: Border(
+                                  bottom: BorderSide(
+                                    color: ColorConsts.kBodyTextColor
+                                        .withValues(alpha: 0.1),
+                                    width: 1,
+                                  ),
+                                ),
+                              ),
+                              padding: const EdgeInsets.symmetric(vertical: 10),
+                              child: Row(children: [
+                                Icon(
+                                  Icons.search,
+                                  color: ColorConsts.kBodyTextColor,
+                                  size: 18,
+                                ),
+                                const SizedBox(width: 7),
+                                Container(
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.8,
+                                  child: Text(
+                                    location.name,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      color: ColorConsts.kHeadingsAndLogosColor,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w500,
+                                      fontFamily: kFontFamily,
+                                    ),
+                                  ),
+                                )
+                              ])));
+                    },
+                  ),
+                );
+              } else if (hasSearchText) {
+                children.add(
+                  Container(
+                    height: 100,
+                    alignment: Alignment.center,
+                    child: const Text('No locations found'),
                   ),
                 );
               }
 
-              return Column(
-                children: [
-                  // "Use my current location" option at the top
-                  if ((hasSearchText || hasResults) &&
-                      !controller.showMap.value)
-                    InkWell(
-                      onTap: () async {
-                        final currentLocation1 =
-                            await controller.getCurrentLocation();
-                        if (currentLocation1 != null) {
-                          // Clear search and show map first
-                          controller.searchController.value.clear();
-                          controller.mapSearchLocations.clear();
-                          controller.selectedLocation = null;
-                          FocusManager.instance.primaryFocus?.unfocus();
-                          controller.showMap.value = true;
-                          currentLocation = LatLng(currentLocation1.latitude,
-                              currentLocation1.longitude);
-                        }
-                      },
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: ColorConsts.kBackgroundColor,
-                          border: Border(
-                            bottom: BorderSide(
-                              color: ColorConsts.kBodyTextColor
-                                  .withValues(alpha: 0.1),
-                              width: 1,
-                            ),
-                          ),
-                        ),
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                        child: Row(
-                          children: [
-                            Icon(
-                              Icons.my_location,
-                              color: ColorConsts.blueColor,
-                              size: 18,
-                            ),
-                            const SizedBox(width: 7),
-                            Obx(() => controller.isGettingCurrentLocation.value
-                                ? const SizedBox(
-                                    width: 16,
-                                    height: 16,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                      color: ColorConsts.blueColor,
-                                    ),
-                                  )
-                                : Container(
-                                    width:
-                                        MediaQuery.of(context).size.width * 0.8,
-                                    child: const Text(
-                                      'Use my current location',
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        color:
-                                            ColorConsts.kHeadingsAndLogosColor,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w500,
-                                        fontFamily: kFontFamily,
-                                      ),
-                                    ),
-                                  )),
-                          ],
-                        ),
-                      ),
-                    ),
-                  // Regular search results
-                  if (hasResults)
-                    ListView.builder(
-                      shrinkWrap: true,
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 10, horizontal: 0),
-                      itemCount: controller.mapSearchLocations.length > 6
-                          ? 6
-                          : controller.mapSearchLocations.length,
-                      itemBuilder: (context, index) {
-                        final location = controller.mapSearchLocations[index];
-
-                        return InkWell(
-                            onTap: () {
-                              controller.searchController.value.text =
-                                  location.name;
-                              controller.mapLocations.value = [location];
-
-                              controller.mapLocationsLoading.value = false;
-                              controller.mapSearchLocations.clear();
-                              controller.mapSearchLocationsLoading.value =
-                                  false;
-                              if (mounted) {
-                                setState(() {
-                                  controller.selectedLocation = location;
-                                });
-                              }
-                              controller.showMap.value = true;
-                              FocusManager.instance.primaryFocus?.unfocus();
-                            },
-                            child: Container(
-                                decoration: BoxDecoration(
-                                  color: ColorConsts.kBackgroundColor,
-                                  border: Border(
-                                    bottom: BorderSide(
-                                      color: ColorConsts.kBodyTextColor
-                                          .withValues(alpha: 0.1),
-                                      width: 1,
-                                    ),
-                                  ),
-                                ),
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 10),
-                                child: Row(children: [
-                                  Icon(
-                                    Icons.search,
-                                    color: ColorConsts.kBodyTextColor,
-                                    size: 18,
-                                  ),
-                                  const SizedBox(width: 7),
-                                  Container(
-                                    width:
-                                        MediaQuery.of(context).size.width * 0.8,
-                                    child: Text(
-                                      location.name,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(
-                                        color:
-                                            ColorConsts.kHeadingsAndLogosColor,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w500,
-                                        fontFamily: kFontFamily,
-                                      ),
-                                    ),
-                                  )
-                                ])));
-                      },
-                    ),
-                ],
-              );
+              return Column(children: children);
             }),
           ],
         ));

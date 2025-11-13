@@ -15,6 +15,7 @@ import 'package:qpc/Utils/widgets/map-theme.dart';
 import 'package:qpc/backend/itinerary-services.dart';
 import 'package:qpc/models/itineraries.dart';
 import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qpc/screens/itinaries/controller/itinerary-controller.dart';
 import 'package:qpc/screens/map-screens/widgets/location_card.dart';
 import 'package:qpc/splash/auth_controller.dart';
 import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
@@ -115,8 +116,10 @@ class _ViewItineraryState extends State<ViewItinerary> {
             ),
           ),
           TextButton(
-            onPressed: () {
-              deleteItinerary(widget.itineraryId);
+            onPressed: () async {
+              await deleteItinerary(widget.itineraryId);
+              ItineraryController itineraryController = Get.find();
+              itineraryController.fetchItineraries();
             },
             child: Text(
               "Delete",

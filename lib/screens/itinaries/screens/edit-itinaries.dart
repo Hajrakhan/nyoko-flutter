@@ -8,6 +8,7 @@ import 'package:qpc/Utils/consts/app_styles.dart';
 import 'package:qpc/backend/itinerary-services.dart';
 import 'package:qpc/models/itineraries.dart';
 import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qpc/screens/itinaries/controller/itinerary-controller.dart';
 import 'package:qpc/screens/map-screens/widgets/location_card.dart';
 import 'package:qpc/splash/auth_controller.dart';
 import 'package:qpc/screens/itinaries/screens/location-picker-modal.dart';
@@ -121,6 +122,8 @@ class _EditItineraryState extends State<EditItinerary> {
           itineraryId: widget.itineraryId, locationOrders: locationOrders);
 
       if (response.statusCode == 200) {
+        ItineraryController itineraryController = Get.find();
+        itineraryController.fetchItineraries();
         // Navigate
         GoRouter.of(context).pop();
         showSnackBar("Changes saved successfully", true, context);
@@ -143,6 +146,8 @@ class _EditItineraryState extends State<EditItinerary> {
         itineraryId: widget.itineraryId,
         context: context,
         onLocationAdded: () {
+          ItineraryController itineraryController = Get.find();
+          itineraryController.fetchItineraries();
           // Refresh the itinerary data when a location is added
           _fetchItinerary();
         },
@@ -290,7 +295,12 @@ class _EditItineraryState extends State<EditItinerary> {
                               location: location,
                               index: index,
                               onRemove: () => _removeLocation(
-                                  int.parse(location.location.id)),
+                                      int.parse(location.location.id))
+                                  .then((value) {
+                                ItineraryController itineraryController =
+                                    Get.find();
+                                itineraryController.fetchItineraries();
+                              }),
                             );
                           },
                         ),

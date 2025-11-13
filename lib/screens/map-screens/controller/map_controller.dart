@@ -5,11 +5,7 @@ import 'package:get/get.dart';
 import 'package:qpc/backend/search.dart';
 import 'package:qpc/not-used-screen/bookings/view-bookings/models/bookings.dart';
 import 'package:qpc/not-used-screen/homescreen/models/map-location-category.dart';
-import 'package:qpc/models/bookmark.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:qpc/backend/search.dart';
-import 'package:qpc/not-used-screen/bookings/view-bookings/models/bookings.dart';
-import 'package:qpc/not-used-screen/homescreen/models/map-location-category.dart';
 import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
 
 class MapController extends GetxController {
@@ -42,6 +38,8 @@ class MapController extends GetxController {
 
   RxBool mapSearchLocationsLoading = false.obs;
   RxBool isGettingCurrentLocation = false.obs;
+  int _searchRequestId = 0;
+  String _latestSearchTerm = '';
 
   // Zoom and clustering state
   RxDouble currentZoom = 9.0.obs;
@@ -89,7 +87,9 @@ class MapController extends GetxController {
           type: type,
           budget: budget,
           time: time,
-          timeOfTheDay: timeOfTheDay);
+          timeOfTheDay: timeOfTheDay,
+          latitude: latitude,
+          longitude: longitude);
       // If no locations found and we have coordinates, try Google Places API
       mapLocations.assignAll(locations);
 
@@ -134,8 +134,11 @@ class MapController extends GetxController {
 
   Future<void> searchLocation(String search,
       {double? latitude, double? longitude}) async {
+    final int requestId = ++_searchRequestId;
+    _latestSearchTerm = search;
     mapSearchLocationsLoading.value = true;
     try {
+      print(search);
       final locations = await SearchData().getAllLocations(search,
           categoryId: selectedCategoryId.value,
           mood: selectedMood.value.isNotEmpty ? selectedMood.value : null,
@@ -147,13 +150,21 @@ class MapController extends GetxController {
           time: selectedTime.value.isNotEmpty ? selectedTime.value : null,
           timeOfTheDay: selectedTimeOfTheDay.value.isNotEmpty
               ? selectedTimeOfTheDay.value
-              : null);
-
+              : null,
+          latitude: latitude,
+          longitude: longitude);
+      print("locsaitonsS: ${locations.length}");
+      if (_searchRequestId != requestId || _latestSearchTerm != search) {
+        return;
+      }
       // If no locations found and we have coordinates, try Google Places API
       if (locations.isEmpty) {
         final googlePlaces = await SearchData().searchPlacesFromGoogle(
           search: search,
         );
+        if (_searchRequestId != requestId || _latestSearchTerm != search) {
+          return;
+        }
         mapSearchLocations.assignAll(googlePlaces);
       } else {
         mapSearchLocations.assignAll(locations);
@@ -165,9 +176,13 @@ class MapController extends GetxController {
       }
       // await control\lerMap.setMapStyle(_darkMapStyle);
     } catch (e) {
-      mapSearchLocations.clear();
+      if (_searchRequestId == requestId) {
+        mapSearchLocations.clear();
+      }
     } finally {
-      mapSearchLocationsLoading.value = false;
+      if (_searchRequestId == requestId) {
+        mapSearchLocationsLoading.value = false;
+      }
     }
   }
 

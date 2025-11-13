@@ -2,7 +2,7 @@ name: qpc
 description: A new Flutter project.
 publish_to: "none"
 
-version: 2.2.0+2
+version: 2.1.0+2
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
@@ -97,9 +97,7 @@ flutter:
   assets:
     - assets/
     - assets/icons/
-    - assets/charts/
     - assets/category-icons/
-    - assets/onboard/
     - assets/map-icons/
     - assets/fonts/
     - assets/fonts/inter/
