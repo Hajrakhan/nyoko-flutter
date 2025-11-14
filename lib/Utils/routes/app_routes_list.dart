@@ -357,8 +357,13 @@ class AppRouteList {
       builder: (_, __) => PrivacyPolicy());
 
   savedLocationScreen(_shellNavigatorKey) => GoRoute(
-      path: '/${AppRoutes.savedLocationScreen}',
-      redirect: (context, state) => redirectToLogin(state),
-      parentNavigatorKey: _shellNavigatorKey,
-      pageBuilder: (_, __) => NoTransitionPage(child: SavedLocationsScreen()));
+          path: '/${AppRoutes.savedLocationScreen}',
+          redirect: (context, state) => redirectToLogin(state),
+          parentNavigatorKey: _shellNavigatorKey,
+          pageBuilder: (_, __) => NoTransitionPage(
+                child: SavedLocationsScreen(),
+              ),
+          routes: [
+            AppRouteList().locationDetailScreen(_shellNavigatorKey),
+          ]);
 }

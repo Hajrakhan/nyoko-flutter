@@ -25,8 +25,9 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
   @override
   void initState() {
     // TODO: implement initState
-    homeController.fetchRecomededMapLocations();
     homeController.fetchLikedMapLocations();
+    homeController.fetchRecomededMapLocations();
+
     super.initState();
   }
 
@@ -80,8 +81,8 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
                       .map((location) => LocationCard(
                             location: location,
                             onTap: () async {
-                              GoRouter.of(context)
-                                  .go('/home/location/${location.slug}');
+                              GoRouter.of(context).go(
+                                  '/${AppRoutes.savedLocationScreen}/location/${location.slug}');
                             },
                           )),
                 ],
@@ -130,49 +131,6 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
         ));
   }
 
-  Widget _buildCategoryChips() {
-    return SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Obx(
-          () => Row(
-            children: List.generate(homeController.mapLocationCategories.length,
-                (index) {
-              final isSelected = selectedCategoryIndex == index;
-              return Padding(
-                padding: const EdgeInsets.only(right: 12.0),
-                child: GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      selectedCategoryIndex = index;
-                    });
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 20, vertical: 10),
-                    decoration: BoxDecoration(
-                      color: isSelected ? Colors.white : Colors.transparent,
-                      border: Border.all(
-                        color: isSelected ? Colors.white : Colors.grey.shade600,
-                        width: 1,
-                      ),
-                      borderRadius: BorderRadius.circular(25),
-                    ),
-                    child: Text(
-                      homeController.mapLocationCategories[index].name ?? "",
-                      style: TextStyle(
-                        color: isSelected ? Colors.black : Colors.white,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ),
-                ),
-              );
-            }),
-          ),
-        ));
-  }
-
   Widget _buildSavedLocations() {
     return Obx(() => homeController.mapSavedLoading.value
         ? Container(
@@ -208,13 +166,14 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
                         ],
                       )),
                 ),
-              ...homeController.likedLocations.map((location) => LocationCard(
-                    location: location,
-                    onTap: () async {
-                      GoRouter.of(context).go(
-                          '/${AppRoutes.savedLocationScreen}/location/${location.slug}');
-                    },
-                  )),
+              ...homeController.likedLocations.reversed
+                  .map((location) => LocationCard(
+                        location: location,
+                        onTap: () async {
+                          GoRouter.of(context).go(
+                              '/${AppRoutes.savedLocationScreen}/location/${location.slug}?place_id=${location.googlePlacesId}');
+                        },
+                      )),
             ],
           ));
   }

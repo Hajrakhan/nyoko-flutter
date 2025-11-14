@@ -79,15 +79,21 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
         _hideSearchOverlay();
       }
     });
-    // Listen for when locations are loaded and auto-select location with ID 38
+    // Listen for when locations are loaded and pre-generate icons
     ever(controller.mapLocations, (locations) {
-      if (locations.isNotEmpty && controller.selectedLocation == null) {
-        // Delay to ensure map is ready
-        Future.delayed(const Duration(milliseconds: 100), () {
-          if (_isMapReady) {}
+      if (locations.isNotEmpty) {
+        // Delay to ensure locations are fully set
+        Future.delayed(const Duration(milliseconds: 200), () {
+          if (mounted) {
+            // Pre-generate category icons for new locations
+            _preGenerateCategoryIcons();
+            // Pre-generate place name icons if zoom level is high enough
+            if (controller.currentZoom.value >=
+                MapController.placeNameZoomThreshold) {
+              _preGeneratePlaceNameIcons();
+            }
+          }
         });
-        // Pre-generate category icons for new locations
-        _preGenerateCategoryIcons();
       }
     });
   }
@@ -328,6 +334,8 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
     if (!_placeNameIconCache.containsKey(cacheKey)) {
       _buildPlaceNameIcon(location).then((icon) {
         if (mounted) {
+          // Force Obx to rebuild by accessing a controller value
+          final _ = controller.mapLocations.length;
           setState(() {
             // Trigger rebuild to show new icon
           });
@@ -367,6 +375,9 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
       if (mounted) {
         _categoryIconCache[categoryName] = icon;
         _loadingCategoryIcons.remove(categoryName);
+        // Force Obx to rebuild by accessing a controller value
+        // This ensures markers are rebuilt with the new icon
+        final _ = controller.mapLocations.length;
         setState(() {
           // Trigger rebuild to show new icon
         });
@@ -391,6 +402,8 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
       if (!_placeNameIconCache.containsKey(cacheKey)) {
         _buildPlaceNameIcon(location).then((icon) {
           if (mounted) {
+            // Force Obx to rebuild by accessing a controller value
+            final _ = controller.mapLocations.length;
             setState(() {
               // Trigger rebuild to show new icons
             });
@@ -411,6 +424,8 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
           _createCategoryIconForLocation(location).then((icon) {
             _loadingCategoryIcons.remove(categoryName);
             if (mounted) {
+              // Force Obx to rebuild by accessing a controller value
+              final _ = controller.mapLocations.length;
               setState(() {
                 // Trigger rebuild to show new icons
               });
@@ -1235,38 +1250,21 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                           currentLocation1.latitude,
                           currentLocation1.longitude);
 
+                      controller.showMap.value = true;
+
                       setState(() {
                         currentLocation = newPosition;
                       });
-                      await controller.fetchMapLocations("",
-                          categoryId: controller.selectedCategoryId.value,
-                          mood: controller.selectedMood.value.isNotEmpty
-                              ? controller.selectedMood.value
-                              : null,
-                          demographic:
-                              controller.selectedDemographic.value.isNotEmpty
-                                  ? controller.selectedDemographic.value
-                                  : null,
-                          type: controller.selectedType.value.isNotEmpty
-                              ? controller.selectedType.value
-                              : null,
-                          budget: controller.selectedBudget.value.isNotEmpty
-                              ? controller.selectedBudget.value
-                              : null,
-                          time: controller.selectedTime.value.isNotEmpty
-                              ? controller.selectedTime.value
-                              : null,
-                          timeOfTheDay:
-                              controller.selectedTimeOfTheDay.value.isNotEmpty
-                                  ? controller.selectedTimeOfTheDay.value
-                                  : null,
-                          latitude: currentLocation1.latitude,
-                          longitude: currentLocation1.longitude);
-                      controller.showMap.value = true;
                       if (_mapController != null) {
                         await _mapController!.animateCamera(
                           CameraUpdate.newLatLngZoom(newPosition, 15),
                         );
+                        // Update zoom level to ensure markers are shown (not heatmap)
+                        controller.updateZoomLevel(15);
+                      }
+
+                      if (mounted) {
+                        setState(() {});
                       }
                     }
 

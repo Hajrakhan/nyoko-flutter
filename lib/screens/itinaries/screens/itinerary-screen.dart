@@ -1,13 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:qpc/Utils/consts/app_styles.dart';
 import 'package:qpc/Utils/consts/color_consts.dart';
 import 'package:qpc/Utils/consts/routes.dart';
 import 'package:qpc/screens/itinaries/controller/itinerary-controller.dart';
-import 'package:qpc/screens/map-screens/controller/map_controller.dart';
 import 'package:shimmer/shimmer.dart';
 
 class ItineraryListScreen extends StatefulWidget {
@@ -39,52 +37,53 @@ class _RecomendedLoggedInScreenState extends State<ItineraryListScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.black,
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            // Header
-            Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
-              child: _buildHeader(),
-            ),
-            // Itinerary List
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                child: Obx(() => itineraryController.itineraries.isNotEmpty
-                    ? Column(
-                        children: _buildItineraryList(),
-                      )
-                    : Container(
-                        height: MediaQuery.of(context).size.height * 0.6,
-                        width: double.infinity,
-                        child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                Icons.folder_off,
-                                color: Colors.grey[400],
-                                size: 64,
-                              ),
-                              Text(
-                                "No itineraries found",
-                                style: AppStyles.body(color: Colors.white),
-                              ),
-                            ]),
-                      )),
+    return Obx(() {
+      final hasItineraries = itineraryController.itineraries.isNotEmpty;
+      return Scaffold(
+        backgroundColor: Colors.black,
+        floatingActionButton:
+            hasItineraries ? _buildFloatingActionButtons(context) : null,
+        body: SafeArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              // Header
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                    horizontal: 20.0, vertical: 16.0),
+                child: _buildHeader(),
               ),
-            ),
-          ],
+              // Itinerary List
+
+              itineraryController.mapRecomendedLoading.value
+                  ? Expanded(
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          color: ColorConsts.blueColor,
+                        ),
+                      ),
+                    )
+                  : Expanded(
+                      child: hasItineraries
+                          ? SingleChildScrollView(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 20.0),
+                              child: Column(
+                                children: _buildItineraryList(),
+                              ),
+                            )
+                          : Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 20.0),
+                              child: _buildEmptyState(context),
+                            ),
+                    ),
+            ],
+          ),
         ),
-      ),
-      floatingActionButton: _buildFloatingActionButtons(context),
-    );
+      );
+    });
   }
 
   Widget _buildHeader() {
@@ -101,7 +100,7 @@ class _RecomendedLoggedInScreenState extends State<ItineraryListScreen> {
             id: item.id,
             tripNumber: item.name,
             locations: item.locations.length.toString(),
-            duration: item.duration!.toString(),
+            duration: item.duration.toString(),
             budget: item.budget,
             dateRange: item.dateCreated.toString(),
             imageUrl: item.locations.isEmpty
@@ -242,6 +241,48 @@ class _RecomendedLoggedInScreenState extends State<ItineraryListScreen> {
         color: Colors.black,
         size: 24,
       ),
+    );
+  }
+
+  Widget _buildEmptyState(BuildContext context) {
+    return InkWell(
+      onTap: () {
+        GoRouter.of(context).go(
+            '/${AppRoutes.myItinerariesScreen}/${AppRoutes.createItineraryScreen}');
+      },
+      child: Center(
+          child: Container(
+        width: MediaQuery.of(context).size.width * 0.8,
+        padding: const EdgeInsets.all(24),
+        decoration: BoxDecoration(
+          color: Colors.grey[900],
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Colors.grey[800]!),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.add,
+              color: Colors.white,
+              size: 64,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              "No itineraries yet",
+              style: AppStyles.bodyLargeBold(color: Colors.white),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              "Tap to create your first itinerary",
+              textAlign: TextAlign.center,
+              style: AppStyles.smallBody(Colors.grey[400]!),
+            ),
+            const SizedBox(height: 24),
+          ],
+        ),
+      )),
     );
   }
 }
