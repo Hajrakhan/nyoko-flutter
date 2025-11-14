@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -117,7 +118,24 @@ class _ViewItineraryState extends State<ViewItinerary> {
           ),
           TextButton(
             onPressed: () async {
-              await deleteItinerary(widget.itineraryId);
+              EasyLoading.show(status: "Deleting itinerary...");
+              // int status = 200;
+              int status = await deleteItinerary(widget.itineraryId);
+              if (status == 200) {
+                // showSnackBar("Itinerary deleted successfully", true, context);
+                EasyLoading.dismiss();
+                EasyLoading.showSuccess("Deleted");
+
+                Future.delayed(Duration(seconds: 2), () {
+                  Navigator.of(context).pop();
+                  GoRouter.of(context).replace(
+                      '/${AppRoutes.myItinerariesScreen}/?${DateTime.now().millisecondsSinceEpoch}');
+                });
+              } else {
+                EasyLoading.dismiss();
+
+                EasyLoading.showError("Failed to delete itinerary");
+              }
               ItineraryController itineraryController = Get.find();
               itineraryController.fetchItineraries();
             },
@@ -131,20 +149,17 @@ class _ViewItineraryState extends State<ViewItinerary> {
     );
   }
 
-  Future<void> deleteItinerary(int itineraryId) async {
+  Future<int> deleteItinerary(int itineraryId) async {
     try {
       final response = await ItineraryServices.deleteItinerary(
         itineraryId: itineraryId,
       );
-
-      if (response.statusCode == 200) {
-        showSnackBar("Itinerary deleted successfully", true, context);
-      } else {
-        showSnackBar("Failed to delete itinerary", false, context);
-      }
+      return response.statusCode ?? 0;
     } catch (e) {
-      showSnackBar("Error deleting itinerary: $e", false, context);
-    } finally {}
+      return 0;
+    } finally {
+      EasyLoading.dismiss();
+    }
   }
 
   void _navigateToEdit(context) {

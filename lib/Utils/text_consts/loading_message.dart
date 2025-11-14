@@ -18,4 +18,5 @@ class LoadingMessage {
   static String loading = 'Loading...';
   static String updatingEmail = 'Changing email';
   static String changingPassword = 'Changing password...';
+  static String savingPreferences = 'Saving preferences...';
 }

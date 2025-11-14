@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:qpc/Utils/consts/alignment_consts.dart';
@@ -8,12 +9,14 @@ import 'package:qpc/Utils/consts/color_consts.dart';
 import 'package:qpc/Utils/consts/app_styles.dart';
 import 'package:qpc/Utils/consts/routes.dart';
 import 'package:qpc/Utils/functions/validators.dart';
+import 'package:qpc/Utils/text_consts/loading_message.dart';
 import 'package:qpc/Utils/text_consts/text_field_hints.dart' show TextFieldHint;
 import 'package:qpc/auth/controller/signup_controller.dart';
 import 'package:qpc/backend/auth.dart';
 import 'package:qpc/backend/itinerary-services.dart';
 import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
 import 'package:qpc/not-used-screen/homescreen/models/map-location-category.dart';
+import 'package:qpc/screens/itinaries/controller/itinerary-controller.dart';
 import 'package:qpc/screens/map-screens/controller/map_controller.dart';
 import 'package:qpc/screens/settings/profile/widgets/inpurfeild.dart';
 import 'package:qpc/splash/auth_controller.dart';
@@ -1107,6 +1110,7 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
     }
 
     try {
+      EasyLoading.show(status: LoadingMessage.savingPreferences);
       // Show loading
       showSnackBar("Verifying code...", true, context);
 
@@ -1180,11 +1184,14 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
           false,
           context);
       print("Error in _handleSubmit: $e");
+    } finally {
+      EasyLoading.dismiss();
     }
   }
 
   void _handleSubmitForLoggedInUser(context) async {
     try {
+      EasyLoading.show(status: LoadingMessage.savingPreferences);
       // Show loading
       showSnackBar("Saving your preferences...", true, context);
 
@@ -1212,6 +1219,8 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
       );
 
       if (response.statusCode == 200 || response.statusCode == 201) {
+        var responseData = json.decode(response.body);
+
         setState(() {
           currentStep = 9; // Success step
         });
@@ -1219,8 +1228,14 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
 
         // Navigate after a brief delay to show success
         Future.delayed(Duration(seconds: 2), () {
-          GoRouter.of(context)
-              .replace('/recomended?${DateTime.now().millisecondsSinceEpoch}');
+          if (responseData['itinerary'] != null) {
+            Get.find<ItineraryController>().fetchItineraries();
+            GoRouter.of(context).replace(
+                '/${AppRoutes.myItinerariesScreen}/${AppRoutes.viewItineraryScreen}/${responseData['itinerary']['id']}');
+          } else {
+            GoRouter.of(context).replace(
+                '/${AppRoutes.myItinerariesScreen}/?${DateTime.now().millisecondsSinceEpoch}');
+          }
         });
       } else {
         // Handle API error
@@ -1242,6 +1257,8 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
           false,
           context);
       print("Error in _handleSubmitForLoggedInUser: $e");
+    } finally {
+      EasyLoading.dismiss();
     }
   }
 
@@ -1266,6 +1283,7 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
     }
 
     try {
+      EasyLoading.show(status: LoadingMessage.savingPreferences);
       // Show loading
       showSnackBar("Processing your preferences...", true, context);
 
@@ -1359,6 +1377,8 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
           false,
           context);
       print("Error in _handleSignUp: $e");
+    } finally {
+      EasyLoading.dismiss();
     }
   }
 

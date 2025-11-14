@@ -15,8 +15,8 @@ class ChatControllerGetx extends GetxController {
   Future<void> getUnreadMessagesCount() async {
     try {
       await ChatController.getUnreadMessagesCount().then((value) => {
-            unreadNotifications.value = value!,
-            isLoading.value = false,
+            // unreadNotifications.value = value!,
+            // isLoading.value = false,
           });
     } catch (e) {
       rethrow;
