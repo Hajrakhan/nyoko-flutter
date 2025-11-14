@@ -197,7 +197,10 @@ class MapFilterModal extends StatelessWidget {
                                 onTap: () async {
                                   controller.selectedMood.value = "";
                                   controller.selectedCategoryId.value =
-                                      category.id!;
+                                      controller.selectedCategoryId.value ==
+                                              category.id!
+                                          ? ""
+                                          : category.id!;
                                   await controller.fetchMapLocations(
                                     "",
                                     categoryId:
@@ -256,12 +259,15 @@ class MapFilterModal extends StatelessWidget {
                                 isSelected:
                                     controller.selectedMood.value == mood,
                                 onTap: () async {
-                                  controller.selectedMood.value = mood;
+                                  controller.selectedMood.value =
+                                      controller.selectedMood.value == mood
+                                          ? ""
+                                          : mood;
                                   await controller.fetchMapLocations(
                                     "",
                                     categoryId:
                                         controller.selectedCategoryId.value,
-                                    mood: mood,
+                                    mood: controller.selectedMood.value,
                                     demographic:
                                         controller.selectedDemographic.value,
                                     type: controller.selectedType.value,
@@ -292,7 +298,10 @@ class MapFilterModal extends StatelessWidget {
                                         demographic,
                                 onTap: () async {
                                   controller.selectedDemographic.value =
-                                      demographic;
+                                      controller.selectedDemographic.value ==
+                                              demographic
+                                          ? ""
+                                          : demographic;
                                   await controller.fetchMapLocations(
                                     "",
                                     categoryId:
@@ -325,7 +334,10 @@ class MapFilterModal extends StatelessWidget {
                                 isSelected:
                                     controller.selectedType.value == type,
                                 onTap: () async {
-                                  controller.selectedType.value = type;
+                                  controller.selectedType.value =
+                                      controller.selectedType.value == type
+                                          ? ""
+                                          : type;
                                   await controller.fetchMapLocations(
                                     "",
                                     categoryId:
@@ -333,7 +345,7 @@ class MapFilterModal extends StatelessWidget {
                                     mood: controller.selectedMood.value,
                                     demographic:
                                         controller.selectedDemographic.value,
-                                    type: type,
+                                    type: controller.selectedType.value,
                                     budget: controller.selectedBudget.value,
                                     time: controller.selectedTime.value,
                                     timeOfTheDay:
@@ -360,7 +372,10 @@ class MapFilterModal extends StatelessWidget {
                                 isSelected:
                                     controller.selectedBudget.value == budget,
                                 onTap: () async {
-                                  controller.selectedBudget.value = budget;
+                                  controller.selectedBudget.value =
+                                      controller.selectedBudget.value == budget
+                                          ? ""
+                                          : budget;
                                   await controller.fetchMapLocations(
                                     "",
                                     categoryId:
@@ -395,7 +410,10 @@ class MapFilterModal extends StatelessWidget {
                                 isSelected:
                                     controller.selectedTime.value == time,
                                 onTap: () async {
-                                  controller.selectedTime.value = time;
+                                  controller.selectedTime.value =
+                                      controller.selectedTime.value == time
+                                          ? ""
+                                          : time;
                                   await controller.fetchMapLocations(
                                     "",
                                     categoryId:
@@ -405,7 +423,7 @@ class MapFilterModal extends StatelessWidget {
                                         controller.selectedDemographic.value,
                                     type: controller.selectedType.value,
                                     budget: controller.selectedBudget.value,
-                                    time: time,
+                                    time: controller.selectedTime.value,
                                     timeOfTheDay:
                                         controller.selectedTimeOfTheDay.value,
                                   );
@@ -431,7 +449,10 @@ class MapFilterModal extends StatelessWidget {
                                         timeOfDay,
                                 onTap: () async {
                                   controller.selectedTimeOfTheDay.value =
-                                      timeOfDay;
+                                      controller.selectedTimeOfTheDay.value ==
+                                              timeOfDay
+                                          ? ""
+                                          : timeOfDay;
                                   await controller.fetchMapLocations(
                                     "",
                                     categoryId:
@@ -442,7 +463,8 @@ class MapFilterModal extends StatelessWidget {
                                     type: controller.selectedType.value,
                                     budget: controller.selectedBudget.value,
                                     time: controller.selectedTime.value,
-                                    timeOfTheDay: timeOfDay,
+                                    timeOfTheDay:
+                                        controller.selectedTimeOfTheDay.value,
                                   );
                                 },
                               ));
@@ -680,8 +702,7 @@ class FilterTags extends StatelessWidget {
                           type: controller.selectedType.value,
                           budget: controller.selectedBudget.value,
                           time: controller.selectedTime.value,
-                          timeOfTheDay:
-                              controller.selectedTimeOfTheDay.value);
+                          timeOfTheDay: controller.selectedTimeOfTheDay.value);
                     },
                   ),
                 if (controller.selectedMood.value.isNotEmpty)
@@ -696,8 +717,7 @@ class FilterTags extends StatelessWidget {
                           type: controller.selectedType.value,
                           budget: controller.selectedBudget.value,
                           time: controller.selectedTime.value,
-                          timeOfTheDay:
-                              controller.selectedTimeOfTheDay.value);
+                          timeOfTheDay: controller.selectedTimeOfTheDay.value);
                     },
                   ),
                 if (controller.selectedDemographic.value.isNotEmpty)
@@ -712,8 +732,7 @@ class FilterTags extends StatelessWidget {
                           type: controller.selectedType.value,
                           budget: controller.selectedBudget.value,
                           time: controller.selectedTime.value,
-                          timeOfTheDay:
-                              controller.selectedTimeOfTheDay.value);
+                          timeOfTheDay: controller.selectedTimeOfTheDay.value);
                     },
                   ),
                 if (controller.selectedType.value.isNotEmpty)
@@ -728,8 +747,7 @@ class FilterTags extends StatelessWidget {
                           type: "",
                           budget: controller.selectedBudget.value,
                           time: controller.selectedTime.value,
-                          timeOfTheDay:
-                              controller.selectedTimeOfTheDay.value);
+                          timeOfTheDay: controller.selectedTimeOfTheDay.value);
                     },
                   ),
                 if (controller.selectedBudget.value.isNotEmpty)
@@ -744,8 +762,7 @@ class FilterTags extends StatelessWidget {
                           type: controller.selectedType.value,
                           budget: "",
                           time: controller.selectedTime.value,
-                          timeOfTheDay:
-                              controller.selectedTimeOfTheDay.value);
+                          timeOfTheDay: controller.selectedTimeOfTheDay.value);
                     },
                   ),
                 if (controller.selectedTime.value.isNotEmpty)
@@ -760,8 +777,7 @@ class FilterTags extends StatelessWidget {
                           type: controller.selectedType.value,
                           budget: controller.selectedBudget.value,
                           time: "",
-                          timeOfTheDay:
-                              controller.selectedTimeOfTheDay.value);
+                          timeOfTheDay: controller.selectedTimeOfTheDay.value);
                     },
                   ),
                 if (controller.selectedTimeOfTheDay.value.isNotEmpty)
@@ -841,4 +857,3 @@ class FilterTags extends StatelessWidget {
     }
   }
 }
-
