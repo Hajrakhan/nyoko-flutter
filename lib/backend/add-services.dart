@@ -6,10 +6,6 @@ import 'package:http/http.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:qpc/Utils/functions/api.dart';
 import 'package:qpc/Utils/functions/parse_error.dart';
-import 'package:qpc/backend/dispute.dart';
-import 'package:qpc/not-used-screen/bookings/view-bookings/models/bookings.dart';
-import 'package:qpc/models/packages.dart';
-import 'package:qpc/models/portfolio-images.dart';
 import 'package:qpc/models/quote.dart';
 import 'package:qpc/splash/auth_controller.dart';
 
