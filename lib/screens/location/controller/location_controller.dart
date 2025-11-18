@@ -15,7 +15,16 @@ class LocationController extends GetxController {
           await SearchData().getLocationBySlug(slug, google_places_id);
       location.value = result;
       if (result != null) {
-        fetchNearbyLocations(result.id);
+        if (result.id.contains("google_places")) {
+          fetchNearbyLocations(
+            latitude: result.latitude,
+            longitude: result.longitude,
+          );
+        } else {
+          fetchNearbyLocations(
+            id: result.id,
+          );
+        }
       } else {
         nearbyLocations.clear();
       }
@@ -24,10 +33,12 @@ class LocationController extends GetxController {
     }
   }
 
-  Future<void> fetchNearbyLocations(String id) async {
+  Future<void> fetchNearbyLocations(
+      {String? id, double? latitude, double? longitude}) async {
     isNearbyLoading.value = true;
     try {
-      final result = await SearchData().getNearbyLocations(id);
+      final result = await SearchData()
+          .getNearbyLocations(id: id, latitude: latitude, longitude: longitude);
       nearbyLocations.assignAll(result);
     } finally {
       isNearbyLoading.value = false;

@@ -132,9 +132,17 @@ class SearchData {
   }
 
   /// Get nearby locations by id
-  Future<List<ExploreLocation>> getNearbyLocations(String id) async {
+  Future<List<ExploreLocation>> getNearbyLocations(
+      {String? id, double? latitude, double? longitude}) async {
     try {
-      final response = await ApiWrapper.get('/files/map-locations/$id/nearby/');
+      String url = '/files/map-locations/nearby/';
+      if (id != null && id.isNotEmpty) {
+        url += '?id=$id';
+      }
+      if (latitude != null && longitude != null) {
+        url += '?latitude=$latitude&longitude=$longitude';
+      }
+      final response = await ApiWrapper.get(url);
       if (response.statusCode == 200) {
         final List<dynamic> data = json.decode(utf8.decode(response.bodyBytes));
         return data.map((e) => ExploreLocation.fromJson(e)).toList();
