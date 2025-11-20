@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qpc/Utils/consts/app_styles.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
 import 'package:qpc/screens/saved-locations/controller/saved_locations_controller.dart';
 import 'package:qpc/screens/saved-locations/widgets/save_to_collection_sheet.dart';
 import 'package:qpc/splash/auth_controller.dart';
@@ -80,7 +81,7 @@ class _LocationCardState extends State<LocationCard> {
                       width: double.infinity,
                       decoration: BoxDecoration(
                         color: Colors.grey[800],
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(15),
                       ),
                       child: const Icon(
                         Icons.location_on,
@@ -192,9 +193,26 @@ class _LocationCardState extends State<LocationCard> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      widget.location.name,
-                      style: AppStyles.bodyBold(color: Colors.white),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          widget.location.name,
+                          style: AppStyles.bodyBold(color: Colors.white),
+                        ),
+                        Row(
+                          children: [
+                            Icon(Icons.star_outline,
+                                color: ColorConsts.kBodyTextColor, size: 18),
+                            SizedBox(width: 4),
+                            Text(
+                              "${widget.location.averageRating}(${widget.location.totalReview}) ",
+                              style: AppStyles.body(
+                                  color: ColorConsts.kBodyTextColor),
+                            ),
+                          ],
+                        )
+                      ],
                     ),
                     const SizedBox(height: 4),
                     Row(
@@ -213,9 +231,8 @@ class _LocationCardState extends State<LocationCard> {
                                   : MediaQuery.of(context).size.width * 0.7,
                           child: Text(
                             widget.location.address ?? "",
-                            maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: AppStyles.body(color: Colors.grey),
+                            style: AppStyles.h10(color: Colors.grey),
                           ),
                         )
                       ],

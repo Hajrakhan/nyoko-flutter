@@ -59,6 +59,8 @@ class ExploreLocation {
   MapLocationCategory? category;
   bool liked;
   String? googlePlacesId;
+  double? averageRating;
+  int? totalReview;
 
   ExploreLocation({
     required this.id,
@@ -74,6 +76,8 @@ class ExploreLocation {
     required this.images,
     this.googlePlacesId,
     this.liked = false,
+    this.averageRating,
+    this.totalReview,
   });
 
   factory ExploreLocation.fromJson(Map<String, dynamic> json) =>
@@ -98,6 +102,8 @@ class ExploreLocation {
                 .toList() ??
             [],
         liked: json['liked'] ?? false,
+        averageRating: json['average_rating'] ?? 0.0,
+        totalReview: json['total_review'] ?? 0,
       );
 
   Map<String, dynamic> toJson() => {

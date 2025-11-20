@@ -6,9 +6,10 @@ import 'package:flutter/cupertino.dart';
 import 'dart:ui' as ui;
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform;
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/services.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:get/get.dart';
@@ -33,6 +34,8 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
   Completer<GoogleMapController> _controller = Completer<GoogleMapController>();
   bool _isMapReady = false;
   bool _isMapCreated = false;
+  final PageController _locationCardController =
+      PageController(viewportFraction: 0.82);
   static const CameraPosition _initialCameraPosition = CameraPosition(
     target:
         LatLng(25.281997503328135, 51.5314921608459), // Custom Doha location
@@ -124,39 +127,155 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
     }
   }
 
-  void _autoSelectLocationWithId(int locationId) {
-    final locations = controller.mapLocations;
-
-    ExploreLocation? targetLocation;
-
-    try {
-      targetLocation = locations.firstWhere(
-        (location) => location.id == locationId.toString(),
-      );
-    } catch (e) {
-      return; // Don't select anything if the specific ID is not found
-    }
-
-    // Ensure we're in the correct widget context
-    if (mounted) {
-      setState(() {
-        controller.selectedLocation = targetLocation;
-      });
-
-      // Animate camera to the selected location
-      if (_mapController != null) {
-        _mapController!.animateCamera(
-          CameraUpdate.newLatLngZoom(
-            LatLng(targetLocation.latitude, targetLocation.longitude),
-            12, // Closer zoom for selected location
-          ),
-        );
-      }
-    }
-  }
-
   Future<void> _loadCustomMarker() async {
     await _prepareCategoryIcons();
+  }
+
+  void _onLocationSelected(ExploreLocation location) {
+    if (!mounted) return;
+    setState(() {
+      controller.selectedLocation = location;
+    });
+    _centerLocationInCarousel(location.id);
+  }
+
+  List<ExploreLocation> _getLocationsForCarousel() {
+    final visibleLocations = _getVisibleLocations(controller.mapLocations);
+    final selectedLocation = controller.selectedLocation;
+
+    if (selectedLocation == null) {
+      return visibleLocations;
+    }
+
+    final alreadyVisible =
+        visibleLocations.any((location) => location.id == selectedLocation.id);
+
+    if (alreadyVisible) {
+      return visibleLocations;
+    }
+
+    return [...visibleLocations, selectedLocation];
+  }
+
+  void _centerLocationInCarousel(String locationId) {
+    final carouselLocations = _getLocationsForCarousel();
+    final targetIndex =
+        carouselLocations.indexWhere((location) => location.id == locationId);
+
+    if (targetIndex == -1) return;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_locationCardController.hasClients) return;
+
+      final currentPage = _locationCardController.page?.round();
+      if (currentPage == targetIndex) return;
+
+      _locationCardController.animateToPage(
+        targetIndex,
+        duration: const Duration(milliseconds: 320),
+        curve: Curves.easeOut,
+      );
+    });
+  }
+
+  Widget _buildLocationCarouselOverlay(
+      BuildContext context, List<ExploreLocation> locations) {
+    final selectedLocation = controller.selectedLocation;
+    if (selectedLocation == null || locations.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
+    final double maxCardWidth =
+        min(420.w, MediaQuery.of(context).size.width - 48.w);
+
+    return Positioned(
+      left: 0,
+      right: 0,
+      bottom: 1.h,
+      child: Dismissible(
+        key: ValueKey(selectedLocation.id),
+        direction: DismissDirection.down,
+        onDismissed: (_) => _dismissLocationCard(),
+        child: SizedBox(
+          height: 230,
+          child: PageView.builder(
+            controller: _locationCardController,
+            itemCount: locations.length,
+            physics: const BouncingScrollPhysics(),
+            onPageChanged: (index) {
+              final location = locations[index];
+              if (controller.selectedLocation?.id == location.id) return;
+              if (!mounted) return;
+              setState(() {
+                controller.selectedLocation = location;
+              });
+            },
+            itemBuilder: (context, index) {
+              final location = locations[index];
+              final isSelected = location.id == selectedLocation.id;
+
+              return Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12.w),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 250),
+                  curve: Curves.easeOut,
+                  margin: EdgeInsets.only(
+                    top: isSelected ? 0 : 10.h,
+                    bottom: isSelected ? 0 : 10.h,
+                  ),
+                  child: Stack(
+                    children: [
+                      Container(
+                        constraints: BoxConstraints(
+                            maxWidth: maxCardWidth, minWidth: 260.w),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16.r),
+                          boxShadow: const [
+                            BoxShadow(
+                              blurRadius: 24,
+                              spreadRadius: 2,
+                              offset: Offset(0, 8),
+                            ),
+                          ],
+                        ),
+                        child: LocationCard(
+                          location: location,
+                          onTap: () async {
+                            GoRouter.of(context).go(
+                                '/home/location/${location.slug}?place_id=${location.googlePlacesId}');
+                          },
+                          smallCard: true,
+                          animateOnBuild: false,
+                        ),
+                      ),
+                      Positioned(
+                        top: 10.h,
+                        right: 10.w,
+                        child: GestureDetector(
+                          onTap: _dismissLocationCard,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: Colors.black.withOpacity(0.5),
+                              shape: BoxShape.circle,
+                            ),
+                            padding: EdgeInsets.all(4.w),
+                            child: const Icon(
+                              Icons.close,
+                              size: 18,
+                              color: ColorConsts.kTextColor,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
   }
 
   Future<void> _prepareCategoryIcons() async {
@@ -267,11 +386,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
         position: LatLng(location.latitude, location.longitude),
         icon: markerIcon,
         // infoWindow: InfoWindow(title: location.name, snippet: location.address),
-        onTap: () {
-          setState(() {
-            controller.selectedLocation = location;
-          });
-        },
+        onTap: () => _onLocationSelected(location),
       );
     }).toSet();
     return markers;
@@ -582,6 +697,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
   @override
   void dispose() {
     _searchFocusNode.dispose();
+    _locationCardController.dispose();
     _mapController?.dispose();
     _controller = Completer<GoogleMapController>();
     _isMapCreated = false;
@@ -592,6 +708,10 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
   @override
   Widget build(BuildContext context) {
     final isTablet = MediaQuery.of(context).size.shortestSide >= 600;
+    final List<ExploreLocation> carouselLocations =
+        controller.selectedLocation != null
+            ? _getLocationsForCarousel()
+            : <ExploreLocation>[];
 
     return Scaffold(
         backgroundColor: ColorConsts.kBackgroundColor,
@@ -977,89 +1097,9 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                               zoomGesturesEnabled: true,
                                             );
                                           }))),
-                                  if (controller.selectedLocation != null)
-                                    Positioned(
-                                      left: 0,
-                                      right: 0,
-                                      bottom: 32,
-                                      child: Center(
-                                        child: GestureDetector(
-                                          onTap: () {},
-                                          child: Dismissible(
-                                            key: ValueKey(controller
-                                                .selectedLocation!.id),
-                                            direction: DismissDirection.down,
-                                            onDismissed: (_) =>
-                                                _dismissLocationCard(),
-                                            child: Container(
-                                              constraints: const BoxConstraints(
-                                                  maxWidth: 400),
-                                              margin:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 24),
-                                              child: Material(
-                                                color: Colors.transparent,
-                                                child: Stack(
-                                                  children: [
-                                                    Container(
-                                                      decoration: BoxDecoration(
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(16),
-                                                        boxShadow: const [
-                                                          BoxShadow(
-                                                            blurRadius: 24,
-                                                            spreadRadius: 2,
-                                                            offset:
-                                                                Offset(0, 8),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                      child: LocationCard(
-                                                        location: controller
-                                                            .selectedLocation!,
-                                                        onTap: () async {
-                                                          GoRouter.of(context).go(
-                                                              '/home/location/${controller.selectedLocation!.slug}?place_id=${controller.selectedLocation!.googlePlacesId}');
-                                                        },
-                                                        smallCard: true,
-                                                        animateOnBuild: false,
-                                                      ),
-                                                    ),
-                                                    Positioned(
-                                                      top: 10,
-                                                      right: 10,
-                                                      child: GestureDetector(
-                                                        onTap:
-                                                            _dismissLocationCard,
-                                                        child: Container(
-                                                          decoration:
-                                                              BoxDecoration(
-                                                            color: Colors.black
-                                                                .withOpacity(
-                                                                    0.5),
-                                                            shape:
-                                                                BoxShape.circle,
-                                                          ),
-                                                          padding:
-                                                              const EdgeInsets
-                                                                  .all(4),
-                                                          child: const Icon(
-                                                              Icons.close,
-                                                              size: 18,
-                                                              color: ColorConsts
-                                                                  .kTextColor),
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
+                                  if (carouselLocations.isNotEmpty)
+                                    _buildLocationCarouselOverlay(
+                                        context, carouselLocations),
                                   Positioned(
                                     bottom: 0,
                                     child: Container(
@@ -1344,6 +1384,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                               setState(() {
                                 controller.selectedLocation = location;
                               });
+                              _centerLocationInCarousel(location.id);
                             }
                             FocusManager.instance.primaryFocus?.unfocus();
                             _hideSearchOverlay();
