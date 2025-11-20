@@ -1,34 +1,43 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:qpc/Utils/consts/app_styles.dart';
 import 'package:qpc/Utils/consts/color_consts.dart';
 import 'package:qpc/Utils/consts/routes.dart';
-import 'package:qpc/Utils/navigation/web-app-bar.dart';
+import 'package:qpc/models/location_collection.dart';
 import 'package:qpc/screens/map-screens/controller/map_controller.dart';
-import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
 import 'package:qpc/screens/map-screens/widgets/location_card.dart';
+import 'package:qpc/screens/saved-locations/collection_detail_screen.dart';
+import 'package:qpc/screens/saved-locations/controller/saved_locations_controller.dart';
 import 'package:qpc/splash/auth_controller.dart';
 
 class SavedLocationsScreen extends StatefulWidget {
-  SavedLocationsScreen({
-    super.key,
-  });
+  const SavedLocationsScreen({super.key});
 
   @override
   State<SavedLocationsScreen> createState() => _SavedLocationsScreenState();
 }
 
 class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
-  int selectedCategoryIndex = 0;
-  MapController homeController = Get.put(MapController());
+  final SavedLocationsController savedController =
+      Get.find<SavedLocationsController>();
+  final AuthController authController = Get.find<AuthController>();
+  final MapController mapController = Get.put(MapController());
+  final _formKey = GlobalKey<FormState>();
+  final TextEditingController _nameController = TextEditingController();
+
   @override
   void initState() {
-    // TODO: implement initState
-    homeController.fetchLikedMapLocations();
-    homeController.fetchRecomededMapLocations();
-
     super.initState();
+    mapController.fetchRecomededMapLocations();
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    super.dispose();
   }
 
   @override
@@ -36,145 +45,634 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
     return Scaffold(
       backgroundColor: Colors.black,
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Header
-              _buildHeader('Saved Locations'),
-              const SizedBox(height: 22),
-
-              _buildSavedLocations(),
-
-              const SizedBox(height: 10),
-
-              _buildHeader('Recomended Locations'),
-              const SizedBox(height: 24),
-              _buildRecommendedLocations(),
-            ],
+        child: RefreshIndicator(
+          color: Colors.white,
+          onRefresh: () async {
+            await Future.wait([
+              savedController.refreshCollections(),
+              mapController.fetchRecomededMapLocations(),
+            ]);
+          },
+          child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildHeader(),
+                SizedBox(height: 24.h),
+                _buildCollectionsSection(),
+                SizedBox(height: 32.h),
+                _buildRecommendedSection(),
+              ],
+            ),
           ),
         ),
       ),
     );
   }
 
-  Widget _buildRecommendedLocations() {
-    return Obx(() => homeController.mapRecomendedLoading.value
-        ? Container(
-            height: MediaQuery.of(context).size.height * 0.6,
-            child: Center(
-                child: CircularProgressIndicator(
-              color: ColorConsts.blueColor,
-            )),
-          )
-        : homeController.recomendedLocations.value.locations == null
-            ? notFound()
-            : Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (homeController
-                      .recomendedLocations.value.locations!.isEmpty)
-                    notFound(),
-                  // const SizedBox(height: 16),
-                  ...homeController.recomendedLocations.value.locations!
-                      .map((location) => LocationCard(
-                            location: location,
-                            onTap: () async {
-                              GoRouter.of(context).go(
-                                  '/${AppRoutes.savedLocationScreen}/location/${location.slug}');
-                            },
-                          )),
-                ],
-              ));
+  Widget _buildHeader() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Saved',
+              style: AppStyles.h20Bold(color: Colors.white).copyWith(
+                fontSize: 28.sp,
+              ),
+            ),
+            SizedBox(height: 6.h),
+            Text(
+              'Organize locations just like Instagram collections.',
+              maxLines: 2,
+              style: AppStyles.h10SemiBold(color: Colors.white60),
+            ),
+          ],
+        ),
+        Obx(() => authController.isLoggedIn.value
+            ? IconButton(
+                onPressed: () => _showCollectionDialog(),
+                icon: const Icon(Icons.add, color: Colors.white),
+              )
+            : const SizedBox.shrink()),
+      ],
+    );
   }
 
-  Widget notFound() {
-    return Container(
-        width: MediaQuery.of(context).size.width * 0.9,
-        height: MediaQuery.of(context).size.height * 0.3,
-        child: Padding(
-            padding: EdgeInsets.symmetric(vertical: 0),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
+  Widget _buildCollectionsSection() {
+    return Obx(
+      () {
+        if (!authController.isLoggedIn.value) {
+          return _LoginPrompt(onLogin: () {
+            GoRouter.of(context).go('/${AppRoutes.loginScreen}');
+          });
+        }
+
+        if (savedController.collectionsLoading.value &&
+            savedController.collections.isEmpty) {
+          return const _CollectionsPlaceholder();
+        }
+
+        final collections = savedController.collections;
+        if (collections.isEmpty) {
+          return _EmptyCollections(onCreate: _showCollectionDialog);
+        }
+
+        final totalSaved = collections.fold<int>(
+            0, (sum, col) => sum + col.savedLocationsCount);
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '${collections.length} collections • $totalSaved saved',
+              style: AppStyles.smallBody(Colors.white60),
+            ),
+            SizedBox(height: 16.h),
+            _CollectionsGrid(
+              collections: collections,
+              getPreview: (id) =>
+                  savedController.collectionPreviews[id] ?? const [],
+              onTap: (collection) {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) =>
+                            CollectionDetailScreen(collection: collection)));
+              },
+              onRename: (collection) =>
+                  _showCollectionDialog(collection: collection),
+              onDelete: (collection) => _confirmDelete(collection),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildRecommendedSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Recommended for you',
+          style: AppStyles.h20Bold(color: Colors.white),
+        ),
+        SizedBox(height: 12.h),
+        Obx(() {
+          if (mapController.mapRecomendedLoading.value) {
+            return SizedBox(
+              height: 220.h,
+              child: const Center(child: CircularProgressIndicator()),
+            );
+          }
+
+          final items = mapController.recomendedLocations.value.locations;
+          if (items == null || items.isEmpty) {
+            return const _RecommendationEmptyState();
+          }
+
+          return Column(
+            children: items
+                .map(
+                  (location) => Padding(
+                    padding: EdgeInsets.only(bottom: 16.h),
+                    child: LocationCard(
+                      location: location,
+                      onTap: () => GoRouter.of(context).go(
+                        '/${AppRoutes.savedLocationScreen}/location/${location.slug}',
+                      ),
+                    ),
+                  ),
+                )
+                .toList(),
+          );
+        }),
+      ],
+    );
+  }
+
+  Future<void> _showCollectionDialog({LocationCollection? collection}) async {
+    _nameController.text = collection?.name ?? '';
+    await showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          backgroundColor: ColorConsts.kCardsColor,
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(18.r)),
+          title:
+              Text(collection == null ? 'New collection' : 'Rename collection'),
+          content: Form(
+            key: _formKey,
+            child: TextFormField(
+              controller: _nameController,
+              autofocus: true,
+              decoration: const InputDecoration(hintText: 'Collection name'),
+              validator: (value) {
+                final text = value?.trim() ?? '';
+                if (text.isEmpty) return 'Name is required';
+                if (text.toLowerCase() == 'saved') {
+                  return '“saved” is reserved for the default collection';
+                }
+                return null;
+              },
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cancel'),
+            ),
+            Obx(() => TextButton(
+                  onPressed: savedController.collectionMutationInProgress.value
+                      ? null
+                      : () async {
+                          if (!_formKey.currentState!.validate()) return;
+                          try {
+                            if (collection == null) {
+                              await savedController
+                                  .createCollection(_nameController.text);
+                            } else {
+                              await savedController.renameCollection(
+                                  collection.id, _nameController.text);
+                            }
+                            if (context.mounted) Navigator.pop(context);
+                          } catch (_) {}
+                        },
+                  child: savedController.collectionMutationInProgress.value
+                      ? SizedBox(
+                          height: 16.w,
+                          width: 16.w,
+                          child:
+                              const CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : Text(collection == null ? 'Create' : 'Save'),
+                )),
+          ],
+        );
+      },
+    );
+  }
+
+  Future<void> _confirmDelete(LocationCollection collection) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: ColorConsts.kCardsColor,
+        shape:
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(18.r)),
+        title: const Text('Delete collection'),
+        content: const Text(
+            'This removes the collection but not the locations inside.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          Obx(() => TextButton(
+                onPressed: savedController.collectionMutationInProgress.value
+                    ? null
+                    : () => Navigator.pop(context, true),
+                child: savedController.collectionMutationInProgress.value
+                    ? SizedBox(
+                        height: 16.w,
+                        width: 16.w,
+                        child: const CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Text('Delete'),
+              )),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      await savedController.deleteCollection(collection.id);
+    }
+  }
+}
+
+class _CollectionsGrid extends StatelessWidget {
+  final List<LocationCollection> collections;
+  final List<String> Function(int id) getPreview;
+  final void Function(LocationCollection) onTap;
+  final void Function(LocationCollection) onRename;
+  final void Function(LocationCollection) onDelete;
+
+  const _CollectionsGrid({
+    required this.collections,
+    required this.getPreview,
+    required this.onTap,
+    required this.onRename,
+    required this.onDelete,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    final crossAxisCount = width > 1100
+        ? 4
+        : width > 800
+            ? 3
+            : 2;
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: crossAxisCount,
+        crossAxisSpacing: 16.w,
+        mainAxisSpacing: 16.h,
+        childAspectRatio: 0.78,
+      ),
+      itemCount: collections.length,
+      itemBuilder: (context, index) {
+        final collection = collections[index];
+        final previews = getPreview(collection.id);
+        return _CollectionCard(
+          collection: collection,
+          previewUrls: previews,
+          onTap: () => onTap(collection),
+          onMenu: collection.isDefault
+              ? null
+              : () => _showMenu(
+                    context,
+                    onRename: () => onRename(collection),
+                    onDelete: () => onDelete(collection),
+                  ),
+        );
+      },
+    );
+  }
+
+  void _showMenu(
+    BuildContext context, {
+    required VoidCallback onRename,
+    required VoidCallback onDelete,
+  }) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: ColorConsts.kCardsColor,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24.r)),
+      builder: (_) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.edit, color: Colors.white),
+              title: const Text('Rename'),
+              onTap: () {
+                Navigator.pop(context);
+                onRename();
+              },
+            ),
+            ListTile(
+              leading:
+                  const Icon(Icons.delete_outline, color: Colors.redAccent),
+              title: const Text('Delete'),
+              onTap: () {
+                Navigator.pop(context);
+                onDelete();
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CollectionCard extends StatelessWidget {
+  final LocationCollection collection;
+  final List<String> previewUrls;
+  final VoidCallback onTap;
+  final VoidCallback? onMenu;
+
+  const _CollectionCard({
+    required this.collection,
+    required this.previewUrls,
+    required this.onTap,
+    this.onMenu,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        print("njbhvgcfx");
+        onTap();
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: 0.03),
+          borderRadius: BorderRadius.circular(24.r),
+          border: Border.all(color: Colors.white12),
+        ),
+        padding: EdgeInsets.all(12.w),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(18.r),
+                child: _CollectionPreview(urls: previewUrls),
+              ),
+            ),
+            SizedBox(height: 10.h),
+            Row(
               children: [
-                Icon(
-                  Icons.location_on_outlined,
-                  size: 46,
-                  color: Colors.white,
+                Expanded(
+                  child: Text(
+                    collection.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppStyles.bodyBold(color: Colors.white),
+                  ),
                 ),
-                const SizedBox(height: 16),
-                Text(
-                  'No Recommended Locations',
-                  style: AppStyles.bodyBold(),
+                if (onMenu != null)
+                  IconButton(
+                    onPressed: onMenu,
+                    icon: const Icon(Icons.more_horiz, color: Colors.white70),
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(),
+                  ),
+              ],
+            ),
+            SizedBox(height: 4.h),
+            Text(
+              '${collection.savedLocationsCount} locations',
+              style: AppStyles.smallBody(Colors.white54),
+            ),
+            if (collection.isDefault) ...[
+              SizedBox(height: 4.h),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(20.r),
                 ),
-                const SizedBox(height: 16),
-                Text(
-                  ' Complete your interests to get personalized recommendations',
-                  style: AppStyles.smallBody(ColorConsts.kBodyTextColor),
-                  textAlign: TextAlign.center,
+                child: Text(
+                  'Default',
+                  style: AppStyles.smallBody(Colors.white70).copyWith(
+                    fontSize: 11.sp,
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CollectionPreview extends StatelessWidget {
+  final List<String> urls;
+  const _CollectionPreview({required this.urls});
+
+  @override
+  Widget build(BuildContext context) {
+    if (urls.isEmpty) {
+      return Container(
+        color: Colors.white12,
+        child:
+            const Icon(Icons.bookmark_border, color: Colors.white54, size: 32),
+      );
+    }
+
+    if (urls.length == 1) {
+      return _buildImage(urls.first);
+    } else if (urls.length == 2) {
+      return Row(
+        children: [
+          Expanded(child: _buildImage(urls[0])),
+          SizedBox(width: 4.w),
+          Expanded(child: _buildImage(urls[1])),
+        ],
+      );
+    } else {
+      return Column(
+        children: [
+          Expanded(child: _buildImage(urls[0])),
+          SizedBox(height: 4.h),
+          Expanded(
+            child: Row(
+              children: [
+                Expanded(child: _buildImage(urls[1])),
+                SizedBox(width: 4.w),
+                Expanded(
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      _buildImage(urls[2]),
+                      if (urls.length > 3)
+                        Container(
+                          color: Colors.black54,
+                          child: Center(
+                            child: Text(
+                              '+${urls.length - 3}',
+                              style: AppStyles.h20Bold(color: Colors.white),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               ],
-            )));
+            ),
+          ),
+        ],
+      );
+    }
   }
 
-  Widget _buildHeader(String s1) {
-    return InkWell(
-        onTap: () async {
-          Get.find<AuthController>().isLoggedIn.value = false;
-          await AuthController().logout(context);
-        },
-        child: Text(
-          s1,
-          style: AppStyles.h20Bold(color: Colors.white),
-        ));
+  Widget _buildImage(String url) {
+    return CachedNetworkImage(
+      imageUrl: url,
+      fit: BoxFit.cover,
+    );
   }
+}
 
-  Widget _buildSavedLocations() {
-    return Obx(() => homeController.mapSavedLoading.value
-        ? Container(
-            height: MediaQuery.of(context).size.height * 0.2,
-            child: Center(
-                child: CircularProgressIndicator(
-              color: ColorConsts.blueColor,
-            )),
-          )
-        : Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (homeController.likedLocations.isEmpty)
-                Container(
-                  width: MediaQuery.of(context).size.width * 0.9,
-                  height: 120,
-                  child: Padding(
-                      padding: EdgeInsets.symmetric(vertical: 0),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.location_on_outlined,
-                            size: 40,
-                            color: Colors.white,
-                          ),
-                          const SizedBox(height: 16),
-                          Text(
-                            'No Saved Locations Found',
-                            style: AppStyles.mediumBody(),
-                          ),
-                        ],
-                      )),
-                ),
-              ...homeController.likedLocations.reversed
-                  .map((location) => LocationCard(
-                        location: location,
-                        onTap: () async {
-                          GoRouter.of(context).go(
-                              '/${AppRoutes.savedLocationScreen}/location/${location.slug}?place_id=${location.googlePlacesId}');
-                        },
-                      )),
-            ],
-          ));
+class _CollectionsPlaceholder extends StatelessWidget {
+  const _CollectionsPlaceholder();
+
+  @override
+  Widget build(BuildContext context) {
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        crossAxisSpacing: 16.w,
+        mainAxisSpacing: 16.h,
+        childAspectRatio: 0.78,
+      ),
+      itemCount: 4,
+      itemBuilder: (_, __) => Container(
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: 0.04),
+          borderRadius: BorderRadius.circular(24.r),
+        ),
+      ),
+    );
+  }
+}
+
+class _EmptyCollections extends StatelessWidget {
+  final VoidCallback onCreate;
+  const _EmptyCollections({required this.onCreate});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(vertical: 32.h, horizontal: 20.w),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.04),
+        borderRadius: BorderRadius.circular(24.r),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(Icons.bookmark_border, color: Colors.white54, size: 36),
+          SizedBox(height: 16.h),
+          Text(
+            'Organize the spots you love',
+            style: AppStyles.h20Bold(color: Colors.white),
+          ),
+          SizedBox(height: 8.h),
+          Text(
+            'Tap the button above or hold the bookmark on a location to start a collection.',
+            style: AppStyles.smallBody(Colors.white60),
+          ),
+          SizedBox(height: 20.h),
+          OutlinedButton(
+            onPressed: onCreate,
+            style: OutlinedButton.styleFrom(
+              foregroundColor: Colors.white,
+              side: const BorderSide(color: Colors.white30),
+            ),
+            child: const Text('Create collection'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LoginPrompt extends StatelessWidget {
+  final VoidCallback onLogin;
+  const _LoginPrompt({required this.onLogin});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(vertical: 32.h, horizontal: 20.w),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.04),
+        borderRadius: BorderRadius.circular(24.r),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(Icons.lock_outline, color: Colors.white54, size: 36),
+          SizedBox(height: 16.h),
+          Text(
+            'Sign in to save locations',
+            style: AppStyles.h20Bold(color: Colors.white),
+          ),
+          SizedBox(height: 8.h),
+          Text(
+            'Log in to build collections and keep them synced across devices.',
+            style: AppStyles.smallBody(Colors.white60),
+          ),
+          SizedBox(height: 20.h),
+          ElevatedButton(
+            onPressed: onLogin,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.white,
+              foregroundColor: Colors.black,
+            ),
+            child: const Text('Login'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RecommendationEmptyState extends StatelessWidget {
+  const _RecommendationEmptyState();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(vertical: 32.h, horizontal: 20.w),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.03),
+        borderRadius: BorderRadius.circular(24.r),
+      ),
+      child: Column(
+        children: [
+          const Icon(Icons.explore_outlined, color: Colors.white54, size: 36),
+          SizedBox(height: 12.h),
+          Text(
+            'No recommendations yet',
+            style: AppStyles.h20Bold(color: Colors.white),
+          ),
+          SizedBox(height: 8.h),
+          Text(
+            'Complete your interests to see curated places for you.',
+            textAlign: TextAlign.center,
+            style: AppStyles.smallBody(Colors.white60),
+          ),
+        ],
+      ),
+    );
   }
 }

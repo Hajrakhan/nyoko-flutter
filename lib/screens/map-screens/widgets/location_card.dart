@@ -1,50 +1,46 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/screens/map-screens/controller/map_controller.dart';
+import 'package:qpc/screens/saved-locations/controller/saved_locations_controller.dart';
+import 'package:qpc/screens/saved-locations/widgets/save_to_collection_sheet.dart';
 import 'package:qpc/splash/auth_controller.dart';
 import '../../../not-used-screen/homescreen/models/mapLocation.dart';
-import 'dart:ui';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:qpc/backend/search.dart';
 
 class LocationCard extends StatefulWidget {
   final ExploreLocation location;
   final VoidCallback onTap;
   final bool animateOnBuild;
-  bool? smallCard;
-  bool? isWeb;
+  final bool smallCard;
+  final bool isWeb;
   final void Function(bool liked)? onLikeChanged;
 
-  LocationCard({
-    Key? key,
+  const LocationCard({
+    super.key,
     required this.location,
     required this.onTap,
     this.animateOnBuild = true,
     this.onLikeChanged,
     this.smallCard = false,
     this.isWeb = false,
-  }) : super(key: key);
+  });
 
   @override
   State<LocationCard> createState() => _LocationCardState();
 }
 
 class _LocationCardState extends State<LocationCard> {
-  MapController homeController = Get.find();
-  int _currentIndex = 0;
+  final SavedLocationsController savedController =
+      Get.find<SavedLocationsController>();
+  final AuthController authController = Get.find<AuthController>();
   late final PageController _pageController;
-  late bool isFavorite;
-  bool _likeLoading = false;
-  final SearchData _searchData = SearchData();
 
   @override
   void initState() {
     super.initState();
     _pageController = PageController();
-    isFavorite = widget.location.liked;
   }
 
   @override
@@ -93,12 +89,11 @@ class _LocationCardState extends State<LocationCard> {
                       ),
                     )
                   : SizedBox(
-                      height: widget.smallCard! ? 120 : 200,
+                      height: widget.smallCard ? 120 : 200,
                       width: double.infinity,
                       child: PageView.builder(
                         controller: _pageController,
                         itemCount: imageUrls.length,
-                        onPageChanged: (i) => setState(() => _currentIndex = i),
                         itemBuilder: (context, index) {
                           final img = widget.location.images[index];
                           return Stack(
@@ -147,7 +142,8 @@ class _LocationCardState extends State<LocationCard> {
                                         vertical: 4,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: Colors.black.withOpacity(0.4),
+                                        color:
+                                            Colors.black.withValues(alpha: 0.4),
                                         borderRadius: BorderRadius.circular(4),
                                       ),
                                       child: Text(
@@ -177,56 +173,13 @@ class _LocationCardState extends State<LocationCard> {
                                     ),
                                   ),
                                 ),
-                              if (Get.find<AuthController>().isLoggedIn.value)
+                              if (authController.isLoggedIn.value &&
+                                  widget.location.isGooglePlace != true)
                                 Positioned(
                                   top: 12,
-                                  right: widget.smallCard! == false ? 12 : null,
-                                  left: widget.smallCard! == false ? null : 12,
-                                  child: GestureDetector(
-                                    onTap: _likeLoading
-                                        ? null
-                                        : () async {
-                                            setState(() {
-                                              isFavorite = !isFavorite;
-                                              _likeLoading = true;
-                                            });
-                                            // Optimistic update, call backend
-                                            final backendResult =
-                                                await _likeOrUnlikeLocation(
-                                                    isFavorite);
-                                            if (!backendResult) {
-                                              // Revert if failed
-                                              setState(() {
-                                                isFavorite = !isFavorite;
-                                              });
-                                            }
-                                            setState(() {
-                                              _likeLoading = false;
-                                            });
-                                            if (widget.onLikeChanged != null) {
-                                              widget.onLikeChanged!(isFavorite);
-                                            }
-
-                                            homeController
-                                                .fetchLikedMapLocations();
-                                          },
-                                    child: Container(
-                                      padding: const EdgeInsets.all(8),
-                                      decoration: BoxDecoration(
-                                        color: Colors.black.withOpacity(0.5),
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: Icon(
-                                        isFavorite
-                                            ? Icons.favorite
-                                            : Icons.favorite_border,
-                                        color: isFavorite
-                                            ? Colors.red
-                                            : Colors.white,
-                                        size: 20,
-                                      ),
-                                    ),
-                                  ),
+                                  right: widget.smallCard == false ? 12 : null,
+                                  left: widget.smallCard == false ? null : 12,
+                                  child: _buildSaveButton(),
                                 ),
                             ],
                           );
@@ -253,9 +206,9 @@ class _LocationCardState extends State<LocationCard> {
                         ),
                         const SizedBox(width: 4),
                         SizedBox(
-                          width: widget.isWeb!
+                          width: widget.isWeb
                               ? MediaQuery.of(context).size.width * 0.07
-                              : widget.smallCard!
+                              : widget.smallCard
                                   ? MediaQuery.of(context).size.width * 0.4
                                   : MediaQuery.of(context).size.width * 0.7,
                           child: Text(
@@ -551,12 +504,63 @@ class _LocationCardState extends State<LocationCard> {
     );
   }
 
-  Future<bool> _likeOrUnlikeLocation(bool like) async {
-    try {
-      return await _searchData.likeLocation(widget.location.id);
-    } catch (_) {
-      return false;
+  Widget _buildSaveButton() {
+    return Obx(() {
+      final bool controllerSaved =
+          savedController.isLocationSaved(widget.location.id);
+      final bool hasMembership =
+          savedController.locationMembership.containsKey(widget.location.id);
+      final bool fallback = widget.location.liked && !hasMembership;
+      final bool isSaved = controllerSaved || fallback;
+      final bool isSaving =
+          savedController.isSavingLocation(widget.location.id);
+      return GestureDetector(
+        onTap: isSaving ? null : () => _handleQuickSave(context),
+        onLongPress: isSaving ? null : _openSaveSheet,
+        child: Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: Colors.black.withValues(alpha: 0.5),
+            shape: BoxShape.circle,
+          ),
+          child: isSaving
+              ? const SizedBox(
+                  height: 16,
+                  width: 16,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: Colors.white,
+                  ),
+                )
+              : Icon(
+                  isSaved ? Icons.bookmark : Icons.bookmark_border,
+                  color: Colors.white,
+                  size: 20,
+                ),
+        ),
+      );
+    });
+  }
+
+  Future<void> _handleQuickSave(context) async {
+    final bool currentlySaved =
+        savedController.isLocationSaved(widget.location.id) ||
+            widget.location.liked;
+    final success =
+        await savedController.toggleQuickSave(widget.location, context);
+    if (success) {
+      widget.location.liked = !currentlySaved;
+      widget.onLikeChanged?.call(!currentlySaved);
     }
+  }
+
+  void _openSaveSheet() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.black,
+      builder: (context) => SaveToCollectionSheet(location: widget.location),
+    );
   }
 }
 
