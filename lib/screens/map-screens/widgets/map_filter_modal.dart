@@ -213,9 +213,6 @@ class MapFilterModal extends StatelessWidget {
                                     time: controller.selectedTime.value,
                                     timeOfTheDay:
                                         controller.selectedTimeOfTheDay.value,
-                                    latitude: controller.currentLatitude.value,
-                                    longitude:
-                                        controller.currentLongitude.value,
                                   );
                                 },
                               ));

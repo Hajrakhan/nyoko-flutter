@@ -166,20 +166,20 @@ class MapController extends GetxController {
     mapSearchLocationsLoading.value = true;
     try {
       print(search);
-      final locations = await SearchData().getAllLocations(search,
-          categoryId: selectedCategoryId.value,
-          mood: selectedMood.value.isNotEmpty ? selectedMood.value : null,
-          demographic: selectedDemographic.value.isNotEmpty
-              ? selectedDemographic.value
-              : null,
-          type: selectedType.value.isNotEmpty ? selectedType.value : null,
-          budget: selectedBudget.value.isNotEmpty ? selectedBudget.value : null,
-          time: selectedTime.value.isNotEmpty ? selectedTime.value : null,
-          timeOfTheDay: selectedTimeOfTheDay.value.isNotEmpty
-              ? selectedTimeOfTheDay.value
-              : null,
-          latitude: latitude,
-          longitude: longitude);
+      final locations = await SearchData().getAllLocations(
+        search,
+        categoryId: selectedCategoryId.value,
+        mood: selectedMood.value.isNotEmpty ? selectedMood.value : null,
+        demographic: selectedDemographic.value.isNotEmpty
+            ? selectedDemographic.value
+            : null,
+        type: selectedType.value.isNotEmpty ? selectedType.value : null,
+        budget: selectedBudget.value.isNotEmpty ? selectedBudget.value : null,
+        time: selectedTime.value.isNotEmpty ? selectedTime.value : null,
+        timeOfTheDay: selectedTimeOfTheDay.value.isNotEmpty
+            ? selectedTimeOfTheDay.value
+            : null,
+      );
       print("locsaitonsS: ${locations.length}");
       if (_searchRequestId != requestId || _latestSearchTerm != search) {
         return;
