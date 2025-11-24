@@ -63,6 +63,33 @@ class MapController extends GetxController {
         longitude: currentLongitude.value);
   }
 
+  Future<LatLng?> getNearByLocationsToMyLocation() async {
+    final currentLocation1 = await getCurrentLocation();
+    if (currentLocation1 == null) {
+      return null;
+    }
+    searchController.value.clear();
+    mapSearchLocations.clear();
+    selectedLocation = null;
+    FocusManager.instance.primaryFocus?.unfocus();
+
+    await fetchMapLocations(
+      "",
+      categoryId: selectedCategoryId.value,
+      mood: selectedMood.value,
+      latitude: currentLocation1.latitude,
+      longitude: currentLocation1.longitude,
+      demographic: selectedDemographic.value,
+      type: selectedType.value,
+      budget: selectedBudget.value,
+      time: selectedTime.value,
+      timeOfTheDay: selectedTimeOfTheDay.value,
+    );
+
+    showMap.value = true;
+    return currentLocation1;
+  }
+
   getFilteredCatagories() async {
     final locationCategories = await SearchData().getAllLocationCategories();
     mapLocationCategories.assignAll(locationCategories);

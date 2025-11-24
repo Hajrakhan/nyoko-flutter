@@ -27,6 +27,27 @@ extension _HomeScreenMapSearch on _HomeScreenMapState {
     }
   }
 
+  void _goToMyLocation() async {
+    final LatLng? resolvedLocation =
+        await controller.getNearByLocationsToMyLocation();
+    if (resolvedLocation == null) {
+      return;
+    }
+
+    if (!mounted) return;
+
+    _safeSetState(() {
+      currentLocation = resolvedLocation;
+    });
+
+    if (_mapController != null) {
+      await _mapController!.animateCamera(
+        CameraUpdate.newLatLngZoom(resolvedLocation, 15),
+      );
+      controller.updateZoomLevel(15);
+    }
+  }
+
   Widget autoCompleteTextField() {
     final isTablet = MediaQuery.of(context).size.shortestSide >= 600;
     final fontSize = isTablet ? 20.0 : 16.0;
@@ -147,48 +168,7 @@ extension _HomeScreenMapSearch on _HomeScreenMapState {
               children.add(
                 InkWell(
                   onTap: () async {
-                    final currentLocation1 =
-                        await controller.getCurrentLocation();
-                    if (currentLocation1 != null) {
-                      controller.searchController.value.clear();
-                      controller.mapSearchLocations.clear();
-                      controller.selectedLocation = null;
-                      FocusManager.instance.primaryFocus?.unfocus();
-                      final LatLng newPosition = LatLng(
-                        currentLocation1.latitude,
-                        currentLocation1.longitude,
-                      );
-                      await controller.fetchMapLocations(
-                        "",
-                        categoryId: controller.selectedCategoryId.value,
-                        mood: controller.selectedMood.value,
-                        latitude: currentLocation1.latitude,
-                        longitude: currentLocation1.longitude,
-                        demographic: controller.selectedDemographic.value,
-                        type: controller.selectedType.value,
-                        budget: controller.selectedBudget.value,
-                        time: controller.selectedTime.value,
-                        timeOfTheDay: controller.selectedTimeOfTheDay.value,
-                      );
-
-                      controller.showMap.value = true;
-
-                      _safeSetState(() {
-                        currentLocation = newPosition;
-                      });
-                      if (_mapController != null) {
-                        await _mapController!.animateCamera(
-                          CameraUpdate.newLatLngZoom(newPosition, 15),
-                        );
-                        controller.updateZoomLevel(15);
-                      }
-
-                      if (mounted) {
-                        _safeSetState(() {});
-                      }
-                    }
-
-                    _hideSearchOverlay();
+                    _goToMyLocation();
                   },
                   child: Container(
                     decoration: BoxDecoration(

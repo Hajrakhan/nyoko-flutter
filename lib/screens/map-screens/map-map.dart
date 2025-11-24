@@ -502,7 +502,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                                 }
                                               },
                                               myLocationEnabled: true,
-                                              myLocationButtonEnabled: true,
+                                              myLocationButtonEnabled: false,
                                               zoomControlsEnabled: false,
                                               buildingsEnabled: false,
                                               mapToolbarEnabled: false,
@@ -510,6 +510,17 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                               zoomGesturesEnabled: true,
                                             );
                                           }))),
+                                  Positioned(
+                                    bottom: 20,
+                                    right: 20,
+                                    child: FloatingActionButton(
+                                      backgroundColor: Colors.white,
+                                      shape: const CircleBorder(),
+                                      onPressed: _goToMyLocation,
+                                      child: const Icon(Icons.my_location,
+                                          color: Colors.black),
+                                    ),
+                                  ),
                                   if (carouselLocations.isNotEmpty)
                                     _buildLocationCarouselOverlay(
                                         context, carouselLocations),
