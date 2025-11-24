@@ -76,19 +76,29 @@ class _LocationCardState extends State<LocationCard> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               imageUrls.isEmpty
-                  ? Container(
-                      height: 120,
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        color: Colors.grey[800],
-                        borderRadius: BorderRadius.circular(15),
+                  ? Stack(children: [
+                      Container(
+                        height: 120,
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          color: Colors.grey[800],
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                        child: const Icon(
+                          Icons.location_on,
+                          color: Colors.grey,
+                          size: 40,
+                        ),
                       ),
-                      child: const Icon(
-                        Icons.location_on,
-                        color: Colors.grey,
-                        size: 40,
-                      ),
-                    )
+                      if (authController.isLoggedIn.value &&
+                          widget.location.isGooglePlace != true)
+                        Positioned(
+                          top: 12,
+                          right: widget.smallCard == false ? 12 : null,
+                          left: widget.smallCard == false ? null : 12,
+                          child: _buildSaveButton(),
+                        ),
+                    ])
                   : SizedBox(
                       height: widget.smallCard ? 120 : 200,
                       width: double.infinity,
@@ -527,13 +537,18 @@ class _LocationCardState extends State<LocationCard> {
           savedController.isLocationSaved(widget.location.id);
       final bool hasMembership =
           savedController.locationMembership.containsKey(widget.location.id);
-      final bool fallback = widget.location.liked && !hasMembership;
+      final bool fallback = widget.location.saved && !hasMembership;
       final bool isSaved = controllerSaved || fallback;
       final bool isSaving =
           savedController.isSavingLocation(widget.location.id);
       return GestureDetector(
-        onTap: isSaving ? null : () => _handleQuickSave(context),
-        onLongPress: isSaving ? null : _openSaveSheet,
+        // onTap: isSaving ? null : () => _handleQuickSave(context),
+        onTap: isSaving
+            ? null
+            : () {
+                widget.location.saved = !widget.location.saved;
+                _openSaveSheet();
+              },
         child: Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
@@ -559,17 +574,17 @@ class _LocationCardState extends State<LocationCard> {
     });
   }
 
-  Future<void> _handleQuickSave(context) async {
-    final bool currentlySaved =
-        savedController.isLocationSaved(widget.location.id) ||
-            widget.location.liked;
-    final success =
-        await savedController.toggleQuickSave(widget.location, context);
-    if (success) {
-      widget.location.liked = !currentlySaved;
-      widget.onLikeChanged?.call(!currentlySaved);
-    }
-  }
+  // Future<void> _handleQuickSave(context) async {
+  //   final bool currentlySaved =
+  //       savedController.isLocationSaved(widget.location.id) ||
+  //           widget.location.saved;
+  //   final success =
+  //       await savedController.toggleQuickSave(widget.location, context);
+  //   if (success) {
+  //     widget.location.saved = !currentlySaved;
+  //     widget.onLikeChanged?.call(!currentlySaved);
+  //   }
+  // }
 
   void _openSaveSheet() {
     showModalBottomSheet(

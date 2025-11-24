@@ -158,6 +158,18 @@ extension _HomeScreenMapSearch on _HomeScreenMapState {
                         currentLocation1.latitude,
                         currentLocation1.longitude,
                       );
+                      await controller.fetchMapLocations(
+                        "",
+                        categoryId: controller.selectedCategoryId.value,
+                        mood: controller.selectedMood.value,
+                        latitude: currentLocation1.latitude,
+                        longitude: currentLocation1.longitude,
+                        demographic: controller.selectedDemographic.value,
+                        type: controller.selectedType.value,
+                        budget: controller.selectedBudget.value,
+                        time: controller.selectedTime.value,
+                        timeOfTheDay: controller.selectedTimeOfTheDay.value,
+                      );
 
                       controller.showMap.value = true;
 

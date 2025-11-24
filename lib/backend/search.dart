@@ -199,12 +199,12 @@ class SearchData {
       if (googlePlaceId != null && googlePlaceId.isNotEmpty) {
         params.add('google_places_id=${googlePlaceId}');
       }
-      // if (latitude != null) {
-      //   params.add('latitude=$latitude');
-      // }
-      // if (longitude != null) {
-      //   params.add('longitude=$longitude');
-      // }
+      if (latitude != null) {
+        params.add('latitude=$latitude');
+      }
+      if (longitude != null) {
+        params.add('longitude=$longitude');
+      }
       if (params.isNotEmpty) {
         url += '?${params.join('&')}';
       }
@@ -314,6 +314,55 @@ class SearchData {
     }
   }
 
+  Future<double?> getDistanceInMeters({
+    required double originLat,
+    required double originLng,
+    required double destinationLat,
+    required double destinationLng,
+  }) async {
+    try {
+      final apiKey = envConsts().GOOGLE_MAP_API_KEY2;
+      final url =
+          'https://maps.googleapis.com/maps/api/distancematrix/json?units=metric&origins=$originLat,$originLng&destinations=$destinationLat,$destinationLng&key=$apiKey';
+      final response = await http.get(Uri.parse(url));
+      if (response.statusCode != 200) {
+        debugPrint(
+            'Distance Matrix request failed: ${response.statusCode} ${response.reasonPhrase}');
+        return null;
+      }
+      final data = json.decode(response.body);
+      if (data['status'] != 'OK') {
+        debugPrint('Distance Matrix API error: ${data['status']}');
+        return null;
+      }
+      final rows = data['rows'] as List<dynamic>?;
+      if (rows == null ||
+          rows.isEmpty ||
+          rows.first['elements'] == null ||
+          (rows.first['elements'] as List).isEmpty) {
+        return null;
+      }
+      final element = rows.first['elements'].first;
+      if (element['status'] != 'OK') {
+        debugPrint(
+            'Distance Matrix element error: ${element['status'] ?? 'unknown'}');
+        return null;
+      }
+      final distance = element['distance'];
+      if (distance == null) {
+        return null;
+      }
+      final value = distance['value'];
+      if (value is num) {
+        return value.toDouble();
+      }
+      return double.tryParse(value.toString());
+    } catch (e) {
+      debugPrint('Error fetching distance from Google: $e');
+      return null;
+    }
+  }
+
   /// Fetch nearby places using Google Places API when local data is empty
   Future<List<ExploreLocation>> searchPlacesFromGoogle({String? search}) async {
     try {
@@ -352,7 +401,7 @@ class SearchData {
               images: [],
               googlePlacesId: place['place_id'],
               isGooglePlace: true,
-              liked: false,
+              saved: false,
             );
           }).toList();
         } else {

@@ -163,21 +163,21 @@ class SavedLocationsController extends GetxController {
   bool isSavingLocation(String locationId) =>
       inFlightSaves.contains(locationId);
 
-  Future<bool> toggleQuickSave(ExploreLocation location, context) async {
-    if (!isAuthenticated) {
-      showSnackBar('Login required', true, context);
-      return false;
-    }
+  // Future<bool> toggleQuickSave(ExploreLocation location, context) async {
+  //   if (!isAuthenticated) {
+  //     showSnackBar('Login required', true, context);
+  //     return false;
+  //   }
 
-    final alreadySaved = isLocationSaved(
-      location.id,
-    );
-    return _mutateSaveState(
-      locationId: location.id,
-      save: !alreadySaved,
-      context: context,
-    );
-  }
+  //   final alreadySaved = isLocationSaved(
+  //     location.id,
+  //   );
+  //   return _mutateSaveState(
+  //     locationId: location.id,
+  //     save: !alreadySaved,
+  //     context: context,
+  //   );
+  // }
 
   Future<bool> toggleCollectionSave({
     required ExploreLocation location,
@@ -192,7 +192,7 @@ class SavedLocationsController extends GetxController {
         isLocationSaved(location.id, collectionId: collection.id);
     return _mutateSaveState(
       locationId: location.id,
-      collectionId: null,
+      collectionId: collection.id,
       save: !alreadySaved,
       context: context,
     );
@@ -210,26 +210,30 @@ class SavedLocationsController extends GetxController {
     try {
       final success = await _api.saveLocation(
         locationId: int.parse(locationId),
-        collectionId: null,
+        collectionId: collectionId,
         save: save,
       );
       if (success) {
-        showSnackBar("Saved to collection", true, context);
-        // _updateMembership(locationId, collectionId, save);
-        // _updateCollectionCount(collectionId, increment: save);
-        // if (!save) {
-        //   final existing = collectionItems[collectionId];
-        //   if (existing != null) {
-        //     final updated = existing
-        //         .where((item) => item.location.id != locationId)
-        //         .toList();
-        //     collectionItems[collectionId] = updated;
-        //     collectionItems.refresh();
-        //   }
-        // } else {
-        //   // refresh preview for newly saved items
-        //   _prefetchPreview(collectionId);
-        // }
+        if (save == true) {
+          showSnackBar("Saved to collection", true, context);
+        } else {
+          showSnackBar("Location removed from collection", true, context);
+        }
+        _updateMembership(locationId, collectionId!, save);
+        _updateCollectionCount(collectionId, increment: save);
+        if (!save) {
+          final existing = collectionItems[collectionId];
+          if (existing != null) {
+            final updated = existing
+                .where((item) => item.location.id != locationId)
+                .toList();
+            collectionItems[collectionId] = updated;
+            collectionItems.refresh();
+          }
+        } else {
+          // refresh preview for newly saved items
+          _prefetchPreview(collectionId);
+        }
       }
       return success;
     } catch (e) {

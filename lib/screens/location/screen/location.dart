@@ -1,14 +1,18 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:qpc/Utils/widgets/map-theme.dart';
 import 'package:qpc/backend/search.dart';
 import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
 import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
 import 'package:qpc/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
+import 'package:qpc/screens/location/controller/review_controller.dart';
+import 'package:qpc/screens/location/widgets/rating.dart';
 import 'package:qpc/splash/auth_controller.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../controller/location_controller.dart';
@@ -35,11 +39,8 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
 
   late String lastSlug;
   RxString fetchError = ''.obs;
-  int _currentImageIndex = 0;
   BitmapDescriptor? _cameraIcon;
   Completer<GoogleMapController> _controller = Completer<GoogleMapController>();
-  bool _isMapReady = false;
-  GoogleMapController? _mapController;
 
   final PageController _pageController = PageController();
   RxBool isLiked = false.obs;
@@ -49,6 +50,9 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
     zoom: 12, // Zoomed out a bit for better overview
   );
   bool _isMapCreated = false;
+  bool _isDistanceLoading = false;
+  String? _distanceLabel;
+  String? _distanceError;
 
   @override
   void initState() {
@@ -77,6 +81,13 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
 
   void _fetchLocation() async {
     fetchError.value = '';
+    if (mounted) {
+      setState(() {
+        _distanceLabel = null;
+        _distanceError = null;
+        _isDistanceLoading = false;
+      });
+    }
     try {
       await controller.fetchLocationBySlug(
           widget.slug, widget.google_places_id);
@@ -84,7 +95,10 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
           target: LatLng(controller.location.value!.latitude,
               controller.location.value!.longitude),
           zoom: 16);
-      isLiked.value = controller.location.value!.liked;
+      isLiked.value = controller.location.value!.saved;
+      if (controller.location.value != null && mounted) {
+        await _calculateDistance();
+      }
 
       // Track location view
       try {
@@ -95,7 +109,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
           'location_address': controller.location.value!.address,
           'location_latitude': controller.location.value!.latitude,
           'location_longitude': controller.location.value!.longitude,
-          'is_liked': controller.location.value!.liked,
+          'is_liked': controller.location.value!.saved,
         });
       } catch (e) {
         print('Error tracking location view: $e');
@@ -125,6 +139,224 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
         infoWindow: InfoWindow(title: location.name, snippet: location.address),
       )
     };
+  }
+
+  Future<void> _calculateDistance() async {
+    final location = controller.location.value;
+    if (location == null || !mounted) return;
+    setState(() {
+      _isDistanceLoading = true;
+      _distanceError = null;
+      _distanceLabel = null;
+    });
+    try {
+      final position = await _getCurrentPosition();
+      if (!mounted) return;
+      if (position == null) {
+        setState(() {
+          _isDistanceLoading = false;
+          _distanceError = 'Enable location';
+        });
+        return;
+      }
+      final distanceMeters = await SearchData().getDistanceInMeters(
+        originLat: position.latitude,
+        originLng: position.longitude,
+        destinationLat: location.latitude,
+        destinationLng: location.longitude,
+      );
+      if (!mounted) return;
+      setState(() {
+        _isDistanceLoading = false;
+        if (distanceMeters != null) {
+          _distanceLabel = _formatDistance(distanceMeters);
+        } else {
+          _distanceError = 'Distance unavailable';
+        }
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _isDistanceLoading = false;
+        _distanceError = 'Distance unavailable';
+      });
+    }
+  }
+
+  Future<Position?> _getCurrentPosition() async {
+    try {
+      bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        return null;
+      }
+
+      LocationPermission permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+        if (permission == LocationPermission.denied) {
+          return null;
+        }
+      }
+
+      if (permission == LocationPermission.deniedForever) {
+        return null;
+      }
+
+      return await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high,
+      );
+    } catch (e) {
+      debugPrint('Error obtaining current location: $e');
+      return null;
+    }
+  }
+
+  String _formatDistance(double meters) {
+    if (meters >= 1000) {
+      final km = meters / 1000;
+      final precision = km >= 10 ? 0 : 1;
+      return '${km.toStringAsFixed(precision)} km';
+    }
+    return '${meters.toStringAsFixed(0)} m';
+  }
+
+  String _formatCount(num? value) {
+    if (value == null) return '--';
+    if (value >= 1000000) {
+      final formatted = (value / 1000000);
+      return '${formatted.toStringAsFixed(formatted >= 10 ? 0 : 1)}M';
+    }
+    if (value >= 1000) {
+      final formatted = (value / 1000);
+      return '${formatted.toStringAsFixed(formatted >= 10 ? 0 : 1)}K';
+    }
+    return value % 1 == 0 ? value.toStringAsFixed(0) : value.toStringAsFixed(1);
+  }
+
+  Widget _buildMetricsSummary(ExploreLocation location, bool isTablet) {
+    final valueStyle = TextStyle(
+      fontSize: isTablet ? 20 : 16,
+      fontWeight: FontWeight.bold,
+      color: ColorConsts.kTextColor,
+    );
+
+    return Container(
+      width: double.infinity,
+      margin: EdgeInsets.only(bottom: 18.h),
+      padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 18.h),
+      decoration: BoxDecoration(
+        color: ColorConsts.kCardsColor.withOpacity(0.95),
+        borderRadius: BorderRadius.circular(24.r),
+        border: Border.all(
+          color: ColorConsts.kBodyTextColor.withOpacity(0.08),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.08),
+            blurRadius: 20,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: _metricStat(
+                label: 'Reviews', value: RatingDisplay(isTablet: isTablet)),
+          ),
+          SizedBox(width: 12.w),
+          Expanded(
+            child: _metricStat(
+              label: 'Distance',
+              value: _isDistanceLoading
+                  ? SizedBox(
+                      height: isTablet ? 34.w : 30.w,
+                      width: isTablet ? 34.w : 30.w,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2.5,
+                        color: ColorConsts.kBodyTextColor,
+                      ),
+                    )
+                  : Text(
+                      _distanceLabel ?? '--',
+                      style: valueStyle,
+                      textAlign: TextAlign.center,
+                    ),
+              helper: _distanceError != null
+                  ? Text(
+                      _distanceError!,
+                      style: TextStyle(
+                        fontSize: isTablet ? 20 : 16,
+                        fontWeight: FontWeight.bold,
+                        color: ColorConsts.kTextColor,
+                      ),
+                      textAlign: TextAlign.center,
+                    )
+                  : null,
+              onTap: _distanceError != null
+                  ? () {
+                      _calculateDistance();
+                    }
+                  : null,
+            ),
+          ),
+          SizedBox(width: 12.w),
+          Expanded(
+            child: _metricStat(
+              label: 'Views',
+              value: Text(
+                _formatCount(location.viewsCount ?? 0),
+                style: valueStyle,
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _metricStat({
+    required String label,
+    required Widget value,
+    Widget? helper,
+    VoidCallback? onTap,
+  }) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20.r),
+        onTap: onTap,
+        child: Container(
+          padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 12.w),
+          decoration: BoxDecoration(
+            color: Colors.white.withOpacity(0.02),
+            borderRadius: BorderRadius.circular(20.r),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              value,
+              if (helper != null) ...[
+                SizedBox(height: 4.h),
+                helper,
+              ],
+              SizedBox(height: 6.h),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w600,
+                  color: ColorConsts.kBodyTextColor,
+                  letterSpacing: 0.2,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   @override
@@ -212,11 +444,6 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                           child: PageView.builder(
                             controller: _pageController,
                             itemCount: location.images.length,
-                            onPageChanged: (index) {
-                              setState(() {
-                                _currentImageIndex = index;
-                              });
-                            },
                             itemBuilder: (context, index) {
                               final img = location.images[index];
                               return InkWell(
@@ -307,52 +534,54 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                       ],
                     ),
                   Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 20.0, vertical: 12),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        _buildMetricsSummary(location, isTablet),
+                        SizedBox(height: 12.h),
                         Text(
                           location.name,
                           style: TextStyle(
-                            fontSize: isTablet ? 36 : 28,
+                            fontSize: isTablet ? 36.sp : 28.sp,
                             fontWeight: FontWeight.bold,
                             color: ColorConsts.kTextColor,
                             letterSpacing: -0.5,
                           ),
                         ),
-                        const SizedBox(height: 6),
+                        SizedBox(height: 6.h),
                         Row(
                           children: [
-                            const Icon(Icons.location_on,
-                                color: ColorConsts.kBodyTextColor, size: 20),
-                            const SizedBox(width: 4),
+                            Icon(Icons.location_on,
+                                color: ColorConsts.kBodyTextColor, size: 20.w),
+                            SizedBox(width: 4.w),
                             Expanded(
                               child: Text(
                                 location.address ?? "",
                                 style: TextStyle(
                                   color: ColorConsts.kBodyTextColor,
-                                  fontSize: isTablet ? 20 : 16,
+                                  fontSize: isTablet ? 20.sp : 16.sp,
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 12),
+                        SizedBox(height: 12.h),
                         if ((location.description?.isNotEmpty ?? false))
                           Text(
                             location.description!,
                             style: TextStyle(
                               color: ColorConsts.kTextColor,
-                              fontSize: isTablet ? 20 : 14,
+                              fontSize: isTablet ? 20.sp : 14.sp,
                               height: 1.5,
                             ),
                           ),
-                        const SizedBox(height: 15),
+                        SizedBox(height: 15.h),
 
                         Container(
-                          height: 200,
+                          height: 200.h,
                           child: Stack(
                             children: [
                               GoogleMap(
@@ -364,12 +593,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                                   if (!_isMapCreated &&
                                       !_controller.isCompleted) {
                                     _isMapCreated = true;
-                                    _mapController = controllerMap;
                                     _controller.complete(controllerMap);
-                                    // ignore: deprecated_member_use
-
-                                    // Set map ready without triggering rebuild
-                                    _isMapReady = true;
                                   }
                                 },
                                 myLocationEnabled: false,
@@ -555,7 +779,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                     child: GestureDetector(
                   onTap: () async {
                     final backendResult = await _likeOrUnlikeLocation(
-                        location.liked, location.id);
+                        location.saved, location.id);
                     if (backendResult) {
                       isLiked.value = !isLiked.value;
                       if (isLiked.value == true) {

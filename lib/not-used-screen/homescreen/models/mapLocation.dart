@@ -57,28 +57,29 @@ class ExploreLocation {
   final List<PortfolioImage> images;
   bool? isGooglePlace;
   MapLocationCategory? category;
-  bool liked;
+  bool saved;
   String? googlePlacesId;
   double? averageRating;
   int? totalReview;
+  int? viewsCount;
 
-  ExploreLocation({
-    required this.id,
-    this.category,
-    required this.slug,
-    required this.name,
-    this.isGooglePlace,
-    this.description,
-    this.address,
-    required this.latitude,
-    required this.longitude,
-    required this.isFeatured,
-    required this.images,
-    this.googlePlacesId,
-    this.liked = false,
-    this.averageRating,
-    this.totalReview,
-  });
+  ExploreLocation(
+      {required this.id,
+      this.category,
+      required this.slug,
+      required this.name,
+      this.isGooglePlace,
+      this.description,
+      this.address,
+      required this.latitude,
+      required this.longitude,
+      required this.isFeatured,
+      required this.images,
+      this.googlePlacesId,
+      this.saved = false,
+      this.averageRating,
+      this.totalReview,
+      this.viewsCount});
 
   factory ExploreLocation.fromJson(Map<String, dynamic> json) =>
       ExploreLocation(
@@ -101,9 +102,10 @@ class ExploreLocation {
                 ?.map((e) => PortfolioImage.fromMap(e as Map<String, dynamic>))
                 .toList() ??
             [],
-        liked: json['liked'] ?? false,
+        saved: json['is_saved'] ?? false,
         averageRating: json['average_rating'] ?? 0.0,
         totalReview: json['total_review'] ?? 0,
+        viewsCount: json['viewsCount'] ?? 0,
       );
 
   Map<String, dynamic> toJson() => {
@@ -116,6 +118,6 @@ class ExploreLocation {
         'longitude': longitude,
         'is_featured': isFeatured,
         'images': images.map((e) => e.toMap()).toList(),
-        'liked': liked,
+        'liked': saved,
       };
 }
