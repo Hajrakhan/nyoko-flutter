@@ -57,10 +57,10 @@ class MapController extends GetxController {
 
   fetchLocationAndCategories() async {
     getFilteredCatagories();
-    fetchMapLocations("",
-        categoryId: "",
-        latitude: currentLatitude.value,
-        longitude: currentLongitude.value);
+    fetchMapLocations(
+      "",
+      categoryId: "",
+    );
   }
 
   Future<LatLng?> getNearByLocationsToMyLocation() async {

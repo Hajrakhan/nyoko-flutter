@@ -66,8 +66,6 @@ extension _HomeScreenMapSearch on _HomeScreenMapState {
                   controller.showMap.value = false;
                   await controller.searchLocation(
                     value,
-                    latitude: controller.currentLatitude.value,
-                    longitude: controller.currentLongitude.value,
                   );
                 } else {
                   controller.mapLocations.clear();
@@ -77,8 +75,6 @@ extension _HomeScreenMapSearch on _HomeScreenMapState {
               onSubmitted: (value) {
                 controller.searchLocation(
                   value,
-                  latitude: controller.currentLatitude.value,
-                  longitude: controller.currentLongitude.value,
                 );
                 FocusManager.instance.primaryFocus?.unfocus();
               },
