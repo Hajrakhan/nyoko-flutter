@@ -19,4 +19,25 @@ class LocationData {
       throw Exception(e);
     }
   }
+
+  // Record a view for a location
+  Future<Map<String, dynamic>?> recordLocationView(String locationId,
+      {bool isauthenticated = false}) async {
+    try {
+      final response = await ApiWrapper.post(
+        '/locations/$locationId/views/',
+        isauthenticated: isauthenticated,
+        body: {},
+      );
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        return json.decode(utf8.decode(response.bodyBytes));
+      } else {
+        // Silently fail for views API - don't throw to avoid disrupting user experience
+        return null;
+      }
+    } catch (e) {
+      // Silently fail for views API - don't throw to avoid disrupting user experience
+      return null;
+    }
+  }
 }

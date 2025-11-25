@@ -8,6 +8,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:qpc/Utils/widgets/map-theme.dart';
 import 'package:qpc/backend/search.dart';
+import 'package:qpc/backend/locations.dart';
 import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
 import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
 import 'package:qpc/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
@@ -98,6 +99,15 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
       isLiked.value = controller.location.value!.saved;
       if (controller.location.value != null && mounted) {
         await _calculateDistance();
+      }
+
+      // Record location view via API
+      if (controller.location.value != null) {
+        final isAuthenticated = Get.find<AuthController>().isLoggedIn.value;
+        LocationData().recordLocationView(
+          controller.location.value!.id,
+          isauthenticated: isAuthenticated,
+        );
       }
 
       // Track location view
