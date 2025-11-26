@@ -15,23 +15,14 @@ import 'package:qpc/Utils/consts/app_styles.dart';
 import 'package:qpc/Utils/consts/color_consts.dart';
 import 'package:qpc/Utils/consts/icons.dart';
 import 'package:qpc/Utils/consts/routes.dart';
-import 'package:qpc/Utils/consts/web-styles.dart';
 import 'package:qpc/Utils/functions/encryption.dart';
-import 'package:qpc/Utils/reused-widgets/backbutton_icon.dart';
-import 'package:qpc/Utils/reused-widgets/button.dart';
-import 'package:qpc/Utils/text_consts/errors/validation_errors.dart';
-import 'package:qpc/backend/bookings.dart';
-import 'package:qpc/not-used-screen/bookings/booking-detail/screens/external-linkk-screen.dart';
-import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:qpc/common.dart';
 import 'package:qpc/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
-import 'package:qpc/models/my-shoots.dart';
 import 'package:qpc/models/my-submissions.dart';
 import 'package:qpc/models/portfolio-images.dart';
+import 'package:qpc/screens/settings/profile/screens/visited_locations_screen.dart';
 import 'package:qpc/screens/user-profile/settings-drawer.dart';
 import 'package:qpc/screens/settings/profile/controller/profile-controller.dart';
 import 'package:qpc/screens/settings/profile/controller/user-profile-controller.dart';
-import 'package:qpc/splash/auth_controller.dart';
 
 import 'package:qpc/Utils/functions/web-functions.dart'
     if (dart.library.io) 'package:qpc/Utils/functions/random.dart' as js;
@@ -78,7 +69,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-        length: 1,
+        length: 2,
         child: Scaffold(
           appBar: AppBar(
             title: SizedBox(
@@ -110,7 +101,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
           endDrawer: buildDrawer(context),
           backgroundColor: Colors.black,
           body: Padding(
-            padding: const EdgeInsets.only(top: 20, left: 12, right: 12),
+            padding: const EdgeInsets.only(top: 10, left: 12, right: 12),
             child: Column(
               children: [
                 Obx(() => profileController.isProfileLoadin.value == false
@@ -123,10 +114,13 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                                     '/${AppRoutes.userProfileRoute}/${AppRoutes.sendinviteScreen}');
                               },
                               child: CircleAvatar(
-                                radius: 40,
+                                radius: 30,
                                 backgroundImage: profileController
-                                            .profile.value.profileImage !=
-                                        null
+                                                .profile.value.profileImage !=
+                                            null &&
+                                        profileController
+                                                .profile.value.profileImage !=
+                                            ""
                                     ? NetworkImage(profileController
                                         .profile.value.profileImage!)
                                     : null,
@@ -195,7 +189,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                         ],
                       )
                     : SizedBox()),
-                const SizedBox(height: 30),
+                const SizedBox(height: 15),
                 Container(
                   decoration: BoxDecoration(
                     color: Colors.grey[900],
@@ -213,10 +207,9 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                           width: 22,
                         ),
                       ),
-                      // Tab(
-                      //   icon: SvgPicture.asset(AppIcons.myShootsIcon,
-                      //       height: 22, width: 22),
-                      // ),
+                      Tab(
+                        icon: Icon(Icons.map, size: 22),
+                      ),
                       // Tab(
                       //   icon: SvgPicture.asset(
                       //     AppIcons.shareWithMeIcon,
@@ -235,10 +228,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                               submissionList: userProfileController
                                       .mapUploads.value.results ??
                                   []),
-                          // AlbumGrid1(
-                          //     albums: userProfileController
-                          //             .myShoots.value.results ??
-                          //         []),
+                          VisitedLocationsScreen(),
                           // AlbumGrid1(
                           //     albums: userProfileController
                           //             .sharedWithMe.value.results ??
@@ -253,508 +243,508 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
   }
 }
 
-class AlbumGrid1 extends StatefulWidget {
-  final List<MyShoots> albums;
-  AlbumGrid1({super.key, required this.albums});
+// class AlbumGrid1 extends StatefulWidget {
+//   final List<MyShoots> albums;
+//   AlbumGrid1({super.key, required this.albums});
 
-  @override
-  State<AlbumGrid1> createState() => _AlbumGrid1State();
-}
+//   @override
+//   State<AlbumGrid1> createState() => _AlbumGrid1State();
+// }
 
-class _AlbumGrid1State extends State<AlbumGrid1> {
-  Map<String, dynamic>? _selectedFolder;
-  String? _linkError;
-  bool _showFolderPopup = false;
-  bool _loadingFolders = false;
+// class _AlbumGrid1State extends State<AlbumGrid1> {
+//   Map<String, dynamic>? _selectedFolder;
+//   String? _linkError;
+//   bool _showFolderPopup = false;
+//   bool _loadingFolders = false;
 
-  Rx<TextEditingController> linkController = TextEditingController().obs;
+//   Rx<TextEditingController> linkController = TextEditingController().obs;
 
-  String? accessToken;
-  GoogleSignInAccount? _currentUser;
-  RxBool googleLoggedIn = false.obs;
+//   String? accessToken;
+//   GoogleSignInAccount? _currentUser;
+//   RxBool googleLoggedIn = false.obs;
 
-  final GoogleSignIn _googleSignIn = GoogleSignIn(
-    scopes: [
-      'email',
-      'https://www.googleapis.com/auth/drive.file',
-      'https://www.googleapis.com/auth/drive',
-    ],
-  );
-  List<Map<String, dynamic>> _driveFolders = [];
+//   final GoogleSignIn _googleSignIn = GoogleSignIn(
+//     scopes: [
+//       'email',
+//       'https://www.googleapis.com/auth/drive.file',
+//       'https://www.googleapis.com/auth/drive',
+//     ],
+//   );
+//   List<Map<String, dynamic>> _driveFolders = [];
 
-  @override
-  void initState() {
-    // TODO: implement initState
-    _googleSignIn.onCurrentUserChanged.listen((account) async {
-      final auth = await account?.authentication;
+//   @override
+//   void initState() {
+//     // TODO: implement initState
+//     _googleSignIn.onCurrentUserChanged.listen((account) async {
+//       final auth = await account?.authentication;
 
-      setState(() {
-        _currentUser = account;
-        if (auth != null) {
-          accessToken = auth.accessToken;
-          print('Access Token: $accessToken');
-          googleLoggedIn = true.obs;
-          // Save it for future use in API calls
-        }
-      });
-    });
+//       setState(() {
+//         _currentUser = account;
+//         if (auth != null) {
+//           accessToken = auth.accessToken;
+//           print('Access Token: $accessToken');
+//           googleLoggedIn = true.obs;
+//           // Save it for future use in API calls
+//         }
+//       });
+//     });
 
-    _googleSignIn.signInSilently();
+//     _googleSignIn.signInSilently();
 
-    super.initState();
-  }
+//     super.initState();
+//   }
 
-  Future<void> _handleSignIn() async {
-    try {
-      final account = await _googleSignIn.signIn();
-      final auth = await account?.authentication;
+//   Future<void> _handleSignIn() async {
+//     try {
+//       final account = await _googleSignIn.signIn();
+//       final auth = await account?.authentication;
 
-      setState(() {
-        _currentUser = account;
-      });
+//       setState(() {
+//         _currentUser = account;
+//       });
 
-      if (auth != null) {
-        accessToken = auth.accessToken;
-        print('Access Token: $accessToken');
-        googleLoggedIn = true.obs;
-        // Save it for future use in API calls
-      }
+//       if (auth != null) {
+//         accessToken = auth.accessToken;
+//         print('Access Token: $accessToken');
+//         googleLoggedIn = true.obs;
+//         // Save it for future use in API calls
+//       }
 
-      print(Uri.base.origin + '/__/auth/handler');
-    } catch (error) {
-      setState(() {
-        _linkError = "Google sign-in failed: $error";
-      });
-    }
-  }
+//       print(Uri.base.origin + '/__/auth/handler');
+//     } catch (error) {
+//       setState(() {
+//         _linkError = "Google sign-in failed: $error";
+//       });
+//     }
+//   }
 
-  void _cancelFolderSelection() {
-    setState(() {
-      _showFolderPopup = false;
-      _selectedFolder = null;
-    });
-    GoRouter.of(context).pop();
-  }
+//   void _cancelFolderSelection() {
+//     setState(() {
+//       _showFolderPopup = false;
+//       _selectedFolder = null;
+//     });
+//     GoRouter.of(context).pop();
+//   }
 
-  Future<void> _pickDriveFolder() async {
-    print("DEBUG: _pickDriveFolder called");
-    setState(() {
-      _loadingFolders = true;
-      _showFolderPopup = true;
-      _selectedFolder = null;
-    });
-    print("DEBUG: _showFolderPopup set to: $_showFolderPopup");
+//   Future<void> _pickDriveFolder() async {
+//     print("DEBUG: _pickDriveFolder called");
+//     setState(() {
+//       _loadingFolders = true;
+//       _showFolderPopup = true;
+//       _selectedFolder = null;
+//     });
+//     print("DEBUG: _showFolderPopup set to: $_showFolderPopup");
 
-    try {
-      // Query only folders
-      final response = await http.get(
-        Uri.parse(
-            'https://www.googleapis.com/drive/v3/files?q=mimeType%3D%27application%2Fvnd.google-apps.folder%27&fields=files(id%2Cname)'),
-        headers: {
-          'Authorization': 'Bearer $accessToken',
-        },
-      );
+//     try {
+//       // Query only folders
+//       final response = await http.get(
+//         Uri.parse(
+//             'https://www.googleapis.com/drive/v3/files?q=mimeType%3D%27application%2Fvnd.google-apps.folder%27&fields=files(id%2Cname)'),
+//         headers: {
+//           'Authorization': 'Bearer $accessToken',
+//         },
+//       );
 
-      if (response.statusCode == 200) {
-        final Map<String, dynamic> data = json.decode(response.body);
-        final List folders = data['files'];
-        setState(() {
-          _driveFolders = List<Map<String, dynamic>>.from(folders);
-          _loadingFolders = false;
-        });
-        _openPopup();
-        print(
-            "DEBUG: Found ${folders.length} folders, _showFolderPopup: $_showFolderPopup");
-        if (folders.isEmpty) {
-          showSnackBar("No folders found.", false, context);
-          setState(() {
-            _showFolderPopup = false;
-          });
-        }
-      } else {
-        print('Failed to fetch folders: ${response.statusCode}');
-        print(response.body);
-        setState(() {
-          _loadingFolders = false;
-        });
-        showSnackBar("Failed to fetch folders", false, context);
-      }
-    } catch (e) {
-      print('Error fetching folders: $e');
-      setState(() {
-        _loadingFolders = false;
-      });
-      showSnackBar("Error fetching folders: $e", false, context);
-    }
-  }
+//       if (response.statusCode == 200) {
+//         final Map<String, dynamic> data = json.decode(response.body);
+//         final List folders = data['files'];
+//         setState(() {
+//           _driveFolders = List<Map<String, dynamic>>.from(folders);
+//           _loadingFolders = false;
+//         });
+//         _openPopup();
+//         print(
+//             "DEBUG: Found ${folders.length} folders, _showFolderPopup: $_showFolderPopup");
+//         if (folders.isEmpty) {
+//           showSnackBar("No folders found.", false, context);
+//           setState(() {
+//             _showFolderPopup = false;
+//           });
+//         }
+//       } else {
+//         print('Failed to fetch folders: ${response.statusCode}');
+//         print(response.body);
+//         setState(() {
+//           _loadingFolders = false;
+//         });
+//         showSnackBar("Failed to fetch folders", false, context);
+//       }
+//     } catch (e) {
+//       print('Error fetching folders: $e');
+//       setState(() {
+//         _loadingFolders = false;
+//       });
+//       showSnackBar("Error fetching folders: $e", false, context);
+//     }
+//   }
 
-  void _selectFolder(context) async {
-    if (_selectedFolder != null) {
-      // Handle folder selection - you can modify this to attach the folder link
-      final folderId = _selectedFolder!['id'];
-      final folderName = _selectedFolder!['name'];
-      final folderLink = 'https://drive.google.com/drive/folders/$folderId';
+//   void _selectFolder(context) async {
+//     if (_selectedFolder != null) {
+//       // Handle folder selection - you can modify this to attach the folder link
+//       final folderId = _selectedFolder!['id'];
+//       final folderName = _selectedFolder!['name'];
+//       final folderLink = 'https://drive.google.com/drive/folders/$folderId';
 
-      // Set the folder link in the text field
-      int status = await Bookings().attachADriveLink(folderLink, context);
-      if (status == 201) {
-        showSnackBar("Selected folder: $folderName", true, context);
-        Navigator.of(context, rootNavigator: true).pop();
-        setState(() {
-          _showFolderPopup = false;
-          _selectedFolder = null;
-        });
-      } else {
-        showSnackBar(
-            "An error occurred while adding the folder. Please check your link and try again.",
-            false,
-            context);
-      }
-    }
-  }
+//       // Set the folder link in the text field
+//       int status = await Bookings().attachADriveLink(folderLink, context);
+//       if (status == 201) {
+//         showSnackBar("Selected folder: $folderName", true, context);
+//         Navigator.of(context, rootNavigator: true).pop();
+//         setState(() {
+//           _showFolderPopup = false;
+//           _selectedFolder = null;
+//         });
+//       } else {
+//         showSnackBar(
+//             "An error occurred while adding the folder. Please check your link and try again.",
+//             false,
+//             context);
+//       }
+//     }
+//   }
 
-  Future<void> _handleSignOut() => _googleSignIn.disconnect();
+//   Future<void> _handleSignOut() => _googleSignIn.disconnect();
 
-  @override
-  Widget build(BuildContext context) {
-    print("DEBUG: build() called, _showFolderPopup: $_showFolderPopup");
-    if (widget.albums.isEmpty) {
-      return _buildUploadButton(
-        context,
-        () {
-          if (googleLoggedIn.value == true) {
-            _pickDriveFolder();
-          } else {
-            _handleSignIn();
-          }
-        },
-        googleLoggedIn.value == true
-            ? "Attach google drive Folder by clicking here"
-            : "Login with google to attach folder",
-        widget: googleLoggedIn.value == true
-            ? Text(
-                "Logged in as: ${_currentUser?.email ?? 'Unknown'}",
-                style: TextStyle(color: Colors.green, fontSize: 12),
-              )
-            : SizedBox(),
-      );
-      // return const Center(child: Text("No albums found"));
-    }
-    return Stack(
-      children: [
-        Column(children: [
-          SizedBox(
-            height: MediaQuery.of(context).size.height * 0.6,
-            child: ListView.builder(
-                itemCount: widget.albums.length + 1,
-                itemBuilder: (context, item) {
-                  // Add test button at the end of the list
-                  if (item == widget.albums.length) {
-                    return Padding(
-                      padding: EdgeInsets.symmetric(vertical: 20),
-                      child: ElevatedButton(
-                        onPressed: () {
-                          if (googleLoggedIn.value == true) {
-                            _pickDriveFolder();
-                          } else {
-                            _handleSignIn();
-                          }
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: ColorConsts.kHighlightColor,
-                          padding: EdgeInsets.symmetric(
-                              vertical: 12, horizontal: 24),
-                        ),
-                        child: Text(
-                          googleLoggedIn.value == true
-                              ? "Show Drive Folder Popup"
-                              : "Login with Google First",
-                          style: TextStyle(color: Colors.black),
-                        ),
-                      ),
-                    );
-                  }
+//   @override
+//   Widget build(BuildContext context) {
+//     print("DEBUG: build() called, _showFolderPopup: $_showFolderPopup");
+//     if (widget.albums.isEmpty) {
+//       return _buildUploadButton(
+//         context,
+//         () {
+//           if (googleLoggedIn.value == true) {
+//             _pickDriveFolder();
+//           } else {
+//             _handleSignIn();
+//           }
+//         },
+//         googleLoggedIn.value == true
+//             ? "Attach google drive Folder by clicking here"
+//             : "Login with google to attach folder",
+//         widget: googleLoggedIn.value == true
+//             ? Text(
+//                 "Logged in as: ${_currentUser?.email ?? 'Unknown'}",
+//                 style: TextStyle(color: Colors.green, fontSize: 12),
+//               )
+//             : SizedBox(),
+//       );
+//       // return const Center(child: Text("No albums found"));
+//     }
+//     return Stack(
+//       children: [
+//         Column(children: [
+//           SizedBox(
+//             height: MediaQuery.of(context).size.height * 0.6,
+//             child: ListView.builder(
+//                 itemCount: widget.albums.length + 1,
+//                 itemBuilder: (context, item) {
+//                   // Add test button at the end of the list
+//                   if (item == widget.albums.length) {
+//                     return Padding(
+//                       padding: EdgeInsets.symmetric(vertical: 20),
+//                       child: ElevatedButton(
+//                         onPressed: () {
+//                           if (googleLoggedIn.value == true) {
+//                             _pickDriveFolder();
+//                           } else {
+//                             _handleSignIn();
+//                           }
+//                         },
+//                         style: ElevatedButton.styleFrom(
+//                           backgroundColor: ColorConsts.kHighlightColor,
+//                           padding: EdgeInsets.symmetric(
+//                               vertical: 12, horizontal: 24),
+//                         ),
+//                         child: Text(
+//                           googleLoggedIn.value == true
+//                               ? "Show Drive Folder Popup"
+//                               : "Login with Google First",
+//                           style: TextStyle(color: Colors.black),
+//                         ),
+//                       ),
+//                     );
+//                   }
 
-                  // Regular album items
-                  int? bookingId;
-                  DateTime? bookingDate;
-                  if (widget.albums[item].booking != null) {
-                    bookingId = widget.albums[item].booking!.id!;
-                    bookingDate = widget.albums[item].bookingDate!;
-                  } else if (widget.albums[item].deliverable != null) {
-                    bookingId = widget.albums[item].deliverable!.id!;
-                    bookingDate = widget.albums[item].dateCreated!;
-                  }
+//                   // Regular album items
+//                   int? bookingId;
+//                   DateTime? bookingDate;
+//                   if (widget.albums[item].booking != null) {
+//                     bookingId = widget.albums[item].booking!.id!;
+//                     bookingDate = widget.albums[item].bookingDate!;
+//                   } else if (widget.albums[item].deliverable != null) {
+//                     bookingId = widget.albums[item].deliverable!.id!;
+//                     bookingDate = widget.albums[item].dateCreated!;
+//                   }
 
-                  return InkWell(
-                      onTap: () {
-                        // GoRouter.of(context).go(
-                        //     '/${AppRoutes.userProfileRoute}/${AppRoutes.viewImageScreen}/${bookingId!}');
-                        if (kIsWeb) {
-                          try {
-                            js.WebFunctions()
-                                .open(widget.albums[item].externalLink!);
-                          } catch (e) {
-                            showSnackBar(
-                                ValidationErrors.invalidUrl, false, context);
-                          }
-                        } else {
-                          Navigator.of(context).push(MaterialPageRoute(
-                              builder: (context) => ExternalLinkScreen(
-                                  widget.albums[item].externalLink!)));
-                        }
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 10, horizontal: 20),
-                        margin: EdgeInsets.symmetric(vertical: 10),
-                        decoration: BoxDecoration(
-                          color: ColorConsts.kCardsColor,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.all(2),
-                              decoration: BoxDecoration(
-                                color: ColorConsts.kCardsColor,
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Icon(Icons.file_copy_rounded,
-                                  color: ColorConsts.kBodyTextColor),
-                            ),
-                            SizedBox(width: 10),
-                            Text(
-                                "${bookingDate!.day} ${monthNameShort(bookingDate.month)} ${bookingDate.year}")
-                          ],
-                        ),
-                      ));
-                }),
-          ),
-        ]),
-      ],
-    );
-  }
+//                   return InkWell(
+//                       onTap: () {
+//                         // GoRouter.of(context).go(
+//                         //     '/${AppRoutes.userProfileRoute}/${AppRoutes.viewImageScreen}/${bookingId!}');
+//                         if (kIsWeb) {
+//                           try {
+//                             js.WebFunctions()
+//                                 .open(widget.albums[item].externalLink!);
+//                           } catch (e) {
+//                             showSnackBar(
+//                                 ValidationErrors.invalidUrl, false, context);
+//                           }
+//                         } else {
+//                           Navigator.of(context).push(MaterialPageRoute(
+//                               builder: (context) => ExternalLinkScreen(
+//                                   widget.albums[item].externalLink!)));
+//                         }
+//                       },
+//                       child: Container(
+//                         padding: const EdgeInsets.symmetric(
+//                             vertical: 10, horizontal: 20),
+//                         margin: EdgeInsets.symmetric(vertical: 10),
+//                         decoration: BoxDecoration(
+//                           color: ColorConsts.kCardsColor,
+//                           borderRadius: BorderRadius.circular(12),
+//                         ),
+//                         child: Row(
+//                           children: [
+//                             Container(
+//                               padding: const EdgeInsets.all(2),
+//                               decoration: BoxDecoration(
+//                                 color: ColorConsts.kCardsColor,
+//                                 borderRadius: BorderRadius.circular(12),
+//                               ),
+//                               child: Icon(Icons.file_copy_rounded,
+//                                   color: ColorConsts.kBodyTextColor),
+//                             ),
+//                             SizedBox(width: 10),
+//                             Text(
+//                                 "${bookingDate!.day} ${monthNameShort(bookingDate.month)} ${bookingDate.year}")
+//                           ],
+//                         ),
+//                       ));
+//                 }),
+//           ),
+//         ]),
+//       ],
+//     );
+//   }
 
-  void _openPopup() {
-    String error = "";
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context1) {
-        return StatefulBuilder(
-          builder: (context, setStateDialog) {
-            return AlertDialog(
-              backgroundColor: ColorConsts.popupColor,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12)),
-              content: _loadingFolders
-                  ? Center(child: CircularProgressIndicator())
-                  : Container(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
-                      decoration: BoxDecoration(
-                        color: ColorConsts.popupColor,
-                        borderRadius: BorderRadius.circular(12),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black26,
-                            blurRadius: 10,
-                            offset: Offset(0, 5),
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                'Select Google Drive Folder',
-                                style: WebStyles.h6Bold(
-                                  color: ColorConsts.kHeadingsAndLogosColor,
-                                ),
-                              ),
-                              IconButton(
-                                icon: Icon(Icons.close, color: Colors.white),
-                                onPressed: _cancelFolderSelection,
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 20),
-                          if (_driveFolders.isEmpty)
-                            Text('No folders found in your Google Drive',
-                                style: TextStyle(color: Colors.white))
-                          else
-                            Container(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Container(
-                                    padding:
-                                        EdgeInsets.symmetric(horizontal: 12),
-                                    decoration: BoxDecoration(
-                                      border: Border.all(
-                                          color: ColorConsts.kBodyTextColor),
-                                      borderRadius: BorderRadius.circular(8),
-                                    ),
-                                    child: DropdownButtonHideUnderline(
-                                      child:
-                                          DropdownButton<Map<String, dynamic>>(
-                                        isExpanded: true,
-                                        dropdownColor: Colors.black,
-                                        hint: Text(
-                                          'Select a folder',
-                                          style: TextStyle(
-                                              color: Colors.white,
-                                              fontSize: 12),
-                                        ),
-                                        value: _selectedFolder,
-                                        items: _driveFolders.map((folder) {
-                                          return DropdownMenuItem<
-                                              Map<String, dynamic>>(
-                                            value: folder,
-                                            child: Row(
-                                              children: [
-                                                Icon(Icons.folder,
-                                                    color: Colors.blue),
-                                                SizedBox(width: 8),
-                                                Expanded(
-                                                  child: Text(
-                                                    folder['name'],
-                                                    overflow:
-                                                        TextOverflow.ellipsis,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          );
-                                        }).toList(),
-                                        onChanged: (value) {
-                                          setStateDialog(() {
-                                            _selectedFolder = value;
-                                          });
-                                        },
-                                      ),
-                                    ),
-                                  ),
-                                  Text(error,
-                                      style: TextStyle(
-                                          color: Colors.red, fontSize: 11)),
-                                  const SizedBox(height: 20),
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: buttonCustom(
-                                          context: context,
-                                          title: "Cancel",
-                                          onPressed: _cancelFolderSelection,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 8),
-                                      Expanded(
-                                        child: buttonCustom(
-                                          context: context,
-                                          title: "Select",
-                                          onPressed: _selectedFolder != null
-                                              ? () => _selectFolder(context1)
-                                              : () {
-                                                  setState(() {
-                                                    error =
-                                                        "Please select a folder";
-                                                  });
-                                                },
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-            );
-          },
-        );
-      },
-    );
-  }
-}
+//   void _openPopup() {
+//     String error = "";
+//     showDialog(
+//       context: context,
+//       barrierDismissible: false,
+//       builder: (context1) {
+//         return StatefulBuilder(
+//           builder: (context, setStateDialog) {
+//             return AlertDialog(
+//               backgroundColor: ColorConsts.popupColor,
+//               shape: RoundedRectangleBorder(
+//                   borderRadius: BorderRadius.circular(12)),
+//               content: _loadingFolders
+//                   ? Center(child: CircularProgressIndicator())
+//                   : Container(
+//                       padding: const EdgeInsets.symmetric(vertical: 10),
+//                       decoration: BoxDecoration(
+//                         color: ColorConsts.popupColor,
+//                         borderRadius: BorderRadius.circular(12),
+//                         boxShadow: [
+//                           BoxShadow(
+//                             color: Colors.black26,
+//                             blurRadius: 10,
+//                             offset: Offset(0, 5),
+//                           ),
+//                         ],
+//                       ),
+//                       child: Column(
+//                         crossAxisAlignment: CrossAxisAlignment.start,
+//                         mainAxisSize: MainAxisSize.min,
+//                         children: [
+//                           Row(
+//                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+//                             children: [
+//                               Text(
+//                                 'Select Google Drive Folder',
+//                                 style: WebStyles.h6Bold(
+//                                   color: ColorConsts.kHeadingsAndLogosColor,
+//                                 ),
+//                               ),
+//                               IconButton(
+//                                 icon: Icon(Icons.close, color: Colors.white),
+//                                 onPressed: _cancelFolderSelection,
+//                               ),
+//                             ],
+//                           ),
+//                           const SizedBox(height: 20),
+//                           if (_driveFolders.isEmpty)
+//                             Text('No folders found in your Google Drive',
+//                                 style: TextStyle(color: Colors.white))
+//                           else
+//                             Container(
+//                               child: Column(
+//                                 crossAxisAlignment: CrossAxisAlignment.start,
+//                                 children: [
+//                                   Container(
+//                                     padding:
+//                                         EdgeInsets.symmetric(horizontal: 12),
+//                                     decoration: BoxDecoration(
+//                                       border: Border.all(
+//                                           color: ColorConsts.kBodyTextColor),
+//                                       borderRadius: BorderRadius.circular(8),
+//                                     ),
+//                                     child: DropdownButtonHideUnderline(
+//                                       child:
+//                                           DropdownButton<Map<String, dynamic>>(
+//                                         isExpanded: true,
+//                                         dropdownColor: Colors.black,
+//                                         hint: Text(
+//                                           'Select a folder',
+//                                           style: TextStyle(
+//                                               color: Colors.white,
+//                                               fontSize: 12),
+//                                         ),
+//                                         value: _selectedFolder,
+//                                         items: _driveFolders.map((folder) {
+//                                           return DropdownMenuItem<
+//                                               Map<String, dynamic>>(
+//                                             value: folder,
+//                                             child: Row(
+//                                               children: [
+//                                                 Icon(Icons.folder,
+//                                                     color: Colors.blue),
+//                                                 SizedBox(width: 8),
+//                                                 Expanded(
+//                                                   child: Text(
+//                                                     folder['name'],
+//                                                     overflow:
+//                                                         TextOverflow.ellipsis,
+//                                                   ),
+//                                                 ),
+//                                               ],
+//                                             ),
+//                                           );
+//                                         }).toList(),
+//                                         onChanged: (value) {
+//                                           setStateDialog(() {
+//                                             _selectedFolder = value;
+//                                           });
+//                                         },
+//                                       ),
+//                                     ),
+//                                   ),
+//                                   Text(error,
+//                                       style: TextStyle(
+//                                           color: Colors.red, fontSize: 11)),
+//                                   const SizedBox(height: 20),
+//                                   Row(
+//                                     children: [
+//                                       Expanded(
+//                                         child: buttonCustom(
+//                                           context: context,
+//                                           title: "Cancel",
+//                                           onPressed: _cancelFolderSelection,
+//                                         ),
+//                                       ),
+//                                       const SizedBox(width: 8),
+//                                       Expanded(
+//                                         child: buttonCustom(
+//                                           context: context,
+//                                           title: "Select",
+//                                           onPressed: _selectedFolder != null
+//                                               ? () => _selectFolder(context1)
+//                                               : () {
+//                                                   setState(() {
+//                                                     error =
+//                                                         "Please select a folder";
+//                                                   });
+//                                                 },
+//                                         ),
+//                                       ),
+//                                     ],
+//                                   ),
+//                                 ],
+//                               ),
+//                             ),
+//                         ],
+//                       ),
+//                     ),
+//             );
+//           },
+//         );
+//       },
+//     );
+//   }
+// }
 
-class AlbumGrid3 extends StatelessWidget {
-  final List<Album> albums;
-  const AlbumGrid3({super.key, required this.albums});
+// class AlbumGrid3 extends StatelessWidget {
+//   final List<Album> albums;
+//   const AlbumGrid3({super.key, required this.albums});
 
-  @override
-  Widget build(BuildContext context) {
-    return GridView.builder(
-      padding: const EdgeInsets.only(top: 8),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 1, // Can make responsive
-        crossAxisSpacing: 12,
-        mainAxisSpacing: 12,
-        childAspectRatio: 1.3,
-      ),
-      itemCount: albums.length,
-      itemBuilder: (context, index) {
-        final album = albums[index];
-        return Container(
-          decoration: BoxDecoration(
-            color: Colors.grey[900],
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
-                  blurRadius: 6,
-                  offset: const Offset(0, 3)),
-            ],
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ClipRRect(
-                borderRadius:
-                    const BorderRadius.vertical(top: Radius.circular(12)),
-                child: Image.asset(album.image,
-                    fit: BoxFit.cover, height: 120, width: double.infinity),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(album.title,
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 14)),
-                    const SizedBox(height: 2),
-                    Text("by ${album.photographer}",
-                        style: const TextStyle(
-                            fontSize: 12, color: Colors.white54)),
-                    const SizedBox(height: 2),
-                    Text(album.date,
-                        style: const TextStyle(
-                            fontSize: 12, color: Colors.white54)),
-                    const SizedBox(height: 4),
-                    GestureDetector(
-                      onTap: () {},
-                      child: const Text("View Album",
-                          style: TextStyle(
-                              fontSize: 12, color: Colors.blueAccent)),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return GridView.builder(
+//       padding: const EdgeInsets.only(top: 8),
+//       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+//         crossAxisCount: 1, // Can make responsive
+//         crossAxisSpacing: 12,
+//         mainAxisSpacing: 12,
+//         childAspectRatio: 1.3,
+//       ),
+//       itemCount: albums.length,
+//       itemBuilder: (context, index) {
+//         final album = albums[index];
+//         return Container(
+//           decoration: BoxDecoration(
+//             color: Colors.grey[900],
+//             borderRadius: BorderRadius.circular(12),
+//             boxShadow: [
+//               BoxShadow(
+//                   color: Colors.black.withOpacity(0.1),
+//                   blurRadius: 6,
+//                   offset: const Offset(0, 3)),
+//             ],
+//           ),
+//           child: Column(
+//             crossAxisAlignment: CrossAxisAlignment.start,
+//             children: [
+//               ClipRRect(
+//                 borderRadius:
+//                     const BorderRadius.vertical(top: Radius.circular(12)),
+//                 child: Image.asset(album.image,
+//                     fit: BoxFit.cover, height: 120, width: double.infinity),
+//               ),
+//               Padding(
+//                 padding: const EdgeInsets.all(8),
+//                 child: Column(
+//                   crossAxisAlignment: CrossAxisAlignment.start,
+//                   children: [
+//                     Text(album.title,
+//                         style: const TextStyle(
+//                             color: Colors.white,
+//                             fontWeight: FontWeight.bold,
+//                             fontSize: 14)),
+//                     const SizedBox(height: 2),
+//                     Text("by ${album.photographer}",
+//                         style: const TextStyle(
+//                             fontSize: 12, color: Colors.white54)),
+//                     const SizedBox(height: 2),
+//                     Text(album.date,
+//                         style: const TextStyle(
+//                             fontSize: 12, color: Colors.white54)),
+//                     const SizedBox(height: 4),
+//                     GestureDetector(
+//                       onTap: () {},
+//                       child: const Text("View Album",
+//                           style: TextStyle(
+//                               fontSize: 12, color: Colors.blueAccent)),
+//                     ),
+//                   ],
+//                 ),
+//               ),
+//             ],
+//           ),
+//         );
+//       },
+//     );
+//   }
+// }
 
 class AlbumGrid extends StatelessWidget {
   final List<MySubmissionList> submissionList;

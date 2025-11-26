@@ -143,14 +143,14 @@ class _EditItineraryState extends State<EditItinerary> {
     showDialog(
       context: context,
       builder: (context) => LocationPickerModal(
-        itineraryId: widget.itineraryId,
-        context: context,
         onLocationAdded: () {
           ItineraryController itineraryController = Get.find();
           itineraryController.fetchItineraries();
           // Refresh the itinerary data when a location is added
           _fetchItinerary();
         },
+        itineraryId: widget.itineraryId,
+        purpose: LocationPickerPurpose.addToItinerary,
       ),
     );
   }

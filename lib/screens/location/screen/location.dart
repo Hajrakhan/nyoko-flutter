@@ -12,7 +12,6 @@ import 'package:qpc/backend/locations.dart';
 import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
 import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
 import 'package:qpc/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
-import 'package:qpc/screens/location/controller/review_controller.dart';
 import 'package:qpc/screens/location/widgets/rating.dart';
 import 'package:qpc/splash/auth_controller.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -45,6 +44,8 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
 
   final PageController _pageController = PageController();
   RxBool isLiked = false.obs;
+  RxBool isVisited = false.obs;
+  RxBool isMarkingVisited = false.obs;
   CameraPosition _initialCameraPosition = const CameraPosition(
     target:
         LatLng(25.281997503328135, 51.5314921608459), // Custom Doha location
@@ -97,6 +98,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
               controller.location.value!.longitude),
           zoom: 16);
       isLiked.value = controller.location.value!.saved;
+      isVisited.value = controller.location.value?.visited ?? false;
       if (controller.location.value != null && mounted) {
         await _calculateDistance();
       }
@@ -193,6 +195,83 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
     }
   }
 
+  Future<void> _markLocationVisited() async {
+    if (isVisited.value || isMarkingVisited.value) return;
+    if (!Get.find<AuthController>().isLoggedIn.value) {
+      showSnackBar('Please sign in to mark a place as visited', false, context);
+      return;
+    }
+    final location = controller.location.value;
+    if (location == null) return;
+    isMarkingVisited.value = true;
+    try {
+      final success = await SearchData().markLocationVisited(location.id);
+      if (success) {
+        isVisited.value = true;
+        location.visited = true;
+        showSnackBar('Location marked as visited', true, context);
+      } else {
+        showSnackBar('Unable to mark as visited. Try again.', false, context);
+      }
+    } finally {
+      isMarkingVisited.value = false;
+    }
+  }
+
+  Widget _buildVisitedFlag() {
+    return Obx(() {
+      final visited = isVisited.value;
+      final loading = isMarkingVisited.value;
+      return Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(24),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(24),
+          onTap: visited || loading ? null : _markLocationVisited,
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
+            decoration: BoxDecoration(
+              color: visited
+                  ? ColorConsts.blueColor.withOpacity(0.9)
+                  : Colors.black.withOpacity(0.55),
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(
+                color: Colors.white.withOpacity(0.3),
+              ),
+            ),
+            child: loading
+                ? const SizedBox(
+                    height: 18,
+                    width: 18,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                    ),
+                  )
+                : Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        visited ? Icons.check_circle : Icons.flag_outlined,
+                        color: Colors.white,
+                        size: 18,
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        visited ? 'Visited' : 'Mark visited',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+          ),
+        ),
+      );
+    });
+  }
+
   Future<Position?> _getCurrentPosition() async {
     try {
       bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
@@ -253,7 +332,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
     return Container(
       width: double.infinity,
       margin: EdgeInsets.only(bottom: 18.h),
-      padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 18.h),
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 18.h),
       decoration: BoxDecoration(
         color: ColorConsts.kCardsColor.withOpacity(0.95),
         borderRadius: BorderRadius.circular(24.r),
@@ -274,7 +353,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
             child: _metricStat(
                 label: 'Reviews', value: RatingDisplay(isTablet: isTablet)),
           ),
-          SizedBox(width: 12.w),
+          SizedBox(width: 10.w),
           Expanded(
             child: _metricStat(
               label: 'Distance',
@@ -310,7 +389,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                   : null,
             ),
           ),
-          SizedBox(width: 12.w),
+          SizedBox(width: 10.w),
           Expanded(
             child: _metricStat(
               label: 'Views',
@@ -545,7 +624,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                     ),
                   Padding(
                     padding:
-                        EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+                        EdgeInsets.symmetric(horizontal: 18.w, vertical: 12.h),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -786,61 +865,73 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                 top: 36,
                 right: 16,
                 child: SafeArea(
-                    child: GestureDetector(
-                  onTap: () async {
-                    final backendResult = await _likeOrUnlikeLocation(
-                        location.saved, location.id);
-                    if (backendResult) {
-                      isLiked.value = !isLiked.value;
-                      if (isLiked.value == true) {
-                        showSnackBar('Location Saved', true, context);
-                        // Track location like
-                        try {
-                          Analytics.trackCustomEvent('location_like', 'other',
-                              metadata: {
-                                'location_id': location.id,
-                                'location_name': location.name,
-                                'location_slug': widget.slug,
-                                'action': 'like',
-                              });
-                        } catch (e) {
-                          print('Error tracking location like: $e');
-                        }
-                      } else {
-                        showSnackBar('Location un saved', true, context);
-                        // Track location unlike
-                        try {
-                          Analytics.trackCustomEvent('location_unlike', 'other',
-                              metadata: {
-                                'location_id': location.id,
-                                'location_name': location.name,
-                                'location_slug': widget.slug,
-                                'action': 'unlike',
-                              });
-                        } catch (e) {
-                          print('Error tracking location unlike: $e');
-                        }
-                      }
-                    } else {
-                      showSnackBar(
-                          'Failed to save location, Try again', false, context);
-                    }
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.5),
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      isLiked.value == false
-                          ? Icons.favorite_border
-                          : Icons.favorite,
-                      color: isLiked.value == false ? Colors.white : Colors.red,
-                      size: 20,
-                    ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      GestureDetector(
+                        onTap: () async {
+                          final backendResult = await _likeOrUnlikeLocation(
+                              location.saved, location.id);
+                          if (backendResult) {
+                            isLiked.value = !isLiked.value;
+                            if (isLiked.value == true) {
+                              showSnackBar('Location Saved', true, context);
+                              // Track location like
+                              try {
+                                Analytics.trackCustomEvent(
+                                    'location_like', 'other',
+                                    metadata: {
+                                      'location_id': location.id,
+                                      'location_name': location.name,
+                                      'location_slug': widget.slug,
+                                      'action': 'like',
+                                    });
+                              } catch (e) {
+                                print('Error tracking location like: $e');
+                              }
+                            } else {
+                              showSnackBar('Location un saved', true, context);
+                              // Track location unlike
+                              try {
+                                Analytics.trackCustomEvent(
+                                    'location_unlike', 'other',
+                                    metadata: {
+                                      'location_id': location.id,
+                                      'location_name': location.name,
+                                      'location_slug': widget.slug,
+                                      'action': 'unlike',
+                                    });
+                              } catch (e) {
+                                print('Error tracking location unlike: $e');
+                              }
+                            }
+                          } else {
+                            showSnackBar('Failed to save location, Try again',
+                                false, context);
+                          }
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: Colors.black.withOpacity(0.5),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            isLiked.value == false
+                                ? Icons.favorite_border
+                                : Icons.favorite,
+                            color: isLiked.value == false
+                                ? Colors.white
+                                : Colors.red,
+                            size: 20,
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: 12.h),
+                      _buildVisitedFlag(),
+                    ],
                   ),
-                )),
+                ),
               ),
 
             Positioned(

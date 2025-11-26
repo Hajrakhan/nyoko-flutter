@@ -1,4 +1,3 @@
-import 'package:qpc/models/file.dart';
 import 'package:qpc/models/portfolio-images.dart';
 import 'package:qpc/not-used-screen/homescreen/models/map-location-category.dart';
 
@@ -58,6 +57,7 @@ class ExploreLocation {
   bool? isGooglePlace;
   MapLocationCategory? category;
   bool saved;
+  bool visited;
   String? googlePlacesId;
   double? averageRating;
   int? totalReview;
@@ -77,6 +77,7 @@ class ExploreLocation {
       required this.images,
       this.googlePlacesId,
       this.saved = false,
+      this.visited = false,
       this.averageRating,
       this.totalReview,
       this.viewsCount});
@@ -103,6 +104,7 @@ class ExploreLocation {
                 .toList() ??
             [],
         saved: json['is_saved'] ?? false,
+        visited: json['is_visited'] ?? false,
         averageRating: json['average_rating'] ?? 0.0,
         totalReview: json['total_review'] ?? 0,
         viewsCount: json['viewsCount'] ?? 0,
@@ -119,5 +121,6 @@ class ExploreLocation {
         'is_featured': isFeatured,
         'images': images.map((e) => e.toMap()).toList(),
         'liked': saved,
+        'is_visited': visited,
       };
 }

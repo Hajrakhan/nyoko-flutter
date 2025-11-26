@@ -3,8 +3,6 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/cupertino.dart';
-import 'dart:ui' as ui;
-import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/services.dart';
@@ -18,6 +16,7 @@ import 'package:qpc/Utils/widgets/map-theme.dart';
 import 'package:qpc/screens/common-widgets/appbar-with-notification.dart';
 import 'package:qpc/Utils/consts/color_consts.dart';
 import 'package:qpc/screens/map-screens/widgets/map_filter_modal.dart';
+import 'package:qpc/screens/map-screens/utils/map_marker_icon_factory.dart';
 import 'controller/map_controller.dart';
 import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
 import 'widgets/location_card.dart';
@@ -34,6 +33,7 @@ class HomeScreenMap extends StatefulWidget {
 }
 
 class _HomeScreenMapState extends State<HomeScreenMap> {
+  final MapMarkerIconFactory _markerIcons = MapMarkerIconFactory();
   GoogleMapController? _mapController;
   Completer<GoogleMapController> _controller = Completer<GoogleMapController>();
   bool _isMapCreated = false;
@@ -44,13 +44,6 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
         LatLng(25.281997503328135, 51.5314921608459), // Custom Doha location
     zoom: 9, // Start zoomed out to show heatmap
   );
-
-  // Cache for place name icons
-  final Map<String, BitmapDescriptor> _placeNameIconCache = {};
-  // Cache for category icons
-  final Map<String, BitmapDescriptor> _categoryIconCache = {};
-  // Track icons currently being loaded to prevent duplicates
-  final Set<String> _loadingCategoryIcons = {};
 
   final MapController controller = Get.put(MapController());
   LatLng? currentLocation = null;
@@ -68,6 +61,11 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
   void _safeSetState(VoidCallback fn) {
     if (!mounted) return;
     setState(fn);
+  }
+
+  void _onMarkerIconsUpdated() {
+    if (!mounted) return;
+    setState(() {});
   }
 
   @override
@@ -100,7 +98,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
             _preGenerateCategoryIcons();
             // Pre-generate place name icons if zoom level is high enough
             if (controller.currentZoom.value >=
-                MapController.placeNameZoomThreshold) {
+                controller.placeNameZoomThreshold) {
               _preGeneratePlaceNameIcons();
             }
           }
@@ -416,11 +414,11 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
 
                                                 // Pre-generate place name icons for visible locations when zooming to 18+
                                                 if (position.zoom >=
-                                                    MapController
+                                                    controller
                                                         .placeNameZoomThreshold) {
                                                   _preGeneratePlaceNameIcons();
                                                 } else if (position.zoom >=
-                                                    MapController
+                                                    controller
                                                         .heatmapZoomThreshold) {
                                                   // Pre-generate category icons when showing individual markers
                                                   _preGenerateCategoryIcons();
@@ -448,7 +446,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                                   controllerMap.animateCamera(
                                                     CameraUpdate.newLatLngZoom(
                                                       currentLocation!,
-                                                      15,
+                                                      12,
                                                     ),
                                                   );
                                                   currentLocation = null;
@@ -576,7 +574,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                   _isFilterModalOpen = false;
                 });
               },
-              onShowResults: (locationId) {
+              onShowResults: () {
                 // _autoSelectLocationWithId(locationId);
               },
             ),

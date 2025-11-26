@@ -39,12 +39,16 @@ extension _HomeScreenMapSearch on _HomeScreenMapState {
     _safeSetState(() {
       currentLocation = resolvedLocation;
     });
-
     if (_mapController != null) {
       await _mapController!.animateCamera(
-        CameraUpdate.newLatLngZoom(resolvedLocation, 15),
+        CameraUpdate.newLatLngZoom(resolvedLocation, 12),
       );
-      controller.updateZoomLevel(15);
+      controller.updateZoomLevel(12);
+      _loadCustomMarker();
+
+      controller.showMap.value = false;
+
+      _hideSearchOverlay();
     }
   }
 
@@ -164,7 +168,44 @@ extension _HomeScreenMapSearch on _HomeScreenMapState {
               children.add(
                 InkWell(
                   onTap: () async {
-                    _goToMyLocation();
+                    final currentLocation1 =
+                        await controller.getCurrentLocation();
+                    if (currentLocation1 == null) {
+                      return;
+                    }
+                    _safeSetState(() {
+                      currentLocation = currentLocation1;
+                    });
+                    controller.searchController.value.clear();
+                    controller.mapSearchLocations.clear();
+                    controller.selectedLocation = null;
+                    FocusManager.instance.primaryFocus?.unfocus();
+
+                    await controller.fetchMapLocations(
+                      "",
+                      categoryId: controller.selectedCategoryId.value,
+                      mood: controller.selectedMood.value,
+                      latitude: currentLocation1.latitude,
+                      longitude: currentLocation1.longitude,
+                      demographic: controller.selectedDemographic.value,
+                      type: controller.selectedType.value,
+                      budget: controller.selectedBudget.value,
+                      radius: 5,
+                      time: controller.selectedTime.value,
+                      timeOfTheDay: controller.selectedTimeOfTheDay.value,
+                    );
+
+                    _loadCustomMarker();
+
+                    // if (!mounted) return;
+
+                    controller.showMap.value = true;
+
+                    if (_mapController != null) {
+                      await _mapController!.animateCamera(
+                        CameraUpdate.newLatLngZoom(currentLocation1, 12),
+                      );
+                    }
                   },
                   child: Container(
                     decoration: BoxDecoration(
@@ -236,6 +277,8 @@ extension _HomeScreenMapSearch on _HomeScreenMapState {
                           controller.mapLocationsLoading.value = false;
                           controller.mapSearchLocations.clear();
                           controller.mapSearchLocationsLoading.value = false;
+                          _loadCustomMarker();
+
                           if (mounted) {
                             _safeSetState(() {
                               controller.selectedLocation = location;

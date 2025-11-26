@@ -9,7 +9,7 @@ import 'package:qpc/screens/map-screens/controller/map_controller.dart';
 class MapFilterModal extends StatelessWidget {
   final MapController controller;
   final VoidCallback onClose;
-  final Function(int)? onShowResults;
+  final Function()? onShowResults;
 
   const MapFilterModal({
     super.key,
@@ -504,13 +504,9 @@ class MapFilterModal extends StatelessWidget {
                     width: double.infinity,
                     child: GestureDetector(
                       onTap: () {
-                        if (controller.mapLocations.isNotEmpty &&
-                            onShowResults != null) {
-                          onShowResults!(
-                              int.parse(controller.mapLocations.first.id));
-                        } else {
-                          controller.selectedLocation = null;
-                        }
+                        controller.selectedLocation = null;
+                        onShowResults!();
+
                         onClose();
                       },
                       child: Container(

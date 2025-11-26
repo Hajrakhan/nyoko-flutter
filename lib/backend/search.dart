@@ -9,6 +9,7 @@ import 'package:qpc/not-used-screen/homescreen/models/map-location-category.dart
 import 'package:qpc/models/photogapherProfile.dart';
 import 'package:qpc/not-used-screen/homescreen/models/searchedUser.dart';
 import 'package:qpc/models/user.dart';
+import 'package:qpc/models/visited_location.dart';
 import 'package:qpc/splash/auth_controller.dart';
 import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
 
@@ -166,6 +167,7 @@ class SearchData {
       String? time,
       String? timeOfTheDay,
       String? googlePlaceId,
+      int? radius,
       double? latitude,
       double? longitude}) async {
     try {
@@ -205,9 +207,13 @@ class SearchData {
       if (longitude != null) {
         params.add('longitude=$longitude');
       }
+      if (radius != null) {
+        params.add('radius=$radius');
+      }
       if (params.isNotEmpty) {
         url += '?${params.join('&')}';
       }
+
       print("url: $url");
       final response = await ApiWrapper.get(url,
           isauthenticated:
@@ -311,6 +317,44 @@ class SearchData {
     } catch (e) {
       debugPrint('Error liking location: \\${e.toString()}');
       return false;
+    }
+  }
+
+  Future<bool> markLocationVisited(String locationId) async {
+    try {
+      final response = await ApiWrapper.post(
+        '/files/locations/$locationId/visited/',
+        body: const {},
+        isauthenticated: true,
+      );
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        return true;
+      } else {
+        debugPrint('Failed to mark location visited: ${response.statusCode}');
+        return false;
+      }
+    } catch (e) {
+      debugPrint('Error marking location visited: $e');
+      return false;
+    }
+  }
+
+  Future<List<VisitedLocation>?> getVisitedLocations() async {
+    try {
+      final response = await ApiWrapper.get(
+        '/files/locations/visited/?',
+        isauthenticated: true,
+      );
+      if (response.statusCode == 200) {
+        final List<dynamic> data = jsonDecode(utf8.decode(response.bodyBytes));
+        return data.map((e) => VisitedLocation.fromJson(e)).toList();
+      } else {
+        debugPrint('Failed to fetch visited locations: ${response.statusCode}');
+        return null;
+      }
+    } catch (e) {
+      debugPrint('Error fetching visited locations: $e');
+      return null;
     }
   }
 

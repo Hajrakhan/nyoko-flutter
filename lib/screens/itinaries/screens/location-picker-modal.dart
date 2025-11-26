@@ -1,26 +1,28 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import 'package:get/get.dart';
 import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
 import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qpc/Utils/consts/color_consts.dart';
 import 'package:qpc/backend/itinerary-services.dart';
+import 'package:qpc/backend/search.dart';
+import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
 import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
 import 'package:qpc/screens/map-screens/controller/map_controller.dart';
-import 'package:get/get.dart';
+
+enum LocationPickerPurpose { addToItinerary, markVisited }
 
 class LocationPickerModal extends StatefulWidget {
-  final int itineraryId;
+  final int? itineraryId;
   final VoidCallback onLocationAdded;
-  final BuildContext context;
+  final LocationPickerPurpose purpose;
 
   const LocationPickerModal({
     super.key,
-    required this.context,
-    required this.itineraryId,
     required this.onLocationAdded,
+    this.itineraryId,
+    this.purpose = LocationPickerPurpose.addToItinerary,
   });
 
   @override
@@ -33,6 +35,7 @@ class _LocationPickerModalState extends State<LocationPickerModal> {
   List<ExploreLocation> locations = [];
   List<ExploreLocation> filteredLocations = [];
   String searchQuery = '';
+  final SearchData _searchData = SearchData();
 
   @override
   void initState() {
@@ -72,31 +75,46 @@ class _LocationPickerModalState extends State<LocationPickerModal> {
     });
   }
 
-  Future<void> _addLocationToItinerary(
-      ExploreLocation location, context) async {
+  Future<void> _handleLocationSelection(ExploreLocation location) async {
     try {
       setState(() => isLoading = true);
 
+      if (widget.purpose == LocationPickerPurpose.markVisited) {
+        final success =
+            await _searchData.markLocationVisited(location.id.toString());
+        if (success) {
+          showSnackBar("Location marked as visited", true, context);
+          widget.onLocationAdded();
+        } else {
+          showSnackBar("Failed to mark visited", false, context);
+        }
+        return;
+      }
+
+      if (widget.itineraryId == null) {
+        showSnackBar("Itinerary not found", false, context);
+        return;
+      }
+
       final response = await ItineraryServices.addLocationToItinerary(
-        itineraryId: widget.itineraryId,
+        itineraryId: widget.itineraryId!,
         locationId: int.parse(location.id),
       );
       final data = jsonDecode(response.body);
       if (response.statusCode == 200 || response.statusCode == 201) {
         showSnackBar("Location added successfully", true, context);
         widget.onLocationAdded();
-        // if (mounted) {
-        //   GoRouter.of(context).pop();
-        // }
       } else if (data['error'].isNotEmpty) {
         showSnackBar(data['error'].toString(), false, context);
       } else {
         showSnackBar("Failed to add location", false, context);
       }
     } catch (e) {
-      showSnackBar("Error adding location: $e", false, context);
+      showSnackBar("Error processing location: $e", false, context);
     } finally {
-      setState(() => isLoading = false);
+      if (mounted) {
+        setState(() => isLoading = false);
+      }
     }
   }
 
@@ -232,7 +250,7 @@ class _LocationPickerModalState extends State<LocationPickerModal> {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          onTap: () => _addLocationToItinerary(location, context),
+          onTap: () => _handleLocationSelection(location),
           borderRadius: BorderRadius.circular(12),
           child: Container(
             padding: const EdgeInsets.all(10),

@@ -47,9 +47,8 @@ class MapController extends GetxController {
   RxList<ClusterItem> clusteredMarkers = <ClusterItem>[].obs;
   RxList<HeatmapPoint> heatmapPoints = <HeatmapPoint>[].obs;
   // Qatar-specific zoom thresholds
-  static const double heatmapZoomThreshold = 14.0;
-  static const double placeNameZoomThreshold =
-      16.0; // show place names at zoom 18+
+  double heatmapZoomThreshold = 14.0;
+  double placeNameZoomThreshold = 16.0; // show place names at zoom 18+
 
   // Current map center for Google Places API fallback
   RxDouble currentLatitude = 25.281997503328135.obs; // Default Doha location
@@ -82,11 +81,11 @@ class MapController extends GetxController {
       demographic: selectedDemographic.value,
       type: selectedType.value,
       budget: selectedBudget.value,
+      radius: 5,
       time: selectedTime.value,
       timeOfTheDay: selectedTimeOfTheDay.value,
     );
 
-    showMap.value = true;
     return currentLocation1;
   }
 
@@ -104,6 +103,7 @@ class MapController extends GetxController {
       String? time,
       String? timeOfTheDay,
       double? latitude,
+      int? radius,
       double? longitude}) async {
     mapLocationsLoading.value = true;
     try {
@@ -116,6 +116,7 @@ class MapController extends GetxController {
           time: time,
           timeOfTheDay: timeOfTheDay,
           latitude: latitude,
+          radius: radius,
           longitude: longitude);
       // If no locations found and we have coordinates, try Google Places API
       mapLocations.assignAll(locations);
@@ -301,7 +302,7 @@ class MapController extends GetxController {
 
   // Generate heatmap points with density-based sizing and intensity
   void _generateHeatmapPoints() {
-    if (mapLocations.isEmpty) return;
+    if (mapLocations.isEmpty) heatmapPoints.clear();
 
     List<HeatmapPoint> points = [];
 

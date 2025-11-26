@@ -466,8 +466,7 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
       ),
       child: InkWell(
           onTap: () {
-            GoRouter.of(context)
-                .push("/home/location/${widget.item.location?.slug}");
+            GoRouter.of(context).push("/feed/location/${widget.item.id}");
           },
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -488,6 +487,22 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
                     _buildHeader(),
                     const SizedBox(height: 8),
                     _buildFooter(),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        Icon(Icons.person,
+                            size: 12,
+                            color: ColorConsts.kBodyTextColor.withOpacity(0.7)),
+                        const SizedBox(width: 4),
+                        Text(
+                          getUploadedByDetails(),
+                          style: AppStyles.h10(
+                            color: ColorConsts.kBodyTextColor.withOpacity(0.7),
+                          ),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    )
                   ],
                 ),
               ),
@@ -626,6 +641,12 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
         ),
       ],
     );
+  }
+
+  String getUploadedByDetails() {
+    return widget.item.user == null
+        ? "Added By Admin"
+        : "${widget.item.user!.firstName} ${widget.item.user!.lastName}";
   }
 
   IconData _getFooterIcon() {

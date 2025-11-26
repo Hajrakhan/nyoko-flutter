@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:qpc/Utils/consts/alignment_consts.dart';
 import 'package:qpc/Utils/consts/app_styles.dart';
 import 'package:qpc/Utils/consts/color_consts.dart';
@@ -8,7 +9,9 @@ import 'package:qpc/Utils/reused-widgets/infowidget.dart';
 import 'package:qpc/Utils/text_consts/app_strings.dart';
 import 'package:qpc/models/portfolio-images.dart';
 import 'package:qpc/screens/settings/profile/controller/profile-controller.dart';
+import 'package:qpc/screens/settings/profile/screens/visited_locations_screen.dart';
 import 'package:qpc/screens/settings/profile/widgets/about-section.dart';
+import 'package:qpc/splash/auth_controller.dart';
 import 'package:transparent_image/transparent_image.dart';
 
 class ProfileShow extends StatelessWidget {
