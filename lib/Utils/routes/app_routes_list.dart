@@ -17,6 +17,7 @@ import 'package:qpc/screens/itinaries/screens/edit-itinaries.dart';
 import 'package:qpc/screens/itinaries/screens/my-itinerary.dart';
 import 'package:qpc/screens/itinaries/screens/view-itenary.dart';
 import 'package:qpc/screens/saved-locations/saved-locations.dart';
+import 'package:qpc/screens/user-profile/new-user-profile.dart/screen.dart';
 import 'package:qpc/screens/user-profile/user-profile.dart';
 import 'package:qpc/screens/settings/account_settings/screens/change_email_screen.dart';
 import 'package:qpc/screens/settings/account_settings/screens/change_password_screen.dart';
@@ -72,6 +73,18 @@ class AppRouteList {
           ]);
 
   //AUTH
+  profileScreenRoute(
+    _shellNavigatorKey,
+  ) =>
+      GoRoute(
+        parentNavigatorKey: _shellNavigatorKey,
+        path: "users-profile/:id",
+        redirect: (context, state) {},
+        pageBuilder: (_, __) {
+          return NoTransitionPage(
+              child: UsersProfileScreen(id: __.pathParameters['id']!));
+        },
+      );
 
   loginScreen(_shellNavigatorKey, String path) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,

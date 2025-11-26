@@ -4,6 +4,28 @@ import 'package:qpc/models/packages.dart';
 import 'package:qpc/models/user.dart';
 import 'package:qpc/screens/feed-screen/feed-screen.dart';
 
+class SubmissionsModel {
+  SubmissionsModel({
+    this.user,
+    this.submissions,
+  });
+
+  UserModel? user;
+  List<MySubmissionList>? submissions;
+
+  factory SubmissionsModel.fromJson(String str) =>
+      SubmissionsModel.fromMap(json.decode(str));
+
+  factory SubmissionsModel.fromMap(Map<String, dynamic> json) =>
+      SubmissionsModel(
+        user: UserModel.fromMap(json["user"] ?? {}),
+        submissions: json["submissions"] == null
+            ? []
+            : List<MySubmissionList>.from(
+                json["submissions"].map((x) => MySubmissionList.fromMap(x))),
+      );
+}
+
 class MySubmissionsModel {
   MySubmissionsModel({
     this.count,

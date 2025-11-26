@@ -80,6 +80,7 @@ GoRouter appRoutes = GoRouter(
           },
           routes: [
             AppRouteList().locationDetailScreen(_shellNavigatorKey),
+            AppRouteList().profileScreenRoute(_shellNavigatorKey),
           ],
           // routes: [AppRouteList().locationDetailScreen(_shellNavigatorKey)],
         ),

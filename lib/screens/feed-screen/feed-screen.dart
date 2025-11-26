@@ -466,7 +466,12 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
       ),
       child: InkWell(
           onTap: () {
-            GoRouter.of(context).push("/feed/location/${widget.item.id}");
+            if (widget.item.type == FeedItemType.new_location) {
+              GoRouter.of(context).push("/feed/location/${widget.item.id}");
+            } else {
+              GoRouter.of(context)
+                  .push("/feed/users-profile/${widget.item.user!.id}");
+            }
           },
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -487,22 +492,6 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
                     _buildHeader(),
                     const SizedBox(height: 8),
                     _buildFooter(),
-                    const SizedBox(height: 4),
-                    Row(
-                      children: [
-                        Icon(Icons.person,
-                            size: 12,
-                            color: ColorConsts.kBodyTextColor.withOpacity(0.7)),
-                        const SizedBox(width: 4),
-                        Text(
-                          getUploadedByDetails(),
-                          style: AppStyles.h10(
-                            color: ColorConsts.kBodyTextColor.withOpacity(0.7),
-                          ),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ],
-                    )
                   ],
                 ),
               ),
@@ -604,13 +593,13 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
               overflow: TextOverflow.ellipsis,
             ),
           ),
-        ] else if (widget.item.location != null) ...[
+        ] else if (widget.item.title.isNotEmpty) ...[
           const Icon(Icons.location_on,
               size: 16, color: ColorConsts.kBodyTextColor),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              widget.item.location!.name,
+              widget.item.title,
               style:
                   AppStyles.h10Bold(color: ColorConsts.kHeadingsAndLogosColor),
               overflow: TextOverflow.ellipsis,
@@ -643,12 +632,6 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
     );
   }
 
-  String getUploadedByDetails() {
-    return widget.item.user == null
-        ? "Added By Admin"
-        : "${widget.item.user!.firstName} ${widget.item.user!.lastName}";
-  }
-
   IconData _getFooterIcon() {
     switch (widget.item.type) {
       case FeedItemType.new_image:
@@ -657,7 +640,7 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
       case FeedItemType.approved_submission:
         return Icons.location_on;
       case FeedItemType.new_location:
-        return Icons.add_location;
+        return Icons.person;
     }
   }
 
@@ -667,9 +650,9 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
       case FeedItemType.featured_image:
         return widget.item.title;
       case FeedItemType.approved_submission:
-        return widget.item.location?.name ?? "Location";
+        return widget.item.title ?? "Location";
       case FeedItemType.new_location:
-        return "New Location Added";
+        return "New Location Added ${widget.item.user == null ? "By Admin" : "${widget.item.user!.firstName} ${widget.item.user!.lastName}"}";
     }
   }
 }

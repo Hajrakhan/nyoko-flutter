@@ -29,7 +29,7 @@ class Profile {
     }
   }
 
-  static Future<MySubmissionsModel> getMapUploads() async {
+  static Future<MySubmissionsModel> getMyMapUploads() async {
     try {
       final response = await ApiWrapper.get(
           "/files/map-location-image-submission/my-submissions/",
@@ -37,6 +37,22 @@ class Profile {
       if (response.statusCode == 200) {
         MySubmissionsModel mySubmissions =
             MySubmissionsModel.fromJson(utf8.decode(response.bodyBytes));
+        return mySubmissions;
+      }
+      throw Exception("Failed to get map uploads");
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  static Future<SubmissionsModel> getMapUploads(String id) async {
+    try {
+      final response = await ApiWrapper.get(
+        "/files/map-location-image-submission/user/${id}",
+      );
+      if (response.statusCode == 200) {
+        SubmissionsModel mySubmissions =
+            SubmissionsModel.fromJson(utf8.decode(response.bodyBytes));
         return mySubmissions;
       }
       throw Exception("Failed to get map uploads");

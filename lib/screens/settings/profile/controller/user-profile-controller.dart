@@ -5,7 +5,9 @@ import 'package:qpc/models/my-shoots.dart';
 import 'package:qpc/models/my-submissions.dart';
 
 class UserProfileController extends GetxController {
-  Rx<MySubmissionsModel> mapUploads = MySubmissionsModel().obs;
+  Rx<MySubmissionsModel> myUploads = MySubmissionsModel().obs;
+  Rx<SubmissionsModel> otherUserUploads = SubmissionsModel().obs;
+
   Rx<MyShootsModel> myShoots = MyShootsModel().obs;
   Rx<MyShootsModel> sharedWithMe = MyShootsModel().obs;
 
@@ -15,8 +17,15 @@ class UserProfileController extends GetxController {
   RxBool isError = false.obs;
   getMapUploads() async {
     isLoading.value = true;
-    mapUploads.value = await Profile.getMapUploads();
-    mapUploads.refresh();
+    myUploads.value = await Profile.getMyMapUploads();
+    myUploads.refresh();
+    isLoading.value = false;
+  }
+
+  getMapUploadsForOtherUser(userId) async {
+    isLoading.value = true;
+    otherUserUploads.value = await Profile.getMapUploads(userId);
+    otherUserUploads.refresh();
     isLoading.value = false;
   }
 
