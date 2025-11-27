@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:qpc/backend/feed-service.dart';
 import 'package:qpc/splash/auth_controller.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:qpc/Utils/consts/color_consts.dart';
 import 'package:qpc/Utils/consts/app_styles.dart';
 import 'package:qpc/screens/common-widgets/appbar-with-notification.dart';
+import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 class FeedScreen extends StatefulWidget {
   const FeedScreen({super.key});
@@ -311,9 +314,12 @@ class _FeedScreenState extends State<FeedScreen> {
   }
 
   void _openFullScreenViewer(int initialIndex) {
+    if (feedItems.isEmpty) return;
+    final safeIndex =
+        initialIndex.clamp(0, feedItems.length - 1).toInt(); // ensure bounds
     setState(() {
       isGridView = false;
-      selectedItemIndex = initialIndex;
+      selectedItemIndex = safeIndex;
     });
   }
 
@@ -422,7 +428,18 @@ class _FeedScreenState extends State<FeedScreen> {
   }
 
   Widget _buildFeedView() {
-    return ListView.builder(
+    if (feedItems.isEmpty) {
+      return SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 16),
+        child: _buildEmptyState(),
+      );
+    }
+
+    final targetIndex =
+        selectedItemIndex.clamp(0, feedItems.length - 1).toInt();
+
+    return ScrollablePositionedList.builder(
+      initialScrollIndex: targetIndex,
       padding: const EdgeInsets.symmetric(vertical: 10),
       itemCount: feedItems.length,
       itemBuilder: (context, index) {
@@ -466,12 +483,8 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
       ),
       child: InkWell(
           onTap: () {
-            if (widget.item.type == FeedItemType.new_location) {
-              GoRouter.of(context).push("/feed/location/${widget.item.id}");
-            } else {
-              GoRouter.of(context)
-                  .push("/feed/users-profile/${widget.item.user!.id}");
-            }
+            GoRouter.of(context).push(
+                "/feed/location/${widget.item.location?.slug}/${widget.item.location?.address}");
           },
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -569,96 +582,295 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
   }
 
   Widget _buildHeader() {
-    // keep your same code here...
-    return InkWell(
-        onTap: () {
-          GoRouter.of(context)
-              .push("/feed/users-profile/${widget.item.user!.id}");
-        },
-        child: Row(
-          children: [
-            if (widget.item.user != null) ...[
-              CircleAvatar(
-                radius: 12,
-                backgroundColor: ColorConsts.kCardsColor,
-                backgroundImage: widget.item.user!.profilePhoto.isNotEmpty
-                    ? CachedNetworkImageProvider(widget.item.user!.profilePhoto)
-                    : null,
-                child: widget.item.user!.profilePhoto.isEmpty
-                    ? Icon(Icons.person,
-                        size: 16, color: ColorConsts.kBodyTextColor)
-                    : null,
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  "${widget.item.user!.firstName} ${widget.item.user!.lastName}",
-                  style: AppStyles.h10Bold(
-                      color: ColorConsts.kHeadingsAndLogosColor),
-                  overflow: TextOverflow.ellipsis,
+    final user = widget.item.user;
+    final location = widget.item.location;
+    final primaryText = user != null
+        ? "${user.firstName} ${user.lastName}"
+        : (location?.name.isNotEmpty == true
+            ? location!.name
+            : widget.item.title);
+    final subtitleText = location?.address.isNotEmpty == true
+        ? location!.address
+        : location?.name ?? widget.item.title;
+    final dateLabel = _formatDateLabel(widget.item.dateCreated);
+
+    return widget.item.type == FeedItemType.new_location
+        ? Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: EdgeInsets.all(8.w),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: ColorConsts.kBodyTextColor.withOpacity(0.08),
+                  ),
+                ),
+                child: Icon(
+                  Icons.location_on,
+                  size: 12.sp,
+                  color: ColorConsts.kBodyTextColor,
                 ),
               ),
-            ] else if (widget.item.title.isNotEmpty) ...[
-              const Icon(Icons.location_on,
-                  size: 16, color: ColorConsts.kBodyTextColor),
-              const SizedBox(width: 8),
+              SizedBox(width: 12.w),
               Expanded(
-                child: Text(
-                  widget.item.title,
-                  style: AppStyles.h10Bold(
-                      color: ColorConsts.kHeadingsAndLogosColor),
-                  overflow: TextOverflow.ellipsis,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.item.user == null
+                          ? "New Location Added By Admin"
+                          : "${widget.item.user?.firstName ?? ""} ${widget.item.user?.lastName ?? ""}",
+                      style: AppStyles.h10Bold(
+                        color: ColorConsts.kHeadingsAndLogosColor,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    SizedBox(height: 4.h),
+                    if (subtitleText.isNotEmpty || dateLabel.isNotEmpty)
+                      Row(
+                        children: [
+                          if (subtitleText.isNotEmpty)
+                            Flexible(
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    Icons.location_on,
+                                    size: 12.sp,
+                                    color: ColorConsts.kBodyTextColor
+                                        .withOpacity(0.7),
+                                  ),
+                                  SizedBox(width: 4.w),
+                                  Expanded(
+                                    child: Text(
+                                      subtitleText,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: AppStyles.h10(
+                                        color: ColorConsts.kBodyTextColor
+                                            .withOpacity(0.7),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                        ],
+                      ),
+                  ],
                 ),
               ),
+              SizedBox(width: 12.w),
+              _buildTypeBadge(),
             ],
-          ],
-        ));
+          )
+        : InkWell(
+            onTap: () {
+              if (user != null) {
+                GoRouter.of(context).push("/feed/users-profile/${user.id}");
+              } else if (location?.slug.isNotEmpty == true) {
+                GoRouter.of(context).push("/feed/location/${location!.slug}");
+              }
+            },
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CircleAvatar(
+                  radius: 18.r,
+                  backgroundColor: ColorConsts.kCardsColor,
+                  backgroundImage: user?.profilePhoto.isNotEmpty == true
+                      ? CachedNetworkImageProvider(user!.profilePhoto)
+                      : null,
+                  child: user == null || user.profilePhoto.isEmpty
+                      ? Icon(
+                          Icons.person,
+                          size: 18.sp,
+                          color: ColorConsts.kBodyTextColor,
+                        )
+                      : null,
+                ),
+                SizedBox(width: 12.w),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        primaryText,
+                        style: AppStyles.h10Bold(
+                          color: ColorConsts.kHeadingsAndLogosColor,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      SizedBox(height: 4.h),
+                      if (subtitleText.isNotEmpty || dateLabel.isNotEmpty)
+                        Row(
+                          children: [
+                            if (subtitleText.isNotEmpty)
+                              Flexible(
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      Icons.location_on,
+                                      size: 12.sp,
+                                      color: ColorConsts.kBodyTextColor
+                                          .withOpacity(0.7),
+                                    ),
+                                    SizedBox(width: 4.w),
+                                    Expanded(
+                                      child: Text(
+                                        subtitleText,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: AppStyles.h10(
+                                          color: ColorConsts.kBodyTextColor
+                                              .withOpacity(0.7),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                          ],
+                        ),
+                    ],
+                  ),
+                ),
+                SizedBox(width: 12.w),
+                _buildTypeBadge(),
+              ],
+            ),
+          );
   }
 
   Widget _buildFooter() {
-    return Row(
-      children: [
-        Icon(
-          _getFooterIcon(),
-          size: 12,
-          color: ColorConsts.kBodyTextColor,
+    final description = widget.item.description.trim();
+    final locationName = widget.item.location?.name ?? '';
+    final dateLabel = _formatDateLabel(widget.item.dateCreated);
+    final chips = <Widget>[
+      if (locationName.isNotEmpty)
+        _buildMetaChip(
+          icon: Icons.place_outlined,
+          label: locationName,
         ),
-        const SizedBox(width: 4),
-        Expanded(
-          child: Text(
-            _getFooterText(),
-            style: AppStyles.h10(
-              color: ColorConsts.kBodyTextColor.withOpacity(0.7),
+      if (dateLabel.isNotEmpty)
+        _buildMetaChip(
+          icon: Icons.access_time,
+          label: dateLabel,
+        ),
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (description.isNotEmpty)
+          Padding(
+            padding: EdgeInsets.only(bottom: 8.h),
+            child: Text(
+              description,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: AppStyles.h10(
+                color: ColorConsts.kBodyTextColor.withOpacity(0.9),
+              ),
             ),
-            overflow: TextOverflow.ellipsis,
           ),
+        Wrap(
+          spacing: 8.w,
+          runSpacing: 8.h,
+          children: chips,
         ),
       ],
     );
   }
 
-  IconData _getFooterIcon() {
+  Widget _buildTypeBadge() {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
+      decoration: BoxDecoration(
+        color: _feedTypeColor().withOpacity(0.15),
+        borderRadius: BorderRadius.circular(20.r),
+      ),
+      child: Text(
+        _getFeedTypeLabel(),
+        style: AppStyles.h10Bold(color: _feedTypeColor()),
+      ),
+    );
+  }
+
+  Widget _buildMetaChip({required IconData icon, required String label}) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+      decoration: BoxDecoration(
+        color: ColorConsts.kCardsColor.withOpacity(0.7),
+        borderRadius: BorderRadius.circular(12.r),
+        border: Border.all(
+          color: ColorConsts.kBodyTextColor.withOpacity(0.08),
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            icon,
+            size: 12.sp,
+            color: ColorConsts.kBodyTextColor.withOpacity(0.8),
+          ),
+          SizedBox(width: 4.w),
+          Text(
+            label,
+            style: AppStyles.h10(
+              color: ColorConsts.kHeadingsAndLogosColor,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _getFeedTypeLabel() {
     switch (widget.item.type) {
       case FeedItemType.new_image:
+        return "New Image";
       case FeedItemType.featured_image:
-        return Icons.update;
+        return "Featured";
       case FeedItemType.approved_submission:
-        return Icons.location_on;
+        return "Approved";
       case FeedItemType.new_location:
-        return Icons.person;
+        return "New Location";
     }
   }
 
-  String _getFooterText() {
+  Color _feedTypeColor() {
     switch (widget.item.type) {
       case FeedItemType.new_image:
+        return ColorConsts.blueColor;
       case FeedItemType.featured_image:
-        return widget.item.title;
+        return const Color(0xFFFFAA00);
       case FeedItemType.approved_submission:
-        return widget.item.title ?? "Location";
+        return const Color(0xFF4CAF50);
       case FeedItemType.new_location:
-        return "New Location Added ${widget.item.user == null ? "By Admin" : "${widget.item.user!.firstName} ${widget.item.user!.lastName}"}";
+        return const Color(0xFFEC407A);
     }
+  }
+
+  String _formatDateLabel(String rawDate) {
+    if (rawDate.isEmpty) return '';
+    final parsed = DateTime.tryParse(rawDate);
+    if (parsed == null) return '';
+
+    final now = DateTime.now();
+    final difference = now.difference(parsed);
+
+    if (difference.inDays >= 7) {
+      return DateFormat('MMM d, yyyy').format(parsed);
+    } else if (difference.inDays >= 1) {
+      return "${difference.inDays}d ago";
+    } else if (difference.inHours >= 1) {
+      return "${difference.inHours}h ago";
+    } else if (difference.inMinutes >= 1) {
+      return "${difference.inMinutes}m ago";
+    }
+    return "Just now";
   }
 }
 
@@ -731,8 +943,8 @@ class FeedLocation {
 
   final String address;
   final String description;
-  final String latitude;
-  final String longitude;
+  final double latitude;
+  final double longitude;
   final bool liked;
 
   FeedLocation(
@@ -752,8 +964,10 @@ class FeedLocation {
       name: json['name'] ?? '',
       address: json['address'] ?? '',
       description: json['description'] ?? '',
-      latitude: json['latitude'] ?? '',
-      longitude: json['longitude'] ?? '',
+      latitude:
+          double.tryParse(json['latitude'].toString()) ?? json['latitude'],
+      longitude:
+          double.tryParse(json['longitude'].toString()) ?? json['longitude'],
       liked: json['liked'] ?? false,
     );
   }

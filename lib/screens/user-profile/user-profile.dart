@@ -106,88 +106,94 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
               children: [
                 Obx(() => profileController.isProfileLoadin.value == false
                     ? Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          InkWell(
-                              onTap: () {
-                                GoRouter.of(context).go(
-                                    '/${AppRoutes.userProfileRoute}/${AppRoutes.sendinviteScreen}');
-                              },
-                              child: CircleAvatar(
-                                radius: 30,
-                                backgroundImage: profileController
-                                                .profile.value.profileImage !=
-                                            null &&
-                                        profileController
-                                                .profile.value.profileImage !=
-                                            ""
-                                    ? NetworkImage(profileController
-                                        .profile.value.profileImage!)
-                                    : null,
-                                backgroundColor: Colors.grey[800],
-                                child: (profileController
-                                                .profile.value.profileImage ==
-                                            null ||
-                                        profileController
-                                                .profile.value.profileImage ==
-                                            "")
-                                    ? const Icon(Icons.person,
-                                        color: Colors.white)
-                                    : null, // optional for placeholder background
-                              )),
-                          const SizedBox(width: 16),
-                          Expanded(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
-                                Text(
-                                  "${profileController.profile.value.firstName ?? ""} ${profileController.profile.value.lastName ?? ""}"
-                                      .capitalize!,
-                                  style: const TextStyle(
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.white),
-                                ),
-                                if (profileController.profile.value.about != "")
-                                  Padding(
-                                      padding:
-                                          EdgeInsets.symmetric(vertical: 2),
-                                      child: Text(
-                                        profileController.profile.value.about ??
-                                            "",
-                                        maxLines: 1,
-                                        style: const TextStyle(
-                                            color: Colors.white70,
-                                            fontSize: 11),
-                                      )),
-                                const SizedBox(height: 4),
                                 InkWell(
-                                  onTap: () {
-                                    profileController.initializeController();
-                                    GoRouter.of(context).go(
-                                        "/${AppRoutes.userProfileRoute}/${AppRoutes.profileScreen}/${encodeBookingId("1")}");
-                                  },
-                                  child: Container(
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 10, vertical: 5),
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(7),
-                                      border: Border.all(
-                                          color: ColorConsts.kBodyTextColor
-                                              .withOpacity(0.6),
-                                          width: 1),
+                                    onTap: () {
+                                      GoRouter.of(context).go(
+                                          '/${AppRoutes.userProfileRoute}/${AppRoutes.sendinviteScreen}');
+                                    },
+                                    child: CircleAvatar(
+                                      radius: 30,
+                                      backgroundImage: profileController.profile
+                                                      .value.profileImage !=
+                                                  null &&
+                                              profileController.profile.value
+                                                      .profileImage !=
+                                                  ""
+                                          ? NetworkImage(profileController
+                                              .profile.value.profileImage!)
+                                          : null,
+                                      backgroundColor: Colors.grey[800],
+                                      child: (profileController.profile.value
+                                                      .profileImage ==
+                                                  null ||
+                                              profileController.profile.value
+                                                      .profileImage ==
+                                                  "")
+                                          ? const Icon(Icons.person,
+                                              color: Colors.white)
+                                          : null, // optional for placeholder background
+                                    )),
+                                const SizedBox(width: 12),
+                                Column(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "${profileController.profile.value.firstName ?? ""} ${profileController.profile.value.lastName ?? ""}"
+                                          .capitalize!,
+                                      style: const TextStyle(
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.white),
                                     ),
-                                    child: const Text(
-                                      "Edit Profile",
-                                    ),
-                                  ),
-                                )
+                                    if (profileController.profile.value.about !=
+                                        "")
+                                      Padding(
+                                          padding:
+                                              EdgeInsets.symmetric(vertical: 2),
+                                          child: Text(
+                                            profileController
+                                                    .profile.value.about ??
+                                                "",
+                                            maxLines: 1,
+                                            style: const TextStyle(
+                                                color: Colors.white70,
+                                                fontSize: 11),
+                                          )),
+                                  ],
+                                ),
                               ],
                             ),
-                          ),
-                        ],
-                      )
+                            InkWell(
+                              onTap: () {
+                                profileController.initializeController();
+                                GoRouter.of(context).go(
+                                    "/${AppRoutes.userProfileRoute}/${AppRoutes.profileScreen}/${encodeBookingId("1")}");
+                              },
+                              child: Container(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 10, vertical: 5),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(7),
+                                  border: Border.all(
+                                      color: ColorConsts.kBodyTextColor
+                                          .withOpacity(0.6),
+                                      width: 1),
+                                ),
+                                child: const Text(
+                                  "Edit Profile",
+                                ),
+                              ),
+                            )
+                          ])
                     : SizedBox()),
                 const SizedBox(height: 15),
                 Container(
