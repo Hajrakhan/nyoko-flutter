@@ -570,44 +570,49 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
 
   Widget _buildHeader() {
     // keep your same code here...
-    return Row(
-      children: [
-        if (widget.item.user != null) ...[
-          CircleAvatar(
-            radius: 12,
-            backgroundColor: ColorConsts.kCardsColor,
-            backgroundImage: widget.item.user!.profilePhoto.isNotEmpty
-                ? CachedNetworkImageProvider(widget.item.user!.profilePhoto)
-                : null,
-            child: widget.item.user!.profilePhoto.isEmpty
-                ? Icon(Icons.person,
-                    size: 16, color: ColorConsts.kBodyTextColor)
-                : null,
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              "${widget.item.user!.firstName} ${widget.item.user!.lastName}",
-              style:
-                  AppStyles.h10Bold(color: ColorConsts.kHeadingsAndLogosColor),
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-        ] else if (widget.item.title.isNotEmpty) ...[
-          const Icon(Icons.location_on,
-              size: 16, color: ColorConsts.kBodyTextColor),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              widget.item.title,
-              style:
-                  AppStyles.h10Bold(color: ColorConsts.kHeadingsAndLogosColor),
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-        ],
-      ],
-    );
+    return InkWell(
+        onTap: () {
+          GoRouter.of(context)
+              .push("/feed/users-profile/${widget.item.user!.id}");
+        },
+        child: Row(
+          children: [
+            if (widget.item.user != null) ...[
+              CircleAvatar(
+                radius: 12,
+                backgroundColor: ColorConsts.kCardsColor,
+                backgroundImage: widget.item.user!.profilePhoto.isNotEmpty
+                    ? CachedNetworkImageProvider(widget.item.user!.profilePhoto)
+                    : null,
+                child: widget.item.user!.profilePhoto.isEmpty
+                    ? Icon(Icons.person,
+                        size: 16, color: ColorConsts.kBodyTextColor)
+                    : null,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  "${widget.item.user!.firstName} ${widget.item.user!.lastName}",
+                  style: AppStyles.h10Bold(
+                      color: ColorConsts.kHeadingsAndLogosColor),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ] else if (widget.item.title.isNotEmpty) ...[
+              const Icon(Icons.location_on,
+                  size: 16, color: ColorConsts.kBodyTextColor),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  widget.item.title,
+                  style: AppStyles.h10Bold(
+                      color: ColorConsts.kHeadingsAndLogosColor),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ],
+        ));
   }
 
   Widget _buildFooter() {
