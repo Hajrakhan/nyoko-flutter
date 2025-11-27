@@ -1,24 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:get/get.dart';
 import 'package:qpc/Utils/consts/app_styles.dart';
 import 'package:qpc/Utils/consts/color_consts.dart';
 import 'package:qpc/Utils/reused-widgets/default_user_icon.dart';
 import 'package:qpc/Utils/reused-widgets/infowidget.dart';
 import 'package:qpc/Utils/text_consts/app_strings.dart';
-import 'package:qpc/models/portfolio-images.dart';
 import 'package:qpc/screens/settings/profile/controller/profile-controller.dart';
-import 'package:qpc/screens/settings/profile/screens/visited_locations_screen.dart';
 import 'package:qpc/screens/settings/profile/widgets/about-section.dart';
-import 'package:qpc/splash/auth_controller.dart';
 import 'package:transparent_image/transparent_image.dart';
 
 class ProfileShow extends StatelessWidget {
-  ProfileShow({
+  const ProfileShow({
     super.key,
   });
-  ProfileController profileController = Get.find();
 
   @override
   Widget build(BuildContext context) {
@@ -31,12 +26,11 @@ class ProfileShow extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(
-              height: 10,
-            ),
+            SizedBox(height: 16.h),
             profileController.error.value != ""
                 ? Container(
-                    padding: const EdgeInsets.only(bottom: 10),
+                    margin: EdgeInsets.only(bottom: 16.h),
+                    padding: EdgeInsets.symmetric(horizontal: 20.w),
                     child: InfoWidget(
                       content: profileController.error.value,
                       type: profileController.isError.value == true
@@ -45,50 +39,80 @@ class ProfileShow extends StatelessWidget {
                     ),
                   )
                 : const SizedBox.shrink(),
-            Center(
-              child: Container(
-                height: 230,
-                padding: const EdgeInsets.only(top: 10, bottom: 20),
-                decoration: BoxDecoration(
-                  borderRadius:
-                      BorderRadius.circular(AlignmentConstants.borderRadius),
-                ),
-                child: profileController.profile.value.coverImage == "" ||
-                        profileController.profile.value.coverImage == null
-                    ? defaultCoverImage(height: 200)
-                    : ClipRRect(
-                        borderRadius: BorderRadius.circular(
-                            AlignmentConstants.borderRadius),
-                        child: FadeInImage.memoryNetwork(
-                          placeholder: kTransparentImage,
-                          image:
-                              profileController.profile.value.coverImage == ""
+            // Cover Image Section
+            Container(
+              child: Stack(
+                children: [
+                  Container(
+                    height: 250.h,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(16.r),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.3),
+                          blurRadius: 8,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: profileController.profile.value.coverImage == "" ||
+                            profileController.profile.value.coverImage == null
+                        ? defaultCoverImage(height: 200.h)
+                        : ClipRRect(
+                            borderRadius: BorderRadius.circular(16.r),
+                            child: FadeInImage.memoryNetwork(
+                              placeholder: kTransparentImage,
+                              image: profileController
+                                          .profile.value.coverImage ==
+                                      ""
                                   ? 'https://via.placeholder.com/150'
                                   : profileController.profile.value.coverImage!,
-                          width: double.infinity,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
+                              width: double.infinity,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                  ),
+                ],
               ),
             ),
-            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              profileWidget(
-                context: context,
-                rating: profileController
-                    .photographerProfile.value.totalRatingAsUser!
-                    .toStringAsFixed(1),
-                totalReviews: profileController
-                    .photographerProfile.value.totalReviewsAsUser,
-                location: profileController.profile.value.homeLocation,
-                imageUrl: profileController.profile.value.profileImage,
-                name:
-                    '${profileController.profile.value.firstName} ${profileController.profile.value.lastName}',
+            // Profile Info Card
+            Container(
+              margin: EdgeInsets.only(
+                top: 20.h,
               ),
-              ProfileWidgets.about(profileController.profile.value.about),
-              const SizedBox(
-                height: 20,
+              padding: EdgeInsets.only(
+                top: 20.h,
+                left: 20.w,
+                right: 20.w,
+                bottom: 20.h,
               ),
-            ]),
+              decoration: BoxDecoration(
+                color: ColorConsts.kCardsColor,
+                borderRadius: BorderRadius.circular(16.r),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.2),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  profileWidget(
+                    phone: profileController.profile.value.phone!,
+                    context: context,
+                    location: profileController.profile.value.homeLocation,
+                    imageUrl: profileController.profile.value.profileImage,
+                    name:
+                        '${profileController.profile.value.firstName} ${profileController.profile.value.lastName}',
+                  ),
+                  ProfileWidgets.about(profileController.profile.value.about),
+                ],
+              ),
+            ),
+            SizedBox(height: 24.h),
           ],
         ));
   }
@@ -97,176 +121,117 @@ class ProfileShow extends StatelessWidget {
       {String? imageUrl,
       String? name,
       String? location,
-      int? totalReviews,
-      String? rating,
-      context}) {
+      context,
+      String? phone}) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // Profile Image with border
         Container(
-          height: 100,
-          width: 100,
+          height: 100.w,
+          width: 100.w,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(50),
+            shape: BoxShape.circle,
+            border: Border.all(
+              color: ColorConsts.kHeadingsAndLogosColor.withOpacity(0.2),
+              width: 3.w,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.3),
+                blurRadius: 8,
+                offset: const Offset(0, 2),
+              ),
+            ],
           ),
-          child: imageUrl == null || imageUrl == ''
-              ? defaultUserIcon(size: 50)
-              : ClipRRect(
-                  borderRadius: BorderRadius.circular(50),
-                  child: FadeInImage.memoryNetwork(
+          child: ClipOval(
+            child: imageUrl == null || imageUrl == ''
+                ? defaultUserIcon(size: 50.w)
+                : FadeInImage.memoryNetwork(
                     placeholder: kTransparentImage,
                     image: imageUrl == ''
                         ? 'https://via.placeholder.com/150'
                         : imageUrl,
                     fit: BoxFit.cover,
-                  )),
+                  ),
+          ),
         ),
-        const SizedBox(width: 20),
-        Flexible(
+        SizedBox(width: 16.w),
+        Expanded(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // Name
               Text(
                 name!.capitalize!,
                 maxLines: 2,
-                style: const TextStyle(
-                  fontSize: 22,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 24.sp,
                   fontFamily: kFontFamily,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 1.2,
+                  fontWeight: FontWeight.w700,
+                  color: ColorConsts.kHeadingsAndLogosColor,
+                  letterSpacing: -0.5,
                 ),
               ),
-              location == ""
-                  ? const SizedBox()
-                  : Padding(
-                      padding: const EdgeInsets.only(top: 10.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          const Icon(
-                            Icons.location_on_outlined,
-                            size: 16,
-                            color: ColorConsts.kHeadingsAndLogosColor,
-                          ),
-                          const SizedBox(width: 5),
-                          SizedBox(
-                            width: 180,
-                            child: Text(
-                              location!,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontFamily: kFontFamily,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                        ],
+              SizedBox(height: 8.h),
+              // Phone
+              if (phone != null && phone.isNotEmpty)
+                Row(
+                  children: [
+                    Icon(
+                      Icons.phone_outlined,
+                      size: 16.w,
+                      color: ColorConsts.kBodyTextColor,
+                    ),
+                    SizedBox(width: 6.w),
+                    Flexible(
+                      child: Text(
+                        phone,
+                        style: TextStyle(
+                          fontSize: 14.sp,
+                          fontFamily: kFontFamily,
+                          color: ColorConsts.kBodyTextColor,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
-              const SizedBox(
-                height: 10,
-              ),
+                  ],
+                ),
+              // Location
+              if (location != null && location.isNotEmpty && location != "")
+                Padding(
+                  padding: EdgeInsets.only(top: 8.h),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.location_on_outlined,
+                        size: 16.w,
+                        color: ColorConsts.kBodyTextColor,
+                      ),
+                      SizedBox(width: 6.w),
+                      Expanded(
+                        child: Text(
+                          location,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 14.sp,
+                            fontFamily: kFontFamily,
+                            color: ColorConsts.kBodyTextColor,
+                            fontWeight: FontWeight.w400,
+                            height: 1.4,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
             ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-Widget ratingWidget({int? totalReviews, String? rating}) {
-  return Row(
-    children: [
-      const Icon(
-        Icons.star_rounded,
-        size: 16,
-        color: ColorConsts.kPendingButtonColor,
-      ),
-      const SizedBox(width: 5),
-      Text(
-        '${double.parse(rating != 'null' ? rating! : '0').toStringAsFixed(1)} (${totalReviews.toString()})',
-        style: const TextStyle(
-          fontSize: 12,
-          fontFamily: kFontFamily,
-          color: ColorConsts.kHeadingsAndLogosColor,
-          fontWeight: FontWeight.w400,
-        ),
-      ),
-    ],
-  );
-}
-
-class PortfolioScroll extends StatefulWidget {
-  PortfolioScroll({super.key, this.portflio});
-  List<PortfolioImage>? portflio;
-
-  @override
-  State<PortfolioScroll> createState() => _PortfolioScrollState();
-}
-
-class _PortfolioScrollState extends State<PortfolioScroll> {
-  int _currentPage = 0;
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        SizedBox(
-          height: 310,
-          child: PageView.builder(
-            itemCount: widget.portflio!.length,
-            onPageChanged: (index) {
-              setState(() {
-                _currentPage = index - 1;
-              });
-            },
-            itemBuilder: (context, index) {
-              return Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(7.0),
-                ),
-                child: FadeInImage.memoryNetwork(
-                  placeholder: kTransparentImage,
-                  image: widget.portflio![_currentPage].file!,
-                ),
-              );
-            },
-          ),
-        ),
-        Positioned(
-          left: 0,
-          child: IconButton(
-            icon: const Icon(
-              Icons.arrow_back_ios,
-              size: 18,
-              color: ColorConsts.kHeadingsAndLogosColor,
-            ),
-            onPressed: () {
-              if (_currentPage > 0) {
-                setState(() {
-                  _currentPage--;
-                });
-              }
-            },
-          ),
-        ),
-        Positioned(
-          right: 0,
-          child: IconButton(
-            icon: const Icon(
-              Icons.arrow_forward_ios,
-              size: 18,
-              color: ColorConsts.kHeadingsAndLogosColor,
-            ),
-            onPressed: () {
-              if (_currentPage < widget.portflio!.length - 1) {
-                setState(() {
-                  _currentPage++;
-                });
-              }
-            },
           ),
         ),
       ],
