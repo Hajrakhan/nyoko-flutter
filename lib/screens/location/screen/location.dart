@@ -13,6 +13,7 @@ import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
 import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
 import 'package:qpc/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
 import 'package:qpc/screens/location/widgets/rating.dart';
+import 'package:qpc/screens/saved-locations/widgets/save_to_collection_sheet.dart';
 import 'package:qpc/splash/auth_controller.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../controller/location_controller.dart';
@@ -43,7 +44,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
   Completer<GoogleMapController> _controller = Completer<GoogleMapController>();
 
   final PageController _pageController = PageController();
-  RxBool isLiked = false.obs;
+  RxBool isSaved = false.obs;
   RxBool isVisited = false.obs;
   RxBool isMarkingVisited = false.obs;
   CameraPosition _initialCameraPosition = const CameraPosition(
@@ -97,7 +98,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
           target: LatLng(controller.location.value!.latitude,
               controller.location.value!.longitude),
           zoom: 16);
-      isLiked.value = controller.location.value!.saved;
+      isSaved.value = controller.location.value!.saved;
       isVisited.value = controller.location.value?.visited ?? false;
       if (controller.location.value != null && mounted) {
         await _calculateDistance();
@@ -870,45 +871,9 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                     children: [
                       GestureDetector(
                         onTap: () async {
-                          final backendResult = await _likeOrUnlikeLocation(
-                              location.saved, location.id);
-                          if (backendResult) {
-                            isLiked.value = !isLiked.value;
-                            if (isLiked.value == true) {
-                              showSnackBar('Location Saved', true, context);
-                              // Track location like
-                              try {
-                                Analytics.trackCustomEvent(
-                                    'location_like', 'other',
-                                    metadata: {
-                                      'location_id': location.id,
-                                      'location_name': location.name,
-                                      'location_slug': widget.slug,
-                                      'action': 'like',
-                                    });
-                              } catch (e) {
-                                print('Error tracking location like: $e');
-                              }
-                            } else {
-                              showSnackBar('Location un saved', true, context);
-                              // Track location unlike
-                              try {
-                                Analytics.trackCustomEvent(
-                                    'location_unlike', 'other',
-                                    metadata: {
-                                      'location_id': location.id,
-                                      'location_name': location.name,
-                                      'location_slug': widget.slug,
-                                      'action': 'unlike',
-                                    });
-                              } catch (e) {
-                                print('Error tracking location unlike: $e');
-                              }
-                            }
-                          } else {
-                            showSnackBar('Failed to save location, Try again',
-                                false, context);
-                          }
+                          isSaved.value = !isSaved.value;
+                          location.saved = !location.saved;
+                          _openSaveSheet(location);
                         },
                         child: Container(
                           padding: const EdgeInsets.all(8),
@@ -917,12 +882,10 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                             shape: BoxShape.circle,
                           ),
                           child: Icon(
-                            isLiked.value == false
-                                ? Icons.favorite_border
-                                : Icons.favorite,
-                            color: isLiked.value == false
-                                ? Colors.white
-                                : Colors.red,
+                            isSaved.value
+                                ? Icons.bookmark
+                                : Icons.bookmark_border,
+                            color: Colors.white,
                             size: 20,
                           ),
                         ),
@@ -1006,12 +969,13 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
     );
   }
 
-  Future<bool> _likeOrUnlikeLocation(bool like, String id) async {
-    try {
-      return await SearchData().likeLocation(id);
-    } catch (_) {
-      return false;
-    }
+  void _openSaveSheet(ExploreLocation location) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.black,
+      builder: (context) => SaveToCollectionSheet(location: location),
+    );
   }
 }
 

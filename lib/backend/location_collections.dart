@@ -88,7 +88,8 @@ class LocationCollectionsApi {
     final payload = {
       'location_id': locationId,
       'action': save ? 'save' : 'unsave',
-      if (collectionId != null) 'collection_id': collectionId,
+      if (collectionId != null && collectionId != 0)
+        'collection_id': collectionId,
     };
 
     final response = await ApiWrapper.post(

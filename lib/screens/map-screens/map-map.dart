@@ -57,6 +57,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
   LatLngBounds? _visibleBounds;
   DateTime? _lastBoundsUpdate;
   static const Duration _boundsUpdateInterval = Duration(milliseconds: 500);
+  bool _shouldAutoCenterCarousel = false;
 
   void _safeSetState(VoidCallback fn) {
     if (!mounted) return;

@@ -7,6 +7,13 @@ import 'package:qpc/models/location_collection.dart';
 import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
 import 'package:qpc/screens/saved-locations/controller/saved_locations_controller.dart';
 
+const LocationCollection _fallbackSavedCollection = LocationCollection(
+  id: SavedLocationsController.fallbackDefaultCollectionId,
+  name: 'Saved',
+  isDefault: true,
+  savedLocationsCount: 0,
+);
+
 class SaveToCollectionSheet extends StatefulWidget {
   final ExploreLocation location;
 
@@ -62,21 +69,34 @@ class _SaveToCollectionSheetState extends State<SaveToCollectionSheet> {
               child: Obx(() {
                 final collections = controller.collections;
                 if (collections.isEmpty) {
-                  return Padding(
-                    padding: EdgeInsets.symmetric(vertical: 24.h),
-                    child: Text(
-                      'Create your first collection to start saving locations.',
-                      style: AppStyles.body(color: Colors.white70),
-                    ),
+                  return Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _CollectionRow(
+                        collection: _fallbackSavedCollection,
+                        location: widget.location,
+                      ),
+                      SizedBox(height: 20.h),
+                      Text(
+                        'Create your first collection to start saving locations.',
+                        style: AppStyles.body(color: Colors.white70),
+                      ),
+                    ],
                   );
                 }
+                final hasDefault = collections.any((c) => c.isDefault);
+                final totalItems = collections.length + (hasDefault ? 0 : 1);
                 return ListView.separated(
                   shrinkWrap: true,
-                  itemCount: collections.length,
+                  itemCount: totalItems,
                   physics: const NeverScrollableScrollPhysics(),
                   separatorBuilder: (_, __) => SizedBox(height: 8.h),
                   itemBuilder: (context, index) {
-                    final collection = collections[index];
+                    final bool isFallbackRow = !hasDefault && index == 0;
+                    final collection = isFallbackRow
+                        ? _fallbackSavedCollection
+                        : collections[index - (!hasDefault ? 1 : 0)];
                     return _CollectionRow(
                       collection: collection,
                       location: widget.location,
@@ -186,8 +206,15 @@ class _CollectionRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.find<SavedLocationsController>();
     return Obx(() {
-      final isSaved =
-          controller.isLocationSaved(location.id, collectionId: collection.id);
+      final bool isFallbackDefault =
+          collection.id == SavedLocationsController.fallbackDefaultCollectionId;
+      final targetCollectionId = isFallbackDefault
+          ? SavedLocationsController.fallbackDefaultCollectionId
+          : collection.id;
+      final isSaved = controller.isLocationSaved(
+        location.id,
+        collectionId: targetCollectionId,
+      );
       final isSaving = controller.isSavingLocation(location.id);
       return InkWell(
         onTap: isSaving

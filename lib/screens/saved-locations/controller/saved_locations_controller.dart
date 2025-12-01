@@ -6,6 +6,7 @@ import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
 import 'package:qpc/splash/auth_controller.dart';
 
 class SavedLocationsController extends GetxController {
+  static const int fallbackDefaultCollectionId = -1;
   final LocationCollectionsApi _api = LocationCollectionsApi();
   final AuthController _authController = Get.find<AuthController>();
 
@@ -188,11 +189,19 @@ class SavedLocationsController extends GetxController {
       Get.snackbar('Login required', 'Please login to manage collections.');
       return false;
     }
-    final alreadySaved =
-        isLocationSaved(location.id, collectionId: collection.id);
+    final bool isFallbackDefault =
+        collection.id == SavedLocationsController.fallbackDefaultCollectionId;
+    final int membershipCollectionId = isFallbackDefault
+        ? SavedLocationsController.fallbackDefaultCollectionId
+        : collection.id;
+    final alreadySaved = isLocationSaved(
+      location.id,
+      collectionId: membershipCollectionId,
+    );
     return _mutateSaveState(
       locationId: location.id,
-      collectionId: collection.id,
+      collectionId: isFallbackDefault ? null : collection.id,
+      membershipCollectionId: membershipCollectionId,
       save: !alreadySaved,
       context: context,
     );
@@ -201,6 +210,7 @@ class SavedLocationsController extends GetxController {
   Future<bool> _mutateSaveState(
       {required String locationId,
       int? collectionId,
+      int? membershipCollectionId,
       required bool save,
       context}) async {
     if (isSavingLocation(locationId)) return false;
@@ -219,20 +229,24 @@ class SavedLocationsController extends GetxController {
         } else {
           showSnackBar("Location removed from collection", true, context);
         }
-        _updateMembership(locationId, collectionId!, save);
-        _updateCollectionCount(collectionId, increment: save);
-        if (!save) {
-          final existing = collectionItems[collectionId];
-          if (existing != null) {
-            final updated = existing
-                .where((item) => item.location.id != locationId)
-                .toList();
-            collectionItems[collectionId] = updated;
-            collectionItems.refresh();
+        if (membershipCollectionId != null) {
+          _updateMembership(locationId, membershipCollectionId, save);
+        }
+        if (collectionId != null) {
+          _updateCollectionCount(collectionId, increment: save);
+          if (!save) {
+            final existing = collectionItems[collectionId];
+            if (existing != null) {
+              final updated = existing
+                  .where((item) => item.location.id != locationId)
+                  .toList();
+              collectionItems[collectionId] = updated;
+              collectionItems.refresh();
+            }
+          } else {
+            // refresh preview for newly saved items
+            _prefetchPreview(collectionId);
           }
-        } else {
-          // refresh preview for newly saved items
-          _prefetchPreview(collectionId);
         }
       }
       return success;
@@ -243,12 +257,6 @@ class SavedLocationsController extends GetxController {
       inFlightSaves.remove(locationId);
       inFlightSaves.refresh();
     }
-  }
-
-  Future<LocationCollection?> _ensureDefaultCollection() async {
-    if (defaultCollection != null) return defaultCollection;
-    await loadCollections(force: true);
-    return defaultCollection;
   }
 
   Future<LocationCollection?> createCollection(String name) async {

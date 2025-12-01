@@ -56,39 +56,38 @@ extension _HomeScreenMapCarousel on _HomeScreenMapState {
     }
 
     final double maxCardWidth =
-        min(420.w, MediaQuery.of(context).size.width - 48.w);
+        min(420.w, MediaQuery.of(context).size.width - 24.w);
 
     return Positioned(
-      left: 0,
-      right: 0,
-      bottom: 1.h,
-      child: Dismissible(
-        key: ValueKey(selectedLocation.id),
-        direction: DismissDirection.down,
-        onDismissed: (_) => _dismissLocationCard(),
-        child: SizedBox(
-          height: 230,
-          child: PageView.builder(
-            controller: _locationCardController,
-            itemCount: locations.length,
-            physics: const BouncingScrollPhysics(),
-            onPageChanged: (index) {
-              final location = locations[index];
-              if (controller.selectedLocation?.id == location.id) return;
-              if (!mounted) return;
-              _safeSetState(() {
-                controller.selectedLocation = location;
-              });
-            },
-            itemBuilder: (context, index) {
-              final location = locations[index];
-              final isSelected = location.id == selectedLocation.id;
+        left: 0,
+        right: 0,
+        bottom: 1.h,
+        child: Dismissible(
+          key: const ValueKey('visited_locations_carousel'),
+          direction: DismissDirection.down,
+          onDismissed: (_) => _dismissLocationCard(),
+          child: SizedBox(
+            height: 230,
+            child: PageView.builder(
+              controller: _locationCardController,
+              itemCount: locations.length,
+              physics: const BouncingScrollPhysics(),
+              onPageChanged: (index) {
+                final location = locations[index];
+                if (controller.selectedLocation?.id == location.id) return;
+                if (!mounted) return;
+                _safeSetState(() {
+                  controller.selectedLocation = location;
+                });
+              },
+              itemBuilder: (context, index) {
+                final location = locations[index];
+                final isSelected = location.id == selectedLocation.id;
 
-              return Padding(
-                padding: EdgeInsets.symmetric(horizontal: 12.w),
-                child: AnimatedContainer(
+                return AnimatedContainer(
                   duration: const Duration(milliseconds: 250),
                   curve: Curves.easeOut,
+                  padding: EdgeInsets.symmetric(horizontal: 0.w),
                   margin: EdgeInsets.only(
                     top: isSelected ? 0 : 10.h,
                     bottom: isSelected ? 0 : 10.h,
@@ -98,7 +97,7 @@ extension _HomeScreenMapCarousel on _HomeScreenMapState {
                       Container(
                         constraints: BoxConstraints(
                           maxWidth: maxCardWidth,
-                          minWidth: 260.w,
+                          minWidth: 240.w,
                         ),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(16.r),
@@ -141,13 +140,11 @@ extension _HomeScreenMapCarousel on _HomeScreenMapState {
                       ),
                     ],
                   ),
-                ),
-              );
-            },
+                );
+              },
+            ),
           ),
-        ),
-      ),
-    );
+        ));
   }
 
   void _dismissLocationCard() {
