@@ -25,10 +25,11 @@ class LocationData {
       {bool isauthenticated = false}) async {
     try {
       final response = await ApiWrapper.post(
-        '/locations/$locationId/views/',
+        '/files/locations/$locationId/views/',
         isauthenticated: isauthenticated,
         body: {},
       );
+      print('files/locations/$locationId/views/');
       if (response.statusCode == 200 || response.statusCode == 201) {
         return json.decode(utf8.decode(response.bodyBytes));
       } else {
