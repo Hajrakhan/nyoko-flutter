@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 import 'package:localstorage/localstorage.dart';
+import 'package:path/path.dart' as p;
 import 'package:qpc/Utils/consts/env_file.dart';
 import 'package:web_socket_channel/status.dart' as status;
 import 'package:web_socket_channel/web_socket_channel.dart';
@@ -433,6 +434,7 @@ class ApiWrapper {
   static Future<http.StreamedResponse> uploadMapLocationImages(
     String path, {
     required List<XFile> imageFiles,
+    XFile? videoFile,
     Map<String, String>? headers,
     Map<String, dynamic>? body,
     bool isauthenticated = false,
@@ -462,6 +464,16 @@ class ApiWrapper {
         'files', // Field name as expected by the API
         imageFile.path,
         contentType: MediaType('image', 'jpeg'),
+      ));
+    }
+    if (videoFile != null) {
+      final extension = p.extension(videoFile.path).replaceFirst('.', '');
+      final videoSubtype =
+          extension.isNotEmpty ? extension.toLowerCase() : 'mp4';
+      request.files.add(await http.MultipartFile.fromPath(
+        'video',
+        videoFile.path,
+        contentType: MediaType('video', videoSubtype),
       ));
     }
 

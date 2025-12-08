@@ -8,11 +8,12 @@ import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qpc/Utils/consts/routes.dart';
 import 'package:qpc/Utils/widgets/map-theme.dart';
 import 'package:qpc/models/visited_location.dart';
+import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
 import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
 import 'package:qpc/screens/itinaries/screens/location-picker-modal.dart';
-import 'package:qpc/screens/location/screen/location.dart';
 import 'package:qpc/screens/map-screens/controller/map_controller.dart';
 import 'package:qpc/screens/map-screens/utils/map_marker_icon_factory.dart';
 import 'package:qpc/screens/map-screens/widgets/location_card.dart';
@@ -26,13 +27,9 @@ class VisitedLocationsScreen extends StatefulWidget {
 }
 
 class _VisitedLocationsScreenState extends State<VisitedLocationsScreen> {
-  static const CameraPosition _defaultCamera = CameraPosition(
-    target: LatLng(25.285447, 51.531040), // Doha fallback
-    zoom: 10,
-  );
   final MapController controller = Get.put(MapController());
   final MapMarkerIconFactory _markerIcons = MapMarkerIconFactory();
-
+  RxBool showMap = true.obs;
   static const CameraPosition _initialCameraPosition = CameraPosition(
     target:
         LatLng(25.281997503328135, 51.5314921608459), // Custom Doha location
@@ -232,7 +229,7 @@ class _VisitedLocationsScreenState extends State<VisitedLocationsScreen> {
                           location: location,
                           onTap: () async {
                             GoRouter.of(context).go(
-                                '/home/location/${location.slug}?place_id=${location.googlePlacesId}');
+                                '/${AppRoutes.userProfileRoute}/location/${location.slug}?place_id=${location.googlePlacesId}');
                           },
                           smallCard: true,
                           animateOnBuild: false,
@@ -381,130 +378,221 @@ class _VisitedLocationsScreenState extends State<VisitedLocationsScreen> {
         );
       }
 
-      return RefreshIndicator(
-        onRefresh: visitedLocationsController.refreshVisitedLocations,
-        child: ListView(
-          padding: EdgeInsets.only(bottom: 18.h),
-          children: [
-            Row(
+      return Obx(() => RefreshIndicator(
+            onRefresh: visitedLocationsController.refreshVisitedLocations,
+            child: Column(
               children: [
-                Expanded(
-                  child: Text(
-                    'Places you have visited',
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: ColorConsts.kTextColor,
-                      fontWeight: FontWeight.w600,
-                    ),
+                Padding(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'Places you have visited',
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: ColorConsts.kTextColor,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      Obx(() => IconButton(
+                            onPressed: () => showMap.value = !showMap.value,
+                            icon: Icon(
+                              showMap.value ? Icons.list : Icons.map,
+                              size: 22.sp,
+                              color: ColorConsts.blueColor,
+                            ),
+                            tooltip: showMap.value ? 'Show list' : 'Show map',
+                            style: IconButton.styleFrom(
+                              padding: EdgeInsets.all(8.w),
+                            ),
+                          )),
+                      SizedBox(width: 8.w),
+                      TextButton.icon(
+                        onPressed: _openAddVisitedLocationModal,
+                        style: TextButton.styleFrom(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 14.w, vertical: 6.h),
+                          foregroundColor: ColorConsts.blueColor,
+                          side: BorderSide(
+                            color: ColorConsts.blueColor.withOpacity(0.4),
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12.r),
+                          ),
+                        ),
+                        icon: Icon(Icons.add, size: 18.sp),
+                        label: Text(
+                          'Add',
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            color: ColorConsts.blueColor,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                TextButton.icon(
-                  onPressed: _openAddVisitedLocationModal,
-                  style: TextButton.styleFrom(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
-                    foregroundColor: ColorConsts.blueColor,
-                    side: BorderSide(
-                      color: ColorConsts.blueColor.withOpacity(0.4),
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12.r),
+                if (showMap.value)
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 24.w),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(24.r),
+                      child: SizedBox(
+                        height: MediaQuery.of(context).size.height * 0.5,
+                        child: Obx(() {
+                          // Access reactive values to ensure Obx rebuilds when they change
+                          final _ = controller.currentZoom.value;
+
+                          return Stack(children: [
+                            GoogleMap(
+                              mapType: MapType.normal,
+                              initialCameraPosition: _initialCameraPosition,
+                              minMaxZoomPreference:
+                                  const MinMaxZoomPreference(7, 20),
+                              markers: _buildMarkers(visitedLocationsController
+                                  .visitedLocationsLocations),
+                              onCameraMove: (CameraPosition position) async {
+                                controller.updateZoomLevel(position.zoom);
+                                controller.updateMapCenter(
+                                    position.target.latitude,
+                                    position.target.longitude);
+
+                                // Pre-generate place name icons for visible locations when zooming to 18+
+                                if (position.zoom >=
+                                    controller.placeNameZoomThreshold) {
+                                  _preGeneratePlaceNameIcons();
+                                } else if (position.zoom >=
+                                    controller.heatmapZoomThreshold) {
+                                  // Pre-generate category icons when showing individual markers
+                                  _preGenerateCategoryIcons();
+                                }
+                              },
+                              onMapCreated: (controllerMap) async {
+                                await controllerMap.setMapStyle(darkMapStyle);
+
+                                if (!_isMapCreated &&
+                                    !_controller.isCompleted) {
+                                  _isMapCreated = true;
+                                  _mapController = controllerMap;
+                                  _controller.complete(controllerMap);
+                                }
+                              },
+                              myLocationEnabled: true,
+                              myLocationButtonEnabled: false,
+                              zoomControlsEnabled: false,
+                              buildingsEnabled: false,
+                              mapToolbarEnabled: false,
+                              scrollGesturesEnabled: true,
+                              zoomGesturesEnabled: true,
+                              tiltGesturesEnabled: true,
+                              rotateGesturesEnabled: true,
+                            ),
+                            if (visitedLocationsController
+                                .visitedLocationsLocations.isNotEmpty)
+                              _buildLocationCarouselOverlay(
+                                  context,
+                                  visitedLocationsController
+                                      .visitedLocationsLocations),
+                          ]);
+                        }),
+                      ),
                     ),
                   ),
-                  icon: Icon(Icons.add, size: 18.sp),
-                  label: Text(
-                    'Add',
-                    style: theme.textTheme.labelLarge?.copyWith(
-                      color: ColorConsts.blueColor,
-                      fontWeight: FontWeight.w600,
-                    ),
+                if (!showMap.value)
+                  Expanded(
+                    child: Obx(() => ListView.builder(
+                          padding: EdgeInsets.symmetric(horizontal: 24.w),
+                          itemCount: visitedLocationsController
+                              .visitedLocations.length,
+                          itemBuilder: (context, index) {
+                            final visited = visitedLocationsController
+                                .visitedLocations[index];
+                            return _VisitedLocationTile(
+                              visitedLocation: visited,
+                              isDeleting: visitedLocationsController.deletingIds
+                                  .contains(visited.id),
+                              onView: () {
+                                GoRouter.of(context).go(
+                                  '/${AppRoutes.userProfileRoute}/location/${visited.location.slug}?place_id=${visited.location.googlePlacesId}',
+                                );
+                              },
+                              onDelete: () async {
+                                // Show confirmation dialog
+                                final confirmed = await showDialog<bool>(
+                                  context: context,
+                                  builder: (context) => AlertDialog(
+                                    title: Text(
+                                      'Remove visited location?',
+                                      style: TextStyle(
+                                        fontSize: 18.sp,
+                                        fontWeight: FontWeight.w600,
+                                        color: ColorConsts.kTextColor,
+                                      ),
+                                    ),
+                                    content: Text(
+                                      'Are you sure you want to remove "${visited.location.name}" from your visited locations?',
+                                      style: TextStyle(
+                                        fontSize: 14.sp,
+                                        color: ColorConsts.kBodyTextColor,
+                                      ),
+                                    ),
+                                    backgroundColor: ColorConsts.kCardsColor,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(16.r),
+                                    ),
+                                    actions: [
+                                      TextButton(
+                                        onPressed: () =>
+                                            Navigator.of(context).pop(false),
+                                        child: Text(
+                                          'Cancel',
+                                          style: TextStyle(
+                                            fontSize: 14.sp,
+                                            color: ColorConsts.kBodyTextColor,
+                                          ),
+                                        ),
+                                      ),
+                                      TextButton(
+                                        onPressed: () =>
+                                            Navigator.of(context).pop(true),
+                                        style: TextButton.styleFrom(
+                                          foregroundColor: Colors.red,
+                                        ),
+                                        child: Text(
+                                          'Remove',
+                                          style: TextStyle(
+                                            fontSize: 14.sp,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                );
+
+                                if (confirmed != true || !mounted) return;
+
+                                final success = await visitedLocationsController
+                                    .removeVisitedLocation(
+                                        int.parse(visited.location.id!));
+                                if (mounted) {
+                                  showSnackBar(
+                                      success
+                                          ? 'Location removed from visited list'
+                                          : 'Failed to remove location. Please try again.',
+                                      success,
+                                      context);
+                                }
+                              },
+                            );
+                          },
+                        )),
                   ),
-                ),
               ],
             ),
-            SizedBox(height: 12.h),
-
-            Padding(
-              padding: EdgeInsets.all(0.w),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(24.r),
-                child: SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.5,
-                  child: Obx(() {
-                    // Access reactive values to ensure Obx rebuilds when they change
-                    final _ = controller.currentZoom.value;
-
-                    return Stack(children: [
-                      GoogleMap(
-                        mapType: MapType.normal,
-                        initialCameraPosition: _initialCameraPosition,
-                        // Qatar-only bounds
-
-                        minMaxZoomPreference: const MinMaxZoomPreference(7, 20),
-                        markers: _buildMarkers(visitedLocationsController
-                            .visitedLocationsLocations),
-                        onCameraMove: (CameraPosition position) async {
-                          controller.updateZoomLevel(position.zoom);
-                          controller.updateMapCenter(position.target.latitude,
-                              position.target.longitude);
-
-                          // Pre-generate place name icons for visible locations when zooming to 18+
-                          if (position.zoom >=
-                              controller.placeNameZoomThreshold) {
-                            _preGeneratePlaceNameIcons();
-                          } else if (position.zoom >=
-                              controller.heatmapZoomThreshold) {
-                            // Pre-generate category icons when showing individual markers
-                            _preGenerateCategoryIcons();
-                          }
-                        },
-                        onMapCreated: (controllerMap) async {
-                          await controllerMap.setMapStyle(darkMapStyle);
-
-                          if (!_isMapCreated && !_controller.isCompleted) {
-                            _isMapCreated = true;
-                            _mapController = controllerMap;
-                            _controller.complete(controllerMap);
-                          }
-                        },
-                        myLocationEnabled: true,
-                        myLocationButtonEnabled: false,
-                        zoomControlsEnabled: false,
-                        buildingsEnabled: false,
-                        mapToolbarEnabled: false,
-                        scrollGesturesEnabled: true,
-                        zoomGesturesEnabled: true,
-                      ),
-                      if (visitedLocationsController
-                          .visitedLocationsLocations.isNotEmpty)
-                        _buildLocationCarouselOverlay(
-                            context,
-                            visitedLocationsController
-                                .visitedLocationsLocations),
-                    ]);
-                  }),
-                ),
-              ),
-            ),
-
-            // ...visitedLocationsController.visitedLocations
-            //     .map((visited) => _VisitedLocationTile(
-            //           visitedLocation: visited,
-            //           onView: () {
-            //             Navigator.of(context).push(
-            //               MaterialPageRoute(
-            //                 builder: (_) => LocationDetailScreen(
-            //                   slug: visited.location.slug,
-            //                   google_places_id:
-            //                       visited.location.googlePlacesId ?? '',
-            //                 ),
-            //               ),
-            //             );
-            //           },
-            //         ))
-            //     .toList(),
-          ],
-        ),
-      );
+          ));
     });
   }
 }
@@ -513,10 +601,14 @@ class _VisitedLocationTile extends StatelessWidget {
   const _VisitedLocationTile({
     required this.visitedLocation,
     required this.onView,
+    required this.onDelete,
+    required this.isDeleting,
   });
 
   final VisitedLocation visitedLocation;
   final VoidCallback onView;
+  final VoidCallback onDelete;
+  final bool isDeleting;
 
   String get _visitedLabel {
     if (visitedLocation.visitedAt == null) return 'Visited';
@@ -587,7 +679,31 @@ class _VisitedLocationTile extends StatelessWidget {
               const Spacer(),
               TextButton(
                 onPressed: onView,
-                child: const Text('View location'),
+                child: Text(
+                  'View',
+                  style: TextStyle(fontSize: 13.sp),
+                ),
+              ),
+              SizedBox(width: 8.w),
+              IconButton(
+                onPressed: isDeleting ? null : onDelete,
+                icon: isDeleting
+                    ? SizedBox(
+                        width: 20.w,
+                        height: 20.h,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            Colors.red.withOpacity(0.7),
+                          ),
+                        ),
+                      )
+                    : Icon(
+                        Icons.delete_outline,
+                        size: 20.sp,
+                        color: Colors.red.withOpacity(0.7),
+                      ),
+                tooltip: 'Remove from visited',
               ),
             ],
           ),

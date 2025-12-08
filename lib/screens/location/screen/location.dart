@@ -273,6 +273,71 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
     });
   }
 
+  Widget _buildTakeMeThereButton() {
+    return Material(
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(24),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(24),
+        onTap: () async {
+          String googleUrl =
+              'https://www.google.com/maps/search/?api=1&query=${controller.location.value!.latitude},${controller.location.value!.longitude}';
+          print(googleUrl);
+
+          // Track navigation to location
+          try {
+            Analytics.trackCustomEvent('location_navigation', 'other',
+                metadata: {
+                  'location_id': controller.location.value!.id,
+                  'location_name': controller.location.value!.name,
+                  'location_slug': widget.slug,
+                  'action': 'take_me_there',
+                  'google_maps_url': googleUrl,
+                  'latitude': controller.location.value!.latitude,
+                  'longitude': controller.location.value!.longitude,
+                });
+          } catch (e) {
+            print('Error tracking location navigation: $e');
+          }
+
+          if (await canLaunchUrl(Uri.parse(googleUrl))) {
+            await launchUrl(Uri.parse(googleUrl));
+          } else {
+            throw 'Could not open the map';
+          }
+        },
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
+          decoration: BoxDecoration(
+            color: Colors.black.withOpacity(0.55),
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(
+              color: Colors.white.withOpacity(0.3),
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.navigation,
+                color: Colors.white,
+                size: 18,
+              ),
+              const SizedBox(width: 6),
+              Text(
+                'Take me there',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Future<Position?> _getCurrentPosition() async {
     try {
       bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
@@ -892,77 +957,12 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                       ),
                       SizedBox(height: 12.h),
                       _buildVisitedFlag(),
+                      SizedBox(height: 12.h),
+                      _buildTakeMeThereButton()
                     ],
                   ),
                 ),
               ),
-
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: Container(
-                decoration: BoxDecoration(
-                  // color: ColorConsts.kBackgroundColor.withValues(alpha: 0.98),
-                  boxShadow: [
-                    BoxShadow(
-                      // color: ColorConsts.kBodyTextColor.withValues(alpha: 0.10),
-                      blurRadius: 16,
-                      offset: const Offset(0, -4),
-                    ),
-                  ],
-                ),
-                child: SizedBox(
-                  width: double.infinity,
-                  height: 50,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: ColorConsts.kBodyTextColor,
-                      elevation: 4,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                    ),
-                    onPressed: () async {
-                      String googleUrl =
-                          'https://www.google.com/maps/search/?api=1&query=${location.latitude},${location.longitude}';
-                      print(googleUrl);
-
-                      // Track navigation to location
-                      try {
-                        Analytics.trackCustomEvent(
-                            'location_navigation', 'other',
-                            metadata: {
-                              'location_id': location.id,
-                              'location_name': location.name,
-                              'location_slug': widget.slug,
-                              'action': 'take_me_there',
-                              'google_maps_url': googleUrl,
-                              'latitude': location.latitude,
-                              'longitude': location.longitude,
-                            });
-                      } catch (e) {
-                        print('Error tracking location navigation: $e');
-                      }
-
-                      if (await canLaunchUrl(Uri.parse(googleUrl))) {
-                        await launchUrl(Uri.parse(googleUrl));
-                      } else {
-                        throw 'Could not open the map';
-                      }
-                    },
-                    child: const Text(
-                      'Take me there',
-                      style: TextStyle(
-                        color: ColorConsts.kBackgroundColor,
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
           ],
         );
       }),

@@ -13,6 +13,7 @@ import 'package:qpc/not-used-screen/bookings/create-booking/controller/create-bo
 import 'package:qpc/not-used-screen/bookings/create-booking/widgets/select-location-screen.dart';
 import 'package:qpc/splash/auth_controller.dart';
 import 'package:http/http.dart' as http;
+import 'package:video_player/video_player.dart';
 
 class PostNowScreen extends StatefulWidget {
   const PostNowScreen({super.key});
@@ -33,8 +34,17 @@ class _PostNowScreenState extends State<PostNowScreen> {
       Get.put(CreateBookingController());
   AuthController authController = Get.find<AuthController>();
 
-  // Selected images (max 5)
+  // Selected media (images max 5 + optional video)
   List<XFile> selectedImages = [];
+  XFile? selectedVideo;
+  VideoPlayerController? _videoController;
+  Future<void>? _videoInitFuture;
+  String videoError = "";
+  static const double _maxVideoSizeMB = 150;
+  final Duration _maxVideoDuration = const Duration(minutes: 2);
+
+  bool get _hasSelectedMedia =>
+      selectedImages.isNotEmpty || selectedVideo != null;
   @override
   void initState() {
     // TODO: implement initState
@@ -46,6 +56,12 @@ class _PostNowScreenState extends State<PostNowScreen> {
     isAuthenticated = authController.isUserLoggedIn;
 
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    _videoController?.dispose();
+    super.dispose();
   }
 
   @override
@@ -301,95 +317,249 @@ class _PostNowScreenState extends State<PostNowScreen> {
   }
 
   Widget _buildImageUploadStep() {
-    return Container(
-      child: Column(
-        children: [
-          // Image Grid
-
-          selectedImages.isEmpty
-              ? Container(
+    final bool hasImages = selectedImages.isNotEmpty;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildVideoSection(),
+        const SizedBox(height: 20),
+        hasImages
+            ? Expanded(
+                child: Container(
                   width: double.infinity,
                   constraints: const BoxConstraints(maxWidth: 400),
-                  child: _buildUploadButton())
-              : Expanded(
-                  child: Container(
-                      width: double.infinity,
-                      constraints: const BoxConstraints(maxWidth: 400),
-                      child: _buildImageGrid())),
-
-          SizedBox(
-            height: 30,
+                  child: _buildImageGrid(),
+                ),
+              )
+            : Container(
+                width: double.infinity,
+                constraints: const BoxConstraints(maxWidth: 400),
+                child: _buildUploadButton(),
+              ),
+        const SizedBox(height: 30),
+        Container(
+          width: double.infinity,
+          constraints: const BoxConstraints(maxWidth: 400),
+          child: Row(
+            children: [
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: _handlePrevious,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.transparent,
+                    foregroundColor: ColorConsts.kHeadingsAndLogosColor,
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(15),
+                      side: const BorderSide(color: ColorConsts.kBodyTextColor),
+                    ),
+                  ),
+                  child: Text(
+                    "Previous",
+                    style: AppStyles.bodyBold(),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: (!_hasSelectedMedia || isUploading)
+                      ? null
+                      : (isAuthenticated ? _handleSubmit : _handleNext),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.grey[300],
+                    foregroundColor: Colors.black,
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                  ),
+                  child: isUploading
+                      ? Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                valueColor:
+                                    AlwaysStoppedAnimation<Color>(Colors.black),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              "Uploading...",
+                              style: AppStyles.bodyBold(color: Colors.black),
+                            ),
+                          ],
+                        )
+                      : Text(
+                          isAuthenticated ? "Submit" : "Next",
+                          style: AppStyles.bodyBold(color: Colors.black),
+                        ),
+                ),
+              ),
+            ],
           ),
+        ),
+        const SizedBox(height: 32),
+      ],
+    );
+  }
 
-          // Navigation Buttons
-          Container(
-            width: double.infinity,
-            constraints: const BoxConstraints(maxWidth: 400),
-            child: Row(
-              children: [
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: _handlePrevious,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.transparent,
-                      foregroundColor: ColorConsts.kHeadingsAndLogosColor,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15),
-                        side:
-                            const BorderSide(color: ColorConsts.kBodyTextColor),
-                      ),
-                    ),
-                    child: Text(
-                      "Previous",
-                      style: AppStyles.bodyBold(),
-                    ),
+  Widget _buildVideoSection() {
+    return Container(
+      width: double.infinity,
+      constraints: const BoxConstraints(maxWidth: 400),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.videocam_outlined,
+                  color: ColorConsts.kBodyTextColor),
+              const SizedBox(width: 8),
+              Text(
+                "Add an optional video",
+                style: AppStyles.body(color: ColorConsts.kBodyTextColor),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          selectedVideo == null
+              ? _buildVideoUploadButton()
+              : _buildVideoPreview(),
+          if (videoError.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(
+              videoError,
+              style: AppStyles.h10(color: ColorConsts.kCancelButtonColor),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildVideoUploadButton() {
+    return GestureDetector(
+      onTap: (isUploading) ? null : _pickVideo,
+      child: Container(
+        width: double.infinity,
+        height: 160,
+        decoration: BoxDecoration(
+          color: ColorConsts.kCardsColor,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: Colors.white.withOpacity(0.08)),
+        ),
+        padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 16),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                border: Border.all(color: ColorConsts.kBodyTextColor),
+                borderRadius: BorderRadius.circular(50),
+              ),
+              child: const Icon(
+                Icons.videocam,
+                color: ColorConsts.kBodyTextColor,
+                size: 24,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              "Upload a short video (max 2 min)",
+              style: AppStyles.h10(color: ColorConsts.kBodyTextColor),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              "Supported formats: MP4, MOV",
+              style: AppStyles.h10(color: Colors.white70),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildVideoPreview() {
+    final controller = _videoController;
+    if (controller == null) return _buildVideoUploadButton();
+    final aspectRatio =
+        controller.value.isInitialized ? controller.value.aspectRatio : 16 / 9;
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.black,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.white.withOpacity(0.1)),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          AspectRatio(
+            aspectRatio: aspectRatio,
+            child: FutureBuilder(
+              future: _videoInitFuture,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.done &&
+                    controller.value.isInitialized) {
+                  return GestureDetector(
+                    onTap: _toggleVideoPlayback,
+                    child: VideoPlayer(controller),
+                  );
+                }
+                return const Center(
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: Colors.white,
                   ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: (selectedImages.isEmpty || isUploading)
-                        ? null
-                        : (isAuthenticated ? _handleSubmit : _handleNext),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.grey[300],
-                      foregroundColor: Colors.black,
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15),
-                      ),
-                    ),
-                    child: isUploading
-                        ? Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              const SizedBox(
-                                width: 20,
-                                height: 20,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  valueColor: AlwaysStoppedAnimation<Color>(
-                                      Colors.black),
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              Text(
-                                "Uploading...",
-                                style: AppStyles.bodyBold(color: Colors.black),
-                              ),
-                            ],
-                          )
-                        : Text(
-                            isAuthenticated ? "Submit" : "Next",
-                            style: AppStyles.bodyBold(color: Colors.black),
-                          ),
-                  ),
-                ),
-              ],
+                );
+              },
             ),
           ),
-          const SizedBox(height: 32),
+          Positioned(
+            top: 8,
+            right: 8,
+            child: GestureDetector(
+              onTap: _removeSelectedVideo,
+              child: Container(
+                width: 28,
+                height: 28,
+                decoration: BoxDecoration(
+                  color: Colors.black54,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: const Icon(
+                  Icons.close,
+                  color: Colors.white,
+                  size: 18,
+                ),
+              ),
+            ),
+          ),
+          if (controller.value.isInitialized)
+            GestureDetector(
+              onTap: _toggleVideoPlayback,
+              child: Container(
+                width: 56,
+                height: 56,
+                decoration: BoxDecoration(
+                  color: Colors.black45,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  controller.value.isPlaying ? Icons.pause : Icons.play_arrow,
+                  color: Colors.white,
+                  size: 30,
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -464,6 +634,28 @@ class _PostNowScreenState extends State<PostNowScreen> {
         return _buildImageItem(image, imageIndex);
       },
     );
+  }
+
+  void _toggleVideoPlayback() {
+    final controller = _videoController;
+    if (controller == null) return;
+    setState(() {
+      if (controller.value.isPlaying) {
+        controller.pause();
+      } else {
+        controller.play();
+      }
+    });
+  }
+
+  void _removeSelectedVideo() {
+    _videoController?.pause();
+    _videoController?.dispose();
+    setState(() {
+      selectedVideo = null;
+      _videoController = null;
+      _videoInitFuture = null;
+    });
   }
 
   Widget _buildImageItem(XFile image, int index) {
@@ -715,6 +907,50 @@ class _PostNowScreenState extends State<PostNowScreen> {
     }
   }
 
+  Future<void> _pickVideo() async {
+    try {
+      final picker = ImagePicker();
+      final XFile? video = await picker.pickVideo(
+        source: ImageSource.gallery,
+        maxDuration: _maxVideoDuration,
+      );
+      if (video == null) return;
+
+      final sizeInBytes = await video.length();
+      final sizeInMB = sizeInBytes / (1024 * 1024);
+      if (sizeInMB > _maxVideoSizeMB) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+                "Video must be smaller than ${_maxVideoSizeMB.toInt()} MB."),
+            backgroundColor: Colors.orange,
+          ),
+        );
+        return;
+      }
+
+      _videoController?.pause();
+      _videoController?.dispose();
+      final controller = VideoPlayerController.file(File(video.path));
+
+      setState(() {
+        selectedVideo = video;
+        _videoController = controller;
+        _videoInitFuture = controller.initialize().then((_) {
+          controller.setLooping(true);
+          return;
+        });
+        videoError = "";
+      });
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("Error picking video: $e")),
+      );
+    }
+  }
+
   void _pickImages() async {
     try {
       final images = await pickImages(
@@ -775,10 +1011,11 @@ class _PostNowScreenState extends State<PostNowScreen> {
       }
     }
 
-    if (selectedImages.isEmpty) {
+    if (!_hasSelectedMedia) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-            content: Text("Please select at least one image to upload.")),
+            content:
+                Text("Please select at least one image or video to upload.")),
       );
       return;
     }
@@ -789,7 +1026,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
 
     try {
       // Use selected images directly
-      List<XFile> imageFiles = selectedImages;
+      List<XFile> imageFiles = List<XFile>.from(selectedImages);
 
       // Prepare request body
       Map<String, dynamic> requestBody = {
@@ -822,6 +1059,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
       http.StreamedResponse response = await ApiWrapper.uploadMapLocationImages(
         '/files/map-location-image-submission/upload/',
         imageFiles: imageFiles,
+        videoFile: selectedVideo,
         body: requestBody,
         isauthenticated: isAuthenticated,
       );

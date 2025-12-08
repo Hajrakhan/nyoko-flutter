@@ -202,6 +202,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: TabBar(
+                    isScrollable: false,
                     indicatorColor: Colors.white,
                     labelColor: Colors.white,
                     unselectedLabelColor: Colors.white54,
@@ -216,19 +217,13 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                       Tab(
                         icon: Icon(Icons.map, size: 22),
                       ),
-                      // Tab(
-                      //   icon: SvgPicture.asset(
-                      //     AppIcons.shareWithMeIcon,
-                      //     height: 22,
-                      //     width: 22,
-                      //   ),
-                      // ),
                     ],
                   ),
                 ),
                 const SizedBox(height: 12),
                 Obx(() => Expanded(
                       child: TabBarView(
+                        physics: NeverScrollableScrollPhysics(),
                         children: [
                           AlbumGrid(
                               submissionList: userProfileController

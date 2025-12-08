@@ -302,36 +302,9 @@ class EditProfile extends StatelessWidget {
                           maxLength: 500,
                           inputType: TextInputType.text,
                           obscureText: false,
-                          required: true,
+                          required: false,
                           validator: Validators.bioValidation),
 
-                      if (AuthController().isVerifiedPhotographer)
-                        Column(
-                          children: [
-                            const SizedBox(
-                              height: 20,
-                            ),
-                            inputField(
-                                context: context,
-                                title: "Camera",
-                                controller: profileController.cameraController,
-                                inputType: TextInputType.text,
-                                maxLength: 30,
-                                obscureText: false,
-                                validator: Validators.cameraValidation,
-                                required: false),
-                            inputField(
-                                context: context,
-                                title: "Other Equipment",
-                                controller:
-                                    profileController.otherEquipmentController,
-                                inputType: TextInputType.text,
-                                maxLength: 30,
-                                obscureText: false,
-                                validator: Validators.cameraValidation,
-                                required: false),
-                          ],
-                        ),
                       const SizedBox(
                         height: 20,
                       ),
