@@ -490,6 +490,120 @@ class ApiWrapper {
     return await request.send();
   }
 
+  // Upload video using Videos API
+  static Future<http.StreamedResponse> uploadVideo({
+    required XFile videoFile,
+    XFile? thumbnail,
+    String? title,
+    String? description,
+    String? locationId,
+    String? locationName,
+    String? locationLatitude,
+    String? locationLongitude,
+    String? customerEmail,
+    bool isauthenticated = true,
+  }) async {
+    var request = http.MultipartRequest(
+        'POST', Uri.parse(_baseUrl! + _version! + '/videos/upload/'));
+
+    // Set headers based on authentication
+    Map<String, String> headers;
+    if (isauthenticated) {
+      final LocalStorage storage = LocalStorage('nyoko');
+      final token = storage.getItem('token');
+      headers = {
+        'Content-Type': 'multipart/form-data',
+        'Authorization': 'Bearer $token',
+        'Connection': 'keep-alive'
+      };
+    } else {
+      throw Exception('Video upload requires authentication');
+    }
+
+    // Add video file
+    final extension = p.extension(videoFile.path).replaceFirst('.', '');
+    final videoSubtype = extension.isNotEmpty ? extension.toLowerCase() : 'mp4';
+
+    // Generate a filename that's within the 100 character limit
+    final originalFilename = p.basename(videoFile.path);
+    String filename;
+    if (originalFilename.length > 100) {
+      // Truncate filename while preserving extension
+      final extLength =
+          extension.isNotEmpty ? extension.length + 1 : 0; // +1 for dot
+      final maxBaseLength = 100 - extLength;
+      final baseName = originalFilename.substring(0, maxBaseLength);
+      filename = extension.isNotEmpty ? '$baseName.$extension' : baseName;
+    } else {
+      filename = originalFilename;
+    }
+
+    request.files.add(await http.MultipartFile.fromPath(
+      'video_file',
+      videoFile.path,
+      filename: filename,
+      contentType: MediaType('video', videoSubtype),
+    ));
+
+    // Add thumbnail if provided
+    if (thumbnail != null) {
+      final thumbExtension = p.extension(thumbnail.path).replaceFirst('.', '');
+      final thumbSubtype =
+          thumbExtension.isNotEmpty ? thumbExtension.toLowerCase() : 'jpg';
+
+      // Generate a filename that's within the 100 character limit
+      final originalThumbFilename = p.basename(thumbnail.path);
+      String thumbFilename;
+      if (originalThumbFilename.length > 100) {
+        // Truncate filename while preserving extension
+        final extLength = thumbExtension.isNotEmpty
+            ? thumbExtension.length + 1
+            : 0; // +1 for dot
+        final maxBaseLength = 100 - extLength;
+        final baseName = originalThumbFilename.substring(0, maxBaseLength);
+        thumbFilename =
+            thumbExtension.isNotEmpty ? '$baseName.$thumbExtension' : baseName;
+      } else {
+        thumbFilename = originalThumbFilename;
+      }
+
+      request.files.add(await http.MultipartFile.fromPath(
+        'thumbnail',
+        thumbnail.path,
+        filename: thumbFilename,
+        contentType: MediaType('image', thumbSubtype),
+      ));
+    }
+
+    // Add optional fields
+    if (title != null && title.isNotEmpty) {
+      request.fields['title'] = title;
+    }
+    if (description != null && description.isNotEmpty) {
+      request.fields['description'] = description;
+    }
+
+    // Add location fields (similar to photo upload)
+    if (locationId != null && locationId.isNotEmpty) {
+      request.fields['location_id'] = locationId;
+    }
+    if (locationName != null && locationName.isNotEmpty) {
+      request.fields['location_name'] = locationName;
+    }
+    if (locationLatitude != null && locationLatitude.isNotEmpty) {
+      request.fields['location_latitude'] = locationLatitude;
+    }
+    if (locationLongitude != null && locationLongitude.isNotEmpty) {
+      request.fields['location_longitude'] = locationLongitude;
+    }
+    if (customerEmail != null && customerEmail.isNotEmpty) {
+      request.fields['customer_email'] = customerEmail;
+    }
+
+    request.headers.addAll(headers);
+    return await request.send();
+  }
+
   // Set user interests API
   static Future<http.Response> setUserInterests({
     String? customerEmail,

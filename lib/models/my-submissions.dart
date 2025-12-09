@@ -55,19 +55,32 @@ class MySubmissionsModel {
 }
 
 class MySubmissionList {
-  MySubmissionList({
-    required this.id,
-    required this.file,
-    required this.location,
-    required this.status,
-    required this.user,
-  });
+  MySubmissionList(
+      {required this.id,
+      required this.file,
+      this.location,
+      required this.status,
+      required this.user,
+      this.type,
+      this.videoFile,
+      this.videoUrl,
+      this.dateCreated,
+      this.locationName,
+      this.locationId,
+      this.locationObject});
 
   int id;
   FeedImage file;
-  Location location;
+  int? location;
+  Location? locationObject;
+  String? locationName;
+  String? locationId;
   String status;
   UserModel user;
+  String? type;
+  String? videoFile;
+  String? videoUrl;
+  String? dateCreated;
 
   factory MySubmissionList.fromJson(String str) =>
       MySubmissionList.fromMap(json.decode(str));
@@ -76,8 +89,17 @@ class MySubmissionList {
       MySubmissionList(
         id: json["id"] ?? 0,
         file: FeedImage.fromJson(json["file"] ?? {}),
-        location: Location.fromMap(json["location"] ?? {}),
+        location: json["location"] is int ? json["location"] : null,
+        locationObject: json["location"] is Map<String, dynamic>
+            ? Location.fromMap(json["location"])
+            : null,
         status: json["status"] ?? "",
         user: UserModel.fromMap(json["user"] ?? {}),
+        type: json["type"] ?? "",
+        videoFile: json["video_file"] ?? "",
+        videoUrl: json["video_url"] ?? "",
+        dateCreated: json["date_created"] ?? "",
+        locationName: json["location_name"] ?? "",
+        locationId: json["location_id"].toString() ?? "",
       );
 }

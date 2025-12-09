@@ -404,7 +404,7 @@ class _SubmissionTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final tileHeight = index.isEven ? 230.h : 280.h;
     final imageUrl = submission.file.file;
-    final address = submission.location.address ?? 'Unknown location';
+    final address = submission.locationName ?? 'Unknown location';
     final statusLabel =
         submission.status.isEmpty ? 'Pending' : submission.status;
 

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -34,17 +35,21 @@ class _PostNowScreenState extends State<PostNowScreen> {
       Get.put(CreateBookingController());
   AuthController authController = Get.find<AuthController>();
 
-  // Selected media (images max 5 + optional video)
+  // Selected media (either images OR video, not both)
   List<XFile> selectedImages = [];
   XFile? selectedVideo;
   VideoPlayerController? _videoController;
   Future<void>? _videoInitFuture;
   String videoError = "";
-  static const double _maxVideoSizeMB = 150;
-  final Duration _maxVideoDuration = const Duration(minutes: 2);
+  static const double _maxVideoSizeMB = 100; // 100 MB max per API
+  final Duration _maxVideoDuration =
+      const Duration(seconds: 30); // 30 seconds max per API
 
   bool get _hasSelectedMedia =>
       selectedImages.isNotEmpty || selectedVideo != null;
+
+  bool get _hasImages => selectedImages.isNotEmpty;
+  bool get _hasVideo => selectedVideo != null;
   @override
   void initState() {
     // TODO: implement initState
@@ -82,10 +87,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
               const SizedBox(height: 20),
               // Header
               _buildHeader(),
-              SizedBox(
-                height: 20,
-              ),
-              // Step Content
+
               Expanded(
                 child: _buildStepContent(),
               ),
@@ -168,7 +170,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
         if (currentStep <= (isAuthenticated ? 3 : 4)) ...[
           if (currentStep <= 2)
             Text(
-              "Post a Photo on the Map",
+              "Post a Media (Photo or Video) on the Map",
               style:
                   AppStyles.h20Bold(color: ColorConsts.kHeadingsAndLogosColor),
             ),
@@ -317,25 +319,39 @@ class _PostNowScreenState extends State<PostNowScreen> {
   }
 
   Widget _buildImageUploadStep() {
-    final bool hasImages = selectedImages.isNotEmpty;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildVideoSection(),
+        // Show video section if no images selected
+        if (!_hasImages && !_hasVideo) _buildVideoSection(),
         const SizedBox(height: 20),
-        hasImages
-            ? Expanded(
-                child: Container(
+        // Show image section if no video selected
+        if (!_hasVideo)
+          _hasImages
+              ? Expanded(
+                  child: Container(
+                    width: double.infinity,
+                    constraints: const BoxConstraints(maxWidth: 400),
+                    child: _buildImageGrid(),
+                  ),
+                )
+              : Container(
                   width: double.infinity,
                   constraints: const BoxConstraints(maxWidth: 400),
-                  child: _buildImageGrid(),
+                  child: _buildUploadButton(),
                 ),
-              )
-            : Container(
-                width: double.infinity,
-                constraints: const BoxConstraints(maxWidth: 400),
-                child: _buildUploadButton(),
+        // Show video preview if video is selected
+        if (_hasVideo)
+          Flexible(
+            child: Container(
+              width: double.infinity,
+              constraints: const BoxConstraints(
+                maxWidth: 400,
+                maxHeight: 300, // Constrain height to prevent overflow
               ),
+              child: _buildVideoPreview(),
+            ),
+          ),
         const SizedBox(height: 30),
         Container(
           width: double.infinity,
@@ -415,21 +431,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              const Icon(Icons.videocam_outlined,
-                  color: ColorConsts.kBodyTextColor),
-              const SizedBox(width: 8),
-              Text(
-                "Add an optional video",
-                style: AppStyles.body(color: ColorConsts.kBodyTextColor),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          selectedVideo == null
-              ? _buildVideoUploadButton()
-              : _buildVideoPreview(),
+          _buildVideoUploadButton(),
           if (videoError.isNotEmpty) ...[
             const SizedBox(height: 6),
             Text(
@@ -444,7 +446,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
 
   Widget _buildVideoUploadButton() {
     return GestureDetector(
-      onTap: (isUploading) ? null : _pickVideo,
+      onTap: (isUploading || _hasImages) ? null : _pickVideo,
       child: Container(
         width: double.infinity,
         height: 160,
@@ -471,13 +473,15 @@ class _PostNowScreenState extends State<PostNowScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              "Upload a short video (max 2 min)",
+              _hasImages
+                  ? "Remove photos first to upload video"
+                  : "Upload a short video (max 30 seconds)",
               style: AppStyles.h10(color: ColorConsts.kBodyTextColor),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 4),
             Text(
-              "Supported formats: MP4, MOV",
+              "Supported formats: MP4, MOV, AVI, MKV, WebM",
               style: AppStyles.h10(color: Colors.white70),
               textAlign: TextAlign.center,
             ),
@@ -489,7 +493,9 @@ class _PostNowScreenState extends State<PostNowScreen> {
 
   Widget _buildVideoPreview() {
     final controller = _videoController;
-    if (controller == null) return _buildVideoUploadButton();
+    if (controller == null || selectedVideo == null) {
+      return const SizedBox.shrink();
+    }
     final aspectRatio =
         controller.value.isInitialized ? controller.value.aspectRatio : 16 / 9;
     return Container(
@@ -567,7 +573,9 @@ class _PostNowScreenState extends State<PostNowScreen> {
 
   Widget _buildUploadButton() {
     return GestureDetector(
-      onTap: (isUploading || selectedImages.length >= 5) ? null : _pickImages,
+      onTap: (isUploading || selectedImages.length >= 5 || _hasVideo)
+          ? null
+          : _pickImages,
       child: Container(
         width: double.infinity,
         height: 200,
@@ -594,9 +602,11 @@ class _PostNowScreenState extends State<PostNowScreen> {
             Text(
               isUploading
                   ? "Uploading..."
-                  : selectedImages.length < 5
-                      ? "Upload Pictures by clicking here (${selectedImages.length}/5)"
-                      : "Maximum 5 images selected",
+                  : _hasVideo
+                      ? "Remove video first to upload photos"
+                      : selectedImages.length < 5
+                          ? "Upload Pictures by clicking here (${selectedImages.length}/5)"
+                          : "Maximum 5 images selected",
               style: AppStyles.h10(color: ColorConsts.kBodyTextColor),
               textAlign: TextAlign.center,
             ),
@@ -655,6 +665,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
       selectedVideo = null;
       _videoController = null;
       _videoInitFuture = null;
+      videoError = "";
     });
   }
 
@@ -866,7 +877,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
       case 1:
         return "Choose a location on map";
       case 2:
-        return "Upload Pictures of that location";
+        return "Upload Media (Photo or Video) of that location";
       case 3:
         return isAuthenticated ? "" : "Enter your email address";
       default:
@@ -909,6 +920,13 @@ class _PostNowScreenState extends State<PostNowScreen> {
 
   Future<void> _pickVideo() async {
     try {
+      // Clear images if video is selected
+      if (_hasImages) {
+        setState(() {
+          selectedImages.clear();
+        });
+      }
+
       final picker = ImagePicker();
       final XFile? video = await picker.pickVideo(
         source: ImageSource.gallery,
@@ -916,6 +934,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
       );
       if (video == null) return;
 
+      // Check file size (100 MB max)
       final sizeInBytes = await video.length();
       final sizeInMB = sizeInBytes / (1024 * 1024);
       if (sizeInMB > _maxVideoSizeMB) {
@@ -924,6 +943,21 @@ class _PostNowScreenState extends State<PostNowScreen> {
           SnackBar(
             content: Text(
                 "Video must be smaller than ${_maxVideoSizeMB.toInt()} MB."),
+            backgroundColor: Colors.orange,
+          ),
+        );
+        return;
+      }
+
+      // Check file extension
+      final extension = video.path.split('.').last.toLowerCase();
+      const allowedExtensions = ['mp4', 'mov', 'avi', 'mkv', 'webm'];
+      if (!allowedExtensions.contains(extension)) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content:
+                Text("Unsupported format. Allowed: MP4, MOV, AVI, MKV, WebM"),
             backgroundColor: Colors.orange,
           ),
         );
@@ -953,6 +987,11 @@ class _PostNowScreenState extends State<PostNowScreen> {
 
   void _pickImages() async {
     try {
+      // Clear video if images are selected
+      if (_hasVideo) {
+        _removeSelectedVideo();
+      }
+
       final images = await pickImages(
         maxWidth: 1920,
         maxHeight: 1080,
@@ -1025,9 +1064,6 @@ class _PostNowScreenState extends State<PostNowScreen> {
     });
 
     try {
-      // Use selected images directly
-      List<XFile> imageFiles = List<XFile>.from(selectedImages);
-
       // Prepare request body
       Map<String, dynamic> requestBody = {
         'location_name': createBookingController.location.value,
@@ -1047,22 +1083,42 @@ class _PostNowScreenState extends State<PostNowScreen> {
         requestBody['customer_email'] = email;
       }
 
-      // Generate location_id if needed (similar to NextJS implementation)
+      // Generate location_id if needed
       String locationId =
           '${createBookingController.myLocation.value.latitude}-${createBookingController.myLocation.value.longitude}';
       requestBody['location_id'] = locationId;
 
-      print("Submitting with data: $requestBody");
-      print("Number of images: ${imageFiles.length}");
+      http.StreamedResponse response;
 
-      // Make the API call
-      http.StreamedResponse response = await ApiWrapper.uploadMapLocationImages(
-        '/files/map-location-image-submission/upload/',
-        imageFiles: imageFiles,
-        videoFile: selectedVideo,
-        body: requestBody,
-        isauthenticated: isAuthenticated,
-      );
+      if (_hasVideo && selectedVideo != null) {
+        // Upload video using Videos API
+        print("Submitting video with data: $requestBody");
+        response = await ApiWrapper.uploadVideo(
+          videoFile: selectedVideo!,
+          isauthenticated: isAuthenticated,
+          locationId: requestBody['location_id'] as String?,
+          locationName: requestBody['location_name'] as String?,
+          locationLatitude: requestBody['location_latitude'] as String?,
+          locationLongitude: requestBody['location_longitude'] as String?,
+          customerEmail: requestBody['customer_email'] as String?,
+        );
+      } else if (_hasImages) {
+        // Upload images using map location images API
+        List<XFile> imageFiles = List<XFile>.from(selectedImages);
+        print("Submitting images with data: $requestBody");
+        print("Number of images: ${imageFiles.length}");
+        response = await ApiWrapper.uploadMapLocationImages(
+          '/files/map-location-image-submission/upload/',
+          imageFiles: imageFiles,
+          videoFile: null,
+          body: requestBody,
+          isauthenticated: isAuthenticated,
+        );
+      } else {
+        throw Exception("No media selected");
+      }
+
+      final responseBody = await response.stream.bytesToString();
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         // Success - move to success step
@@ -1071,16 +1127,30 @@ class _PostNowScreenState extends State<PostNowScreen> {
         });
       } else {
         // Handle error response
-        String responseBody = await response.stream.bytesToString();
-        print("Error response: $responseBody");
-        throw Exception(
-            "Failed to submit images. Status: ${response.statusCode}");
+        Map<String, dynamic>? errorData;
+        try {
+          errorData = json.decode(responseBody);
+        } catch (e) {
+          // Not JSON, use raw response
+        }
+
+        String errorMessage =
+            _hasVideo ? "Failed to upload video" : "Failed to submit images";
+        if (errorData != null) {
+          if (errorData.containsKey('error')) {
+            errorMessage = errorData['error'].toString();
+          } else if (errorData.containsKey('video_file')) {
+            errorMessage = errorData['video_file'].toString();
+          }
+        }
+
+        throw Exception(errorMessage);
       }
     } catch (error) {
       print("Upload error: $error");
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text("Failed to upload images: ${error.toString()}"),
+          content: Text("Failed to upload: ${error.toString()}"),
           backgroundColor: Colors.red,
         ),
       );
