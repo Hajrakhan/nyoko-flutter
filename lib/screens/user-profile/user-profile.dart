@@ -260,16 +260,23 @@ class _AlbumGridState extends State<AlbumGrid> {
           borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
           child: Container(
             height: 150,
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                image:
+                    CachedNetworkImageProvider(submission.thumbnailUrl ?? ""),
+                fit: BoxFit.cover,
+              ),
+            ),
             width: 150,
             child: Stack(
               fit: StackFit.expand,
               children: [
                 // Thumbnail or placeholder
-                Container(
-                  color: Colors.grey[900],
-                  child: const Icon(Icons.videocam,
-                      color: Colors.white70, size: 40),
-                ),
+                // Container(
+                //   color: Colors.grey[900],
+                //   child: const Icon(Icons.videocam,
+                //       color: Colors.white70, size: 40),
+                // ),
                 // Play button overlay
                 Container(
                   color: Colors.black26,

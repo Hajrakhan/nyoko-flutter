@@ -286,19 +286,10 @@ class _FeedScreenState extends State<FeedScreen> {
   Widget _buildGridItem(FeedItem item, int index) {
     final isVideo = item.type == FeedItemType.new_video;
     final video = item.video;
-    final videoUrl = video?.videoUrl;
 
     return GestureDetector(
       onTap: () {
-        if (isVideo &&
-            video != null &&
-            videoUrl != null &&
-            videoUrl.isNotEmpty) {
-          _showVideoPlayer(context, videoUrl,
-              video.title.isNotEmpty ? video.title : item.title);
-        } else {
-          _openFullScreenViewer(index);
-        }
+        _openFullScreenViewer(index);
       },
       child: Container(
         color: ColorConsts.kCardsColor,
@@ -327,105 +318,6 @@ class _FeedScreenState extends State<FeedScreen> {
                   ),
                 ),
               ),
-      ),
-    );
-  }
-
-  Widget _buildVideoThumbnail(FeedItem item) {
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        // Thumbnail or placeholder
-        item.image?.thumbnail.isNotEmpty == true
-            ? CachedNetworkImage(
-                imageUrl: item.image!.thumbnail,
-                fit: BoxFit.cover,
-                errorWidget: (context, url, error) {
-                  return item.image?.file.isNotEmpty == true
-                      ? CachedNetworkImage(
-                          imageUrl: item.image!.file,
-                          fit: BoxFit.cover,
-                          errorWidget: (context, url, error) {
-                            return Container(
-                              color: ColorConsts.kCardsColor,
-                              child: const Icon(Icons.videocam,
-                                  color: Colors.white70, size: 40),
-                            );
-                          },
-                        )
-                      : Container(
-                          color: ColorConsts.kCardsColor,
-                          child: const Icon(Icons.videocam,
-                              color: Colors.white70, size: 40),
-                        );
-                },
-              )
-            : item.image?.file.isNotEmpty == true
-                ? CachedNetworkImage(
-                    imageUrl: item.image!.file,
-                    fit: BoxFit.cover,
-                    errorWidget: (context, url, error) {
-                      return Container(
-                        color: ColorConsts.kCardsColor,
-                        child: const Icon(Icons.videocam,
-                            color: Colors.white70, size: 40),
-                      );
-                    },
-                  )
-                : Container(
-                    color: ColorConsts.kCardsColor,
-                    child: const Icon(Icons.videocam,
-                        color: Colors.white70, size: 40),
-                  ),
-        // Play button overlay
-        Container(
-          color: Colors.black26,
-          child: const Center(
-            child: Icon(
-              Icons.play_circle_filled,
-              color: Colors.white,
-              size: 40,
-            ),
-          ),
-        ),
-        // Video indicator badge
-        Positioned(
-          top: 4,
-          left: 4,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-            decoration: BoxDecoration(
-              color: Colors.black87,
-              borderRadius: BorderRadius.circular(4),
-            ),
-            child: const Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(Icons.videocam, color: Colors.white, size: 10),
-                SizedBox(width: 4),
-                Text(
-                  "VIDEO",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 9,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  void _showVideoPlayer(BuildContext context, String videoUrl, String title) {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (context) => _VideoPlayerScreen(
-          videoUrl: videoUrl,
-          title: title,
-        ),
       ),
     );
   }
@@ -570,6 +462,82 @@ class _FeedScreenState extends State<FeedScreen> {
   }
 }
 
+Widget _buildVideoThumbnail(FeedItem item) {
+  return Stack(
+    fit: StackFit.expand,
+    children: [
+      // Thumbnail or placeholder
+      item.image?.thumbnail.isNotEmpty == true
+          ? CachedNetworkImage(
+              imageUrl: item.image!.thumbnail,
+              fit: BoxFit.cover,
+              errorWidget: (context, url, error) {
+                return Container(
+                  color: ColorConsts.kCardsColor,
+                  child: const Icon(Icons.videocam,
+                      color: Colors.white70, size: 40),
+                );
+              },
+            )
+          : item.video?.thumbnailUrl?.isNotEmpty == true
+              ? CachedNetworkImage(
+                  imageUrl: item.video!.thumbnailUrl ?? "",
+                  fit: BoxFit.cover,
+                  errorWidget: (context, url, error) {
+                    return Container(
+                      color: ColorConsts.kCardsColor,
+                      child: const Icon(Icons.videocam,
+                          color: Colors.white70, size: 40),
+                    );
+                  },
+                )
+              : Container(
+                  color: ColorConsts.kCardsColor,
+                  child: const Icon(Icons.videocam,
+                      color: Colors.white70, size: 40),
+                ),
+      // Play button overlay
+      Container(
+        color: Colors.black26,
+        child: const Center(
+          child: Icon(
+            Icons.play_circle_filled,
+            color: Colors.white,
+            size: 40,
+          ),
+        ),
+      ),
+      // Video indicator badge
+      Positioned(
+        top: 4,
+        left: 4,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+          decoration: BoxDecoration(
+            color: Colors.black87,
+            borderRadius: BorderRadius.circular(4),
+          ),
+          child: const Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.videocam, color: Colors.white, size: 10),
+              SizedBox(width: 4),
+              Text(
+                "VIDEO",
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 9,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
 class FeedItemWidget extends StatefulWidget {
   final FeedItem item;
 
@@ -637,155 +605,12 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
 
     if (isVideo && video != null && videoUrl != null && videoUrl.isNotEmpty) {
       return GestureDetector(
-        onTap: () {
-          _showVideoPlayer(context, videoUrl,
-              video.title.isNotEmpty ? video.title : widget.item.title);
-        },
-        child: Stack(
-          children: [
-            // Video thumbnail
-            widget.item.image?.thumbnail.isNotEmpty == true
-                ? CachedNetworkImage(
-                    imageUrl: widget.item.image!.thumbnail,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                    placeholder: (context, url) => Container(
-                      height: 200,
-                      color: ColorConsts.kCardsColor,
-                      child: const Center(
-                        child: CircularProgressIndicator(
-                          color: ColorConsts.blueColor,
-                          strokeWidth: 2,
-                        ),
-                      ),
-                    ),
-                    errorWidget: (context, url, error) {
-                      return widget.item.image?.file.isNotEmpty == true
-                          ? CachedNetworkImage(
-                              imageUrl: widget.item.image!.file,
-                              width: double.infinity,
-                              fit: BoxFit.cover,
-                              errorWidget: (context, url, error) => Container(
-                                height: 200,
-                                color: ColorConsts.kCardsColor,
-                                child: const Center(
-                                  child: Icon(
-                                    Icons.videocam,
-                                    color: Colors.white70,
-                                    size: 40,
-                                  ),
-                                ),
-                              ),
-                            )
-                          : Container(
-                              height: 200,
-                              color: ColorConsts.kCardsColor,
-                              child: const Center(
-                                child: Icon(
-                                  Icons.videocam,
-                                  color: Colors.white70,
-                                  size: 40,
-                                ),
-                              ),
-                            );
-                    },
-                  )
-                : widget.item.image?.file.isNotEmpty == true
-                    ? CachedNetworkImage(
-                        imageUrl: widget.item.image!.file,
-                        width: double.infinity,
-                        fit: BoxFit.cover,
-                        errorWidget: (context, url, error) => Container(
-                          height: 200,
-                          color: ColorConsts.kCardsColor,
-                          child: const Center(
-                            child: Icon(
-                              Icons.videocam,
-                              color: Colors.white70,
-                              size: 40,
-                            ),
-                          ),
-                        ),
-                      )
-                    : Container(
-                        height: 200,
-                        color: ColorConsts.kCardsColor,
-                        child: const Center(
-                          child: Icon(
-                            Icons.videocam,
-                            color: Colors.white70,
-                            size: 40,
-                          ),
-                        ),
-                      ),
-            // Play button overlay
-            Container(
-              height: 200,
-              color: Colors.black26,
-              child: const Center(
-                child: Icon(
-                  Icons.play_circle_filled,
-                  color: Colors.white,
-                  size: 60,
-                ),
-              ),
-            ),
-            // Video indicator badge
-            Positioned(
-              top: 8,
-              left: 8,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
-                  color: Colors.black87,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                child: const Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.videocam, color: Colors.white, size: 12),
-                    SizedBox(width: 4),
-                    Text(
-                      "VIDEO",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            // Bookmark Icon
-            if (Get.find<AuthController>().isLoggedIn.value == true)
-              Positioned(
-                  top: 8,
-                  right: 8,
-                  child: InkWell(
-                    onTap: () async {
-                      setState(() {
-                        isBookmarked = !isBookmarked;
-                      });
-                      await FeedService().bookmarkFeedItem(
-                          widget.item.id, widget.item.type.name);
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.5),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(
-                        isBookmarked ? Icons.favorite : Icons.favorite_border,
-                        color: isBookmarked ? Colors.red : Colors.white,
-                        size: 20,
-                      ),
-                    ),
-                  )),
-          ],
-        ),
-      );
+          onTap: () {
+            _showVideoPlayer(context, videoUrl,
+                video.title.isNotEmpty ? video.title : widget.item.title);
+          },
+          child:
+              Container(height: 220, child: _buildVideoThumbnail(widget.item)));
     }
 
     return Stack(
@@ -1390,6 +1215,8 @@ class FeedVideo {
   final String dateCreated;
   final String? videoUrl;
   final String? videoFile;
+  final String? thumbnail;
+  final String? thumbnailUrl;
 
   FeedVideo({
     required this.id,
@@ -1404,6 +1231,8 @@ class FeedVideo {
     required this.locationName,
     required this.isActive,
     required this.dateCreated,
+    this.thumbnail,
+    this.thumbnailUrl,
     this.videoUrl,
     this.videoFile,
   });
@@ -1434,6 +1263,8 @@ class FeedVideo {
       dateCreated: json['date_created'] ?? '',
       videoUrl: videoUrl,
       videoFile: json['video_file'] as String?,
+      thumbnail: json['thumbnail'] ?? '',
+      thumbnailUrl: json['thumbnail_url'] ?? '',
     );
   }
 }

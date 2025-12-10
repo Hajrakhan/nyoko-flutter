@@ -67,6 +67,8 @@ class MySubmissionList {
       this.dateCreated,
       this.locationName,
       this.locationId,
+      this.thumbnail,
+      this.thumbnailUrl,
       this.locationObject});
 
   int id;
@@ -81,7 +83,8 @@ class MySubmissionList {
   String? videoFile;
   String? videoUrl;
   String? dateCreated;
-
+  String? thumbnail;
+  String? thumbnailUrl;
   factory MySubmissionList.fromJson(String str) =>
       MySubmissionList.fromMap(json.decode(str));
 
@@ -101,5 +104,7 @@ class MySubmissionList {
         dateCreated: json["date_created"] ?? "",
         locationName: json["location_name"] ?? "",
         locationId: json["location_id"].toString() ?? "",
+        thumbnail: json["thumbnail"] ?? "",
+        thumbnailUrl: json["thumbnail_url"] ?? "",
       );
 }

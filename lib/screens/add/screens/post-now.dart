@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
@@ -15,6 +16,8 @@ import 'package:qpc/not-used-screen/bookings/create-booking/widgets/select-locat
 import 'package:qpc/splash/auth_controller.dart';
 import 'package:http/http.dart' as http;
 import 'package:video_player/video_player.dart';
+import 'package:video_thumbnail/video_thumbnail.dart';
+import 'package:path_provider/path_provider.dart';
 
 class PostNowScreen extends StatefulWidget {
   const PostNowScreen({super.key});
@@ -1065,6 +1068,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
 
     try {
       // Prepare request body
+      EasyLoading.show(status: "Uploading...");
       Map<String, dynamic> requestBody = {
         'location_name': createBookingController.location.value,
         'location_latitude':
@@ -1091,10 +1095,20 @@ class _PostNowScreenState extends State<PostNowScreen> {
       http.StreamedResponse response;
 
       if (_hasVideo && selectedVideo != null) {
+        // Generate thumbnail from video
+        XFile? thumbnailFile;
+        try {
+          thumbnailFile = await _generateVideoThumbnail(selectedVideo!);
+        } catch (e) {
+          print("Error generating thumbnail: $e");
+          // Continue without thumbnail if generation fails
+        }
+
         // Upload video using Videos API
         print("Submitting video with data: $requestBody");
         response = await ApiWrapper.uploadVideo(
           videoFile: selectedVideo!,
+          thumbnail: thumbnailFile,
           isauthenticated: isAuthenticated,
           locationId: requestBody['location_id'] as String?,
           locationName: requestBody['location_name'] as String?,
@@ -1155,6 +1169,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
         ),
       );
     } finally {
+      EasyLoading.dismiss();
       setState(() {
         isUploading = false;
       });
@@ -1163,5 +1178,48 @@ class _PostNowScreenState extends State<PostNowScreen> {
 
   bool _isValidEmail(String email) {
     return RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(email);
+  }
+
+  Future<XFile?> _generateVideoThumbnail(XFile videoFile) async {
+    try {
+      print("Generating thumbnail for video: ${videoFile.path}");
+
+      // Get temporary directory for storing thumbnail
+      final tempDir = await getTemporaryDirectory();
+
+      // Generate thumbnail at 1 second (or middle of video if shorter)
+      // Using video_thumbnail package
+      final thumbnailPath = await VideoThumbnail.thumbnailFile(
+        video: videoFile.path,
+        thumbnailPath: tempDir.path,
+        imageFormat: ImageFormat.JPEG,
+        timeMs: 1000, // Extract frame at 1 second
+        quality: 75, // Quality 0-100
+        maxWidth: 1280, // Max width for thumbnail
+        maxHeight: 720, // Max height for thumbnail
+      );
+
+      if (thumbnailPath != null && File(thumbnailPath).existsSync()) {
+        print("Thumbnail generated successfully: $thumbnailPath");
+        return XFile(thumbnailPath);
+      } else {
+        print("Thumbnail generation returned null or file doesn't exist");
+        return null;
+      }
+    } catch (e, stackTrace) {
+      print("Error generating thumbnail: $e");
+      print("Stack trace: $stackTrace");
+
+      // Check if it's a MissingPluginException (plugin not registered)
+      if (e.toString().contains('MissingPluginException')) {
+        print(
+            "Video thumbnail plugin not registered. Please rebuild the app after adding the package.");
+        print("Run: flutter clean && flutter pub get && flutter run");
+      }
+
+      // If thumbnail generation fails, continue without thumbnail
+      // The backend can generate one if needed
+      return null;
+    }
   }
 }
