@@ -5,6 +5,7 @@ class envConsts {
   String APP_VERSION = "0.1";
 
   String BASE_URL = "https://api.nyoko.com/api/";
+
   String appUrl = "https://qpcdoha.com/";
 
   String WSS_URL = "wss://api.nyoko.com";
