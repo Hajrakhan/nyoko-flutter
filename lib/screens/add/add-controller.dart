@@ -38,6 +38,7 @@ class AddController extends GetxController {
   }
 
   clearController() {
+    /////
     showSuccess.value = false;
     businessNameController.value.clear();
     phoneNumberController.value.clear();
