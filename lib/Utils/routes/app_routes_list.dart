@@ -55,6 +55,7 @@ class AppRouteList {
                 .addPhoto(_shellNavigatorKey, '${AppRoutes.addPhotoScreen}'),
             AppRouteList().getInTouchScreen(
                 _shellNavigatorKey, '${AppRoutes.getInTouchScreen}'),
+            AppRouteList().locationDetailScreen(_shellNavigatorKey),
             AppRouteList().viewImagesScreen(
                 _shellNavigatorKey, '${AppRoutes.viewImageScreen}/:id'),
             AppRouteList().profileScreen(

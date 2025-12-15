@@ -475,11 +475,13 @@ class _CollectionPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (urls.isEmpty) {
-      return Container(
+      return Expanded(
+          child: Container(
+        width: double.infinity,
         color: Colors.white12,
         child:
             const Icon(Icons.bookmark_border, color: Colors.white54, size: 32),
-      );
+      ));
     }
 
     if (urls.length == 1) {
