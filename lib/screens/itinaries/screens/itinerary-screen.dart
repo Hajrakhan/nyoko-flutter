@@ -107,7 +107,10 @@ class _RecomendedLoggedInScreenState extends State<ItineraryListScreen> {
                 ? ""
                 : item.locations.first.location.images.isEmpty
                     ? ""
-                    : item.locations.first.location.images.first.file!,
+                    : item.locations.first.location.images
+                        .where((e) => e.type == "image")
+                        .first
+                        .file!,
           ),
         )
         .toList();

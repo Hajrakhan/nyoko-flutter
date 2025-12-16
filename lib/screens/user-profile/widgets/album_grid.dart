@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:qpc/Utils/consts/app_styles.dart';
 import 'package:qpc/Utils/consts/color_consts.dart';
@@ -31,73 +32,153 @@ class _AlbumGridState extends State<AlbumGrid> {
   final UserProfileController userProfileController =
       Get.find<UserProfileController>();
 
+  String _formatDate(String? dateString) {
+    if (dateString == null || dateString.isEmpty) return '';
+    try {
+      final parsed = DateTime.tryParse(dateString);
+      if (parsed == null) return '';
+      final formatter = DateFormat('d MMM yyyy');
+      return formatter.format(parsed);
+    } catch (e) {
+      return '';
+    }
+  }
+
   Widget _buildVideoThumbnail(
       BuildContext context, MySubmissionList submission) {
+    final formattedDate = _formatDate(submission.dateCreated);
     return GestureDetector(
         onTap: () {
           _showVideoPlayer(context, submission);
         },
-        child: ClipRRect(
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
-          child: Container(
-            height: 150,
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image:
-                    CachedNetworkImageProvider(submission.thumbnailUrl ?? ""),
-                fit: BoxFit.cover,
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18.r),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.35),
+                blurRadius: 12.r,
+                offset: Offset(0, 6.h),
+              )
+            ],
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(18.r),
+            child: Container(
+              height: 150.h,
+              decoration: BoxDecoration(
+                image: submission.thumbnailUrl != null &&
+                        submission.thumbnailUrl!.isNotEmpty
+                    ? DecorationImage(
+                        image: CachedNetworkImageProvider(
+                            submission.thumbnailUrl ?? ""),
+                        fit: BoxFit.cover,
+                      )
+                    : null,
+                color: submission.thumbnailUrl == null ||
+                        submission.thumbnailUrl!.isEmpty
+                    ? Colors.grey[850]
+                    : null,
               ),
-            ),
-            width: 150,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                // Thumbnail or placeholder
-                // Container(
-                //   color: Colors.grey[900],
-                //   child: const Icon(Icons.videocam,
-                //       color: Colors.white70, size: 40),
-                // ),
-                // Play button overlay
-                Container(
-                  color: Colors.black26,
-                  child: const Center(
-                    child: Icon(
-                      Icons.play_circle_filled,
-                      color: Colors.white,
-                      size: 50,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  // Play button overlay
+                  Container(
+                    color: Colors.black26,
+                    child: Center(
+                      child: Icon(
+                        Icons.play_circle_filled,
+                        color: Colors.white,
+                        size: 50.sp,
+                      ),
                     ),
                   ),
-                ),
-                // Video indicator badge
-                Positioned(
-                  top: 4,
-                  left: 4,
-                  child: Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                    decoration: BoxDecoration(
-                      color: Colors.black87,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: const Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.videocam, color: Colors.white, size: 12),
-                        SizedBox(width: 4),
-                        Text(
-                          "VIDEO",
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 10,
-                            fontWeight: FontWeight.bold,
-                          ),
+                  // Gradient overlay
+                  Positioned.fill(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            Colors.black.withOpacity(0.05),
+                            Colors.black.withOpacity(0.7),
+                          ],
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
                         ),
-                      ],
+                      ),
                     ),
                   ),
-                ),
-              ],
+                  // Video indicator badge
+                  Positioned(
+                    top: 12.h,
+                    left: 12.w,
+                    child: Container(
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withOpacity(0.4),
+                        borderRadius: BorderRadius.circular(20.r),
+                        border: Border.all(
+                          color: Colors.white.withOpacity(0.2),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.videocam,
+                              color: Colors.white, size: 12.sp),
+                          SizedBox(width: 4.w),
+                          Text(
+                            "VIDEO",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 9.sp,
+                              fontWeight: FontWeight.w600,
+                              letterSpacing: 0.8,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  // Uploaded date at bottom
+                  if (formattedDate.isNotEmpty)
+                    Positioned(
+                      left: 14.w,
+                      right: 14.w,
+                      bottom: 14.h,
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 10.w,
+                          vertical: 6.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.12),
+                          borderRadius: BorderRadius.circular(12.r),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.calendar_today,
+                              size: 11.sp,
+                              color: Colors.white70,
+                            ),
+                            SizedBox(width: 6.w),
+                            Text(
+                              formattedDate,
+                              style: TextStyle(
+                                fontSize: 11.sp,
+                                color: Colors.white70,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
+              ),
             ),
           ),
         ));
@@ -174,6 +255,7 @@ class _AlbumGridState extends State<AlbumGrid> {
           return _buildVideoThumbnail(context, album);
         } else {
           // It's an image
+          final formattedDate = _formatDate(album.dateCreated);
           return GestureDetector(
             onTap: () {
               // Filter only images for the portfolio viewer
@@ -203,30 +285,58 @@ class _AlbumGridState extends State<AlbumGrid> {
             },
             child: Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(18.r),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.35),
-                      blurRadius: 12,
-                      offset: Offset(0, 6),
+                      color: Colors.black.withOpacity(0.35),
+                      blurRadius: 12.r,
+                      offset: Offset(0, 6.h),
                     )
                   ],
                 ),
                 child: ClipRRect(
-                    borderRadius:
-                        const BorderRadius.vertical(top: Radius.circular(12)),
+                    borderRadius: BorderRadius.circular(18.r),
                     child: Container(
                       height: tileHeight.h,
                       child: Stack(children: [
                         Positioned.fill(
                           child: album.file.file.isEmpty
-                              ? Icon(Icons.broken_image)
+                              ? Container(
+                                  color: Colors.grey[850],
+                                  child: Icon(
+                                    Icons.broken_image_outlined,
+                                    color: Colors.white24,
+                                    size: 32.sp,
+                                  ),
+                                )
                               : CachedNetworkImage(
                                   imageUrl: album.file.file,
                                   fit: BoxFit.cover,
                                   width: double.infinity,
+                                  placeholder: (context, url) => Container(
+                                    color: Colors.grey[850],
+                                    alignment: Alignment.center,
+                                    child: SizedBox(
+                                      width: 20.w,
+                                      height: 20.w,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2.w,
+                                        valueColor:
+                                            AlwaysStoppedAnimation<Color>(
+                                          Colors.white24,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
                                   errorWidget: (context, error, stackTrace) {
-                                    return const Icon(Icons.broken_image);
+                                    return Container(
+                                      color: Colors.grey[850],
+                                      child: Icon(
+                                        Icons.broken_image_outlined,
+                                        color: Colors.white24,
+                                        size: 32.sp,
+                                      ),
+                                    );
                                   },
                                 ),
                         ),
@@ -258,7 +368,8 @@ class _AlbumGridState extends State<AlbumGrid> {
                               ),
                             ),
                             child: Text(
-                              album.status.toUpperCase(),
+                              (album.status.isEmpty ? 'Pending' : album.status)
+                                  .toUpperCase(),
                               style: TextStyle(
                                 fontSize: 9.sp,
                                 fontWeight: FontWeight.w600,
@@ -268,6 +379,41 @@ class _AlbumGridState extends State<AlbumGrid> {
                             ),
                           ),
                         ),
+                        // Uploaded date at bottom
+                        if (formattedDate.isNotEmpty)
+                          Positioned(
+                            left: 14.w,
+                            right: 14.w,
+                            bottom: 14.h,
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 10.w,
+                                vertical: 6.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withOpacity(0.12),
+                                borderRadius: BorderRadius.circular(12.r),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.calendar_today,
+                                    size: 11.sp,
+                                    color: Colors.white70,
+                                  ),
+                                  SizedBox(width: 6.w),
+                                  Text(
+                                    formattedDate,
+                                    style: TextStyle(
+                                      fontSize: 11.sp,
+                                      color: Colors.white70,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
                       ]),
                     ))),
           );
