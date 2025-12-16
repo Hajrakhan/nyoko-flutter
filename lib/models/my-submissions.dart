@@ -6,11 +6,9 @@ import 'package:qpc/screens/feed-screen/feed-screen.dart';
 
 class SubmissionsModel {
   SubmissionsModel({
-    this.user,
     this.submissions,
   });
 
-  UserModel? user;
   List<MySubmissionList>? submissions;
 
   factory SubmissionsModel.fromJson(String str) =>
@@ -18,7 +16,6 @@ class SubmissionsModel {
 
   factory SubmissionsModel.fromMap(Map<String, dynamic> json) =>
       SubmissionsModel(
-        user: UserModel.fromMap(json["user"] ?? {}),
         submissions: json["submissions"] == null
             ? []
             : List<MySubmissionList>.from(
@@ -47,10 +44,10 @@ class MySubmissionsModel {
         count: json["count"] ?? 0,
         next: json["next"],
         previous: json["previous"],
-        results: json["results"] == null
+        results: json["submissions"] == null
             ? []
             : List<MySubmissionList>.from(
-                json["results"].map((x) => MySubmissionList.fromMap(x))),
+                json["submissions"].map((x) => MySubmissionList.fromMap(x))),
       );
 }
 

@@ -917,7 +917,7 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
           ),
           SizedBox(width: 4.w),
           Text(
-            label,
+            label.length > 40 ? label.substring(0, 40) + "..." : label,
             style: AppStyles.h10(
               color: ColorConsts.kHeadingsAndLogosColor,
             ),
