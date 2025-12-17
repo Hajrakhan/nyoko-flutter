@@ -7,6 +7,8 @@ import 'package:qpc/splash/auth_controller.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:video_player/video_player.dart';
+import 'package:localstorage/localstorage.dart';
 import 'package:qpc/Utils/consts/color_consts.dart';
 import 'package:qpc/Utils/consts/app_styles.dart';
 import 'package:qpc/screens/common-widgets/appbar-with-notification.dart';
@@ -282,33 +284,40 @@ class _FeedScreenState extends State<FeedScreen> {
   }
 
   Widget _buildGridItem(FeedItem item, int index) {
+    final isVideo = item.type == FeedItemType.new_video;
+    final video = item.video;
+
     return GestureDetector(
-      onTap: () => _openFullScreenViewer(index),
+      onTap: () {
+        _openFullScreenViewer(index);
+      },
       child: Container(
         color: ColorConsts.kCardsColor,
-        child: CachedNetworkImage(
-          imageUrl: item.image?.file ?? "",
-          fit: BoxFit.cover,
-          placeholder: (context, url) => Container(
-            color: ColorConsts.kCardsColor,
-            child: const Center(
-              child: CircularProgressIndicator(
-                color: ColorConsts.blueColor,
-                strokeWidth: 2,
+        child: isVideo
+            ? _buildVideoThumbnail(item)
+            : CachedNetworkImage(
+                imageUrl: item.image?.file ?? "",
+                fit: BoxFit.cover,
+                placeholder: (context, url) => Container(
+                  color: ColorConsts.kCardsColor,
+                  child: const Center(
+                    child: CircularProgressIndicator(
+                      color: ColorConsts.blueColor,
+                      strokeWidth: 2,
+                    ),
+                  ),
+                ),
+                errorWidget: (context, url, error) => Container(
+                  color: ColorConsts.kCardsColor,
+                  child: const Center(
+                    child: Icon(
+                      Icons.error_outline,
+                      color: ColorConsts.kCancelButtonColor,
+                      size: 24,
+                    ),
+                  ),
+                ),
               ),
-            ),
-          ),
-          errorWidget: (context, url, error) => Container(
-            color: ColorConsts.kCardsColor,
-            child: const Center(
-              child: Icon(
-                Icons.error_outline,
-                color: ColorConsts.kCancelButtonColor,
-                size: 24,
-              ),
-            ),
-          ),
-        ),
       ),
     );
   }
@@ -453,6 +462,82 @@ class _FeedScreenState extends State<FeedScreen> {
   }
 }
 
+Widget _buildVideoThumbnail(FeedItem item) {
+  return Stack(
+    fit: StackFit.expand,
+    children: [
+      // Thumbnail or placeholder
+      item.image?.thumbnail.isNotEmpty == true
+          ? CachedNetworkImage(
+              imageUrl: item.image!.thumbnail,
+              fit: BoxFit.cover,
+              errorWidget: (context, url, error) {
+                return Container(
+                  color: ColorConsts.kCardsColor,
+                  child: const Icon(Icons.videocam,
+                      color: Colors.white70, size: 40),
+                );
+              },
+            )
+          : item.video?.thumbnailUrl?.isNotEmpty == true
+              ? CachedNetworkImage(
+                  imageUrl: item.video!.thumbnailUrl ?? "",
+                  fit: BoxFit.cover,
+                  errorWidget: (context, url, error) {
+                    return Container(
+                      color: ColorConsts.kCardsColor,
+                      child: const Icon(Icons.videocam,
+                          color: Colors.white70, size: 40),
+                    );
+                  },
+                )
+              : Container(
+                  color: ColorConsts.kCardsColor,
+                  child: const Icon(Icons.videocam,
+                      color: Colors.white70, size: 40),
+                ),
+      // Play button overlay
+      Container(
+        color: Colors.black26,
+        child: const Center(
+          child: Icon(
+            Icons.play_circle_filled,
+            color: Colors.white,
+            size: 40,
+          ),
+        ),
+      ),
+      // Video indicator badge
+      Positioned(
+        top: 4,
+        left: 4,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+          decoration: BoxDecoration(
+            color: Colors.black87,
+            borderRadius: BorderRadius.circular(4),
+          ),
+          child: const Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.videocam, color: Colors.white, size: 10),
+              SizedBox(width: 4),
+              Text(
+                "VIDEO",
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 9,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
 class FeedItemWidget extends StatefulWidget {
   final FeedItem item;
 
@@ -514,6 +599,20 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
   }
 
   Widget _buildImage() {
+    final isVideo = widget.item.type == FeedItemType.new_video;
+    final video = widget.item.video;
+    final videoUrl = video?.videoUrl;
+
+    if (isVideo && video != null && videoUrl != null && videoUrl.isNotEmpty) {
+      return GestureDetector(
+          onTap: () {
+            _showVideoPlayer(context, videoUrl,
+                video.title.isNotEmpty ? video.title : widget.item.title);
+          },
+          child:
+              Container(height: 220, child: _buildVideoThumbnail(widget.item)));
+    }
+
     return Stack(
       children: [
         CachedNetworkImage(
@@ -541,16 +640,6 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
             ),
           ),
         ),
-        // Container(
-        //   height: 200,
-        //   color: ColorConsts.kCardsColor,
-        //   child: const Center(
-        //     child: Icon(
-        //       Icons.error_outline,
-        //       color: ColorConsts.kCancelButtonColor,
-        //     ),
-        //   ),
-        // ),
         // Bookmark Icon
         if (Get.find<AuthController>().isLoggedIn.value == true)
           Positioned(
@@ -578,6 +667,17 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
                 ),
               )),
       ],
+    );
+  }
+
+  void _showVideoPlayer(BuildContext context, String videoUrl, String title) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) => _VideoPlayerScreen(
+          videoUrl: videoUrl,
+          title: title,
+        ),
+      ),
     );
   }
 
@@ -817,7 +917,7 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
           ),
           SizedBox(width: 4.w),
           Text(
-            label,
+            label.length > 40 ? label.substring(0, 40) + "..." : label,
             style: AppStyles.h10(
               color: ColorConsts.kHeadingsAndLogosColor,
             ),
@@ -835,6 +935,8 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
         return "Featured";
       case FeedItemType.approved_submission:
         return "Approved";
+      case FeedItemType.new_video:
+        return "New Video";
       case FeedItemType.new_location:
         return "New Location";
     }
@@ -847,6 +949,8 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
       case FeedItemType.featured_image:
         return const Color(0xFFFFAA00);
       case FeedItemType.approved_submission:
+        return const Color(0xFF4CAF50);
+      case FeedItemType.new_video:
         return const Color(0xFF4CAF50);
       case FeedItemType.new_location:
         return const Color(0xFFEC407A);
@@ -871,6 +975,195 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
       return "${difference.inMinutes}m ago";
     }
     return "Just now";
+  }
+}
+
+// Video Player Screen
+class _VideoPlayerScreen extends StatefulWidget {
+  final String videoUrl;
+  final String title;
+
+  const _VideoPlayerScreen({
+    required this.videoUrl,
+    required this.title,
+  });
+
+  @override
+  State<_VideoPlayerScreen> createState() => _VideoPlayerScreenState();
+}
+
+class _VideoPlayerScreenState extends State<_VideoPlayerScreen> {
+  VideoPlayerController? _controller;
+  bool _isInitialized = false;
+  bool _isPlaying = false;
+  bool _isLoading = true;
+  String? _errorMessage;
+
+  @override
+  void initState() {
+    super.initState();
+    _initializeVideo();
+  }
+
+  Future<void> _initializeVideo() async {
+    try {
+      // For S3 signed URLs, we don't need Authorization headers
+      // The signature is already in the URL query parameters
+      // Check if it's an S3 URL or a stream endpoint
+      final isS3Url = widget.videoUrl.contains('s3.') ||
+          widget.videoUrl.contains('amazonaws.com');
+
+      Map<String, String> headers = {};
+
+      // Only add Authorization header if it's NOT an S3 signed URL
+      if (!isS3Url) {
+        final LocalStorage storage = LocalStorage('nyoko');
+        final token = storage.getItem('token');
+        if (token != null) {
+          headers['Authorization'] = 'Bearer $token';
+        }
+      }
+
+      print("Initializing video with URL: ${widget.videoUrl}");
+      print("Is S3 URL: $isS3Url");
+
+      // Create controller with or without headers
+      if (headers.isNotEmpty) {
+        _controller = VideoPlayerController.networkUrl(
+          Uri.parse(widget.videoUrl),
+          httpHeaders: headers,
+        );
+      } else {
+        _controller = VideoPlayerController.networkUrl(
+          Uri.parse(widget.videoUrl),
+        );
+      }
+
+      await _controller!.initialize();
+
+      print("Video initialized successfully");
+
+      setState(() {
+        _isInitialized = true;
+        _isLoading = false;
+        _isPlaying = _controller!.value.isPlaying;
+      });
+
+      _controller!.addListener(() {
+        if (mounted) {
+          setState(() {
+            _isPlaying = _controller!.value.isPlaying;
+          });
+        }
+      });
+    } catch (e, stackTrace) {
+      print("Video initialization error: $e");
+      print("Stack trace: $stackTrace");
+      setState(() {
+        _isLoading = false;
+        _errorMessage = 'Failed to load video: ${e.toString()}';
+      });
+    }
+  }
+
+  void _togglePlayPause() {
+    if (_controller == null || !_isInitialized) return;
+
+    setState(() {
+      if (_controller!.value.isPlaying) {
+        _controller!.pause();
+      } else {
+        _controller!.play();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        title: Text(
+          widget.title,
+          style: const TextStyle(color: Colors.white),
+        ),
+      ),
+      body: _isLoading
+          ? const Center(
+              child: CircularProgressIndicator(
+                valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+              ),
+            )
+          : _errorMessage != null
+              ? Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(Icons.error_outline,
+                          color: Colors.red, size: 48),
+                      const SizedBox(height: 16),
+                      Text(
+                        _errorMessage!,
+                        style: const TextStyle(color: Colors.white),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 16),
+                      ElevatedButton(
+                        onPressed: () {
+                          setState(() {
+                            _isLoading = true;
+                            _errorMessage = null;
+                          });
+                          _initializeVideo();
+                        },
+                        child: const Text('Retry'),
+                      ),
+                    ],
+                  ),
+                )
+              : _isInitialized && _controller != null
+                  ? Center(
+                      child: AspectRatio(
+                        aspectRatio: _controller!.value.aspectRatio,
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            VideoPlayer(_controller!),
+                            GestureDetector(
+                              onTap: _togglePlayPause,
+                              child: Container(
+                                color: Colors.transparent,
+                                child: _isPlaying
+                                    ? const SizedBox.shrink()
+                                    : const Icon(
+                                        Icons.play_circle_filled,
+                                        color: Colors.white,
+                                        size: 80,
+                                      ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    )
+                  : const Center(
+                      child: CircularProgressIndicator(
+                        valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                      ),
+                    ),
+    );
   }
 }
 
@@ -903,6 +1196,75 @@ class FeedImage {
       featured: json['featured'] ?? false,
       tags: List<String>.from(json['tags'] ?? []),
       dateCreated: json['date_created'] ?? '',
+    );
+  }
+}
+
+class FeedVideo {
+  final int id;
+  final String title;
+  final String description;
+  final double duration;
+  final int fileSize;
+  final Map<String, dynamic> metadata;
+  final int viewsCount;
+  final int location;
+  final int locationId;
+  final String locationName;
+  final bool isActive;
+  final String dateCreated;
+  final String? videoUrl;
+  final String? videoFile;
+  final String? thumbnail;
+  final String? thumbnailUrl;
+
+  FeedVideo({
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.duration,
+    required this.fileSize,
+    required this.metadata,
+    required this.viewsCount,
+    required this.location,
+    required this.locationId,
+    required this.locationName,
+    required this.isActive,
+    required this.dateCreated,
+    this.thumbnail,
+    this.thumbnailUrl,
+    this.videoUrl,
+    this.videoFile,
+  });
+
+  factory FeedVideo.fromJson(Map<String, dynamic> json) {
+    // Extract video URL from direct field or metadata
+    String? videoUrl;
+    if (json['video_url'] != null) {
+      videoUrl = json['video_url'] as String?;
+    } else if (json['metadata'] != null && json['metadata'] is Map) {
+      final metadata = json['metadata'] as Map<String, dynamic>;
+      videoUrl =
+          metadata['video_url'] as String? ?? metadata['videoUrl'] as String?;
+    }
+
+    return FeedVideo(
+      id: json['id'] ?? 0,
+      title: json['title'] ?? '',
+      description: json['description'] ?? '',
+      duration: (json['duration'] ?? 0).toDouble(),
+      fileSize: json['file_size'] ?? 0,
+      metadata: json['metadata'] ?? {},
+      viewsCount: json['views_count'] ?? 0,
+      location: json['location'] ?? 0,
+      locationId: json['location_id'] ?? 0,
+      locationName: json['location_name'] ?? '',
+      isActive: json['is_active'] ?? false,
+      dateCreated: json['date_created'] ?? '',
+      videoUrl: videoUrl,
+      videoFile: json['video_file'] as String?,
+      thumbnail: json['thumbnail'] ?? '',
+      thumbnailUrl: json['thumbnail_url'] ?? '',
     );
   }
 }
@@ -994,7 +1356,8 @@ enum FeedItemType {
   new_image,
   approved_submission,
   new_location,
-  featured_image
+  featured_image,
+  new_video
 }
 
 class FeedItem {
@@ -1009,6 +1372,7 @@ class FeedItem {
   final FeedLocation? location;
   final FeedSubmission? submission;
   bool? isBookmarked;
+  final FeedVideo? video;
 
   FeedItem(
       {required this.id,
@@ -1019,6 +1383,7 @@ class FeedItem {
       this.user,
       required this.dateCreated,
       required this.metadata,
+      this.video,
       this.location,
       this.submission,
       this.isBookmarked});
@@ -1029,7 +1394,7 @@ class FeedItem {
       isBookmarked: json['is_bookmarked'] ?? false,
       type: _parseFeedItemType(json['type']),
       title: json['title'] ?? '',
-
+      video: json['video'] != null ? FeedVideo.fromJson(json['video']) : null,
       description: json['description'] ?? '',
       image: json['image'] != null ? FeedImage.fromJson(json['image']) : null,
       user: json['user'] != null ? FeedUser.fromJson(json['user']) : null,
@@ -1038,6 +1403,7 @@ class FeedItem {
       location: json['location'] != null
           ? FeedLocation.fromJson(json['location'])
           : null,
+
       // submission: json['submission'] != null
       //     ? FeedSubmission.fromJson(json['submission'])
       //     : null,
@@ -1054,6 +1420,8 @@ class FeedItem {
         return FeedItemType.new_location;
       case 'featured_image':
         return FeedItemType.featured_image;
+      case 'new_video':
+        return FeedItemType.new_video;
       default:
         return FeedItemType.new_image;
     }

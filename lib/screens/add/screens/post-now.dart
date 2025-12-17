@@ -1,6 +1,8 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
@@ -13,6 +15,9 @@ import 'package:qpc/not-used-screen/bookings/create-booking/controller/create-bo
 import 'package:qpc/not-used-screen/bookings/create-booking/widgets/select-location-screen.dart';
 import 'package:qpc/splash/auth_controller.dart';
 import 'package:http/http.dart' as http;
+import 'package:video_player/video_player.dart';
+import 'package:video_thumbnail/video_thumbnail.dart';
+import 'package:path_provider/path_provider.dart';
 
 class PostNowScreen extends StatefulWidget {
   const PostNowScreen({super.key});
@@ -33,8 +38,21 @@ class _PostNowScreenState extends State<PostNowScreen> {
       Get.put(CreateBookingController());
   AuthController authController = Get.find<AuthController>();
 
-  // Selected images (max 5)
+  // Selected media (either images OR video, not both)
   List<XFile> selectedImages = [];
+  XFile? selectedVideo;
+  VideoPlayerController? _videoController;
+  Future<void>? _videoInitFuture;
+  String videoError = "";
+  static const double _maxVideoSizeMB = 100; // 100 MB max per API
+  final Duration _maxVideoDuration =
+      const Duration(seconds: 30); // 30 seconds max per API
+
+  bool get _hasSelectedMedia =>
+      selectedImages.isNotEmpty || selectedVideo != null;
+
+  bool get _hasImages => selectedImages.isNotEmpty;
+  bool get _hasVideo => selectedVideo != null;
   @override
   void initState() {
     // TODO: implement initState
@@ -46,6 +64,12 @@ class _PostNowScreenState extends State<PostNowScreen> {
     isAuthenticated = authController.isUserLoggedIn;
 
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    _videoController?.dispose();
+    super.dispose();
   }
 
   @override
@@ -66,10 +90,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
               const SizedBox(height: 20),
               // Header
               _buildHeader(),
-              SizedBox(
-                height: 20,
-              ),
-              // Step Content
+
               Expanded(
                 child: _buildStepContent(),
               ),
@@ -152,7 +173,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
         if (currentStep <= (isAuthenticated ? 3 : 4)) ...[
           if (currentStep <= 2)
             Text(
-              "Post a Photo on the Map",
+              "Post a Media (Photo or Video) on the Map",
               style:
                   AppStyles.h20Bold(color: ColorConsts.kHeadingsAndLogosColor),
             ),
@@ -301,95 +322,253 @@ class _PostNowScreenState extends State<PostNowScreen> {
   }
 
   Widget _buildImageUploadStep() {
-    return Container(
-      child: Column(
-        children: [
-          // Image Grid
-
-          selectedImages.isEmpty
-              ? Container(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Show video section if no images selected
+        if (!_hasImages && !_hasVideo) _buildVideoSection(),
+        const SizedBox(height: 20),
+        // Show image section if no video selected
+        if (!_hasVideo)
+          _hasImages
+              ? Expanded(
+                  child: Container(
+                    width: double.infinity,
+                    constraints: const BoxConstraints(maxWidth: 400),
+                    child: _buildImageGrid(),
+                  ),
+                )
+              : Container(
                   width: double.infinity,
                   constraints: const BoxConstraints(maxWidth: 400),
-                  child: _buildUploadButton())
-              : Expanded(
-                  child: Container(
-                      width: double.infinity,
-                      constraints: const BoxConstraints(maxWidth: 400),
-                      child: _buildImageGrid())),
-
-          SizedBox(
-            height: 30,
-          ),
-
-          // Navigation Buttons
-          Container(
-            width: double.infinity,
-            constraints: const BoxConstraints(maxWidth: 400),
-            child: Row(
-              children: [
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: _handlePrevious,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.transparent,
-                      foregroundColor: ColorConsts.kHeadingsAndLogosColor,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15),
-                        side:
-                            const BorderSide(color: ColorConsts.kBodyTextColor),
-                      ),
-                    ),
-                    child: Text(
-                      "Previous",
-                      style: AppStyles.bodyBold(),
-                    ),
-                  ),
+                  child: _buildUploadButton(),
                 ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: (selectedImages.isEmpty || isUploading)
-                        ? null
-                        : (isAuthenticated ? _handleSubmit : _handleNext),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.grey[300],
-                      foregroundColor: Colors.black,
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15),
-                      ),
-                    ),
-                    child: isUploading
-                        ? Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              const SizedBox(
-                                width: 20,
-                                height: 20,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  valueColor: AlwaysStoppedAnimation<Color>(
-                                      Colors.black),
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              Text(
-                                "Uploading...",
-                                style: AppStyles.bodyBold(color: Colors.black),
-                              ),
-                            ],
-                          )
-                        : Text(
-                            isAuthenticated ? "Submit" : "Next",
-                            style: AppStyles.bodyBold(color: Colors.black),
-                          ),
-                  ),
-                ),
-              ],
+        // Show video preview if video is selected
+        if (_hasVideo)
+          Flexible(
+            child: Container(
+              width: double.infinity,
+              constraints: const BoxConstraints(
+                maxWidth: 400,
+                maxHeight: 300, // Constrain height to prevent overflow
+              ),
+              child: _buildVideoPreview(),
             ),
           ),
-          const SizedBox(height: 32),
+        const SizedBox(height: 30),
+        Container(
+          width: double.infinity,
+          constraints: const BoxConstraints(maxWidth: 400),
+          child: Row(
+            children: [
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: _handlePrevious,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.transparent,
+                    foregroundColor: ColorConsts.kHeadingsAndLogosColor,
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(15),
+                      side: const BorderSide(color: ColorConsts.kBodyTextColor),
+                    ),
+                  ),
+                  child: Text(
+                    "Previous",
+                    style: AppStyles.bodyBold(),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: (!_hasSelectedMedia || isUploading)
+                      ? null
+                      : (isAuthenticated ? _handleSubmit : _handleNext),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.grey[300],
+                    foregroundColor: Colors.black,
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                  ),
+                  child: isUploading
+                      ? Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                valueColor:
+                                    AlwaysStoppedAnimation<Color>(Colors.black),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              "Uploading...",
+                              style: AppStyles.bodyBold(color: Colors.black),
+                            ),
+                          ],
+                        )
+                      : Text(
+                          isAuthenticated ? "Submit" : "Next",
+                          style: AppStyles.bodyBold(color: Colors.black),
+                        ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 32),
+      ],
+    );
+  }
+
+  Widget _buildVideoSection() {
+    return Container(
+      width: double.infinity,
+      constraints: const BoxConstraints(maxWidth: 400),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _buildVideoUploadButton(),
+          if (videoError.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(
+              videoError,
+              style: AppStyles.h10(color: ColorConsts.kCancelButtonColor),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildVideoUploadButton() {
+    return GestureDetector(
+      onTap: (isUploading || _hasImages) ? null : _pickVideo,
+      child: Container(
+        width: double.infinity,
+        height: 160,
+        decoration: BoxDecoration(
+          color: ColorConsts.kCardsColor,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: Colors.white.withOpacity(0.08)),
+        ),
+        padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 16),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                border: Border.all(color: ColorConsts.kBodyTextColor),
+                borderRadius: BorderRadius.circular(50),
+              ),
+              child: const Icon(
+                Icons.videocam,
+                color: ColorConsts.kBodyTextColor,
+                size: 24,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              _hasImages
+                  ? "Remove photos first to upload video"
+                  : "Upload a short video (max 30 seconds)",
+              style: AppStyles.h10(color: ColorConsts.kBodyTextColor),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              "Supported formats: MP4, MOV, AVI, MKV, WebM",
+              style: AppStyles.h10(color: Colors.white70),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildVideoPreview() {
+    final controller = _videoController;
+    if (controller == null || selectedVideo == null) {
+      return const SizedBox.shrink();
+    }
+    final aspectRatio =
+        controller.value.isInitialized ? controller.value.aspectRatio : 16 / 9;
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.black,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.white.withOpacity(0.1)),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          AspectRatio(
+            aspectRatio: aspectRatio,
+            child: FutureBuilder(
+              future: _videoInitFuture,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.done &&
+                    controller.value.isInitialized) {
+                  return GestureDetector(
+                    onTap: _toggleVideoPlayback,
+                    child: VideoPlayer(controller),
+                  );
+                }
+                return const Center(
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: Colors.white,
+                  ),
+                );
+              },
+            ),
+          ),
+          Positioned(
+            top: 8,
+            right: 8,
+            child: GestureDetector(
+              onTap: _removeSelectedVideo,
+              child: Container(
+                width: 28,
+                height: 28,
+                decoration: BoxDecoration(
+                  color: Colors.black54,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: const Icon(
+                  Icons.close,
+                  color: Colors.white,
+                  size: 18,
+                ),
+              ),
+            ),
+          ),
+          if (controller.value.isInitialized)
+            GestureDetector(
+              onTap: _toggleVideoPlayback,
+              child: Container(
+                width: 56,
+                height: 56,
+                decoration: BoxDecoration(
+                  color: Colors.black45,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  controller.value.isPlaying ? Icons.pause : Icons.play_arrow,
+                  color: Colors.white,
+                  size: 30,
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -397,7 +576,9 @@ class _PostNowScreenState extends State<PostNowScreen> {
 
   Widget _buildUploadButton() {
     return GestureDetector(
-      onTap: (isUploading || selectedImages.length >= 5) ? null : _pickImages,
+      onTap: (isUploading || selectedImages.length >= 5 || _hasVideo)
+          ? null
+          : _pickImages,
       child: Container(
         width: double.infinity,
         height: 200,
@@ -424,9 +605,11 @@ class _PostNowScreenState extends State<PostNowScreen> {
             Text(
               isUploading
                   ? "Uploading..."
-                  : selectedImages.length < 5
-                      ? "Upload Pictures by clicking here (${selectedImages.length}/5)"
-                      : "Maximum 5 images selected",
+                  : _hasVideo
+                      ? "Remove video first to upload photos"
+                      : selectedImages.length < 5
+                          ? "Upload Pictures by clicking here (${selectedImages.length}/5)"
+                          : "Maximum 5 images selected",
               style: AppStyles.h10(color: ColorConsts.kBodyTextColor),
               textAlign: TextAlign.center,
             ),
@@ -464,6 +647,29 @@ class _PostNowScreenState extends State<PostNowScreen> {
         return _buildImageItem(image, imageIndex);
       },
     );
+  }
+
+  void _toggleVideoPlayback() {
+    final controller = _videoController;
+    if (controller == null) return;
+    setState(() {
+      if (controller.value.isPlaying) {
+        controller.pause();
+      } else {
+        controller.play();
+      }
+    });
+  }
+
+  void _removeSelectedVideo() {
+    _videoController?.pause();
+    _videoController?.dispose();
+    setState(() {
+      selectedVideo = null;
+      _videoController = null;
+      _videoInitFuture = null;
+      videoError = "";
+    });
   }
 
   Widget _buildImageItem(XFile image, int index) {
@@ -674,7 +880,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
       case 1:
         return "Choose a location on map";
       case 2:
-        return "Upload Pictures of that location";
+        return "Upload Media (Photo or Video) of that location";
       case 3:
         return isAuthenticated ? "" : "Enter your email address";
       default:
@@ -715,8 +921,80 @@ class _PostNowScreenState extends State<PostNowScreen> {
     }
   }
 
+  Future<void> _pickVideo() async {
+    try {
+      // Clear images if video is selected
+      if (_hasImages) {
+        setState(() {
+          selectedImages.clear();
+        });
+      }
+
+      final picker = ImagePicker();
+      final XFile? video = await picker.pickVideo(
+        source: ImageSource.gallery,
+        maxDuration: _maxVideoDuration,
+      );
+      if (video == null) return;
+
+      // Check file size (100 MB max)
+      final sizeInBytes = await video.length();
+      final sizeInMB = sizeInBytes / (1024 * 1024);
+      if (sizeInMB > _maxVideoSizeMB) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+                "Video must be smaller than ${_maxVideoSizeMB.toInt()} MB."),
+            backgroundColor: Colors.orange,
+          ),
+        );
+        return;
+      }
+
+      // Check file extension
+      final extension = video.path.split('.').last.toLowerCase();
+      const allowedExtensions = ['mp4', 'mov', 'avi', 'mkv', 'webm'];
+      if (!allowedExtensions.contains(extension)) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content:
+                Text("Unsupported format. Allowed: MP4, MOV, AVI, MKV, WebM"),
+            backgroundColor: Colors.orange,
+          ),
+        );
+        return;
+      }
+
+      _videoController?.pause();
+      _videoController?.dispose();
+      final controller = VideoPlayerController.file(File(video.path));
+
+      setState(() {
+        selectedVideo = video;
+        _videoController = controller;
+        _videoInitFuture = controller.initialize().then((_) {
+          controller.setLooping(true);
+          return;
+        });
+        videoError = "";
+      });
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("Error picking video: $e")),
+      );
+    }
+  }
+
   void _pickImages() async {
     try {
+      // Clear video if images are selected
+      if (_hasVideo) {
+        _removeSelectedVideo();
+      }
+
       final images = await pickImages(
         maxWidth: 1920,
         maxHeight: 1080,
@@ -775,10 +1053,11 @@ class _PostNowScreenState extends State<PostNowScreen> {
       }
     }
 
-    if (selectedImages.isEmpty) {
+    if (!_hasSelectedMedia) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-            content: Text("Please select at least one image to upload.")),
+            content:
+                Text("Please select at least one image or video to upload.")),
       );
       return;
     }
@@ -788,10 +1067,8 @@ class _PostNowScreenState extends State<PostNowScreen> {
     });
 
     try {
-      // Use selected images directly
-      List<XFile> imageFiles = selectedImages;
-
       // Prepare request body
+      EasyLoading.show(status: "Uploading...");
       Map<String, dynamic> requestBody = {
         'location_name': createBookingController.location.value,
         'location_latitude':
@@ -810,21 +1087,52 @@ class _PostNowScreenState extends State<PostNowScreen> {
         requestBody['customer_email'] = email;
       }
 
-      // Generate location_id if needed (similar to NextJS implementation)
+      // Generate location_id if needed
       String locationId =
           '${createBookingController.myLocation.value.latitude}-${createBookingController.myLocation.value.longitude}';
       requestBody['location_id'] = locationId;
 
-      print("Submitting with data: $requestBody");
-      print("Number of images: ${imageFiles.length}");
+      http.StreamedResponse response;
 
-      // Make the API call
-      http.StreamedResponse response = await ApiWrapper.uploadMapLocationImages(
-        '/files/map-location-image-submission/upload/',
-        imageFiles: imageFiles,
-        body: requestBody,
-        isauthenticated: isAuthenticated,
-      );
+      if (_hasVideo && selectedVideo != null) {
+        // Generate thumbnail from video
+        XFile? thumbnailFile;
+        try {
+          thumbnailFile = await _generateVideoThumbnail(selectedVideo!);
+        } catch (e) {
+          print("Error generating thumbnail: $e");
+          // Continue without thumbnail if generation fails
+        }
+
+        // Upload video using Videos API
+        print("Submitting video with data: $requestBody");
+        response = await ApiWrapper.uploadVideo(
+          videoFile: selectedVideo!,
+          thumbnail: thumbnailFile,
+          isauthenticated: isAuthenticated,
+          locationId: requestBody['location_id'] as String?,
+          locationName: requestBody['location_name'] as String?,
+          locationLatitude: requestBody['location_latitude'] as String?,
+          locationLongitude: requestBody['location_longitude'] as String?,
+          customerEmail: requestBody['customer_email'] as String?,
+        );
+      } else if (_hasImages) {
+        // Upload images using map location images API
+        List<XFile> imageFiles = List<XFile>.from(selectedImages);
+        print("Submitting images with data: $requestBody");
+        print("Number of images: ${imageFiles.length}");
+        response = await ApiWrapper.uploadMapLocationImages(
+          '/files/map-location-image-submission/upload/',
+          imageFiles: imageFiles,
+          videoFile: null,
+          body: requestBody,
+          isauthenticated: isAuthenticated,
+        );
+      } else {
+        throw Exception("No media selected");
+      }
+
+      final responseBody = await response.stream.bytesToString();
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         // Success - move to success step
@@ -833,20 +1141,35 @@ class _PostNowScreenState extends State<PostNowScreen> {
         });
       } else {
         // Handle error response
-        String responseBody = await response.stream.bytesToString();
-        print("Error response: $responseBody");
-        throw Exception(
-            "Failed to submit images. Status: ${response.statusCode}");
+        Map<String, dynamic>? errorData;
+        try {
+          errorData = json.decode(responseBody);
+        } catch (e) {
+          // Not JSON, use raw response
+        }
+
+        String errorMessage =
+            _hasVideo ? "Failed to upload video" : "Failed to submit images";
+        if (errorData != null) {
+          if (errorData.containsKey('error')) {
+            errorMessage = errorData['error'].toString();
+          } else if (errorData.containsKey('video_file')) {
+            errorMessage = errorData['video_file'].toString();
+          }
+        }
+
+        throw Exception(errorMessage);
       }
     } catch (error) {
       print("Upload error: $error");
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text("Failed to upload images: ${error.toString()}"),
+          content: Text("Failed to upload: ${error.toString()}"),
           backgroundColor: Colors.red,
         ),
       );
     } finally {
+      EasyLoading.dismiss();
       setState(() {
         isUploading = false;
       });
@@ -855,5 +1178,48 @@ class _PostNowScreenState extends State<PostNowScreen> {
 
   bool _isValidEmail(String email) {
     return RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(email);
+  }
+
+  Future<XFile?> _generateVideoThumbnail(XFile videoFile) async {
+    try {
+      print("Generating thumbnail for video: ${videoFile.path}");
+
+      // Get temporary directory for storing thumbnail
+      final tempDir = await getTemporaryDirectory();
+
+      // Generate thumbnail at 1 second (or middle of video if shorter)
+      // Using video_thumbnail package
+      final thumbnailPath = await VideoThumbnail.thumbnailFile(
+        video: videoFile.path,
+        thumbnailPath: tempDir.path,
+        imageFormat: ImageFormat.JPEG,
+        timeMs: 1000, // Extract frame at 1 second
+        quality: 75, // Quality 0-100
+        maxWidth: 1280, // Max width for thumbnail
+        maxHeight: 720, // Max height for thumbnail
+      );
+
+      if (thumbnailPath != null && File(thumbnailPath).existsSync()) {
+        print("Thumbnail generated successfully: $thumbnailPath");
+        return XFile(thumbnailPath);
+      } else {
+        print("Thumbnail generation returned null or file doesn't exist");
+        return null;
+      }
+    } catch (e, stackTrace) {
+      print("Error generating thumbnail: $e");
+      print("Stack trace: $stackTrace");
+
+      // Check if it's a MissingPluginException (plugin not registered)
+      if (e.toString().contains('MissingPluginException')) {
+        print(
+            "Video thumbnail plugin not registered. Please rebuild the app after adding the package.");
+        print("Run: flutter clean && flutter pub get && flutter run");
+      }
+
+      // If thumbnail generation fails, continue without thumbnail
+      // The backend can generate one if needed
+      return null;
+    }
   }
 }

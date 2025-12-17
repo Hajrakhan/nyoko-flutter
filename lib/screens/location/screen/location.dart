@@ -6,6 +6,9 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:video_player/video_player.dart';
+import 'package:localstorage/localstorage.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:qpc/Utils/widgets/map-theme.dart';
 import 'package:qpc/backend/search.dart';
 import 'package:qpc/backend/locations.dart';
@@ -273,6 +276,71 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
     });
   }
 
+  Widget _buildTakeMeThereButton() {
+    return Material(
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(24),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(24),
+        onTap: () async {
+          String googleUrl =
+              'https://www.google.com/maps/search/?api=1&query=${controller.location.value!.latitude},${controller.location.value!.longitude}';
+          print(googleUrl);
+
+          // Track navigation to location
+          try {
+            Analytics.trackCustomEvent('location_navigation', 'other',
+                metadata: {
+                  'location_id': controller.location.value!.id,
+                  'location_name': controller.location.value!.name,
+                  'location_slug': widget.slug,
+                  'action': 'take_me_there',
+                  'google_maps_url': googleUrl,
+                  'latitude': controller.location.value!.latitude,
+                  'longitude': controller.location.value!.longitude,
+                });
+          } catch (e) {
+            print('Error tracking location navigation: $e');
+          }
+
+          if (await canLaunchUrl(Uri.parse(googleUrl))) {
+            await launchUrl(Uri.parse(googleUrl));
+          } else {
+            throw 'Could not open the map';
+          }
+        },
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
+          decoration: BoxDecoration(
+            color: Colors.black.withOpacity(0.55),
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(
+              color: Colors.white.withOpacity(0.3),
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.navigation,
+                color: Colors.white,
+                size: 18,
+              ),
+              const SizedBox(width: 6),
+              Text(
+                'Take me there',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Future<Position?> _getCurrentPosition() async {
     try {
       bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
@@ -522,8 +590,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (location.images.isNotEmpty &&
-                      (location.images.first.file?.isNotEmpty ?? false))
+                  if (location.images.isNotEmpty)
                     Stack(
                       children: [
                         SizedBox(
@@ -536,6 +603,11 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                             itemCount: location.images.length,
                             itemBuilder: (context, index) {
                               final img = location.images[index];
+                              final isVideo = img.type != null &&
+                                  img.type!.toLowerCase() == 'video';
+
+                              // Get video URL from metadata or file
+                              String? videoUrl;
                               return InkWell(
                                   onTap: () {
                                     // Track image gallery tap
@@ -548,7 +620,10 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                                             'image_index': index,
                                             'total_images':
                                                 location.images.length,
-                                            'action': 'view_gallery',
+                                            'action': isVideo
+                                                ? 'view_video'
+                                                : 'view_gallery',
+                                            'is_video': isVideo,
                                           });
                                     } catch (e) {
                                       print(
@@ -561,23 +636,26 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                                                 PhotographerPortfolioMobile(
                                                     images: location.images)));
                                   },
-                                  child: Image.network(
-                                    img.file ?? '',
-                                    width: double.infinity,
-                                    height: isTablet ? 500 : 360,
-                                    fit: BoxFit.cover,
-                                    errorBuilder:
-                                        (context, error, stackTrace) =>
-                                            Container(
-                                      height: 360,
-                                      color: ColorConsts.kBodyTextColor,
-                                      child: const Icon(
-                                          Icons.image_not_supported,
-                                          size: 48,
-                                          color:
-                                              ColorConsts.kCancelButtonColor),
-                                    ),
-                                  ));
+                                  child: isVideo
+                                      ? _buildVideoThumbnail(
+                                          img, videoUrl, isTablet)
+                                      : Image.network(
+                                          img.file ?? '',
+                                          width: double.infinity,
+                                          height: isTablet ? 500 : 360,
+                                          fit: BoxFit.cover,
+                                          errorBuilder:
+                                              (context, error, stackTrace) =>
+                                                  Container(
+                                            height: 360,
+                                            color: ColorConsts.kBodyTextColor,
+                                            child: const Icon(
+                                                Icons.image_not_supported,
+                                                size: 48,
+                                                color: ColorConsts
+                                                    .kCancelButtonColor),
+                                          ),
+                                        ));
                             },
                           ),
                         ),
@@ -892,77 +970,12 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                       ),
                       SizedBox(height: 12.h),
                       _buildVisitedFlag(),
+                      SizedBox(height: 12.h),
+                      _buildTakeMeThereButton()
                     ],
                   ),
                 ),
               ),
-
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: Container(
-                decoration: BoxDecoration(
-                  // color: ColorConsts.kBackgroundColor.withValues(alpha: 0.98),
-                  boxShadow: [
-                    BoxShadow(
-                      // color: ColorConsts.kBodyTextColor.withValues(alpha: 0.10),
-                      blurRadius: 16,
-                      offset: const Offset(0, -4),
-                    ),
-                  ],
-                ),
-                child: SizedBox(
-                  width: double.infinity,
-                  height: 50,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: ColorConsts.kBodyTextColor,
-                      elevation: 4,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                    ),
-                    onPressed: () async {
-                      String googleUrl =
-                          'https://www.google.com/maps/search/?api=1&query=${location.latitude},${location.longitude}';
-                      print(googleUrl);
-
-                      // Track navigation to location
-                      try {
-                        Analytics.trackCustomEvent(
-                            'location_navigation', 'other',
-                            metadata: {
-                              'location_id': location.id,
-                              'location_name': location.name,
-                              'location_slug': widget.slug,
-                              'action': 'take_me_there',
-                              'google_maps_url': googleUrl,
-                              'latitude': location.latitude,
-                              'longitude': location.longitude,
-                            });
-                      } catch (e) {
-                        print('Error tracking location navigation: $e');
-                      }
-
-                      if (await canLaunchUrl(Uri.parse(googleUrl))) {
-                        await launchUrl(Uri.parse(googleUrl));
-                      } else {
-                        throw 'Could not open the map';
-                      }
-                    },
-                    child: const Text(
-                      'Take me there',
-                      style: TextStyle(
-                        color: ColorConsts.kBackgroundColor,
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
           ],
         );
       }),
@@ -975,6 +988,312 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
       isScrollControlled: true,
       backgroundColor: Colors.black,
       builder: (context) => SaveToCollectionSheet(location: location),
+    );
+  }
+
+  Widget _buildVideoThumbnail(dynamic img, String? videoUrl, bool isTablet) {
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        // Video thumbnail
+        (img.thumbnail != null && img.thumbnail.toString().isNotEmpty)
+            ? CachedNetworkImage(
+                imageUrl: img.thumbnail.toString(),
+                width: double.infinity,
+                height: isTablet ? 500 : 360,
+                fit: BoxFit.cover,
+                placeholder: (context, url) => Container(
+                  height: isTablet ? 500 : 360,
+                  color: ColorConsts.kCardsColor,
+                  child: const Center(
+                    child: CircularProgressIndicator(
+                      color: ColorConsts.blueColor,
+                      strokeWidth: 2,
+                    ),
+                  ),
+                ),
+                errorWidget: (context, url, error) {
+                  return img.file != null && img.file.toString().isNotEmpty
+                      ? CachedNetworkImage(
+                          imageUrl: img.file.toString(),
+                          width: double.infinity,
+                          height: isTablet ? 500 : 360,
+                          fit: BoxFit.cover,
+                          errorWidget: (context, url, error) => Container(
+                            height: isTablet ? 500 : 360,
+                            color: ColorConsts.kCardsColor,
+                            child: const Icon(
+                              Icons.videocam,
+                              color: Colors.white70,
+                              size: 40,
+                            ),
+                          ),
+                        )
+                      : Container(
+                          height: isTablet ? 500 : 360,
+                          color: ColorConsts.kCardsColor,
+                          child: const Icon(
+                            Icons.videocam,
+                            color: Colors.white70,
+                            size: 40,
+                          ),
+                        );
+                },
+              )
+            : img.file != null && img.file.toString().isNotEmpty
+                ? CachedNetworkImage(
+                    imageUrl: img.file.toString(),
+                    width: double.infinity,
+                    height: isTablet ? 500 : 360,
+                    fit: BoxFit.cover,
+                    errorWidget: (context, url, error) => Container(
+                      height: isTablet ? 500 : 360,
+                      color: ColorConsts.kCardsColor,
+                      child: const Icon(
+                        Icons.videocam,
+                        color: Colors.white70,
+                        size: 40,
+                      ),
+                    ),
+                  )
+                : Container(
+                    height: isTablet ? 500 : 360,
+                    color: ColorConsts.kCardsColor,
+                    child: const Icon(
+                      Icons.videocam,
+                      color: Colors.white70,
+                      size: 40,
+                    ),
+                  ),
+        // Play button overlay
+        Container(
+          height: isTablet ? 500 : 360,
+          color: Colors.black26,
+          child: const Center(
+            child: Icon(
+              Icons.play_circle_filled,
+              color: Colors.white,
+              size: 60,
+            ),
+          ),
+        ),
+        // Video indicator badge
+        Positioned(
+          top: 12,
+          left: 12,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: Colors.black87,
+              borderRadius: BorderRadius.circular(4),
+            ),
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.videocam, color: Colors.white, size: 12),
+                SizedBox(width: 4),
+                Text(
+                  "VIDEO",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+// Video Player Screen
+class _VideoPlayerScreen extends StatefulWidget {
+  final String videoUrl;
+  final String title;
+
+  const _VideoPlayerScreen({
+    required this.videoUrl,
+    required this.title,
+  });
+
+  @override
+  State<_VideoPlayerScreen> createState() => _VideoPlayerScreenState();
+}
+
+class _VideoPlayerScreenState extends State<_VideoPlayerScreen> {
+  VideoPlayerController? _controller;
+  bool _isInitialized = false;
+  bool _isPlaying = false;
+  bool _isLoading = true;
+  String? _errorMessage;
+
+  @override
+  void initState() {
+    super.initState();
+    _initializeVideo();
+  }
+
+  Future<void> _initializeVideo() async {
+    try {
+      // For S3 signed URLs, we don't need Authorization headers
+      // The signature is already in the URL query parameters
+      // Check if it's an S3 URL or a stream endpoint
+      final isS3Url = widget.videoUrl.contains('s3.') ||
+          widget.videoUrl.contains('amazonaws.com');
+
+      Map<String, String> headers = {};
+
+      // Only add Authorization header if it's NOT an S3 signed URL
+      if (!isS3Url) {
+        final LocalStorage storage = LocalStorage('nyoko');
+        final token = storage.getItem('token');
+        if (token != null) {
+          headers['Authorization'] = 'Bearer $token';
+        }
+      }
+
+      print("Initializing video with URL: ${widget.videoUrl}");
+      print("Is S3 URL: $isS3Url");
+
+      // Create controller with or without headers
+      if (headers.isNotEmpty) {
+        _controller = VideoPlayerController.networkUrl(
+          Uri.parse(widget.videoUrl),
+          httpHeaders: headers,
+        );
+      } else {
+        _controller = VideoPlayerController.networkUrl(
+          Uri.parse(widget.videoUrl),
+        );
+      }
+
+      await _controller!.initialize();
+
+      print("Video initialized successfully");
+
+      setState(() {
+        _isInitialized = true;
+        _isLoading = false;
+        _isPlaying = _controller!.value.isPlaying;
+      });
+
+      _controller!.addListener(() {
+        if (mounted) {
+          setState(() {
+            _isPlaying = _controller!.value.isPlaying;
+          });
+        }
+      });
+    } catch (e, stackTrace) {
+      print("Video initialization error: $e");
+      print("Stack trace: $stackTrace");
+      setState(() {
+        _isLoading = false;
+        _errorMessage = 'Failed to load video: ${e.toString()}';
+      });
+    }
+  }
+
+  void _togglePlayPause() {
+    if (_controller == null || !_isInitialized) return;
+
+    setState(() {
+      if (_controller!.value.isPlaying) {
+        _controller!.pause();
+      } else {
+        _controller!.play();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        title: Text(
+          widget.title,
+          style: const TextStyle(color: Colors.white),
+        ),
+      ),
+      body: _isLoading
+          ? const Center(
+              child: CircularProgressIndicator(
+                valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+              ),
+            )
+          : _errorMessage != null
+              ? Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(Icons.error_outline,
+                          color: Colors.red, size: 48),
+                      const SizedBox(height: 16),
+                      Text(
+                        _errorMessage!,
+                        style: const TextStyle(color: Colors.white),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 16),
+                      ElevatedButton(
+                        onPressed: () {
+                          setState(() {
+                            _isLoading = true;
+                            _errorMessage = null;
+                          });
+                          _initializeVideo();
+                        },
+                        child: const Text('Retry'),
+                      ),
+                    ],
+                  ),
+                )
+              : _isInitialized && _controller != null
+                  ? Center(
+                      child: AspectRatio(
+                        aspectRatio: _controller!.value.aspectRatio,
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            VideoPlayer(_controller!),
+                            GestureDetector(
+                              onTap: _togglePlayPause,
+                              child: Container(
+                                color: Colors.transparent,
+                                child: _isPlaying
+                                    ? const SizedBox.shrink()
+                                    : const Icon(
+                                        Icons.play_circle_filled,
+                                        color: Colors.white,
+                                        size: 80,
+                                      ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    )
+                  : const Center(
+                      child: CircularProgressIndicator(
+                        valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                      ),
+                    ),
     );
   }
 }

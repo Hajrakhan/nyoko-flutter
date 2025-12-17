@@ -11,6 +11,8 @@ import 'package:qpc/models/my-submissions.dart';
 import 'package:qpc/models/portfolio-images.dart';
 import 'package:qpc/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
 import 'package:qpc/screens/settings/profile/controller/user-profile-controller.dart';
+import 'package:qpc/screens/user-profile/user-profile.dart';
+import 'package:qpc/screens/user-profile/widgets/album_grid.dart';
 import 'package:shimmer/shimmer.dart';
 
 class UsersProfileScreen extends StatefulWidget {
@@ -72,7 +74,7 @@ class _UserProfileScreenState extends State<UsersProfileScreen> {
   }
 
   Widget _buildProfileHeader(SubmissionsModel profile) {
-    final user = profile.user;
+    final user = profile.submissions?.first.user;
     final submissions = profile.submissions ?? [];
     final displayName =
         "${(user?.firstName ?? '').trim()} ${(user?.lastName ?? '').trim()}"
@@ -308,7 +310,7 @@ class _UserProfileScreenState extends State<UsersProfileScreen> {
               () {
                 final profile = userProfileController.otherUserUploads.value;
                 final isLoading = userProfileController.isLoading.value &&
-                    profile.user == null;
+                    profile.submissions?.first.user == null;
                 return AnimatedSwitcher(
                   duration: const Duration(milliseconds: 250),
                   child: isLoading
@@ -325,7 +327,7 @@ class _UserProfileScreenState extends State<UsersProfileScreen> {
 
   Widget _buildProfileBody(SubmissionsModel profile) {
     final submissions = profile.submissions ?? [];
-    final hasData = profile.user != null;
+    final hasData = profile.submissions?.first.user != null;
 
     if (!hasData) {
       return _buildEmptyState(
@@ -353,16 +355,16 @@ class _UserProfileScreenState extends State<UsersProfileScreen> {
                   subtitle:
                       "Once this creator starts contributing, their work will appear here.",
                 )
-              : AlbumGrid(submissionList: submissions),
+              : AlbumGrid(submissionList: submissions, showUploadButton: false),
         ),
       ],
     );
   }
 }
 
-class AlbumGrid extends StatelessWidget {
+class AlbumGrid1 extends StatelessWidget {
   final List<MySubmissionList> submissionList;
-  const AlbumGrid({super.key, required this.submissionList});
+  const AlbumGrid1({super.key, required this.submissionList});
 
   @override
   Widget build(BuildContext context) {
@@ -404,7 +406,7 @@ class _SubmissionTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final tileHeight = index.isEven ? 230.h : 280.h;
     final imageUrl = submission.file.file;
-    final address = submission.location.address ?? 'Unknown location';
+    final address = submission.locationName ?? 'Unknown location';
     final statusLabel =
         submission.status.isEmpty ? 'Pending' : submission.status;
 

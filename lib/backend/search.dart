@@ -358,6 +358,26 @@ class SearchData {
     }
   }
 
+  Future<bool> removeVisitedLocation(int visitedLocationId) async {
+    try {
+      String url = '/files/locations/$visitedLocationId/visited/';
+      print(url);
+      final response = await ApiWrapper.delete(
+        url,
+        isauthenticated: true,
+      );
+      if (response.statusCode == 200 || response.statusCode == 204) {
+        return true;
+      } else {
+        debugPrint('Failed to remove visited location: ${response.statusCode}');
+        return false;
+      }
+    } catch (e) {
+      debugPrint('Error removing visited location: $e');
+      return false;
+    }
+  }
+
   Future<double?> getDistanceInMeters({
     required double originLat,
     required double originLng,

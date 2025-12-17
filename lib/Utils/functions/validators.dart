@@ -141,9 +141,6 @@ class Validators {
   static String? languageValidation(value) => null;
 
   static String? bioValidation(value) {
-    if (value.trim().isEmpty) {
-      return ValidationErrors.emptyBio;
-    }
     return null;
   }
 

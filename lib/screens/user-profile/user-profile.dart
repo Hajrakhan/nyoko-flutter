@@ -1,16 +1,12 @@
-import 'dart:convert';
-
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
-import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_sign_in/google_sign_in.dart';
-import 'package:http/http.dart' as http;
+import 'package:qpc/screens/user-profile/widgets/album_grid.dart';
+import 'package:video_player/video_player.dart';
 import 'package:qpc/Utils/consts/app_styles.dart';
 import 'package:qpc/Utils/consts/color_consts.dart';
 import 'package:qpc/Utils/consts/icons.dart';
@@ -23,9 +19,7 @@ import 'package:qpc/screens/settings/profile/screens/visited_locations_screen.da
 import 'package:qpc/screens/user-profile/settings-drawer.dart';
 import 'package:qpc/screens/settings/profile/controller/profile-controller.dart';
 import 'package:qpc/screens/settings/profile/controller/user-profile-controller.dart';
-
-import 'package:qpc/Utils/functions/web-functions.dart'
-    if (dart.library.io) 'package:qpc/Utils/functions/random.dart' as js;
+import 'package:localstorage/localstorage.dart';
 
 // Mock album model
 class Album {
@@ -202,6 +196,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: TabBar(
+                    isScrollable: false,
                     indicatorColor: Colors.white,
                     labelColor: Colors.white,
                     unselectedLabelColor: Colors.white54,
@@ -216,21 +211,16 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                       Tab(
                         icon: Icon(Icons.map, size: 22),
                       ),
-                      // Tab(
-                      //   icon: SvgPicture.asset(
-                      //     AppIcons.shareWithMeIcon,
-                      //     height: 22,
-                      //     width: 22,
-                      //   ),
-                      // ),
                     ],
                   ),
                 ),
                 const SizedBox(height: 12),
                 Obx(() => Expanded(
                       child: TabBarView(
+                        physics: NeverScrollableScrollPhysics(),
                         children: [
                           AlbumGrid(
+                              showUploadButton: true,
                               submissionList: userProfileController
                                       .myUploads.value.results ??
                                   []),
@@ -247,111 +237,4 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
           ),
         ));
   }
-}
-
-class AlbumGrid extends StatelessWidget {
-  final List<MySubmissionList> submissionList;
-  const AlbumGrid({super.key, required this.submissionList});
-
-  @override
-  Widget build(BuildContext context) {
-    if (submissionList.isEmpty) {
-      return _buildUploadButton(
-        context,
-        () {
-          GoRouter.of(context)
-              .go('/${AppRoutes.userProfileRoute}/${AppRoutes.addPhotoScreen}');
-        },
-        "Supported formats: JPG, PNG, WebP",
-      );
-    }
-
-    return MasonryGridView.builder(
-      shrinkWrap: true,
-      gridDelegate: SliverSimpleGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2, // Number of columns
-      ),
-      itemCount: submissionList.length + 1,
-      mainAxisSpacing: 10, // Vertical spacing
-      crossAxisSpacing: 10, // Horizontal spacing
-      itemBuilder: (context, index) {
-        if (index == 0) {
-          return _buildUploadButton(
-            context,
-            () {
-              GoRouter.of(context).go(
-                  '/${AppRoutes.userProfileRoute}/${AppRoutes.addPhotoScreen}');
-            },
-            "Supported formats: JPG, PNG, WebP",
-          );
-        }
-        final album = submissionList[index - 1];
-
-        return GestureDetector(
-          onTap: () {
-            Navigator.of(context).push(MaterialPageRoute(
-                builder: (context) => PhotographerPortfolioImageView(
-                      currentIndex: index,
-                      images: submissionList
-                          .map((e) => PortfolioImage(file: e.file.file))
-                          .toList(),
-                    )));
-          },
-          child: ClipRRect(
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
-            child: album.file!.file == null
-                ? Icon(Icons.broken_image)
-                : CachedNetworkImage(
-                    imageUrl: album.file.file,
-                    fit: BoxFit.cover,
-                    width: double.infinity,
-                    errorWidget: (context, error, stackTrace) {
-                      return const Icon(Icons.broken_image);
-                    },
-                  ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-Widget _buildUploadButton(context, Function()? onTap, String t2,
-    {Widget widget = const SizedBox()}) {
-  return GestureDetector(
-    onTap: () => onTap!(),
-    child: Container(
-      width: double.infinity,
-      height: 150,
-      decoration: BoxDecoration(
-        color: ColorConsts.kCardsColor,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              border: Border.all(color: ColorConsts.kBodyTextColor),
-              borderRadius: BorderRadius.circular(50),
-            ),
-            child: Icon(
-              Icons.add,
-              color: ColorConsts.kBodyTextColor,
-              size: 24,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            t2,
-            style: AppStyles.h10(color: Colors.white, letterSpacing: 0.0),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 12),
-          widget
-        ],
-      ),
-    ),
-  );
 }

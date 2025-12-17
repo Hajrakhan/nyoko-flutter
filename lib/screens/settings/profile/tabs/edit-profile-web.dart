@@ -394,7 +394,7 @@ class EditProfileWeb extends StatelessWidget {
                                         maxLength: 500,
                                         inputType: TextInputType.text,
                                         obscureText: false,
-                                        required: true,
+                                        required: false,
                                         validator: Validators.bioValidation),
 
                                     if (AuthController().isVerifiedPhotographer)
