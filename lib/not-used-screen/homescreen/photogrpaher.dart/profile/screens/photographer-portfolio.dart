@@ -174,8 +174,6 @@ class PhotographerPortfolioImageView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(),
       body: Container(
-        // color: Colors.black.withOpacity(0.8),
-        // padding: const EdgeInsets.only(top: 20),
         child: Column(
           children: [
             Container(
@@ -194,6 +192,8 @@ class PhotographerPortfolioImageView extends StatelessWidget {
                       img.videoUrl!.isNotEmpty;
 
                   if (isVideo) {
+                    return _VideoPlayerScreen(
+                        videoUrl: img.videoUrl!, title: 'Video');
                     // Show video thumbnail with play button
                     return GestureDetector(
                       onTap: () {
@@ -433,83 +433,68 @@ class _VideoPlayerScreenState extends State<_VideoPlayerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.black,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        title: Text(
-          widget.title,
-          style: const TextStyle(color: Colors.white),
-        ),
-      ),
-      body: _isLoading
-          ? const Center(
-              child: CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-              ),
-            )
-          : _errorMessage != null
-              ? Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.error_outline,
-                          color: Colors.red, size: 48),
-                      const SizedBox(height: 16),
-                      Text(
-                        _errorMessage!,
-                        style: const TextStyle(color: Colors.white),
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 16),
-                      ElevatedButton(
-                        onPressed: () {
-                          setState(() {
-                            _isLoading = true;
-                            _errorMessage = null;
-                          });
-                          _initializeVideo();
-                        },
-                        child: const Text('Retry'),
-                      ),
-                    ],
-                  ),
-                )
-              : _isInitialized && _controller != null
-                  ? Center(
-                      child: AspectRatio(
-                        aspectRatio: _controller!.value.aspectRatio,
-                        child: Stack(
-                          alignment: Alignment.center,
-                          children: [
-                            VideoPlayer(_controller!),
-                            GestureDetector(
-                              onTap: _togglePlayPause,
-                              child: Container(
-                                color: Colors.transparent,
-                                child: _isPlaying
-                                    ? const SizedBox.shrink()
-                                    : const Icon(
-                                        Icons.play_circle_filled,
-                                        color: Colors.white,
-                                        size: 80,
-                                      ),
-                              ),
+    return _isLoading
+        ? const Center(
+            child: CircularProgressIndicator(
+              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+            ),
+          )
+        : _errorMessage != null
+            ? Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.error_outline,
+                        color: Colors.red, size: 48),
+                    const SizedBox(height: 16),
+                    Text(
+                      _errorMessage!,
+                      style: const TextStyle(color: Colors.white),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 16),
+                    ElevatedButton(
+                      onPressed: () {
+                        setState(() {
+                          _isLoading = true;
+                          _errorMessage = null;
+                        });
+                        _initializeVideo();
+                      },
+                      child: const Text('Retry'),
+                    ),
+                  ],
+                ),
+              )
+            : _isInitialized && _controller != null
+                ? Center(
+                    child: AspectRatio(
+                      aspectRatio: _controller!.value.aspectRatio,
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          VideoPlayer(_controller!),
+                          GestureDetector(
+                            onTap: _togglePlayPause,
+                            child: Container(
+                              color: Colors.transparent,
+                              child: _isPlaying
+                                  ? const SizedBox.shrink()
+                                  : const Icon(
+                                      Icons.play_circle_filled,
+                                      color: Colors.white,
+                                      size: 80,
+                                    ),
                             ),
-                          ],
-                        ),
-                      ),
-                    )
-                  : const Center(
-                      child: CircularProgressIndicator(
-                        valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                          ),
+                        ],
                       ),
                     ),
-    );
+                  )
+                : const Center(
+                    child: CircularProgressIndicator(
+                      valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                    ),
+                  );
   }
 }
