@@ -31,6 +31,7 @@ class LocationData {
       );
       print('files/locations/$locationId/views/');
       if (response.statusCode == 200 || response.statusCode == 201) {
+        print(json.decode(utf8.decode(response.bodyBytes)));
         return json.decode(utf8.decode(response.bodyBytes));
       } else {
         // Silently fail for views API - don't throw to avoid disrupting user experience

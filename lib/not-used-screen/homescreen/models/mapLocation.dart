@@ -107,7 +107,7 @@ class ExploreLocation {
         visited: json['is_visited'] ?? false,
         averageRating: json['average_rating'] ?? 0.0,
         totalReview: json['total_review'] ?? 0,
-        viewsCount: json['viewsCount'] ?? 0,
+        viewsCount: json['views_count'] ?? 0,
       );
 
   Map<String, dynamic> toJson() => {

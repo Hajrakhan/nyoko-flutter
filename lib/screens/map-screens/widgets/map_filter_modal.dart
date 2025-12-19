@@ -38,7 +38,7 @@ class MapFilterModal extends StatelessWidget {
   static const List<String> typeOptions = [
     'Arcade',
     'Beach',
-    'Restaurant',
+    'Restaurants',
     'Mall',
   ];
 

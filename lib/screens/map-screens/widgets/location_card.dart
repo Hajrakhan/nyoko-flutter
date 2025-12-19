@@ -206,17 +206,26 @@ class _LocationCardState extends State<LocationCard> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          widget.location.name,
-                          style: AppStyles.bodyBold(color: Colors.white),
-                        ),
+                        SizedBox(
+                            width: widget.smallCard
+                                ? MediaQuery.of(context).size.width * 0.5
+                                : MediaQuery.of(context).size.width * 0.6,
+                            child: Text(
+                              widget.smallCard
+                                  ? widget.location.name.length > 35
+                                      ? widget.location.name.substring(0, 35) +
+                                          "..."
+                                      : widget.location.name
+                                  : widget.location.name,
+                              style: AppStyles.bodyBold(color: Colors.white),
+                            )),
                         Row(
                           children: [
                             Icon(Icons.star_outline,
                                 color: ColorConsts.kBodyTextColor, size: 18),
                             SizedBox(width: 4),
                             Text(
-                              "${widget.location.averageRating}(${widget.location.totalReview}) ",
+                              "${widget.location.averageRating == null ? "0.0" : widget.location.averageRating}(${widget.location.totalReview == null ? "0" : widget.location.totalReview}) ",
                               style: AppStyles.body(
                                   color: ColorConsts.kBodyTextColor),
                             ),

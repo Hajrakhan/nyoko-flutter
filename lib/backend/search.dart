@@ -455,10 +455,13 @@ class SearchData {
                   DateTime.now().millisecondsSinceEpoch.toString(),
               slug: place['place_id'] ??
                   DateTime.now().millisecondsSinceEpoch.toString(),
-              name: place['description'] ?? 'Unknown Place',
+              name: place['structured_formatting']?["main_text"] ??
+                  'Unknown Place',
               description:
                   place['description'] ?? place['formatted_address'] ?? '',
-              address: place['vicinity'] ?? place['formatted_address'] ?? '',
+              address: place['structured_formatting']["secondary_text"] ??
+                  place['formatted_address'] ??
+                  '',
               latitude: 0.0,
               longitude: 0.0,
               isFeatured: false,
