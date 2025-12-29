@@ -3,15 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/consts/routes.dart';
-import 'package:qpc/models/location_collection.dart';
-import 'package:qpc/screens/map-screens/controller/map_controller.dart';
-import 'package:qpc/screens/map-screens/widgets/location_card.dart';
-import 'package:qpc/screens/saved-locations/collection_detail_screen.dart';
-import 'package:qpc/screens/saved-locations/controller/saved_locations_controller.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/routes.dart';
+import 'package:qap/models/location_collection.dart';
+import 'package:qap/screens/map-screens/controller/map_controller.dart';
+import 'package:qap/screens/map-screens/widgets/location_card.dart';
+import 'package:qap/screens/saved-locations/collection_detail_screen.dart';
+import 'package:qap/screens/saved-locations/controller/saved_locations_controller.dart';
+import 'package:qap/splash/auth_controller.dart';
 
 class SavedLocationsScreen extends StatefulWidget {
   const SavedLocationsScreen({super.key});

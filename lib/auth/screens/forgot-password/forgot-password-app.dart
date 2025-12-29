@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:qpc/Utils/functions/validators.dart';
-import 'package:qpc/Utils/reused-widgets/button.dart';
-import 'package:qpc/Utils/reused-widgets/infowidget.dart';
-import 'package:qpc/Utils/text_consts/app_strings.dart';
-import 'package:qpc/Utils/text_consts/text_field_hints.dart';
-import 'package:qpc/auth/controller/reset_password_controller.dart';
-import 'package:qpc/auth/widgets/reused_widgets.dart';
-import 'package:qpc/screens/settings/profile/widgets/inpurfeild.dart';
+import 'package:qap/Utils/functions/validators.dart';
+import 'package:qap/Utils/reused-widgets/button.dart';
+import 'package:qap/Utils/reused-widgets/infowidget.dart';
+import 'package:qap/Utils/text_consts/app_strings.dart';
+import 'package:qap/Utils/text_consts/text_field_hints.dart';
+import 'package:qap/auth/controller/reset_password_controller.dart';
+import 'package:qap/auth/widgets/reused_widgets.dart';
+import 'package:qap/screens/settings/profile/widgets/inpurfeild.dart';
 
 class ForgotPasswordApp extends StatelessWidget {
   ForgotPasswordApp({super.key});

@@ -2,17 +2,17 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/consts/web-styles.dart';
-import 'package:qpc/Utils/reused-widgets/default_user_icon.dart';
-import 'package:qpc/Utils/reused-widgets/infowidget.dart';
-import 'package:qpc/Utils/text_consts/app_strings.dart';
-import 'package:qpc/not-used-screen/homescreen/widgets/package_slider_web.dart';
-import 'package:qpc/screens/settings/profile/controller/profile-controller.dart';
-import 'package:qpc/screens/settings/profile/widgets/about-section.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/web-styles.dart';
+import 'package:qap/Utils/reused-widgets/default_user_icon.dart';
+import 'package:qap/Utils/reused-widgets/infowidget.dart';
+import 'package:qap/Utils/text_consts/app_strings.dart';
+import 'package:qap/not-used-screen/homescreen/widgets/package_slider_web.dart';
+import 'package:qap/screens/settings/profile/controller/profile-controller.dart';
+import 'package:qap/screens/settings/profile/widgets/about-section.dart';
+import 'package:qap/splash/auth_controller.dart';
 import 'package:transparent_image/transparent_image.dart';
 
 class ProfileShowWeb extends StatelessWidget {

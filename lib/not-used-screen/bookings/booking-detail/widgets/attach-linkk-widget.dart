@@ -3,17 +3,17 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/consts/web-styles.dart';
-import 'package:qpc/Utils/functions/validators.dart';
-import 'package:qpc/Utils/reused-widgets/button.dart';
-import 'package:qpc/backend/bookings.dart';
-import 'package:qpc/not-used-screen/bookings/booking-detail/controller/booking-detail-controller.dart';
-import 'package:qpc/not-used-screen/bookings/booking-detail/widgets/booking-detail-widgets.dart';
-import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:qpc/screens/settings/profile/widgets/inpurfeild.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/web-styles.dart';
+import 'package:qap/Utils/functions/validators.dart';
+import 'package:qap/Utils/reused-widgets/button.dart';
+import 'package:qap/backend/bookings.dart';
+import 'package:qap/not-used-screen/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:qap/not-used-screen/bookings/booking-detail/widgets/booking-detail-widgets.dart';
+import 'package:qap/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qap/screens/settings/profile/widgets/inpurfeild.dart';
 import 'package:http/http.dart' as http;
-import 'package:qpc/screens/settings/widgets/settingTile.dart';
+import 'package:qap/screens/settings/widgets/settingTile.dart';
 
 class AttachLinkStatefulWidget extends StatefulWidget {
   final BuildContext context;

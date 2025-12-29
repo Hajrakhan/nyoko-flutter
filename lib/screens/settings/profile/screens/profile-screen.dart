@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/screens/settings/profile/controller/profile-controller.dart';
-import 'package:qpc/screens/settings/profile/screens/profile-screen-app.dart';
-import 'package:qpc/screens/settings/profile/screens/profile-screen-web.dart';
+import 'package:qap/screens/settings/profile/controller/profile-controller.dart';
+import 'package:qap/screens/settings/profile/screens/profile-screen-app.dart';
+import 'package:qap/screens/settings/profile/screens/profile-screen-web.dart';
 
 // ignore: must_be_immutable
 class ProfileScreen extends StatelessWidget {

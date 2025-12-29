@@ -2,9 +2,9 @@
 
 import 'dart:convert';
 
-import 'package:qpc/not-used-screen/bookings/view-bookings/models/bookings.dart';
-import 'package:qpc/models/transection.dart';
-import 'package:qpc/models/user.dart';
+import 'package:qap/not-used-screen/bookings/view-bookings/models/bookings.dart';
+import 'package:qap/models/transection.dart';
+import 'package:qap/models/user.dart';
 
 DeliverableModel deliverableDataFromJson(String str) =>
     DeliverableModel.fromJson(json.decode(str));

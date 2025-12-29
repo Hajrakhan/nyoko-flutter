@@ -1,4 +1,4 @@
-import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
+import 'package:qap/not-used-screen/homescreen/models/mapLocation.dart';
 
 class VisitedLocation {
   final int id;
@@ -23,5 +23,3 @@ class VisitedLocation {
     );
   }
 }
-
-

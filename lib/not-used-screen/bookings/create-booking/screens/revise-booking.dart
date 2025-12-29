@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/reused-widgets/button.dart';
-import 'package:qpc/Utils/reused-widgets/default_user_icon.dart';
-import 'package:qpc/Utils/reused-widgets/infowidget.dart';
-import 'package:qpc/Utils/text_consts/app_strings.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:qpc/not-used-screen/bookings/create-booking/widgets/timerangepick.dart';
-import 'package:qpc/not-used-screen/bookings/view-bookings/models/bookings.dart';
-import 'package:qpc/common.dart';
-import 'package:qpc/not-used-screen/bookings/create-booking/widgets/select-location-screen.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/reused-widgets/button.dart';
+import 'package:qap/Utils/reused-widgets/default_user_icon.dart';
+import 'package:qap/Utils/reused-widgets/infowidget.dart';
+import 'package:qap/Utils/text_consts/app_strings.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
+import 'package:qap/not-used-screen/bookings/create-booking/widgets/timerangepick.dart';
+import 'package:qap/not-used-screen/bookings/view-bookings/models/bookings.dart';
+import 'package:qap/common.dart';
+import 'package:qap/not-used-screen/bookings/create-booking/widgets/select-location-screen.dart';
 
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:qpc/models/photogapherProfile.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/models/photogapherProfile.dart';
+import 'package:qap/splash/auth_controller.dart';
 import 'package:shimmer/shimmer.dart';
 
 class ReviseBookingScreen extends StatelessWidget {

@@ -1,9 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/screens/settings/profile/controller/porfolio_controller.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/screens/settings/profile/controller/porfolio_controller.dart';
 import 'package:shimmer/shimmer.dart';
 
 class PortfolioElement extends StatefulWidget {

@@ -2,14 +2,14 @@ import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/functions/tab_bar_properties.dart';
-import 'package:qpc/Utils/navigation/web-app-bar.dart';
-import 'package:qpc/screens/settings/profile/controller/profile-controller.dart';
-import 'package:qpc/screens/settings/profile/tabs/edit-profile-web.dart';
-import 'package:qpc/screens/settings/profile/tabs/portfolio-tab.dart';
-import 'package:qpc/screens/settings/profile/tabs/profile-tab-web.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/functions/tab_bar_properties.dart';
+import 'package:qap/Utils/navigation/web-app-bar.dart';
+import 'package:qap/screens/settings/profile/controller/profile-controller.dart';
+import 'package:qap/screens/settings/profile/tabs/edit-profile-web.dart';
+import 'package:qap/screens/settings/profile/tabs/portfolio-tab.dart';
+import 'package:qap/screens/settings/profile/tabs/profile-tab-web.dart';
+import 'package:qap/splash/auth_controller.dart';
 
 // ignore: must_be_immutable
 class ProfileScreenWeb extends StatelessWidget {

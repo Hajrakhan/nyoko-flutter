@@ -1,6 +1,6 @@
-import 'package:qpc/Utils/functions/api.dart';
-import 'package:qpc/models/topten.dart';
-import 'package:qpc/models/transection.dart';
+import 'package:qap/Utils/functions/api.dart';
+import 'package:qap/models/topten.dart';
+import 'package:qap/models/transection.dart';
 
 class TransactionsBe {
   static Future<TopTenModel> getTopTen() async {

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/consts/routes.dart';
-import 'package:qpc/Utils/reused-widgets/button.dart';
-import 'package:qpc/auth/widgets/reused_widgets.dart';
-import 'package:qpc/not-used-screen/becomeaph/widgets/become-photo-widgets.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/routes.dart';
+import 'package:qap/Utils/reused-widgets/button.dart';
+import 'package:qap/auth/widgets/reused_widgets.dart';
+import 'package:qap/not-used-screen/becomeaph/widgets/become-photo-widgets.dart';
 import 'package:onboarding/onboarding.dart';
 
 class MessageBecomePhotographer {

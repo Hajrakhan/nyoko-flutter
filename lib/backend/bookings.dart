@@ -4,18 +4,18 @@ import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:qpc/Utils/functions/api.dart';
-import 'package:qpc/Utils/functions/parse_error.dart';
-import 'package:qpc/backend/dispute.dart';
-import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:qpc/not-used-screen/bookings/view-bookings/models/bookings.dart';
-import 'package:qpc/models/packages.dart';
-import 'package:qpc/models/portfolio-images.dart';
-import 'package:qpc/models/quote.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/Utils/functions/api.dart';
+import 'package:qap/Utils/functions/parse_error.dart';
+import 'package:qap/backend/dispute.dart';
+import 'package:qap/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qap/not-used-screen/bookings/view-bookings/models/bookings.dart';
+import 'package:qap/models/packages.dart';
+import 'package:qap/models/portfolio-images.dart';
+import 'package:qap/models/quote.dart';
+import 'package:qap/splash/auth_controller.dart';
 
-import 'package:qpc/Utils/functions/facebook_pixel.dart'
-    if (dart.library.io) 'package:qpc/Utils/functions/facebook-pixel-app.dart'
+import 'package:qap/Utils/functions/facebook_pixel.dart'
+    if (dart.library.io) 'package:qap/Utils/functions/facebook-pixel-app.dart'
     as facebookPixel;
 
 class Bookings {

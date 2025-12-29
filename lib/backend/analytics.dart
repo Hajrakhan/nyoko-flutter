@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:localstorage/localstorage.dart';
-import 'package:qpc/Utils/functions/api.dart';
+import 'package:qap/Utils/functions/api.dart';
 import 'package:uuid/uuid.dart';
 
 class Analytics {

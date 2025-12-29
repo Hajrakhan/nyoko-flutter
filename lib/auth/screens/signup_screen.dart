@@ -4,22 +4,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/consts/icons.dart';
-import 'package:qpc/Utils/consts/web-styles.dart';
-import 'package:qpc/Utils/functions/validators.dart';
-import 'package:qpc/Utils/text_consts/app_strings.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/consts/routes.dart';
-import 'package:qpc/Utils/text_consts/text_field_hints.dart';
-import 'package:qpc/auth/controller/login_controller.dart';
-import 'package:qpc/auth/controller/signup_controller.dart';
-import 'package:qpc/auth/widgets/reused_widgets.dart';
-import 'package:qpc/Utils/reused-widgets/button.dart';
-import 'package:qpc/Utils/reused-widgets/infowidget.dart';
-import 'package:qpc/auth/widgets/web-resued-widget.dart';
-import 'package:qpc/screens/settings/profile/widgets/inpurfeild.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/consts/icons.dart';
+import 'package:qap/Utils/consts/web-styles.dart';
+import 'package:qap/Utils/functions/validators.dart';
+import 'package:qap/Utils/text_consts/app_strings.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/routes.dart';
+import 'package:qap/Utils/text_consts/text_field_hints.dart';
+import 'package:qap/auth/controller/login_controller.dart';
+import 'package:qap/auth/controller/signup_controller.dart';
+import 'package:qap/auth/widgets/reused_widgets.dart';
+import 'package:qap/Utils/reused-widgets/button.dart';
+import 'package:qap/Utils/reused-widgets/infowidget.dart';
+import 'package:qap/auth/widgets/web-resued-widget.dart';
+import 'package:qap/screens/settings/profile/widgets/inpurfeild.dart';
 
 class SignupScreen extends StatelessWidget {
   SignupScreen({super.key});
@@ -99,7 +99,7 @@ class SignupScreen extends StatelessWidget {
                                               CrossAxisAlignment.end,
                                           children: [
                                             Text(
-                                              "Sign up to QPC",
+                                              "Sign up to QAP",
                                               style: WebStyles.h6SemiBold(),
                                             ),
                                             Row(

@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/text_consts/app_strings.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/widgets/show-images.dart';
-import 'package:qpc/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
-import 'package:qpc/screens/settings/profile/controller/porfolio_controller.dart';
-import 'package:qpc/Utils/reused-widgets/infowidget.dart';
-import 'package:qpc/screens/settings/profile/widgets/portfolio_upload_btton.dart';
-import 'package:qpc/screens/user-profile/widgets/full-view-image.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/text_consts/app_strings.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/widgets/show-images.dart';
+import 'package:qap/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
+import 'package:qap/screens/settings/profile/controller/porfolio_controller.dart';
+import 'package:qap/Utils/reused-widgets/infowidget.dart';
+import 'package:qap/screens/settings/profile/widgets/portfolio_upload_btton.dart';
+import 'package:qap/screens/user-profile/widgets/full-view-image.dart';
 
 class PotfolioWidget extends StatelessWidget {
   PotfolioWidget({super.key, this.isWeb});

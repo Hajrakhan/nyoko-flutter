@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
 
 Widget defaultImagePlaceholder(
     {double width = double.infinity,

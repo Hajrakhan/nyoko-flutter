@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/text_consts/app_strings.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/text_consts/app_strings.dart';
 
 class BookingDetailCommonWidgets {
   static card(

@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/consts/routes.dart';
-import 'package:qpc/Utils/functions/encryption.dart';
-import 'package:qpc/Utils/functions/image_loader.dart';
-import 'package:qpc/Utils/text_consts/app_strings.dart';
-import 'package:qpc/Utils/text_consts/loading_message.dart';
-import 'package:qpc/not-used-screen/homescreen/controller/old_home_controller.dart';
-import 'package:qpc/screens/map-screens/controller/map_controller.dart';
-import 'package:qpc/models/transection.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/routes.dart';
+import 'package:qap/Utils/functions/encryption.dart';
+import 'package:qap/Utils/functions/image_loader.dart';
+import 'package:qap/Utils/text_consts/app_strings.dart';
+import 'package:qap/Utils/text_consts/loading_message.dart';
+import 'package:qap/not-used-screen/homescreen/controller/old_home_controller.dart';
+import 'package:qap/screens/map-screens/controller/map_controller.dart';
+import 'package:qap/models/transection.dart';
 import 'package:shimmer/shimmer.dart';
 
 class SearchPhotographer extends StatelessWidget {

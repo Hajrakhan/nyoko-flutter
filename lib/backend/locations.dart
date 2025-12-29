@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:qpc/Utils/functions/api.dart';
-import 'package:qpc/models/location.dart';
+import 'package:qap/Utils/functions/api.dart';
+import 'package:qap/models/location.dart';
 
 class LocationData {
   //get all locations

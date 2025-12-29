@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:qpc/backend/user.dart';
-import 'package:qpc/models/checklist.dart';
+import 'package:qap/backend/user.dart';
+import 'package:qap/models/checklist.dart';
 
 class ProfileP with ChangeNotifier {
   bool? isLoading;

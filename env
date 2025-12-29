@@ -1,4 +1,4 @@
-APP_NAME = "QPC"
+APP_NAME = "QAP"
 APP_VERSION = "0.1"
 BASE_URL = "http://api.nyoko.com/api/"
 WSS_URL = "ws://stage.nyoko.com"

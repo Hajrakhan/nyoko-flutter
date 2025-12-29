@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/models/review.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/models/review.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ReviewCard extends StatelessWidget {

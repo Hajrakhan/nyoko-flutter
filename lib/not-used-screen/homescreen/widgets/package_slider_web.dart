@@ -1,12 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/consts/routes.dart';
-import 'package:qpc/Utils/functions/encryption.dart';
-import 'package:qpc/not-used-screen/bookings/booking-detail/widgets/booking-detail-widgets.dart';
-import 'package:qpc/models/photogapherProfile.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/routes.dart';
+import 'package:qap/Utils/functions/encryption.dart';
+import 'package:qap/not-used-screen/bookings/booking-detail/widgets/booking-detail-widgets.dart';
+import 'package:qap/models/photogapherProfile.dart';
 import 'package:shimmer/shimmer.dart';
 
 class PackagesSliderWeb extends StatefulWidget {

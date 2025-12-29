@@ -4,16 +4,16 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/consts/icons.dart';
-import 'package:qpc/Utils/consts/routes.dart';
-import 'package:qpc/models/my-submissions.dart';
-import 'package:qpc/models/portfolio-images.dart';
-import 'package:qpc/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
-import 'package:qpc/screens/settings/profile/controller/user-profile-controller.dart';
-import 'package:qpc/screens/user-profile/user-profile.dart';
-import 'package:qpc/screens/user-profile/widgets/album_grid.dart';
-import 'package:qpc/screens/user-profile/widgets/full-view-image.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/icons.dart';
+import 'package:qap/Utils/consts/routes.dart';
+import 'package:qap/models/my-submissions.dart';
+import 'package:qap/models/portfolio-images.dart';
+import 'package:qap/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
+import 'package:qap/screens/settings/profile/controller/user-profile-controller.dart';
+import 'package:qap/screens/user-profile/user-profile.dart';
+import 'package:qap/screens/user-profile/widgets/album_grid.dart';
+import 'package:qap/screens/user-profile/widgets/full-view-image.dart';
 import 'package:shimmer/shimmer.dart';
 
 class UsersProfileScreen extends StatefulWidget {

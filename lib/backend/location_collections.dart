@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:qpc/Utils/functions/api.dart';
-import 'package:qpc/models/location_collection.dart';
+import 'package:qap/Utils/functions/api.dart';
+import 'package:qap/models/location_collection.dart';
 
 class LocationCollectionsApi {
   static const String _basePath = '/files';

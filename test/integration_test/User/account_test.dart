@@ -3,16 +3,16 @@ import 'dart:convert';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
-import 'package:qpc/backend/auth.dart';
-import 'package:qpc/backend/profile.dart';
-import 'package:qpc/backend/user.dart';
-import 'package:qpc/models/bookmark.dart';
-import 'package:qpc/models/currency.dart';
-import 'package:qpc/models/updateemail.dart';
-import 'package:qpc/models/updatepassword.dart';
+import 'package:qap/backend/auth.dart';
+import 'package:qap/backend/profile.dart';
+import 'package:qap/backend/user.dart';
+import 'package:qap/models/bookmark.dart';
+import 'package:qap/models/currency.dart';
+import 'package:qap/models/updateemail.dart';
+import 'package:qap/models/updatepassword.dart';
 import 'dart:io';
-import 'package:qpc/backend/search.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/backend/search.dart';
+import 'package:qap/splash/auth_controller.dart';
 
 Future<Map<String, dynamic>> loadTestData() async {
   final file = File('test/integration_test/test_data.json');

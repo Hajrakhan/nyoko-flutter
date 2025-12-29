@@ -1,18 +1,18 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/reused-widgets/infowidget.dart';
-import 'package:qpc/Utils/text_consts/app_strings.dart';
-import 'package:qpc/Utils/widgets/show-images.dart';
-import 'package:qpc/auth/widgets/reused_widgets.dart';
-import 'package:qpc/Utils/reused-widgets/button.dart';
-import 'package:qpc/not-used-screen/becomeaph/become-photo-controller.dart';
-import 'package:qpc/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
-import 'package:qpc/screens/settings/profile/widgets/portfolio_element.dart';
-import 'package:qpc/screens/settings/profile/widgets/portfolio_upload_btton.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/reused-widgets/infowidget.dart';
+import 'package:qap/Utils/text_consts/app_strings.dart';
+import 'package:qap/Utils/widgets/show-images.dart';
+import 'package:qap/auth/widgets/reused_widgets.dart';
+import 'package:qap/Utils/reused-widgets/button.dart';
+import 'package:qap/not-used-screen/becomeaph/become-photo-controller.dart';
+import 'package:qap/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
+import 'package:qap/screens/settings/profile/widgets/portfolio_element.dart';
+import 'package:qap/screens/settings/profile/widgets/portfolio_upload_btton.dart';
 
 class PortfolioUpload {
   view(context, Function onPressed, bool isWeb) {

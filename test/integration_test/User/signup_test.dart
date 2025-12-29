@@ -1,12 +1,12 @@
 import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:qpc/auth/models/signup.dart';
+import 'package:qap/auth/models/signup.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:qpc/backend/auth.dart';
+import 'package:qap/backend/auth.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:http/http.dart' as http;
-import 'package:qpc/backend/auth.dart';
+import 'package:qap/backend/auth.dart';
 import 'package:faker/faker.dart';
 import 'dart:io';
 

@@ -2,11 +2,11 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/functions/api.dart';
-import 'package:qpc/models/deliverable.dart';
-import 'package:qpc/models/dropboxFile.dart';
-import 'package:qpc/models/publicportfolio.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/Utils/functions/api.dart';
+import 'package:qap/models/deliverable.dart';
+import 'package:qap/models/dropboxFile.dart';
+import 'package:qap/models/publicportfolio.dart';
+import 'package:qap/splash/auth_controller.dart';
 
 class PhotovaultBackend {
   //make dilivery folder

@@ -2,14 +2,14 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/backend/itinerary-services.dart';
-import 'package:qpc/backend/search.dart';
-import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
-import 'package:qpc/screens/map-screens/controller/map_controller.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/backend/itinerary-services.dart';
+import 'package:qap/backend/search.dart';
+import 'package:qap/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qap/not-used-screen/homescreen/models/mapLocation.dart';
+import 'package:qap/screens/map-screens/controller/map_controller.dart';
 
 enum LocationPickerPurpose { addToItinerary, markVisited }
 

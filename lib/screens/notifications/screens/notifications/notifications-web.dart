@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/navigation/web-app-bar.dart';
-import 'package:qpc/screens/notifications/controller/notification_controller.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/navigation/web-app-bar.dart';
+import 'package:qap/screens/notifications/controller/notification_controller.dart';
 
 import '../../tabs/notification_tab.dart';
 

@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
-import 'package:qpc/backend/profile.dart';
+import 'package:qap/backend/profile.dart';
 
-import 'package:qpc/models/my-shoots.dart';
-import 'package:qpc/models/my-submissions.dart';
+import 'package:qap/models/my-shoots.dart';
+import 'package:qap/models/my-submissions.dart';
 
 class UserProfileController extends GetxController {
   Rx<MySubmissionsModel> myUploads = MySubmissionsModel().obs;

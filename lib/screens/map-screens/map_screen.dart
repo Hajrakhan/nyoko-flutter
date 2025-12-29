@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:qpc/screens/map-screens/map-map.dart';
+import 'package:qap/screens/map-screens/map-map.dart';
 
 class MapScreen extends StatefulWidget {
   MapScreen({super.key});

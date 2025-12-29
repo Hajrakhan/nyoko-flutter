@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/consts/icons.dart';
-import 'package:qpc/Utils/consts/web-styles.dart';
-import 'package:qpc/auth/widgets/web-resued-widget.dart';
-import 'package:qpc/screens/settings/account_settings/account_setting_controller.dart';
-import 'package:qpc/screens/settings/profile/controller/profile-controller.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/icons.dart';
+import 'package:qap/Utils/consts/web-styles.dart';
+import 'package:qap/auth/widgets/web-resued-widget.dart';
+import 'package:qap/screens/settings/account_settings/account_setting_controller.dart';
+import 'package:qap/screens/settings/profile/controller/profile-controller.dart';
+import 'package:qap/splash/auth_controller.dart';
 
 class AccountSettinWidgets {
   settingsList(context) {

@@ -2,12 +2,12 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:qpc/screens/user-profile/widgets/full-view-image.dart';
+import 'package:qap/screens/user-profile/widgets/full-view-image.dart';
 import 'package:video_player/video_player.dart';
 import 'package:localstorage/localstorage.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/models/portfolio-images.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/models/portfolio-images.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 

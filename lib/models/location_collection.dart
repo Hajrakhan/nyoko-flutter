@@ -1,4 +1,4 @@
-import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
+import 'package:qap/not-used-screen/homescreen/models/mapLocation.dart';
 
 class LocationCollection {
   final int id;
@@ -132,17 +132,3 @@ DateTime? _parseDate(dynamic value) {
   if (value is DateTime) return value;
   return DateTime.tryParse(value.toString());
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-

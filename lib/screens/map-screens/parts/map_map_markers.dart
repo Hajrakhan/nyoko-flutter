@@ -1,4 +1,4 @@
-part of 'package:qpc/screens/map-screens/map-map.dart';
+part of 'package:qap/screens/map-screens/map-map.dart';
 
 extension _HomeScreenMapMarkers on _HomeScreenMapState {
   Future<void> _loadCustomMarker() async {

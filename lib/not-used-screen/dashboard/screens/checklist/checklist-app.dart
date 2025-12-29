@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/consts/icons.dart';
-import 'package:qpc/Utils/consts/web-styles.dart';
-import 'package:qpc/backend/profile.dart';
-import 'package:qpc/backend/profile_provider.dart';
-import 'package:qpc/not-used-screen/dashboard/dashboard-controller.dart';
-import 'package:qpc/models/checklist.dart';
-import 'package:qpc/not-used-screen/packages/packages-controller.dart';
-import 'package:qpc/screens/settings/profile/screens/profile-screen.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/icons.dart';
+import 'package:qap/Utils/consts/web-styles.dart';
+import 'package:qap/backend/profile.dart';
+import 'package:qap/backend/profile_provider.dart';
+import 'package:qap/not-used-screen/dashboard/dashboard-controller.dart';
+import 'package:qap/models/checklist.dart';
+import 'package:qap/not-used-screen/packages/packages-controller.dart';
+import 'package:qap/screens/settings/profile/screens/profile-screen.dart';
 
-import 'package:qpc/Utils/functions/web-functions.dart'
-    if (dart.library.io) 'package:qpc/Utils/functions/random.dart' as js;
+import 'package:qap/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:qap/Utils/functions/random.dart' as js;
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 

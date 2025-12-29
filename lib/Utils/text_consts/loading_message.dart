@@ -9,7 +9,7 @@ class LoadingMessage {
   static String inProgress = 'In progress...';
 
 //SIGN UP
-  static String signupHeading = "Sign up to QPC";
+  static String signupHeading = "Sign up to QAP";
   static String alreadyAMember = 'Already a member? ';
   static String termsAndConditions = "Terms and Conditions";
   static String privacyPolicy = 'Privacy Policy';

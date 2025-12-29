@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:qpc/not-used-screen/bookings/view-bookings/screens/bookings-screen-web.dart';
-import 'package:qpc/not-used-screen/bookings/view-bookings/screens/bookings-screen.dart';
+import 'package:qap/not-used-screen/bookings/view-bookings/screens/bookings-screen-web.dart';
+import 'package:qap/not-used-screen/bookings/view-bookings/screens/bookings-screen.dart';
 
 class PhotoshootScreen extends StatelessWidget {
   @override

@@ -7,17 +7,17 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/consts/routes.dart';
-import 'package:qpc/Utils/widgets/map-theme.dart';
-import 'package:qpc/models/visited_location.dart';
-import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
-import 'package:qpc/screens/itinaries/screens/location-picker-modal.dart';
-import 'package:qpc/screens/map-screens/controller/map_controller.dart';
-import 'package:qpc/screens/map-screens/utils/map_marker_icon_factory.dart';
-import 'package:qpc/screens/map-screens/widgets/location_card.dart';
-import 'package:qpc/screens/settings/profile/controller/visited_locations_controller.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/routes.dart';
+import 'package:qap/Utils/widgets/map-theme.dart';
+import 'package:qap/models/visited_location.dart';
+import 'package:qap/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qap/not-used-screen/homescreen/models/mapLocation.dart';
+import 'package:qap/screens/itinaries/screens/location-picker-modal.dart';
+import 'package:qap/screens/map-screens/controller/map_controller.dart';
+import 'package:qap/screens/map-screens/utils/map_marker_icon_factory.dart';
+import 'package:qap/screens/map-screens/widgets/location_card.dart';
+import 'package:qap/screens/settings/profile/controller/visited_locations_controller.dart';
 
 class VisitedLocationsScreen extends StatefulWidget {
   const VisitedLocationsScreen({super.key});

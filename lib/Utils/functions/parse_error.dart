@@ -1,4 +1,4 @@
-import 'package:qpc/Utils/text_consts/errors/validation_errors.dart';
+import 'package:qap/Utils/text_consts/errors/validation_errors.dart';
 
 String parseError(dynamic e) {
   if (e is Exception) {

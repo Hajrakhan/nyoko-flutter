@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/backend/add-services.dart';
-import 'package:qpc/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:qpc/not-used-screen/bookings/create-booking/widgets/timerangepick.dart';
-import 'package:qpc/not-used-screen/homescreen/controller/old_home_controller.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/models/quote.dart';
-import 'package:qpc/splash/auth_controller.dart';
-import 'package:qpc/backend/auth.dart';
-import 'package:qpc/backend/bookings.dart';
+import 'package:qap/backend/add-services.dart';
+import 'package:qap/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
+import 'package:qap/not-used-screen/bookings/create-booking/widgets/timerangepick.dart';
+import 'package:qap/not-used-screen/homescreen/controller/old_home_controller.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/models/quote.dart';
+import 'package:qap/splash/auth_controller.dart';
+import 'package:qap/backend/auth.dart';
+import 'package:qap/backend/bookings.dart';
 import 'package:localstorage/localstorage.dart';
-import 'package:qpc/not-used-screen/quote/select_location_screen.dart';
+import 'package:qap/not-used-screen/quote/select_location_screen.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:qpc/Utils/reused-widgets/infowidget.dart';
+import 'package:qap/Utils/reused-widgets/infowidget.dart';
 
 class RequestQuoteScreen extends StatefulWidget {
   const RequestQuoteScreen({super.key});

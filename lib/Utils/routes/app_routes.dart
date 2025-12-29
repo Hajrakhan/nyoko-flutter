@@ -3,21 +3,21 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:meta_seo/meta_seo.dart';
-import 'package:qpc/Utils/functions/encryption.dart';
-import 'package:qpc/Utils/routes/app_routes_list.dart';
-import 'package:qpc/Utils/navigation/bottombarnew.dart';
-import 'package:qpc/auth/controller/login_controller.dart';
-import 'package:qpc/not-used-screen/bookings/view-bookings/screens/bookings_screen-app.dart';
-import 'package:qpc/screens/map-screens/map_screen.dart';
-import 'package:qpc/screens/notifications/screens/notifications/notifications.dart';
-import 'package:qpc/Utils/consts/routes.dart';
-import 'package:qpc/screens/feed-screen/feed-screen.dart';
-import 'package:qpc/splash/auth_controller.dart';
-import 'package:qpc/splash/splash_screen.dart';
+import 'package:qap/Utils/functions/encryption.dart';
+import 'package:qap/Utils/routes/app_routes_list.dart';
+import 'package:qap/Utils/navigation/bottombarnew.dart';
+import 'package:qap/auth/controller/login_controller.dart';
+import 'package:qap/not-used-screen/bookings/view-bookings/screens/bookings_screen-app.dart';
+import 'package:qap/screens/map-screens/map_screen.dart';
+import 'package:qap/screens/notifications/screens/notifications/notifications.dart';
+import 'package:qap/Utils/consts/routes.dart';
+import 'package:qap/screens/feed-screen/feed-screen.dart';
+import 'package:qap/splash/auth_controller.dart';
+import 'package:qap/splash/splash_screen.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 
-import 'package:qpc/Utils/functions/web-functions.dart'
-    if (dart.library.io) 'package:qpc/Utils/functions/random.dart' as js;
+import 'package:qap/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:qap/Utils/functions/random.dart' as js;
 
 Future<bool?> internetConnection() async {
   try {

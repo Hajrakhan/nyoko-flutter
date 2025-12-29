@@ -3,18 +3,18 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
-import 'package:qpc/Utils/consts/env_file.dart';
-import 'package:qpc/Utils/functions/api.dart';
-import 'package:qpc/not-used-screen/homescreen/models/map-location-category.dart';
-import 'package:qpc/models/photogapherProfile.dart';
-import 'package:qpc/not-used-screen/homescreen/models/searchedUser.dart';
-import 'package:qpc/models/user.dart';
-import 'package:qpc/models/visited_location.dart';
-import 'package:qpc/splash/auth_controller.dart';
-import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
+import 'package:qap/Utils/consts/env_file.dart';
+import 'package:qap/Utils/functions/api.dart';
+import 'package:qap/not-used-screen/homescreen/models/map-location-category.dart';
+import 'package:qap/models/photogapherProfile.dart';
+import 'package:qap/not-used-screen/homescreen/models/searchedUser.dart';
+import 'package:qap/models/user.dart';
+import 'package:qap/models/visited_location.dart';
+import 'package:qap/splash/auth_controller.dart';
+import 'package:qap/not-used-screen/homescreen/models/mapLocation.dart';
 
-import 'package:qpc/Utils/functions/web-functions.dart'
-    if (dart.library.io) 'package:qpc/Utils/functions/random.dart' as js;
+import 'package:qap/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:qap/Utils/functions/random.dart' as js;
 
 class SearchData {
   Future<List<SearchedUserModel>> searchUser(

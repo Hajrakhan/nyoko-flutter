@@ -1,40 +1,40 @@
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:qpc/Utils/consts/routes.dart';
-import 'package:qpc/Utils/routes/app_routes.dart';
-import 'package:qpc/auth/screens/forgot-password/forget_password_screen.dart';
-import 'package:qpc/auth/screens/login_screen.dart';
-import 'package:qpc/auth/screens/otp_verification_screen.dart';
-import 'package:qpc/auth/screens/reset_password_screen.dart';
-import 'package:qpc/not-used-screen/bookings/booking-detail/screens/photosScreen.dart';
-import 'package:qpc/screens/add/screens/book/book.dart';
-import 'package:qpc/screens/add/screens/contact-us.dart';
-import 'package:qpc/screens/add/screens/post-now.dart';
-import 'package:qpc/screens/itinaries/screens/create-itinerary.dart';
-import 'package:qpc/screens/itinaries/screens/edit-itinaries.dart';
-import 'package:qpc/screens/itinaries/screens/my-itinerary.dart';
-import 'package:qpc/screens/itinaries/screens/view-itenary.dart';
-import 'package:qpc/screens/saved-locations/saved-locations.dart';
-import 'package:qpc/screens/user-profile/new-user-profile.dart/screen.dart';
-import 'package:qpc/screens/user-profile/user-profile.dart';
-import 'package:qpc/screens/settings/account_settings/screens/change_email_screen.dart';
-import 'package:qpc/screens/settings/account_settings/screens/change_password_screen.dart';
-import 'package:qpc/screens/settings/account_settings/screens/delete_account.dart';
-import 'package:qpc/screens/settings/profile/controller/profile-controller.dart';
-import 'package:qpc/screens/settings/profile/screens/profile-screen.dart';
-import 'package:qpc/Utils/functions/encryption.dart';
-import 'package:qpc/screens/settings/screens/account/account-screen.dart';
-import 'package:qpc/screens/settings/screens/feedback.dart';
-import 'package:qpc/screens/settings/screens/invite.dart';
-import 'package:qpc/screens/settings/screens/privacypolicy.dart';
-import 'package:qpc/screens/settings/screens/terms-and-conditions-screen.dart';
-import 'package:qpc/screens/location/screen/location.dart';
+import 'package:qap/Utils/consts/routes.dart';
+import 'package:qap/Utils/routes/app_routes.dart';
+import 'package:qap/auth/screens/forgot-password/forget_password_screen.dart';
+import 'package:qap/auth/screens/login_screen.dart';
+import 'package:qap/auth/screens/otp_verification_screen.dart';
+import 'package:qap/auth/screens/reset_password_screen.dart';
+import 'package:qap/not-used-screen/bookings/booking-detail/screens/photosScreen.dart';
+import 'package:qap/screens/add/screens/book/book.dart';
+import 'package:qap/screens/add/screens/contact-us.dart';
+import 'package:qap/screens/add/screens/post-now.dart';
+import 'package:qap/screens/itinaries/screens/create-itinerary.dart';
+import 'package:qap/screens/itinaries/screens/edit-itinaries.dart';
+import 'package:qap/screens/itinaries/screens/my-itinerary.dart';
+import 'package:qap/screens/itinaries/screens/view-itenary.dart';
+import 'package:qap/screens/saved-locations/saved-locations.dart';
+import 'package:qap/screens/user-profile/new-user-profile.dart/screen.dart';
+import 'package:qap/screens/user-profile/user-profile.dart';
+import 'package:qap/screens/settings/account_settings/screens/change_email_screen.dart';
+import 'package:qap/screens/settings/account_settings/screens/change_password_screen.dart';
+import 'package:qap/screens/settings/account_settings/screens/delete_account.dart';
+import 'package:qap/screens/settings/profile/controller/profile-controller.dart';
+import 'package:qap/screens/settings/profile/screens/profile-screen.dart';
+import 'package:qap/Utils/functions/encryption.dart';
+import 'package:qap/screens/settings/screens/account/account-screen.dart';
+import 'package:qap/screens/settings/screens/feedback.dart';
+import 'package:qap/screens/settings/screens/invite.dart';
+import 'package:qap/screens/settings/screens/privacypolicy.dart';
+import 'package:qap/screens/settings/screens/terms-and-conditions-screen.dart';
+import 'package:qap/screens/location/screen/location.dart';
 
 import '../../auth/screens/signup_screen.dart';
 
-import 'package:qpc/Utils/functions/web-functions.dart'
-    if (dart.library.io) 'package:qpc/Utils/functions/random.dart' as js;
+import 'package:qap/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:qap/Utils/functions/random.dart' as js;
 
 class AppRouteList {
   userProfileScreen(_shellNavigatorKey, String path) => GoRoute(

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/screens/saved-locations/controller/saved_locations_controller.dart';
-import 'package:qpc/screens/saved-locations/widgets/save_to_collection_sheet.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/screens/saved-locations/controller/saved_locations_controller.dart';
+import 'package:qap/screens/saved-locations/widgets/save_to_collection_sheet.dart';
+import 'package:qap/splash/auth_controller.dart';
 import '../../../not-used-screen/homescreen/models/mapLocation.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:cached_network_image/cached_network_image.dart';

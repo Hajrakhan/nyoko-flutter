@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:qpc/models/packages.dart';
+import 'package:qap/models/packages.dart';
 
 class ProposalModel {
   ProposalModel({

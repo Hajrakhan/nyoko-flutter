@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:qpc/models/user.dart';
+import 'package:qap/models/user.dart';
 
 class VideoModel {
   VideoModel({
@@ -101,5 +101,3 @@ class VideoMetadata {
         "codec": codec,
       };
 }
-
-

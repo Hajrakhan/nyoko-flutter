@@ -5,22 +5,22 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:qpc/Utils/functions/encryption.dart';
-import 'package:qpc/Utils/navigation/bottombarnew.dart';
-import 'package:qpc/Utils/text_consts/errors/validation_errors.dart';
-import 'package:qpc/Utils/text_consts/message_texts.dart';
-import 'package:qpc/Utils/consts/routes.dart';
-import 'package:qpc/auth/controller/reset_password_controller.dart';
-import 'package:qpc/auth/controller/signup_controller.dart';
-import 'package:qpc/backend/auth.dart';
-import 'package:qpc/auth/models/login.dart';
-import 'package:qpc/main.dart';
-import 'package:qpc/screens/notifications/controller/chat_controller.dart';
-import 'package:qpc/screens/settings/setting-controller.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/Utils/functions/encryption.dart';
+import 'package:qap/Utils/navigation/bottombarnew.dart';
+import 'package:qap/Utils/text_consts/errors/validation_errors.dart';
+import 'package:qap/Utils/text_consts/message_texts.dart';
+import 'package:qap/Utils/consts/routes.dart';
+import 'package:qap/auth/controller/reset_password_controller.dart';
+import 'package:qap/auth/controller/signup_controller.dart';
+import 'package:qap/backend/auth.dart';
+import 'package:qap/auth/models/login.dart';
+import 'package:qap/main.dart';
+import 'package:qap/screens/notifications/controller/chat_controller.dart';
+import 'package:qap/screens/settings/setting-controller.dart';
+import 'package:qap/splash/auth_controller.dart';
 
 import '../../Utils/text_consts/loading_message.dart';
-import 'package:qpc/backend/analytics.dart';
+import 'package:qap/backend/analytics.dart';
 
 class LoginController extends GetxController {
   Rx<TextEditingController> emailController = TextEditingController().obs;

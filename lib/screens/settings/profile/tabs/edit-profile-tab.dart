@@ -4,18 +4,18 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/reused-widgets/default_user_icon.dart';
-import 'package:qpc/Utils/reused-widgets/infowidget.dart';
-import 'package:qpc/Utils/text_consts/app_strings.dart';
-import 'package:qpc/Utils/functions/validators.dart';
-import 'package:qpc/common.dart';
-import 'package:qpc/screens/settings/profile/controller/profile-controller.dart';
-import 'package:qpc/screens/settings/profile/widgets/inpurfeild.dart';
-import 'package:qpc/screens/settings/profile/widgets/profilewidgets.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/reused-widgets/default_user_icon.dart';
+import 'package:qap/Utils/reused-widgets/infowidget.dart';
+import 'package:qap/Utils/text_consts/app_strings.dart';
+import 'package:qap/Utils/functions/validators.dart';
+import 'package:qap/common.dart';
+import 'package:qap/screens/settings/profile/controller/profile-controller.dart';
+import 'package:qap/screens/settings/profile/widgets/inpurfeild.dart';
+import 'package:qap/screens/settings/profile/widgets/profilewidgets.dart';
+import 'package:qap/splash/auth_controller.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class EditProfile extends StatelessWidget {
@@ -378,7 +378,7 @@ Future<bool?> checkForPermissions(context) async {
           context: context,
           builder: (BuildContext context) => CupertinoAlertDialog(
             content: const Text(
-              "QPC doesn't have access to your photos or videos. To enable access, tap Settings and turn on Photos.",
+              "QAP doesn't have access to your photos or videos. To enable access, tap Settings and turn on Photos.",
               style: TextStyle(
                   fontSize: 14,
                   fontFamily: kFontFamily,

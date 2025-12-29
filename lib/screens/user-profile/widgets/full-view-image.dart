@@ -1,13 +1,13 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/models/portfolio-images.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/models/portfolio-images.dart';
 import 'package:photo_view/photo_view.dart';
-import 'package:qpc/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
+import 'package:qap/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:qpc/common.dart';
+import 'package:qap/common.dart';
 
 class PhotographerPortfolioImageView extends StatefulWidget {
   PhotographerPortfolioImageView({

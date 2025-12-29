@@ -4,17 +4,17 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:localstorage/localstorage.dart';
-import 'package:qpc/Utils/consts/routes.dart';
-import 'package:qpc/Utils/functions/encryption.dart';
-import 'package:qpc/Utils/text_consts/notification_types.dart';
-import 'package:qpc/backend/announcements.dart';
-import 'package:qpc/backend/notifications.dart';
-import 'package:qpc/not-used-screen/bookings/booking-detail/controller/booking-detail-controller.dart';
-import 'package:qpc/models/announcement.dart';
-import 'package:qpc/models/notification.dart';
-import 'package:qpc/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:qpc/screens/notifications/controller/chat_controller.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/Utils/consts/routes.dart';
+import 'package:qap/Utils/functions/encryption.dart';
+import 'package:qap/Utils/text_consts/notification_types.dart';
+import 'package:qap/backend/announcements.dart';
+import 'package:qap/backend/notifications.dart';
+import 'package:qap/not-used-screen/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:qap/models/announcement.dart';
+import 'package:qap/models/notification.dart';
+import 'package:qap/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:qap/screens/notifications/controller/chat_controller.dart';
+import 'package:qap/splash/auth_controller.dart';
 
 class NotificationController extends GetxController {
   RxList<NotificationModel> notificationsList = <NotificationModel>[].obs;

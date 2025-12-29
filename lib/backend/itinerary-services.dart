@@ -1,9 +1,9 @@
 import 'dart:convert';
 
-import 'package:qpc/Utils/functions/api.dart';
+import 'package:qap/Utils/functions/api.dart';
 import 'package:http/http.dart' as http;
-import 'package:qpc/models/itineraries.dart';
-import 'package:qpc/not-used-screen/bookings/view-bookings/models/bookings.dart';
+import 'package:qap/models/itineraries.dart';
+import 'package:qap/not-used-screen/bookings/view-bookings/models/bookings.dart';
 
 class ItineraryServices {
   Future<List<Itinerary>> getItinieraries() async {

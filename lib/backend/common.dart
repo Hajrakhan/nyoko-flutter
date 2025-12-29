@@ -1,7 +1,7 @@
-import 'package:qpc/models/contactus.dart';
-import 'package:qpc/models/feedback.dart';
-import 'package:qpc/models/invite.dart';
-import 'package:qpc/Utils/functions/api.dart';
+import 'package:qap/models/contactus.dart';
+import 'package:qap/models/feedback.dart';
+import 'package:qap/models/invite.dart';
+import 'package:qap/Utils/functions/api.dart';
 
 class CommonFunctinalities {
   static Future<int> contactUs(ContactUsModel contactUsModel) async {

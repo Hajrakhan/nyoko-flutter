@@ -1,28 +1,28 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/consts/web-styles.dart';
-import 'package:qpc/Utils/navigation/bottombarnew.dart';
-import 'package:qpc/Utils/reused-widgets/custom-dialogue.dart';
-import 'package:qpc/Utils/text_consts/app_strings.dart';
-import 'package:qpc/Utils/functions/validators.dart';
-import 'package:qpc/Utils/text_consts/errors/validation_errors.dart';
-import 'package:qpc/backend/profile.dart';
-import 'package:qpc/backend/user.dart';
-import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:qpc/screens/settings/profile/widgets/inpurfeild.dart';
-import 'package:qpc/screens/settings/widgets/buttons.dart';
-import 'package:qpc/splash/auth_controller.dart';
-import 'package:qpc/Utils/reused-widgets/backbutton_icon.dart';
-import 'package:qpc/Utils/reused-widgets/infowidget.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/web-styles.dart';
+import 'package:qap/Utils/navigation/bottombarnew.dart';
+import 'package:qap/Utils/reused-widgets/custom-dialogue.dart';
+import 'package:qap/Utils/text_consts/app_strings.dart';
+import 'package:qap/Utils/functions/validators.dart';
+import 'package:qap/Utils/text_consts/errors/validation_errors.dart';
+import 'package:qap/backend/profile.dart';
+import 'package:qap/backend/user.dart';
+import 'package:qap/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qap/screens/settings/profile/widgets/inpurfeild.dart';
+import 'package:qap/screens/settings/widgets/buttons.dart';
+import 'package:qap/splash/auth_controller.dart';
+import 'package:qap/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:qap/Utils/reused-widgets/infowidget.dart';
 
 String deactivateText =
     "Your data will be retained for 30 days after account deactivation. After this period, it will be permanently deleted if you don't log in to your account.";
 String deleteText =
-    "When you delete your QPC account, you won't be able to retrieve it in the future. Your profile will be permanently deleted.";
+    "When you delete your QAP account, you won't be able to retrieve it in the future. Your profile will be permanently deleted.";
 
 class DeleteAccount extends StatefulWidget {
   DeleteAccount({
@@ -94,7 +94,7 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
         ),
         const SizedBox(height: 20),
         const Text(
-          "If you want to take a break from QPC, you can temporarily deactivate this account. If you want to permanently delete your account, let us know.",
+          "If you want to take a break from QAP, you can temporarily deactivate this account. If you want to permanently delete your account, let us know.",
           maxLines: 3,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(

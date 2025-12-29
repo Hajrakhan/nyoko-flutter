@@ -1,15 +1,15 @@
 import 'dart:convert';
 
 import 'package:localstorage/localstorage.dart';
-import 'package:qpc/Utils/functions/api.dart';
-import 'package:qpc/Utils/text_consts/message_texts.dart';
-import 'package:qpc/models/currency.dart';
-import 'package:qpc/models/dashboard-data.dart';
-import 'package:qpc/models/my-shoots.dart';
-import 'package:qpc/models/my-submissions.dart';
-import 'package:qpc/models/profile.dart';
-import 'package:qpc/models/updateemail.dart';
-import 'package:qpc/models/updatepassword.dart';
+import 'package:qap/Utils/functions/api.dart';
+import 'package:qap/Utils/text_consts/message_texts.dart';
+import 'package:qap/models/currency.dart';
+import 'package:qap/models/dashboard-data.dart';
+import 'package:qap/models/my-shoots.dart';
+import 'package:qap/models/my-submissions.dart';
+import 'package:qap/models/profile.dart';
+import 'package:qap/models/updateemail.dart';
+import 'package:qap/models/updatepassword.dart';
 import 'dart:typed_data';
 
 class Profile {

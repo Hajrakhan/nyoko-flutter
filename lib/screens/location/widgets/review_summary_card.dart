@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/models/review.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/models/review.dart';
 
 class ReviewSummaryCard extends StatelessWidget {
   final ReviewSummary summary;

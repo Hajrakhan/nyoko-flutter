@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/navigation/web-app-bar.dart';
-import 'package:qpc/screens/settings/account_settings/account_setting_controller.dart';
-import 'package:qpc/screens/settings/account_settings/screens/change_email_screen.dart';
-import 'package:qpc/screens/settings/account_settings/screens/change_password_screen.dart';
-import 'package:qpc/screens/settings/account_settings/screens/delete_account.dart';
-import 'package:qpc/screens/settings/account_settings/screens/revenue.dart';
-import 'package:qpc/screens/settings/account_settings/widgets/account-setting-list.dart';
-import 'package:qpc/screens/settings/setting-controller.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/navigation/web-app-bar.dart';
+import 'package:qap/screens/settings/account_settings/account_setting_controller.dart';
+import 'package:qap/screens/settings/account_settings/screens/change_email_screen.dart';
+import 'package:qap/screens/settings/account_settings/screens/change_password_screen.dart';
+import 'package:qap/screens/settings/account_settings/screens/delete_account.dart';
+import 'package:qap/screens/settings/account_settings/screens/revenue.dart';
+import 'package:qap/screens/settings/account_settings/widgets/account-setting-list.dart';
+import 'package:qap/screens/settings/setting-controller.dart';
+import 'package:qap/splash/auth_controller.dart';
 
 class AccountScreenWeb extends StatefulWidget {
   AccountScreenWeb({super.key, index});

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:qpc/not-used-screen/becomeaph/screens/become-photo-app.dart';
-import 'package:qpc/not-used-screen/becomeaph/screens/become-photographer-web.dart';
+import 'package:qap/not-used-screen/becomeaph/screens/become-photo-app.dart';
+import 'package:qap/not-used-screen/becomeaph/screens/become-photographer-web.dart';
 
 class BecomePhotographerScreen extends StatefulWidget {
   const BecomePhotographerScreen({

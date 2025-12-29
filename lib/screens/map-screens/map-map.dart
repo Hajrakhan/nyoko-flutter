@@ -11,14 +11,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/widgets/map-theme.dart';
-import 'package:qpc/screens/common-widgets/appbar-with-notification.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/screens/map-screens/widgets/map_filter_modal.dart';
-import 'package:qpc/screens/map-screens/utils/map_marker_icon_factory.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/widgets/map-theme.dart';
+import 'package:qap/screens/common-widgets/appbar-with-notification.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/screens/map-screens/widgets/map_filter_modal.dart';
+import 'package:qap/screens/map-screens/utils/map_marker_icon_factory.dart';
 import 'controller/map_controller.dart';
-import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
+import 'package:qap/not-used-screen/homescreen/models/mapLocation.dart';
 import 'widgets/location_card.dart';
 
 part 'parts/map_map_markers.dart';
@@ -128,14 +128,14 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
   // Handle tap on map - detects double tap for zoom
   void _handleMapTap(LatLng location) {
     final now = DateTime.now();
-    
+
     // Check if this is a double tap (same location within time window)
     if (_lastTapLocation != null &&
         _lastTapTime != null &&
         now.difference(_lastTapTime!) < _doubleTapTimeWindow) {
       // Calculate distance between taps (in degrees, approximate)
       final distance = _calculateDistance(_lastTapLocation!, location);
-      
+
       // If taps are close enough (within ~100 meters), treat as double tap
       if (distance < 0.001) {
         _singleTapTimer?.cancel();
@@ -145,11 +145,11 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
         return;
       }
     }
-    
+
     // Store this tap for potential double tap detection
     _lastTapLocation = location;
     _lastTapTime = now;
-    
+
     // Cancel any pending single tap and schedule new one
     _singleTapTimer?.cancel();
     _singleTapTimer = Timer(_doubleTapDelay, () {
@@ -421,161 +421,141 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                               // Map view
                               Stack(
                                 children: [
-                                  Positioned.fill(
-                                      child: Obx(() {
-                                            // Access reactive values to ensure Obx rebuilds when they change
-                                            final _ =
-                                                controller.currentZoom.value;
-                                            final __ =
-                                                controller.showHeatmap.value;
-                                            final ___ =
-                                                controller.heatmapPoints.length;
-                                            final ____ =
-                                                controller.mapLocations.length;
-                                            // Access visible bounds to trigger rebuild when it changes
-                                            final _____ = _visibleBounds;
-                                            return GoogleMap(
-                                              mapType: MapType.normal,
-                                              initialCameraPosition:
-                                                  _initialCameraPosition,
-                                              // Qatar-only bounds
+                                  Positioned.fill(child: Obx(() {
+                                    // Access reactive values to ensure Obx rebuilds when they change
+                                    final _ = controller.currentZoom.value;
+                                    final __ = controller.showHeatmap.value;
+                                    final ___ = controller.heatmapPoints.length;
+                                    final ____ = controller.mapLocations.length;
+                                    // Access visible bounds to trigger rebuild when it changes
+                                    final _____ = _visibleBounds;
+                                    return GoogleMap(
+                                      mapType: MapType.normal,
+                                      initialCameraPosition:
+                                          _initialCameraPosition,
+                                      // Qatar-only bounds
 
-                                              minMaxZoomPreference:
-                                                  const MinMaxZoomPreference(
-                                                      7, 20),
-                                              markers: _buildMarkers(
-                                                  controller.mapLocations),
-                                              heatmaps: _buildHeatmaps(),
-                                              onTap: (LatLng location) {
-                                                _handleMapTap(location);
-                                              },
-                                              onCameraMove: (CameraPosition
-                                                  position) async {
-                                                controller.updateZoomLevel(
-                                                    position.zoom);
-                                                controller.updateMapCenter(
-                                                    position.target.latitude,
-                                                    position.target.longitude);
+                                      minMaxZoomPreference:
+                                          const MinMaxZoomPreference(7, 20),
+                                      markers: _buildMarkers(
+                                          controller.mapLocations),
+                                      heatmaps: _buildHeatmaps(),
+                                      onTap: (LatLng location) {
+                                        _handleMapTap(location);
+                                      },
+                                      onCameraMove:
+                                          (CameraPosition position) async {
+                                        controller
+                                            .updateZoomLevel(position.zoom);
+                                        controller.updateMapCenter(
+                                            position.target.latitude,
+                                            position.target.longitude);
 
-                                                // Update visible bounds for filtering locations (throttled)
-                                                final now = DateTime.now();
-                                                if (_mapController != null &&
-                                                    (_lastBoundsUpdate ==
-                                                            null ||
-                                                        now.difference(
-                                                                _lastBoundsUpdate!) >
-                                                            _boundsUpdateInterval)) {
-                                                  try {
-                                                    final bounds =
-                                                        await _mapController!
-                                                            .getVisibleRegion();
-                                                    setState(() {
-                                                      _visibleBounds = bounds;
-                                                      _lastBoundsUpdate = now;
-                                                    });
-                                                  } catch (e) {
-                                                    // If getting bounds fails, continue without filtering
-                                                    print(
-                                                        'Error getting visible bounds: $e');
-                                                  }
-                                                }
+                                        // Update visible bounds for filtering locations (throttled)
+                                        final now = DateTime.now();
+                                        if (_mapController != null &&
+                                            (_lastBoundsUpdate == null ||
+                                                now.difference(
+                                                        _lastBoundsUpdate!) >
+                                                    _boundsUpdateInterval)) {
+                                          try {
+                                            final bounds = await _mapController!
+                                                .getVisibleRegion();
+                                            setState(() {
+                                              _visibleBounds = bounds;
+                                              _lastBoundsUpdate = now;
+                                            });
+                                          } catch (e) {
+                                            // If getting bounds fails, continue without filtering
+                                            print(
+                                                'Error getting visible bounds: $e');
+                                          }
+                                        }
 
-                                                // Pre-generate place name icons for visible locations when zooming to 18+
-                                                if (position.zoom >=
-                                                    controller
-                                                        .placeNameZoomThreshold) {
-                                                  _preGeneratePlaceNameIcons();
-                                                } else if (position.zoom >=
-                                                    controller
-                                                        .heatmapZoomThreshold) {
-                                                  // Pre-generate category icons when showing individual markers
-                                                  _preGenerateCategoryIcons();
-                                                }
-                                              },
-                                              onMapCreated:
-                                                  (controllerMap) async {
-                                                await controllerMap
-                                                    .setMapStyle(darkMapStyle);
+                                        // Pre-generate place name icons for visible locations when zooming to 18+
+                                        if (position.zoom >=
+                                            controller.placeNameZoomThreshold) {
+                                          _preGeneratePlaceNameIcons();
+                                        } else if (position.zoom >=
+                                            controller.heatmapZoomThreshold) {
+                                          // Pre-generate category icons when showing individual markers
+                                          _preGenerateCategoryIcons();
+                                        }
+                                      },
+                                      onMapCreated: (controllerMap) async {
+                                        await controllerMap
+                                            .setMapStyle(darkMapStyle);
 
-                                                // Get initial visible bounds
-                                                try {
-                                                  final bounds =
-                                                      await controllerMap
-                                                          .getVisibleRegion();
-                                                  setState(() {
-                                                    _visibleBounds = bounds;
-                                                  });
-                                                } catch (e) {
-                                                  print(
-                                                      'Error getting initial visible bounds: $e');
-                                                }
+                                        // Get initial visible bounds
+                                        try {
+                                          final bounds = await controllerMap
+                                              .getVisibleRegion();
+                                          setState(() {
+                                            _visibleBounds = bounds;
+                                          });
+                                        } catch (e) {
+                                          print(
+                                              'Error getting initial visible bounds: $e');
+                                        }
 
-                                                if (currentLocation != null) {
-                                                  controllerMap.animateCamera(
-                                                    CameraUpdate.newLatLngZoom(
-                                                      currentLocation!,
-                                                      12,
-                                                    ),
-                                                  );
-                                                  currentLocation = null;
-                                                } else if (controller
-                                                        .selectedLocation !=
-                                                    null) {
-                                                  if (controller
-                                                              .selectedLocation!
-                                                              .latitude !=
-                                                          0.0 &&
-                                                      controller
-                                                              .selectedLocation!
-                                                              .longitude !=
-                                                          0.0) {
-                                                    controllerMap.animateCamera(
-                                                      CameraUpdate
-                                                          .newLatLngZoom(
-                                                        LatLng(
-                                                            controller
-                                                                .selectedLocation!
-                                                                .latitude,
-                                                            controller
-                                                                .selectedLocation!
-                                                                .longitude),
-                                                        15,
-                                                      ),
-                                                    );
-                                                  }
-                                                }
-
-                                                if (!_isMapCreated &&
-                                                    !_controller.isCompleted) {
-                                                  _isMapCreated = true;
-                                                  _mapController =
-                                                      controllerMap;
-                                                  _controller
-                                                      .complete(controllerMap);
-
-                                                  // Update visible bounds after map is ready
-                                                  try {
-                                                    final bounds =
-                                                        await controllerMap
-                                                            .getVisibleRegion();
-                                                    setState(() {
-                                                      _visibleBounds = bounds;
-                                                    });
-                                                  } catch (e) {
-                                                    print(
-                                                        'Error getting visible bounds after map ready: $e');
-                                                  }
-                                                }
-                                              },
-                                              myLocationEnabled: true,
-                                              myLocationButtonEnabled: false,
-                                              zoomControlsEnabled: false,
-                                              buildingsEnabled: false,
-                                              mapToolbarEnabled: false,
-                                              scrollGesturesEnabled: true,
-                                              zoomGesturesEnabled: true,
+                                        if (currentLocation != null) {
+                                          controllerMap.animateCamera(
+                                            CameraUpdate.newLatLngZoom(
+                                              currentLocation!,
+                                              12,
+                                            ),
+                                          );
+                                          currentLocation = null;
+                                        } else if (controller
+                                                .selectedLocation !=
+                                            null) {
+                                          if (controller.selectedLocation!
+                                                      .latitude !=
+                                                  0.0 &&
+                                              controller.selectedLocation!
+                                                      .longitude !=
+                                                  0.0) {
+                                            controllerMap.animateCamera(
+                                              CameraUpdate.newLatLngZoom(
+                                                LatLng(
+                                                    controller.selectedLocation!
+                                                        .latitude,
+                                                    controller.selectedLocation!
+                                                        .longitude),
+                                                15,
+                                              ),
                                             );
-                                          })),
+                                          }
+                                        }
+
+                                        if (!_isMapCreated &&
+                                            !_controller.isCompleted) {
+                                          _isMapCreated = true;
+                                          _mapController = controllerMap;
+                                          _controller.complete(controllerMap);
+
+                                          // Update visible bounds after map is ready
+                                          try {
+                                            final bounds = await controllerMap
+                                                .getVisibleRegion();
+                                            setState(() {
+                                              _visibleBounds = bounds;
+                                            });
+                                          } catch (e) {
+                                            print(
+                                                'Error getting visible bounds after map ready: $e');
+                                          }
+                                        }
+                                      },
+                                      myLocationEnabled: true,
+                                      myLocationButtonEnabled: false,
+                                      zoomControlsEnabled: false,
+                                      buildingsEnabled: false,
+                                      mapToolbarEnabled: false,
+                                      scrollGesturesEnabled: true,
+                                      zoomGesturesEnabled: true,
+                                    );
+                                  })),
                                   Positioned(
                                     bottom: 20,
                                     right: 20,

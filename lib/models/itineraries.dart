@@ -1,4 +1,4 @@
-import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
+import 'package:qap/not-used-screen/homescreen/models/mapLocation.dart';
 
 class ItineraryResponse {
   final List<Itinerary> itineraries;

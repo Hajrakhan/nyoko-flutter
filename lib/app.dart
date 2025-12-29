@@ -12,19 +12,19 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/consts/routes.dart';
-import 'package:qpc/Utils/functions/common_functions.dart';
-import 'package:qpc/Utils/navigation/bottombarnew.dart';
-import 'package:qpc/Utils/routes/app_routes.dart';
-import 'package:qpc/backend/profile_provider.dart';
-import 'package:qpc/main.dart';
-import 'package:qpc/screens/notifications/controller/chat_controller.dart';
-import 'package:qpc/screens/saved-locations/controller/saved_locations_controller.dart';
-import 'package:qpc/screens/settings/setting-controller.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/routes.dart';
+import 'package:qap/Utils/functions/common_functions.dart';
+import 'package:qap/Utils/navigation/bottombarnew.dart';
+import 'package:qap/Utils/routes/app_routes.dart';
+import 'package:qap/backend/profile_provider.dart';
+import 'package:qap/main.dart';
+import 'package:qap/screens/notifications/controller/chat_controller.dart';
+import 'package:qap/screens/saved-locations/controller/saved_locations_controller.dart';
+import 'package:qap/screens/settings/setting-controller.dart';
+import 'package:qap/splash/auth_controller.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:upgrader/upgrader.dart';
@@ -257,7 +257,7 @@ class _MyAppState extends State<MyApp> {
             debugShowCheckedModeBanner: false,
             navigatorObservers: [NavigatorObserver()],
             themeMode: ThemeMode.dark,
-            title: 'QPC',
+            title: 'QAP',
             localizationsDelegates: const [
               GlobalMaterialLocalizations.delegate,
               GlobalWidgetsLocalizations.delegate,

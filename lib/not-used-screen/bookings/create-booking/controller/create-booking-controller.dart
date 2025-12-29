@@ -5,21 +5,21 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:localstorage/localstorage.dart';
-import 'package:qpc/Utils/consts/routes.dart';
-import 'package:qpc/Utils/functions/parse_error.dart';
-import 'package:qpc/Utils/navigation/bottombarnew.dart';
-import 'package:qpc/Utils/text_consts/errors/validation_errors.dart';
-import 'package:qpc/Utils/text_consts/message_texts.dart';
-import 'package:qpc/auth/message.dart';
-import 'package:qpc/auth/widgets/web-resued-widget.dart';
-import 'package:qpc/backend/bookings.dart';
-import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:qpc/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:qpc/not-used-screen/bookings/view-bookings/models/bookings.dart';
-import 'package:qpc/not-used-screen/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
-import 'package:qpc/models/photogapherProfile.dart';
-import 'package:qpc/screens/settings/setting-controller.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/Utils/consts/routes.dart';
+import 'package:qap/Utils/functions/parse_error.dart';
+import 'package:qap/Utils/navigation/bottombarnew.dart';
+import 'package:qap/Utils/text_consts/errors/validation_errors.dart';
+import 'package:qap/Utils/text_consts/message_texts.dart';
+import 'package:qap/auth/message.dart';
+import 'package:qap/auth/widgets/web-resued-widget.dart';
+import 'package:qap/backend/bookings.dart';
+import 'package:qap/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qap/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:qap/not-used-screen/bookings/view-bookings/models/bookings.dart';
+import 'package:qap/not-used-screen/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
+import 'package:qap/models/photogapherProfile.dart';
+import 'package:qap/screens/settings/setting-controller.dart';
+import 'package:qap/splash/auth_controller.dart';
 
 class CreateBookingController extends GetxController {
   //create booking

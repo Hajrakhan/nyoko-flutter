@@ -1,4 +1,4 @@
-part of 'package:qpc/screens/map-screens/map-map.dart';
+part of 'package:qap/screens/map-screens/map-map.dart';
 
 extension _HomeScreenMapSearch on _HomeScreenMapState {
   void _showSearchOverlay() {

@@ -3,11 +3,11 @@ import 'dart:io';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:qpc/backend/auth.dart';
-import 'package:qpc/backend/common.dart';
-import 'package:qpc/models/contactus.dart';
-import 'package:qpc/models/feedback.dart';
-import 'package:qpc/models/invite.dart';
+import 'package:qap/backend/auth.dart';
+import 'package:qap/backend/common.dart';
+import 'package:qap/models/contactus.dart';
+import 'package:qap/models/feedback.dart';
+import 'package:qap/models/invite.dart';
 
 Future<Map<String, dynamic>> loadTestData() async {
   final file = File('test/integration_test/test_data.json');

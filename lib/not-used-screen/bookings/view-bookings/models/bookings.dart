@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:qpc/models/user.dart';
+import 'package:qap/models/user.dart';
 
 List<BookingModel> bookingModelFromJson(String str) {
   dynamic jsonData = json.decode(str);

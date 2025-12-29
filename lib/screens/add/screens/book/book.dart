@@ -3,10 +3,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/env_file.dart';
-import 'package:qpc/not-used-screen/packages/packages-controller.dart';
-import 'package:qpc/screens/add/screens/book/book-now.dart';
-import 'package:qpc/screens/add/screens/book/book-web.dart';
+import 'package:qap/Utils/consts/env_file.dart';
+import 'package:qap/not-used-screen/packages/packages-controller.dart';
+import 'package:qap/screens/add/screens/book/book-now.dart';
+import 'package:qap/screens/add/screens/book/book-web.dart';
 
 class BookNowScreen extends StatelessWidget {
   final int? locationId;

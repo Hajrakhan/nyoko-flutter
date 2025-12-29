@@ -1,9 +1,9 @@
 import 'package:get/get.dart';
-import 'package:qpc/Utils/functions/facebook_pixel.dart'
-    if (dart.library.io) 'package:qpc/Utils/functions/facebook-pixel-app.dart'
+import 'package:qap/Utils/functions/facebook_pixel.dart'
+    if (dart.library.io) 'package:qap/Utils/functions/facebook-pixel-app.dart'
     as facebookPixel;
-import 'package:qpc/backend/itinerary-services.dart';
-import 'package:qpc/models/itineraries.dart';
+import 'package:qap/backend/itinerary-services.dart';
+import 'package:qap/models/itineraries.dart';
 
 class ItineraryController extends GetxController {
   RxBool mapRecomendedLoading = false.obs;

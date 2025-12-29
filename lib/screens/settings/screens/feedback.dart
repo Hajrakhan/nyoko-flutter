@@ -1,22 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/reused-widgets/backbutton_icon.dart';
-import 'package:qpc/Utils/navigation/web-app-bar.dart';
-import 'package:qpc/Utils/text_consts/app_strings.dart';
-import 'package:qpc/Utils/text_consts/text_field_hints.dart';
-import 'package:qpc/Utils/functions/validators.dart';
-import 'package:qpc/auth/widgets/reused_widgets.dart';
-import 'package:qpc/auth/widgets/web-resued-widget.dart';
-import 'package:qpc/screens/settings/profile/controller/profile-controller.dart';
-import 'package:qpc/screens/settings/profile/widgets/inpurfeild.dart';
-import 'package:qpc/screens/settings/setting-controller.dart';
-import 'package:qpc/screens/settings/widgets/buttons.dart';
-import 'package:qpc/screens/settings/widgets/field-shimmer-loader.dart';
-import 'package:qpc/screens/settings/widgets/reused-widgets.dart';
-import 'package:qpc/Utils/reused-widgets/infowidget.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:qap/Utils/navigation/web-app-bar.dart';
+import 'package:qap/Utils/text_consts/app_strings.dart';
+import 'package:qap/Utils/text_consts/text_field_hints.dart';
+import 'package:qap/Utils/functions/validators.dart';
+import 'package:qap/auth/widgets/reused_widgets.dart';
+import 'package:qap/auth/widgets/web-resued-widget.dart';
+import 'package:qap/screens/settings/profile/controller/profile-controller.dart';
+import 'package:qap/screens/settings/profile/widgets/inpurfeild.dart';
+import 'package:qap/screens/settings/setting-controller.dart';
+import 'package:qap/screens/settings/widgets/buttons.dart';
+import 'package:qap/screens/settings/widgets/field-shimmer-loader.dart';
+import 'package:qap/screens/settings/widgets/reused-widgets.dart';
+import 'package:qap/Utils/reused-widgets/infowidget.dart';
 
 class FeedBackScreen extends StatelessWidget {
   ProfileController profileController = Get.put(ProfileController());

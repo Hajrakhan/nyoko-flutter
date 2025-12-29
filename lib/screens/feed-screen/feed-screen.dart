@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import 'package:qpc/backend/feed-service.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/backend/feed-service.dart';
+import 'package:qap/splash/auth_controller.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:video_player/video_player.dart';
 import 'package:localstorage/localstorage.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/screens/common-widgets/appbar-with-notification.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/screens/common-widgets/appbar-with-notification.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 class FeedScreen extends StatefulWidget {

@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:http/src/response.dart';
-import 'package:qpc/Utils/functions/api.dart';
-import 'package:qpc/models/chat_model.dart';
-import 'package:qpc/models/unread_messages_model.dart';
+import 'package:qap/Utils/functions/api.dart';
+import 'package:qap/models/chat_model.dart';
+import 'package:qap/models/unread_messages_model.dart';
 import 'package:web_socket_channel/io.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 

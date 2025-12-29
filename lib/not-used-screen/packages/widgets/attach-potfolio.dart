@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/text_consts/errors/validation_errors.dart';
-import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:qpc/screens/notifications/widgets/nothing-found.dart';
-import 'package:qpc/not-used-screen/packages/packages-controller.dart';
-import 'package:qpc/not-used-screen/packages/widgets/packages-photo-element.dart';
-import 'package:qpc/screens/settings/profile/controller/porfolio_controller.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/text_consts/errors/validation_errors.dart';
+import 'package:qap/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qap/screens/notifications/widgets/nothing-found.dart';
+import 'package:qap/not-used-screen/packages/packages-controller.dart';
+import 'package:qap/not-used-screen/packages/widgets/packages-photo-element.dart';
+import 'package:qap/screens/settings/profile/controller/porfolio_controller.dart';
 
 attachPortfolio(
   context,

@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:qpc/models/user.dart';
+import 'package:qap/models/user.dart';
 
 class PortfolioImage {
   PortfolioImage(

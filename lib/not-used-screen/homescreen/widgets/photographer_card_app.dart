@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/functions/common_functions.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/functions/image_loader.dart';
-import 'package:qpc/Utils/reused-widgets/default_user_icon.dart';
-import 'package:qpc/screens/map-screens/controller/map_controller.dart';
-import 'package:qpc/not-used-screen/homescreen/models/searchedUser.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/Utils/functions/common_functions.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/functions/image_loader.dart';
+import 'package:qap/Utils/reused-widgets/default_user_icon.dart';
+import 'package:qap/screens/map-screens/controller/map_controller.dart';
+import 'package:qap/not-used-screen/homescreen/models/searchedUser.dart';
+import 'package:qap/splash/auth_controller.dart';
 
 class PhotographerCardApp extends StatelessWidget {
   PhotographerCardApp({super.key, this.user, this.onBookmark});

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/screens/location/controller/review_controller.dart';
-import 'package:qpc/screens/location/widgets/review_card.dart';
-import 'package:qpc/screens/location/widgets/review_summary_card.dart';
-import 'package:qpc/screens/location/widgets/add_review_dialog.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/screens/location/controller/review_controller.dart';
+import 'package:qap/screens/location/widgets/review_card.dart';
+import 'package:qap/screens/location/widgets/review_summary_card.dart';
+import 'package:qap/screens/location/widgets/add_review_dialog.dart';
+import 'package:qap/splash/auth_controller.dart';
 
 class ReviewSection extends StatelessWidget {
   final String locationId;
