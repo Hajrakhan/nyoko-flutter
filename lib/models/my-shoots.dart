@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:qpc/not-used-screen/bookings/view-bookings/models/bookings.dart';
-import 'package:qpc/models/deliverable.dart';
+import 'package:qap/not-used-screen/bookings/view-bookings/models/bookings.dart';
+import 'package:qap/models/deliverable.dart';
 
 class MyShootsModel {
   MyShootsModel({

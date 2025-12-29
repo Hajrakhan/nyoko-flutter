@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:qpc/backend/auth.dart';
-import 'package:qpc/backend/bookings.dart';
-import 'package:qpc/backend/portfolio.dart';
-import 'package:qpc/models/packages.dart';
-import 'package:qpc/models/portfolio-images.dart';
+import 'package:qap/backend/auth.dart';
+import 'package:qap/backend/bookings.dart';
+import 'package:qap/backend/portfolio.dart';
+import 'package:qap/models/packages.dart';
+import 'package:qap/models/portfolio-images.dart';
 
 Future<Map<String, dynamic>> loadTestData() async {
   final file = File('test/integration_test/test_data.json');

@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/functions/validators.dart';
-import 'package:qpc/Utils/reused-widgets/infowidget.dart';
-import 'package:qpc/Utils/text_consts/app_strings.dart';
-import 'package:qpc/auth/widgets/reused_widgets.dart';
-import 'package:qpc/not-used-screen/becomeaph/become-photo-controller.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/functions/validators.dart';
+import 'package:qap/Utils/reused-widgets/infowidget.dart';
+import 'package:qap/Utils/text_consts/app_strings.dart';
+import 'package:qap/auth/widgets/reused_widgets.dart';
+import 'package:qap/not-used-screen/becomeaph/become-photo-controller.dart';
 
-import 'package:qpc/screens/settings/profile/widgets/inpurfeild.dart';
-import 'package:qpc/screens/settings/profile/widgets/profilewidgets.dart';
+import 'package:qap/screens/settings/profile/widgets/inpurfeild.dart';
+import 'package:qap/screens/settings/profile/widgets/profilewidgets.dart';
 
 class UpdateProfile {
   view(

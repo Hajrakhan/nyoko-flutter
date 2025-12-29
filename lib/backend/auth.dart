@@ -5,17 +5,17 @@ import 'package:go_router/go_router.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:http/http.dart' as http;
 import 'package:localstorage/localstorage.dart';
-import 'package:qpc/Utils/consts/routes.dart';
-import 'package:qpc/Utils/functions/api.dart';
-import 'package:qpc/Utils/navigation/bottombarnew.dart';
-import 'package:qpc/Utils/text_consts/errors/validation_errors.dart';
-import 'package:qpc/auth/models/login.dart';
-import 'package:qpc/auth/models/signup.dart';
-import 'package:qpc/main.dart';
-import 'package:qpc/screens/notifications/controller/chat_controller.dart';
-import 'package:qpc/screens/settings/setting-controller.dart';
-import 'package:qpc/splash/auth_controller.dart';
-import 'package:qpc/backend/analytics.dart';
+import 'package:qap/Utils/consts/routes.dart';
+import 'package:qap/Utils/functions/api.dart';
+import 'package:qap/Utils/navigation/bottombarnew.dart';
+import 'package:qap/Utils/text_consts/errors/validation_errors.dart';
+import 'package:qap/auth/models/login.dart';
+import 'package:qap/auth/models/signup.dart';
+import 'package:qap/main.dart';
+import 'package:qap/screens/notifications/controller/chat_controller.dart';
+import 'package:qap/screens/settings/setting-controller.dart';
+import 'package:qap/splash/auth_controller.dart';
+import 'package:qap/backend/analytics.dart';
 
 class Auth {
   static final LocalStorage storage = LocalStorage('nyoko');

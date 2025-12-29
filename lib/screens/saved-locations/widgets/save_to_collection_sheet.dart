@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/models/location_collection.dart';
-import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
-import 'package:qpc/screens/saved-locations/controller/saved_locations_controller.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/models/location_collection.dart';
+import 'package:qap/not-used-screen/homescreen/models/mapLocation.dart';
+import 'package:qap/screens/saved-locations/controller/saved_locations_controller.dart';
 
 const LocationCollection _fallbackSavedCollection = LocationCollection(
   id: SavedLocationsController.fallbackDefaultCollectionId,

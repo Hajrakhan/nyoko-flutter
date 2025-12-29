@@ -7,14 +7,14 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_google_places_sdk/flutter_google_places_sdk.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:qpc/Utils/consts/env_file.dart';
-import 'package:qpc/Utils/text_consts/errors/validation_errors.dart';
-import 'package:qpc/Utils/text_consts/message_texts.dart';
-import 'package:qpc/backend/profile.dart';
-import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:qpc/not-used-screen/packages/packages-controller.dart';
-import 'package:qpc/screens/settings/profile/controller/profile-controller.dart';
-import 'package:qpc/screens/settings/profile/tabs/edit-profile-tab.dart';
+import 'package:qap/Utils/consts/env_file.dart';
+import 'package:qap/Utils/text_consts/errors/validation_errors.dart';
+import 'package:qap/Utils/text_consts/message_texts.dart';
+import 'package:qap/backend/profile.dart';
+import 'package:qap/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qap/not-used-screen/packages/packages-controller.dart';
+import 'package:qap/screens/settings/profile/controller/profile-controller.dart';
+import 'package:qap/screens/settings/profile/tabs/edit-profile-tab.dart';
 
 class BecomePhotographerController extends GetxController {
   ProfileController profileController = Get.put(ProfileController());

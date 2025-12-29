@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/consts/web-styles.dart';
-import 'package:qpc/Utils/reused-widgets/backbutton_icon.dart';
-import 'package:qpc/Utils/navigation/web-app-bar.dart';
-import 'package:qpc/auth/widgets/reused_widgets.dart';
-import 'package:qpc/auth/widgets/web-resued-widget.dart';
-import 'package:qpc/screens/settings/screens/privacypolicy.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/web-styles.dart';
+import 'package:qap/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:qap/Utils/navigation/web-app-bar.dart';
+import 'package:qap/auth/widgets/reused_widgets.dart';
+import 'package:qap/auth/widgets/web-resued-widget.dart';
+import 'package:qap/screens/settings/screens/privacypolicy.dart';
+import 'package:qap/splash/auth_controller.dart';
 
 class TermsAndConditions extends StatelessWidget {
   TermsAndConditions({super.key});
@@ -146,7 +146,7 @@ class TermsAndConditionsScreenWidget extends StatelessWidget {
                             TextSpan(text: "LEGAL ENTITY\n\n"),
                             TextSpan(
                                 text:
-                                    "QPC is operated by Nyoko. Any references to 'we', 'our', or 'us' in this document refer to Nyoko, the legal entity responsible for the operation of QPC. All legal agreements, including user data handling and service usage, are entered into with Nyoko.\n\n"),
+                                    "QAP is operated by Nyoko. Any references to 'we', 'our', or 'us' in this document refer to Nyoko, the legal entity responsible for the operation of QAP. All legal agreements, including user data handling and service usage, are entered into with Nyoko.\n\n"),
                             TextSpan(text: "AGREEMENT TO OUR LEGAL TERMS\n\n"),
                             TextSpan(
                               text: "Nyoko Inc (",

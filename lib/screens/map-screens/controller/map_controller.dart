@@ -2,11 +2,11 @@ import 'dart:math' as Math;
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
-import 'package:qpc/backend/search.dart';
-import 'package:qpc/not-used-screen/bookings/view-bookings/models/bookings.dart';
-import 'package:qpc/not-used-screen/homescreen/models/map-location-category.dart';
+import 'package:qap/backend/search.dart';
+import 'package:qap/not-used-screen/bookings/view-bookings/models/bookings.dart';
+import 'package:qap/not-used-screen/homescreen/models/map-location-category.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
+import 'package:qap/not-used-screen/homescreen/models/mapLocation.dart';
 
 class MapController extends GetxController {
   RxBool showMap = true.obs;

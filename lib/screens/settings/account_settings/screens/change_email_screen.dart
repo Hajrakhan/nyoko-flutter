@@ -1,17 +1,17 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/reused-widgets/backbutton_icon.dart';
-import 'package:qpc/Utils/text_consts/app_strings.dart';
-import 'package:qpc/Utils/text_consts/text_field_hints.dart';
-import 'package:qpc/Utils/functions/validators.dart';
-import 'package:qpc/auth/widgets/web-resued-widget.dart';
-import 'package:qpc/screens/settings/account_settings/account_setting_controller.dart';
-import 'package:qpc/auth/widgets/reused_widgets.dart';
-import 'package:qpc/screens/settings/profile/widgets/inpurfeild.dart';
-import 'package:qpc/screens/settings/widgets/buttons.dart';
-import 'package:qpc/Utils/reused-widgets/infowidget.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:qap/Utils/text_consts/app_strings.dart';
+import 'package:qap/Utils/text_consts/text_field_hints.dart';
+import 'package:qap/Utils/functions/validators.dart';
+import 'package:qap/auth/widgets/web-resued-widget.dart';
+import 'package:qap/screens/settings/account_settings/account_setting_controller.dart';
+import 'package:qap/auth/widgets/reused_widgets.dart';
+import 'package:qap/screens/settings/profile/widgets/inpurfeild.dart';
+import 'package:qap/screens/settings/widgets/buttons.dart';
+import 'package:qap/Utils/reused-widgets/infowidget.dart';
 
 class ChangeEmailScreen extends StatelessWidget {
   ChangeEmailScreen({super.key});

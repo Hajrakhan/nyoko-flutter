@@ -4,22 +4,22 @@ import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:localstorage/localstorage.dart';
-import 'package:qpc/Utils/functions/image_picker.dart';
-import 'package:qpc/Utils/functions/parse_error.dart';
-import 'package:qpc/Utils/text_consts/errors/validation_errors.dart';
-import 'package:qpc/Utils/text_consts/message_texts.dart';
-import 'package:qpc/backend/profile.dart';
-import 'package:qpc/backend/search.dart';
-import 'package:qpc/backend/transactions.dart';
-import 'package:qpc/common.dart';
+import 'package:qap/Utils/functions/image_picker.dart';
+import 'package:qap/Utils/functions/parse_error.dart';
+import 'package:qap/Utils/text_consts/errors/validation_errors.dart';
+import 'package:qap/Utils/text_consts/message_texts.dart';
+import 'package:qap/backend/profile.dart';
+import 'package:qap/backend/search.dart';
+import 'package:qap/backend/transactions.dart';
+import 'package:qap/common.dart';
 
-import 'package:qpc/models/currency.dart';
-import 'package:qpc/models/photogapherProfile.dart';
-import 'package:qpc/models/profile.dart';
-import 'package:qpc/models/transection.dart';
-import 'package:qpc/screens/settings/profile/controller/porfolio_controller.dart';
-import 'package:qpc/screens/settings/profile/tabs/edit-profile-tab.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/models/currency.dart';
+import 'package:qap/models/photogapherProfile.dart';
+import 'package:qap/models/profile.dart';
+import 'package:qap/models/transection.dart';
+import 'package:qap/screens/settings/profile/controller/porfolio_controller.dart';
+import 'package:qap/screens/settings/profile/tabs/edit-profile-tab.dart';
+import 'package:qap/splash/auth_controller.dart';
 
 class ProfileController extends GetxController {
   var formKey = GlobalKey<FormState>();

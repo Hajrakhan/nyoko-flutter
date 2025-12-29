@@ -1,12 +1,12 @@
 import 'dart:convert';
-import 'package:qpc/Utils/functions/api.dart';
-import 'package:qpc/models/availibility.dart';
-import 'package:qpc/models/photogapherProfile.dart';
-import 'package:qpc/models/portfolio-images.dart';
-import 'package:qpc/models/user.dart';
-import 'package:qpc/screens/settings/account_settings/blocked_model.dart';
-import 'package:qpc/models/bookmark.dart';
-import 'package:qpc/models/template.dart';
+import 'package:qap/Utils/functions/api.dart';
+import 'package:qap/models/availibility.dart';
+import 'package:qap/models/photogapherProfile.dart';
+import 'package:qap/models/portfolio-images.dart';
+import 'package:qap/models/user.dart';
+import 'package:qap/screens/settings/account_settings/blocked_model.dart';
+import 'package:qap/models/bookmark.dart';
+import 'package:qap/models/template.dart';
 
 class UserData {
   //get user data by id

@@ -6,11 +6,11 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:qpc/backend/auth.dart';
-import 'package:qpc/backend/chat.dart';
-import 'package:qpc/backend/profile.dart';
-import 'package:qpc/backend/user.dart';
-import 'package:qpc/models/chat_model.dart';
+import 'package:qap/backend/auth.dart';
+import 'package:qap/backend/chat.dart';
+import 'package:qap/backend/profile.dart';
+import 'package:qap/backend/user.dart';
+import 'package:qap/models/chat_model.dart';
 import 'package:web_socket_channel/io.dart';
 import 'package:localstorage/localstorage.dart';
 

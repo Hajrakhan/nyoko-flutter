@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:qpc/Utils/functions/api.dart';
-import 'package:qpc/models/announcement.dart';
+import 'package:qap/Utils/functions/api.dart';
+import 'package:qap/models/announcement.dart';
 
 class AnnouncementsData {
   static Future<List<AnnouncementModel>> getAnnouncements(

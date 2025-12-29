@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/screens/itinaries/screens/create-itinerary.dart';
-import 'package:qpc/screens/map-screens/controller/map_controller.dart';
-import 'package:qpc/screens/itinaries/screens/itinerary-screen.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/screens/itinaries/screens/create-itinerary.dart';
+import 'package:qap/screens/map-screens/controller/map_controller.dart';
+import 'package:qap/screens/itinaries/screens/itinerary-screen.dart';
+import 'package:qap/splash/auth_controller.dart';
 
 class ItineraryScreen extends StatefulWidget {
   const ItineraryScreen({super.key});

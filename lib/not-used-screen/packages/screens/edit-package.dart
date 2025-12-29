@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/reused-widgets/custom-dialogue.dart';
-import 'package:qpc/models/packages.dart';
-import 'package:qpc/not-used-screen/packages/widgets/edit-package-form.dart';
-import 'package:qpc/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/reused-widgets/custom-dialogue.dart';
+import 'package:qap/models/packages.dart';
+import 'package:qap/not-used-screen/packages/widgets/edit-package-form.dart';
+import 'package:qap/Utils/reused-widgets/backbutton_icon.dart';
 
 class EditPkgApp extends StatelessWidget {
   final PackageModel? pkg;

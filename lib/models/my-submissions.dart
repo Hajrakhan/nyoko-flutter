@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:qpc/models/packages.dart';
-import 'package:qpc/models/user.dart';
-import 'package:qpc/screens/feed-screen/feed-screen.dart';
+import 'package:qap/models/packages.dart';
+import 'package:qap/models/user.dart';
+import 'package:qap/screens/feed-screen/feed-screen.dart';
 
 class SubmissionsModel {
   SubmissionsModel({

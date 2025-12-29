@@ -5,20 +5,20 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:go_router/go_router.dart';
-import 'package:qpc/screens/user-profile/widgets/album_grid.dart';
+import 'package:qap/screens/user-profile/widgets/album_grid.dart';
 import 'package:video_player/video_player.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/consts/icons.dart';
-import 'package:qpc/Utils/consts/routes.dart';
-import 'package:qpc/Utils/functions/encryption.dart';
-import 'package:qpc/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
-import 'package:qpc/models/my-submissions.dart';
-import 'package:qpc/models/portfolio-images.dart';
-import 'package:qpc/screens/settings/profile/screens/visited_locations_screen.dart';
-import 'package:qpc/screens/user-profile/settings-drawer.dart';
-import 'package:qpc/screens/settings/profile/controller/profile-controller.dart';
-import 'package:qpc/screens/settings/profile/controller/user-profile-controller.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/icons.dart';
+import 'package:qap/Utils/consts/routes.dart';
+import 'package:qap/Utils/functions/encryption.dart';
+import 'package:qap/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
+import 'package:qap/models/my-submissions.dart';
+import 'package:qap/models/portfolio-images.dart';
+import 'package:qap/screens/settings/profile/screens/visited_locations_screen.dart';
+import 'package:qap/screens/user-profile/settings-drawer.dart';
+import 'package:qap/screens/settings/profile/controller/profile-controller.dart';
+import 'package:qap/screens/settings/profile/controller/user-profile-controller.dart';
 import 'package:localstorage/localstorage.dart';
 
 // Mock album model
@@ -201,15 +201,15 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                     labelColor: Colors.white,
                     unselectedLabelColor: Colors.white54,
                     tabs: [
+                      const Tab(
+                        icon: Icon(Icons.map, size: 22),
+                      ),
                       Tab(
                         icon: SvgPicture.asset(
                           AppIcons.mapUploadsIcon,
                           height: 24,
                           width: 22,
                         ),
-                      ),
-                      Tab(
-                        icon: Icon(Icons.map, size: 22),
                       ),
                     ],
                   ),
@@ -219,16 +219,12 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                       child: TabBarView(
                         physics: NeverScrollableScrollPhysics(),
                         children: [
+                          VisitedLocationsScreen(),
                           AlbumGrid(
                               showUploadButton: true,
                               submissionList: userProfileController
                                       .myUploads.value.results ??
                                   []),
-                          VisitedLocationsScreen(),
-                          // AlbumGrid1(
-                          //     albums: userProfileController
-                          //             .sharedWithMe.value.results ??
-                          //         []),
                         ],
                       ),
                     )),

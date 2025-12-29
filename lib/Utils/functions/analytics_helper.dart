@@ -1,4 +1,4 @@
-import 'package:qpc/backend/analytics.dart';
+import 'package:qap/backend/analytics.dart';
 
 class AnalyticsHelper {
   // Track common user actions

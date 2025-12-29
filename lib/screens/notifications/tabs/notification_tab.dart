@@ -2,21 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:badges/badges.dart' as badges;
 import 'package:go_router/go_router.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
 
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/consts/routes.dart';
-import 'package:qpc/Utils/consts/web-styles.dart';
-import 'package:qpc/auth/widgets/web-resued-widget.dart';
-import 'package:qpc/backend/notifications.dart';
-import 'package:qpc/common.dart';
-import 'package:qpc/models/notification.dart';
-import 'package:qpc/screens/notifications/controller/notification_controller.dart';
-import 'package:qpc/screens/notifications/widgets/nothing-found.dart';
-import 'package:qpc/screens/notifications/widgets/notification_loading.dart';
-import 'package:qpc/screens/settings/setting-controller.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/routes.dart';
+import 'package:qap/Utils/consts/web-styles.dart';
+import 'package:qap/auth/widgets/web-resued-widget.dart';
+import 'package:qap/backend/notifications.dart';
+import 'package:qap/common.dart';
+import 'package:qap/models/notification.dart';
+import 'package:qap/screens/notifications/controller/notification_controller.dart';
+import 'package:qap/screens/notifications/widgets/nothing-found.dart';
+import 'package:qap/screens/notifications/widgets/notification_loading.dart';
+import 'package:qap/screens/settings/setting-controller.dart';
+import 'package:qap/splash/auth_controller.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class NotificationTab extends StatelessWidget {

@@ -1,10 +1,10 @@
 import 'package:get/get.dart';
-import 'package:qpc/backend/profile.dart';
-import 'package:qpc/backend/transactions.dart';
-import 'package:qpc/backend/user.dart';
-import 'package:qpc/models/checklist.dart';
-import 'package:qpc/models/dashboard-data.dart';
-import 'package:qpc/models/topten.dart';
+import 'package:qap/backend/profile.dart';
+import 'package:qap/backend/transactions.dart';
+import 'package:qap/backend/user.dart';
+import 'package:qap/models/checklist.dart';
+import 'package:qap/models/dashboard-data.dart';
+import 'package:qap/models/topten.dart';
 
 class DashboardController extends GetxController {
   RxBool isLoading = false.obs;

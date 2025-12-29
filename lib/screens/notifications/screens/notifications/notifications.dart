@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/screens/notifications/controller/notification_controller.dart';
-import 'package:qpc/screens/notifications/screens/notifications/notification-app.dart';
-import 'package:qpc/screens/notifications/screens/notifications/notifications-web.dart';
+import 'package:qap/screens/notifications/controller/notification_controller.dart';
+import 'package:qap/screens/notifications/screens/notifications/notification-app.dart';
+import 'package:qap/screens/notifications/screens/notifications/notifications-web.dart';
 
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});

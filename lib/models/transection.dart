@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:qpc/models/user.dart';
+import 'package:qap/models/user.dart';
 
 TransactionModel transactionModelFromJson(String str) =>
     TransactionModel.fromJson(json.decode(str));

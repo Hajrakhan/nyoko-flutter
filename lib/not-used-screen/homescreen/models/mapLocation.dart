@@ -1,5 +1,5 @@
-import 'package:qpc/models/portfolio-images.dart';
-import 'package:qpc/not-used-screen/homescreen/models/map-location-category.dart';
+import 'package:qap/models/portfolio-images.dart';
+import 'package:qap/not-used-screen/homescreen/models/map-location-category.dart';
 
 class RecommendedLocation {
   int? totalCount;

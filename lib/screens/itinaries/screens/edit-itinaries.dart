@@ -2,16 +2,16 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/backend/itinerary-services.dart';
-import 'package:qpc/models/itineraries.dart';
-import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:qpc/screens/itinaries/controller/itinerary-controller.dart';
-import 'package:qpc/screens/map-screens/widgets/location_card.dart';
-import 'package:qpc/splash/auth_controller.dart';
-import 'package:qpc/screens/itinaries/screens/location-picker-modal.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/backend/itinerary-services.dart';
+import 'package:qap/models/itineraries.dart';
+import 'package:qap/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qap/screens/itinaries/controller/itinerary-controller.dart';
+import 'package:qap/screens/map-screens/widgets/location_card.dart';
+import 'package:qap/splash/auth_controller.dart';
+import 'package:qap/screens/itinaries/screens/location-picker-modal.dart';
 
 class EditItinerary extends StatefulWidget {
   final int itineraryId;

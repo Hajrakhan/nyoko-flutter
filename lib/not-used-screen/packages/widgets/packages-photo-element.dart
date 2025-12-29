@@ -1,12 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/text_consts/errors/validation_errors.dart';
-import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:qpc/not-used-screen/packages/packages-controller.dart';
-import 'package:qpc/screens/settings/profile/controller/porfolio_controller.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/text_consts/errors/validation_errors.dart';
+import 'package:qap/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qap/not-used-screen/packages/packages-controller.dart';
+import 'package:qap/screens/settings/profile/controller/porfolio_controller.dart';
 import 'package:shimmer/shimmer.dart';
 
 class PackagesPortfolioElement extends StatefulWidget {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/screens/notifications/controller/notification_controller.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/screens/notifications/controller/notification_controller.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:badges/badges.dart' as badges;
 

@@ -4,23 +4,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/routes.dart';
-import 'package:qpc/Utils/functions/validators.dart';
-import 'package:qpc/Utils/text_consts/loading_message.dart';
-import 'package:qpc/Utils/text_consts/text_field_hints.dart' show TextFieldHint;
-import 'package:qpc/auth/controller/signup_controller.dart';
-import 'package:qpc/backend/auth.dart';
-import 'package:qpc/backend/itinerary-services.dart';
-import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:qpc/not-used-screen/homescreen/models/map-location-category.dart';
-import 'package:qpc/screens/itinaries/controller/itinerary-controller.dart';
-import 'package:qpc/screens/map-screens/controller/map_controller.dart';
-import 'package:qpc/screens/settings/profile/widgets/inpurfeild.dart';
-import 'package:qpc/splash/auth_controller.dart';
-import 'package:qpc/backend/analytics.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/routes.dart';
+import 'package:qap/Utils/functions/validators.dart';
+import 'package:qap/Utils/text_consts/loading_message.dart';
+import 'package:qap/Utils/text_consts/text_field_hints.dart' show TextFieldHint;
+import 'package:qap/auth/controller/signup_controller.dart';
+import 'package:qap/backend/auth.dart';
+import 'package:qap/backend/itinerary-services.dart';
+import 'package:qap/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qap/not-used-screen/homescreen/models/map-location-category.dart';
+import 'package:qap/screens/itinaries/controller/itinerary-controller.dart';
+import 'package:qap/screens/map-screens/controller/map_controller.dart';
+import 'package:qap/screens/settings/profile/widgets/inpurfeild.dart';
+import 'package:qap/splash/auth_controller.dart';
+import 'package:qap/backend/analytics.dart';
 
 class CreateItineraryScreen extends StatefulWidget {
   const CreateItineraryScreen({
@@ -57,10 +57,12 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
   final List<String> moods = [
     'Relaxation',
     'Adventure',
-    'Family',
     'Sightseeing',
     'Exploring',
-    'Date'
+    'Date',
+    'Sports',
+    'Food',
+    'Shopping'
   ];
 
   final List<Map<String, String>> budgets = [
@@ -69,7 +71,12 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
     {"icon": "\$\$\$", "text": "High"},
   ];
 
-  final List<String> companions = ['Alone', 'Family', 'Friends'];
+  final List<String> companions = [
+    'Alone',
+    'Couple',
+    'Family',
+    'Friends',
+  ];
 
   final List<int> hourOptions = [1, 2, 3, 4, 5, 6, 7, 8];
   @override
@@ -125,7 +132,7 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Step Indicator Header
-                  if (currentStep <= 7) _buildStepIndicator(),
+                  if (currentStep <= 6) _buildStepIndicator(),
                   const SizedBox(height: 30),
                   // Header
                   _buildHeader(),
@@ -219,18 +226,17 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
         return _buildCompanionStep();
       case 4:
         return _buildDurationStep();
+
       case 5:
-        return _buildCategoryStep();
-      case 6:
         return _buildSpecificsStep();
-      case 7:
+      case 6:
         // Only show signup step for non-logged-in users
         return authController.isLoggedIn.value
             ? _buildSuccessStep()
             : _buildSignUpStep();
-      case 8:
+      case 7:
         return _buildOtpVerificationStep(context);
-      case 9:
+      case 8:
         return _buildSuccessStep();
       default:
         return const SizedBox.shrink();
@@ -582,63 +588,63 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
     );
   }
 
-  Widget _buildCategoryStep() {
-    return Obx(
-      () => Container(
-          child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Wrap(
-            spacing: 12, // horizontal gap
-            runSpacing: 12, // vertical gap
-            children: List.generate(homeController.mapLocationCategories.length,
-                (index) {
-              final cat = homeController.mapLocationCategories[index];
-              final isSelected = selectedCategory.value == cat;
-              return GestureDetector(
-                onTap: () {
-                  setState(() {
-                    selectedCategory.value = cat;
-                  });
-                },
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                  decoration: BoxDecoration(
-                    color: isSelected
-                        ? ColorConsts.kBodyTextColor
-                        : Colors.transparent,
-                    border: Border.all(color: Colors.grey.shade500),
-                    borderRadius: BorderRadius.circular(30),
-                  ),
-                  child: Row(mainAxisSize: MainAxisSize.min, children: [
-                    Image.asset(
-                      'assets/category-icons/${cat.icon}',
-                      width: 14,
-                      color: isSelected
-                          ? Colors.black
-                          : Colors
-                              .white, // 👈 works only if the PNG is single-color (acts like a tint)
-                    ),
-                    SizedBox(width: 4),
-                    Text(
-                      cat.name!,
-                      style: TextStyle(
-                          fontSize: 12,
-                          color: isSelected ? Colors.black : Colors.white),
-                    )
-                  ]),
-                ),
-              );
-            }),
-          ),
-          const Spacer(),
-          _buildNavigationButtons(),
-        ],
-      )),
-    );
-  }
+  // Widget _buildCategoryStep() {
+  //   return Obx(
+  //     () => Container(
+  //         child: Column(
+  //       mainAxisAlignment: MainAxisAlignment.start,
+  //       crossAxisAlignment: CrossAxisAlignment.start,
+  //       children: [
+  //         Wrap(
+  //           spacing: 12, // horizontal gap
+  //           runSpacing: 12, // vertical gap
+  //           children: List.generate(homeController.mapLocationCategories.length,
+  //               (index) {
+  //             final cat = homeController.mapLocationCategories[index];
+  //             final isSelected = selectedCategory.value == cat;
+  //             return GestureDetector(
+  //               onTap: () {
+  //                 setState(() {
+  //                   selectedCategory.value = cat;
+  //                 });
+  //               },
+  //               child: Container(
+  //                 padding:
+  //                     const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+  //                 decoration: BoxDecoration(
+  //                   color: isSelected
+  //                       ? ColorConsts.kBodyTextColor
+  //                       : Colors.transparent,
+  //                   border: Border.all(color: Colors.grey.shade500),
+  //                   borderRadius: BorderRadius.circular(30),
+  //                 ),
+  //                 child: Row(mainAxisSize: MainAxisSize.min, children: [
+  //                   Image.asset(
+  //                     'assets/category-icons/${cat.icon}',
+  //                     width: 14,
+  //                     color: isSelected
+  //                         ? Colors.black
+  //                         : Colors
+  //                             .white, // 👈 works only if the PNG is single-color (acts like a tint)
+  //                   ),
+  //                   SizedBox(width: 4),
+  //                   Text(
+  //                     cat.name!,
+  //                     style: TextStyle(
+  //                         fontSize: 12,
+  //                         color: isSelected ? Colors.black : Colors.white),
+  //                   )
+  //                 ]),
+  //               ),
+  //             );
+  //           }),
+  //         ),
+  //         const Spacer(),
+  //         _buildNavigationButtons(),
+  //       ],
+  //     )),
+  //   );
+  // }
 
   Widget _buildSignUpStep() {
     return Container(
@@ -763,7 +769,7 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
       {bool isLastStep = false, bool isSignUpStep = false}) {
     // For logged-in users, step 6 is the last step
     bool isLoggedInLastStep =
-        authController.isLoggedIn.value && currentStep == 6;
+        authController.isLoggedIn.value && currentStep == 5;
 
     return Container(
       width: double.infinity,
@@ -928,14 +934,12 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
       case 4:
         return "How many hours?";
       case 5:
-        return "Discover Things To Do";
-      case 6:
         return "Add any specifics";
-      case 7:
+      case 6:
         return authController.isLoggedIn.value
             ? "Preferences Saved Successfully"
             : "Sign Up to Save Your Preferences";
-      case 8:
+      case 7:
         return "Verify Your Contact";
       default:
         return "";
@@ -952,15 +956,14 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
         return "Who will be joining you?";
       case 4:
         return "This will determine if you want to do 1 thing or multiple";
+
       case 5:
-        return "Select what excites you";
-      case 6:
         return "Place to eat, place to view, or anything you'd like us to skip";
-      case 7:
+      case 6:
         return authController.isLoggedIn.value
             ? "Your preferences have been saved successfully. You'll now receive personalized recommendations based on your preferences."
             : "Enter your details to save your preferences";
-      case 8:
+      case 7:
         return "We'll send you a verification code";
       default:
         return "";

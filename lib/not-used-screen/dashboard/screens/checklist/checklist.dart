@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:qpc/not-used-screen/dashboard/screens/checklist/checklist-app.dart';
-import 'package:qpc/not-used-screen/dashboard/screens/checklist/checklist-screen-web.dart';
+import 'package:qap/not-used-screen/dashboard/screens/checklist/checklist-app.dart';
+import 'package:qap/not-used-screen/dashboard/screens/checklist/checklist-screen-web.dart';
 
 class ChecklistScreen extends StatelessWidget {
   const ChecklistScreen({super.key});

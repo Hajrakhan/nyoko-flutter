@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/not-used-screen/dashboard/dashboard-controller.dart';
-import 'package:qpc/not-used-screen/dashboard/screens/rank/leader-board-widget.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/not-used-screen/dashboard/dashboard-controller.dart';
+import 'package:qap/not-used-screen/dashboard/screens/rank/leader-board-widget.dart';
 import '../../../../Utils/navigation/web-app-bar.dart';
 
 class LeaderboardScreenWeb extends StatelessWidget {

@@ -4,12 +4,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:qpc/Utils/functions/image_picker.dart';
-import 'package:qpc/Utils/text_consts/message_texts.dart';
-import 'package:qpc/backend/portfolio.dart';
-import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:qpc/models/portfolio-images.dart';
-import 'package:qpc/screens/settings/profile/tabs/edit-profile-tab.dart';
+import 'package:qap/Utils/functions/image_picker.dart';
+import 'package:qap/Utils/text_consts/message_texts.dart';
+import 'package:qap/backend/portfolio.dart';
+import 'package:qap/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qap/models/portfolio-images.dart';
+import 'package:qap/screens/settings/profile/tabs/edit-profile-tab.dart';
 
 class PortfolioController extends GetxController {
   RxList<PortfolioImage> portfolio = <PortfolioImage>[].obs;

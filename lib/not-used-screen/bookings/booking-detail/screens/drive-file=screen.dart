@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
-import 'package:qpc/models/portfolio-images.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
+import 'package:qap/models/portfolio-images.dart';
 import 'package:shimmer/shimmer.dart';
 
 class DriveFilesScreen extends StatelessWidget {
@@ -36,16 +36,7 @@ class DriveFilesScreen extends StatelessWidget {
           itemBuilder: (context, index) {
             final file = driveFiles[index];
             return InkWell(
-                onTap: () {
-                  Navigator.of(context).push(MaterialPageRoute(
-                      builder: (context) => PhotographerPortfolioImageView(
-                            currentIndex: index,
-                            images: driveFiles
-                                .map((e) =>
-                                    PortfolioImage(file: e["thumbnailLink"]))
-                                .toList(),
-                          )));
-                },
+                onTap: () {},
                 child: CachedNetworkImage(
                   imageUrl: file["thumbnailLink"],
                   fit: BoxFit.cover,

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/screens/saved-locations/controller/saved_locations_controller.dart';
-import 'package:qpc/screens/saved-locations/widgets/save_to_collection_sheet.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/screens/saved-locations/controller/saved_locations_controller.dart';
+import 'package:qap/screens/saved-locations/widgets/save_to_collection_sheet.dart';
+import 'package:qap/splash/auth_controller.dart';
 import '../../../not-used-screen/homescreen/models/mapLocation.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -206,19 +206,15 @@ class _LocationCardState extends State<LocationCard> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        SizedBox(
-                            width: widget.smallCard
-                                ? MediaQuery.of(context).size.width * 0.5
-                                : MediaQuery.of(context).size.width * 0.6,
-                            child: Text(
-                              widget.smallCard
-                                  ? widget.location.name.length > 35
-                                      ? widget.location.name.substring(0, 35) +
-                                          "..."
-                                      : widget.location.name
-                                  : widget.location.name,
-                              style: AppStyles.bodyBold(color: Colors.white),
-                            )),
+                        Container(
+                          width: MediaQuery.of(context).size.width * 0.6,
+                          child: Text(
+                            widget.location.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppStyles.bodyBold(color: Colors.white),
+                          ),
+                        ),
                         Row(
                           children: [
                             Icon(Icons.star_outline,

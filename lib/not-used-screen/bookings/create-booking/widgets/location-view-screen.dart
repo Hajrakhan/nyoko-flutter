@@ -2,7 +2,7 @@ import 'dart:async' show Completer, Future;
 
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class MapViewScreen extends StatefulWidget {

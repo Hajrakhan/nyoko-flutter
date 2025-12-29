@@ -2,10 +2,10 @@ import 'dart:convert';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:qpc/backend/auth.dart';
-import 'package:qpc/backend/transactions.dart';
-import 'package:qpc/models/topten.dart';
-import 'package:qpc/models/transection.dart';
+import 'package:qap/backend/auth.dart';
+import 'package:qap/backend/transactions.dart';
+import 'package:qap/models/topten.dart';
+import 'package:qap/models/transection.dart';
 import 'dart:io';
 
 Future<Map<String, dynamic>> loadTestData() async {

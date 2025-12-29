@@ -1,15 +1,15 @@
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:localstorage/localstorage.dart';
-import 'package:qpc/backend/search.dart';
-import 'package:qpc/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:qpc/models/photogapherProfile.dart';
-import 'package:qpc/not-used-screen/homescreen/models/searchedUser.dart';
-import 'package:qpc/models/portfolio-images.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/backend/search.dart';
+import 'package:qap/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
+import 'package:qap/models/photogapherProfile.dart';
+import 'package:qap/not-used-screen/homescreen/models/searchedUser.dart';
+import 'package:qap/models/portfolio-images.dart';
+import 'package:qap/splash/auth_controller.dart';
 
-import 'package:qpc/Utils/functions/web-functions.dart'
-    if (dart.library.io) 'package:qpc/Utils/functions/random.dart' as js;
+import 'package:qap/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:qap/Utils/functions/random.dart' as js;
 
 class PhotographerController extends GetxController {
   Rx<PhotographerFullProfile> photographerProfile =

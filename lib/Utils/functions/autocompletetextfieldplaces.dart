@@ -5,8 +5,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:qpc/Utils/consts/env_file.dart';
-import 'package:qpc/models/prediction.dart';
+import 'package:qap/Utils/consts/env_file.dart';
+import 'package:qap/models/prediction.dart';
 
 import 'package:rxdart/subjects.dart';
 import 'package:dio/dio.dart';

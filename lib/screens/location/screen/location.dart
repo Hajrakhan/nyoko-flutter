@@ -9,23 +9,23 @@ import 'package:geolocator/geolocator.dart';
 import 'package:video_player/video_player.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:qpc/Utils/widgets/map-theme.dart';
-import 'package:qpc/backend/search.dart';
-import 'package:qpc/backend/locations.dart';
-import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
-import 'package:qpc/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
-import 'package:qpc/screens/location/widgets/rating.dart';
-import 'package:qpc/screens/saved-locations/widgets/save_to_collection_sheet.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/Utils/widgets/map-theme.dart';
+import 'package:qap/backend/search.dart';
+import 'package:qap/backend/locations.dart';
+import 'package:qap/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qap/not-used-screen/homescreen/models/mapLocation.dart';
+import 'package:qap/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
+import 'package:qap/screens/location/widgets/rating.dart';
+import 'package:qap/screens/saved-locations/widgets/save_to_collection_sheet.dart';
+import 'package:qap/splash/auth_controller.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../controller/location_controller.dart';
 import '../../../Utils/consts/color_consts.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../../map-screens/widgets/location_card.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:qpc/screens/location/widgets/review_section.dart';
-import 'package:qpc/backend/analytics.dart';
+import 'package:qap/screens/location/widgets/review_section.dart';
+import 'package:qap/backend/analytics.dart';
 
 class LocationDetailScreen extends StatefulWidget {
   final String slug;
@@ -220,6 +220,54 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
     } finally {
       isMarkingVisited.value = false;
     }
+  }
+
+  Widget _buildSavedButton() {
+    return Obx(() {
+      return Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(24),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(24),
+          onTap: () {
+            controller.location.value!.saved =
+                !controller.location.value!.saved;
+            _openSaveSheet(controller.location.value!);
+            isSaved.value = !isSaved.value;
+          },
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
+            decoration: BoxDecoration(
+              color: isSaved.value
+                  ? ColorConsts.blueColor.withOpacity(0.9)
+                  : Colors.black.withOpacity(0.55),
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(
+                color: Colors.white.withOpacity(0.3),
+              ),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  isSaved.value ? Icons.bookmark : Icons.bookmark_border,
+                  color: Colors.white,
+                  size: 18,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  isSaved.value ? 'Saved' : 'Save to collection',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    });
   }
 
   Widget _buildVisitedFlag() {
@@ -947,27 +995,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      GestureDetector(
-                        onTap: () async {
-                          isSaved.value = !isSaved.value;
-                          location.saved = !location.saved;
-                          _openSaveSheet(location);
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: Colors.black.withOpacity(0.5),
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            isSaved.value
-                                ? Icons.bookmark
-                                : Icons.bookmark_border,
-                            color: Colors.white,
-                            size: 20,
-                          ),
-                        ),
-                      ),
+                      _buildSavedButton(),
                       SizedBox(height: 12.h),
                       _buildVisitedFlag(),
                       SizedBox(height: 12.h),

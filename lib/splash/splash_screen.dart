@@ -3,10 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
-import 'package:qpc/Utils/consts/routes.dart';
-import 'package:qpc/backend/notifications.dart';
-import 'package:qpc/splash/auth_controller.dart';
-import 'package:qpc/splash/no_connection.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/routes.dart';
+import 'package:qap/backend/notifications.dart';
+import 'package:qap/splash/auth_controller.dart';
+import 'package:qap/splash/no_connection.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({Key? key}) : super(key: key);
@@ -70,14 +71,13 @@ class _SplashScreenState extends State<SplashScreen> {
 
   Widget splashScreen() {
     return Scaffold(
+      backgroundColor: Colors.black,
       resizeToAvoidBottomInset: false,
       body: Center(
         child: Container(
-          height: 200,
-          width: 200,
           decoration: const BoxDecoration(
             image: DecorationImage(
-              image: AssetImage('assets/icons/qpc.jpg'),
+              image: AssetImage('assets/icons/qap_splash_screen.gif'),
               fit: BoxFit.fitWidth,
             ),
           ),
@@ -94,7 +94,7 @@ class _SplashScreenState extends State<SplashScreen> {
             width: MediaQuery.of(context).size.width * 0.3,
             child: const Image(
               fit: BoxFit.fill,
-              image: AssetImage('assets/icons/qpc.jpg'),
+              image: AssetImage('assets/icons/qap_splash_screen.gif'),
             ),
           ),
         ));

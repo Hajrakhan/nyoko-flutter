@@ -4,7 +4,7 @@
 
 import 'dart:convert';
 
-import 'package:qpc/models/portfolio-images.dart';
+import 'package:qap/models/portfolio-images.dart';
 
 ReviewByUserId reviewByUserIdFromJson(String str) =>
     ReviewByUserId.fromJson(json.decode(str));

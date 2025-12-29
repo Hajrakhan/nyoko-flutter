@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/consts/web-styles.dart';
-import 'package:qpc/Utils/reused-widgets/custom-dialogue.dart';
-import 'package:qpc/not-used-screen/bookings/dispute/dispute-controller.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/web-styles.dart';
+import 'package:qap/Utils/reused-widgets/custom-dialogue.dart';
+import 'package:qap/not-used-screen/bookings/dispute/dispute-controller.dart';
 
 class DisputeReusedWidgets {
   Widget getText(

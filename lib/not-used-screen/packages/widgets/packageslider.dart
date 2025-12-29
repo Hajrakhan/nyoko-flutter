@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/consts/routes.dart';
-import 'package:qpc/Utils/functions/encryption.dart';
-import 'package:qpc/Utils/functions/image_loader.dart';
-import 'package:qpc/models/photogapherProfile.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/routes.dart';
+import 'package:qap/Utils/functions/encryption.dart';
+import 'package:qap/Utils/functions/image_loader.dart';
+import 'package:qap/models/photogapherProfile.dart';
 
 class PackagesSlider extends StatefulWidget {
   final PhotographerFullProfile? photographerFullProfile;

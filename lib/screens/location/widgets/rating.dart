@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/screens/location/controller/review_controller.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/screens/location/controller/review_controller.dart';
 
 class RatingDisplay extends StatelessWidget {
   RatingDisplay({super.key, required this.isTablet});

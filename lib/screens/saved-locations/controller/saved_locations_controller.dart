@@ -1,9 +1,9 @@
 import 'package:get/get.dart';
-import 'package:qpc/backend/location_collections.dart';
-import 'package:qpc/models/location_collection.dart';
-import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
-import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/backend/location_collections.dart';
+import 'package:qap/models/location_collection.dart';
+import 'package:qap/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qap/not-used-screen/homescreen/models/mapLocation.dart';
+import 'package:qap/splash/auth_controller.dart';
 
 class SavedLocationsController extends GetxController {
   static const int fallbackDefaultCollectionId = -1;

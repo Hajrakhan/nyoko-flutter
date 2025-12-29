@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:qpc/Utils/functions/facebook_pixel.dart'
-    if (dart.library.io) 'package:qpc/Utils/functions/facebook-pixel-app.dart'
+import 'package:qap/Utils/functions/facebook_pixel.dart'
+    if (dart.library.io) 'package:qap/Utils/functions/facebook-pixel-app.dart'
     as facebookPixel;
-import 'package:qpc/backend/analytics.dart';
+import 'package:qap/backend/analytics.dart';
 
 class GlobalRouteObserver extends NavigatorObserver {
   @override

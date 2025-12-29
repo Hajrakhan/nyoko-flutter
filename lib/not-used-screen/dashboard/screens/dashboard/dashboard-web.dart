@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:qpc/Utils/navigation/web-app-bar.dart';
-import 'package:qpc/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:qpc/not-used-screen/bookings/view-bookings/widgets/loading_card.dart';
-import 'package:qpc/Utils/functions/common_functions.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/not-used-screen/bookings/view-bookings/widgets/request_card_web.dart';
-import 'package:qpc/not-used-screen/dashboard/dashboard-controller.dart';
-import 'package:qpc/not-used-screen/dashboard/reused-widgets.dart';
-import 'package:qpc/not-used-screen/bookings/view-bookings/widgets/not_found.dart';
-import 'package:qpc/splash/auth_controller.dart';
+import 'package:qap/Utils/navigation/web-app-bar.dart';
+import 'package:qap/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:qap/not-used-screen/bookings/view-bookings/widgets/loading_card.dart';
+import 'package:qap/Utils/functions/common_functions.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/not-used-screen/bookings/view-bookings/widgets/request_card_web.dart';
+import 'package:qap/not-used-screen/dashboard/dashboard-controller.dart';
+import 'package:qap/not-used-screen/dashboard/reused-widgets.dart';
+import 'package:qap/not-used-screen/bookings/view-bookings/widgets/not_found.dart';
+import 'package:qap/splash/auth_controller.dart';
 
 class DashboardWebScreen extends StatefulWidget {
   DashboardWebScreen({super.key});

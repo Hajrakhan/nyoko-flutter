@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/not-used-screen/dashboard/dashboard-controller.dart';
-import 'package:qpc/not-used-screen/dashboard/screens/rank/leader-board-widget.dart';
+import 'package:qap/not-used-screen/dashboard/dashboard-controller.dart';
+import 'package:qap/not-used-screen/dashboard/screens/rank/leader-board-widget.dart';
 
 class LeaderboardAppScreen extends StatelessWidget {
   LeaderboardAppScreen({super.key});

@@ -1,15 +1,15 @@
 import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/app_styles.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
-import 'package:qpc/Utils/text_consts/app_strings.dart';
-import 'package:qpc/auth/widgets/reused_widgets.dart';
-import 'package:qpc/not-used-screen/bookings/view-bookings/widgets/bookings_list.dart';
-import 'package:qpc/not-used-screen/bookings/view-bookings/widgets/loading_card.dart';
-import 'package:qpc/Utils/consts/alignment_consts.dart';
-import 'package:qpc/Utils/functions/tab_bar_properties.dart';
-import 'package:qpc/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:qap/Utils/consts/app_styles.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/text_consts/app_strings.dart';
+import 'package:qap/auth/widgets/reused_widgets.dart';
+import 'package:qap/not-used-screen/bookings/view-bookings/widgets/bookings_list.dart';
+import 'package:qap/not-used-screen/bookings/view-bookings/widgets/loading_card.dart';
+import 'package:qap/Utils/consts/alignment_consts.dart';
+import 'package:qap/Utils/functions/tab_bar_properties.dart';
+import 'package:qap/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
 
 class PhotoshootScreenApp extends StatefulWidget {
   PhotoshootScreenApp({super.key});

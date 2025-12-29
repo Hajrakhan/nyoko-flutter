@@ -1,11 +1,11 @@
 // ignore: file_names
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:qpc/Utils/consts/color_consts.dart';
+import 'package:qap/Utils/consts/color_consts.dart';
 import 'package:get/get.dart';
-import 'package:qpc/Utils/consts/routes.dart';
-import 'package:qpc/not-used-screen/homescreen/controller/old_home_controller.dart';
-import 'package:qpc/not-used-screen/homescreen/widgets/image_grid_view.dart';
+import 'package:qap/Utils/consts/routes.dart';
+import 'package:qap/not-used-screen/homescreen/controller/old_home_controller.dart';
+import 'package:qap/not-used-screen/homescreen/widgets/image_grid_view.dart';
 
 class HomeScreenAppNew extends StatefulWidget {
   const HomeScreenAppNew({super.key});
@@ -75,7 +75,7 @@ class _HomeScreenAppNewState extends State<HomeScreenAppNew> {
                 const SizedBox(height: 6),
                 // Subheading
                 const Text(
-                  "Capture your vision, story, and memories with QPC's handpicked creatives.",
+                  "Capture your vision, story, and memories with QAP's handpicked creatives.",
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: ColorConsts.kBodyTextColor,

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:qpc/screens/settings/screens/account/account-app.dart';
-import 'package:qpc/screens/settings/screens/account/account-web.dart';
+import 'package:qap/screens/settings/screens/account/account-app.dart';
+import 'package:qap/screens/settings/screens/account/account-web.dart';
 
 class AccountScreen extends StatelessWidget {
   const AccountScreen({super.key});

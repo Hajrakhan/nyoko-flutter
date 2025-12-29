@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
-import 'package:qpc/backend/search.dart';
-import 'package:qpc/models/visited_location.dart';
-import 'package:qpc/not-used-screen/homescreen/models/mapLocation.dart';
+import 'package:qap/backend/search.dart';
+import 'package:qap/models/visited_location.dart';
+import 'package:qap/not-used-screen/homescreen/models/mapLocation.dart';
 
 class VisitedLocationsController extends GetxController {
   final SearchData _searchData = SearchData();

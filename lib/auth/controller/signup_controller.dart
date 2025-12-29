@@ -6,16 +6,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:qpc/Utils/functions/parse_error.dart';
-import 'package:qpc/Utils/text_consts/errors/validation_errors.dart';
-import 'package:qpc/Utils/text_consts/message_texts.dart';
-import 'package:qpc/Utils/text_consts/loading_message.dart';
-import 'package:qpc/Utils/consts/routes.dart';
-import 'package:qpc/auth/controller/login_controller.dart';
-import 'package:qpc/backend/auth.dart';
-import 'package:qpc/auth/models/signup.dart';
-import 'package:qpc/Utils/functions/facebook_pixel.dart'
-    if (dart.library.io) 'package:qpc/Utils/functions/facebook-pixel-app.dart'
+import 'package:qap/Utils/functions/parse_error.dart';
+import 'package:qap/Utils/text_consts/errors/validation_errors.dart';
+import 'package:qap/Utils/text_consts/message_texts.dart';
+import 'package:qap/Utils/text_consts/loading_message.dart';
+import 'package:qap/Utils/consts/routes.dart';
+import 'package:qap/auth/controller/login_controller.dart';
+import 'package:qap/backend/auth.dart';
+import 'package:qap/auth/models/signup.dart';
+import 'package:qap/Utils/functions/facebook_pixel.dart'
+    if (dart.library.io) 'package:qap/Utils/functions/facebook-pixel-app.dart'
     as facebookPixel;
 
 class SignupController extends GetxController {
