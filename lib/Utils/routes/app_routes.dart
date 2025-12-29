@@ -75,8 +75,8 @@ GoRouter appRoutes = GoRouter(
 
             return null;
           },
-          pageBuilder: (BuildContext context, state) {
-            return NoTransitionPage(child: FeedScreen());
+          builder: (BuildContext context, state) {
+            return FeedScreen();
           },
           routes: [
             AppRouteList().locationDetailScreen(_shellNavigatorKey),
@@ -97,8 +97,8 @@ GoRouter appRoutes = GoRouter(
 
             return null;
           },
-          pageBuilder: (BuildContext context, state) {
-            return NoTransitionPage(child: MapScreen());
+          builder: (BuildContext context, state) {
+            return MapScreen();
           },
           routes: [
             AppRouteList().locationDetailScreen(_shellNavigatorKey),
@@ -130,8 +130,8 @@ GoRouter appRoutes = GoRouter(
             parentNavigatorKey: _shellNavigatorKey,
             redirect: (context, state) => redirectToLogin(state),
             path: '/${AppRoutes.notificationScreen}',
-            pageBuilder: (context, state) {
-              return NoTransitionPage(child: NotificationsScreen());
+            builder: (context, state) {
+              return NotificationsScreen();
             },
             routes: [
               AppRouteList()

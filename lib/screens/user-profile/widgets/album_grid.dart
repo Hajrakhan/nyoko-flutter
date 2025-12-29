@@ -4,15 +4,17 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:qpc/Utils/consts/app_styles.dart';
 import 'package:qpc/Utils/consts/color_consts.dart';
 import 'package:qpc/Utils/consts/routes.dart';
+import 'package:qpc/Utils/functions/api.dart';
 import 'package:qpc/models/my-submissions.dart';
 import 'package:qpc/models/portfolio-images.dart';
+import 'package:qpc/not-used-screen/bookings/dispute/dispute-screen.dart';
 import 'package:qpc/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
 import 'package:qpc/screens/settings/profile/controller/user-profile-controller.dart';
+import 'package:qpc/screens/user-profile/widgets/full-view-image.dart';
 import 'package:video_player/video_player.dart';
 
 class AlbumGrid extends StatefulWidget {
@@ -31,156 +33,227 @@ class _AlbumGridState extends State<AlbumGrid> {
   bool isUploading = false;
   final UserProfileController userProfileController =
       Get.find<UserProfileController>();
+  late List<MySubmissionList> _submissionList;
+  Set<int> _deletingIds = {};
 
-  String _formatDate(String? dateString) {
-    if (dateString == null || dateString.isEmpty) return '';
+  @override
+  void initState() {
+    super.initState();
+    _submissionList = List.from(widget.submissionList);
+  }
+
+  @override
+  void didUpdateWidget(AlbumGrid oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.submissionList != widget.submissionList) {
+      _submissionList = List.from(widget.submissionList);
+    }
+  }
+
+  Future<void> _deleteSubmission(MySubmissionList submission) async {
+    // Show confirmation dialog
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(
+          'Delete Submission',
+          style: AppStyles.bodyBold(color: Colors.white),
+        ),
+        content: Text(
+          'Are you sure you want to delete this submission?',
+          style: AppStyles.body(color: Colors.white70),
+        ),
+        backgroundColor: ColorConsts.kCardsColor,
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(
+              'Cancel',
+              style: AppStyles.body(color: Colors.white70),
+            ),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(
+              'Delete',
+              style: AppStyles.bodyBold(color: Colors.red),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true) return;
+
+    setState(() {
+      _deletingIds.add(submission.id);
+    });
+
     try {
-      final parsed = DateTime.tryParse(dateString);
-      if (parsed == null) return '';
-      final formatter = DateFormat('d MMM yyyy');
-      return formatter.format(parsed);
+      // Check if this is a video submission
+      final isVideo = submission.type != null &&
+          submission.type!.toLowerCase() == 'video' &&
+          (submission.videoUrl != null && submission.videoUrl!.isNotEmpty);
+
+      // Use different endpoint for videos vs images
+      final deletePath = isVideo
+          ? '/videos/${submission.id}/delete/'
+          : '/files/map-location-image-submission/${submission.id}/delete/';
+
+      final response = await ApiWrapper.delete(
+        deletePath,
+        isauthenticated: true,
+      );
+
+      if (response.statusCode == 200 || response.statusCode == 204) {
+        setState(() {
+          _submissionList.removeWhere((item) => item.id == submission.id);
+          _deletingIds.remove(submission.id);
+        });
+        if (mounted) {
+          showSnackBar('Submission deleted successfully', true, context);
+        }
+      } else {
+        setState(() {
+          _deletingIds.remove(submission.id);
+        });
+        if (mounted) {
+          showSnackBar('Failed to delete submission', false, context);
+        }
+      }
     } catch (e) {
-      return '';
+      setState(() {
+        _deletingIds.remove(submission.id);
+      });
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error deleting submission: ${e.toString()}'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
     }
   }
 
   Widget _buildVideoThumbnail(
       BuildContext context, MySubmissionList submission) {
-    final formattedDate = _formatDate(submission.dateCreated);
-    return GestureDetector(
-        onTap: () {
-          _showVideoPlayer(context, submission);
-        },
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18.r),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.35),
-                blurRadius: 12.r,
-                offset: Offset(0, 6.h),
-              )
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(18.r),
-            child: Container(
-              height: 150.h,
-              decoration: BoxDecoration(
-                image: submission.thumbnailUrl != null &&
-                        submission.thumbnailUrl!.isNotEmpty
-                    ? DecorationImage(
-                        image: CachedNetworkImageProvider(
-                            submission.thumbnailUrl ?? ""),
-                        fit: BoxFit.cover,
-                      )
-                    : null,
-                color: submission.thumbnailUrl == null ||
-                        submission.thumbnailUrl!.isEmpty
-                    ? Colors.grey[850]
-                    : null,
-              ),
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  // Play button overlay
-                  Container(
-                    color: Colors.black26,
-                    child: Center(
-                      child: Icon(
-                        Icons.play_circle_filled,
-                        color: Colors.white,
-                        size: 50.sp,
-                      ),
-                    ),
-                  ),
-                  // Gradient overlay
-                  Positioned.fill(
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            Colors.black.withOpacity(0.05),
-                            Colors.black.withOpacity(0.7),
-                          ],
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                        ),
-                      ),
-                    ),
-                  ),
-                  // Video indicator badge
-                  Positioned(
-                    top: 12.h,
-                    left: 12.w,
+    final isDeleting = _deletingIds.contains(submission.id);
+    return Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          color: Colors.grey.shade900,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.3),
+              blurRadius: 8,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Stack(
+              children: [
+                GestureDetector(
+                  onTap: () {
+                    _showVideoPlayer(context, submission);
+                  },
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(16),
+                        topRight: Radius.circular(16)),
                     child: Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                      height: 150.h,
                       decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.4),
-                        borderRadius: BorderRadius.circular(20.r),
-                        border: Border.all(
-                          color: Colors.white.withOpacity(0.2),
-                        ),
+                        image: submission.thumbnailUrl != null &&
+                                submission.thumbnailUrl!.isNotEmpty
+                            ? DecorationImage(
+                                image: CachedNetworkImageProvider(
+                                    submission.thumbnailUrl ?? ""),
+                                fit: BoxFit.cover,
+                              )
+                            : null,
+                        color: submission.thumbnailUrl == null ||
+                                submission.thumbnailUrl!.isEmpty
+                            ? Colors.grey[850]
+                            : null,
                       ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
+                      child: Stack(
+                        fit: StackFit.expand,
                         children: [
-                          Icon(Icons.videocam,
-                              color: Colors.white, size: 12.sp),
-                          SizedBox(width: 4.w),
-                          Text(
-                            "VIDEO",
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 9.sp,
-                              fontWeight: FontWeight.w600,
-                              letterSpacing: 0.8,
+                          // Play button overlay
+                          Container(
+                            color: Colors.black.withOpacity(0.2),
+                            child: Center(
+                              child: Container(
+                                padding: EdgeInsets.all(8.w),
+                                decoration: BoxDecoration(
+                                  color: Colors.black.withOpacity(0.5),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Icon(
+                                  Icons.play_arrow,
+                                  color: Colors.white,
+                                  size: 32.sp,
+                                ),
+                              ),
+                            ),
+                          ),
+                          // Delete button overlay
+                          Positioned(
+                            top: 8.h,
+                            right: 8.w,
+                            child: GestureDetector(
+                              onTap: () => _deleteSubmission(submission),
+                              child: Container(
+                                padding: EdgeInsets.all(6.w),
+                                decoration: BoxDecoration(
+                                  color: Colors.black.withOpacity(0.6),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: isDeleting
+                                    ? SizedBox(
+                                        width: 16.w,
+                                        height: 16.w,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2.w,
+                                          valueColor:
+                                              AlwaysStoppedAnimation<Color>(
+                                            Colors.white,
+                                          ),
+                                        ),
+                                      )
+                                    : Icon(
+                                        Icons.delete_outline,
+                                        color: Colors.white,
+                                        size: 18.sp,
+                                      ),
+                              ),
                             ),
                           ),
                         ],
                       ),
                     ),
                   ),
-                  // Uploaded date at bottom
-                  if (formattedDate.isNotEmpty)
-                    Positioned(
-                      left: 14.w,
-                      right: 14.w,
-                      bottom: 14.h,
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 10.w,
-                          vertical: 6.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.12),
-                          borderRadius: BorderRadius.circular(12.r),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.calendar_today,
-                              size: 11.sp,
-                              color: Colors.white70,
-                            ),
-                            SizedBox(width: 6.w),
-                            Text(
-                              formattedDate,
-                              style: TextStyle(
-                                fontSize: 11.sp,
-                                color: Colors.white70,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ),
+            // Location name below the video
+            if (submission.locationName != null &&
+                submission.locationName!.isNotEmpty) ...[
+              Padding(
+                padding: EdgeInsets.all(12.w),
+                child: Text(
+                  submission.locationName!,
+                  maxLines: 2,
+                  style: AppStyles.smallBodyBold(Colors.white),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ],
         ));
   }
 
@@ -207,14 +280,14 @@ class _AlbumGridState extends State<AlbumGrid> {
 
   @override
   Widget build(BuildContext context) {
-    if (widget.submissionList.isEmpty) {
+    if (_submissionList.isEmpty) {
       return _buildUploadButton(
         context,
         () {
           GoRouter.of(context)
               .go('/${AppRoutes.userProfileRoute}/${AppRoutes.addPhotoScreen}');
         },
-        "Supported formats: JPG, PNG, WebP, MP4, MOV",
+        "Add to Map",
         isUploading: isUploading,
       );
     }
@@ -225,12 +298,12 @@ class _AlbumGridState extends State<AlbumGrid> {
         crossAxisCount: 2, // Number of columns
       ),
       itemCount: widget.showUploadButton
-          ? widget.submissionList.length + 1
-          : widget.submissionList.length,
-      mainAxisSpacing: 10, // Vertical spacing
-      crossAxisSpacing: 10, // Horizontal spacing
+          ? _submissionList.length + 1
+          : _submissionList.length,
+      mainAxisSpacing: 12.h, // Vertical spacing
+      crossAxisSpacing: 12.w, // Horizontal spacing
       itemBuilder: (context, index) {
-        final tileHeight = index.isEven ? 230 : 280;
+        final tileHeight = index.isEven ? 220 : 270;
         if (widget.showUploadButton && index == 0) {
           return _buildUploadButton(
             context,
@@ -238,13 +311,13 @@ class _AlbumGridState extends State<AlbumGrid> {
               GoRouter.of(context).go(
                   '/${AppRoutes.userProfileRoute}/${AppRoutes.addPhotoScreen}');
             },
-            "Supported formats: JPG, PNG, WebP, MP4, MOV",
+            "Add to Map",
             isUploading: isUploading,
           );
         }
         final album = widget.showUploadButton
-            ? widget.submissionList[index - 1]
-            : widget.submissionList[index];
+            ? _submissionList[index - 1]
+            : _submissionList[index];
 
         // Check if this is a video based on type field
         final isVideo = album.type != null &&
@@ -255,168 +328,155 @@ class _AlbumGridState extends State<AlbumGrid> {
           return _buildVideoThumbnail(context, album);
         } else {
           // It's an image
-          final formattedDate = _formatDate(album.dateCreated);
-          return GestureDetector(
-            onTap: () {
-              // Filter only images for the portfolio viewer
-              final images = widget.submissionList
-                  .where(
-                      (e) => e.type == null || e.type!.toLowerCase() != 'video')
-                  .map((e) => PortfolioImage(file: e.file.file))
-                  .toList();
+          final isDeleting = _deletingIds.contains(album.id);
+          return Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                color: Colors.grey.shade900,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.3),
+                    blurRadius: 8,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Stack(
+                    children: [
+                      GestureDetector(
+                        onTap: () {
+                          // Filter only images for the portfolio viewer
+                          final images = _submissionList
+                              .where((e) =>
+                                  e.type == null ||
+                                  e.type!.toLowerCase() != 'video')
+                              .map((e) => PortfolioImage(
+                                    file: e.file.file,
+                                    dateAdded: album.dateCreated,
+                                    location: album.locationName,
+                                  ))
+                              .toList();
 
-              final imageIndex = widget.submissionList
-                  .where(
-                      (e) => e.type == null || e.type!.toLowerCase() != 'video')
-                  .toList()
-                  .indexOf(album);
+                          final imageIndex = _submissionList
+                              .where((e) =>
+                                  e.type == null ||
+                                  e.type!.toLowerCase() != 'video')
+                              .toList()
+                              .indexOf(album);
 
-              Navigator.of(context).push(MaterialPageRoute(
-                  builder: (context) => PhotographerPortfolioImageView(
-                        currentIndex: widget.showUploadButton
-                            ? imageIndex >= 0
-                                ? imageIndex + 1
-                                : 1
-                            : imageIndex >= 0
-                                ? imageIndex
-                                : 1,
-                        images: images,
-                      )));
-            },
-            child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(18.r),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.35),
-                      blurRadius: 12.r,
-                      offset: Offset(0, 6.h),
-                    )
-                  ],
-                ),
-                child: ClipRRect(
-                    borderRadius: BorderRadius.circular(18.r),
-                    child: Container(
-                      height: tileHeight.h,
-                      child: Stack(children: [
-                        Positioned.fill(
-                          child: album.file.file.isEmpty
-                              ? Container(
-                                  color: Colors.grey[850],
-                                  child: Icon(
-                                    Icons.broken_image_outlined,
-                                    color: Colors.white24,
-                                    size: 32.sp,
-                                  ),
-                                )
-                              : CachedNetworkImage(
-                                  imageUrl: album.file.file,
-                                  fit: BoxFit.cover,
-                                  width: double.infinity,
-                                  placeholder: (context, url) => Container(
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (context) =>
+                                  PhotographerPortfolioImageView(
+                                    showStatus: true,
+                                    currentIndex: widget.showUploadButton
+                                        ? imageIndex >= 0
+                                            ? imageIndex + 1
+                                            : 1
+                                        : imageIndex >= 0
+                                            ? imageIndex
+                                            : 1,
+                                    images: images,
+                                  )));
+                        },
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.only(
+                              topLeft: Radius.circular(18.r),
+                              topRight: Radius.circular(18.r)),
+                          child: Container(
+                            height: tileHeight.h,
+                            child: album.file.file.isEmpty
+                                ? Container(
                                     color: Colors.grey[850],
-                                    alignment: Alignment.center,
-                                    child: SizedBox(
-                                      width: 20.w,
-                                      height: 20.w,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2.w,
-                                        valueColor:
-                                            AlwaysStoppedAnimation<Color>(
-                                          Colors.white24,
+                                    child: Icon(
+                                      Icons.broken_image_outlined,
+                                      color: Colors.white24,
+                                      size: 32.sp,
+                                    ),
+                                  )
+                                : CachedNetworkImage(
+                                    imageUrl: album.file.file,
+                                    fit: BoxFit.cover,
+                                    width: double.infinity,
+                                    placeholder: (context, url) => Container(
+                                      color: Colors.grey[850],
+                                      alignment: Alignment.center,
+                                      child: SizedBox(
+                                        width: 20.w,
+                                        height: 20.w,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2.w,
+                                          valueColor:
+                                              AlwaysStoppedAnimation<Color>(
+                                            Colors.white24,
+                                          ),
                                         ),
                                       ),
                                     ),
+                                    errorWidget: (context, error, stackTrace) {
+                                      return Container(
+                                        color: Colors.grey[850],
+                                        child: Icon(
+                                          Icons.broken_image_outlined,
+                                          color: Colors.white24,
+                                          size: 32.sp,
+                                        ),
+                                      );
+                                    },
                                   ),
-                                  errorWidget: (context, error, stackTrace) {
-                                    return Container(
-                                      color: Colors.grey[850],
-                                      child: Icon(
-                                        Icons.broken_image_outlined,
-                                        color: Colors.white24,
-                                        size: 32.sp,
-                                      ),
-                                    );
-                                  },
-                                ),
-                        ),
-                        Positioned.fill(
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                colors: [
-                                  Colors.black.withOpacity(0.05),
-                                  Colors.black.withOpacity(0.7),
-                                ],
-                                begin: Alignment.topCenter,
-                                end: Alignment.bottomCenter,
-                              ),
-                            ),
                           ),
                         ),
-                        Positioned(
-                          top: 12.h,
-                          left: 12.w,
+                      ),
+                      // Delete button overlay
+                      Positioned(
+                        top: 8.h,
+                        right: 8.w,
+                        child: GestureDetector(
+                          onTap: () => _deleteSubmission(album),
                           child: Container(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: 10.w, vertical: 4.h),
+                            padding: EdgeInsets.all(6.w),
                             decoration: BoxDecoration(
-                              color: Colors.black.withOpacity(0.4),
-                              borderRadius: BorderRadius.circular(20.r),
-                              border: Border.all(
-                                color: Colors.white.withOpacity(0.2),
-                              ),
+                              color: Colors.black.withOpacity(0.6),
+                              shape: BoxShape.circle,
                             ),
-                            child: Text(
-                              (album.status.isEmpty ? 'Pending' : album.status)
-                                  .toUpperCase(),
-                              style: TextStyle(
-                                fontSize: 9.sp,
-                                fontWeight: FontWeight.w600,
-                                letterSpacing: 0.8,
-                                color: Colors.white,
-                              ),
-                            ),
+                            child: isDeleting
+                                ? SizedBox(
+                                    width: 16.w,
+                                    height: 16.w,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2.w,
+                                      valueColor: AlwaysStoppedAnimation<Color>(
+                                        Colors.white,
+                                      ),
+                                    ),
+                                  )
+                                : Icon(
+                                    Icons.delete_outline,
+                                    color: Colors.white,
+                                    size: 18.sp,
+                                  ),
                           ),
                         ),
-                        // Uploaded date at bottom
-                        if (formattedDate.isNotEmpty)
-                          Positioned(
-                            left: 14.w,
-                            right: 14.w,
-                            bottom: 14.h,
-                            child: Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 10.w,
-                                vertical: 6.h,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.12),
-                                borderRadius: BorderRadius.circular(12.r),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(
-                                    Icons.calendar_today,
-                                    size: 11.sp,
-                                    color: Colors.white70,
-                                  ),
-                                  SizedBox(width: 6.w),
-                                  Text(
-                                    formattedDate,
-                                    style: TextStyle(
-                                      fontSize: 11.sp,
-                                      color: Colors.white70,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                      ]),
-                    ))),
-          );
+                      ),
+                    ],
+                  ),
+                  // Location name below the image
+                  if (album.locationName != null &&
+                      album.locationName!.isNotEmpty) ...[
+                    Padding(
+                      padding: EdgeInsets.all(12.w),
+                      child: Text(
+                        album.locationName!,
+                        maxLines: 2,
+                        style: AppStyles.smallBodyBold(Colors.white),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ],
+              ));
         }
       },
     );

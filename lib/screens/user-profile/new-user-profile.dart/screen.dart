@@ -13,6 +13,7 @@ import 'package:qpc/not-used-screen/homescreen/photogrpaher.dart/profile/screens
 import 'package:qpc/screens/settings/profile/controller/user-profile-controller.dart';
 import 'package:qpc/screens/user-profile/user-profile.dart';
 import 'package:qpc/screens/user-profile/widgets/album_grid.dart';
+import 'package:qpc/screens/user-profile/widgets/full-view-image.dart';
 import 'package:shimmer/shimmer.dart';
 
 class UsersProfileScreen extends StatefulWidget {

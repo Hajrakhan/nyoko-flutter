@@ -57,7 +57,13 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
   LatLngBounds? _visibleBounds;
   DateTime? _lastBoundsUpdate;
   static const Duration _boundsUpdateInterval = Duration(milliseconds: 500);
-  bool _shouldAutoCenterCarousel = false;
+
+  // Double tap zoom handling
+  Timer? _singleTapTimer;
+  static const Duration _doubleTapDelay = Duration(milliseconds: 300);
+  LatLng? _lastTapLocation;
+  DateTime? _lastTapTime;
+  static const Duration _doubleTapTimeWindow = Duration(milliseconds: 400);
 
   void _safeSetState(VoidCallback fn) {
     if (!mounted) return;
@@ -115,7 +121,71 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
     _mapController?.dispose();
     _controller = Completer<GoogleMapController>();
     _isMapCreated = false;
+    _singleTapTimer?.cancel();
     super.dispose();
+  }
+
+  // Handle tap on map - detects double tap for zoom
+  void _handleMapTap(LatLng location) {
+    final now = DateTime.now();
+    
+    // Check if this is a double tap (same location within time window)
+    if (_lastTapLocation != null &&
+        _lastTapTime != null &&
+        now.difference(_lastTapTime!) < _doubleTapTimeWindow) {
+      // Calculate distance between taps (in degrees, approximate)
+      final distance = _calculateDistance(_lastTapLocation!, location);
+      
+      // If taps are close enough (within ~100 meters), treat as double tap
+      if (distance < 0.001) {
+        _singleTapTimer?.cancel();
+        _handleDoubleTapZoom(location);
+        _lastTapLocation = null;
+        _lastTapTime = null;
+        return;
+      }
+    }
+    
+    // Store this tap for potential double tap detection
+    _lastTapLocation = location;
+    _lastTapTime = now;
+    
+    // Cancel any pending single tap and schedule new one
+    _singleTapTimer?.cancel();
+    _singleTapTimer = Timer(_doubleTapDelay, () {
+      _hideSearchOverlay();
+      _dismissLocationCard();
+      _lastTapLocation = null;
+      _lastTapTime = null;
+    });
+  }
+
+  // Calculate approximate distance between two LatLng points (in degrees)
+  double _calculateDistance(LatLng point1, LatLng point2) {
+    final latDiff = (point1.latitude - point2.latitude).abs();
+    final lngDiff = (point1.longitude - point2.longitude).abs();
+    return latDiff + lngDiff; // Simple Manhattan distance approximation
+  }
+
+  // Handle double tap to zoom
+  void _handleDoubleTapZoom(LatLng location) async {
+    if (_mapController == null) return;
+
+    try {
+      // Get current zoom level and zoom in by 2 levels (or to max if close)
+      final currentZoom = controller.currentZoom.value;
+      final newZoom = (currentZoom + 2).clamp(7.0, 20.0);
+
+      // Animate camera to the tapped location with increased zoom
+      await _mapController!.animateCamera(
+        CameraUpdate.newLatLngZoom(location, newZoom),
+      );
+
+      // Update zoom level in controller
+      controller.updateZoomLevel(newZoom);
+    } catch (e) {
+      print('Error handling double tap zoom: $e');
+    }
   }
 
   @override
@@ -352,13 +422,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                               Stack(
                                 children: [
                                   Positioned.fill(
-                                      child: GestureDetector(
-                                          onTap: () {
-                                            _hideSearchOverlay();
-                                            _dismissLocationCard();
-                                          },
-                                          behavior: HitTestBehavior.translucent,
-                                          child: Obx(() {
+                                      child: Obx(() {
                                             // Access reactive values to ensure Obx rebuilds when they change
                                             final _ =
                                                 controller.currentZoom.value;
@@ -382,6 +446,9 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                               markers: _buildMarkers(
                                                   controller.mapLocations),
                                               heatmaps: _buildHeatmaps(),
+                                              onTap: (LatLng location) {
+                                                _handleMapTap(location);
+                                              },
                                               onCameraMove: (CameraPosition
                                                   position) async {
                                                 controller.updateZoomLevel(
@@ -508,7 +575,7 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
                                               scrollGesturesEnabled: true,
                                               zoomGesturesEnabled: true,
                                             );
-                                          }))),
+                                          })),
                                   Positioned(
                                     bottom: 20,
                                     right: 20,

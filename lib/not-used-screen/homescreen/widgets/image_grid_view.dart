@@ -68,11 +68,7 @@ class ImageGridView extends StatelessWidget {
                 .toList();
 
             return GestureDetector(
-              onTap: () {
-                Navigator.of(context).push(MaterialPageRoute(
-                    builder: (context) => PhotographerPortfolioImageView(
-                        currentIndex: index, images: portfolioImages)));
-              },
+              onTap: () {},
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(16),
                 child: Stack(

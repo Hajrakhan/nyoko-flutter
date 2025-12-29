@@ -10,6 +10,7 @@ import 'package:qpc/not-used-screen/homescreen/photogrpaher.dart/profile/screens
 import 'package:qpc/screens/settings/profile/controller/porfolio_controller.dart';
 import 'package:qpc/Utils/reused-widgets/infowidget.dart';
 import 'package:qpc/screens/settings/profile/widgets/portfolio_upload_btton.dart';
+import 'package:qpc/screens/user-profile/widgets/full-view-image.dart';
 
 class PotfolioWidget extends StatelessWidget {
   PotfolioWidget({super.key, this.isWeb});

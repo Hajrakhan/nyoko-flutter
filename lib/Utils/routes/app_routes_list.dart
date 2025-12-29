@@ -47,8 +47,8 @@ class AppRouteList {
               return redirectToLogin(state);
             }
           },
-          pageBuilder: (_, __) {
-            return NoTransitionPage(child: UserProfileScreen());
+          builder: (_, __) {
+            return UserProfileScreen();
           },
           routes: [
             AppRouteList()
@@ -80,9 +80,8 @@ class AppRouteList {
         parentNavigatorKey: _shellNavigatorKey,
         path: "users-profile/:id",
         redirect: (context, state) {},
-        pageBuilder: (_, __) {
-          return NoTransitionPage(
-              child: UsersProfileScreen(id: __.pathParameters['id']!));
+        builder: (_, __) {
+          return UsersProfileScreen(id: __.pathParameters['id']!);
         },
       );
 
@@ -97,7 +96,7 @@ class AppRouteList {
         }
         return null;
       },
-      pageBuilder: (_, __) => NoTransitionPage(child: LoginScreen()));
+      builder: (_, __) => LoginScreen());
   resetPasswordScreen(_shellNavigatorKey, String path) => GoRoute(
       path: path,
       parentNavigatorKey: _shellNavigatorKey,
@@ -348,9 +347,7 @@ class AppRouteList {
           path: '/${AppRoutes.savedLocationScreen}',
           redirect: (context, state) => redirectToLogin(state),
           parentNavigatorKey: _shellNavigatorKey,
-          pageBuilder: (_, __) => NoTransitionPage(
-                child: SavedLocationsScreen(),
-              ),
+          builder: (_, __) => SavedLocationsScreen(),
           routes: [
             AppRouteList().locationDetailScreen(_shellNavigatorKey),
           ]);

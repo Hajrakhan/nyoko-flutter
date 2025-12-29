@@ -86,11 +86,14 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
               ),
             ),
             SizedBox(height: 6.h),
-            Text(
-              'Organize locations just like Instagram collections.',
-              maxLines: 2,
-              style: AppStyles.h10SemiBold(color: Colors.white60),
-            ),
+            SizedBox(
+              width: MediaQuery.of(context).size.width * 0.7,
+              child: Text(
+                'Organize locations just like Instagram collections.',
+                maxLines: 2,
+                style: AppStyles.h10SemiBold(color: Colors.white60),
+              ),
+            )
           ],
         ),
         Obx(() => authController.isLoggedIn.value
@@ -414,12 +417,7 @@ class _CollectionCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(18.r),
-                child: _CollectionPreview(urls: previewUrls),
-              ),
-            ),
+            _CollectionPreview(urls: previewUrls),
             SizedBox(height: 10.h),
             Row(
               children: [
@@ -477,8 +475,11 @@ class _CollectionPreview extends StatelessWidget {
     if (urls.isEmpty) {
       return Expanded(
           child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white12,
+          borderRadius: BorderRadius.circular(18.r),
+        ),
         width: double.infinity,
-        color: Colors.white12,
         child:
             const Icon(Icons.bookmark_border, color: Colors.white54, size: 32),
       ));

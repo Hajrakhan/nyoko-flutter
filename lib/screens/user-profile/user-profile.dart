@@ -201,15 +201,15 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                     labelColor: Colors.white,
                     unselectedLabelColor: Colors.white54,
                     tabs: [
+                      const Tab(
+                        icon: Icon(Icons.map, size: 22),
+                      ),
                       Tab(
                         icon: SvgPicture.asset(
                           AppIcons.mapUploadsIcon,
                           height: 24,
                           width: 22,
                         ),
-                      ),
-                      Tab(
-                        icon: Icon(Icons.map, size: 22),
                       ),
                     ],
                   ),
@@ -219,16 +219,12 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                       child: TabBarView(
                         physics: NeverScrollableScrollPhysics(),
                         children: [
+                          VisitedLocationsScreen(),
                           AlbumGrid(
                               showUploadButton: true,
                               submissionList: userProfileController
                                       .myUploads.value.results ??
                                   []),
-                          VisitedLocationsScreen(),
-                          // AlbumGrid1(
-                          //     albums: userProfileController
-                          //             .sharedWithMe.value.results ??
-                          //         []),
                         ],
                       ),
                     )),

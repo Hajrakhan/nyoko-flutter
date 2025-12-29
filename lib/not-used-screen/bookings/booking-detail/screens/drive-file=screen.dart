@@ -36,16 +36,7 @@ class DriveFilesScreen extends StatelessWidget {
           itemBuilder: (context, index) {
             final file = driveFiles[index];
             return InkWell(
-                onTap: () {
-                  Navigator.of(context).push(MaterialPageRoute(
-                      builder: (context) => PhotographerPortfolioImageView(
-                            currentIndex: index,
-                            images: driveFiles
-                                .map((e) =>
-                                    PortfolioImage(file: e["thumbnailLink"]))
-                                .toList(),
-                          )));
-                },
+                onTap: () {},
                 child: CachedNetworkImage(
                   imageUrl: file["thumbnailLink"],
                   fit: BoxFit.cover,

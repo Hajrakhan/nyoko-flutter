@@ -435,12 +435,6 @@ class _ViewItineraryState extends State<ViewItinerary> {
                     getMoodIcon(itinerary!.action), itinerary!.action)),
           ],
         ),
-        const SizedBox(height: 10),
-        _buildFilterButton(
-          Icons.grid_view,
-          itinerary!.categoryName,
-          fullWidth: true,
-        ),
       ],
     );
   }

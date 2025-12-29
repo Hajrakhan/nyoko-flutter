@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -12,7 +14,7 @@ import 'package:qpc/Utils/consts/app_styles.dart';
 import 'package:qpc/Utils/functions/image_picker.dart';
 import 'package:qpc/Utils/functions/api.dart';
 import 'package:qpc/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:qpc/not-used-screen/bookings/create-booking/widgets/select-location-screen.dart';
+import 'package:qpc/screens/map-screens/controller/map_controller.dart';
 import 'package:qpc/splash/auth_controller.dart';
 import 'package:http/http.dart' as http;
 import 'package:video_player/video_player.dart';
@@ -32,11 +34,23 @@ class _PostNowScreenState extends State<PostNowScreen> {
   bool isUploading = false;
   String locationError = "";
   String emailError = "";
+  RxBool showMap = true.obs;
   bool isAuthenticated = false;
   String email = "";
   CreateBookingController createBookingController =
       Get.put(CreateBookingController());
+  RxInt locationId = 0.obs;
   AuthController authController = Get.find<AuthController>();
+  MapController mapController = Get.put(MapController());
+
+  // Search field state
+  final FocusNode _searchFocusNode = FocusNode();
+  bool _showSearchResults = false;
+
+  // Google Map controller
+  Completer<GoogleMapController> _mapControllerCompleter =
+      Completer<GoogleMapController>();
+  GoogleMapController? _mapController;
 
   // Selected media (either images OR video, not both)
   List<XFile> selectedImages = [];
@@ -60,8 +74,21 @@ class _PostNowScreenState extends State<PostNowScreen> {
     createBookingController.myLocation.value = LatLng(25.271252, 51.527233);
     createBookingController.location.value = "";
 
+    // Initialize map controller search
+    mapController.searchController.value.text = "";
+    mapController.mapSearchLocations.clear();
+
     // Check authentication status
     isAuthenticated = authController.isUserLoggedIn;
+
+    // Listen to search focus
+    _searchFocusNode.addListener(() {
+      if (_searchFocusNode.hasFocus) {
+        _showSearchOverlay();
+      } else {
+        _hideSearchOverlay();
+      }
+    });
 
     super.initState();
   }
@@ -69,7 +96,28 @@ class _PostNowScreenState extends State<PostNowScreen> {
   @override
   void dispose() {
     _videoController?.dispose();
+    _searchFocusNode.dispose();
+    _mapController?.dispose();
     super.dispose();
+  }
+
+  void _showSearchOverlay() {
+    if (!_showSearchResults) {
+      setState(() {
+        _showSearchResults = true;
+      });
+    }
+  }
+
+  void _hideSearchOverlay() {
+    if (mounted) {
+      setState(() {
+        _showSearchResults = false;
+      });
+    }
+    if (_searchFocusNode.hasFocus) {
+      _searchFocusNode.unfocus();
+    }
   }
 
   @override
@@ -208,62 +256,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          GestureDetector(
-            onTap: () async {
-              Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => MapScreen(
-                          myLocation: createBookingController.myLocation.value,
-                          isMapDragged:
-                              createBookingController.location.value == ""
-                                  ? true
-                                  : false,
-                          location: createBookingController.location.value,
-                          onLocationSelected: (value, _myLocation) {
-                            String lat = _myLocation.latitude.toString();
-                            String lng = _myLocation.longitude.toString();
-                            createBookingController.location.value = value;
-                            createBookingController.myLocation.value = LatLng(
-                                double.parse(
-                                    lat.length > 9 ? lat.substring(0, 9) : lat),
-                                double.parse(lng.length > 9
-                                    ? lng.substring(0, 9)
-                                    : lng));
-                          })));
-            },
-            child: Container(
-              decoration: BoxDecoration(
-                color: ColorConsts.kCardsColor,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 8),
-              child: Obx(
-                () => Row(
-                  children: [
-                    const Icon(Icons.location_on_outlined,
-                        color: ColorConsts.kBodyTextColor),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        createBookingController.location.value.isEmpty
-                            ? 'Tap to pick a location on map'
-                            : createBookingController.location.value,
-                        style: TextStyle(
-                          color: createBookingController.location.value.isEmpty
-                              ? ColorConsts.kBodyTextColor
-                              : ColorConsts.kTextColor,
-                          fontSize: 16,
-                        ),
-                      ),
-                    ),
-                    const Icon(Icons.chevron_right,
-                        color: ColorConsts.kBodyTextColor),
-                  ],
-                ),
-              ),
-            ),
-          ),
+          _buildLocationSearchField(),
 
           // Error message
           if (locationError.isNotEmpty) ...[
@@ -274,8 +267,9 @@ class _PostNowScreenState extends State<PostNowScreen> {
             ),
           ],
 
-          // Selected Location Preview
-          if (createBookingController.location.value.isNotEmpty) ...[
+          // Selected Location Preview and Map
+          if (createBookingController.location.value.isNotEmpty &&
+              showMap.value) ...[
             const SizedBox(height: 16),
             Container(
               width: double.infinity,
@@ -292,33 +286,299 @@ class _PostNowScreenState extends State<PostNowScreen> {
                     color: ColorConsts.kBodyTextColor.withOpacity(0.7)),
               ),
             ),
+            const SizedBox(height: 16),
+            // Google Map showing selected location
+            Obx(() => Container(
+                  width: double.infinity,
+                  constraints: const BoxConstraints(maxWidth: 400),
+                  height: 300,
+                  decoration: BoxDecoration(
+                    color: ColorConsts.kCardsColor,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Stack(
+                      children: [
+                        GoogleMap(
+                          mapType: MapType.normal,
+                          liteModeEnabled: false,
+                          initialCameraPosition: CameraPosition(
+                            target: createBookingController.myLocation.value,
+                            zoom: 15,
+                          ),
+                          mapToolbarEnabled: false,
+                          myLocationEnabled: false,
+                          myLocationButtonEnabled: false,
+                          buildingsEnabled: false,
+                          scrollGesturesEnabled: kIsWeb ? false : true,
+                          zoomControlsEnabled: false,
+                          zoomGesturesEnabled: true,
+                          markers: {
+                            Marker(
+                              markerId: const MarkerId('selected_location'),
+                              position:
+                                  createBookingController.myLocation.value,
+                              icon: BitmapDescriptor.defaultMarkerWithHue(
+                                BitmapDescriptor.hueRed,
+                              ),
+                            ),
+                          },
+                          onMapCreated: (GoogleMapController controller) {
+                            _mapController = controller;
+                            if (!_mapControllerCompleter.isCompleted) {
+                              _mapControllerCompleter.complete(controller);
+                            }
+                          },
+                        ),
+                        // Center pin indicator
+                      ],
+                    ),
+                  ),
+                )),
           ],
           const SizedBox(height: 30),
-
-          // Next Button
-          Container(
-            width: double.infinity,
-            constraints: const BoxConstraints(maxWidth: 400),
-            child: ElevatedButton(
-              onPressed: _handleNext,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.grey[300],
-                foregroundColor: Colors.black,
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+          if (showMap.value)
+            // Next Button
+            Container(
+              width: double.infinity,
+              constraints: const BoxConstraints(maxWidth: 400),
+              child: ElevatedButton(
+                onPressed: _handleNext,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.grey[300],
+                  foregroundColor: Colors.black,
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                child: Text(
+                  "Next",
+                  style: AppStyles.bodyBold(color: Colors.black),
                 ),
               ),
-              child: Text(
-                "Next",
-                style: AppStyles.bodyBold(color: Colors.black),
-              ),
             ),
-          ),
           const SizedBox(height: 32),
         ],
       ),
     );
+  }
+
+  Widget _buildLocationSearchField() {
+    final isTablet = MediaQuery.of(context).size.shortestSide >= 600;
+    final fontSize = isTablet ? 20.0 : 16.0;
+    final padding = isTablet ? 24.0 : 16.0;
+    final verticalPadding = isTablet ? 20.0 : 12.0;
+
+    return Obx(() => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextField(
+              focusNode: _searchFocusNode,
+              controller: mapController.searchController.value,
+              onChanged: (value) async {
+                showMap.value = false;
+                _showSearchOverlay();
+                if (value.isNotEmpty) {
+                  await mapController.searchLocation(value);
+                } else {
+                  mapController.mapSearchLocations.clear();
+                  showMap.value = true;
+                }
+              },
+              onTap: _showSearchOverlay,
+              onSubmitted: (value) {
+                mapController.searchLocation(value);
+                FocusManager.instance.primaryFocus?.unfocus();
+              },
+              decoration: InputDecoration(
+                contentPadding: EdgeInsets.symmetric(
+                  horizontal: padding,
+                  vertical: verticalPadding,
+                ),
+                fillColor: ColorConsts.kInputFieldColor,
+                filled: true,
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(15),
+                  borderSide: const BorderSide(
+                    color: ColorConsts.kInputFieldColor,
+                  ),
+                ),
+                hintText: 'Search Location',
+                hintStyle: isTablet
+                    ? TextStyle(
+                        color: Colors.white,
+                        fontSize: fontSize,
+                        fontWeight: FontWeight.w600,
+                        fontFamily: kFontFamily,
+                      )
+                    : AppStyles.smallBodySemiBold(
+                        ColorConsts.kHeadingsAndLogosColor,
+                      ),
+                prefixIcon: const Icon(
+                  Icons.search,
+                  color: ColorConsts.kHeadingsAndLogosColor,
+                ),
+                suffixIcon: Obx(
+                    () => mapController.searchController.value.text.isNotEmpty
+                        ? GestureDetector(
+                            onTap: () {
+                              showMap.value = true;
+                              mapController.searchController.value.clear();
+                              mapController.mapSearchLocations.clear();
+                              _hideSearchOverlay();
+                            },
+                            child: const Icon(
+                              Icons.close,
+                              color: ColorConsts.kBodyTextColor,
+                            ),
+                          )
+                        : const SizedBox()),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(15),
+                  borderSide: const BorderSide(
+                    color: ColorConsts.kInputFieldColor,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 3),
+            Obx(() {
+              if (mapController.mapSearchLocationsLoading.value) {
+                return const Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(16),
+                    child: CircularProgressIndicator(
+                      color: ColorConsts.blueColor,
+                      strokeWidth: 2,
+                    ),
+                  ),
+                );
+              }
+
+              bool hasSearchText =
+                  mapController.searchController.value.text.isNotEmpty;
+              final hasResults = mapController.mapSearchLocations.isNotEmpty;
+
+              if (!_showSearchResults && !hasSearchText) {
+                return const SizedBox();
+              }
+
+              final children = <Widget>[];
+
+              if (hasResults) {
+                children.add(
+                  ListView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 10, horizontal: 0),
+                    itemCount: mapController.mapSearchLocations.length > 6
+                        ? 6
+                        : mapController.mapSearchLocations.length,
+                    itemBuilder: (context, index) {
+                      final location = mapController.mapSearchLocations[index];
+
+                      return InkWell(
+                        onTap: () async {
+                          final selectedLatLng =
+                              LatLng(location.latitude, location.longitude);
+                          setState(() {
+                            createBookingController.location.value =
+                                location.name;
+                            createBookingController.myLocation.value =
+                                selectedLatLng;
+                            createBookingController.locationId.value =
+                                int.parse(location.id ?? '0');
+                            locationError = "";
+                          });
+                          showMap.value = true;
+                          // Clear search results and text to hide the search overlay
+                          mapController.mapSearchLocations.clear();
+                          mapController.searchController.value.clear();
+                          FocusManager.instance.primaryFocus?.unfocus();
+                          _hideSearchOverlay();
+
+                          // Update map camera to show selected location
+                          if (_mapController != null) {
+                            await _mapController!.animateCamera(
+                              CameraUpdate.newCameraPosition(
+                                CameraPosition(
+                                  target: selectedLatLng,
+                                  zoom: 15,
+                                ),
+                              ),
+                            );
+                          } else {
+                            // Wait for map controller if not ready
+                            final controller =
+                                await _mapControllerCompleter.future;
+                            await controller.animateCamera(
+                              CameraUpdate.newCameraPosition(
+                                CameraPosition(
+                                  target: selectedLatLng,
+                                  zoom: 15,
+                                ),
+                              ),
+                            );
+                          }
+                        },
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: ColorConsts.kBackgroundColor,
+                            border: Border(
+                              bottom: BorderSide(
+                                color: ColorConsts.kBodyTextColor
+                                    .withValues(alpha: 0.1),
+                                width: 1,
+                              ),
+                            ),
+                          ),
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.search,
+                                color: ColorConsts.kBodyTextColor,
+                                size: 18,
+                              ),
+                              const SizedBox(width: 7),
+                              SizedBox(
+                                width: MediaQuery.of(context).size.width * 0.8,
+                                child: Text(
+                                  location.name,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    color: ColorConsts.kHeadingsAndLogosColor,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w500,
+                                    fontFamily: kFontFamily,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                );
+              } else if (mapController.searchController.value.text.isNotEmpty) {
+                children.add(
+                  SizedBox(
+                    height: 100,
+                    child: const Center(
+                      child: Text('No locations found'),
+                    ),
+                  ),
+                );
+              }
+
+              return Column(children: children);
+            }),
+          ],
+        ));
   }
 
   Widget _buildImageUploadStep() {
@@ -1070,6 +1330,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
       // Prepare request body
       EasyLoading.show(status: "Uploading...");
       Map<String, dynamic> requestBody = {
+        'location': createBookingController.locationId.value,
         'location_name': createBookingController.location.value,
         'location_latitude':
             createBookingController.myLocation.value.latitude.toString(),
@@ -1090,7 +1351,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
       // Generate location_id if needed
       String locationId =
           '${createBookingController.myLocation.value.latitude}-${createBookingController.myLocation.value.longitude}';
-      requestBody['location_id'] = locationId;
+      requestBody['location'] = requestBody['location'] ?? locationId;
 
       http.StreamedResponse response;
 
@@ -1110,7 +1371,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
           videoFile: selectedVideo!,
           thumbnail: thumbnailFile,
           isauthenticated: isAuthenticated,
-          locationId: requestBody['location_id'] as String?,
+          locationId: requestBody['location'].toString(),
           locationName: requestBody['location_name'] as String?,
           locationLatitude: requestBody['location_latitude'] as String?,
           locationLongitude: requestBody['location_longitude'] as String?,

@@ -222,6 +222,54 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
     }
   }
 
+  Widget _buildSavedButton() {
+    return Obx(() {
+      return Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(24),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(24),
+          onTap: () {
+            controller.location.value!.saved =
+                !controller.location.value!.saved;
+            _openSaveSheet(controller.location.value!);
+            isSaved.value = !isSaved.value;
+          },
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
+            decoration: BoxDecoration(
+              color: isSaved.value
+                  ? ColorConsts.blueColor.withOpacity(0.9)
+                  : Colors.black.withOpacity(0.55),
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(
+                color: Colors.white.withOpacity(0.3),
+              ),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  isSaved.value ? Icons.bookmark : Icons.bookmark_border,
+                  color: Colors.white,
+                  size: 18,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  isSaved.value ? 'Saved' : 'Save to collection',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    });
+  }
+
   Widget _buildVisitedFlag() {
     return Obx(() {
       final visited = isVisited.value;
@@ -947,27 +995,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      GestureDetector(
-                        onTap: () async {
-                          isSaved.value = !isSaved.value;
-                          location.saved = !location.saved;
-                          _openSaveSheet(location);
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: Colors.black.withOpacity(0.5),
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            isSaved.value
-                                ? Icons.bookmark
-                                : Icons.bookmark_border,
-                            color: Colors.white,
-                            size: 20,
-                          ),
-                        ),
-                      ),
+                      _buildSavedButton(),
                       SizedBox(height: 12.h),
                       _buildVisitedFlag(),
                       SizedBox(height: 12.h),

@@ -206,9 +206,14 @@ class _LocationCardState extends State<LocationCard> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          widget.location.name,
-                          style: AppStyles.bodyBold(color: Colors.white),
+                        Container(
+                          width: MediaQuery.of(context).size.width * 0.6,
+                          child: Text(
+                            widget.location.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppStyles.bodyBold(color: Colors.white),
+                          ),
                         ),
                         Row(
                           children: [
