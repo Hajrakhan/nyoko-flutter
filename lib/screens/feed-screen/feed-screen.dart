@@ -569,7 +569,7 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
       child: InkWell(
           onTap: () {
             GoRouter.of(context).push(
-                "/feed/location/${widget.item.location?.slug}/${widget.item.location?.address}");
+                "/feed/location/${widget.item.location?.slug}?${widget.item.location?.address}");
           },
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

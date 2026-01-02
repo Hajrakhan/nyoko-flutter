@@ -32,6 +32,7 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
   void initState() {
     super.initState();
     mapController.fetchRecomededMapLocations();
+    savedController.loadCollections();
   }
 
   @override
@@ -141,6 +142,7 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
               getPreview: (id) =>
                   savedController.collectionPreviews[id] ?? const [],
               onTap: (collection) {
+                print("dsdaada");
                 Navigator.push(
                     context,
                     MaterialPageRoute(
@@ -417,7 +419,9 @@ class _CollectionCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _CollectionPreview(urls: previewUrls),
+            Expanded(
+              child: _CollectionPreview(urls: previewUrls),
+            ),
             SizedBox(height: 10.h),
             Row(
               children: [
@@ -472,69 +476,122 @@ class _CollectionPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (urls.isEmpty) {
-      return Expanded(
-          child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white12,
-          borderRadius: BorderRadius.circular(18.r),
-        ),
-        width: double.infinity,
-        child:
-            const Icon(Icons.bookmark_border, color: Colors.white54, size: 32),
-      ));
-    }
+    // Always show 4 images in a 2x2 grid
+    final displayUrls = List<String?>.generate(4, (index) {
+      return index < urls.length ? urls[index] : null;
+    });
 
-    if (urls.length == 1) {
-      return _buildImage(urls.first);
-    } else if (urls.length == 2) {
-      return Row(
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(16.r),
+      ),
+      child: Column(
         children: [
-          Expanded(child: _buildImage(urls[0])),
-          SizedBox(width: 4.w),
-          Expanded(child: _buildImage(urls[1])),
-        ],
-      );
-    } else {
-      return Column(
-        children: [
-          Expanded(child: _buildImage(urls[0])),
-          SizedBox(height: 4.h),
           Expanded(
             child: Row(
               children: [
-                Expanded(child: _buildImage(urls[1])),
-                SizedBox(width: 4.w),
                 Expanded(
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      _buildImage(urls[2]),
-                      if (urls.length > 3)
-                        Container(
-                          color: Colors.black54,
-                          child: Center(
-                            child: Text(
-                              '+${urls.length - 3}',
-                              style: AppStyles.h20Bold(color: Colors.white),
-                            ),
-                          ),
-                        ),
-                    ],
+                  child: Padding(
+                    padding: EdgeInsets.only(right: 2.w, bottom: 2.h),
+                    child: _buildImageOrPlaceholder(displayUrls[0], 0),
+                  ),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(left: 2.w, bottom: 2.h),
+                    child: _buildImageOrPlaceholder(displayUrls[1], 1),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: Row(
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(right: 2.w, top: 2.h),
+                    child: _buildImageOrPlaceholder(displayUrls[2], 2),
+                  ),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(left: 2.w, top: 2.h),
+                    child: _buildImageOrPlaceholder(displayUrls[3], 3),
                   ),
                 ),
               ],
             ),
           ),
         ],
-      );
-    }
+      ),
+    );
   }
 
-  Widget _buildImage(String url) {
-    return CachedNetworkImage(
-      imageUrl: url,
-      fit: BoxFit.cover,
+  Widget _buildImageOrPlaceholder(String? url, int index) {
+    if (url == null) {
+      return Container(
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: 0.08),
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(index == 0 ? 12.r : 0),
+            topRight: Radius.circular(index == 1 ? 12.r : 0),
+            bottomLeft: Radius.circular(index == 2 ? 12.r : 0),
+            bottomRight: Radius.circular(index == 3 ? 12.r : 0),
+          ),
+        ),
+        child: Center(
+          child: Icon(
+            Icons.image_outlined,
+            color: Colors.white.withValues(alpha: 0.25),
+            size: 28.sp,
+          ),
+        ),
+      );
+    }
+    return _buildImage(url, index);
+  }
+
+  Widget _buildImage(String url, int index) {
+    return ClipRRect(
+      borderRadius: BorderRadius.only(
+        topLeft: Radius.circular(index == 0 ? 12.r : 0),
+        topRight: Radius.circular(index == 1 ? 12.r : 0),
+        bottomLeft: Radius.circular(index == 2 ? 12.r : 0),
+        bottomRight: Radius.circular(index == 3 ? 12.r : 0),
+      ),
+      child: Container(
+        color: Colors.white.withValues(alpha: 0.05),
+        child: CachedNetworkImage(
+          imageUrl: url,
+          height: 200,
+          fit: BoxFit.cover,
+          placeholder: (context, url) => Container(
+            color: Colors.white.withValues(alpha: 0.05),
+            child: Center(
+              child: SizedBox(
+                width: 20.w,
+                height: 20.w,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  valueColor: AlwaysStoppedAnimation<Color>(
+                    Colors.white.withValues(alpha: 0.3),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          errorWidget: (context, url, error) => Container(
+            color: Colors.white.withValues(alpha: 0.08),
+            child: Icon(
+              Icons.broken_image_outlined,
+              color: Colors.white.withValues(alpha: 0.3),
+              size: 24.sp,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

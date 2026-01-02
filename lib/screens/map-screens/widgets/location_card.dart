@@ -217,11 +217,11 @@ class _LocationCardState extends State<LocationCard> {
                         ),
                         Row(
                           children: [
-                            Icon(Icons.star_outline,
-                                color: ColorConsts.kBodyTextColor, size: 18),
+                            Icon(Icons.star_rounded,
+                                color: Colors.amber, size: 20),
                             SizedBox(width: 4),
                             Text(
-                              "${widget.location.averageRating == null ? "0.0" : widget.location.averageRating}(${widget.location.totalReview == null ? "0" : widget.location.totalReview}) ",
+                              "${widget.location.googleRating}(${widget.location.totalReview! + (widget.location.googleRating != "0.0" ? 5 : 0)}) ",
                               style: AppStyles.body(
                                   color: ColorConsts.kBodyTextColor),
                             ),

@@ -61,12 +61,14 @@ class ExploreLocation {
   String? googlePlacesId;
   double? averageRating;
   int? totalReview;
+  String? googleRating;
   int? viewsCount;
 
   ExploreLocation(
       {required this.id,
       this.category,
       required this.slug,
+      this.googleRating,
       required this.name,
       this.isGooglePlace,
       this.description,
@@ -86,6 +88,7 @@ class ExploreLocation {
       ExploreLocation(
         id: json['id'].toString(),
         slug: json['slug'] as String,
+        googleRating: json['google_rating'] ?? "0.0",
         name: json['name'] as String,
         category: MapLocationCategory.fromJson(json['category']),
         googlePlacesId:

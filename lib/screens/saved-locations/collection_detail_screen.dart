@@ -47,6 +47,7 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen> {
         actions: [
           if (!widget.collection.isDefault)
             PopupMenuButton<String>(
+              color: Colors.black,
               onSelected: (value) {
                 if (value == 'rename') {
                   _showRenameDialog();
