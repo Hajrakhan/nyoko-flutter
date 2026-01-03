@@ -2,7 +2,6 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:qap/Utils/functions/encryption.dart';
@@ -72,11 +71,6 @@ class LoginController extends GetxController {
             Get.find<InitializationController>();
         initializationController.refreshApp();
         EasyLoading.dismiss();
-        if (!kIsWeb) {
-          FlutterUxcam.setUserIdentity(
-            loginModel.email,
-          );
-        }
         Get.find<AuthController>().isLoggedIn.value = true;
 
         // Link user to analytics

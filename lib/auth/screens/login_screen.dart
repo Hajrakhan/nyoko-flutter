@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:get/get.dart';
 import 'package:qap/Utils/consts/alignment_consts.dart';
 import 'package:qap/Utils/consts/app_styles.dart';
@@ -225,9 +224,6 @@ class LoginScreen extends StatelessWidget {
   }
 
   Widget app(context) {
-    if (!kIsWeb) {
-      FlutterUxcam.tagScreenName("Login Screen");
-    }
     return GestureDetector(
       onTap: (() => FocusScope.of(context).unfocus()),
       child: Center(
