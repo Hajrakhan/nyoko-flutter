@@ -1515,6 +1515,13 @@ IconData getMoodIcon(String mood) {
       return Icons.explore;
     case 'Date':
       return Icons.favorite;
+
+    case 'Sports':
+      return Icons.sports_soccer;
+    case 'Food':
+      return Icons.restaurant;
+    case 'Shopping':
+      return Icons.shopping_bag;
     default:
       return Icons.help;
   }
