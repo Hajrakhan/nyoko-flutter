@@ -468,7 +468,9 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
         children: [
           Expanded(
             child: _metricStat(
-                label: 'Reviews', value: RatingDisplay(isTablet: isTablet)),
+                label: 'Reviews',
+                value:
+                    RatingDisplay(isTablet: isTablet, controller: controller)),
           ),
           SizedBox(width: 10.w),
           Expanded(
@@ -833,6 +835,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
 
                         // Reviews Section
                         ReviewSection(
+                            locationController: controller,
                             locationId: location.id,
                             googlePlacesId: location.googlePlacesId),
 

@@ -57,6 +57,22 @@ class _LocationCardState extends State<LocationCard> {
 
   @override
   Widget build(BuildContext context) {
+    final int totalGoogleReviews =
+        widget.location.googleRating == "0.0" ? 0 : 5;
+
+    final double googleStars =
+        double.parse(widget.location.googleRating ?? "0.0") *
+            totalGoogleReviews;
+
+    final double appStars = (widget.location.averageRating ?? 0.0) *
+        (widget.location.totalReview ?? 0);
+
+    final int totalReviews =
+        (widget.location.totalReview ?? 0) + totalGoogleReviews;
+
+    final double combinedAverage =
+        totalReviews == 0 ? 0.0 : (appStars + googleStars) / totalReviews;
+
     final card = InkWell(
       onTap: widget.onTap,
       child: Container(
@@ -221,7 +237,8 @@ class _LocationCardState extends State<LocationCard> {
                                 color: Colors.amber, size: 20),
                             SizedBox(width: 4),
                             Text(
-                              "${widget.location.googleRating}(${widget.location.totalReview! + (widget.location.googleRating != "0.0" ? 5 : 0)}) ",
+                              combinedAverage.toStringAsFixed(1) +
+                                  " ($totalReviews)",
                               style: AppStyles.body(
                                   color: ColorConsts.kBodyTextColor),
                             ),

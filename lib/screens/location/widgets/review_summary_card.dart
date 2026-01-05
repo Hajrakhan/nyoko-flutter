@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:qap/Utils/consts/color_consts.dart';
 import 'package:qap/models/review.dart';
+import 'package:qap/screens/location/controller/location_controller.dart';
 
 class ReviewSummaryCard extends StatelessWidget {
   final ReviewSummary summary;
   final bool isTablet;
-
-  const ReviewSummaryCard({
+  LocationController locationController;
+  ReviewSummaryCard({
     Key? key,
+    required this.locationController,
     required this.summary,
     required this.isTablet,
   }) : super(key: key);
@@ -30,10 +32,11 @@ class ReviewSummaryCard extends StatelessWidget {
           // Overall Rating
           Row(
             children: [
-              _buildStarRating(summary.averageRating, isTablet),
+              _buildStarRating(
+                  double.parse(locationController.getRating()), isTablet),
               const SizedBox(width: 12),
               Text(
-                summary.averageRating.toStringAsFixed(1),
+                locationController.getRating(),
                 style: TextStyle(
                   fontSize: isTablet ? 32 : 24,
                   fontWeight: FontWeight.bold,
@@ -84,8 +87,8 @@ class ReviewSummaryCard extends StatelessWidget {
       children: List.generate(5, (index) {
         final rating = 5 - index;
         final count = summary.ratingDistribution[rating] ?? 0;
-        final percentage = summary.totalReviews > 0
-            ? (count / summary.totalReviews) * 100
+        final percentage = locationController.totalReviews() > 0
+            ? (count / locationController.totalReviews()) * 100
             : 0.0;
 
         return Padding(

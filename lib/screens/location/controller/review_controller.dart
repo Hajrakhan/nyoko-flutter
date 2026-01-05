@@ -8,8 +8,8 @@ import 'package:qap/Utils/consts/env_file.dart';
 class ReviewController extends GetxController {
   final RxList<Review> reviews = <Review>[].obs;
   final RxList<Review> localReviews = <Review>[].obs;
-
   final Rx<ReviewSummary?> reviewSummary = Rx<ReviewSummary?>(null);
+
   final RxBool isLoading = false.obs;
   final RxString selectedTab = 'all'.obs;
   final RxString error = ''.obs;
@@ -54,15 +54,43 @@ class ReviewController extends GetxController {
         filteredReviews =
             allReviews.where((review) => review.type == type).toList();
       }
-
-      reviews.value = filteredReviews;
       _updateReviewSummary(allReviews);
+      reviews.value = filteredReviews;
     } catch (e) {
       error.value = 'Failed to load reviews. Please try again.';
       print('Error fetching reviews: $e');
     } finally {
       isLoading.value = false;
     }
+  }
+
+  void _updateReviewSummary(List<Review> allReviews) {
+    if (allReviews.isEmpty) {
+      reviewSummary.value = null;
+      return;
+    }
+
+    double totalRating = 0;
+    Map<ReviewType, int> reviewsByType = {};
+    Map<int, int> ratingDistribution = {};
+
+    for (var review in allReviews) {
+      totalRating += review.rating;
+
+      // Count by type
+      reviewsByType[review.type] = (reviewsByType[review.type] ?? 0) + 1;
+
+      // Count by rating
+      int rating = review.rating.round();
+      ratingDistribution[rating] = (ratingDistribution[rating] ?? 0) + 1;
+    }
+
+    reviewSummary.value = ReviewSummary(
+      averageRating: totalRating / allReviews.length,
+      totalReviews: allReviews.length,
+      reviewsByType: reviewsByType,
+      ratingDistribution: ratingDistribution,
+    );
   }
 
   // Fetch local reviews from your API
@@ -155,36 +183,6 @@ class ReviewController extends GetxController {
     } finally {
       isLoading.value = false;
     }
-  }
-
-  // Update review summary statistics
-  void _updateReviewSummary(List<Review> allReviews) {
-    if (allReviews.isEmpty) {
-      reviewSummary.value = null;
-      return;
-    }
-
-    double totalRating = 0;
-    Map<ReviewType, int> reviewsByType = {};
-    Map<int, int> ratingDistribution = {};
-
-    for (var review in allReviews) {
-      totalRating += review.rating;
-
-      // Count by type
-      reviewsByType[review.type] = (reviewsByType[review.type] ?? 0) + 1;
-
-      // Count by rating
-      int rating = review.rating.round();
-      ratingDistribution[rating] = (ratingDistribution[rating] ?? 0) + 1;
-    }
-
-    reviewSummary.value = ReviewSummary(
-      averageRating: totalRating / allReviews.length,
-      totalReviews: allReviews.length,
-      reviewsByType: reviewsByType,
-      ratingDistribution: ratingDistribution,
-    );
   }
 
   void changeTab(String tab) {

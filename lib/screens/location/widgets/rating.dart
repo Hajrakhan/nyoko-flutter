@@ -1,17 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/screens/location/controller/location_controller.dart';
 import 'package:qap/screens/location/controller/review_controller.dart';
 
 class RatingDisplay extends StatelessWidget {
-  RatingDisplay({super.key, required this.isTablet});
+  RatingDisplay({
+    super.key,
+    required this.isTablet,
+    required this.controller,
+  });
   final bool isTablet;
-  final ReviewController reviewController = Get.put(ReviewController());
+  LocationController controller;
 
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      if (reviewController.reviewSummary.value != null) {
+      if (controller.location.value?.averageRating != null) {
         return Row(
           children: [
             Icon(
@@ -21,8 +26,7 @@ class RatingDisplay extends StatelessWidget {
             ),
             const SizedBox(width: 4),
             Text(
-              reviewController.reviewSummary.value!.averageRating
-                  .toStringAsFixed(1),
+              controller.getRating(),
               style: TextStyle(
                 fontSize: isTablet ? 20 : 16,
                 fontWeight: FontWeight.bold,
@@ -31,7 +35,7 @@ class RatingDisplay extends StatelessWidget {
             ),
             const SizedBox(width: 4),
             Text(
-              '(${reviewController.reviewSummary.value!.totalReviews})',
+              '(${controller.totalReviews()})',
               style: TextStyle(
                 fontSize: isTablet ? 16 : 14,
                 color: ColorConsts.kBodyTextColor,

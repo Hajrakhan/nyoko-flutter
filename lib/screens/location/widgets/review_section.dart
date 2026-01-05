@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qap/Utils/consts/color_consts.dart';
+import 'package:qap/screens/location/controller/location_controller.dart';
 import 'package:qap/screens/location/controller/review_controller.dart';
 import 'package:qap/screens/location/widgets/review_card.dart';
 import 'package:qap/screens/location/widgets/review_summary_card.dart';
@@ -10,16 +11,19 @@ import 'package:qap/splash/auth_controller.dart';
 class ReviewSection extends StatelessWidget {
   final String locationId;
   final String? googlePlacesId;
+  LocationController locationController;
 
-  const ReviewSection({
+  ReviewSection({
     Key? key,
     required this.locationId,
+    required this.locationController,
     this.googlePlacesId,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     final ReviewController controller = Get.put(ReviewController());
+
     final isTablet = MediaQuery.of(context).size.shortestSide >= 600;
 
     // Initialize reviews when widget is built
@@ -47,7 +51,7 @@ class ReviewSection extends StatelessWidget {
                 // Add Review Button (only show if user is logged in)
                 // Rating display
                 Obx(() {
-                  if (controller.reviewSummary.value != null) {
+                  if (locationController.getRating() != null) {
                     return Row(
                       children: [
                         Icon(
@@ -57,8 +61,7 @@ class ReviewSection extends StatelessWidget {
                         ),
                         const SizedBox(width: 4),
                         Text(
-                          controller.reviewSummary.value!.averageRating
-                              .toStringAsFixed(1),
+                          locationController.getRating(),
                           style: TextStyle(
                             fontSize: isTablet ? 20 : 16,
                             fontWeight: FontWeight.bold,
@@ -67,7 +70,7 @@ class ReviewSection extends StatelessWidget {
                         ),
                         const SizedBox(width: 4),
                         Text(
-                          '(${controller.reviewSummary.value!.totalReviews})',
+                          '(${locationController.totalReviews()})',
                           style: TextStyle(
                             fontSize: isTablet ? 16 : 14,
                             color: ColorConsts.kBodyTextColor,
@@ -131,6 +134,7 @@ class ReviewSection extends StatelessWidget {
         Obx(() {
           if (controller.reviewSummary.value != null) {
             return ReviewSummaryCard(
+              locationController: locationController,
               summary: controller.reviewSummary.value!,
               isTablet: isTablet,
             );
@@ -138,7 +142,7 @@ class ReviewSection extends StatelessWidget {
           return const SizedBox.shrink();
         }),
 
-        // const SizedBox(height: 10),
+        const SizedBox(height: 10),
 
         // Reviews List
         Obx(() {

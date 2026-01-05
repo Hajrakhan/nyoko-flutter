@@ -33,6 +33,28 @@ class LocationController extends GetxController {
     }
   }
 
+  getRating() {
+    final int totalGoogleReviews =
+        location.value?.googleRating == "0.0" ? 0 : 5;
+
+    final double googleStars =
+        double.parse(location.value?.googleRating ?? "0.0") *
+            totalGoogleReviews;
+
+    final double appStars = (location.value?.averageRating ?? 0.0) *
+        (location.value?.totalReview ?? 0);
+
+    final double combinedAverage =
+        totalReviews == 0 ? 0.0 : (appStars + googleStars) / totalReviews();
+    return "${combinedAverage.toStringAsFixed(1)}";
+  }
+
+  int totalReviews() {
+    final int totalGoogleReviews =
+        location.value?.googleRating == "0.0" ? 0 : 5;
+    return (location.value?.totalReview ?? 0) + totalGoogleReviews;
+  }
+
   Future<void> fetchNearbyLocations(
       {String? id, double? latitude, double? longitude}) async {
     isNearbyLoading.value = true;

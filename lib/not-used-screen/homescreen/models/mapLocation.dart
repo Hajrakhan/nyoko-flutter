@@ -109,7 +109,7 @@ class ExploreLocation {
         saved: json['is_saved'] ?? false,
         visited: json['is_visited'] ?? false,
         averageRating: json['average_rating'] ?? 0.0,
-        totalReview: json['total_review'] ?? 0,
+        totalReview: json['total_reviews'] ?? 0,
         viewsCount: json['views_count'] ?? 0,
       );
 
