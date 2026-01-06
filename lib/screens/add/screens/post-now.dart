@@ -15,6 +15,7 @@ import 'package:qap/Utils/functions/image_picker.dart';
 import 'package:qap/Utils/functions/api.dart';
 import 'package:qap/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:qap/screens/map-screens/controller/map_controller.dart';
+import 'package:qap/screens/settings/profile/controller/user-profile-controller.dart';
 import 'package:qap/splash/auth_controller.dart';
 import 'package:http/http.dart' as http;
 import 'package:video_player/video_player.dart';
@@ -474,8 +475,8 @@ class _PostNowScreenState extends State<PostNowScreen> {
                     physics: const NeverScrollableScrollPhysics(),
                     padding:
                         const EdgeInsets.symmetric(vertical: 10, horizontal: 0),
-                    itemCount: mapController.mapSearchLocations.length > 6
-                        ? 6
+                    itemCount: mapController.mapSearchLocations.length > 4
+                        ? 4
                         : mapController.mapSearchLocations.length,
                     itemBuilder: (context, index) {
                       final location = mapController.mapSearchLocations[index];
@@ -1115,7 +1116,9 @@ class _PostNowScreenState extends State<PostNowScreen> {
             width: double.infinity,
             constraints: const BoxConstraints(maxWidth: 400),
             child: ElevatedButton(
-              onPressed: () => Navigator.pop(context),
+              onPressed: () {
+                Navigator.pop(context);
+              },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.grey[300],
                 foregroundColor: Colors.black,
@@ -1397,6 +1400,8 @@ class _PostNowScreenState extends State<PostNowScreen> {
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         // Success - move to success step
+        Get.find<UserProfileController>().getMapUploads();
+
         setState(() {
           currentStep = isAuthenticated ? 3 : 4;
         });

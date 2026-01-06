@@ -104,8 +104,8 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: () async {
-        // If user is on OTP verification step (step 8), restart from step 1
-        if (currentStep == 8) {
+        // If user is on OTP verification step (step 7), restart from step 1
+        if (currentStep == 7) {
           _restartFromStepOne();
           return false; // Prevent default back navigation
         }
@@ -169,11 +169,11 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
           Expanded(
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(authController.isLoggedIn.value ? 6 : 7,
+              children: List.generate(authController.isLoggedIn.value ? 5 : 6,
                   (index) {
                 return Container(
                   margin: EdgeInsets.only(
-                      right: index < (authController.isLoggedIn.value ? 5 : 6)
+                      right: index < (authController.isLoggedIn.value ? 4 : 5)
                           ? 4
                           : 0),
                   width: 24,
@@ -201,12 +201,12 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (currentStep < 9)
+        if (currentStep < 8)
           Text(
             _getStepTitle(),
             style: AppStyles.h20Bold(color: ColorConsts.kHeadingsAndLogosColor),
           ),
-        if (currentStep < 9)
+        if (currentStep < 8)
           Text(
             _getStepBody(),
             style: AppStyles.body(color: ColorConsts.kBodyTextColor),
@@ -226,7 +226,6 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
         return _buildCompanionStep();
       case 4:
         return _buildDurationStep();
-
       case 5:
         return _buildSpecificsStep();
       case 6:
@@ -588,64 +587,6 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
     );
   }
 
-  // Widget _buildCategoryStep() {
-  //   return Obx(
-  //     () => Container(
-  //         child: Column(
-  //       mainAxisAlignment: MainAxisAlignment.start,
-  //       crossAxisAlignment: CrossAxisAlignment.start,
-  //       children: [
-  //         Wrap(
-  //           spacing: 12, // horizontal gap
-  //           runSpacing: 12, // vertical gap
-  //           children: List.generate(homeController.mapLocationCategories.length,
-  //               (index) {
-  //             final cat = homeController.mapLocationCategories[index];
-  //             final isSelected = selectedCategory.value == cat;
-  //             return GestureDetector(
-  //               onTap: () {
-  //                 setState(() {
-  //                   selectedCategory.value = cat;
-  //                 });
-  //               },
-  //               child: Container(
-  //                 padding:
-  //                     const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-  //                 decoration: BoxDecoration(
-  //                   color: isSelected
-  //                       ? ColorConsts.kBodyTextColor
-  //                       : Colors.transparent,
-  //                   border: Border.all(color: Colors.grey.shade500),
-  //                   borderRadius: BorderRadius.circular(30),
-  //                 ),
-  //                 child: Row(mainAxisSize: MainAxisSize.min, children: [
-  //                   Image.asset(
-  //                     'assets/category-icons/${cat.icon}',
-  //                     width: 14,
-  //                     color: isSelected
-  //                         ? Colors.black
-  //                         : Colors
-  //                             .white, // 👈 works only if the PNG is single-color (acts like a tint)
-  //                   ),
-  //                   SizedBox(width: 4),
-  //                   Text(
-  //                     cat.name!,
-  //                     style: TextStyle(
-  //                         fontSize: 12,
-  //                         color: isSelected ? Colors.black : Colors.white),
-  //                   )
-  //                 ]),
-  //               ),
-  //             );
-  //           }),
-  //         ),
-  //         const Spacer(),
-  //         _buildNavigationButtons(),
-  //       ],
-  //     )),
-  //   );
-  // }
-
   Widget _buildSignUpStep() {
     return Container(
         child: Form(
@@ -767,7 +708,7 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
 
   Widget _buildNavigationButtons(
       {bool isLastStep = false, bool isSignUpStep = false}) {
-    // For logged-in users, step 6 is the last step
+    // For logged-in users, step 5 is the last step
     bool isLoggedInLastStep =
         authController.isLoggedIn.value && currentStep == 5;
 
@@ -956,7 +897,6 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
         return "Who will be joining you?";
       case 4:
         return "This will determine if you want to do 1 thing or multiple";
-
       case 5:
         return "Place to eat, place to view, or anything you'd like us to skip";
       case 6:
@@ -978,15 +918,15 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
       return;
     }
 
-    // If user is logged in, skip signup and OTP steps (7 and 8)
-    int maxStep = authController.isLoggedIn.value ? 6 : 7;
+    // If user is logged in, skip signup and OTP steps (6 and 7)
+    int maxStep = authController.isLoggedIn.value ? 5 : 6;
 
     if (currentStep < maxStep) {
       setState(() {
         currentStep++;
       });
-    } else if (authController.isLoggedIn.value && currentStep == 6) {
-      // If logged in and on step 6, proceed to submit directly
+    } else if (authController.isLoggedIn.value && currentStep == 5) {
+      // If logged in and on step 5, proceed to submit directly
       _handleSubmitForLoggedInUser(context);
     }
   }
@@ -1020,11 +960,6 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
         // Optional step, no validation required
         break;
       case 6:
-        if (selectedCategory.value == null) {
-          return "Please select at least one category";
-        }
-        break;
-      case 7:
         // Validate that at least email or phone is provided
         if (controller.emailController.value.text.trim().isEmpty &&
             controller.phoneNumberController.value.text.trim().isEmpty) {
@@ -1048,8 +983,8 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
       print('Error tracking step navigation: $e');
     }
 
-    // If user is on OTP verification step (step 8), restart from step 1
-    if (currentStep == 8) {
+    // If user is on OTP verification step (step 7), restart from step 1
+    if (currentStep == 7) {
       _restartFromStepOne();
       return;
     }
@@ -1126,6 +1061,8 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
         );
 
         if (otpResponse.statusCode == 200) {
+          if (!mounted) return;
+
           Map<String, dynamic> data = json.decode(otpResponse.body);
 
           // Auto-login with received tokens
@@ -1134,8 +1071,9 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
                 data['tokens']['access'], data['tokens']['refresh'], context);
           }
 
+          if (!mounted) return;
           setState(() {
-            currentStep = 9; // Success step
+            currentStep = 8; // Success step
           });
 
           // Track successful onboarding completion
@@ -1152,18 +1090,28 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
             print('Error tracking onboarding completion: $e');
           }
 
-          showSnackBar(
-              "Email verified successfully! Your preferences have been saved.",
-              true,
-              context);
+          if (mounted) {
+            try {
+              showSnackBar(
+                  "Email verified successfully! Your preferences have been saved.",
+                  true,
+                  context);
+            } catch (e) {
+              // Navigator might be locked, ignore snackbar error
+              print('Error showing snackbar: $e');
+            }
+          }
 
           // Navigate after a brief delay to show success
           Future.delayed(Duration(seconds: 2), () {
-            GoRouter.of(context).replace(
-                '/${AppRoutes.myItinerariesScreen}?${DateTime.now().millisecondsSinceEpoch}');
+            if (mounted && context.mounted) {
+              GoRouter.of(context).replace(
+                  '/${AppRoutes.myItinerariesScreen}?${DateTime.now().millisecondsSinceEpoch}');
+            }
           });
         } else {
           // Handle OTP verification error
+          if (!mounted) return;
           String errorMessage = "Invalid verification code. Please try again.";
           try {
             Map<String, dynamic> errorData = json.decode(otpResponse.body);
@@ -1175,20 +1123,40 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
           } catch (e) {
             // Use default error message if parsing fails
           }
-          showSnackBar(errorMessage, false, context);
+          if (mounted) {
+            try {
+              showSnackBar(errorMessage, false, context);
+            } catch (e) {
+              print('Error showing snackbar: $e');
+            }
+          }
         }
       } else {
-        showSnackBar("Email is required for verification", false, context);
+        if (mounted) {
+          try {
+            showSnackBar("Email is required for verification", false, context);
+          } catch (e) {
+            print('Error showing snackbar: $e');
+          }
+        }
       }
     } catch (e) {
       // Handle network or other errors
-      showSnackBar(
-          "An error occurred. Please check your connection and try again.",
-          false,
-          context);
+      if (mounted) {
+        try {
+          showSnackBar(
+              "An error occurred. Please check your connection and try again.",
+              false,
+              context);
+        } catch (e2) {
+          print('Error showing snackbar: $e2');
+        }
+      }
       print("Error in _handleSubmit: $e");
     } finally {
-      EasyLoading.dismiss();
+      if (mounted) {
+        EasyLoading.dismiss();
+      }
     }
   }
 
@@ -1205,7 +1173,7 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
             .getUsername, // User is already logged in, no need to collect name
         phone: authController
             .getPhone, // User is already logged in, no need to collect phone
-        category: int.parse(selectedCategory.value!.id.toString()),
+        category: 1,
         action: selectedMood,
         budget: selectedBudget,
         startTime: startTime != null
@@ -1222,26 +1190,38 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
       );
 
       if (response.statusCode == 200 || response.statusCode == 201) {
+        if (!mounted) return;
+
         var responseData = json.decode(response.body);
 
         setState(() {
           currentStep = 9; // Success step
         });
-        showSnackBar("Preferences saved successfully!", true, context);
+
+        if (mounted) {
+          try {
+            showSnackBar("Preferences saved successfully!", true, context);
+          } catch (e) {
+            print('Error showing snackbar: $e');
+          }
+        }
 
         // Navigate after a brief delay to show success
         Future.delayed(Duration(seconds: 2), () {
-          if (responseData['itinerary'] != null) {
-            Get.find<ItineraryController>().fetchItineraries();
-            GoRouter.of(context).replace(
-                '/${AppRoutes.myItinerariesScreen}/${AppRoutes.viewItineraryScreen}/${responseData['itinerary']['id']}');
-          } else {
-            GoRouter.of(context).replace(
-                '/${AppRoutes.myItinerariesScreen}/?${DateTime.now().millisecondsSinceEpoch}');
+          if (mounted && context.mounted) {
+            if (responseData['itinerary'] != null) {
+              Get.find<ItineraryController>().fetchItineraries();
+              GoRouter.of(context).replace(
+                  '/${AppRoutes.myItinerariesScreen}/${AppRoutes.viewItineraryScreen}/${responseData['itinerary']['id']}');
+            } else {
+              GoRouter.of(context).replace(
+                  '/${AppRoutes.myItinerariesScreen}/?${DateTime.now().millisecondsSinceEpoch}');
+            }
           }
         });
       } else {
         // Handle API error
+        if (!mounted) return;
         String errorMessage = "Failed to save preferences. Please try again.";
         try {
           Map<String, dynamic> errorData = json.decode(response.body);
@@ -1251,17 +1231,31 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
         } catch (e) {
           // Use default error message if parsing fails
         }
-        showSnackBar(errorMessage, false, context);
+        if (mounted) {
+          try {
+            showSnackBar(errorMessage, false, context);
+          } catch (e) {
+            print('Error showing snackbar: $e');
+          }
+        }
       }
     } catch (e) {
       // Handle network or other errors
-      showSnackBar(
-          "An error occurred. Please check your connection and try again.",
-          false,
-          context);
+      if (mounted) {
+        try {
+          showSnackBar(
+              "An error occurred. Please check your connection and try again.",
+              false,
+              context);
+        } catch (e2) {
+          print('Error showing snackbar: $e2');
+        }
+      }
       print("Error in _handleSubmitForLoggedInUser: $e");
     } finally {
-      EasyLoading.dismiss();
+      if (mounted) {
+        EasyLoading.dismiss();
+      }
     }
   }
 
@@ -1279,12 +1273,6 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
       return;
     }
 
-    // Validate categories are selected
-    if (selectedCategory.value == null) {
-      showSnackBar("Please select at least one category", false, context);
-      return;
-    }
-
     try {
       EasyLoading.show(status: LoadingMessage.savingPreferences);
       // Show loading
@@ -1299,7 +1287,7 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
         phone: controller.phoneNumberController.value.text.trim().isNotEmpty
             ? controller.phoneNumberController.value.text.trim()
             : null,
-        category: int.parse(selectedCategory.value!.id.toString()),
+        category: 1,
         action: selectedMood,
         budget: selectedBudget,
         startTime: startTime != null
@@ -1316,25 +1304,35 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
       );
 
       if (response.statusCode == 200 || response.statusCode == 201) {
+        if (!mounted) return;
+
         Map<String, dynamic> data = json.decode(response.body);
 
         if (data['new_user'] == true) {
           // New user - needs OTP verification
           setState(() {
-            currentStep = 8;
+            currentStep = 7;
             isOtpSent = true; // Mark OTP as sent since API already sent it
           });
-          showSnackBar(
-              "Account created! Please verify your email with the OTP sent.",
-              true,
-              context);
+          if (mounted) {
+            try {
+              showSnackBar(
+                  "Account created! Please verify your email with the OTP sent.",
+                  true,
+                  context);
+            } catch (e) {
+              print('Error showing snackbar: $e');
+            }
+          }
         } else {
           // Existing user - has immediate tokens
           if (data['tokens'] != null) {
             await Auth.autoLogin(
                 data['tokens']['access'], data['tokens']['refresh'], context);
+
+            if (!mounted) return;
             setState(() {
-              currentStep = 9;
+              currentStep = 8;
             });
 
             // Track existing user onboarding completion
@@ -1351,17 +1349,27 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
               print('Error tracking existing user onboarding completion: $e');
             }
 
-            showSnackBar("Preferences updated successfully!", true, context);
+            if (mounted) {
+              try {
+                showSnackBar(
+                    "Preferences updated successfully!", true, context);
+              } catch (e) {
+                print('Error showing snackbar: $e');
+              }
+            }
 
             // Navigate after a brief delay to show success
             Future.delayed(Duration(seconds: 2), () {
-              GoRouter.of(context).replace(
-                  '/${AppRoutes.myItinerariesScreen}?${DateTime.now().millisecondsSinceEpoch}');
+              if (mounted && context.mounted) {
+                GoRouter.of(context).replace(
+                    '/${AppRoutes.myItinerariesScreen}?${DateTime.now().millisecondsSinceEpoch}');
+              }
             });
           }
         }
       } else {
         // Handle API error
+        if (!mounted) return;
         String errorMessage = "Failed to save preferences. Please try again.";
         try {
           Map<String, dynamic> errorData = json.decode(response.body);
@@ -1371,17 +1379,31 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
         } catch (e) {
           // Use default error message if parsing fails
         }
-        showSnackBar(errorMessage, false, context);
+        if (mounted) {
+          try {
+            showSnackBar(errorMessage, false, context);
+          } catch (e) {
+            print('Error showing snackbar: $e');
+          }
+        }
       }
     } catch (e) {
       // Handle network or other errors
-      showSnackBar(
-          "An error occurred. Please check your connection and try again.",
-          false,
-          context);
+      if (mounted) {
+        try {
+          showSnackBar(
+              "An error occurred. Please check your connection and try again.",
+              false,
+              context);
+        } catch (e2) {
+          print('Error showing snackbar: $e2');
+        }
+      }
       print("Error in _handleSignUp: $e");
     } finally {
-      EasyLoading.dismiss();
+      if (mounted) {
+        EasyLoading.dismiss();
+      }
     }
   }
 
@@ -1515,7 +1537,6 @@ IconData getMoodIcon(String mood) {
       return Icons.explore;
     case 'Date':
       return Icons.favorite;
-
     case 'Sports':
       return Icons.sports_soccer;
     case 'Food':

@@ -1,20 +1,13 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:qap/screens/user-profile/widgets/album_grid.dart';
-import 'package:video_player/video_player.dart';
-import 'package:qap/Utils/consts/app_styles.dart';
 import 'package:qap/Utils/consts/color_consts.dart';
 import 'package:qap/Utils/consts/icons.dart';
 import 'package:qap/Utils/consts/routes.dart';
 import 'package:qap/Utils/functions/encryption.dart';
-import 'package:qap/not-used-screen/homescreen/photogrpaher.dart/profile/screens/photographer-portfolio.dart';
-import 'package:qap/models/my-submissions.dart';
-import 'package:qap/models/portfolio-images.dart';
 import 'package:qap/screens/settings/profile/screens/visited_locations_screen.dart';
 import 'package:qap/screens/user-profile/settings-drawer.dart';
 import 'package:qap/screens/settings/profile/controller/profile-controller.dart';
@@ -150,14 +143,18 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                                     ),
                                     if (profileController.profile.value.about !=
                                         "")
-                                      Padding(
+                                      Container(
+                                          width: MediaQuery.of(context)
+                                                  .size
+                                                  .width *
+                                              0.50,
                                           padding:
                                               EdgeInsets.symmetric(vertical: 2),
                                           child: Text(
                                             profileController
                                                     .profile.value.about ??
                                                 "",
-                                            maxLines: 1,
+                                            maxLines: 2,
                                             style: const TextStyle(
                                                 color: Colors.white70,
                                                 fontSize: 11),

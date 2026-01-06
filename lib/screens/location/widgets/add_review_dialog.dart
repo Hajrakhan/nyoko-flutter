@@ -33,11 +33,19 @@ class _AddReviewDialogState extends State<AddReviewDialog> {
 
   Future<void> _submitReview(context) async {
     if (_selectedRating == 0) {
-      showSnackBar(
-        'Please select a rating',
-        false,
-        context,
-      );
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && context.mounted) {
+          try {
+            showSnackBar(
+              'Please select a rating',
+              false,
+              context,
+            );
+          } catch (e) {
+            print('Error showing snackbar: $e');
+          }
+        }
+      });
       return;
     }
 
@@ -55,33 +63,68 @@ class _AddReviewDialogState extends State<AddReviewDialog> {
       );
 
       if (success) {
-        showSnackBar(
-          'Review submitted successfully!',
-          true,
-          context,
-        );
-        Navigator.of(context).pop();
+        // Show snackbar first, then close dialog
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && context.mounted) {
+            try {
+              showSnackBar(
+                'Review submitted successfully!',
+                true,
+                context,
+              );
+            } catch (e) {
+              print('Error showing snackbar: $e');
+            }
+          }
+        });
+
+        // Close dialog after a small delay to allow snackbar to show
+        Future.delayed(const Duration(milliseconds: 200), () {
+          if (mounted && Navigator.of(context, rootNavigator: true).canPop()) {
+            Navigator.of(context, rootNavigator: true).pop();
+          }
+        });
       } else {
-        showSnackBar(
-          _reviewController_instance.error.value.isNotEmpty
-              ? _reviewController_instance.error.value
-              : 'Failed to submit review. Please try again.',
-          false,
-          context,
-        );
+        if (mounted) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted && context.mounted) {
+              try {
+                showSnackBar(
+                  _reviewController_instance.error.value.isNotEmpty
+                      ? _reviewController_instance.error.value
+                      : 'Failed to submit review. Please try again.',
+                  false,
+                  context,
+                );
+              } catch (e) {
+                print('Error showing snackbar: $e');
+              }
+            }
+          });
+        }
       }
     } catch (e) {
       if (mounted) {
-        showSnackBar(
-          'An error occurred. Please try again.',
-          false,
-          context,
-        );
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && context.mounted) {
+            try {
+              showSnackBar(
+                'An error occurred. Please try again.',
+                false,
+                context,
+              );
+            } catch (e2) {
+              print('Error showing snackbar: $e2');
+            }
+          }
+        });
       }
     } finally {
-      setState(() {
-        _isSubmitting = false;
-      });
+      if (mounted) {
+        setState(() {
+          _isSubmitting = false;
+        });
+      }
     }
   }
 

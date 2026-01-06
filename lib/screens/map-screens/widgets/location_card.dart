@@ -223,7 +223,7 @@ class _LocationCardState extends State<LocationCard> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Container(
-                          width: MediaQuery.of(context).size.width * 0.6,
+                          width: MediaQuery.of(context).size.width * 0.45,
                           child: Text(
                             widget.location.name,
                             maxLines: 1,
@@ -235,7 +235,7 @@ class _LocationCardState extends State<LocationCard> {
                           children: [
                             Icon(Icons.star_rounded,
                                 color: Colors.amber, size: 20),
-                            SizedBox(width: 4),
+                            SizedBox(width: 2),
                             Text(
                               combinedAverage.toStringAsFixed(1) +
                                   " ($totalReviews)",
