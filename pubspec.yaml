@@ -2,7 +2,7 @@ name: qap
 description: A new Flutter project.
 publish_to: "none"
 
-version: 2.3.2+0
+version: 2.3.1+0
 
 
 environment:

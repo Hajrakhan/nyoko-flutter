@@ -90,7 +90,7 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
             SizedBox(
               width: MediaQuery.of(context).size.width * 0.7,
               child: Text(
-                'Organize locations just like Instagram collections.',
+                'Organise locations into your own collections.',
                 maxLines: 2,
                 style: AppStyles.h10SemiBold(color: Colors.white60),
               ),

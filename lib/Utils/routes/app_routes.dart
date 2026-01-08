@@ -84,6 +84,8 @@ GoRouter appRoutes = GoRouter(
           ],
           // routes: [AppRouteList().locationDetailScreen(_shellNavigatorKey)],
         ),
+        AppRouteList()
+            .locationDetailScreen(_shellNavigatorKey, route: '/location/:slug'),
         AppRouteList().savedLocationScreen(_shellNavigatorKey),
         AppRouteList().userProfileScreen(
             _shellNavigatorKey, '/${AppRoutes.userProfileRoute}'),

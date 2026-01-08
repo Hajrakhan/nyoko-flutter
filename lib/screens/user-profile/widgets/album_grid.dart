@@ -373,7 +373,7 @@ class _AlbumGridState extends State<AlbumGrid> {
                                     showStatus: true,
                                     currentIndex: widget.showUploadButton
                                         ? imageIndex >= 0
-                                            ? imageIndex + 1
+                                            ? imageIndex
                                             : 1
                                         : imageIndex >= 0
                                             ? imageIndex

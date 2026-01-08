@@ -507,6 +507,12 @@ class _ViewItineraryState extends State<ViewItinerary> {
         return LocationCard(
             location: location.location,
             onTap: () {
+              final currentPath = GoRouter.of(context)
+                  .routerDelegate
+                  .currentConfiguration
+                  .fullPath
+                  .replaceFirst(
+                      ':id', encodeBookingId(itinerary!.id.toString()));
               GoRouter.of(context).push('/location/${location.location.slug}');
             });
       },
