@@ -32,6 +32,9 @@ class CreateBookingController extends GetxController {
   Rx<DateTime> endDateTime = DateTime.now().add(const Duration(hours: 2)).obs;
   RxBool isToday = true.obs;
   RxString location = "".obs;
+  RxString placeId = "".obs;
+  RxString slugName = "".obs;
+
   Rx<LatLng> myLocation = const LatLng(25.271252, 51.527233).obs;
   RxInt locationId = 0.obs;
   Rx<BookingItem>? selectedPkg = BookingItem().obs;

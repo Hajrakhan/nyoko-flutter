@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:qap/Utils/consts/alignment_consts.dart';
@@ -251,6 +252,11 @@ class _PostNowScreenState extends State<PostNowScreen> {
     }
   }
 
+  void _navigateToLocation() {
+    GoRouter.of(context).push(
+        '/location/${createBookingController.slugName.value}?place_id=${createBookingController.placeId.value}');
+  }
+
   Widget _buildLocationStep() {
     return Container(
       child: Column(
@@ -272,19 +278,22 @@ class _PostNowScreenState extends State<PostNowScreen> {
           if (createBookingController.location.value.isNotEmpty &&
               showMap.value) ...[
             const SizedBox(height: 16),
-            Container(
-              width: double.infinity,
-              constraints: const BoxConstraints(maxWidth: 400),
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: const Color(0xFF242424).withOpacity(0.5),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.white.withOpacity(0.05)),
-              ),
-              child: Text(
-                "Selected Location: ${createBookingController.location.value}",
-                style: AppStyles.h10(
-                    color: ColorConsts.kBodyTextColor.withOpacity(0.7)),
+            InkWell(
+              onTap: _navigateToLocation,
+              child: Container(
+                width: double.infinity,
+                constraints: const BoxConstraints(maxWidth: 400),
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF242424).withOpacity(0.5),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: Colors.white.withOpacity(0.05)),
+                ),
+                child: Text(
+                  "Selected Location: ${createBookingController.location.value}",
+                  style: AppStyles.h10(
+                      color: ColorConsts.kBodyTextColor.withOpacity(0.7)),
+                ),
               ),
             ),
             const SizedBox(height: 16),
@@ -317,6 +326,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
                           zoomGesturesEnabled: true,
                           markers: {
                             Marker(
+                              onTap: _navigateToLocation,
                               markerId: const MarkerId('selected_location'),
                               position:
                                   createBookingController.myLocation.value,
@@ -492,6 +502,10 @@ class _PostNowScreenState extends State<PostNowScreen> {
                                 selectedLatLng;
                             createBookingController.locationId.value =
                                 int.parse(location.id ?? '0');
+                            createBookingController.placeId.value =
+                                location.googlePlacesId ?? '';
+                            createBookingController.slugName.value =
+                                location.slug ?? '';
                             locationError = "";
                           });
                           showMap.value = true;
