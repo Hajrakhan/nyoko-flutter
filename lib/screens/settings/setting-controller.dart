@@ -16,6 +16,7 @@ import 'package:qap/backend/profile.dart';
 import 'package:qap/models/feedback.dart';
 import 'package:qap/models/invite.dart';
 import 'package:qap/screens/notifications/controller/chat_controller.dart';
+import 'package:qap/backend/analytics.dart';
 import 'package:qap/screens/settings/profile/controller/profile-controller.dart';
 import 'package:qap/splash/auth_controller.dart';
 import 'package:qap/Utils/navigation/bottombarnew.dart';
@@ -71,6 +72,9 @@ class SettingController extends GetxController {
         EasyLoading.dismiss();
 
         if (value == 201) {
+          Analytics.trackCustomEvent('feedback_submit_success', 'profile', metadata: {
+            'source': isWeb ? 'web' : 'app',
+          });
           args = ScreenArguments(
               message2: null,
               title: 'Thank you',
@@ -103,6 +107,10 @@ class SettingController extends GetxController {
                 builder: (context) => SuccessMessageScreen(args: args)));
           }
         } else {
+          Analytics.trackCustomEvent('feedback_submit_failure', 'profile', metadata: {
+            'source': isWeb ? 'web' : 'app',
+            'status_code': value,
+          });
           EasyLoading.dismiss();
           isError.value = true;
           error.value = SystemErrorMessages.failedToAddFeedback;
@@ -147,6 +155,9 @@ class SettingController extends GetxController {
             .then((value) => {
                   if (value == 201)
                     {
+                      Analytics.trackCustomEvent('invite_submit_success', 'profile', metadata: {
+                        'source': isWeb ? 'web' : 'app',
+                      }),
                       EasyLoading.dismiss(),
                       args = ScreenArguments(
                           message2: null,
@@ -185,6 +196,10 @@ class SettingController extends GetxController {
                     }
                   else
                     {
+                      Analytics.trackCustomEvent('invite_submit_failure', 'profile', metadata: {
+                        'source': isWeb ? 'web' : 'app',
+                        'status_code': value,
+                      }),
                       EasyLoading.dismiss(),
                       Navigator.of(context).push(MaterialPageRoute(
                           builder: (context) => SuccessMessageScreen(

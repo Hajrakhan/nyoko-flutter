@@ -9,6 +9,7 @@ import 'package:qap/auth/widgets/reused_widgets.dart';
 import 'package:qap/auth/widgets/web-resued-widget.dart';
 import 'package:qap/screens/settings/profile/widgets/inpurfeild.dart';
 import 'package:qap/screens/settings/setting-controller.dart';
+import 'package:qap/backend/analytics.dart';
 import 'package:qap/screens/settings/widgets/buttons.dart';
 import 'package:qap/Utils/reused-widgets/backbutton_icon.dart';
 import 'package:qap/Utils/reused-widgets/infowidget.dart';
@@ -31,6 +32,11 @@ class InviteScreen extends StatelessWidget {
   }
 
   Widget web(context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (ModalRoute.of(context)?.isCurrent ?? false) {
+        Analytics.trackPageView('/settings/invite', 'Invite Others');
+      }
+    });
     return Scaffold(
         appBar: MyAppBar(),
         body: Obx(() => Form(
@@ -87,7 +93,12 @@ class InviteScreen extends StatelessWidget {
               child: SettingButtons.cancelBtnCommon(
                   isWeb: isWeb,
                   text: 'Cancel',
-                  onPressed: () => settingController.onCancel(context, isWeb)),
+                  onPressed: () {
+                    Analytics.trackCustomEvent('invite_cancel', 'profile', metadata: {
+                      'source': isWeb ? 'web' : 'app',
+                    });
+                    settingController.onCancel(context, isWeb);
+                  }),
             ),
             const SizedBox(
               width: 30,
@@ -96,8 +107,12 @@ class InviteScreen extends StatelessWidget {
                 child: SettingButtons.submitBtnCommon(
                     text: 'Submit',
                     isWeb: isWeb,
-                    onPressed: () =>
-                        settingController.inviteOther(context, isWeb))),
+                    onPressed: () {
+                      Analytics.trackCustomEvent('invite_submit_click', 'profile', metadata: {
+                        'source': isWeb ? 'web' : 'app',
+                      });
+                      settingController.inviteOther(context, isWeb);
+                    })),
           ],
         )
       ],
@@ -105,6 +120,11 @@ class InviteScreen extends StatelessWidget {
   }
 
   Widget app(context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (ModalRoute.of(context)?.isCurrent ?? false) {
+        Analytics.trackPageView('/settings/invite', 'Invite Others');
+      }
+    });
     return Scaffold(
       appBar: AppBar(
         leading: backButton(context),

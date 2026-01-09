@@ -7,6 +7,7 @@ import 'package:qap/Utils/consts/color_consts.dart';
 import 'package:qap/Utils/consts/routes.dart';
 import 'package:qap/screens/itinaries/controller/itinerary-controller.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:qap/backend/analytics.dart';
 
 class ItineraryListScreen extends StatefulWidget {
   ItineraryListScreen({
@@ -23,6 +24,7 @@ class _RecomendedLoggedInScreenState extends State<ItineraryListScreen> {
   @override
   void initState() {
     // TODO: implement initState
+    Analytics.trackPageView('/my-itineraries', 'My Itineraries');
     itineraryController.fetchItineraries();
     super.initState();
   }
@@ -133,6 +135,12 @@ class _RecomendedLoggedInScreenState extends State<ItineraryListScreen> {
       ),
       child: InkWell(
           onTap: () {
+            Analytics.trackCustomEvent('itinerary_card_tap', 'navigation', metadata: {
+              'itinerary_id': id,
+              'itinerary_name': tripNumber,
+              'location_count': locations,
+              'duration': duration,
+            });
             GoRouter.of(context).push(
                 '/${AppRoutes.myItinerariesScreen}/${AppRoutes.viewItineraryScreen}/${id}');
           },
@@ -235,6 +243,9 @@ class _RecomendedLoggedInScreenState extends State<ItineraryListScreen> {
   Widget _buildFloatingActionButtons(context) {
     return FloatingActionButton(
       onPressed: () {
+        Analytics.trackCustomEvent('itinerary_create_fab_click', 'navigation', metadata: {
+          'source': 'floating_action_button',
+        });
         GoRouter.of(context).go(
             '/${AppRoutes.myItinerariesScreen}/${AppRoutes.createItineraryScreen}');
       },
@@ -250,6 +261,9 @@ class _RecomendedLoggedInScreenState extends State<ItineraryListScreen> {
   Widget _buildEmptyState(BuildContext context) {
     return InkWell(
       onTap: () {
+        Analytics.trackCustomEvent('itinerary_create_empty_state_click', 'navigation', metadata: {
+          'source': 'empty_state',
+        });
         GoRouter.of(context).go(
             '/${AppRoutes.myItinerariesScreen}/${AppRoutes.createItineraryScreen}');
       },

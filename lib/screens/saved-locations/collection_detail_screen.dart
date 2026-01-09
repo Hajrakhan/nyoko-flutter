@@ -9,6 +9,7 @@ import 'package:qap/Utils/consts/routes.dart';
 import 'package:qap/models/location_collection.dart';
 import 'package:qap/models/portfolio-images.dart';
 import 'package:qap/screens/saved-locations/controller/saved_locations_controller.dart';
+import 'package:qap/backend/analytics.dart';
 
 class CollectionDetailScreen extends StatefulWidget {
   final LocationCollection collection;
@@ -27,6 +28,13 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen> {
   @override
   void initState() {
     super.initState();
+    Analytics.trackPageView('/collection-detail', 'Collection Detail');
+    Analytics.trackCustomEvent('collection_detail_view', 'other', metadata: {
+      'collection_id': widget.collection.id,
+      'collection_name': widget.collection.name,
+      'location_count': widget.collection.savedLocationsCount,
+      'is_default': widget.collection.isDefault,
+    });
     if (!controller.hasLoadedCollection(widget.collection.id)) {
       controller.loadCollectionLocations(widget.collection.id, refresh: true);
     }
@@ -50,8 +58,16 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen> {
               color: Colors.black,
               onSelected: (value) {
                 if (value == 'rename') {
+                  Analytics.trackCustomEvent('collection_detail_menu_rename_click', 'profile', metadata: {
+                    'collection_id': widget.collection.id,
+                    'source': 'menu',
+                  });
                   _showRenameDialog();
                 } else if (value == 'delete') {
+                  Analytics.trackCustomEvent('collection_detail_menu_delete_click', 'profile', metadata: {
+                    'collection_id': widget.collection.id,
+                    'source': 'menu',
+                  });
                   _confirmDelete();
                 }
               },
@@ -81,8 +97,14 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen> {
           );
         }
         return RefreshIndicator(
-          onRefresh: () => controller
-              .loadCollectionLocations(widget.collection.id, refresh: true),
+          onRefresh: () {
+            Analytics.trackCustomEvent('collection_detail_refresh', 'other', metadata: {
+              'collection_id': widget.collection.id,
+              'source': 'pull_to_refresh',
+            });
+            return controller
+                .loadCollectionLocations(widget.collection.id, refresh: true);
+          },
           child: NotificationListener<ScrollNotification>(
             onNotification: (notification) {
               if (notification.metrics.pixels >=
@@ -107,9 +129,18 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen> {
                 final item = items[index];
                 return _SavedLocationTile(
                   item: item,
-                  onTap: () => GoRouter.of(context).go(
-                    '/${AppRoutes.savedLocationScreen}/location/${item.location.slug}?place_id=${item.location.googlePlacesId}',
-                  ),
+                  onTap: () {
+                    Analytics.trackCustomEvent('collection_location_tap', 'navigation', metadata: {
+                      'collection_id': widget.collection.id,
+                      'collection_name': widget.collection.name,
+                      'location_id': item.location.id,
+                      'location_name': item.location.name,
+                      'location_slug': item.location.slug,
+                    });
+                    GoRouter.of(context).go(
+                      '/${AppRoutes.savedLocationScreen}/location/${item.location.slug}?place_id=${item.location.googlePlacesId}',
+                    );
+                  },
                   onLongPress: () => _confirmUnsave(item, context),
                 );
               },
@@ -121,6 +152,11 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen> {
   }
 
   Future<void> _showRenameDialog() async {
+    Analytics.trackCustomEvent('collection_rename_dialog_open', 'profile', metadata: {
+      'collection_id': widget.collection.id,
+      'collection_name': widget.collection.name,
+      'source': 'collection_detail',
+    });
     _nameController.text = widget.collection.name;
     await showDialog(
       context: context,
@@ -137,7 +173,13 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen> {
           ),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(context),
+              onPressed: () {
+                Analytics.trackCustomEvent('collection_rename_dialog_cancel', 'profile', metadata: {
+                  'collection_id': widget.collection.id,
+                  'source': 'collection_detail',
+                });
+                Navigator.pop(context);
+              },
               child: const Text('Cancel'),
             ),
             Obx(() => TextButton(
@@ -146,6 +188,12 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen> {
                       : () async {
                           await controller.renameCollection(
                               widget.collection.id, _nameController.text);
+                          Analytics.trackCustomEvent('collection_rename_success', 'profile', metadata: {
+                            'collection_id': widget.collection.id,
+                            'old_name': widget.collection.name,
+                            'new_name': _nameController.text.trim(),
+                            'source': 'collection_detail',
+                          });
                           if (context.mounted) Navigator.pop(context);
                         },
                   child: controller.collectionMutationInProgress.value
@@ -164,6 +212,11 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen> {
   }
 
   Future<void> _confirmDelete() async {
+    Analytics.trackCustomEvent('collection_delete_dialog_open', 'profile', metadata: {
+      'collection_id': widget.collection.id,
+      'collection_name': widget.collection.name,
+      'source': 'collection_detail',
+    });
     final shouldDelete = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -175,13 +228,26 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen> {
             'This will remove the collection but not delete the locations.'),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context, false),
+            onPressed: () {
+              Analytics.trackCustomEvent('collection_delete_dialog_cancel', 'profile', metadata: {
+                'collection_id': widget.collection.id,
+                'source': 'collection_detail',
+              });
+              Navigator.pop(context, false);
+            },
             child: const Text('Cancel'),
           ),
           Obx(() => TextButton(
                 onPressed: controller.collectionMutationInProgress.value
                     ? null
-                    : () => Navigator.pop(context, true),
+                    : () {
+                        Analytics.trackCustomEvent('collection_delete_dialog_confirm', 'profile', metadata: {
+                          'collection_id': widget.collection.id,
+                          'collection_name': widget.collection.name,
+                          'source': 'collection_detail',
+                        });
+                        Navigator.pop(context, true);
+                      },
                 child: controller.collectionMutationInProgress.value
                     ? SizedBox(
                         height: 16.w,
@@ -195,12 +261,22 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen> {
     );
     if (shouldDelete == true) {
       await controller.deleteCollection(widget.collection.id);
+      Analytics.trackCustomEvent('collection_delete_success', 'profile', metadata: {
+        'collection_id': widget.collection.id,
+        'collection_name': widget.collection.name,
+        'source': 'collection_detail',
+      });
       if (!mounted) return;
       Navigator.pop(context);
     }
   }
 
   Future<void> _confirmUnsave(SavedLocationItem item, context) async {
+    Analytics.trackCustomEvent('collection_location_unsave_dialog_open', 'profile', metadata: {
+      'collection_id': widget.collection.id,
+      'location_id': item.location.id,
+      'location_name': item.location.name,
+    });
     final shouldRemove = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -211,11 +287,24 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen> {
         content: const Text('Do you want to remove this location?'),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context, false),
+            onPressed: () {
+              Analytics.trackCustomEvent('collection_location_unsave_dialog_cancel', 'profile', metadata: {
+                'collection_id': widget.collection.id,
+                'location_id': item.location.id,
+              });
+              Navigator.pop(context, false);
+            },
             child: const Text('Cancel'),
           ),
           TextButton(
-            onPressed: () => Navigator.pop(context, true),
+            onPressed: () {
+              Analytics.trackCustomEvent('collection_location_unsave_dialog_confirm', 'profile', metadata: {
+                'collection_id': widget.collection.id,
+                'location_id': item.location.id,
+                'location_name': item.location.name,
+              });
+              Navigator.pop(context, true);
+            },
             child: const Text('Remove'),
           ),
         ],
@@ -227,6 +316,11 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen> {
         collection: widget.collection,
         context: context,
       );
+      Analytics.trackCustomEvent('collection_location_unsave_success', 'profile', metadata: {
+        'collection_id': widget.collection.id,
+        'location_id': item.location.id,
+        'location_name': item.location.name,
+      });
     }
   }
 }

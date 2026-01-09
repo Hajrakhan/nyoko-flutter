@@ -6,6 +6,7 @@ import 'package:qap/Utils/consts/color_consts.dart';
 import 'package:qap/models/location_collection.dart';
 import 'package:qap/not-used-screen/homescreen/models/mapLocation.dart';
 import 'package:qap/screens/saved-locations/controller/saved_locations_controller.dart';
+import 'package:qap/backend/analytics.dart';
 
 const LocationCollection _fallbackSavedCollection = LocationCollection(
   id: SavedLocationsController.fallbackDefaultCollectionId,
@@ -124,7 +125,14 @@ class _SaveToCollectionSheetState extends State<SaveToCollectionSheet> {
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
         ),
-        onPressed: () => _showCreateDialog(),
+        onPressed: () {
+          Analytics.trackCustomEvent('collection_create_dialog_open', 'profile',
+              metadata: {
+                'location_id': widget.location.id,
+                'location_name': widget.location.name,
+              });
+          _showCreateDialog();
+        },
         icon: const Icon(Icons.add),
         label: const Text('Create new collection'),
       ),
@@ -163,7 +171,14 @@ class _SaveToCollectionSheetState extends State<SaveToCollectionSheet> {
           ),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(context),
+              onPressed: () {
+                Analytics.trackCustomEvent(
+                    'collection_create_dialog_cancel', 'profile',
+                    metadata: {
+                      'location_id': widget.location.id,
+                    });
+                Navigator.pop(context);
+              },
               child: const Text('Cancel'),
             ),
             Obx(() => TextButton(
@@ -172,10 +187,28 @@ class _SaveToCollectionSheetState extends State<SaveToCollectionSheet> {
                       : () async {
                           if (!_formKey.currentState!.validate()) return;
                           try {
-                            await controller
+                            final created = await controller
                                 .createCollection(_nameController.text);
+                            Analytics.trackCustomEvent(
+                                'collection_create_success', 'profile',
+                                metadata: {
+                                  'location_id': widget.location.id,
+                                  'location_name': widget.location.name,
+                                  'collection_id': created?.id,
+                                  'collection_name':
+                                      _nameController.text.trim(),
+                                });
                             if (context.mounted) Navigator.pop(context);
-                          } catch (_) {}
+                          } catch (_) {
+                            Analytics.trackCustomEvent(
+                                'collection_create_failure', 'profile',
+                                metadata: {
+                                  'location_id': widget.location.id,
+                                  'location_name': widget.location.name,
+                                  'collection_name':
+                                      _nameController.text.trim(),
+                                });
+                          }
                         },
                   child: controller.collectionMutationInProgress.value
                       ? SizedBox(
@@ -220,6 +253,15 @@ class _CollectionRow extends StatelessWidget {
         onTap: isSaving
             ? null
             : () {
+                Analytics.trackCustomEvent('collection_toggle_save', 'profile',
+                    metadata: {
+                      'location_id': location.id,
+                      'location_name': location.name,
+                      'collection_id': collection.id,
+                      'collection_name': collection.name,
+                      'is_default': collection.isDefault,
+                      'action': isSaved ? 'remove' : 'add',
+                    });
                 controller.toggleCollectionSave(
                   location: location,
                   collection: collection,

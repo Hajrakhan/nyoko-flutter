@@ -1,7 +1,9 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:localstorage/localstorage.dart';
 import 'package:qap/Utils/functions/api.dart';
 import 'package:uuid/uuid.dart';
+import 'package:flutter/foundation.dart'; // For debugPrint and kIsWeb
 
 class Analytics {
   static final LocalStorage storage = LocalStorage('nyoko');
@@ -13,36 +15,26 @@ class Analytics {
 
   // Initialize analytics service - call this when app starts
   static Future<void> initialize() async {
-    print('DEBUG: Analytics.initialize() called');
+    debugPrint('Analytics: initialize() called');
     if (_isInitialized) {
-      print('DEBUG: Analytics already initialized, skipping');
+      debugPrint('Analytics already initialized, skipping');
       return;
     }
 
     try {
-      print('DEBUG: Resetting analytics state');
-      // Reset analytics state for new app session
       _resetAnalyticsState();
-
-      print('DEBUG: Creating device session');
-      // Always create a new device session on app start
       await _createDeviceSession();
-
-      print('DEBUG: Checking and linking user');
-      // Check if user is already logged in and link them
       await _checkAndLinkUser();
 
       _isInitialized = true;
-      print('Analytics initialized successfully with new device session');
 
-      print('DEBUG: Tracking app startup event');
       // Track app startup
       trackSystemEvent('app_startup', 'lifecycle', metadata: {
         'device_id': _deviceId,
         'timestamp': DateTime.now().toIso8601String(),
       });
     } catch (e) {
-      print('Error initializing analytics: $e');
+      debugPrint('Error initializing analytics: $e');
       // Don't block app startup if analytics fails
       _isInitialized = true;
     }
@@ -55,12 +47,9 @@ class Analytics {
     _activityQueue.clear();
     _isInitialized = false;
 
-    // Clear stored analytics data
     storage.deleteItem('analytics_device_id');
     storage.deleteItem('analytics_user_id');
     storage.deleteItem('analytics_user_linked');
-
-    print('Analytics state reset for new app session');
   }
 
   // Load device ID from local storage
@@ -76,59 +65,50 @@ class Analytics {
   // Phase 1: Create Device Session with UUID
   static Future<void> _createDeviceSession() async {
     try {
-      print('DEBUG: Creating device session with UUID');
-      // Generate UUID for device session
       final uuid = const Uuid().v4();
-      print('DEBUG: Generated UUID: $uuid');
 
       final requestBody = {
-        'user_agent': 'Flutter App',
-        'ip_address': '0.0.0.0', // You might want to get actual IP
-        'country': 'US', // You might want to get actual location
+        'user_agent': Platform.isAndroid ? 'Android' : 'iOS',
+        'ip_address': '0.0.0.0',
+        'country': 'US',
         'city': 'Unknown',
         'device_uuid': uuid,
       };
-      print('DEBUG: Sending device session request: $requestBody');
 
       final response = await ApiWrapper.post(
         '/analytics/device-sessions/create_session/',
         body: requestBody,
       );
 
-      print('DEBUG: Device session response status: ${response.statusCode}');
-      print('DEBUG: Device session response body: ${response.body}');
-
       if (response.statusCode == 200 || response.statusCode == 201) {
         final data = jsonDecode(utf8.decode(response.bodyBytes));
         _deviceId = data['device_id'];
         _saveDeviceId(_deviceId!);
-        print('Analytics: Device session created with ID: $_deviceId');
+        debugPrint('Analytics: Device session created with ID: $_deviceId');
       } else {
-        print(
-            'ERROR: Device session creation failed with status: ${response.statusCode}');
+        debugPrint(
+            'Device session creation failed, status: ${response.statusCode}');
       }
     } catch (e) {
-      print('Error creating device session: $e');
+      debugPrint('Error creating device session: $e');
     }
   }
 
   // Check if user is logged in and link them to device session
   static Future<void> _checkAndLinkUser() async {
     try {
-      // Check if user is already linked to avoid repeated calls
       final isUserLinked = storage.getItem('analytics_user_linked');
       if (isUserLinked == true) {
         _userId = storage.getItem('analytics_user_id');
         return;
       }
 
-      // Check if user is logged in by looking for user_id in storage
       final userId = storage.getItem('user_id');
       if (userId != null && _deviceId != null) {
         await _linkUserToDevice(int.parse(userId));
       }
     } catch (e) {
-      print('Error checking and linking user: $e');
+      debugPrint('Error checking and linking user: $e');
     }
   }
 
@@ -144,19 +124,201 @@ class Analytics {
         _userId = userId.toString();
         storage.setItem('analytics_user_id', _userId!);
         storage.setItem('analytics_user_linked', true);
-        print('Analytics: User $userId linked to device session');
 
-        // Track user linking as system event
         trackSystemEvent('user_linked', 'authentication', metadata: {
           'user_id': userId,
           'device_id': _deviceId,
           'timestamp': DateTime.now().toIso8601String(),
         });
       } else {
-        print('Error linking user: ${response.body}');
+        debugPrint('Error linking user: ${response.body}');
       }
     } catch (e) {
-      print('Error linking user: $e');
+      debugPrint('Error linking user: $e');
+    }
+  }
+
+  // Helper function to validate and format URL (must be valid URL format)
+  static String? _validateUrl(String? url) {
+    if (url == null || url.isEmpty) return null;
+
+    final trimmedUrl = url.trim();
+    if (trimmedUrl.isEmpty) return null;
+
+    // Only accept valid URLs (must start with http:// or https://)
+    if (trimmedUrl.startsWith('http://') || trimmedUrl.startsWith('https://')) {
+      return trimmedUrl;
+    }
+
+    // For mobile route paths like "/home", omit pageUrl to avoid validation errors
+    return null;
+  }
+
+  // Comprehensive validation and sanitization of a single activity
+  // Returns null if activity is invalid and should be skipped
+  static Map<String, dynamic>? _validateAndFormatActivity({
+    required String actionName,
+    required String eventType,
+    required String actionCategory,
+    String? pageUrl,
+    String? pageTitle,
+    String? actionDescription,
+    double? duration,
+    String? screenResolution,
+    String? browser,
+    String? os,
+    Map<String, dynamic>? metadata,
+  }) {
+    try {
+      // Validate and format event_type (required)
+      const validEventTypes = [
+        'page_view',
+        'user_action',
+        'system_event',
+        'error',
+        'performance'
+      ];
+      final validatedEventType =
+          validEventTypes.contains(eventType) ? eventType : 'user_action';
+
+      // Validate and format action_category (optional, defaults to "other")
+      const validActionCategories = [
+        'navigation',
+        'authentication',
+        'booking',
+        'payment',
+        'profile',
+        'search',
+        'chat',
+        'review',
+        'file_upload',
+        'other'
+      ];
+      final validatedActionCategory =
+          validActionCategories.contains(actionCategory)
+              ? actionCategory
+              : 'other';
+
+      // Validate and format action_name (required, max 255 chars)
+      String validatedActionName = (actionName.trim());
+      if (validatedActionName.isEmpty) {
+        debugPrint('Analytics: action_name is empty, skipping activity');
+        return null;
+      }
+      if (validatedActionName.length > 255) {
+        validatedActionName = validatedActionName.substring(0, 255);
+        debugPrint('Analytics: action_name truncated to 255 characters');
+      }
+
+      // Validate and format page_url (optional, must be valid URL or null)
+      final validatedPageUrl = _validateUrl(pageUrl);
+
+      // Validate and format page_title (optional, max 255 chars)
+      String? validatedPageTitle;
+      if (pageTitle != null && pageTitle.trim().isNotEmpty) {
+        validatedPageTitle = pageTitle.trim();
+        if (validatedPageTitle.length > 255) {
+          validatedPageTitle = validatedPageTitle.substring(0, 255);
+          debugPrint('Analytics: page_title truncated to 255 characters');
+        }
+      }
+
+      // Validate and format action_description (optional)
+      String? validatedActionDescription;
+      if (actionDescription != null && actionDescription.trim().isNotEmpty) {
+        validatedActionDescription = actionDescription.trim();
+      }
+
+      // Validate duration (optional, must be non-negative)
+      double? validatedDuration;
+      if (duration != null && duration >= 0) {
+        validatedDuration = duration;
+      } else if (duration != null && duration < 0) {
+        debugPrint('Analytics: duration is negative, omitting');
+      }
+
+      // Validate and format screen_resolution (optional, max 50 chars)
+      String? validatedScreenResolution;
+      if (screenResolution != null && screenResolution.trim().isNotEmpty) {
+        validatedScreenResolution = screenResolution.trim();
+        if (validatedScreenResolution.length > 50) {
+          validatedScreenResolution =
+              validatedScreenResolution.substring(0, 50);
+          debugPrint('Analytics: screen_resolution truncated to 50 characters');
+        }
+      }
+
+      // Validate and format browser (optional, max 100 chars)
+      String? validatedBrowser;
+      if (browser != null && browser.trim().isNotEmpty) {
+        validatedBrowser = browser.trim();
+        if (validatedBrowser.length > 100) {
+          validatedBrowser = validatedBrowser.substring(0, 100);
+          debugPrint('Analytics: browser truncated to 100 characters');
+        }
+      }
+
+      // Validate and format os (optional, max 100 chars)
+      String? validatedOs;
+      if (os != null && os.trim().isNotEmpty) {
+        validatedOs = os.trim();
+        if (validatedOs.length > 100) {
+          validatedOs = validatedOs.substring(0, 100);
+          debugPrint('Analytics: os truncated to 100 characters');
+        }
+      }
+
+      // Validate metadata (optional, must be JSON-serializable)
+      Map<String, dynamic>? validatedMetadata;
+      if (metadata != null) {
+        try {
+          // Test if metadata is JSON-serializable
+          jsonEncode(metadata);
+          validatedMetadata = metadata;
+        } catch (e) {
+          debugPrint(
+              'Analytics: metadata is not JSON-serializable, omitting: $e');
+          validatedMetadata = null;
+        }
+      }
+
+      // Build the validated activity object
+      final activity = <String, dynamic>{
+        'action_name': validatedActionName,
+        'event_type': validatedEventType,
+        'action_category': validatedActionCategory,
+      };
+
+      // Add optional fields only if they have values
+      if (validatedPageUrl != null) {
+        activity['page_url'] = validatedPageUrl;
+      }
+      if (validatedPageTitle != null) {
+        activity['page_title'] = validatedPageTitle;
+      }
+      if (validatedActionDescription != null) {
+        activity['action_description'] = validatedActionDescription;
+      }
+      if (validatedDuration != null) {
+        activity['duration'] = validatedDuration;
+      }
+      if (validatedScreenResolution != null) {
+        activity['screen_resolution'] = validatedScreenResolution;
+      }
+      if (validatedBrowser != null) {
+        activity['browser'] = validatedBrowser;
+      }
+      if (validatedOs != null) {
+        activity['os'] = validatedOs;
+      }
+      if (validatedMetadata != null && validatedMetadata.isNotEmpty) {
+        activity['metadata'] = validatedMetadata;
+      }
+
+      return activity;
+    } catch (e) {
+      debugPrint('Analytics: Error validating activity: $e');
+      return null; // Skip invalid activity
     }
   }
 
@@ -186,7 +348,7 @@ class Analytics {
       'performance'
     ];
     if (!validEventTypes.contains(eventType)) {
-      print('Invalid event type: $eventType. Using user_action instead.');
+      debugPrint('Invalid event type: $eventType. Using user_action instead.');
       eventType = 'user_action';
     }
 
@@ -204,23 +366,34 @@ class Analytics {
       'other'
     ];
     if (!validActionCategories.contains(actionCategory)) {
-      print('Invalid action category: $actionCategory. Using other instead.');
+      debugPrint(
+          'Invalid action category: $actionCategory. Using other instead.');
       actionCategory = 'other';
     }
 
     try {
+      // Validate and format the activity
+      final validatedActivity = _validateAndFormatActivity(
+        actionName: actionName,
+        eventType: eventType,
+        actionCategory: actionCategory,
+        pageUrl: pageUrl,
+        pageTitle: pageTitle,
+        duration: duration,
+        screenResolution: screenResolution,
+        browser: browser,
+        os: os,
+        metadata: metadata,
+      );
+
+      if (validatedActivity == null) {
+        debugPrint('Analytics: Activity validation failed, skipping');
+        return;
+      }
+
       final activityData = {
         'device_id': _deviceId,
-        'action_name': actionName,
-        'event_type': eventType,
-        'action_category': actionCategory,
-        if (pageUrl != null) 'page_url': pageUrl,
-        if (pageTitle != null) 'page_title': pageTitle,
-        if (duration != null) 'duration': duration,
-        if (screenResolution != null) 'screen_resolution': screenResolution,
-        if (browser != null) 'browser': browser,
-        if (os != null) 'os': os,
-        if (metadata != null) 'metadata': metadata,
+        ...validatedActivity,
       };
 
       final response = await ApiWrapper.post(
@@ -229,10 +402,10 @@ class Analytics {
       );
 
       if (response.statusCode != 200 && response.statusCode != 201) {
-        print('Error logging activity: ${response.body}');
+        debugPrint('Analytics: Error logging activity: ${response.body}');
       }
     } catch (e) {
-      print('Error logging activity: $e');
+      debugPrint('Analytics: Error logging activity: $e');
     }
   }
 
@@ -243,109 +416,162 @@ class Analytics {
     required String actionCategory,
     String? pageUrl,
     String? pageTitle,
+    String? actionDescription,
     double? duration,
     String? screenResolution,
     String? browser,
     String? os,
     Map<String, dynamic>? metadata,
   }) {
-    // Validate event type
-    const validEventTypes = [
-      'page_view',
-      'user_action',
-      'system_event',
-      'error',
-      'performance'
-    ];
-    if (!validEventTypes.contains(eventType)) {
-      print('Invalid event type: $eventType. Using user_action instead.');
-      eventType = 'user_action';
+    // Initialize if deviceId is null (fire and forget, but still queue the activity)
+    if (_deviceId == null && !_isInitialized) {
+      initialize();
     }
 
-    // Validate action category
-    const validActionCategories = [
-      'navigation',
-      'authentication',
-      'booking',
-      'payment',
-      'profile',
-      'search',
-      'chat',
-      'review',
-      'file_upload',
-      'other'
-    ];
-    if (!validActionCategories.contains(actionCategory)) {
-      print('Invalid action category: $actionCategory. Using other instead.');
-      actionCategory = 'other';
+    // Validate and format the activity before queuing
+    final validatedActivity = _validateAndFormatActivity(
+      actionName: actionName,
+      eventType: eventType,
+      actionCategory: actionCategory,
+      pageUrl: pageUrl,
+      pageTitle: pageTitle,
+      actionDescription: actionDescription,
+      duration: duration,
+      screenResolution: screenResolution,
+      browser: browser,
+      os: os,
+      metadata: metadata,
+    );
+
+    // Skip invalid activities (fail-safe: don't queue invalid data)
+    if (validatedActivity == null) {
+      debugPrint('Analytics: Activity validation failed, not queuing');
+      return;
     }
 
-    final activity = {
-      'action_name': actionName,
-      'event_type': eventType,
-      'action_category': actionCategory,
-      if (pageUrl != null) 'page_url': pageUrl,
-      if (pageTitle != null) 'page_title': pageTitle,
-      if (duration != null) 'duration': duration,
-      if (screenResolution != null) 'screen_resolution': screenResolution,
-      if (browser != null) 'browser': browser,
-      if (os != null) 'os': os,
-      if (metadata != null) 'metadata': metadata,
-    };
+    // Add validated activity to queue
+    _activityQueue.add(validatedActivity);
+    debugPrint(
+        'Analytics: Activity queued. Queue size: ${_activityQueue.length}');
 
-    // Add to queue and send immediately
-    _activityQueue.add(activity);
-    print('DEBUG: Activity queued. Queue size: ${_activityQueue.length}');
-
-    // Send immediately if not already sending
-    if (!_isSending) {
+    // Send immediately if queue reaches 2 items
+    if (_activityQueue.length >= 2 && !_isSending) {
       _sendActivities();
     }
   }
 
   // Send activities immediately (prevents concurrent requests)
+  // Fail-safe: validates each activity and filters invalid ones before sending
   static Future<void> _sendActivities() async {
     if (_isSending) {
-      print('DEBUG: Already sending activities, skipping');
+      debugPrint('Analytics: Already sending activities, skipping');
       return;
     }
 
     if (_activityQueue.isEmpty) {
-      print('DEBUG: Activity queue is empty, nothing to send');
+      debugPrint('Analytics: Activity queue is empty, nothing to send');
       return;
     }
 
     if (_deviceId == null) {
-      print('DEBUG: Device ID is null, cannot send activities');
-      return;
+      debugPrint('Analytics: Device ID is null, cannot send activities');
+      // Try to initialize if device ID is missing
+      await initialize();
+      if (_deviceId == null) {
+        debugPrint('Analytics: Still no device ID after initialization');
+        return;
+      }
     }
 
     _isSending = true;
 
     try {
-      print(
-          'DEBUG: Sending activities immediately: ${_activityQueue.length} activities');
-      for (int i = 0; i < _activityQueue.length; i++) {
-        print(
-            'DEBUG: Log $i: eventType=${_activityQueue[i]['event_type']}, actionName=${_activityQueue[i]['action_name']}');
+      // Take up to 2 activities from the queue
+      final activitiesFromQueue = _activityQueue.take(2).toList();
+      _activityQueue.removeRange(0, activitiesFromQueue.length);
+
+      // Fail-safe: Re-validate each activity before sending (double-check)
+      final validActivities = <Map<String, dynamic>>[];
+      final invalidIndices = <int>[];
+
+      for (int i = 0; i < activitiesFromQueue.length; i++) {
+        final activity = activitiesFromQueue[i];
+        try {
+          // Validate required fields
+          if (activity['action_name'] == null ||
+              activity['action_name'].toString().trim().isEmpty) {
+            debugPrint('Analytics: Activity $i missing action_name, skipping');
+            invalidIndices.add(i);
+            continue;
+          }
+
+          if (activity['event_type'] == null) {
+            debugPrint('Analytics: Activity $i missing event_type, skipping');
+            invalidIndices.add(i);
+            continue;
+          }
+
+          if (activity['action_category'] == null) {
+            debugPrint(
+                'Analytics: Activity $i missing action_category, skipping');
+            invalidIndices.add(i);
+            continue;
+          }
+
+          // Validate JSON serializability
+          jsonEncode(activity);
+
+          // Activity is valid
+          validActivities.add(activity);
+        } catch (e) {
+          debugPrint('Analytics: Activity $i validation failed: $e, skipping');
+          invalidIndices.add(i);
+        }
       }
 
-      final response = await ApiWrapper.post(
-        '/analytics/activity-logs/bulk_log/',
-        body: {
-          'device_id': _deviceId,
-          'logs': _activityQueue,
-        },
-      );
+      if (validActivities.isEmpty) {
+        debugPrint('Analytics: No valid activities to send after validation');
+        _isSending = false;
+        // If there are more activities in queue, try sending them
+        if (_activityQueue.isNotEmpty) {
+          _sendActivities();
+        }
+        return;
+      }
 
-      if (response.statusCode == 200 || response.statusCode == 201) {
-        print('DEBUG: Activities sent successfully');
-        _activityQueue.clear();
-      } else {
-        print('Error in bulk logging: ${response.body}');
+      debugPrint(
+          'Analytics: Sending ${validActivities.length} valid activities (${invalidIndices.length} invalid skipped, queue remaining: ${_activityQueue.length})');
+
+      try {
+        final response = await ApiWrapper.post(
+          '/analytics/activity-logs/bulk_log/',
+          body: {
+            'device_id': _deviceId,
+            'logs': validActivities,
+          },
+        );
+
+        if (response.statusCode == 200 || response.statusCode == 201) {
+          debugPrint(
+              'Analytics: ${validActivities.length} activities sent successfully');
+
+          // If there are more activities in queue, send them
+          if (_activityQueue.isNotEmpty) {
+            _isSending = false;
+            _sendActivities(); // Recursively send remaining activities
+          }
+        } else {
+          debugPrint('Analytics: Error in bulk logging: ${response.body}');
+          // Fail-safe: Only put back valid activities (invalid ones are lost)
+          _activityQueue.insertAll(0, validActivities);
+        }
+      } catch (apiError) {
+        debugPrint('Analytics: API error in bulk logging: $apiError');
+        // Fail-safe: Only put back valid activities
+        _activityQueue.insertAll(0, validActivities);
       }
     } catch (e) {
-      print('Error in bulk logging: $e');
+      debugPrint('Analytics: Error in bulk logging: $e');
     } finally {
       _isSending = false;
     }
@@ -353,7 +579,6 @@ class Analytics {
 
   // Phase 2B: Bulk Activity Logging (for manual flush)
   static Future<void> flushActivities() async {
-    print('DEBUG: flushActivities() called');
     await _sendActivities();
   }
 
@@ -363,10 +588,9 @@ class Analytics {
       await initialize();
     }
 
-    // Check if already linked to avoid repeated calls
     final isUserLinked = storage.getItem('analytics_user_linked');
     if (isUserLinked == true) {
-      print('Analytics: User already linked');
+      debugPrint('Analytics: User already linked');
       return;
     }
 
@@ -378,7 +602,6 @@ class Analytics {
     _userId = null;
     storage.deleteItem('analytics_user_id');
     storage.deleteItem('analytics_user_linked');
-    print('Analytics: User unlinked');
   }
 
   // Reset analytics completely (for app restart or manual reset)
@@ -393,12 +616,10 @@ class Analytics {
     }
 
     _resetAnalyticsState();
-    print('Analytics: Complete reset performed');
   }
 
   // Force flush any remaining activities (call before app closes)
   static Future<void> forceFlush() async {
-    print('DEBUG: Force flushing remaining activities');
     if (_activityQueue.isNotEmpty) {
       await _sendActivities();
     }
@@ -427,11 +648,11 @@ class Analytics {
         final data = jsonDecode(utf8.decode(response.bodyBytes));
         return data['journey_id'];
       } else {
-        print('Error creating user journey: ${response.body}');
+        debugPrint('Error creating user journey: ${response.body}');
         return null;
       }
     } catch (e) {
-      print('Error creating user journey: $e');
+      debugPrint('Error creating user journey: $e');
       return null;
     }
   }
@@ -456,10 +677,10 @@ class Analytics {
       );
 
       if (response.statusCode != 200 && response.statusCode != 201) {
-        print('Error adding journey step: ${response.body}');
+        debugPrint('Error adding journey step: ${response.body}');
       }
     } catch (e) {
-      print('Error adding journey step: $e');
+      debugPrint('Error adding journey step: $e');
     }
   }
 
@@ -474,7 +695,7 @@ class Analytics {
         pageTitle: pageTitle,
       );
     } catch (e) {
-      print('Error tracking page view: $e');
+      debugPrint('Error tracking page view: $e');
     }
   }
 
@@ -491,7 +712,7 @@ class Analytics {
         },
       );
     } catch (e) {
-      print('Error tracking button click: $e');
+      debugPrint('Error tracking button click: $e');
     }
   }
 
@@ -508,7 +729,7 @@ class Analytics {
         },
       );
     } catch (e) {
-      print('Error tracking form submit: $e');
+      debugPrint('Error tracking form submit: $e');
     }
   }
 
@@ -522,7 +743,7 @@ class Analytics {
         metadata: metadata,
       );
     } catch (e) {
-      print('Error tracking custom event: $e');
+      debugPrint('Error tracking custom event: $e');
     }
   }
 
@@ -531,10 +752,6 @@ class Analytics {
 
   // Get current user ID
   static String? get userId => _userId;
-
-  // The method 'forceFlush' causes a name conflict with another declaration.
-  // Rename this method to resolve the duplicate definition error.
-  // For example, we can use 'forceFlushActivities' as the function name:
 
   // Force flush activities (useful for app lifecycle events)
   static Future<void> forceFlushActivities() async {
@@ -552,7 +769,7 @@ class Analytics {
         metadata: metadata,
       );
     } catch (e) {
-      print('Error tracking system event: $e');
+      debugPrint('Error tracking system event: $e');
     }
   }
 
@@ -567,7 +784,7 @@ class Analytics {
         metadata: metadata,
       );
     } catch (e) {
-      print('Error tracking performance: $e');
+      debugPrint('Error tracking performance: $e');
     }
   }
 
@@ -582,7 +799,7 @@ class Analytics {
         metadata: metadata,
       );
     } catch (e) {
-      print('Error tracking error event: $e');
+      debugPrint('Error tracking error event: $e');
     }
   }
 }

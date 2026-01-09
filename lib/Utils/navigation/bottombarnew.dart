@@ -25,7 +25,13 @@ class BottombarController extends GetxController {
 
   void _trackTabChange(int fromIndex, int toIndex) {
     try {
-      final tabNames = ['Home', 'Feed', 'Add Photo', 'Book', 'Profile'];
+      final tabNames = [
+        'Home',
+        'Feed',
+        'Itineraries',
+        'Saved Locations',
+        'Profile'
+      ];
 
       Analytics.trackCustomEvent('tab_change', 'navigation', metadata: {
         'from_tab': tabNames[fromIndex],

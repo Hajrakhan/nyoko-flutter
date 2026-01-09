@@ -13,6 +13,7 @@ import 'package:qap/Utils/consts/color_consts.dart';
 import 'package:qap/Utils/consts/app_styles.dart';
 import 'package:qap/Utils/functions/image_picker.dart';
 import 'package:qap/Utils/functions/api.dart';
+import 'package:qap/backend/analytics.dart';
 import 'package:qap/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
 import 'package:qap/screens/map-screens/controller/map_controller.dart';
 import 'package:qap/screens/settings/profile/controller/user-profile-controller.dart';
@@ -90,7 +91,7 @@ class _PostNowScreenState extends State<PostNowScreen> {
         _hideSearchOverlay();
       }
     });
-
+    Analytics.trackPageView('/post-now', 'Post Now');
     super.initState();
   }
 

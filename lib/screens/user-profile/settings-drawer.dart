@@ -6,6 +6,7 @@ import 'package:qap/Utils/consts/color_consts.dart';
 import 'package:qap/Utils/consts/routes.dart';
 import 'package:qap/Utils/functions/encryption.dart';
 import 'package:qap/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:qap/backend/analytics.dart';
 import 'package:qap/not-used-screen/becomeaph/widgets/message.dart';
 import 'package:qap/not-used-screen/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
 import 'package:qap/screens/notifications/controller/chat_controller.dart';
@@ -26,6 +27,7 @@ Widget buildDrawer(BuildContext context) {
       profileController.getProfile();
     }
   });
+  Analytics.trackPageView('/settings-drawer', 'Settings Drawer');
 
   return Drawer(
     width: MediaQuery.of(context).size.width,
