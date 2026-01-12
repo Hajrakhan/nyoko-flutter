@@ -45,13 +45,14 @@ class LocationController extends GetxController {
         (location.value?.totalReview ?? 0);
 
     final double combinedAverage =
-        totalReviews == 0 ? 0.0 : (appStars + googleStars) / totalReviews();
+        totalReviews() == 0 ? 0.0 : (appStars + googleStars) / totalReviews();
     return "${combinedAverage.toStringAsFixed(1)}";
   }
 
   int totalReviews() {
     final int totalGoogleReviews =
         location.value?.googleRating == "0.0" ? 0 : 5;
+    print((location.value?.totalReview ?? 0) + totalGoogleReviews);
     return (location.value?.totalReview ?? 0) + totalGoogleReviews;
   }
 

@@ -146,8 +146,10 @@ class AppRouteList {
       path: path,
       builder: (_, __) => PrivacyPolicy());
 
-  locationDetailScreen(_shellNavigatorKey) => GoRoute(
-        path: AppRoutes.locationDetailScreen,
+  locationDetailScreen(_shellNavigatorKey,
+          {String route = AppRoutes.locationDetailScreen}) =>
+      GoRoute(
+        path: route,
         parentNavigatorKey: _shellNavigatorKey,
         redirect: (context, state) => redirectToLogin(state),
         builder: (context, state) {
@@ -248,6 +250,7 @@ class AppRouteList {
           routes: [
             AppRouteList().editItineraryScreenRoute(_shellNavigatorKey,
                 '${AppRoutes.editItineraryScreen + "/:id"}'),
+            AppRouteList().locationDetailScreen(_shellNavigatorKey)
           ]);
 
   addPhoto(_shellNavigatorKey, String path) => GoRoute(

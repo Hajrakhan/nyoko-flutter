@@ -44,8 +44,16 @@ class PortfolioImage {
 
   factory PortfolioImage.fromMap(Map<String, dynamic> json) => PortfolioImage(
         id: json["id"] is int? ? json["id"] : Random().nextInt(1000000),
-        user: json["user"] is int? ? json["user"] : null,
-        userModel: json["user"] is int ? null : UserModel.fromMap(json["user"]),
+        user: json["user"] == null
+            ? null
+            : json["user"] is int?
+                ? json["user"]
+                : null,
+        userModel: json["user"] == null
+            ? null
+            : json["user"] is int
+                ? null
+                : UserModel.fromMap(json["user"]),
         type: json["type"],
         file: json["file"],
         thumbnail: json["thumbnail"],

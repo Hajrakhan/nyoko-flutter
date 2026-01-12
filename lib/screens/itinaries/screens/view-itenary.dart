@@ -567,6 +567,12 @@ class _ViewItineraryState extends State<ViewItinerary> {
                 'location_index': index,
                 'view_mode': 'list',
               });
+              final currentPath = GoRouter.of(context)
+                  .routerDelegate
+                  .currentConfiguration
+                  .fullPath
+                  .replaceFirst(
+                      ':id', encodeBookingId(itinerary!.id.toString()));
               GoRouter.of(context).push('/location/${location.location.slug}');
             });
       },

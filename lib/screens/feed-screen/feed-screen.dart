@@ -25,6 +25,7 @@ class FeedScreen extends StatefulWidget {
 class _FeedScreenState extends State<FeedScreen> {
   final RefreshController _refreshController = RefreshController();
   final ScrollController _scrollController = ScrollController();
+  final LocalStorage _storage = LocalStorage('feedCache');
 
   List<FeedItem> feedItems = [];
   bool isLoading = true;
@@ -41,11 +42,164 @@ class _FeedScreenState extends State<FeedScreen> {
   int totalCount = 0;
   static const int pageSize = 20;
 
+  // Cache configuration
+  static const String _cacheKey = 'feed_data';
+  static const String _cacheTimestampKey = 'feed_timestamp';
+  static const Duration _cacheValidDuration =
+      Duration(minutes: 10); // Cache for 5 minutes
+
   @override
   void initState() {
     super.initState();
-    _fetchFeed();
+    _loadFeedFromCacheOrFetch();
     _scrollController.addListener(_onScroll);
+  }
+
+  Future<void> _loadFeedFromCacheOrFetch() async {
+    // Try to load from cache first
+    final cachedResponse = await _getCachedFeedResponse();
+    if (cachedResponse != null && _isCacheValid()) {
+      setState(() {
+        feedItems = cachedResponse.results;
+        currentPage = cachedResponse.currentPage;
+        hasNext = cachedResponse.hasNext;
+        totalCount = cachedResponse.totalCount;
+        isLoading = false;
+      });
+
+      // Fetch fresh data in background if cache is getting old
+      if (_isCacheStale()) {
+        _fetchFeed(refresh: false, useCache: false);
+      }
+    } else {
+      // No valid cache, fetch from API
+      _fetchFeed(refresh: false, useCache: false);
+    }
+  }
+
+  FeedResponse? _getCachedFeedResponse() {
+    try {
+      final cachedJson = _storage.getItem(_cacheKey);
+      if (cachedJson != null && cachedJson is Map<String, dynamic>) {
+        return FeedResponse.fromJson(cachedJson);
+      }
+    } catch (e) {
+      print('Error loading cached feed: $e');
+    }
+    return null;
+  }
+
+  bool _isCacheValid() {
+    try {
+      final timestamp = _storage.getItem(_cacheTimestampKey) as int?;
+      if (timestamp == null) return false;
+
+      final cacheTime = DateTime.fromMillisecondsSinceEpoch(timestamp);
+      final now = DateTime.now();
+      return now.difference(cacheTime) < _cacheValidDuration;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  bool _isCacheStale() {
+    try {
+      final timestamp = _storage.getItem(_cacheTimestampKey) as int?;
+      if (timestamp == null) return true;
+
+      final cacheTime = DateTime.fromMillisecondsSinceEpoch(timestamp);
+      final now = DateTime.now();
+      // Consider cache stale if older than 3 minutes (refresh in background)
+      return now.difference(cacheTime) > const Duration(minutes: 3);
+    } catch (e) {
+      return true;
+    }
+  }
+
+  Future<void> _saveFeedToCache(FeedResponse response) async {
+    try {
+      final jsonMap = {
+        'count': response.count,
+        'next': response.next,
+        'previous': response.previous,
+        'results': response.results.map((item) {
+          final itemMap = <String, dynamic>{
+            'id': item.id,
+            'type': item.type.name,
+            'title': item.title,
+            'description': item.description,
+            'date_created': item.dateCreated,
+            'metadata': item.metadata,
+            'is_bookmarked': item.isBookmarked,
+          };
+
+          if (item.image != null) {
+            itemMap['image'] = {
+              'id': item.image!.id,
+              'file': item.image!.file,
+              'thumbnail': item.image!.thumbnail,
+              'type': item.image!.type,
+              'featured': item.image!.featured,
+              'tags': item.image!.tags,
+              'date_created': item.image!.dateCreated,
+            };
+          }
+
+          if (item.user != null) {
+            itemMap['user'] = {
+              'id': item.user!.id,
+              'username': item.user!.username,
+              'first_name': item.user!.firstName,
+              'last_name': item.user!.lastName,
+              'email': item.user!.email,
+              'profile_photo': item.user!.profilePhoto,
+            };
+          }
+
+          if (item.location != null) {
+            itemMap['location'] = {
+              'id': item.location!.id,
+              'name': item.location!.name,
+              'slug': item.location!.slug,
+              'address': item.location!.address,
+              'description': item.location!.description,
+              'latitude': item.location!.latitude,
+              'longitude': item.location!.longitude,
+              'liked': item.location!.liked,
+            };
+          }
+
+          if (item.video != null) {
+            itemMap['video'] = {
+              'id': item.video!.id,
+              'title': item.video!.title,
+              'description': item.video!.description,
+              'duration': item.video!.duration,
+              'file_size': item.video!.fileSize,
+              'metadata': item.video!.metadata,
+              'views_count': item.video!.viewsCount,
+              'location': item.video!.location,
+              'location_id': item.video!.locationId,
+              'location_name': item.video!.locationName,
+              'is_active': item.video!.isActive,
+              'date_created': item.video!.dateCreated,
+              'video_url': item.video!.videoUrl,
+              'video_file': item.video!.videoFile,
+              'thumbnail': item.video!.thumbnail,
+              'thumbnail_url': item.video!.thumbnailUrl,
+            };
+          }
+
+          return itemMap;
+        }).toList(),
+      };
+
+      await _storage.setItem(_cacheKey, jsonMap);
+      await _storage.setItem(
+          _cacheTimestampKey, DateTime.now().millisecondsSinceEpoch);
+    } catch (e) {
+      print('Error saving feed to cache: $e');
+    }
   }
 
   @override
@@ -62,7 +216,7 @@ class _FeedScreenState extends State<FeedScreen> {
     }
   }
 
-  Future<void> _fetchFeed({bool refresh = false}) async {
+  Future<void> _fetchFeed({bool refresh = false, bool useCache = true}) async {
     if (refresh) {
       setState(() {
         currentPage = 1;
@@ -71,9 +225,12 @@ class _FeedScreenState extends State<FeedScreen> {
       });
     }
 
-    setState(() {
-      isLoading = true;
-    });
+    // Only show loading if we don't have cached data to show
+    if (feedItems.isEmpty || !useCache) {
+      setState(() {
+        isLoading = true;
+      });
+    }
 
     try {
       final response = await FeedService().getFeed(
@@ -93,6 +250,11 @@ class _FeedScreenState extends State<FeedScreen> {
         totalCount = response.totalCount;
         error = null;
       });
+
+      // Save to cache (only for first page to avoid cache bloat)
+      if (currentPage == 1 || refresh) {
+        await _saveFeedToCache(response!);
+      }
     } catch (e) {
       setState(() {
         error = e.toString();
@@ -292,7 +454,6 @@ class _FeedScreenState extends State<FeedScreen> {
 
   Widget _buildGridItem(FeedItem item, int index) {
     final isVideo = item.type == FeedItemType.new_video;
-    final video = item.video;
 
     return GestureDetector(
       onTap: () {
@@ -313,6 +474,12 @@ class _FeedScreenState extends State<FeedScreen> {
             : CachedNetworkImage(
                 imageUrl: item.image?.file ?? "",
                 fit: BoxFit.cover,
+                cacheKey: item.image?.file ?? "",
+                maxWidthDiskCache: 1000,
+                maxHeightDiskCache: 1000,
+                memCacheWidth: 400,
+                memCacheHeight: 400,
+                fadeInDuration: const Duration(milliseconds: 150),
                 placeholder: (context, url) => Container(
                   color: ColorConsts.kCardsColor,
                   child: const Center(
@@ -486,6 +653,12 @@ Widget _buildVideoThumbnail(FeedItem item) {
           ? CachedNetworkImage(
               imageUrl: item.image!.thumbnail,
               fit: BoxFit.cover,
+              cacheKey: item.image!.thumbnail,
+              maxWidthDiskCache: 800,
+              maxHeightDiskCache: 800,
+              memCacheWidth: 400,
+              memCacheHeight: 400,
+              fadeInDuration: const Duration(milliseconds: 150),
               errorWidget: (context, url, error) {
                 return Container(
                   color: ColorConsts.kCardsColor,
@@ -498,6 +671,12 @@ Widget _buildVideoThumbnail(FeedItem item) {
               ? CachedNetworkImage(
                   imageUrl: item.video!.thumbnailUrl ?? "",
                   fit: BoxFit.cover,
+                  cacheKey: item.video!.thumbnailUrl,
+                  maxWidthDiskCache: 800,
+                  maxHeightDiskCache: 800,
+                  memCacheWidth: 400,
+                  memCacheHeight: 400,
+                  fadeInDuration: const Duration(milliseconds: 150),
                   errorWidget: (context, url, error) {
                     return Container(
                       color: ColorConsts.kCardsColor,
@@ -634,6 +813,12 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
           imageUrl: widget.item.image?.file ?? "",
           width: double.infinity,
           fit: BoxFit.cover,
+          cacheKey: widget.item.image?.file ?? "",
+          maxWidthDiskCache: 1200,
+          maxHeightDiskCache: 1200,
+          memCacheWidth: 600,
+          memCacheHeight: 600,
+          fadeInDuration: const Duration(milliseconds: 150),
           placeholder: (context, url) => Container(
             height: 200,
             color: ColorConsts.kCardsColor,
