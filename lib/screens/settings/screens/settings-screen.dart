@@ -10,6 +10,7 @@ import 'package:qap/auth/widgets/reused_widgets.dart';
 import 'package:qap/not-used-screen/homescreen/photogrpaher.dart/profile/controller/photographer_controller.dart';
 import 'package:qap/screens/notifications/controller/chat_controller.dart';
 import 'package:qap/screens/settings/profile/controller/profile-controller.dart';
+import 'package:qap/backend/analytics.dart';
 import 'package:qap/screens/settings/setting-controller.dart';
 import 'package:qap/screens/settings/widgets/settingTile.dart';
 import 'package:qap/splash/auth_controller.dart';
@@ -26,6 +27,7 @@ class SettingScreen extends StatelessWidget {
         Get.put(PhotographerController());
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (ModalRoute.of(context)?.isCurrent ?? false) {
+        Analytics.trackPageView('/settings', 'Settings');
         photographerController
             .getPhotographerProfileById(AuthController().getMyId());
       }
@@ -47,6 +49,9 @@ class SettingScreen extends StatelessWidget {
                 title: 'Profile',
                 iconPath: AppIcons.profileIconsvg,
                 onTap: () {
+                  Analytics.trackCustomEvent('settings_navigation', 'navigation', metadata: {
+                    'destination': 'profile',
+                  });
                   GoRouter.of(context).go(
                       '/${AppRoutes.settinScreen}/${AppRoutes.profileScreen}/${encodeBookingId(0.toString())}');
                 },
@@ -56,6 +61,9 @@ class SettingScreen extends StatelessWidget {
                 title: 'Saved',
                 icon: Icons.favorite_border_outlined,
                 onTap: () {
+                  Analytics.trackCustomEvent('settings_navigation', 'navigation', metadata: {
+                    'destination': 'saved',
+                  });
                   GoRouter.of(context).go(
                       '/${AppRoutes.settinScreen}/${AppRoutes.likedPhotos}');
                 },
@@ -65,6 +73,9 @@ class SettingScreen extends StatelessWidget {
                 title: 'Account',
                 iconPath: AppIcons.settingsIcon,
                 onTap: () {
+                  Analytics.trackCustomEvent('settings_navigation', 'navigation', metadata: {
+                    'destination': 'account',
+                  });
                   GoRouter.of(context).go(
                       '/${AppRoutes.settinScreen}/${AppRoutes.accountScreen}');
                 },
@@ -74,6 +85,9 @@ class SettingScreen extends StatelessWidget {
                 title: 'Feedback',
                 iconPath: AppIcons.feedbackIcon,
                 onTap: () {
+                  Analytics.trackCustomEvent('settings_navigation', 'navigation', metadata: {
+                    'destination': 'feedback',
+                  });
                   settingController.clearFeilds();
 
                   GoRouter.of(context).go(
@@ -85,6 +99,9 @@ class SettingScreen extends StatelessWidget {
                 title: 'Invite Others',
                 iconPath: AppIcons.inviteIcon,
                 onTap: () {
+                  Analytics.trackCustomEvent('settings_navigation', 'navigation', metadata: {
+                    'destination': 'invite',
+                  });
                   settingController.clearFeilds();
 
                   GoRouter.of(context).go(
@@ -96,6 +113,9 @@ class SettingScreen extends StatelessWidget {
                 title: 'Privacy Policy',
                 iconPath: AppIcons.privacyPolicyIcon,
                 onTap: () {
+                  Analytics.trackCustomEvent('settings_navigation', 'navigation', metadata: {
+                    'destination': 'privacy_policy',
+                  });
                   GoRouter.of(context).go(
                       '/${AppRoutes.settinScreen}/${AppRoutes.privacyPolicyScreen}');
                 },
@@ -105,6 +125,9 @@ class SettingScreen extends StatelessWidget {
                 title: 'Terms and Conditions',
                 iconPath: AppIcons.termsandconditionsIcon,
                 onTap: () {
+                  Analytics.trackCustomEvent('settings_navigation', 'navigation', metadata: {
+                    'destination': 'terms_and_conditions',
+                  });
                   GoRouter.of(context).go(
                       '/${AppRoutes.settinScreen}/${AppRoutes.termsAndConditions}');
                 },
@@ -115,6 +138,9 @@ class SettingScreen extends StatelessWidget {
                       title: 'Logout',
                       iconPath: AppIcons.logoutIcon,
                       onTap: () async {
+                        Analytics.trackCustomEvent('settings_logout_click', 'authentication', metadata: {
+                          'source': 'settings_screen',
+                        });
                         Get.find<AuthController>().isLoggedIn.value = false;
 
                         await AuthController().logout(context);

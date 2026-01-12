@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:qap/Utils/consts/color_consts.dart';
 import 'package:qap/screens/location/controller/review_controller.dart';
 import 'package:qap/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:qap/backend/analytics.dart';
 
 class AddReviewDialog extends StatefulWidget {
   final String locationId;
@@ -24,6 +25,15 @@ class _AddReviewDialogState extends State<AddReviewDialog> {
       Get.find<ReviewController>();
   int _selectedRating = 0;
   bool _isSubmitting = false;
+
+  @override
+  void initState() {
+    super.initState();
+    Analytics.trackCustomEvent('review_dialog_open', 'review', metadata: {
+      'location_id': widget.locationId,
+      'google_places_id': widget.googlePlacesId,
+    });
+  }
 
   @override
   void dispose() {
@@ -63,6 +73,12 @@ class _AddReviewDialogState extends State<AddReviewDialog> {
       );
 
       if (success) {
+        Analytics.trackCustomEvent('review_submit_success', 'review', metadata: {
+          'location_id': widget.locationId,
+          'rating': _selectedRating,
+          'has_text': _reviewController.text.trim().isNotEmpty,
+          'text_length': _reviewController.text.trim().length,
+        });
         // Show snackbar first, then close dialog
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (mounted && context.mounted) {
@@ -85,6 +101,13 @@ class _AddReviewDialogState extends State<AddReviewDialog> {
           }
         });
       } else {
+        Analytics.trackCustomEvent('review_submit_failure', 'review', metadata: {
+          'location_id': widget.locationId,
+          'rating': _selectedRating,
+          'error': _reviewController_instance.error.value.isNotEmpty
+              ? _reviewController_instance.error.value
+              : 'Unknown error',
+        });
         if (mounted) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (mounted && context.mounted) {
@@ -161,7 +184,15 @@ class _AddReviewDialogState extends State<AddReviewDialog> {
                   ),
                 ),
                 IconButton(
-                  onPressed: () => Navigator.of(context).pop(),
+                  onPressed: () {
+                    Analytics.trackCustomEvent('review_dialog_close', 'review', metadata: {
+                      'location_id': widget.locationId,
+                      'action': 'close_button',
+                      'had_rating': _selectedRating > 0,
+                      'had_text': _reviewController.text.trim().isNotEmpty,
+                    });
+                    Navigator.of(context).pop();
+                  },
                   icon: Icon(
                     Icons.close,
                     color: ColorConsts.kBodyTextColor,
@@ -188,6 +219,10 @@ class _AddReviewDialogState extends State<AddReviewDialog> {
                   onTap: () {
                     setState(() {
                       _selectedRating = index + 1;
+                    });
+                    Analytics.trackCustomEvent('review_rating_select', 'review', metadata: {
+                      'location_id': widget.locationId,
+                      'rating': index + 1,
                     });
                   },
                   child: Container(
@@ -251,7 +286,15 @@ class _AddReviewDialogState extends State<AddReviewDialog> {
                   child: OutlinedButton(
                     onPressed: _isSubmitting
                         ? null
-                        : () => Navigator.of(context).pop(),
+                        : () {
+                            Analytics.trackCustomEvent('review_dialog_close', 'review', metadata: {
+                              'location_id': widget.locationId,
+                              'action': 'cancel_button',
+                              'had_rating': _selectedRating > 0,
+                              'had_text': _reviewController.text.trim().isNotEmpty,
+                            });
+                            Navigator.of(context).pop();
+                          },
                     style: OutlinedButton.styleFrom(
                       side: BorderSide(
                         color:

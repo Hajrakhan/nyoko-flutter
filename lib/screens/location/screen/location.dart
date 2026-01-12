@@ -219,6 +219,12 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
       }
     } finally {
       isMarkingVisited.value = false;
+      Analytics.trackCustomEvent('location_visited_mark', 'other', metadata: {
+        'location_id': controller.location.value!.id,
+        'location_name': controller.location.value!.name,
+        'location_slug': widget.slug,
+        'is_visited': isVisited.value,
+      });
     }
   }
 
@@ -234,6 +240,12 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                 !controller.location.value!.saved;
             _openSaveSheet(controller.location.value!);
             isSaved.value = !isSaved.value;
+            Analytics.trackCustomEvent('location_save', 'other', metadata: {
+              'location_id': controller.location.value!.id,
+              'location_name': controller.location.value!.name,
+              'location_slug': widget.slug,
+              'is_saved': isSaved.value,
+            });
           },
           child: Container(
             padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
@@ -503,6 +515,17 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                   : null,
               onTap: _distanceError != null
                   ? () {
+                      final location = controller.location.value;
+                      if (location != null) {
+                        Analytics.trackCustomEvent(
+                            'location_distance_retry', 'other',
+                            metadata: {
+                              'location_id': location.id,
+                              'location_name': location.name,
+                              'location_slug': widget.slug,
+                              'error_type': _distanceError,
+                            });
+                      }
                       _calculateDistance();
                     }
                   : null,
@@ -607,7 +630,16 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8)),
                       ),
-                      onPressed: _fetchLocation,
+                      onPressed: () {
+                        Analytics.trackCustomEvent(
+                            'location_fetch_retry', 'other',
+                            metadata: {
+                              'location_slug': widget.slug,
+                              'google_places_id': widget.google_places_id,
+                              'error_message': fetchError.value,
+                            });
+                        _fetchLocation();
+                      },
                       icon: const Icon(Icons.refresh,
                           color: ColorConsts.kBackgroundColor),
                       label: const Text('Retry',
@@ -947,7 +979,27 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                                         controller.nearbyLocations[index];
                                     return LocationCard(
                                       location: loc,
-                                      onTap: () {},
+                                      onTap: () {
+                                        Analytics.trackCustomEvent(
+                                            'nearby_location_tap', 'other',
+                                            metadata: {
+                                              'from_location_id': location.id,
+                                              'from_location_name':
+                                                  location.name,
+                                              'to_location_id': loc.id,
+                                              'to_location_name': loc.name,
+                                              'to_location_slug': loc.slug,
+                                              'action': 'navigate_to_nearby',
+                                              'device_type': 'tablet',
+                                            });
+                                        Navigator.of(context).push(
+                                            MaterialPageRoute(
+                                                builder: (context) =>
+                                                    LocationDetailScreen(
+                                                        slug: loc.slug,
+                                                        google_places_id: widget
+                                                            .google_places_id)));
+                                      },
                                       animateOnBuild: false,
                                     );
                                   },
@@ -970,7 +1022,19 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                     color: Colors.transparent,
                     child: InkWell(
                       borderRadius: BorderRadius.circular(24),
-                      onTap: () => GoRouter.of(context).pop(),
+                      onTap: () {
+                        final location = controller.location.value;
+                        if (location != null) {
+                          Analytics.trackCustomEvent(
+                              'location_back_button', 'navigation',
+                              metadata: {
+                                'location_id': location.id,
+                                'location_name': location.name,
+                                'location_slug': widget.slug,
+                              });
+                        }
+                        GoRouter.of(context).pop();
+                      },
                       child: Container(
                         decoration: BoxDecoration(
                           color: Colors.black.withOpacity(0.5),
@@ -1014,6 +1078,11 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
   }
 
   void _openSaveSheet(ExploreLocation location) {
+    Analytics.trackCustomEvent('location_save_sheet_open', 'other', metadata: {
+      'location_id': location.id,
+      'location_name': location.name,
+      'location_slug': widget.slug,
+    });
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,

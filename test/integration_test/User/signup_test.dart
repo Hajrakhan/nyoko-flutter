@@ -52,7 +52,7 @@ Future<void> updateJsonFileWithId(int id) async {
 }
 
 class Authentication {
-  static const String baseUrl = 'https://stage.nyoko.com/api/v1';
+  static const String baseUrl = 'https://api.nyoko.com/api/v1';
 
   // Function to log in and retrieve OTP
   static Future<String?> loginAndRetrieveOtp(String username) async {

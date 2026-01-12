@@ -95,8 +95,7 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
     }
 
     homeController.getFilteredCatagories();
-
-    // TODO: implement initState
+    Analytics.trackPageView('/create-itinerary', 'Create Itinerary');
     super.initState();
   }
 
@@ -259,7 +258,14 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
             final mood = moods[index];
             final isSelected = selectedMood == mood;
             return GestureDetector(
-              onTap: () => setState(() => selectedMood = mood),
+              onTap: () {
+                Analytics.trackCustomEvent('onboarding_mood_select', 'other',
+                    metadata: {
+                      'mood': mood,
+                      'step': 1,
+                    });
+                setState(() => selectedMood = mood);
+              },
               child: Container(
                 decoration: BoxDecoration(
                   color: isSelected ? Colors.white : Colors.grey[900],
@@ -304,7 +310,15 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
             final isSelected = selectedBudget == budget["text"];
             return Expanded(
               child: GestureDetector(
-                onTap: () => setState(() => selectedBudget = budget["text"]),
+                onTap: () {
+                  Analytics.trackCustomEvent(
+                      'onboarding_budget_select', 'other',
+                      metadata: {
+                        'budget': budget["text"],
+                        'step': 2,
+                      });
+                  setState(() => selectedBudget = budget["text"]);
+                },
                 child: Container(
                   margin: const EdgeInsets.symmetric(horizontal: 8),
                   padding: const EdgeInsets.symmetric(vertical: 24),
@@ -351,7 +365,14 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
         ...companions.map((companion) {
           final isSelected = selectedCompanion == companion;
           return GestureDetector(
-            onTap: () => setState(() => selectedCompanion = companion),
+            onTap: () {
+              Analytics.trackCustomEvent('onboarding_companion_select', 'other',
+                  metadata: {
+                    'companion': companion,
+                    'step': 3,
+                  });
+              setState(() => selectedCompanion = companion);
+            },
             child: Container(
               width: double.infinity,
               margin: const EdgeInsets.only(bottom: 12),
@@ -416,6 +437,11 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
                 );
               }).toList(),
               onChanged: (int? newValue) {
+                Analytics.trackCustomEvent('onboarding_hours_select', 'other',
+                    metadata: {
+                      'hours': newValue,
+                      'step': 4,
+                    });
                 setState(() {
                   selectedHours = newValue;
                   // Recalculate end time if start time is already selected
@@ -442,7 +468,13 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
         ),
         const SizedBox(height: 8),
         GestureDetector(
-          onTap: () => _selectStartTime(context),
+          onTap: () {
+            Analytics.trackCustomEvent('onboarding_start_time_select', 'other',
+                metadata: {
+                  'step': 4,
+                });
+            _selectStartTime(context);
+          },
           child: Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
@@ -789,6 +821,11 @@ class _RecomedationScreenState extends State<CreateItineraryScreen> {
       },
     );
     if (picked != null && picked != startTime) {
+      Analytics.trackCustomEvent('onboarding_start_time_set', 'other',
+          metadata: {
+            'start_time': '${picked.hour}:${picked.minute}',
+            'step': 4,
+          });
       setState(() {
         startTime = picked;
         // Calculate end time automatically

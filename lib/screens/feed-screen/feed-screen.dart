@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:qap/backend/analytics.dart';
 import 'package:qap/backend/feed-service.dart';
 import 'package:qap/splash/auth_controller.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -296,6 +297,12 @@ class _FeedScreenState extends State<FeedScreen> {
 
   void _onRefresh() {
     _fetchFeed(refresh: true);
+    Analytics.trackCustomEvent('feed_refresh', 'other', metadata: {
+      'feed_items': feedItems.length,
+      'total_count': totalCount,
+      'current_page': currentPage,
+      'has_next': hasNext,
+    });
   }
 
   @override
@@ -451,6 +458,14 @@ class _FeedScreenState extends State<FeedScreen> {
     return GestureDetector(
       onTap: () {
         _openFullScreenViewer(index);
+        Analytics.trackCustomEvent('feed_item_view', 'other', metadata: {
+          'feed_item_id': item.id,
+          'feed_item_type': item.type,
+          'feed_item_image': item.image?.file,
+          'feed_item_video': item.video?.thumbnailUrl,
+          'feed_item_title': item.title,
+          'feed_item_location': item.location?.name,
+        });
       },
       child: Container(
         color: ColorConsts.kCardsColor,
@@ -837,6 +852,12 @@ class _FeedItemWidgetState extends State<FeedItemWidget> {
                   });
                   await FeedService()
                       .bookmarkFeedItem(widget.item.id, widget.item.type.name);
+                  Analytics.trackCustomEvent('feed_item_bookmark', 'other',
+                      metadata: {
+                        'feed_item_id': widget.item.id,
+                        'feed_item_type': widget.item.type.name,
+                        'is_bookmarked': isBookmarked,
+                      });
                 },
                 child: Container(
                   padding: const EdgeInsets.all(8),

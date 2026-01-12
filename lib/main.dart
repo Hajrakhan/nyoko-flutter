@@ -24,6 +24,7 @@ import 'package:qap/splash/auth_controller.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 // ignore: depend_on_referenced_packages
 import 'package:firebase_core/firebase_core.dart';
+import 'package:zipy_flutter/zipy_flutter.dart';
 import 'firebase_options.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -46,7 +47,7 @@ Future<void> main() async {
   }
   runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized();
-    // Zipy.init(key: 'ba06908f');
+    Zipy.init(key: '3a58b452');
     await storage.ready;
 
     // Initialize Analytics (non-blocking)

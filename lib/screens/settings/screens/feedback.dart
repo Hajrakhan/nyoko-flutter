@@ -10,6 +10,7 @@ import 'package:qap/Utils/text_consts/text_field_hints.dart';
 import 'package:qap/Utils/functions/validators.dart';
 import 'package:qap/auth/widgets/reused_widgets.dart';
 import 'package:qap/auth/widgets/web-resued-widget.dart';
+import 'package:qap/backend/analytics.dart';
 import 'package:qap/screens/settings/profile/controller/profile-controller.dart';
 import 'package:qap/screens/settings/profile/widgets/inpurfeild.dart';
 import 'package:qap/screens/settings/setting-controller.dart';
@@ -37,6 +38,11 @@ class FeedBackScreen extends StatelessWidget {
   }
 
   Widget app(context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (ModalRoute.of(context)?.isCurrent ?? false) {
+        Analytics.trackPageView('/settings/feedback', 'Feedback');
+      }
+    });
     return Scaffold(
       resizeToAvoidBottomInset: false,
       appBar: AppBar(leading: backButton(context)),
@@ -147,8 +153,14 @@ class FeedBackScreen extends StatelessWidget {
                     child: SettingButtons.cancelBtnCommon(
                         isWeb: isWeb,
                         text: AppString.accountSettingCancelButton,
-                        onPressed: () =>
-                            settingController.onCancel(context, isWeb)),
+                        onPressed: () {
+                          Analytics.trackCustomEvent(
+                              'feedback_cancel', 'profile',
+                              metadata: {
+                                'source': isWeb ? 'web' : 'app',
+                              });
+                          settingController.onCancel(context, isWeb);
+                        }),
                   ),
                   const SizedBox(
                     width: 20,
@@ -157,11 +169,18 @@ class FeedBackScreen extends StatelessWidget {
                     child: SettingButtons.submitBtnCommon(
                         text: AppString.accountSettingSubmitButton,
                         isWeb: isWeb,
-                        onPressed: () => settingController.shareFeedback(
-                            context,
-                            "${profileController.profile.value.firstName} ${profileController.profile.value.lastName}",
-                            profileController.profile.value.email!,
-                            isWeb)),
+                        onPressed: () {
+                          Analytics.trackCustomEvent(
+                              'feedback_submit_click', 'profile',
+                              metadata: {
+                                'source': isWeb ? 'web' : 'app',
+                              });
+                          settingController.shareFeedback(
+                              context,
+                              "${profileController.profile.value.firstName} ${profileController.profile.value.lastName}",
+                              profileController.profile.value.email!,
+                              isWeb);
+                        }),
                   ),
                 ],
               ),
@@ -174,6 +193,11 @@ class FeedBackScreen extends StatelessWidget {
   }
 
   Widget web(context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (ModalRoute.of(context)?.isCurrent ?? false) {
+        Analytics.trackPageView('/settings/feedback', 'Feedback');
+      }
+    });
     return Scaffold(
         appBar: MyAppBar(),
         body: Center(

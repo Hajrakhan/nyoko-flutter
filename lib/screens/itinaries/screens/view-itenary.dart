@@ -20,6 +20,7 @@ import 'package:qap/screens/itinaries/controller/itinerary-controller.dart';
 import 'package:qap/screens/map-screens/widgets/location_card.dart';
 import 'package:qap/splash/auth_controller.dart';
 import 'package:qap/not-used-screen/homescreen/models/mapLocation.dart';
+import 'package:qap/backend/analytics.dart';
 
 class ViewItinerary extends StatefulWidget {
   final int itineraryId;
@@ -49,6 +50,10 @@ class _ViewItineraryState extends State<ViewItinerary> {
   @override
   void initState() {
     super.initState();
+    Analytics.trackPageView('/view-itinerary', 'View Itinerary');
+    Analytics.trackCustomEvent('itinerary_view', 'other', metadata: {
+      'itinerary_id': widget.itineraryId,
+    });
     _fetchItinerary();
     _loadDefaultMarker();
   }
@@ -110,7 +115,12 @@ class _ViewItineraryState extends State<ViewItinerary> {
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.of(context).pop(),
+            onPressed: () {
+              Analytics.trackCustomEvent('itinerary_delete_cancel', 'other', metadata: {
+                'itinerary_id': widget.itineraryId,
+              });
+              Navigator.of(context).pop();
+            },
             child: Text(
               "Cancel",
               style: AppStyles.body(color: Colors.grey[400]!),
@@ -118,10 +128,17 @@ class _ViewItineraryState extends State<ViewItinerary> {
           ),
           TextButton(
             onPressed: () async {
+              Analytics.trackCustomEvent('itinerary_delete_confirm', 'other', metadata: {
+                'itinerary_id': widget.itineraryId,
+                'itinerary_name': itinerary?.name,
+              });
               EasyLoading.show(status: "Deleting itinerary...");
               // int status = 200;
               int status = await deleteItinerary(widget.itineraryId);
               if (status == 200) {
+                Analytics.trackCustomEvent('itinerary_delete_success', 'other', metadata: {
+                  'itinerary_id': widget.itineraryId,
+                });
                 // showSnackBar("Itinerary deleted successfully", true, context);
                 EasyLoading.dismiss();
                 EasyLoading.showSuccess("Deleted");
@@ -132,6 +149,10 @@ class _ViewItineraryState extends State<ViewItinerary> {
                       '/${AppRoutes.myItinerariesScreen}/?${DateTime.now().millisecondsSinceEpoch}');
                 });
               } else {
+                Analytics.trackCustomEvent('itinerary_delete_failure', 'other', metadata: {
+                  'itinerary_id': widget.itineraryId,
+                  'status_code': status,
+                });
                 EasyLoading.dismiss();
 
                 EasyLoading.showError("Failed to delete itinerary");
@@ -163,6 +184,10 @@ class _ViewItineraryState extends State<ViewItinerary> {
   }
 
   void _navigateToEdit(context) {
+    Analytics.trackCustomEvent('itinerary_edit_button_click', 'navigation', metadata: {
+      'itinerary_id': widget.itineraryId,
+      'itinerary_name': itinerary?.name,
+    });
     final currentPath = GoRouter.of(context)
         .routerDelegate
         .currentConfiguration
@@ -233,7 +258,12 @@ class _ViewItineraryState extends State<ViewItinerary> {
               child: Row(
                 children: [
                   GestureDetector(
-                    onTap: () => context.pop(),
+                    onTap: () {
+                      Analytics.trackCustomEvent('itinerary_back_button', 'navigation', metadata: {
+                        'itinerary_id': widget.itineraryId,
+                      });
+                      context.pop();
+                    },
                     child: const Icon(
                       Icons.arrow_back_ios,
                       color: Colors.white,
@@ -248,7 +278,13 @@ class _ViewItineraryState extends State<ViewItinerary> {
                     ),
                   ),
                   GestureDetector(
-                    onTap: _handleDeleteItinerary,
+                    onTap: () {
+                      Analytics.trackCustomEvent('itinerary_delete_button_click', 'other', metadata: {
+                        'itinerary_id': widget.itineraryId,
+                        'itinerary_name': itinerary?.name,
+                      });
+                      _handleDeleteItinerary();
+                    },
                     child: const Icon(
                       Icons.delete_outline,
                       color: Colors.red,
@@ -272,7 +308,13 @@ class _ViewItineraryState extends State<ViewItinerary> {
                   children: [
                     Expanded(
                       child: GestureDetector(
-                        onTap: () => setState(() => viewMode = 'list'),
+                        onTap: () {
+                          Analytics.trackCustomEvent('itinerary_view_mode_toggle', 'other', metadata: {
+                            'itinerary_id': widget.itineraryId,
+                            'view_mode': 'list',
+                          });
+                          setState(() => viewMode = 'list');
+                        },
                         child: Container(
                           padding: const EdgeInsets.symmetric(
                               vertical: 12, horizontal: 16),
@@ -300,7 +342,13 @@ class _ViewItineraryState extends State<ViewItinerary> {
                     ),
                     Expanded(
                       child: GestureDetector(
-                        onTap: () => setState(() => viewMode = 'map'),
+                        onTap: () {
+                          Analytics.trackCustomEvent('itinerary_view_mode_toggle', 'other', metadata: {
+                            'itinerary_id': widget.itineraryId,
+                            'view_mode': 'map',
+                          });
+                          setState(() => viewMode = 'map');
+                        },
                         child: Container(
                           padding: const EdgeInsets.symmetric(
                               vertical: 12, horizontal: 16),
@@ -387,8 +435,13 @@ class _ViewItineraryState extends State<ViewItinerary> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         GestureDetector(
-          onTap: () =>
-              setState(() => isPreferencesExpanded = !isPreferencesExpanded),
+          onTap: () {
+            Analytics.trackCustomEvent('itinerary_preferences_toggle', 'other', metadata: {
+              'itinerary_id': widget.itineraryId,
+              'is_expanded': !isPreferencesExpanded,
+            });
+            setState(() => isPreferencesExpanded = !isPreferencesExpanded);
+          },
           child: Row(
             children: [
               Text(
@@ -507,6 +560,13 @@ class _ViewItineraryState extends State<ViewItinerary> {
         return LocationCard(
             location: location.location,
             onTap: () {
+              Analytics.trackCustomEvent('itinerary_location_tap', 'navigation', metadata: {
+                'itinerary_id': widget.itineraryId,
+                'location_id': location.location.id,
+                'location_name': location.location.name,
+                'location_index': index,
+                'view_mode': 'list',
+              });
               final currentPath = GoRouter.of(context)
                   .routerDelegate
                   .currentConfiguration
@@ -664,6 +724,12 @@ class _ViewItineraryState extends State<ViewItinerary> {
           snippet: location.address ?? '',
         ),
         onTap: () {
+          Analytics.trackCustomEvent('itinerary_map_marker_tap', 'other', metadata: {
+            'itinerary_id': widget.itineraryId,
+            'location_id': location.id,
+            'location_name': location.name,
+            'view_mode': 'map',
+          });
           setState(() {
             selectedLocation = location;
           });

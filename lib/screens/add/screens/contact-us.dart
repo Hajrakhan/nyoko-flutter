@@ -20,6 +20,7 @@ import 'package:qap/auth/widgets/reused_widgets.dart';
 import 'package:qap/Utils/reused-widgets/button.dart';
 import 'package:qap/Utils/reused-widgets/infowidget.dart';
 import 'package:qap/auth/widgets/web-resued-widget.dart';
+import 'package:qap/backend/analytics.dart';
 import 'package:qap/screens/add/add-controller.dart';
 import 'package:qap/screens/settings/profile/widgets/inpurfeild.dart';
 
@@ -39,6 +40,7 @@ class _ContactUsScreenState extends State<GetInTouchScreen> {
   void initState() {
     super.initState();
     controller.clearController();
+    Analytics.trackPageView('/get-in-touch', 'Get in Touch');
   }
 
   @override

@@ -12,6 +12,7 @@ import 'package:qap/screens/itinaries/controller/itinerary-controller.dart';
 import 'package:qap/screens/map-screens/widgets/location_card.dart';
 import 'package:qap/splash/auth_controller.dart';
 import 'package:qap/screens/itinaries/screens/location-picker-modal.dart';
+import 'package:qap/backend/analytics.dart';
 
 class EditItinerary extends StatefulWidget {
   final int itineraryId;
@@ -35,6 +36,10 @@ class _EditItineraryState extends State<EditItinerary> {
   @override
   void initState() {
     super.initState();
+    Analytics.trackPageView('/edit-itinerary', 'Edit Itinerary');
+    Analytics.trackCustomEvent('itinerary_edit_view', 'other', metadata: {
+      'itinerary_id': widget.itineraryId,
+    });
     _fetchItinerary();
   }
 
@@ -62,6 +67,13 @@ class _EditItineraryState extends State<EditItinerary> {
   }
 
   void _onReorder(int oldIndex, int newIndex) {
+    Analytics.trackCustomEvent('itinerary_location_reorder', 'other',
+        metadata: {
+          'itinerary_id': widget.itineraryId,
+          'old_index': oldIndex,
+          'new_index': newIndex,
+          'total_locations': locations.length,
+        });
     setState(() {
       if (oldIndex < newIndex) {
         newIndex -= 1;
@@ -90,12 +102,23 @@ class _EditItineraryState extends State<EditItinerary> {
       );
 
       if (response.statusCode == 200) {
+        Analytics.trackCustomEvent('itinerary_location_remove_success', 'other',
+            metadata: {
+              'itinerary_id': widget.itineraryId,
+              'location_id': locationId,
+              'remaining_locations': locations.length - 1,
+            });
         // Refresh the itinerary data
         locations.removeWhere(
             (element) => element.location.id == locationId.toString());
         locations.refresh();
         showSnackBar("Location removed successfully", true, context);
       } else {
+        Analytics.trackCustomEvent('itinerary_location_remove_failure', 'other',
+            metadata: {
+              'itinerary_id': widget.itineraryId,
+              'location_id': locationId,
+            });
         showSnackBar("Failed to remove location", false, context);
       }
     } catch (e) {
@@ -122,12 +145,21 @@ class _EditItineraryState extends State<EditItinerary> {
           itineraryId: widget.itineraryId, locationOrders: locationOrders);
 
       if (response.statusCode == 200) {
+        Analytics.trackCustomEvent('itinerary_edit_save_success', 'other',
+            metadata: {
+              'itinerary_id': widget.itineraryId,
+              'total_locations': locations.length,
+            });
         ItineraryController itineraryController = Get.find();
         itineraryController.fetchItineraries();
         // Navigate
         GoRouter.of(context).pop();
         showSnackBar("Changes saved successfully", true, context);
       } else {
+        Analytics.trackCustomEvent('itinerary_edit_save_failure', 'other',
+            metadata: {
+              'itinerary_id': widget.itineraryId,
+            });
         setState(() => isSaving = false);
 
         showSnackBar("Failed to save changes", false, context);
@@ -140,6 +172,10 @@ class _EditItineraryState extends State<EditItinerary> {
   }
 
   void _addLocation() {
+    Analytics.trackCustomEvent('itinerary_add_location_button_click', 'other',
+        metadata: {
+          'itinerary_id': widget.itineraryId,
+        });
     showDialog(
       context: context,
       builder: (context) => LocationPickerModal(
@@ -191,7 +227,15 @@ class _EditItineraryState extends State<EditItinerary> {
               ),
               const SizedBox(height: 16),
               ElevatedButton(
-                onPressed: () => context.pop(),
+                onPressed: () {
+                  Analytics.trackCustomEvent(
+                      'itinerary_edit_back_button', 'navigation',
+                      metadata: {
+                        'itinerary_id': widget.itineraryId,
+                        'source': 'error_state',
+                      });
+                  context.pop();
+                },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: ColorConsts.blueColor,
                   foregroundColor: Colors.white,
@@ -217,7 +261,14 @@ class _EditItineraryState extends State<EditItinerary> {
                 child: Row(
                   children: [
                     GestureDetector(
-                      onTap: () => context.pop(),
+                      onTap: () {
+                        Analytics.trackCustomEvent(
+                            'itinerary_edit_back_button', 'navigation',
+                            metadata: {
+                              'itinerary_id': widget.itineraryId,
+                            });
+                        context.pop();
+                      },
                       child: const Icon(
                         Icons.arrow_back_ios,
                         color: Colors.white,

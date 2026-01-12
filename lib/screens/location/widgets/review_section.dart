@@ -7,6 +7,7 @@ import 'package:qap/screens/location/widgets/review_card.dart';
 import 'package:qap/screens/location/widgets/review_summary_card.dart';
 import 'package:qap/screens/location/widgets/add_review_dialog.dart';
 import 'package:qap/splash/auth_controller.dart';
+import 'package:qap/backend/analytics.dart';
 
 class ReviewSection extends StatelessWidget {
   final String locationId;
@@ -97,8 +98,13 @@ class ReviewSection extends StatelessWidget {
               return Container(
                 margin: const EdgeInsets.only(right: 12),
                 child: ElevatedButton.icon(
-                  onPressed: () =>
-                      _showAddReviewDialog(context, locationId, googlePlacesId),
+                  onPressed: () {
+                    Analytics.trackCustomEvent('review_add_button_click', 'review', metadata: {
+                      'location_id': locationId,
+                      'google_places_id': googlePlacesId,
+                    });
+                    _showAddReviewDialog(context, locationId, googlePlacesId);
+                  },
                   icon: Icon(
                     Icons.add,
                     size: isTablet ? 18 : 16,
@@ -178,7 +184,14 @@ class ReviewSection extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   ElevatedButton(
-                    onPressed: () => controller.fetchReviews(locationId),
+                    onPressed: () {
+                      Analytics.trackCustomEvent('review_fetch_retry', 'review', metadata: {
+                        'location_id': locationId,
+                        'google_places_id': googlePlacesId,
+                        'error': controller.error.value,
+                      });
+                      controller.fetchReviews(locationId);
+                    },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: ColorConsts.blueColor,
                       shape: RoundedRectangleBorder(

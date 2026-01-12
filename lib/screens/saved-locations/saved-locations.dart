@@ -12,6 +12,7 @@ import 'package:qap/screens/map-screens/widgets/location_card.dart';
 import 'package:qap/screens/saved-locations/collection_detail_screen.dart';
 import 'package:qap/screens/saved-locations/controller/saved_locations_controller.dart';
 import 'package:qap/splash/auth_controller.dart';
+import 'package:qap/backend/analytics.dart';
 
 class SavedLocationsScreen extends StatefulWidget {
   const SavedLocationsScreen({super.key});
@@ -31,6 +32,7 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
   @override
   void initState() {
     super.initState();
+    Analytics.trackPageView('/saved-locations', 'Saved Locations');
     mapController.fetchRecomededMapLocations();
     savedController.loadCollections();
   }
@@ -49,6 +51,9 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
         child: RefreshIndicator(
           color: Colors.white,
           onRefresh: () async {
+            Analytics.trackCustomEvent('saved_locations_refresh', 'other', metadata: {
+              'source': 'pull_to_refresh',
+            });
             await Future.wait([
               savedController.refreshCollections(),
               mapController.fetchRecomededMapLocations(),
@@ -99,7 +104,12 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
         ),
         Obx(() => authController.isLoggedIn.value
             ? IconButton(
-                onPressed: () => _showCollectionDialog(),
+                onPressed: () {
+                  Analytics.trackCustomEvent('collection_create_button_click', 'profile', metadata: {
+                    'source': 'header_button',
+                  });
+                  _showCollectionDialog();
+                },
                 icon: const Icon(Icons.add, color: Colors.white),
               )
             : const SizedBox.shrink()),
@@ -112,6 +122,9 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
       () {
         if (!authController.isLoggedIn.value) {
           return _LoginPrompt(onLogin: () {
+            Analytics.trackCustomEvent('saved_locations_login_prompt_click', 'authentication', metadata: {
+              'source': 'login_prompt',
+            });
             GoRouter.of(context).go('/${AppRoutes.loginScreen}');
           });
         }
@@ -142,7 +155,12 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
               getPreview: (id) =>
                   savedController.collectionPreviews[id] ?? const [],
               onTap: (collection) {
-                print("dsdaada");
+                Analytics.trackCustomEvent('collection_card_tap', 'navigation', metadata: {
+                  'collection_id': collection.id,
+                  'collection_name': collection.name,
+                  'location_count': collection.savedLocationsCount,
+                  'is_default': collection.isDefault,
+                });
                 Navigator.push(
                     context,
                     MaterialPageRoute(
@@ -188,9 +206,16 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
                     padding: EdgeInsets.only(bottom: 16.h),
                     child: LocationCard(
                       location: location,
-                      onTap: () => GoRouter.of(context).go(
-                        '/${AppRoutes.savedLocationScreen}/location/${location.slug}',
-                      ),
+                      onTap: () {
+                        Analytics.trackCustomEvent('saved_locations_recommended_tap', 'navigation', metadata: {
+                          'location_id': location.id,
+                          'location_name': location.name,
+                          'location_slug': location.slug,
+                        });
+                        GoRouter.of(context).go(
+                          '/${AppRoutes.savedLocationScreen}/location/${location.slug}',
+                        );
+                      },
                     ),
                   ),
                 )
@@ -202,6 +227,10 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
   }
 
   Future<void> _showCollectionDialog({LocationCollection? collection}) async {
+    Analytics.trackCustomEvent(collection == null ? 'collection_create_dialog_open' : 'collection_rename_dialog_open', 'profile', metadata: {
+      if (collection != null) 'collection_id': collection.id,
+      if (collection != null) 'collection_name': collection.name,
+    });
     _nameController.text = collection?.name ?? '';
     await showDialog(
       context: context,
@@ -230,7 +259,12 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
           ),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(context),
+              onPressed: () {
+                Analytics.trackCustomEvent(collection == null ? 'collection_create_dialog_cancel' : 'collection_rename_dialog_cancel', 'profile', metadata: {
+                  if (collection != null) 'collection_id': collection.id,
+                });
+                Navigator.pop(context);
+              },
               child: const Text('Cancel'),
             ),
             Obx(() => TextButton(
@@ -240,14 +274,28 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
                           if (!_formKey.currentState!.validate()) return;
                           try {
                             if (collection == null) {
-                              await savedController
+                              final created = await savedController
                                   .createCollection(_nameController.text);
+                              Analytics.trackCustomEvent('collection_create_success', 'profile', metadata: {
+                                'collection_id': created?.id,
+                                'collection_name': _nameController.text.trim(),
+                              });
                             } else {
                               await savedController.renameCollection(
                                   collection.id, _nameController.text);
+                              Analytics.trackCustomEvent('collection_rename_success', 'profile', metadata: {
+                                'collection_id': collection.id,
+                                'old_name': collection.name,
+                                'new_name': _nameController.text.trim(),
+                              });
                             }
                             if (context.mounted) Navigator.pop(context);
-                          } catch (_) {}
+                          } catch (_) {
+                            Analytics.trackCustomEvent(collection == null ? 'collection_create_failure' : 'collection_rename_failure', 'profile', metadata: {
+                              if (collection != null) 'collection_id': collection.id,
+                              'collection_name': _nameController.text.trim(),
+                            });
+                          }
                         },
                   child: savedController.collectionMutationInProgress.value
                       ? SizedBox(
@@ -265,6 +313,10 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
   }
 
   Future<void> _confirmDelete(LocationCollection collection) async {
+    Analytics.trackCustomEvent('collection_delete_dialog_open', 'profile', metadata: {
+      'collection_id': collection.id,
+      'collection_name': collection.name,
+    });
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -276,13 +328,24 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
             'This removes the collection but not the locations inside.'),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context, false),
+            onPressed: () {
+              Analytics.trackCustomEvent('collection_delete_dialog_cancel', 'profile', metadata: {
+                'collection_id': collection.id,
+              });
+              Navigator.pop(context, false);
+            },
             child: const Text('Cancel'),
           ),
           Obx(() => TextButton(
                 onPressed: savedController.collectionMutationInProgress.value
                     ? null
-                    : () => Navigator.pop(context, true),
+                    : () {
+                        Analytics.trackCustomEvent('collection_delete_dialog_confirm', 'profile', metadata: {
+                          'collection_id': collection.id,
+                          'collection_name': collection.name,
+                        });
+                        Navigator.pop(context, true);
+                      },
                 child: savedController.collectionMutationInProgress.value
                     ? SizedBox(
                         height: 16.w,
@@ -296,6 +359,10 @@ class _SavedLocationsScreenState extends State<SavedLocationsScreen> {
     );
     if (confirmed == true) {
       await savedController.deleteCollection(collection.id);
+      Analytics.trackCustomEvent('collection_delete_success', 'profile', metadata: {
+        'collection_id': collection.id,
+        'collection_name': collection.name,
+      });
     }
   }
 }
@@ -369,6 +436,9 @@ class _CollectionsGrid extends StatelessWidget {
               leading: const Icon(Icons.edit, color: Colors.white),
               title: const Text('Rename'),
               onTap: () {
+                Analytics.trackCustomEvent('collection_menu_rename_click', 'profile', metadata: {
+                  'source': 'collection_menu',
+                });
                 Navigator.pop(context);
                 onRename();
               },
@@ -378,6 +448,9 @@ class _CollectionsGrid extends StatelessWidget {
                   const Icon(Icons.delete_outline, color: Colors.redAccent),
               title: const Text('Delete'),
               onTap: () {
+                Analytics.trackCustomEvent('collection_menu_delete_click', 'profile', metadata: {
+                  'source': 'collection_menu',
+                });
                 Navigator.pop(context);
                 onDelete();
               },
@@ -650,7 +723,12 @@ class _EmptyCollections extends StatelessWidget {
           ),
           SizedBox(height: 20.h),
           OutlinedButton(
-            onPressed: onCreate,
+            onPressed: () {
+              Analytics.trackCustomEvent('collection_create_button_click', 'profile', metadata: {
+                'source': 'empty_state',
+              });
+              onCreate();
+            },
             style: OutlinedButton.styleFrom(
               foregroundColor: Colors.white,
               side: const BorderSide(color: Colors.white30),
