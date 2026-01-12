@@ -115,7 +115,7 @@ class SearchData {
       String slug, String google_places_id) async {
     try {
       final response = await ApiWrapper.get(
-          '/files/map-locations/$slug/?google_places_id=${767}',
+          '/files/map-locations/$slug/?google_places_id=${google_places_id}',
           isauthenticated:
               Get.find<AuthController>().isLoggedIn.value ? true : false);
       if (response.statusCode == 200) {
