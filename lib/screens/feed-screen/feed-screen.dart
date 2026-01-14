@@ -41,6 +41,7 @@ class _FeedScreenState extends State<FeedScreen> {
   bool hasNext = false;
   int totalCount = 0;
   static const int pageSize = 20;
+  int? _loadingPage; // Track which page is currently being loaded
 
   // Cache configuration
   static const String _cacheKey = 'feed_data';
@@ -61,19 +62,62 @@ class _FeedScreenState extends State<FeedScreen> {
     if (cachedResponse != null && _isCacheValid()) {
       setState(() {
         feedItems = cachedResponse.results;
-        currentPage = cachedResponse.currentPage;
-        hasNext = cachedResponse.hasNext;
+        currentPage = 1; // Always start from page 1 when loading from cache
+        // Only allow next page if cached page has full 20 items
+        hasNext = cachedResponse.results.length == pageSize;
         totalCount = cachedResponse.totalCount;
         isLoading = false;
+        _loadingPage = null;
+        isLoadingMore = false;
       });
 
       // Fetch fresh data in background if cache is getting old
+      // Only refresh page 1, don't interfere with pagination
       if (_isCacheStale()) {
-        _fetchFeed(refresh: false, useCache: false);
+        _refreshPageOneInBackground();
       }
     } else {
       // No valid cache, fetch from API
       _fetchFeed(refresh: false, useCache: false);
+    }
+  }
+
+  Future<void> _refreshPageOneInBackground() async {
+    // Silently refresh page 1 in background without affecting pagination state
+    // Wait a bit to avoid interfering with initial load
+    await Future.delayed(const Duration(seconds: 1));
+
+    try {
+      // Only refresh if still on page 1 and not loading more
+      if (!mounted ||
+          isLoadingMore ||
+          currentPage != 1 ||
+          feedItems.length > pageSize) {
+        return;
+      }
+
+      final response = await FeedService().getFeed(
+        page: 1,
+        pageSize: pageSize,
+      );
+
+      // Double-check we're still on page 1 before updating
+      if (!mounted ||
+          isLoadingMore ||
+          currentPage != 1 ||
+          feedItems.length > pageSize) {
+        return;
+      }
+
+      setState(() {
+        feedItems = response!.results;
+        // Only allow next page if current page has full 20 items
+        hasNext = response.results.length == pageSize;
+        totalCount = response.totalCount;
+      });
+      await _saveFeedToCache(response!);
+    } catch (e) {
+      // Silently fail background refresh
     }
   }
 
@@ -210,8 +254,20 @@ class _FeedScreenState extends State<FeedScreen> {
   }
 
   void _onScroll() {
-    if (_scrollController.position.pixels >=
-        _scrollController.position.maxScrollExtent - 200) {
+    // Prevent multiple simultaneous calls
+    if (isLoadingMore || !hasNext || _loadingPage != null) return;
+
+    // Only trigger if we're near the bottom
+    if (!_scrollController.hasClients) return;
+
+    // Don't load more if we don't have enough items yet
+    if (feedItems.length < pageSize) return;
+
+    final maxScroll = _scrollController.position.maxScrollExtent;
+    final currentScroll = _scrollController.position.pixels;
+
+    // Only trigger if we're within 200px of the bottom
+    if (maxScroll > 0 && currentScroll >= maxScroll - 200) {
       _loadMore();
     }
   }
@@ -222,6 +278,9 @@ class _FeedScreenState extends State<FeedScreen> {
         currentPage = 1;
         feedItems.clear();
         error = null;
+        hasNext = false;
+        _loadingPage = null;
+        isLoadingMore = false;
       });
     }
 
@@ -233,26 +292,31 @@ class _FeedScreenState extends State<FeedScreen> {
     }
 
     try {
+      final pageToFetch = refresh ? 1 : currentPage;
       final response = await FeedService().getFeed(
-        page: currentPage,
+        page: pageToFetch,
         pageSize: pageSize,
       );
 
       setState(() {
         if (refresh) {
           feedItems = response!.results;
+          currentPage = 1;
+          _loadingPage = null;
+          isLoadingMore = false;
         } else {
           feedItems.addAll(response!.results);
+          currentPage = pageToFetch;
         }
 
-        currentPage = response.currentPage;
-        hasNext = response.hasNext;
+        // Only allow next page if current page has full 20 items
+        hasNext = response!.results.length == pageSize;
         totalCount = response.totalCount;
         error = null;
       });
 
       // Save to cache (only for first page to avoid cache bloat)
-      if (currentPage == 1 || refresh) {
+      if (pageToFetch == 1 || refresh) {
         await _saveFeedToCache(response!);
       }
     } catch (e) {
@@ -268,30 +332,69 @@ class _FeedScreenState extends State<FeedScreen> {
   }
 
   Future<void> _loadMore() async {
-    if (isLoadingMore || !hasNext) return;
+    // Triple-check guard to prevent race conditions
+    if (isLoadingMore || !hasNext || _loadingPage != null) {
+      return;
+    }
 
-    setState(() {
-      isLoadingMore = true;
-    });
+    final nextPage = currentPage + 1;
+
+    // Prevent loading the same page twice
+    if (_loadingPage == nextPage) {
+      return;
+    }
+
+    // Set flags synchronously BEFORE async operation to prevent multiple calls
+    isLoadingMore = true;
+    _loadingPage = nextPage;
+
+    // Update UI immediately to show loading state
+    if (mounted) {
+      setState(() {});
+    }
 
     try {
+      print(
+          '🔄 Loading page $nextPage (current: $currentPage, items: ${feedItems.length})');
+
       final response = await FeedService().getFeed(
-        page: currentPage + 1,
+        page: nextPage,
         pageSize: pageSize,
       );
 
-      setState(() {
-        feedItems.addAll(response!.results);
-        currentPage = response.currentPage;
-        hasNext = response.hasNext;
-        totalCount = response.totalCount;
-      });
-    } catch (e) {
-      // Handle error silently for load more
-    } finally {
-      setState(() {
+      if (!mounted) {
         isLoadingMore = false;
+        _loadingPage = null;
+        return;
+      }
+
+      final resultsCount = response!.results.length;
+      final shouldAllowNext = resultsCount == pageSize;
+
+      setState(() {
+        feedItems.addAll(response.results);
+        currentPage = nextPage;
+        // Only allow next page if current page has full 20 items
+        hasNext = shouldAllowNext;
+        totalCount = response.totalCount;
+        isLoadingMore = false;
+        _loadingPage = null;
       });
+
+      print(
+          '✅ Loaded page $nextPage: $resultsCount items. hasNext: $shouldAllowNext, total items: ${feedItems.length}');
+    } catch (e) {
+      print('❌ Error loading page $nextPage: $e');
+      // Handle error silently for load more
+      if (mounted) {
+        setState(() {
+          isLoadingMore = false;
+          _loadingPage = null;
+        });
+      } else {
+        isLoadingMore = false;
+        _loadingPage = null;
+      }
     }
   }
 
