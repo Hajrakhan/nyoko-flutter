@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:qap/Utils/consts/app_styles.dart';
 import 'package:qap/Utils/consts/color_consts.dart';
@@ -9,6 +10,7 @@ import '../../../not-used-screen/homescreen/models/mapLocation.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:share_plus/share_plus.dart';
 
 class LocationCard extends StatefulWidget {
   final ExploreLocation location;
@@ -106,14 +108,23 @@ class _LocationCardState extends State<LocationCard> {
                           size: 40,
                         ),
                       ),
-                      if (authController.isLoggedIn.value &&
-                          widget.location.isGooglePlace != true)
-                        Positioned(
-                          top: 12,
-                          right: widget.smallCard == false ? 12 : null,
-                          left: widget.smallCard == false ? null : 12,
-                          child: _buildSaveButton(),
+                      Positioned(
+                        top: 12,
+                        right: widget.smallCard == false ? 12 : null,
+                        left: widget.smallCard == false ? null : 12,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            _buildShareButton(),
+                            if (authController.isLoggedIn.value &&
+                                widget.location.isGooglePlace != true)
+                              const SizedBox(width: 8),
+                            if (authController.isLoggedIn.value &&
+                                widget.location.isGooglePlace != true)
+                              _buildSaveButton(),
+                          ],
                         ),
+                      ),
                     ])
                   : SizedBox(
                       height: widget.smallCard ? 120 : 200,
@@ -200,14 +211,23 @@ class _LocationCardState extends State<LocationCard> {
                                     ),
                                   ),
                                 ),
-                              if (authController.isLoggedIn.value &&
-                                  widget.location.isGooglePlace != true)
-                                Positioned(
-                                  top: 12,
-                                  right: widget.smallCard == false ? 12 : null,
-                                  left: widget.smallCard == false ? null : 12,
-                                  child: _buildSaveButton(),
+                              Positioned(
+                                top: 12,
+                                right: widget.smallCard == false ? 12 : null,
+                                left: widget.smallCard == false ? null : 12,
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    _buildShareButton(),
+                                    if (authController.isLoggedIn.value &&
+                                        widget.location.isGooglePlace != true)
+                                      const SizedBox(width: 8),
+                                    if (authController.isLoggedIn.value &&
+                                        widget.location.isGooglePlace != true)
+                                      _buildSaveButton(),
+                                  ],
                                 ),
+                              ),
                             ],
                           );
                         },
@@ -615,6 +635,58 @@ class _LocationCardState extends State<LocationCard> {
       backgroundColor: Colors.black,
       builder: (context) => SaveToCollectionSheet(location: widget.location),
     );
+  }
+
+  Widget _buildShareButton() {
+    return GestureDetector(
+      onTap: _shareLocation,
+      child: Container(
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: Colors.black.withValues(alpha: 0.5),
+          shape: BoxShape.circle,
+        ),
+        child: const Icon(
+          Icons.share,
+          color: Colors.white,
+          size: 20,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _shareLocation() async {
+    try {
+      // Generate the location URL
+      final baseUrl = kIsWeb ? Uri.base.origin : 'https://qap.qa';
+      final locationUrl = '$baseUrl/location/${widget.location.slug}';
+
+      final box = context.findRenderObject() as RenderBox?;
+
+      final result = await Share.shareUri(
+        Uri.parse(locationUrl),
+        sharePositionOrigin:
+            box != null ? box.localToGlobal(Offset.zero) & box.size : null,
+      );
+
+      if (result.status == ShareResultStatus.success && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Location link shared successfully'),
+            duration: Duration(seconds: 2),
+          ),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Failed to share location: $e'),
+            duration: const Duration(seconds: 2),
+          ),
+        );
+      }
+    }
   }
 }
 

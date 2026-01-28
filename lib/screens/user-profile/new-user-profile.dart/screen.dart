@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
@@ -15,6 +16,7 @@ import 'package:qap/screens/user-profile/user-profile.dart';
 import 'package:qap/screens/user-profile/widgets/album_grid.dart';
 import 'package:qap/screens/user-profile/widgets/full-view-image.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:share_plus/share_plus.dart';
 
 class UsersProfileScreen extends StatefulWidget {
   const UsersProfileScreen({super.key, required this.id});
@@ -280,6 +282,15 @@ class _UserProfileScreenState extends State<UsersProfileScreen> {
         elevation: 0,
         actions: [
           IconButton(
+            tooltip: "Share Profile",
+            onPressed: _shareProfile,
+            icon: Icon(
+              Icons.share,
+              color: Colors.white,
+              size: 18.sp,
+            ),
+          ),
+          IconButton(
             tooltip: "Invite",
             onPressed: () {
               GoRouter.of(context).go(
@@ -360,6 +371,40 @@ class _UserProfileScreenState extends State<UsersProfileScreen> {
         ),
       ],
     );
+  }
+
+  Future<void> _shareProfile() async {
+    try {
+      // Generate the profile URL
+      final baseUrl = kIsWeb ? Uri.base.origin : 'https://qap.qa';
+      final profileUrl = '$baseUrl/feed/users-profile/${widget.id}';
+
+      final box = context.findRenderObject() as RenderBox?;
+
+      final result = await Share.shareUri(
+        Uri.parse(profileUrl),
+        sharePositionOrigin:
+            box != null ? box.localToGlobal(Offset.zero) & box.size : null,
+      );
+
+      if (result.status == ShareResultStatus.success && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Profile link shared successfully'),
+            duration: Duration(seconds: 2),
+          ),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Failed to share profile: $e'),
+            duration: Duration(seconds: 2),
+          ),
+        );
+      }
+    }
   }
 }
 

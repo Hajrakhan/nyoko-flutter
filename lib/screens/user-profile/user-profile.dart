@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
@@ -12,7 +13,7 @@ import 'package:qap/screens/settings/profile/screens/visited_locations_screen.da
 import 'package:qap/screens/user-profile/settings-drawer.dart';
 import 'package:qap/screens/settings/profile/controller/profile-controller.dart';
 import 'package:qap/screens/settings/profile/controller/user-profile-controller.dart';
-import 'package:localstorage/localstorage.dart';
+import 'package:share_plus/share_plus.dart';
 
 // Mock album model
 class Album {
@@ -70,6 +71,16 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
             backgroundColor: Colors.transparent,
             elevation: 0,
             actions: [
+              Padding(
+                padding: EdgeInsets.only(right: 8),
+                child: IconButton(
+                  onPressed: _shareProfile,
+                  icon: Icon(
+                    Icons.share,
+                    color: ColorConsts.kBodyTextColor,
+                  ),
+                ),
+              ),
               Padding(
                   padding: EdgeInsets.only(right: 20),
                   child: Builder(
@@ -229,5 +240,39 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
             ),
           ),
         ));
+  }
+
+  Future<void> _shareProfile() async {
+    try {
+      // Generate the profile URL
+      final baseUrl = kIsWeb ? Uri.base.origin : 'https://qap.qa';
+      final profileUrl = '$baseUrl/${AppRoutes.userProfileRoute}';
+
+      final box = context.findRenderObject() as RenderBox?;
+
+      final result = await Share.shareUri(
+        Uri.parse(profileUrl),
+        sharePositionOrigin:
+            box != null ? box.localToGlobal(Offset.zero) & box.size : null,
+      );
+
+      if (result.status == ShareResultStatus.success && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Profile link shared successfully'),
+            duration: Duration(seconds: 2),
+          ),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Failed to share profile: $e'),
+            duration: const Duration(seconds: 2),
+          ),
+        );
+      }
+    }
   }
 }

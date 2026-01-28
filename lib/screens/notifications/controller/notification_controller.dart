@@ -188,8 +188,8 @@ class NotificationController extends GetxController {
 
     print(notification.url);
 
-    String url = notification.url!.replaceFirst('https://qpcdoha.com', "");
-    url = url.replaceFirst('https://api.qpcdoha.com', "");
+    String url = notification.url!.replaceFirst('https://qap.qa', "");
+    url = url.replaceFirst('https://api.qap.qa', "");
 
     if (url.isNotEmpty) {
       final currentPath =

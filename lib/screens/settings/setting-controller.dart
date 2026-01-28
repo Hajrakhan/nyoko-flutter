@@ -29,8 +29,8 @@ class SettingController extends GetxController {
 
   bool get isLogedIn => authController.isAuth;
 
-  String termsAndConditionsUrl = 'https://qpcdoha.com/terms-and-conditions';
-  String privacyPolicyUrl = 'https://qpcdoha.com/privacy-policy';
+  String termsAndConditionsUrl = 'https://qap.qa/terms-and-conditions';
+  String privacyPolicyUrl = 'https://qap.qa/privacy-policy';
 
   //contact us
   final TextEditingController emailController = TextEditingController();
@@ -72,9 +72,10 @@ class SettingController extends GetxController {
         EasyLoading.dismiss();
 
         if (value == 201) {
-          Analytics.trackCustomEvent('feedback_submit_success', 'profile', metadata: {
-            'source': isWeb ? 'web' : 'app',
-          });
+          Analytics.trackCustomEvent('feedback_submit_success', 'profile',
+              metadata: {
+                'source': isWeb ? 'web' : 'app',
+              });
           args = ScreenArguments(
               message2: null,
               title: 'Thank you',
@@ -107,10 +108,11 @@ class SettingController extends GetxController {
                 builder: (context) => SuccessMessageScreen(args: args)));
           }
         } else {
-          Analytics.trackCustomEvent('feedback_submit_failure', 'profile', metadata: {
-            'source': isWeb ? 'web' : 'app',
-            'status_code': value,
-          });
+          Analytics.trackCustomEvent('feedback_submit_failure', 'profile',
+              metadata: {
+                'source': isWeb ? 'web' : 'app',
+                'status_code': value,
+              });
           EasyLoading.dismiss();
           isError.value = true;
           error.value = SystemErrorMessages.failedToAddFeedback;
@@ -155,9 +157,11 @@ class SettingController extends GetxController {
             .then((value) => {
                   if (value == 201)
                     {
-                      Analytics.trackCustomEvent('invite_submit_success', 'profile', metadata: {
-                        'source': isWeb ? 'web' : 'app',
-                      }),
+                      Analytics.trackCustomEvent(
+                          'invite_submit_success', 'profile',
+                          metadata: {
+                            'source': isWeb ? 'web' : 'app',
+                          }),
                       EasyLoading.dismiss(),
                       args = ScreenArguments(
                           message2: null,
@@ -196,10 +200,12 @@ class SettingController extends GetxController {
                     }
                   else
                     {
-                      Analytics.trackCustomEvent('invite_submit_failure', 'profile', metadata: {
-                        'source': isWeb ? 'web' : 'app',
-                        'status_code': value,
-                      }),
+                      Analytics.trackCustomEvent(
+                          'invite_submit_failure', 'profile',
+                          metadata: {
+                            'source': isWeb ? 'web' : 'app',
+                            'status_code': value,
+                          }),
                       EasyLoading.dismiss(),
                       Navigator.of(context).push(MaterialPageRoute(
                           builder: (context) => SuccessMessageScreen(

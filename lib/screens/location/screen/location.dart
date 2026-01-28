@@ -26,6 +26,8 @@ import '../../map-screens/widgets/location_card.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:qap/screens/location/widgets/review_section.dart';
 import 'package:qap/backend/analytics.dart';
+import 'package:flutter/foundation.dart';
+import 'package:share_plus/share_plus.dart';
 
 class LocationDetailScreen extends StatefulWidget {
   final String slug;
@@ -228,177 +230,210 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
     }
   }
 
-  Widget _buildSavedButton() {
-    return Obx(() {
-      return Material(
-        color: Colors.transparent,
+  Widget _buildActionsDropdown() {
+    return Container(
+        child: Row(children: [
+      InkWell(
         borderRadius: BorderRadius.circular(24),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(24),
-          onTap: () {
-            controller.location.value!.saved =
-                !controller.location.value!.saved;
-            _openSaveSheet(controller.location.value!);
-            isSaved.value = !isSaved.value;
-            Analytics.trackCustomEvent('location_save', 'other', metadata: {
-              'location_id': controller.location.value!.id,
-              'location_name': controller.location.value!.name,
+        onTap: () {
+          final location = controller.location.value;
+          if (location != null) {
+            Analytics.trackCustomEvent('location_share', 'share', metadata: {
+              'location_id': location.id,
+              'location_name': location.name,
               'location_slug': widget.slug,
-              'is_saved': isSaved.value,
             });
-          },
-          child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
-            decoration: BoxDecoration(
-              color: isSaved.value
-                  ? ColorConsts.blueColor.withOpacity(0.9)
-                  : Colors.black.withOpacity(0.55),
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(
-                color: Colors.white.withOpacity(0.3),
+          }
+          _handleShare();
+        },
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.black.withOpacity(0.5),
+            shape: BoxShape.circle,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.15),
+                blurRadius: 8,
+                offset: const Offset(0, 2),
               ),
+            ],
+          ),
+          padding: const EdgeInsets.all(8),
+          child: const Icon(Icons.share, color: Colors.white, size: 24),
+        ),
+      ),
+      PopupMenuButton<String>(
+        padding: EdgeInsets.zero, // important
+        constraints: const BoxConstraints(),
+        icon: Container(
+          width: 42,
+          height: 42,
+          decoration: BoxDecoration(
+            color: Colors.black.withOpacity(0.55),
+            shape: BoxShape.circle,
+            border: Border.all(
+              color: const Color.fromARGB(255, 58, 51, 51).withOpacity(0.3),
             ),
+          ),
+          child: Icon(
+            Icons.more_vert,
+            color: Colors.white,
+            size: 20,
+          ),
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+        color: Colors.grey[900],
+        onSelected: (value) {
+          switch (value) {
+            case 'save':
+              _handleSave();
+              break;
+            case 'visited':
+              _handleMarkVisited();
+              break;
+            case 'navigate':
+              _handleTakeMeThere();
+              break;
+          }
+        },
+        itemBuilder: (BuildContext context) => [
+          PopupMenuItem<String>(
+            value: 'save',
+            child: Obx(() => Row(
+                  children: [
+                    Icon(
+                      isSaved.value ? Icons.bookmark : Icons.bookmark_border,
+                      color: Colors.white,
+                      size: 20,
+                    ),
+                    SizedBox(width: 12),
+                    Text(
+                      isSaved.value ? 'Saved' : 'Save to collection',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ],
+                )),
+          ),
+          PopupMenuItem<String>(
+            value: 'visited',
+            child: Obx(() => Row(
+                  children: [
+                    Icon(
+                      isVisited.value
+                          ? Icons.check_circle
+                          : Icons.flag_outlined,
+                      color: Colors.white,
+                      size: 20,
+                    ),
+                    SizedBox(width: 12),
+                    Text(
+                      isVisited.value ? 'Visited' : 'Mark visited',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ],
+                )),
+          ),
+          PopupMenuItem<String>(
+            value: 'navigate',
             child: Row(
-              mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
-                  isSaved.value ? Icons.bookmark : Icons.bookmark_border,
+                  Icons.navigation,
                   color: Colors.white,
-                  size: 18,
+                  size: 20,
                 ),
-                const SizedBox(width: 6),
+                SizedBox(width: 12),
                 Text(
-                  isSaved.value ? 'Saved' : 'Save to collection',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  'Take me there',
+                  style: TextStyle(color: Colors.white),
                 ),
               ],
             ),
           ),
-        ),
-      );
-    });
-  }
-
-  Widget _buildVisitedFlag() {
-    return Obx(() {
-      final visited = isVisited.value;
-      final loading = isMarkingVisited.value;
-      return Material(
-        color: Colors.transparent,
-        borderRadius: BorderRadius.circular(24),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(24),
-          onTap: visited || loading ? null : _markLocationVisited,
-          child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
-            decoration: BoxDecoration(
-              color: visited
-                  ? ColorConsts.blueColor.withOpacity(0.9)
-                  : Colors.black.withOpacity(0.55),
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(
-                color: Colors.white.withOpacity(0.3),
-              ),
-            ),
-            child: loading
-                ? const SizedBox(
-                    height: 18,
-                    width: 18,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                    ),
-                  )
-                : Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        visited ? Icons.check_circle : Icons.flag_outlined,
-                        color: Colors.white,
-                        size: 18,
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        visited ? 'Visited' : 'Mark visited',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  ),
-          ),
-        ),
-      );
-    });
-  }
-
-  Widget _buildTakeMeThereButton() {
-    return Material(
-      color: Colors.transparent,
-      borderRadius: BorderRadius.circular(24),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(24),
-        onTap: () async {
-          String googleUrl =
-              'https://www.google.com/maps/search/?api=1&query=${controller.location.value!.latitude},${controller.location.value!.longitude}';
-          print(googleUrl);
-
-          // Track navigation to location
-          try {
-            Analytics.trackCustomEvent('location_navigation', 'other',
-                metadata: {
-                  'location_id': controller.location.value!.id,
-                  'location_name': controller.location.value!.name,
-                  'location_slug': widget.slug,
-                  'action': 'take_me_there',
-                  'google_maps_url': googleUrl,
-                  'latitude': controller.location.value!.latitude,
-                  'longitude': controller.location.value!.longitude,
-                });
-          } catch (e) {
-            print('Error tracking location navigation: $e');
-          }
-
-          if (await canLaunchUrl(Uri.parse(googleUrl))) {
-            await launchUrl(Uri.parse(googleUrl));
-          } else {
-            throw 'Could not open the map';
-          }
-        },
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
-          decoration: BoxDecoration(
-            color: Colors.black.withOpacity(0.55),
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(
-              color: Colors.white.withOpacity(0.3),
-            ),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                Icons.navigation,
-                color: Colors.white,
-                size: 18,
-              ),
-              const SizedBox(width: 6),
-              Text(
-                'Take me there',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
-        ),
+        ],
       ),
-    );
+    ]));
+  }
+
+  void _handleSave() {
+    controller.location.value!.saved = !controller.location.value!.saved;
+    _openSaveSheet(controller.location.value!);
+    isSaved.value = !isSaved.value;
+    Analytics.trackCustomEvent('location_save', 'other', metadata: {
+      'location_id': controller.location.value!.id,
+      'location_name': controller.location.value!.name,
+      'location_slug': widget.slug,
+      'is_saved': isSaved.value,
+    });
+  }
+
+  void _handleMarkVisited() {
+    if (!isVisited.value && !isMarkingVisited.value) {
+      _markLocationVisited();
+    }
+  }
+
+  Future<void> _handleTakeMeThere() async {
+    String googleUrl =
+        'https://www.google.com/maps/search/?api=1&query=${controller.location.value!.latitude},${controller.location.value!.longitude}';
+    print(googleUrl);
+
+    // Track navigation to location
+    try {
+      Analytics.trackCustomEvent('location_navigation', 'other', metadata: {
+        'location_id': controller.location.value!.id,
+        'location_name': controller.location.value!.name,
+        'location_slug': widget.slug,
+        'action': 'take_me_there',
+        'google_maps_url': googleUrl,
+        'latitude': controller.location.value!.latitude,
+        'longitude': controller.location.value!.longitude,
+      });
+    } catch (e) {
+      print('Error tracking location navigation: $e');
+    }
+
+    if (await canLaunchUrl(Uri.parse(googleUrl))) {
+      await launchUrl(Uri.parse(googleUrl));
+    } else {
+      throw 'Could not open the map';
+    }
+  }
+
+  Future<void> _handleShare() async {
+    try {
+      // Generate the location URL
+      final baseUrl = kIsWeb ? Uri.base.origin : 'https://qpcdoha.com';
+      final locationUrl = '$baseUrl/location/${widget.slug}';
+
+      final box = context.findRenderObject() as RenderBox?;
+
+      final result = await Share.shareUri(
+        Uri.parse(locationUrl),
+        sharePositionOrigin:
+            box != null ? box.localToGlobal(Offset.zero) & box.size : null,
+      );
+
+      if (result.status == ShareResultStatus.success && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Location link shared successfully'),
+            duration: Duration(seconds: 2),
+          ),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Failed to share location: $e'),
+            duration: const Duration(seconds: 2),
+          ),
+        );
+      }
+    }
   }
 
   Future<Position?> _getCurrentPosition() async {
@@ -1059,16 +1094,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
                 top: 36,
                 right: 16,
                 child: SafeArea(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      _buildSavedButton(),
-                      SizedBox(height: 12.h),
-                      _buildVisitedFlag(),
-                      SizedBox(height: 12.h),
-                      _buildTakeMeThereButton()
-                    ],
-                  ),
+                  child: _buildActionsDropdown(),
                 ),
               ),
           ],

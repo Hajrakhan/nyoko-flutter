@@ -9,7 +9,7 @@ Widget imageLoader(String imageUrl,
   return CachedNetworkImage(
     imageUrl: imageUrl,
     httpHeaders: const {
-      'Origin': 'https://qpcdoha.com',
+      'Origin': 'https://qap.qa',
       'Access-Control-Allow-Origin': '*',
     },
     width: width,

@@ -190,7 +190,7 @@ class _PrivacyPolicyScreenWidgetState extends State<PrivacyPolicyScreenWidget> {
                         ),
                       ),
                       buildBulletPoint(
-                          "Visit our website at https://qpcdoha.com, or any website of ours that links to this privacy notice"),
+                          "Visit our website at https://qap.qa, or any website of ours that links to this privacy notice"),
                       buildBulletPoint(
                           "Download and use our mobile application Nyoko, or any other application of ours that links to this privacy notice"),
                       buildBulletPoint(

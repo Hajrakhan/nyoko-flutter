@@ -6,8 +6,9 @@
 	<string>development</string>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>applinks:qpcdoha.com</string>
-		<string>applinks:beta.qpcdoha.com</string>
+		<string>applinks:qap.qa</string>
+		<string>applinks:beta.qap.qa</string>
+		<string>applinks:qap.qa</string>
 	</array>
 </dict>
 </plist>
