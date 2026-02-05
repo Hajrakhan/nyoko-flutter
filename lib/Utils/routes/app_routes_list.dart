@@ -8,7 +8,6 @@ import 'package:qap/auth/screens/login_screen.dart';
 import 'package:qap/auth/screens/otp_verification_screen.dart';
 import 'package:qap/auth/screens/reset_password_screen.dart';
 import 'package:qap/not-used-screen/bookings/booking-detail/screens/photosScreen.dart';
-import 'package:qap/screens/add/screens/book/book.dart';
 import 'package:qap/screens/add/screens/contact-us.dart';
 import 'package:qap/screens/add/screens/post-now.dart';
 import 'package:qap/screens/itinaries/screens/create-itinerary.dart';
@@ -275,20 +274,6 @@ class AppRouteList {
         },
         builder: (_, state) {
           return GetInTouchScreen();
-        },
-      );
-  bookScreen(_shellNavigatorKey, String route) => GoRoute(
-        parentNavigatorKey: _shellNavigatorKey,
-        path: route,
-        redirect: (context, state) {},
-        builder: (_, state) {
-          int? locationId;
-          if (state.extra != null &&
-              state.extra is Map &&
-              (state.extra as Map).containsKey('locationId')) {
-            locationId = (state.extra as Map)['locationId'] as int?;
-          }
-          return BookNowScreen(locationId: locationId);
         },
       );
 

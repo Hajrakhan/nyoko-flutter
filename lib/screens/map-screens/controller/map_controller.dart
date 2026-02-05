@@ -54,14 +54,6 @@ class MapController extends GetxController {
   RxDouble currentLatitude = 25.281997503328135.obs; // Default Doha location
   RxDouble currentLongitude = 51.5314921608459.obs;
 
-  fetchLocationAndCategories() async {
-    getFilteredCatagories();
-    fetchMapLocations(
-      "",
-      categoryId: "",
-    );
-  }
-
   Future<LatLng?> getNearByLocationsToMyLocation() async {
     final currentLocation1 = await getCurrentLocation();
     if (currentLocation1 == null) {
@@ -384,7 +376,12 @@ class MapController extends GetxController {
 
   @override
   void onInit() {
-    fetchLocationAndCategories();
+    getFilteredCatagories();
+    fetchMapLocations(
+      "",
+      categoryId: "",
+    );
+    ();
     super.onInit();
   }
 }

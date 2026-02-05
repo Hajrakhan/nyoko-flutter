@@ -41,10 +41,11 @@ class _LocationPickerModalState extends State<LocationPickerModal> {
   @override
   void initState() {
     super.initState();
-    Analytics.trackCustomEvent('location_picker_modal_open', 'other', metadata: {
-      'itinerary_id': widget.itineraryId,
-      'purpose': widget.purpose.toString(),
-    });
+    Analytics.trackCustomEvent('location_picker_modal_open', 'other',
+        metadata: {
+          'itinerary_id': widget.itineraryId,
+          'purpose': widget.purpose.toString(),
+        });
     _loadLocations();
   }
 
@@ -53,7 +54,11 @@ class _LocationPickerModalState extends State<LocationPickerModal> {
       setState(() => isLoading = true);
 
       // Load locations from map controller
-      await mapController.fetchLocationAndCategories();
+      await mapController.getFilteredCatagories();
+      await mapController.fetchMapLocations(
+        "",
+        categoryId: "",
+      );
       setState(() {
         locations = mapController.mapLocations;
         filteredLocations = locations;
@@ -88,18 +93,20 @@ class _LocationPickerModalState extends State<LocationPickerModal> {
         final success =
             await _searchData.markLocationVisited(location.id.toString());
         if (success) {
-          Analytics.trackCustomEvent('location_mark_visited_success', 'other', metadata: {
-            'location_id': location.id,
-            'location_name': location.name,
-            'source': 'location_picker_modal',
-          });
+          Analytics.trackCustomEvent('location_mark_visited_success', 'other',
+              metadata: {
+                'location_id': location.id,
+                'location_name': location.name,
+                'source': 'location_picker_modal',
+              });
           showSnackBar("Location marked as visited", true, context);
           widget.onLocationAdded();
         } else {
-          Analytics.trackCustomEvent('location_mark_visited_failure', 'other', metadata: {
-            'location_id': location.id,
-            'source': 'location_picker_modal',
-          });
+          Analytics.trackCustomEvent('location_mark_visited_failure', 'other',
+              metadata: {
+                'location_id': location.id,
+                'source': 'location_picker_modal',
+              });
           showSnackBar("Failed to mark visited", false, context);
         }
         return;
@@ -116,25 +123,28 @@ class _LocationPickerModalState extends State<LocationPickerModal> {
       );
       final data = jsonDecode(response.body);
       if (response.statusCode == 200 || response.statusCode == 201) {
-        Analytics.trackCustomEvent('itinerary_location_add_success', 'other', metadata: {
-          'itinerary_id': widget.itineraryId,
-          'location_id': location.id,
-          'location_name': location.name,
-        });
+        Analytics.trackCustomEvent('itinerary_location_add_success', 'other',
+            metadata: {
+              'itinerary_id': widget.itineraryId,
+              'location_id': location.id,
+              'location_name': location.name,
+            });
         showSnackBar("Location added successfully", true, context);
         widget.onLocationAdded();
       } else if (data['error'].isNotEmpty) {
-        Analytics.trackCustomEvent('itinerary_location_add_failure', 'other', metadata: {
-          'itinerary_id': widget.itineraryId,
-          'location_id': location.id,
-          'error': data['error'].toString(),
-        });
+        Analytics.trackCustomEvent('itinerary_location_add_failure', 'other',
+            metadata: {
+              'itinerary_id': widget.itineraryId,
+              'location_id': location.id,
+              'error': data['error'].toString(),
+            });
         showSnackBar(data['error'].toString(), false, context);
       } else {
-        Analytics.trackCustomEvent('itinerary_location_add_failure', 'other', metadata: {
-          'itinerary_id': widget.itineraryId,
-          'location_id': location.id,
-        });
+        Analytics.trackCustomEvent('itinerary_location_add_failure', 'other',
+            metadata: {
+              'itinerary_id': widget.itineraryId,
+              'location_id': location.id,
+            });
         showSnackBar("Failed to add location", false, context);
       }
     } catch (e) {
@@ -176,10 +186,12 @@ class _LocationPickerModalState extends State<LocationPickerModal> {
                   const Spacer(),
                   GestureDetector(
                     onTap: () {
-                      Analytics.trackCustomEvent('location_picker_modal_close', 'other', metadata: {
-                        'itinerary_id': widget.itineraryId,
-                        'action': 'close_button',
-                      });
+                      Analytics.trackCustomEvent(
+                          'location_picker_modal_close', 'other',
+                          metadata: {
+                            'itinerary_id': widget.itineraryId,
+                            'action': 'close_button',
+                          });
                       Navigator.of(context).pop();
                     },
                     child: const Icon(
@@ -198,10 +210,11 @@ class _LocationPickerModalState extends State<LocationPickerModal> {
                   const EdgeInsets.all(AlignmentConstants.horizontalPadding),
               child: TextField(
                 onChanged: (value) {
-                  Analytics.trackCustomEvent('location_picker_search', 'search', metadata: {
-                    'itinerary_id': widget.itineraryId,
-                    'query_length': value.length,
-                  });
+                  Analytics.trackCustomEvent('location_picker_search', 'search',
+                      metadata: {
+                        'itinerary_id': widget.itineraryId,
+                        'query_length': value.length,
+                      });
                   _filterLocations(value);
                 },
                 style: AppStyles.body(color: Colors.white),

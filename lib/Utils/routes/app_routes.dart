@@ -6,7 +6,7 @@ import 'package:meta_seo/meta_seo.dart';
 import 'package:qap/Utils/routes/app_routes_list.dart';
 import 'package:qap/Utils/navigation/bottombarnew.dart';
 import 'package:qap/auth/controller/login_controller.dart';
-import 'package:qap/screens/explore/explore.dart';
+import 'package:qap/screens/explore/explore1.dart';
 import 'package:qap/screens/happening_now/happening_now.dart';
 import 'package:qap/screens/happening_now/tabs/events_tab.dart';
 import 'package:qap/screens/notifications/screens/notifications/notifications.dart';
@@ -102,8 +102,6 @@ GoRouter appRoutes = GoRouter(
         ),
         AppRouteList()
             .addPhoto(_shellNavigatorKey, '/${AppRoutes.addPhotoScreen}'),
-        AppRouteList()
-            .bookScreen(_shellNavigatorKey, '/${AppRoutes.bookScreenRoute}'),
         AppRouteList().myItineraryScreenRoute(
             _shellNavigatorKey, '/${AppRoutes.myItinerariesScreen}'),
         AppRouteList().getInTouchScreen(

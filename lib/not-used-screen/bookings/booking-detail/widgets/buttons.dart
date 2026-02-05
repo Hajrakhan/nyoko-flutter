@@ -16,7 +16,6 @@ import 'package:qap/Utils/text_consts/message_texts.dart';
 import 'package:qap/not-used-screen/bookings/booking-detail/controller/booking-detail-controller.dart';
 import 'package:qap/not-used-screen/bookings/booking-detail/widgets/booking-detail-widgets.dart';
 import 'package:qap/not-used-screen/bookings/create-booking/controller/create-booking-controller.dart';
-import 'package:qap/not-used-screen/bookings/create-booking/screens/revise-booking.dart';
 import 'package:qap/not-used-screen/bookings/dispute/dispute-screen.dart';
 import 'package:qap/not-used-screen/bookings/booking-detail/screens/external-linkk-screen.dart';
 import 'package:path/path.dart';
@@ -67,13 +66,7 @@ class BookingButtons {
               createBookingController
                   .initialize(bookingDetailController.selectedBooking!.value);
               if (isWeb) {
-              } else {
-                Navigator.of(context).push(MaterialPageRoute(
-                    builder: (context) => ReviseBookingScreen(
-                        chatId: null,
-                        bookingModel:
-                            bookingDetailController.selectedBooking!.value)));
-              }
+              } else {}
             }));
   }
 

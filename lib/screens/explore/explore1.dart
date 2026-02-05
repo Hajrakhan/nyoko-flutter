@@ -4,8 +4,9 @@ import 'package:get/get.dart';
 import 'package:qap/Utils/consts/color_consts.dart';
 import 'package:qap/screens/common-widgets/appbar-with-notification.dart';
 import 'package:qap/screens/explore/tabs/feed-screen.dart';
+import 'package:qap/screens/explore/tabs/list_view_locations.dart';
 import 'package:qap/screens/map-screens/controller/map_controller.dart';
-import 'package:qap/screens/map-screens/map-map.dart';
+import 'package:qap/screens/map-screens/map_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
@@ -23,14 +24,12 @@ class _ExploreScreenState extends State<ExploreScreen>
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
-    // Set initial tab - default to Explore (Image Explore)
     _tabController.index = 0;
     _tabController.addListener(_onTabChanged);
-
-    // Initialize map controller if needed
     if (!mapController.showMap.value) {
       mapController.showMap.value = true;
     }
+    mapController.getFilteredCatagories();
   }
 
   void _onTabChanged() {
@@ -46,6 +45,15 @@ class _ExploreScreenState extends State<ExploreScreen>
         mapController.selectedSegment = 1;
       }
       // Tab 0 (Explore/Feed) doesn't need map controller changes
+    }
+    if (_tabController.index == 0 || _tabController.index == 1) {
+      // mapController.mapLocations.clear();
+      // mapController.searchController.value.text = "";
+      // mapController.showMap.value = true;
+      // mapController.mapSearchLocations.clear();
+      // mapController.selectedLocation = null;
+      // mapController.selectedCategoryId.value = "";
+      // mapController.selectedMood.value = "";
     }
   }
 
@@ -101,10 +109,24 @@ class _ExploreScreenState extends State<ExploreScreen>
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(
-                        Icons.grid_view_rounded,
+                        Icons.list,
                         size: 18.sp,
                       ),
                       SizedBox(width: 6.w),
+                      Text('List'),
+                    ],
+                  ),
+                ),
+                Tab(
+                  height: 44.h,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.grid_view_rounded,
+                        size: 18.sp,
+                      ),
                       Text('Explore'),
                     ],
                   ),
@@ -117,10 +139,8 @@ class _ExploreScreenState extends State<ExploreScreen>
             child: TabBarView(
               controller: _tabController,
               children: [
-                // Tab 0: Image Explore (Feed)
-
-                // Tab 1: Map View - use HomeScreenMap but force map view
-                _MapTabWrapper(forceMapView: true),
+                MapScreen(),
+                ListViewScreen(),
                 const FeedScreen(),
               ],
             ),
@@ -166,6 +186,6 @@ class _MapTabWrapperState extends State<_MapTabWrapper> {
   @override
   Widget build(BuildContext context) {
     // Use HomeScreenMap but it will respect the selectedSegment
-    return const HomeScreenMap();
+    return MapScreen();
   }
 }

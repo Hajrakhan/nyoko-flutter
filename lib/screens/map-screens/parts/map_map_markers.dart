@@ -1,6 +1,6 @@
-part of 'package:qap/screens/map-screens/map-map.dart';
+part of 'package:qap/screens/map-screens/map_screen.dart';
 
-extension _HomeScreenMapMarkers on _HomeScreenMapState {
+extension _MapScreenMarkers on _MapScreenState {
   Future<void> _loadCustomMarker() async {
     await _markerIcons.preloadCategoryIcons(controller.mapLocationCategories);
   }

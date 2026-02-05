@@ -1,6 +1,6 @@
-part of 'package:qap/screens/map-screens/map-map.dart';
+part of 'package:qap/screens/map-screens/map_screen.dart';
 
-extension _HomeScreenMapCarousel on _HomeScreenMapState {
+extension _MapScreenCarousel on _MapScreenState {
   void _onLocationSelected(ExploreLocation location) {
     if (!mounted) return;
     _safeSetState(() {
