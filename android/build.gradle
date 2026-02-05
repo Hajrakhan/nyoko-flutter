@@ -12,6 +12,7 @@ subprojects {
     // Auto-set namespace for plugins that don't have it (required for AGP 8.0+)
     // Set Java 17 for all subprojects to fix Java 8 warnings
     project.afterEvaluate {
+
         if (it.hasProperty("android")) {
             if (!it.android.hasProperty("namespace") || it.android.namespace == null) {
                 def manifestFile = it.file("src/main/AndroidManifest.xml")
@@ -33,6 +34,13 @@ subprojects {
         it.tasks.withType(JavaCompile).configureEach {
             sourceCompatibility = JavaVersion.VERSION_17
             targetCompatibility = JavaVersion.VERSION_17
+        }
+
+
+        it.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+            kotlinOptions {
+                jvmTarget = "17"
+            }
         }
     }
 }

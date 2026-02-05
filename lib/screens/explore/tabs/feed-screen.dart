@@ -410,18 +410,7 @@ class _FeedScreenState extends State<FeedScreen> {
 
   @override
   Widget build(BuildContext context) {
-    PreferredSizeWidget? appBar;
-    if (isGridView) {
-      appBar = appBarWithNotification(context);
-    } else {
-      appBar = _buildFeedViewAppBar();
-    }
-
-    return Scaffold(
-      backgroundColor: ColorConsts.kBackgroundColor,
-      appBar: appBar,
-      body: _buildBody(),
-    );
+    return _buildBody();
   }
 
   Widget _buildBody() {

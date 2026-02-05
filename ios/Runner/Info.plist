@@ -13,6 +13,7 @@
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
 	<string>QAP</string>
+	
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -46,6 +47,23 @@
 		<key>NSAllowsArbitraryLoadsInWebContent</key>
 		<true/>
 	</dict>
+	<key>NSAppTransportSecurity</key>
+<dict>
+    <key>NSAllowsArbitraryLoads</key>
+    <true/>
+    <!-- Or, better, allow only your staging host -->
+    <!--
+    <key>NSExceptionDomains</key>
+    <dict>
+        <key>staging.yourdomain.com</key>
+        <dict>
+            <key>NSExceptionAllowsInsecureHTTPLoads</key>
+            <true/>
+        </dict>
+    </dict>
+    -->
+</dict>
+
 	<key>NSCameraUsageDescription</key>
 	<string>QAP requires access to your photo library in order to share images in chat.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>

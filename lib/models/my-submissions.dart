@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:qap/models/packages.dart';
 import 'package:qap/models/user.dart';
-import 'package:qap/screens/feed-screen/feed-screen.dart';
+import 'package:qap/screens/explore/tabs/feed-screen.dart';
 
 class SubmissionsModel {
   SubmissionsModel({

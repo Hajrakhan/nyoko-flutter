@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:qap/Utils/functions/api.dart';
-import 'package:qap/screens/feed-screen/feed-screen.dart';
+import 'package:qap/screens/explore/tabs/feed-screen.dart';
 import 'package:qap/splash/auth_controller.dart';
 
 class FeedService {

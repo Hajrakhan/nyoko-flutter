@@ -23,7 +23,6 @@ dependencies:
   meta_seo: ^3.0.9
   flutter_pdfview: ^1.2.5
   syncfusion_flutter_pdfviewer: ^30.2.6
-  flutter_file_dialog: ^3.0.2
   flutter_dotenv: ^5.0.2
   http: ^1.1.0
   localstorage: ^4.0.0+1
@@ -74,7 +73,6 @@ dependencies:
   firebase_analytics: ^11.3.5
   firebase_messaging: ^15.1.5
   geolocator: ^14.0.2
-  open_file_manager: ^1.0.2
   zipy_flutter: ^0.0.1
 
   flutter_localizations:

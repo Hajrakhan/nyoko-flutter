@@ -3,15 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:meta_seo/meta_seo.dart';
-import 'package:qap/Utils/functions/encryption.dart';
 import 'package:qap/Utils/routes/app_routes_list.dart';
 import 'package:qap/Utils/navigation/bottombarnew.dart';
 import 'package:qap/auth/controller/login_controller.dart';
-import 'package:qap/not-used-screen/bookings/view-bookings/screens/bookings_screen-app.dart';
-import 'package:qap/screens/map-screens/map_screen.dart';
+import 'package:qap/screens/explore/explore.dart';
+import 'package:qap/screens/happening_now/happening_now.dart';
+import 'package:qap/screens/happening_now/tabs/events_tab.dart';
 import 'package:qap/screens/notifications/screens/notifications/notifications.dart';
 import 'package:qap/Utils/consts/routes.dart';
-import 'package:qap/screens/feed-screen/feed-screen.dart';
 import 'package:qap/splash/auth_controller.dart';
 import 'package:qap/splash/splash_screen.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
@@ -67,16 +66,10 @@ GoRouter appRoutes = GoRouter(
           path: '/${AppRoutes.feedScreen}',
           parentNavigatorKey: _shellNavigatorKey,
           redirect: (context, state) {
-            final path = state.uri.toString();
-
-            if (kIsWeb && state.fullPath == '/${{AppRoutes.feedScreen}}') {
-              js.WebFunctions().openUrl('/${AppRoutes.feedScreen}');
-            }
-
             return null;
           },
           builder: (BuildContext context, state) {
-            return FeedScreen();
+            return ExploreScreen();
           },
           routes: [
             AppRouteList().locationDetailScreen(_shellNavigatorKey),
@@ -100,7 +93,8 @@ GoRouter appRoutes = GoRouter(
             return null;
           },
           builder: (BuildContext context, state) {
-            return MapScreen();
+            // return MapScreen();\
+            return HappeningNowScreen();
           },
           routes: [
             AppRouteList().locationDetailScreen(_shellNavigatorKey),

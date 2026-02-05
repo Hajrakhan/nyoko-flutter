@@ -196,438 +196,425 @@ class _HomeScreenMapState extends State<HomeScreenMap> {
             ? _getLocationsForCarousel()
             : <ExploreLocation>[];
 
-    return Scaffold(
-        backgroundColor: ColorConsts.kBackgroundColor,
-        extendBodyBehindAppBar: true,
-        appBar: _isFilterModalOpen ? null : appBarWithNotification(context),
-        body: Stack(children: [
-          // Main content
-          Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Column(
-                children: [
-                  // Top spacing
-                  SizedBox(
-                      height:
-                          kToolbarHeight + MediaQuery.of(context).padding.top),
-                  // Search bar - always visible
-                  Container(
-                    width: MediaQuery.of(context).size.width,
-                    child: autoCompleteTextField(),
-                  ),
-                  // Selected Filters Tags
-                  FilterTags(controller: controller),
-                  // Map/List switch - always visible
-                  Obx(() => controller.showMap.value
-                      ? Container(
-                          height: 56,
-                          padding: const EdgeInsets.symmetric(horizontal: 0),
-                          margin: EdgeInsets.symmetric(
-                              vertical: isTablet ? 20 : 0, horizontal: 0),
-                          decoration: BoxDecoration(
-                            color: ColorConsts.kBackgroundColor,
-                            borderRadius: BorderRadius.circular(16),
-                            boxShadow: [
-                              BoxShadow(
-                                color: ColorConsts.kBackgroundColor
-                                    .withValues(alpha: 0.8),
-                                blurRadius: 20,
-                                offset: const Offset(0, 4),
-                              ),
-                            ],
+    return Stack(children: [
+      // Main content
+      Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Column(
+            children: [
+              // Top spacing
+
+              // Search bar - always visible
+              Container(
+                width: MediaQuery.of(context).size.width,
+                child: autoCompleteTextField(),
+              ),
+              // Selected Filters Tags
+              FilterTags(controller: controller),
+              // Map/List switch - always visible
+              Obx(() => controller.showMap.value
+                  ? Container(
+                      height: 56,
+                      padding: const EdgeInsets.symmetric(horizontal: 0),
+                      margin: EdgeInsets.symmetric(
+                          vertical: isTablet ? 20 : 0, horizontal: 0),
+                      decoration: BoxDecoration(
+                        color: ColorConsts.kBackgroundColor,
+                        borderRadius: BorderRadius.circular(16),
+                        boxShadow: [
+                          BoxShadow(
+                            color: ColorConsts.kBackgroundColor
+                                .withValues(alpha: 0.8),
+                            blurRadius: 20,
+                            offset: const Offset(0, 4),
                           ),
-                          child: Row(
-                            children: [
-                              // Map/List Toggle
-                              GestureDetector(
-                                onTap: () {
-                                  _hideSearchOverlay();
-                                  setState(() {
-                                    controller.selectedSegment =
-                                        controller.selectedSegment == 0 ? 1 : 0;
-                                    // Dismiss card when switching
-                                    // controller.selectedLocation = null;
-                                  });
-                                },
-                                child: Container(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: isTablet ? 20 : 10,
-                                      vertical: isTablet ? 10 : 7),
-                                  decoration: BoxDecoration(
-                                    color: ColorConsts.kBackgroundColor,
-                                    borderRadius: BorderRadius.circular(10),
-                                    border: Border.all(
-                                      color: ColorConsts.kTextColor
-                                          .withValues(alpha: 0.15),
-                                      width: 1.2,
-                                    ),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: ColorConsts.kBackgroundColor
-                                            .withValues(alpha: 0.12),
-                                        blurRadius: 8,
-                                        offset: const Offset(0, 2),
-                                      ),
-                                    ],
-                                  ),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Icon(
-                                        controller.selectedSegment == 0
-                                            ? Icons.location_on_outlined
-                                            : CupertinoIcons.map,
-                                        size: isTablet ? 30 : 22,
-                                        color: ColorConsts.kTextColor,
-                                      ),
-                                      const SizedBox(width: 8),
-                                      Text(
-                                        controller.selectedSegment == 0
-                                            ? "Locations"
-                                            : "Map",
-                                        style: TextStyle(
-                                          color: ColorConsts.kTextColor,
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: isTablet ? 22 : 15,
-                                        ),
-                                      )
-                                    ],
-                                  ),
+                        ],
+                      ),
+                      child: Row(
+                        children: [
+                          // Map/List Toggle
+                          GestureDetector(
+                            onTap: () {
+                              _hideSearchOverlay();
+                              setState(() {
+                                controller.selectedSegment =
+                                    controller.selectedSegment == 0 ? 1 : 0;
+                                // Dismiss card when switching
+                                // controller.selectedLocation = null;
+                              });
+                            },
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: isTablet ? 20 : 10,
+                                  vertical: isTablet ? 10 : 7),
+                              decoration: BoxDecoration(
+                                color: ColorConsts.kBackgroundColor,
+                                borderRadius: BorderRadius.circular(10),
+                                border: Border.all(
+                                  color: ColorConsts.kTextColor
+                                      .withValues(alpha: 0.15),
+                                  width: 1.2,
                                 ),
-                              ),
-
-                              const Spacer(),
-
-                              // Filter Icon
-                              GestureDetector(
-                                onTap: () {
-                                  _hideSearchOverlay();
-                                  setState(() {
-                                    _isFilterModalOpen = !_isFilterModalOpen;
-                                  });
-                                },
-                                child: Container(
-                                  padding: EdgeInsets.all(isTablet ? 12 : 8),
-                                  decoration: BoxDecoration(
-                                    color:
-                                        (controller.selectedCategoryId.value
-                                                    .isNotEmpty ||
-                                                controller.selectedMood.value
-                                                    .isNotEmpty ||
-                                                controller.selectedDemographic
-                                                    .value.isNotEmpty ||
-                                                controller.selectedType.value
-                                                    .isNotEmpty ||
-                                                controller.selectedBudget.value
-                                                    .isNotEmpty ||
-                                                controller.selectedTime.value
-                                                    .isNotEmpty ||
-                                                controller.selectedTimeOfTheDay
-                                                    .value.isNotEmpty)
-                                            ? ColorConsts.blueColor
-                                            : ColorConsts.kInputFieldColor,
-                                    borderRadius: BorderRadius.circular(10),
-                                    border: Border.all(
-                                      color: (controller.selectedCategoryId
-                                                  .value.isNotEmpty ||
-                                              controller.selectedMood.value
-                                                  .isNotEmpty ||
-                                              controller.selectedDemographic
-                                                  .value.isNotEmpty ||
-                                              controller.selectedType.value
-                                                  .isNotEmpty ||
-                                              controller.selectedBudget.value
-                                                  .isNotEmpty ||
-                                              controller.selectedTime.value
-                                                  .isNotEmpty ||
-                                              controller.selectedTimeOfTheDay
-                                                  .value.isNotEmpty)
-                                          ? ColorConsts.blueColor
-                                          : ColorConsts.kTextColor
-                                              .withValues(alpha: 0.15),
-                                      width: 1.2,
-                                    ),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: (controller.selectedCategoryId
-                                                    .value.isNotEmpty ||
-                                                controller.selectedMood.value
-                                                    .isNotEmpty ||
-                                                controller.selectedDemographic
-                                                    .value.isNotEmpty ||
-                                                controller.selectedType.value
-                                                    .isNotEmpty ||
-                                                controller.selectedBudget.value
-                                                    .isNotEmpty ||
-                                                controller.selectedTime.value
-                                                    .isNotEmpty ||
-                                                controller.selectedTimeOfTheDay
-                                                    .value.isNotEmpty)
-                                            ? ColorConsts.blueColor
-                                                .withValues(alpha: 0.3)
-                                            : ColorConsts.kBackgroundColor
-                                                .withValues(alpha: 0.12),
-                                        blurRadius: 8,
-                                        offset: const Offset(0, 2),
-                                      ),
-                                    ],
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: ColorConsts.kBackgroundColor
+                                        .withValues(alpha: 0.12),
+                                    blurRadius: 8,
+                                    offset: const Offset(0, 2),
                                   ),
-                                  child: Icon(
-                                    Icons.tune,
-                                    size: isTablet ? 24 : 20,
-                                    color:
-                                        (controller.selectedCategoryId.value
-                                                    .isNotEmpty ||
-                                                controller.selectedMood.value
-                                                    .isNotEmpty ||
-                                                controller.selectedDemographic
-                                                    .value.isNotEmpty ||
-                                                controller.selectedType.value
-                                                    .isNotEmpty ||
-                                                controller.selectedBudget.value
-                                                    .isNotEmpty ||
-                                                controller.selectedTime.value
-                                                    .isNotEmpty ||
-                                                controller.selectedTimeOfTheDay
-                                                    .value.isNotEmpty)
-                                            ? Colors.white
-                                            : ColorConsts.kTextColor,
-                                  ),
-                                ),
+                                ],
                               ),
-
-                              const SizedBox(width: 12),
-
-                              // Location Count
-                              // Obx(
-                              //   () => Text(
-                              //     '${controller.mapLocations.length} locations',
-                              //     style: TextStyle(
-                              //         color: ColorConsts.kBodyTextColor,
-                              //         fontSize: isTablet ? 22 : 15,
-                              //         fontWeight: FontWeight.bold),
-                              //   ),
-                              // )
-                            ],
-                          ),
-                        )
-                      : SizedBox()),
-                  // Content area with IndexedStack
-                  Obx(() => controller.showMap.value
-                      ? Expanded(
-                          child: IndexedStack(
-                            index: controller.selectedSegment,
-                            children: [
-                              // Map view
-                              Stack(
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Positioned.fill(child: Obx(() {
-                                    // Access reactive values to ensure Obx rebuilds when they change
-                                    final _ = controller.currentZoom.value;
-                                    final __ = controller.showHeatmap.value;
-                                    final ___ = controller.heatmapPoints.length;
-                                    final ____ = controller.mapLocations.length;
-                                    // Access visible bounds to trigger rebuild when it changes
-                                    final _____ = _visibleBounds;
-                                    return GoogleMap(
-                                      mapType: MapType.normal,
-                                      initialCameraPosition:
-                                          _initialCameraPosition,
-                                      // Qatar-only bounds
-
-                                      minMaxZoomPreference:
-                                          const MinMaxZoomPreference(7, 20),
-                                      markers: _buildMarkers(
-                                          controller.mapLocations),
-                                      heatmaps: _buildHeatmaps(),
-                                      onTap: (LatLng location) {
-                                        _handleMapTap(location);
-                                      },
-                                      onCameraMove:
-                                          (CameraPosition position) async {
-                                        controller
-                                            .updateZoomLevel(position.zoom);
-                                        controller.updateMapCenter(
-                                            position.target.latitude,
-                                            position.target.longitude);
-
-                                        // Update visible bounds for filtering locations (throttled)
-                                        final now = DateTime.now();
-                                        if (_mapController != null &&
-                                            (_lastBoundsUpdate == null ||
-                                                now.difference(
-                                                        _lastBoundsUpdate!) >
-                                                    _boundsUpdateInterval)) {
-                                          try {
-                                            final bounds = await _mapController!
-                                                .getVisibleRegion();
-                                            setState(() {
-                                              _visibleBounds = bounds;
-                                              _lastBoundsUpdate = now;
-                                            });
-                                          } catch (e) {
-                                            // If getting bounds fails, continue without filtering
-                                            print(
-                                                'Error getting visible bounds: $e');
-                                          }
-                                        }
-
-                                        // Pre-generate place name icons for visible locations when zooming to 18+
-                                        if (position.zoom >=
-                                            controller.placeNameZoomThreshold) {
-                                          _preGeneratePlaceNameIcons();
-                                        } else if (position.zoom >=
-                                            controller.heatmapZoomThreshold) {
-                                          // Pre-generate category icons when showing individual markers
-                                          _preGenerateCategoryIcons();
-                                        }
-                                      },
-                                      onMapCreated: (controllerMap) async {
-                                        await controllerMap
-                                            .setMapStyle(darkMapStyle);
-
-                                        // Get initial visible bounds
-                                        try {
-                                          final bounds = await controllerMap
-                                              .getVisibleRegion();
-                                          setState(() {
-                                            _visibleBounds = bounds;
-                                          });
-                                        } catch (e) {
-                                          print(
-                                              'Error getting initial visible bounds: $e');
-                                        }
-
-                                        if (currentLocation != null) {
-                                          controllerMap.animateCamera(
-                                            CameraUpdate.newLatLngZoom(
-                                              currentLocation!,
-                                              12,
-                                            ),
-                                          );
-                                          currentLocation = null;
-                                        } else if (controller
-                                                .selectedLocation !=
-                                            null) {
-                                          if (controller.selectedLocation!
-                                                      .latitude !=
-                                                  0.0 &&
-                                              controller.selectedLocation!
-                                                      .longitude !=
-                                                  0.0) {
-                                            controllerMap.animateCamera(
-                                              CameraUpdate.newLatLngZoom(
-                                                LatLng(
-                                                    controller.selectedLocation!
-                                                        .latitude,
-                                                    controller.selectedLocation!
-                                                        .longitude),
-                                                15,
-                                              ),
-                                            );
-                                          }
-                                        }
-
-                                        if (!_isMapCreated &&
-                                            !_controller.isCompleted) {
-                                          _isMapCreated = true;
-                                          _mapController = controllerMap;
-                                          _controller.complete(controllerMap);
-
-                                          // Update visible bounds after map is ready
-                                          try {
-                                            final bounds = await controllerMap
-                                                .getVisibleRegion();
-                                            setState(() {
-                                              _visibleBounds = bounds;
-                                            });
-                                          } catch (e) {
-                                            print(
-                                                'Error getting visible bounds after map ready: $e');
-                                          }
-                                        }
-                                      },
-                                      myLocationEnabled: true,
-                                      myLocationButtonEnabled: false,
-                                      zoomControlsEnabled: false,
-                                      buildingsEnabled: false,
-                                      mapToolbarEnabled: false,
-                                      scrollGesturesEnabled: true,
-                                      zoomGesturesEnabled: true,
-                                    );
-                                  })),
-                                  Positioned(
-                                    bottom: 20,
-                                    right: 20,
-                                    child: FloatingActionButton(
-                                      backgroundColor: Colors.white,
-                                      shape: const CircleBorder(),
-                                      onPressed: _goToMyLocation,
-                                      child: const Icon(Icons.my_location,
-                                          color: Colors.black),
-                                    ),
+                                  Icon(
+                                    controller.selectedSegment == 0
+                                        ? Icons.location_on_outlined
+                                        : CupertinoIcons.map,
+                                    size: isTablet ? 30 : 22,
+                                    color: ColorConsts.kTextColor,
                                   ),
-                                  if (carouselLocations.isNotEmpty)
-                                    _buildLocationCarouselOverlay(
-                                        context, carouselLocations),
-                                  Positioned(
-                                    bottom: 0,
-                                    child: Container(
-                                      color: ColorConsts.kBackgroundColor,
-                                      height: 2,
-                                      width: MediaQuery.of(context).size.width,
+                                  const SizedBox(width: 8),
+                                  Text(
+                                    controller.selectedSegment == 0
+                                        ? "Locations"
+                                        : "Map",
+                                    style: TextStyle(
+                                      color: ColorConsts.kTextColor,
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: isTablet ? 22 : 15,
                                     ),
                                   )
                                 ],
                               ),
-                              // List view
-                              controller.mapLocations.isEmpty
-                                  ? const Center(
-                                      child: Text('No locations found'))
-                                  : Obx(() => ListView.builder(
-                                        padding: const EdgeInsets.only(
-                                            bottom: 100, top: 16),
-                                        itemCount:
-                                            controller.mapLocations.length,
-                                        itemBuilder: (context, index) {
-                                          final location =
-                                              controller.mapLocations[index];
-                                          return LocationCard(
-                                            location: location,
-                                            onTap: () async {
-                                              GoRouter.of(context).go(
-                                                  '/home/location/${location.slug}?place_id=${location.googlePlacesId}');
-                                            },
-                                          );
-                                        },
-                                      )),
+                            ),
+                          ),
+
+                          const Spacer(),
+
+                          // Filter Icon
+                          GestureDetector(
+                            onTap: () {
+                              _hideSearchOverlay();
+                              setState(() {
+                                _isFilterModalOpen = !_isFilterModalOpen;
+                              });
+                            },
+                            child: Container(
+                              padding: EdgeInsets.all(isTablet ? 12 : 8),
+                              decoration: BoxDecoration(
+                                color: (controller.selectedCategoryId.value
+                                            .isNotEmpty ||
+                                        controller
+                                            .selectedMood.value.isNotEmpty ||
+                                        controller.selectedDemographic.value
+                                            .isNotEmpty ||
+                                        controller
+                                            .selectedType.value.isNotEmpty ||
+                                        controller
+                                            .selectedBudget.value.isNotEmpty ||
+                                        controller
+                                            .selectedTime.value.isNotEmpty ||
+                                        controller.selectedTimeOfTheDay.value
+                                            .isNotEmpty)
+                                    ? ColorConsts.blueColor
+                                    : ColorConsts.kInputFieldColor,
+                                borderRadius: BorderRadius.circular(10),
+                                border: Border.all(
+                                  color: (controller.selectedCategoryId.value
+                                              .isNotEmpty ||
+                                          controller
+                                              .selectedMood.value.isNotEmpty ||
+                                          controller.selectedDemographic.value
+                                              .isNotEmpty ||
+                                          controller
+                                              .selectedType.value.isNotEmpty ||
+                                          controller.selectedBudget.value
+                                              .isNotEmpty ||
+                                          controller
+                                              .selectedTime.value.isNotEmpty ||
+                                          controller.selectedTimeOfTheDay.value
+                                              .isNotEmpty)
+                                      ? ColorConsts.blueColor
+                                      : ColorConsts.kTextColor
+                                          .withValues(alpha: 0.15),
+                                  width: 1.2,
+                                ),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color:
+                                        (controller.selectedCategoryId.value
+                                                    .isNotEmpty ||
+                                                controller.selectedMood.value
+                                                    .isNotEmpty ||
+                                                controller.selectedDemographic
+                                                    .value.isNotEmpty ||
+                                                controller.selectedType.value
+                                                    .isNotEmpty ||
+                                                controller.selectedBudget.value
+                                                    .isNotEmpty ||
+                                                controller.selectedTime.value
+                                                    .isNotEmpty ||
+                                                controller.selectedTimeOfTheDay
+                                                    .value.isNotEmpty)
+                                            ? ColorConsts.blueColor.withValues(
+                                                alpha: 0.3)
+                                            : ColorConsts.kBackgroundColor
+                                                .withValues(alpha: 0.12),
+                                    blurRadius: 8,
+                                    offset: const Offset(0, 2),
+                                  ),
+                                ],
+                              ),
+                              child: Icon(
+                                Icons.tune,
+                                size: isTablet ? 24 : 20,
+                                color: (controller.selectedCategoryId.value
+                                            .isNotEmpty ||
+                                        controller
+                                            .selectedMood.value.isNotEmpty ||
+                                        controller.selectedDemographic.value
+                                            .isNotEmpty ||
+                                        controller
+                                            .selectedType.value.isNotEmpty ||
+                                        controller
+                                            .selectedBudget.value.isNotEmpty ||
+                                        controller
+                                            .selectedTime.value.isNotEmpty ||
+                                        controller.selectedTimeOfTheDay.value
+                                            .isNotEmpty)
+                                    ? Colors.white
+                                    : ColorConsts.kTextColor,
+                              ),
+                            ),
+                          ),
+
+                          const SizedBox(width: 12),
+
+                          // Location Count
+                          // Obx(
+                          //   () => Text(
+                          //     '${controller.mapLocations.length} locations',
+                          //     style: TextStyle(
+                          //         color: ColorConsts.kBodyTextColor,
+                          //         fontSize: isTablet ? 22 : 15,
+                          //         fontWeight: FontWeight.bold),
+                          //   ),
+                          // )
+                        ],
+                      ),
+                    )
+                  : SizedBox()),
+              // Content area with IndexedStack
+              Obx(() => controller.showMap.value
+                  ? Expanded(
+                      child: IndexedStack(
+                        index: controller.selectedSegment,
+                        children: [
+                          // Map view
+                          Stack(
+                            children: [
+                              Positioned.fill(child: Obx(() {
+                                // Access reactive values to ensure Obx rebuilds when they change
+                                final _ = controller.currentZoom.value;
+                                final __ = controller.showHeatmap.value;
+                                final ___ = controller.heatmapPoints.length;
+                                final ____ = controller.mapLocations.length;
+                                // Access visible bounds to trigger rebuild when it changes
+                                final _____ = _visibleBounds;
+                                return GoogleMap(
+                                  mapType: MapType.normal,
+                                  initialCameraPosition: _initialCameraPosition,
+                                  // Qatar-only bounds
+
+                                  minMaxZoomPreference:
+                                      const MinMaxZoomPreference(7, 20),
+                                  markers:
+                                      _buildMarkers(controller.mapLocations),
+                                  heatmaps: _buildHeatmaps(),
+                                  onTap: (LatLng location) {
+                                    _handleMapTap(location);
+                                  },
+                                  onCameraMove:
+                                      (CameraPosition position) async {
+                                    controller.updateZoomLevel(position.zoom);
+                                    controller.updateMapCenter(
+                                        position.target.latitude,
+                                        position.target.longitude);
+
+                                    // Update visible bounds for filtering locations (throttled)
+                                    final now = DateTime.now();
+                                    if (_mapController != null &&
+                                        (_lastBoundsUpdate == null ||
+                                            now.difference(_lastBoundsUpdate!) >
+                                                _boundsUpdateInterval)) {
+                                      try {
+                                        final bounds = await _mapController!
+                                            .getVisibleRegion();
+                                        setState(() {
+                                          _visibleBounds = bounds;
+                                          _lastBoundsUpdate = now;
+                                        });
+                                      } catch (e) {
+                                        // If getting bounds fails, continue without filtering
+                                        print(
+                                            'Error getting visible bounds: $e');
+                                      }
+                                    }
+
+                                    // Pre-generate place name icons for visible locations when zooming to 18+
+                                    if (position.zoom >=
+                                        controller.placeNameZoomThreshold) {
+                                      _preGeneratePlaceNameIcons();
+                                    } else if (position.zoom >=
+                                        controller.heatmapZoomThreshold) {
+                                      // Pre-generate category icons when showing individual markers
+                                      _preGenerateCategoryIcons();
+                                    }
+                                  },
+                                  onMapCreated: (controllerMap) async {
+                                    await controllerMap
+                                        .setMapStyle(darkMapStyle);
+
+                                    // Get initial visible bounds
+                                    try {
+                                      final bounds = await controllerMap
+                                          .getVisibleRegion();
+                                      setState(() {
+                                        _visibleBounds = bounds;
+                                      });
+                                    } catch (e) {
+                                      print(
+                                          'Error getting initial visible bounds: $e');
+                                    }
+
+                                    if (currentLocation != null) {
+                                      controllerMap.animateCamera(
+                                        CameraUpdate.newLatLngZoom(
+                                          currentLocation!,
+                                          12,
+                                        ),
+                                      );
+                                      currentLocation = null;
+                                    } else if (controller.selectedLocation !=
+                                        null) {
+                                      if (controller
+                                                  .selectedLocation!.latitude !=
+                                              0.0 &&
+                                          controller.selectedLocation!
+                                                  .longitude !=
+                                              0.0) {
+                                        controllerMap.animateCamera(
+                                          CameraUpdate.newLatLngZoom(
+                                            LatLng(
+                                                controller
+                                                    .selectedLocation!.latitude,
+                                                controller.selectedLocation!
+                                                    .longitude),
+                                            15,
+                                          ),
+                                        );
+                                      }
+                                    }
+
+                                    if (!_isMapCreated &&
+                                        !_controller.isCompleted) {
+                                      _isMapCreated = true;
+                                      _mapController = controllerMap;
+                                      _controller.complete(controllerMap);
+
+                                      // Update visible bounds after map is ready
+                                      try {
+                                        final bounds = await controllerMap
+                                            .getVisibleRegion();
+                                        setState(() {
+                                          _visibleBounds = bounds;
+                                        });
+                                      } catch (e) {
+                                        print(
+                                            'Error getting visible bounds after map ready: $e');
+                                      }
+                                    }
+                                  },
+                                  myLocationEnabled: true,
+                                  myLocationButtonEnabled: false,
+                                  zoomControlsEnabled: false,
+                                  buildingsEnabled: false,
+                                  mapToolbarEnabled: false,
+                                  scrollGesturesEnabled: true,
+                                  zoomGesturesEnabled: true,
+                                );
+                              })),
+                              Positioned(
+                                bottom: 20,
+                                right: 20,
+                                child: FloatingActionButton(
+                                  backgroundColor: Colors.white,
+                                  shape: const CircleBorder(),
+                                  onPressed: _goToMyLocation,
+                                  child: const Icon(Icons.my_location,
+                                      color: Colors.black),
+                                ),
+                              ),
+                              if (carouselLocations.isNotEmpty)
+                                _buildLocationCarouselOverlay(
+                                    context, carouselLocations),
+                              Positioned(
+                                bottom: 0,
+                                child: Container(
+                                  color: ColorConsts.kBackgroundColor,
+                                  height: 2,
+                                  width: MediaQuery.of(context).size.width,
+                                ),
+                              )
                             ],
                           ),
-                        )
-                      : Expanded(
-                          child: GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTap: _hideSearchOverlay,
-                            child: const SizedBox(),
-                          ),
-                        )),
-                ],
-              )),
+                          // List view
+                          controller.mapLocations.isEmpty
+                              ? const Center(child: Text('No locations found'))
+                              : Obx(() => ListView.builder(
+                                    padding: const EdgeInsets.only(
+                                        bottom: 100, top: 16),
+                                    itemCount: controller.mapLocations.length,
+                                    itemBuilder: (context, index) {
+                                      final location =
+                                          controller.mapLocations[index];
+                                      return LocationCard(
+                                        location: location,
+                                        onTap: () async {
+                                          GoRouter.of(context).go(
+                                              '/home/location/${location.slug}?place_id=${location.googlePlacesId}');
+                                        },
+                                      );
+                                    },
+                                  )),
+                        ],
+                      ),
+                    )
+                  : Expanded(
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: _hideSearchOverlay,
+                        child: const SizedBox(),
+                      ),
+                    )),
+            ],
+          )),
 
-          if (_isFilterModalOpen)
-            MapFilterModal(
-              controller: controller,
-              onClose: () {
-                setState(() {
-                  _isFilterModalOpen = false;
-                });
-              },
-              onShowResults: () {
-                // _autoSelectLocationWithId(locationId);
-              },
-            ),
-          // )
-          // ]);
-        ]));
+      if (_isFilterModalOpen)
+        MapFilterModal(
+          controller: controller,
+          onClose: () {
+            setState(() {
+              _isFilterModalOpen = false;
+            });
+          },
+          onShowResults: () {
+            // _autoSelectLocationWithId(locationId);
+          },
+        ),
+      // )
+      // ]);
+    ]);
   }
 }
