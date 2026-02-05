@@ -47,15 +47,6 @@ class _HappeningNowState extends State<EventsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
-      appBar: AppBar(
-        title: Text(
-          'Happening Now',
-          style: AppStyles.headingSemiBold(color: Colors.white),
-        ),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        centerTitle: false,
-      ),
       body: Column(
         children: [
           // _buildSearchAndFilters(),
