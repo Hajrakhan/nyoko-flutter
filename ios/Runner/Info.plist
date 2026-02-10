@@ -13,6 +13,7 @@
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
 	<string>Nyoko</string>
+	
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -46,10 +47,29 @@
 		<key>NSAllowsArbitraryLoadsInWebContent</key>
 		<true/>
 	</dict>
+	<key>NSAppTransportSecurity</key>
+<dict>
+    <key>NSAllowsArbitraryLoads</key>
+    <true/>
+    <!-- Or, better, allow only your staging host -->
+    <!--
+    <key>NSExceptionDomains</key>
+    <dict>
+        <key>staging.yourdomain.com</key>
+        <dict>
+            <key>NSExceptionAllowsInsecureHTTPLoads</key>
+            <true/>
+        </dict>
+    </dict>
+    -->
+</dict>
+
 	<key>NSCameraUsageDescription</key>
 	<string>Nyoko requires access to your photo library in order to share images in chat.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Nyoko does not need access to your current location. However, the Google Maps Flutter package requires access to display the user's location. We have disabled this feature within the app.</string>
+	<string>Nyoko needs your location to display nearby spots and personalize your travel journey.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Nyoko needs your location to display nearby spots and personalize your travel journey.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Nyoko requires acess to your photo library to save images of photoshoot in your photos</string>
 	<key>NSPhotoLibraryUsageDescription</key>
@@ -65,6 +85,7 @@
 	<true/>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
+	
 	<key>UIMainStoryboardFile</key>
 	<string>Main</string>
 	<key>UISupportedInterfaceOrientations</key>
@@ -73,6 +94,25 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+<key>CFBundleURLTypes</key>
+<array>
+  <dict>
+    <key>CFBundleTypeRole</key>
+    <string>Editor</string>
+    <key>CFBundleURLSchemes</key>
+    <array>
+      <string>com.googleusercontent.apps.757625573314-be2jeahh8arvhgo11qun58463ot0kmno</string>
+    </array>
+  </dict>
+</array>
+<key>CFBundleLocalizations</key>
+<array>
+  <string>ar</string>
+</array>
+
+<key>GoogleService-Info</key>
+<string>GoogleService-Info.plist</string>
+
 	<key>UISupportedInterfaceOrientations~ipad</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
