@@ -1,16 +1,16 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qap/Utils/consts/alignment_consts.dart';
-import 'package:qap/Utils/consts/color_consts.dart';
-import 'package:qap/Utils/functions/validators.dart';
-import 'package:qap/Utils/reused-widgets/button.dart';
-import 'package:qap/Utils/reused-widgets/infowidget.dart';
-import 'package:qap/Utils/text_consts/app_strings.dart';
-import 'package:qap/Utils/text_consts/text_field_hints.dart';
-import 'package:qap/auth/controller/reset_password_controller.dart';
-import 'package:qap/auth/widgets/web-resued-widget.dart';
-import 'package:qap/screens/settings/profile/widgets/inpurfeild.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/functions/validators.dart';
+import 'package:nyoko/Utils/reused-widgets/button.dart';
+import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
+import 'package:nyoko/auth/controller/reset_password_controller.dart';
+import 'package:nyoko/auth/widgets/web-resued-widget.dart';
+import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
 
 class ForgotPasswordWeb extends StatelessWidget {
   ForgotPasswordWeb({super.key});

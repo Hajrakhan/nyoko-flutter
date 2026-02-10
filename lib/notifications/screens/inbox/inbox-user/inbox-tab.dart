@@ -1,0 +1,78 @@
+import 'package:contained_tab_bar_view/contained_tab_bar_view.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:nyoko/Utils/functions/tab_bar_properties.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
+import 'package:nyoko/notifications/screens/notifications/reuse-widgets.dart';
+import 'package:nyoko/notifications/tabs/chat-widget.dart';
+import 'package:nyoko/splash/auth_controller.dart';
+
+class InboxTab extends StatelessWidget {
+  final bool isWeb;
+  ChatControllerGetx controllerGetx = Get.find();
+  InboxTab({
+    Key? key,
+    required this.isWeb,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return ContainedTabBarView(
+      onChange: (v) {
+        controllerGetx.tabNumber.value = v;
+        print(v);
+      },
+      tabs: _buildTabs(context),
+      tabBarProperties: TabBarPropertiesGet.app(isScrollable: false),
+      views: _buildViews(),
+    );
+  }
+
+  List<Widget> _buildTabs(context) {
+    final authController = Get.find<AuthController>();
+    final isVerified = authController.isVerifiedPhotographer;
+    final isDataVerified = authController.isDataVerified;
+
+    return [
+      if (isVerified) ...[
+        Obx(() => NotificationResuedWidgets().getTab(
+              "Photographer",
+              controllerGetx.newMessagesCountPhotographer > 0 ? true : false,
+              controllerGetx.newMessagesCountPhotographer.toString(),
+            )),
+        Obx(() => NotificationResuedWidgets().getTab(
+            "Client",
+            controllerGetx.newMessagesCountUser > 0 ? true : false,
+            controllerGetx.newMessagesCountUser.toString())),
+      ] else ...[
+        Obx(
+          () => NotificationResuedWidgets().getTab(
+              "Client",
+              controllerGetx.newMessagesCountUser > 0 ? true : false,
+              controllerGetx.newMessagesCountUser.toString()),
+        ),
+        if (isDataVerified)
+          Obx(() => NotificationResuedWidgets().getTab(
+                "Photographer",
+                controllerGetx.newMessagesCountPhotographer > 0 ? true : false,
+                controllerGetx.newMessagesCountPhotographer.toString(),
+              )),
+      ],
+    ];
+  }
+
+  List<Widget> _buildViews() {
+    String role1 =
+        AuthController().isVerifiedPhotographer ? "photographer" : "user";
+    String role2 =
+        AuthController().isVerifiedPhotographer ? "user" : "photographer";
+
+    final authController = Get.find<AuthController>();
+    final isDataVerified = authController.isDataVerified;
+
+    return [
+      ChatAppWidget(role: role1),
+      if (isDataVerified) ChatAppWidget(role: role2),
+    ];
+  }
+}

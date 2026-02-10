@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:qap/Utils/functions/api.dart';
-import 'package:qap/models/announcement.dart';
+import 'package:nyoko/Utils/functions/api.dart';
+import 'package:nyoko/models/announcement.dart';
 
 class AnnouncementsData {
   static Future<List<AnnouncementModel>> getAnnouncements(

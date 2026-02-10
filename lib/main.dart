@@ -9,22 +9,20 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:meta_seo/meta_seo.dart';
-import 'package:qap/Common/restart.dart';
+import 'package:nyoko/Common/restart.dart';
 
-import 'package:qap/app.dart';
-import 'package:qap/backend/analytics.dart';
-import 'package:qap/backend/notifications.dart';
-import 'package:qap/screens/notifications/controller/chat_controller.dart';
-import 'package:qap/screens/notifications/controller/notification_controller.dart';
+import 'package:nyoko/app.dart';
+import 'package:nyoko/backend/notifications.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
+import 'package:nyoko/notifications/controller/notification_controller.dart';
 import 'package:url_strategy/url_strategy.dart';
 
-import 'package:qap/Utils/functions/web-functions.dart'
-    if (dart.library.io) 'package:qap/Utils/functions/random.dart' as js;
-import 'package:qap/splash/auth_controller.dart';
+import 'package:nyoko/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
+import 'package:nyoko/splash/auth_controller.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 // ignore: depend_on_referenced_packages
 import 'package:firebase_core/firebase_core.dart';
-import 'package:zipy_flutter/zipy_flutter.dart';
 import 'firebase_options.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -43,18 +41,12 @@ Future<void> main() async {
   // Wrap everything in a single zone
   final LocalStorage storage = LocalStorage('nyoko');
   if (kIsWeb) {
-    // MetaSEO().config();
+    MetaSEO().config();
   }
   runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized();
-    Zipy.init(key: '3a58b452');
+    // Zipy.init(key: 'ba06908f');
     await storage.ready;
-
-    // Initialize Analytics (non-blocking)
-    Analytics.initialize().catchError((e) {
-      print('Error initializing analytics: $e');
-    });
-
     AuthController authController = Get.put(AuthController());
     try {
       await authController.tryAutoLogin();

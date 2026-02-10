@@ -6,16 +6,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:qap/Utils/functions/parse_error.dart';
-import 'package:qap/Utils/text_consts/errors/validation_errors.dart';
-import 'package:qap/Utils/text_consts/message_texts.dart';
-import 'package:qap/Utils/text_consts/loading_message.dart';
-import 'package:qap/Utils/consts/routes.dart';
-import 'package:qap/auth/controller/login_controller.dart';
-import 'package:qap/backend/auth.dart';
-import 'package:qap/auth/models/signup.dart';
-import 'package:qap/Utils/functions/facebook_pixel.dart'
-    if (dart.library.io) 'package:qap/Utils/functions/facebook-pixel-app.dart'
+import 'package:nyoko/Utils/functions/parse_error.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
+import 'package:nyoko/Utils/text_consts/loading_message.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/auth/controller/login_controller.dart';
+import 'package:nyoko/backend/auth.dart';
+import 'package:nyoko/auth/models/signup.dart';
+import 'package:nyoko/Utils/functions/facebook_pixel.dart'
+    if (dart.library.io) 'package:nyoko/Utils/functions/facebook-pixel-app.dart'
     as facebookPixel;
 
 class SignupController extends GetxController {

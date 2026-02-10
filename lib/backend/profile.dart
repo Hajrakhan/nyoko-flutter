@@ -1,15 +1,13 @@
 import 'dart:convert';
 
 import 'package:localstorage/localstorage.dart';
-import 'package:qap/Utils/functions/api.dart';
-import 'package:qap/Utils/text_consts/message_texts.dart';
-import 'package:qap/models/currency.dart';
-import 'package:qap/models/dashboard-data.dart';
-import 'package:qap/models/my-shoots.dart';
-import 'package:qap/models/my-submissions.dart';
-import 'package:qap/models/profile.dart';
-import 'package:qap/models/updateemail.dart';
-import 'package:qap/models/updatepassword.dart';
+import 'package:nyoko/Utils/functions/api.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
+import 'package:nyoko/models/currency.dart';
+import 'package:nyoko/models/dashboard-data.dart';
+import 'package:nyoko/models/profile.dart';
+import 'package:nyoko/models/updateemail.dart';
+import 'package:nyoko/models/updatepassword.dart';
 import 'dart:typed_data';
 
 class Profile {
@@ -24,86 +22,6 @@ class Profile {
         return profile!;
       }
       return profile!;
-    } catch (e) {
-      throw Exception(e);
-    }
-  }
-
-  static Future<MySubmissionsModel> getMyMapUploads() async {
-    try {
-      final response = await ApiWrapper.get(
-          "/files/map-location-image-submission/my-submissions/",
-          isauthenticated: true);
-      if (response.statusCode == 200) {
-        MySubmissionsModel mySubmissions =
-            MySubmissionsModel.fromJson(utf8.decode(response.bodyBytes));
-        return mySubmissions;
-      }
-      throw Exception("Failed to get map uploads");
-    } catch (e) {
-      throw Exception(e);
-    }
-  }
-
-  static Future<SubmissionsModel> getMapUploads(String id) async {
-    try {
-      final response = await ApiWrapper.get(
-        "/files/map-location-image-submission/user/${id}",
-      );
-      if (response.statusCode == 200) {
-        SubmissionsModel mySubmissions =
-            SubmissionsModel.fromJson(utf8.decode(response.bodyBytes));
-        return mySubmissions;
-      }
-      throw Exception("Failed to get map uploads");
-    } catch (e) {
-      throw Exception(e);
-    }
-  }
-
-  static Future<MyShootsModel> getSharedWithMe() async {
-    try {
-      final response =
-          await ApiWrapper.get("/files/shared-with-me/", isauthenticated: true);
-      if (response.statusCode == 200) {
-        MyShootsModel mySubmissions =
-            MyShootsModel.fromJson(utf8.decode(response.bodyBytes));
-        return mySubmissions;
-      }
-      throw Exception("Failed to get shared with me");
-    } catch (e) {
-      throw Exception(e);
-    }
-  }
-
-  static Future<MyShootsModel> addShared(int deliverableid) async {
-    try {
-      final response = await ApiWrapper.post(
-        "/files/add-shared/",
-        body: {'deliverable_id': deliverableid},
-        isauthenticated: true,
-      );
-      if (response.statusCode == 200) {
-        MyShootsModel mySubmissions =
-            MyShootsModel.fromJson(utf8.decode(response.bodyBytes));
-        return mySubmissions;
-      }
-      throw Exception("Failed to get shared with me");
-    } catch (e) {
-      throw Exception(e);
-    }
-  }
-
-  static Future<MyShootsModel> getMyShoots() async {
-    try {
-      final response = await ApiWrapper.get("/files/get-all-dilivries/",
-          isauthenticated: true);
-      if (response.statusCode == 200) {
-        MyShootsModel mySubmissions =
-            MyShootsModel.fromJson(utf8.decode(response.bodyBytes));
-        return mySubmissions;
-      }
-      throw Exception("Failed to get map uploads");
     } catch (e) {
       throw Exception(e);
     }

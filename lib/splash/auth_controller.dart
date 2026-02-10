@@ -3,15 +3,16 @@ import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:localstorage/localstorage.dart';
-import 'package:qap/Utils/consts/routes.dart';
-import 'package:qap/Utils/functions/api.dart';
-import 'package:qap/Utils/navigation/bottombarnew.dart';
-import 'package:qap/auth/controller/login_controller.dart';
-import 'package:qap/backend/notifications.dart';
-import 'package:qap/not-used-screen/bookings/view-bookings/controller/booking_controller.dart';
-import 'package:qap/screens/notifications/controller/chat_controller.dart';
-import 'package:qap/screens/notifications/controller/notification_controller.dart';
-import 'package:qap/screens/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/api.dart';
+import 'package:nyoko/Utils/navigation/bottombarnew.dart';
+import 'package:nyoko/auth/controller/login_controller.dart';
+import 'package:nyoko/backend/notifications.dart';
+import 'package:nyoko/bookings/view-bookings/controller/booking_controller.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
+import 'package:nyoko/notifications/controller/notification_controller.dart';
+import 'package:nyoko/notifications/screens/messages/messaging-controller.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
 
 import '../backend/auth.dart';
 
@@ -114,6 +115,7 @@ class AuthController extends GetxController {
     Get.delete<ProfileController>();
     Get.delete<NotificationController>();
     Get.delete<ChatControllerGetx>();
+    Get.delete<MessagingController>();
     Get.find<BottombarController>().onUpdated(0);
     GoRouter.of(context).go('/${AppRoutes.homeScreen}?logout');
   }
@@ -143,21 +145,6 @@ class AuthController extends GetxController {
     return storage.getItem('id');
   }
 
-  String get getPhone {
-    LocalStorage storage = LocalStorage('nyoko');
-    return storage.getItem('phone');
-  }
-
-  String get getUsername {
-    LocalStorage storage = LocalStorage('nyoko');
-    return storage.getItem('username');
-  }
-
-  String get getUserEmail {
-    LocalStorage storage = LocalStorage('nyoko');
-    return storage.getItem('email') ?? '';
-  }
-
   bool get isAuth {
     return Auth.storage.getItem('token') != null;
   }
@@ -173,7 +160,6 @@ class AuthController extends GetxController {
   }
 
   bool get isVerifiedPhotographer {
-    return false;
     LocalStorage storage = LocalStorage('nyoko');
     if (storage.getItem('data_verified') != null) {
       if (storage.getItem('data_verified') &&

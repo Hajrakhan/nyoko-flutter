@@ -9,7 +9,7 @@ class LoadingMessage {
   static String inProgress = 'In progress...';
 
 //SIGN UP
-  static String signupHeading = "Sign up to QAP";
+  static String signupHeading = "Sign up to Nyoko";
   static String alreadyAMember = 'Already a member? ';
   static String termsAndConditions = "Terms and Conditions";
   static String privacyPolicy = 'Privacy Policy';
@@ -18,5 +18,4 @@ class LoadingMessage {
   static String loading = 'Loading...';
   static String updatingEmail = 'Changing email';
   static String changingPassword = 'Changing password...';
-  static String savingPreferences = 'Saving preferences...';
 }

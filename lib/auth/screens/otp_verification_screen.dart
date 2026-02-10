@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:qap/Utils/consts/alignment_consts.dart';
-import 'package:qap/Utils/consts/web-styles.dart';
-import 'package:qap/Utils/text_consts/app_strings.dart';
-import 'package:qap/Utils/consts/app_styles.dart';
-import 'package:qap/Utils/consts/color_consts.dart';
-import 'package:qap/auth/controller/signup_controller.dart';
-import 'package:qap/auth/widgets/reused_widgets.dart';
-import 'package:qap/Utils/reused-widgets/button.dart';
-import 'package:qap/Utils/reused-widgets/infowidget.dart';
-import 'package:qap/auth/widgets/web-resued-widget.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/auth/controller/signup_controller.dart';
+import 'package:nyoko/auth/widgets/reused_widgets.dart';
+import 'package:nyoko/Utils/reused-widgets/button.dart';
+import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
+import 'package:nyoko/auth/widgets/web-resued-widget.dart';
 
 class OtpVerificationScreen extends StatelessWidget {
   final String email;
@@ -19,7 +19,7 @@ class OtpVerificationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, constraints) {
-      if (constraints.maxWidth > 900) {
+      if (constraints.maxWidth > 600) {
         return web(context);
       } else {
         return app(context);

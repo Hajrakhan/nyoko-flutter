@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:qap/Utils/consts/app_styles.dart';
-import 'package:qap/Utils/consts/icons.dart';
-import 'package:qap/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/consts/icons.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
 
 class InfoWidget extends StatefulWidget {
   final String? content;

@@ -21,25 +21,6 @@ class WebFunctions {
     return null;
   }
 
-  Future<void> initGapiClient(String accessToken) async {
-    js.context.callMethod('gapi', [])['load']('client',
-        js.allowInterop(() async {
-      await js.context.callMethod('gapi')['client'].callMethod('init', [
-        {
-          'apiKey': const String.fromEnvironment(
-              'GOOGLE_API_KEY'), // OR hardcode for now
-          'discoveryDocs': [
-            'https://www.googleapis.com/discovery/v1/apis/drive/v3/rest'
-          ],
-        }
-      ]);
-
-      js.context.callMethod('gapi')['client'].callMethod('setToken', [
-        {'access_token': accessToken}
-      ]);
-    }));
-  }
-
   void updatePageTitle(String newTitle) {
     html.document.title = newTitle;
   }

@@ -1,21 +1,21 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
+import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:get/get.dart';
-import 'package:qap/Utils/consts/alignment_consts.dart';
-import 'package:qap/Utils/consts/app_styles.dart';
-import 'package:qap/Utils/consts/color_consts.dart';
-import 'package:qap/Utils/consts/icons.dart';
-import 'package:qap/Utils/consts/web-styles.dart';
-import 'package:qap/Utils/text_consts/app_strings.dart';
-import 'package:qap/Utils/text_consts/errors/validation_errors.dart';
-import 'package:qap/Utils/text_consts/text_field_hints.dart';
-import 'package:qap/auth/controller/login_controller.dart';
-import 'package:qap/auth/widgets/reused_widgets.dart';
-import 'package:qap/Utils/reused-widgets/button.dart';
-import 'package:qap/Utils/reused-widgets/infowidget.dart';
-import 'package:qap/screens/settings/profile/widgets/inpurfeild.dart';
-import 'package:qap/splash/auth_controller.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/consts/web-styles.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
+import 'package:nyoko/Utils/text_consts/text_field_hints.dart';
+import 'package:nyoko/auth/controller/login_controller.dart';
+import 'package:nyoko/auth/widgets/reused_widgets.dart';
+import 'package:nyoko/Utils/reused-widgets/button.dart';
+import 'package:nyoko/Utils/reused-widgets/infowidget.dart';
+import 'package:nyoko/settings/profile/widgets/inpurfeild.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 import '../../Utils/functions/validators.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -31,7 +31,7 @@ class LoginScreen extends StatelessWidget {
         extendBodyBehindAppBar: true,
         extendBody: true,
         body: LayoutBuilder(builder: (context, constraints) {
-          if (constraints.maxWidth > 900) {
+          if (constraints.maxWidth > 600) {
             // Use a wider layout for larger screens
             return web(context);
           } else {
@@ -44,7 +44,7 @@ class LoginScreen extends StatelessWidget {
   Widget web(context) {
     return Center(
       child: Container(
-          width: MediaQuery.of(context).size.width * 0.6,
+          width: AlignmentConstants.formWidth,
           child: SingleChildScrollView(
             child: Obx(() => Form(
                   key: formKey,
@@ -52,15 +52,15 @@ class LoginScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      SizedBox(
-                        child: SvgPicture.asset(
-                          AppIcons.appLogo,
-                          fit: BoxFit.contain,
-                        ),
+                      FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(AppString.appName,
+                              style: WebStyles.H1Bold())),
+                      const SizedBox(
+                        height: 20,
                       ),
                       if (Get.find<AuthController>().redirectAfterLogin != "")
                         Container(
-                          margin: EdgeInsets.only(bottom: 20),
                           width: MediaQuery.of(context).size.width,
                           padding: const EdgeInsets.symmetric(
                               vertical: 8, horizontal: 10),
@@ -107,7 +107,7 @@ class LoginScreen extends StatelessWidget {
                                     "This page requires you to be signed in",
                                     style: TextStyle(
                                       fontFamily: kFontFamily,
-                                      fontSize: 16,
+                                      fontSize: 12,
                                       fontWeight: FontWeight.w600,
                                       color: Color.fromARGB(255, 238, 238, 238),
                                     ),
@@ -117,37 +117,34 @@ class LoginScreen extends StatelessWidget {
                             ),
                           ),
                         ),
+                      const SizedBox(
+                        height: 15,
+                      ),
                       controller.getError != ""
-                          ? Container(
-                              padding: EdgeInsets.symmetric(vertical: 10),
-                              child: InfoWidget(
-                                content: ValidationErrors.invalidEmailPassword,
-                                type: AppString.error,
-                              ))
+                          ? InfoWidget(
+                              content: ValidationErrors.invalidEmailPassword,
+                              type: AppString.error,
+                            )
                           : const SizedBox.shrink(),
+                      const SizedBox(
+                        height: 15,
+                      ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           Text(
                             AppString.recievedInvite,
-                            style: WebStyles.h5Bold(
-                              color: ColorConsts.kBodyTextColor,
+                            style: WebStyles.h8(
+                              ColorConsts.kBodyTextColor,
                             ),
                           ),
                           GestureDetector(
                             onTap: () => controller.signup(context),
                             child: Text(
                               AppString.signupHere,
-                              style: TextStyle(
-                                fontSize: 18,
-                                decoration: TextDecoration.underline,
-                                decorationColor:
-                                    ColorConsts.kHeadingsAndLogosColor,
-                                fontWeight: FontWeight.w600,
-                                fontFamily: kFontFamily,
-                                color: ColorConsts.kHeadingsAndLogosColor,
-                                overflow: TextOverflow.ellipsis,
-                              ),
+                              style: WebStyles.h8SemiBoldUnderlined(
+                                  ColorConsts.kHeadingsAndLogosColor, true,
+                                  letterspacing: 8),
                             ),
                           ),
                         ],
@@ -205,15 +202,11 @@ class LoginScreen extends StatelessWidget {
                         onTap: () => controller.forgetPassword(context),
                         child: Text(
                           AppString.forgetPassword,
-                          style: TextStyle(
-                            fontSize: 18,
-                            decoration: TextDecoration.underline,
-                            decorationColor: ColorConsts.kHeadingsAndLogosColor,
-                            fontWeight: FontWeight.w600,
-                            fontFamily: kFontFamily,
-                            color: ColorConsts.kHeadingsAndLogosColor,
-                            overflow: TextOverflow.ellipsis,
-                          ),
+                          style: WebStyles.h8SemiBoldUnderlined(
+                              ColorConsts.kHeadingsAndLogosColor
+                                  .withOpacity(0.88),
+                              fontWeight: FontWeight.bold,
+                              true),
                         ),
                       ),
                     ],
@@ -224,11 +217,15 @@ class LoginScreen extends StatelessWidget {
   }
 
   Widget app(context) {
+    if (!kIsWeb) {
+      FlutterUxcam.tagScreenName("Login Screen");
+    }
     return GestureDetector(
       onTap: (() => FocusScope.of(context).unfocus()),
       child: Center(
         child: Obx(() => Container(
             padding: EdgeInsets.only(
+              top: 30,
               left: 20,
               right: 20,
               bottom: MediaQuery.of(context).viewInsets.bottom,
@@ -240,13 +237,9 @@ class LoginScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    SizedBox(
-                      height: 300,
-                      width: 300,
-                      child: Image.asset(
-                        AppIcons.appLogo,
-                        fit: BoxFit.contain,
-                      ),
+                    Text(AppString.appName, style: AppStyles.H1Bold()),
+                    const SizedBox(
+                      height: 25,
                     ),
                     if (Get.find<AuthController>().redirectAfterLogin != "")
                       Container(
@@ -306,17 +299,17 @@ class LoginScreen extends StatelessWidget {
                           ),
                         ),
                       ),
+                    SizedBox(
+                      height: 25,
+                    ),
                     controller.getError != ""
-                        ? Padding(
-                            padding: EdgeInsets.only(top: 8),
-                            child: InfoWidget(
-                              content: ValidationErrors.invalidEmailPassword,
-                              type: AppString.error,
-                            ),
+                        ? InfoWidget(
+                            content: ValidationErrors.invalidEmailPassword,
+                            type: AppString.error,
                           )
                         : const SizedBox.shrink(),
                     const SizedBox(
-                      height: 12,
+                      height: 20,
                     ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.start,
@@ -377,7 +370,7 @@ class LoginScreen extends StatelessWidget {
                         },
                         context: context),
                     const SizedBox(
-                      height: 30,
+                      height: 48,
                     ),
                     GestureDetector(
                       onTap: () => controller.forgetPassword(context),
@@ -387,10 +380,6 @@ class LoginScreen extends StatelessWidget {
                             ColorConsts.kHeadingsAndLogosColor, true),
                       ),
                     ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    // LoginWithGoogle(),
                   ],
                 ),
               ),

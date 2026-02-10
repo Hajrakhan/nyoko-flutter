@@ -1,12 +1,12 @@
 import 'dart:convert';
-import 'package:qap/Utils/functions/api.dart';
-import 'package:qap/models/availibility.dart';
-import 'package:qap/models/photogapherProfile.dart';
-import 'package:qap/models/portfolio-images.dart';
-import 'package:qap/models/user.dart';
-import 'package:qap/screens/settings/account_settings/blocked_model.dart';
-import 'package:qap/models/bookmark.dart';
-import 'package:qap/models/template.dart';
+import 'package:nyoko/Utils/functions/api.dart';
+import 'package:nyoko/models/availibility.dart';
+import 'package:nyoko/models/photogapherProfile.dart';
+import 'package:nyoko/models/portfolio-images.dart';
+import 'package:nyoko/models/user.dart';
+import 'package:nyoko/settings/account_settings/blocked_model.dart';
+import 'package:nyoko/models/bookmark.dart';
+import 'package:nyoko/models/template.dart';
 
 class UserData {
   //get user data by id
@@ -128,12 +128,12 @@ class UserData {
     }
   }
 
-  Future<BookmarkedUserModel> getBookmarkImages() async {
+  Future<List<BookmarkedUserModel>> getBookmarkUser() async {
     try {
       var response =
-          await ApiWrapper.get('/files/my-bookmarks', isauthenticated: true);
+          await ApiWrapper.get('/user/bookmarks/', isauthenticated: true);
 
-      BookmarkedUserModel data = bookmarkedModelFromJson(response.body);
+      List<BookmarkedUserModel> data = bookmarkedModelFromJson(response.body);
       return data;
     } catch (e) {
       throw Exception(e);

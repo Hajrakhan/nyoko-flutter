@@ -1,7 +1,7 @@
 class AppString {
   //LOGIN
   static String appName = 'NYOKO';
-  static String recievedInvite = 'Don’t have an account? ';
+  static String recievedInvite = 'Recieved an invite? ';
   static String signupHere = 'Sign up here';
   static String signInButton = 'Sign In';
 
@@ -11,7 +11,7 @@ class AppString {
       'To get started enter the 6-digit invite code sent to your email address.';
 
   //SIGN UP
-  static String signupHeading = "Sign up to QAP";
+  static String signupHeading = "Sign up to Nyoko";
   static String alreadyAMember = 'Already a member? ';
   static String termsAndConditions = "Terms and Conditions";
   static String privacyPolicy = 'Privacy Policy';

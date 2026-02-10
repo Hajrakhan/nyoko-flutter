@@ -1,10 +1,10 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:qap/Utils/consts/alignment_consts.dart';
-import 'package:qap/Utils/reused-widgets/button.dart';
-import 'package:qap/auth/widgets/reused_widgets.dart';
-import 'package:qap/Utils/reused-widgets/backbutton_icon.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/reused-widgets/button.dart';
+import 'package:nyoko/auth/widgets/reused_widgets.dart';
+import 'package:nyoko/Utils/reused-widgets/backbutton_icon.dart';
 
 class SuccessMessageScreen extends StatelessWidget {
   final ScreenArguments args;

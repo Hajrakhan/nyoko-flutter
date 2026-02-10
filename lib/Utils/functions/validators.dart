@@ -1,4 +1,4 @@
-import 'package:qap/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 
 class Validators {
   static String? validateEmail(String? value) {
@@ -117,20 +117,15 @@ class Validators {
     return null;
   }
 
-  static String? phoneValidation(String? value, {bool required = true}) {
+  static String? phoneValidation(String? value) {
     if (value == null || value.trim().isEmpty) {
-      if (required) {
-        return ValidationErrors.emptyPhoneField;
-      } else {
-        return null;
-      }
+      return ValidationErrors.emptyPhoneField;
     }
 
-    final trimmedValue = value!.trim();
+    final trimmedValue = value.trim();
 
     // Check if it's exactly 8 digits and starts with 3, 5, 6, or 7
-    final phoneRegex = RegExp(r'^\d{8}$');
-
+    final phoneRegex = RegExp(r'^[3567]\d{7}$');
     if (!phoneRegex.hasMatch(trimmedValue)) {
       return 'Please enter a valid 8-digit Qatar phone number starting with 3, 5, 6, or 7.';
     }
@@ -141,6 +136,9 @@ class Validators {
   static String? languageValidation(value) => null;
 
   static String? bioValidation(value) {
+    if (value.trim().isEmpty) {
+      return ValidationErrors.emptyBio;
+    }
     return null;
   }
 

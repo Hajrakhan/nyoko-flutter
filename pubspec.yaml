@@ -1,11 +1,11 @@
-name: qap
+name: nyoko
 description: A new Flutter project.
 publish_to: "none"
 
-version: 2.3.3+15
+version: 1.5.0+1
 
 environment:
-  sdk: ">=3.0.0 <4.0.0"
+  sdk: ">=2.18.4 <3.0.0"
 
 dependencies:
   flutter:
@@ -13,8 +13,6 @@ dependencies:
 
   cupertino_icons: ^1.0.2
   flutter_svg: ^2.0.7
-  flutter_screenutil: ^5.9.0
-  video_thumbnail: ^0.5.3
   file_picker: ^8.1.4
   open_file: ^3.0.0
   upgrader: ^11.3.1
@@ -23,6 +21,7 @@ dependencies:
   meta_seo: ^3.0.9
   flutter_pdfview: ^1.2.5
   syncfusion_flutter_pdfviewer: ^30.2.6
+  flutter_file_dialog: ^3.0.2
   flutter_dotenv: ^5.0.2
   http: ^1.1.0
   localstorage: ^4.0.0+1
@@ -44,6 +43,7 @@ dependencies:
   readmore: ^2.2.0
   carousel_slider_plus: ^6.0.0
   url_launcher: ^6.1.7
+  flutter_spinkit: ^5.1.0
   badges: ^3.0.2
   faker: ^2.2.0
   path_provider: ^2.1.1
@@ -53,7 +53,6 @@ dependencies:
   flutter_markdown: ^0.6.14
   # persistent_bottom_nav_bar: ^6.2.1
   pull_to_refresh: ^2.0.0
-  scrollable_positioned_list: ^0.3.8
   flutter_cache_manager: ^3.3.0
   flutter_rating_bar: ^4.0.1
   scrollable_clean_calendar: ^1.4.1
@@ -68,39 +67,28 @@ dependencies:
   google_maps_flutter: ^2.9.0
   flutter_google_places_sdk: ^0.3.6
   get: ^4.6.6
-  uuid: ^4.2.1
   firebase_core: ^3.8.0
   firebase_analytics: ^11.3.5
   firebase_messaging: ^15.1.5
-  geolocator: ^14.0.2
+  open_file_manager: ^1.0.2
   zipy_flutter: ^0.0.1
 
   flutter_localizations:
     sdk: flutter
   rxdart: ^0.27.7
   internet_connection_checker: ^3.0.1
-  dio: ^5.9.0
+  dio: any
   timezone: any
+  flutter_uxcam: ^2.5.5
   carousel_slider: ^5.0.0
   url_strategy: ^0.3.0
   share_plus: ^10.1.4
-  google_sign_in: ^6.2.2
-  video_player: ^2.9.1
+
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^2.0.0
-  flutter_launcher_icons: ^0.14.0
-
-flutter_launcher_icons:
-  android: true
-  ios: true
-  image_path: "assets/icons/qap_logo_square.png"
-  min_sdk_android: 24
-  adaptive_icon_background: "#000000"
-  adaptive_icon_foreground: "assets/icons/qap_logo_square.png"
-  remove_alpha_ios: true
 
 flutter:
   uses-material-design: true
@@ -108,8 +96,8 @@ flutter:
   assets:
     - assets/
     - assets/icons/
-    - assets/category-icons/
-    - assets/map-icons/
+    - assets/charts/
+    - assets/onboard/
     - assets/fonts/
     - assets/fonts/inter/
     - assets/fonts/lato/

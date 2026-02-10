@@ -1,4 +1,4 @@
-import 'package:qap/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
 
 String parseError(dynamic e) {
   if (e is Exception) {
@@ -23,6 +23,7 @@ String parseError(dynamic e) {
 
   return "An unknown error occurred. Please try again.";
 }
+
 
 // String getFirstError(String jsonString) {
 //   try {

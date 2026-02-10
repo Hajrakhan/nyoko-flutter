@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:qap/models/packages.dart';
+import 'package:nyoko/models/packages.dart';
 
 class ProposalModel {
   ProposalModel({

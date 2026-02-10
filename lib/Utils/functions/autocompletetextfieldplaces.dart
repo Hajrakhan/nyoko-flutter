@@ -5,8 +5,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:qap/Utils/consts/env_file.dart';
-import 'package:qap/models/prediction.dart';
+import 'package:nyoko/Utils/consts/env_file.dart';
+import 'package:nyoko/models/prediction.dart';
 
 import 'package:rxdart/subjects.dart';
 import 'package:dio/dio.dart';
@@ -34,22 +34,19 @@ class GooglePlaceAutoCompleteTextField extends StatefulWidget {
   double? containerVerticalPadding;
   FocusNode? focusNode;
   // PlaceType? placeType;
-  Function? onSubmitted;
-  Function? onChange;
   String? language;
 
   GooglePlaceAutoCompleteTextField(
       {required this.textEditingController,
       required this.googleAPIKey,
-      this.debounceTime = 600,
-      this.inputDecoration = const InputDecoration(),
+      this.debounceTime: 600,
+      this.inputDecoration: const InputDecoration(),
       this.itemClick,
       this.isLatLngRequired = true,
-      this.textStyle = const TextStyle(),
-      this.countries = const ["qa"],
+      this.textStyle: const TextStyle(),
+      this.countries,
       this.getPlaceDetailWithLatLng,
       this.itemBuilder,
-      this.onSubmitted,
       this.boxDecoration,
       this.isCrossBtnShown = true,
       this.seperatedBuilder,
@@ -57,14 +54,8 @@ class GooglePlaceAutoCompleteTextField extends StatefulWidget {
       this.containerHorizontalPadding,
       this.containerVerticalPadding,
       this.focusNode,
-      this.onChange = _defaultOnChange,
       // this.placeType,
       this.language = 'en'});
-
-  static void _defaultOnChange(String value) {
-    // do nothing or fallback
-    print("Default handler: $value");
-  }
 
   @override
   _GooglePlaceAutoCompleteTextFieldState createState() =>
@@ -80,6 +71,7 @@ class _GooglePlaceAutoCompleteTextFieldState
   TextEditingController controller = TextEditingController();
   final LayerLink _layerLink = LayerLink();
   bool isSearched = false;
+
   bool isCrossBtn = true;
   late var _dio;
 
@@ -105,14 +97,11 @@ class _GooglePlaceAutoCompleteTextFieldState
           children: [
             Expanded(
               child: TextFormField(
-                textInputAction: TextInputAction.search,
-                onFieldSubmitted: (value) => widget.onSubmitted!(value),
                 decoration: widget.inputDecoration,
                 style: widget.textStyle,
                 controller: widget.textEditingController,
                 focusNode: widget.focusNode ?? FocusNode(),
                 onChanged: (string) {
-                  widget.onChange!(string);
                   subject.add(string);
                   if (widget.isCrossBtnShown) {
                     isCrossBtn = string.isNotEmpty ? true : false;

@@ -1,12 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:get/get.dart';
-import 'package:qap/Utils/functions/api.dart';
-import 'package:qap/models/deliverable.dart';
-import 'package:qap/models/dropboxFile.dart';
-import 'package:qap/models/publicportfolio.dart';
-import 'package:qap/splash/auth_controller.dart';
+import 'package:nyoko/Utils/functions/api.dart';
+import 'package:nyoko/models/deliverable.dart';
+import 'package:nyoko/models/dropboxFile.dart';
 
 class PhotovaultBackend {
   //make dilivery folder
@@ -93,7 +90,7 @@ class PhotovaultBackend {
   Future<DeliverableModel?> getFolder(bookingId) async {
     try {
       final response = await ApiWrapper.get('/files/get-dilivry/$bookingId/',
-          isauthenticated: false);
+          isauthenticated: true);
       if (response.statusCode == 200) {
         final data = json.decode(utf8.decode(response.bodyBytes));
 
@@ -155,55 +152,6 @@ class PhotovaultBackend {
       } else {
         return '';
       }
-    } catch (e) {
-      throw Exception(e);
-    }
-  }
-
-  /// Fetch public portfolio images (paginated)
-  /// [category] is the category name (optional)
-  /// [page] is the page number (optional)
-  /// [token] is the auth token (optional, for authenticated requests)
-  Future<PublicPortfolioPaginatedResponse?> getPublicPortfolioImages({
-    String? category,
-    int? page,
-  }) async {
-    try {
-      String url = '/files/images?';
-      if (category != null && category.isNotEmpty) {
-        url += 'category=${Uri.encodeComponent(category)}&';
-      }
-      if (page != null) {
-        url += 'page=$page&';
-      }
-      // Remove trailing & or ?
-      if (url.endsWith('&') || url.endsWith('?')) {
-        url = url.substring(0, url.length - 1);
-      }
-      bool isLoggedin = Get.find<AuthController>().isUserLoggedIn;
-      final response = await ApiWrapper.get(
-        url,
-        isauthenticated: isLoggedin,
-      );
-      if (response.statusCode == 200) {
-        final data = json.decode(utf8.decode(response.bodyBytes));
-        return PublicPortfolioPaginatedResponse.fromJson(data);
-      } else {
-        return null;
-      }
-    } catch (e) {
-      debugPrint('Error fetching public portfolio images: $e');
-      return null;
-    }
-  }
-
-  //bookmark picture toogle api /files/bookmark-picture/
-  Future<int> bookmarkPicture(int fileId) async {
-    try {
-      final response = await ApiWrapper.post('/files/bookmark-picture/',
-          body: {'file_id': fileId}, isauthenticated: true);
-      print(response.statusCode);
-      return response.statusCode;
     } catch (e) {
       throw Exception(e);
     }

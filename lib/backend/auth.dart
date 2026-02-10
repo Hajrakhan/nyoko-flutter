@@ -1,21 +1,13 @@
 import 'dart:convert';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_sign_in/google_sign_in.dart';
-import 'package:http/http.dart' as http;
+import 'package:http/http.dart';
 import 'package:localstorage/localstorage.dart';
-import 'package:qap/Utils/consts/routes.dart';
-import 'package:qap/Utils/functions/api.dart';
-import 'package:qap/Utils/navigation/bottombarnew.dart';
-import 'package:qap/Utils/text_consts/errors/validation_errors.dart';
-import 'package:qap/auth/models/login.dart';
-import 'package:qap/auth/models/signup.dart';
-import 'package:qap/main.dart';
-import 'package:qap/screens/notifications/controller/chat_controller.dart';
-import 'package:qap/screens/settings/setting-controller.dart';
-import 'package:qap/splash/auth_controller.dart';
-import 'package:qap/backend/analytics.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/api.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/auth/models/login.dart';
+import 'package:nyoko/auth/models/signup.dart';
 
 class Auth {
   static final LocalStorage storage = LocalStorage('nyoko');
@@ -51,30 +43,6 @@ class Auth {
     }
   }
 
-  static autoLogin(String token, String refreshToken, context) async {
-    try {
-      final encodedPayload = token.split('.')[1];
-      final payloadData =
-          utf8.fuse(base64).decode(base64.normalize(encodedPayload));
-      final payload = TokenData.fromJson(jsonDecode(payloadData));
-      storage.setItem('token', token);
-      storage.setItem("is_staff", payload.isStaff);
-      storage.setItem('refresh', refreshToken);
-      storage.setItem('user_id', payload.userId.toString());
-      await Auth.me();
-      Get.lazyPut<ChatControllerGetx>(() => ChatControllerGetx());
-      Get.lazyPut<BottombarController>(() => BottombarController());
-      Get.lazyPut<SettingController>(() => SettingController());
-      InitializationController initializationController =
-          Get.find<InitializationController>();
-      Get.find<AuthController>().isLoggedIn.value = true;
-
-      initializationController.refreshApp();
-    } catch (e) {
-      throw Exception(e);
-    }
-  }
-
   static Future<bool?> checkBlocked(int userId, int photographerId) async {
     try {
       final response = await ApiWrapper.post('/user/check/blocked/',
@@ -93,7 +61,7 @@ class Auth {
 
   //sign up
   // TODO: Not Tested in Integration Tests
-  static Future<http.Response> signUp(SignupModel signup) async {
+  static Future<Response> signUp(SignupModel signup) async {
     try {
       final name = signup.fullName.split(' ');
       String firstName = name[0];
@@ -204,8 +172,6 @@ class Auth {
       if (response.statusCode == 200) {
         storage.setItem(
             'id', json.decode(utf8.decode(response.bodyBytes))['id']);
-        storage.setItem(
-            'phone', json.decode(utf8.decode(response.bodyBytes))['phone']);
         storage.setItem('username',
             json.decode(utf8.decode(response.bodyBytes))['username']);
         storage.setItem(
@@ -216,6 +182,8 @@ class Auth {
             json.decode(utf8.decode(response.bodyBytes))['published']);
         storage.setItem(
             'role', json.decode(utf8.decode(response.bodyBytes))['role']);
+        storage.setItem('currency',
+            json.decode(utf8.decode(response.bodyBytes))['currency']['code']);
       }
       return response.statusCode;
     } catch (e) {
@@ -253,7 +221,7 @@ class Auth {
 
   // /resend_activation/
   // TODO: Not Tested in Integration Tests
-  static Future<http.Response> resendActivation(String email) async {
+  static Future<Response> resendActivation(String email) async {
     try {
       final response = await ApiWrapper.post(
         '/user/resend/otp/',
@@ -286,16 +254,6 @@ class Auth {
     print("loging out");
     String deviceToken = storage.getItem('device_token') ?? '';
     print(deviceToken);
-    final GoogleSignIn _googleSignIn = GoogleSignIn(
-      scopes: [
-        'email',
-        'https://www.googleapis.com/auth/drive',
-        'https://www.googleapis.com/auth/drive.readonly',
-      ],
-    );
-
-    final account = await _googleSignIn.signOut();
-    print(account);
 
     if (deviceToken.isNotEmpty) {
       print("inside if $deviceToken");
@@ -309,8 +267,5 @@ class Auth {
       );
       storage.deleteItem('device_token');
     }
-
-    // Reset analytics completely on logout
-    Analytics.resetAnalytics();
   }
 }

@@ -1,0 +1,300 @@
+import 'package:badges/badges.dart' as badges;
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nyoko/Utils/consts/icons.dart';
+import 'package:nyoko/Utils/routes/app_routes_list.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/functions/common_functions.dart';
+import 'package:nyoko/Utils/consts/alignment_consts.dart';
+import 'package:nyoko/Utils/consts/app_styles.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
+import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
+import 'package:nyoko/Utils/text_consts/app_strings.dart';
+import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
+import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
+
+class RequestCard {
+  Widget view(
+      {required String name,
+      required String location,
+      bool isHistory = false,
+      required String time,
+      required String date,
+      required String message,
+      required String avatar,
+      required String price,
+      required String? totalPrices,
+      required BuildContext context,
+      required bool isPhotographer,
+      required BookingItemBookingModel? bookingItem,
+      BookingModel? booking,
+      String? status}) {
+    return badges.Badge(
+      badgeStyle: const badges.BadgeStyle(
+        padding: EdgeInsets.all(5),
+        shape: badges.BadgeShape.square,
+        badgeColor: Colors.transparent,
+        borderRadius:
+            BorderRadius.all(Radius.circular(AlignmentConstants.borderRadius)),
+      ),
+      position: badges.BadgePosition.topEnd(top: 28, end: 15),
+      badgeContent: statusWidget(status),
+      child: Container(
+        width: double.infinity,
+        margin: const EdgeInsets.symmetric(
+            vertical: AlignmentConstants.spaceBetweenCards),
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          color: ColorConsts.kCardsColor,
+          borderRadius: BorderRadius.circular(AlignmentConstants.borderRadius),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                image(avatar, 25),
+                const SizedBox(
+                  width: 10,
+                ),
+                Flexible(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      nameWidget(name, context),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      locationWidget(location, context,
+                          MediaQuery.of(context).size.width * 0.5)
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            Padding(
+                padding: const EdgeInsets.only(top: 20, bottom: 10),
+                child: bookingMessage(message)),
+            dateAndTime(date, time),
+            //Devider
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+              height: 1,
+              color: ColorConsts.kCardsColor,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                TextButton(
+                  style: TextButton.styleFrom(
+                    backgroundColor: ColorConsts.kSecondaryButtonColor,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(
+                            AlignmentConstants.borderRadius)),
+                  ),
+                  onPressed: () {
+                    String encryptedBookingId =
+                        encodeBookingId(booking!.id.toString());
+                    var currentPath = GoRouter.of(context)
+                        .routerDelegate
+                        .currentConfiguration
+                        .fullPath
+                        .replaceFirst(':id', encryptedBookingId);
+                    if (isHistory) {
+                      Navigator.of(context)
+                          .push(MaterialPageRoute(builder: (context) {
+                        return ViewBookingDetailScreen(bookingId: booking.id!);
+                      }));
+                    } else {
+                      if (currentPath == '/') {
+                        currentPath = '/${AppRoutes.dashbaordScreen}';
+                      }
+
+                      GoRouter.of(context).go(
+                        '$currentPath/${AppRoutes.photoshootDetailScreen}/$encryptedBookingId',
+                      );
+                    }
+                  },
+                  child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 35, vertical: 5),
+                      child: Text('View Details',
+                          style: AppStyles.smallBodySemiBold(
+                            ColorConsts.kBackgroundColor,
+                          ))),
+                ),
+                Text(
+                  CommonFunctions.formatPrice(price),
+                  style: AppStyles.smallBodySemiBold(
+                    ColorConsts.kBodyTextColor,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget dateAndTime(String date, String time) => Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          const Icon(
+            Icons.calendar_today,
+            color: ColorConsts.kBodyTextColor,
+            size: 16,
+          ),
+          Padding(
+            padding: const EdgeInsets.only(left: 7, right: 10),
+            child: Text(date,
+                style: AppStyles.smallBodySemiBold(
+                    ColorConsts.kHeadingsAndLogosColor,
+                    letterspacing: 1.2)),
+          ),
+          const Icon(
+            Icons.access_time,
+            color: ColorConsts.kBodyTextColor,
+            size: 16,
+          ),
+          Padding(
+            padding: const EdgeInsets.only(left: 7),
+            child: Text(time,
+                style: AppStyles.smallBodySemiBold(
+                    ColorConsts.kHeadingsAndLogosColor,
+                    letterspacing: 1.2)),
+          ),
+        ],
+      );
+
+  Widget bookingMessage(String message) => Text(message,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: AppStyles.smallBodySemiBold(ColorConsts.kBodyTextColor));
+
+  Widget statusWidget(status) {
+    IconData icon;
+    Color color;
+    if (status == AppString.pending) {
+      icon = Icons.schedule;
+      color = ColorConsts.kPendingButtonColor;
+    } else if (status == AppString.confirmed ||
+        status == AppString.completed ||
+        status == AppString.delivered) {
+      icon = Icons.check_circle_outline;
+      color = ColorConsts.kAcceptButtonColor;
+    } else if (status == "Discarded") {
+      icon = Icons.delete;
+      color = ColorConsts.kCancelButtonColor;
+    } else if (status == AppString.withdrawn) {
+      icon = Icons.history_rounded;
+      color = ColorConsts.kCancelButtonColor;
+    } else if (status == AppString.cancelled || status == AppString.rejected) {
+      icon = Icons.cancel_outlined;
+      color = ColorConsts.kCancelButtonColor;
+    } else {
+      icon = Icons.device_unknown;
+      color = ColorConsts.kPendingButtonColor;
+    }
+    return Row(children: [
+      Icon(
+        icon,
+        weight: 0.2,
+        color: color,
+        size: 12,
+      ),
+      const SizedBox(
+        width: 2,
+      ),
+      Text(status!.toUpperCase(), style: AppStyles.h10(color: color)),
+    ]);
+  }
+
+  Widget image(avatar, double radius) => avatar == ''
+      ? defaultUserIcon(size: 25, bgcolor: ColorConsts.kBackgroundColor)
+      : CircleAvatar(
+          radius: 25,
+          backgroundColor: ColorConsts.kCardsColor,
+          child: ClipOval(
+            child: imageLoader(avatar, height: 60, width: 60),
+          ),
+        );
+
+  Widget locationWidget(location, context, width) {
+    int wordIndex = 0;
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: [
+        Column(
+          children: [
+            const SizedBox(
+              height: 2,
+            ),
+            Image.asset(
+              AppIcons.locationIcon,
+              height: 12,
+            ),
+          ],
+        ),
+        const SizedBox(
+          width: 4,
+        ),
+        SizedBox(
+          // height: 40,
+          width: width,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                  location == "null" || location == null
+                      ? 'No Location'
+                      : location.split(' ').map((e) {
+                          if (wordIndex == 2) {
+                            if (e.length > 2) {
+                              wordIndex = wordIndex + 1;
+                              return '\n$e ';
+                            } else {
+                              wordIndex = wordIndex + 1;
+                              return ' $e\n';
+                            }
+                          } else if (e.length > 3) {
+                            wordIndex = wordIndex + 1;
+                            return '$e ';
+                          } else {
+                            return '$e ';
+                          }
+                        }).join(),
+                  overflow: TextOverflow.ellipsis,
+                  style: AppStyles.smallBody(
+                    ColorConsts.kBodyTextColor,
+                  )),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget nameWidget(String text, context) {
+    return Container(
+      width: MediaQuery.of(context).size.width * 0.38,
+      padding: const EdgeInsets.only(
+        left: 4,
+      ),
+      child: Text(text.capitalize!,
+          overflow: TextOverflow.ellipsis,
+          maxLines: 2,
+          style: AppStyles.bodySemiBold(
+              color: ColorConsts.kHeadingsAndLogosColor)),
+    );
+  }
+}

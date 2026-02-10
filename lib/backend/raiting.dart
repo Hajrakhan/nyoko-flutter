@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:qap/Utils/functions/api.dart';
-import 'package:qap/models/photogapherProfile.dart';
+import 'package:nyoko/Utils/functions/api.dart';
+import 'package:nyoko/models/photogapherProfile.dart';
 
 class BookingReviwsData {
   //get reviews by user id

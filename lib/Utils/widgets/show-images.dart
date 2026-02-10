@@ -1,8 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:qap/Utils/consts/color_consts.dart';
-import 'package:qap/Utils/reused-widgets/custom-dialogue.dart';
-import 'package:qap/models/portfolio-images.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/becomeaph/widgets/custom-dialogue.dart';
+import 'package:nyoko/models/portfolio-images.dart';
 import 'package:photo_view/photo_view.dart';
 
 showImages(context, currentIndex, List<PortfolioImage> images) {

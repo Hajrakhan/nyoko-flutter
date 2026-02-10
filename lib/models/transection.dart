@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:qap/models/user.dart';
+import 'package:nyoko/models/user.dart';
 
 TransactionModel transactionModelFromJson(String str) =>
     TransactionModel.fromJson(json.decode(str));

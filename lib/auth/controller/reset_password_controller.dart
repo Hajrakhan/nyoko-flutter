@@ -4,15 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:qap/Utils/consts/routes.dart';
-import 'package:qap/Utils/text_consts/errors/validation_errors.dart';
-import 'package:qap/Utils/text_consts/loading_message.dart';
-import 'package:qap/Utils/text_consts/message_texts.dart';
-import 'package:qap/auth/controller/login_controller.dart';
-import 'package:qap/auth/screens/reset_password_screen.dart';
-import 'package:qap/backend/auth.dart';
-import 'package:qap/backend/user.dart';
-import 'package:qap/not-used-screen/bookings/dispute/dispute-screen.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/Utils/text_consts/loading_message.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
+import 'package:nyoko/auth/controller/login_controller.dart';
+import 'package:nyoko/auth/screens/reset_password_screen.dart';
+import 'package:nyoko/backend/auth.dart';
+import 'package:nyoko/backend/user.dart';
+import 'package:nyoko/bookings/dispute/dispute-screen.dart';
 
 class ResetPasswordController extends GetxController {
   Rx<TextEditingController> emailController = TextEditingController().obs;

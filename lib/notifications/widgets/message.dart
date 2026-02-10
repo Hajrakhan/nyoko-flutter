@@ -1,0 +1,120 @@
+import 'package:flutter/material.dart';
+import 'package:nyoko/Utils/consts/color_consts.dart';
+import 'package:nyoko/Utils/functions/image_loader.dart';
+import 'package:nyoko/Utils/reused-widgets/default_user_icon.dart';
+
+class MessageTile extends StatelessWidget {
+  final String message;
+  final bool isMe;
+  final String profileImageUrl;
+  final String time;
+  final bool isRead;
+  const MessageTile({
+    super.key,
+    required this.message,
+    required this.isMe,
+    required this.time,
+    required this.profileImageUrl,
+    required this.isRead,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 10),
+      // ignore: sort_child_properties_last
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        mainAxisAlignment:
+            isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
+        children: [
+          if (!isMe && profileImageUrl != '') showProfileImage(profileImageUrl),
+          const SizedBox(width: 10),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+            decoration: BoxDecoration(
+              color: !isMe ? ColorConsts.kCardsColor : Colors.black,
+              borderRadius: isMe
+                  ? const BorderRadius.only(
+                      topLeft: Radius.circular(15),
+                      topRight: Radius.circular(15),
+                      bottomLeft: Radius.circular(15),
+                    )
+                  : const BorderRadius.only(
+                      topLeft: Radius.circular(15),
+                      topRight: Radius.circular(15),
+                      bottomRight: Radius.circular(15),
+                    ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment:
+                  isMe ? CrossAxisAlignment.start : CrossAxisAlignment.end,
+              children: [
+                Container(
+                  constraints: BoxConstraints(
+                    maxWidth: MediaQuery.of(context).size.width * 0.6,
+                  ),
+                  child: Text(
+                    message,
+                    softWrap: true,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Row(
+                  children: [
+                    !isMe
+                        ? const SizedBox()
+                        : Icon(
+                            isRead ? Icons.done_all : Icons.done,
+                            color: Colors.grey[400],
+                            size: 12,
+                          ),
+                    const SizedBox(width: 5),
+                    Text(
+                      time,
+                      style: TextStyle(
+                        color: Colors.grey[400],
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 10),
+          if (isMe && profileImageUrl != '') showProfileImage(profileImageUrl)
+        ],
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      decoration: BoxDecoration(
+        color: Colors.transparent,
+        borderRadius: isMe
+            ? const BorderRadius.only(
+                topLeft: Radius.circular(15),
+                bottomLeft: Radius.circular(15),
+              )
+            : const BorderRadius.only(
+                topRight: Radius.circular(15),
+                bottomRight: Radius.circular(15),
+              ),
+      ),
+    );
+  }
+}
+
+Widget showProfileImage(String? profileImageUrl) => profileImageUrl == null
+    ? defaultUserIcon(size: 10)
+    : Container(
+        decoration: const BoxDecoration(
+          shape: BoxShape.circle,
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: imageLoader(profileImageUrl, height: 20, width: 20),
+      );

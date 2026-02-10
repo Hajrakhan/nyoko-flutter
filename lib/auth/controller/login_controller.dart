@@ -2,24 +2,24 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:qap/Utils/functions/encryption.dart';
-import 'package:qap/Utils/navigation/bottombarnew.dart';
-import 'package:qap/Utils/text_consts/errors/validation_errors.dart';
-import 'package:qap/Utils/text_consts/message_texts.dart';
-import 'package:qap/Utils/consts/routes.dart';
-import 'package:qap/auth/controller/reset_password_controller.dart';
-import 'package:qap/auth/controller/signup_controller.dart';
-import 'package:qap/backend/auth.dart';
-import 'package:qap/auth/models/login.dart';
-import 'package:qap/main.dart';
-import 'package:qap/screens/notifications/controller/chat_controller.dart';
-import 'package:qap/screens/settings/setting-controller.dart';
-import 'package:qap/splash/auth_controller.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
+import 'package:nyoko/Utils/navigation/bottombarnew.dart';
+import 'package:nyoko/Utils/text_consts/errors/validation_errors.dart';
+import 'package:nyoko/Utils/text_consts/message_texts.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/auth/controller/reset_password_controller.dart';
+import 'package:nyoko/auth/controller/signup_controller.dart';
+import 'package:nyoko/backend/auth.dart';
+import 'package:nyoko/auth/models/login.dart';
+import 'package:nyoko/main.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
+import 'package:nyoko/settings/setting-controller.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 import '../../Utils/text_consts/loading_message.dart';
-import 'package:qap/backend/analytics.dart';
 
 class LoginController extends GetxController {
   Rx<TextEditingController> emailController = TextEditingController().obs;
@@ -71,16 +71,12 @@ class LoginController extends GetxController {
             Get.find<InitializationController>();
         initializationController.refreshApp();
         EasyLoading.dismiss();
-        Get.find<AuthController>().isLoggedIn.value = true;
-
-        // Link user to analytics
-        try {
-          final userId = Get.find<AuthController>().getMyId();
-          await Analytics.linkUser(userId);
-        } catch (e) {
-          print('Error linking user to analytics: $e');
+        if (!kIsWeb) {
+          FlutterUxcam.setUserIdentity(
+            loginModel.email,
+          );
         }
-
+        Get.find<AuthController>().isLoggedIn.value = true;
         String redirect = Get.find<AuthController>().redirectAfterLogin!;
 
         if (redirect != "") {

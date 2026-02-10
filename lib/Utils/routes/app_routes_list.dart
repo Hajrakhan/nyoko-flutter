@@ -1,89 +1,57 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:qap/Utils/consts/routes.dart';
-import 'package:qap/Utils/routes/app_routes.dart';
-import 'package:qap/auth/screens/forgot-password/forget_password_screen.dart';
-import 'package:qap/auth/screens/login_screen.dart';
-import 'package:qap/auth/screens/otp_verification_screen.dart';
-import 'package:qap/auth/screens/reset_password_screen.dart';
-import 'package:qap/not-used-screen/bookings/booking-detail/screens/photosScreen.dart';
-import 'package:qap/screens/add/screens/contact-us.dart';
-import 'package:qap/screens/add/screens/post-now.dart';
-import 'package:qap/screens/itinaries/screens/create-itinerary.dart';
-import 'package:qap/screens/itinaries/screens/edit-itinaries.dart';
-import 'package:qap/screens/itinaries/screens/my-itinerary.dart';
-import 'package:qap/screens/itinaries/screens/view-itenary.dart';
-import 'package:qap/screens/saved-locations/saved-locations.dart';
-import 'package:qap/screens/user-profile/new-user-profile.dart/screen.dart';
-import 'package:qap/screens/user-profile/user-profile.dart';
-import 'package:qap/screens/settings/account_settings/screens/change_email_screen.dart';
-import 'package:qap/screens/settings/account_settings/screens/change_password_screen.dart';
-import 'package:qap/screens/settings/account_settings/screens/delete_account.dart';
-import 'package:qap/screens/settings/profile/controller/profile-controller.dart';
-import 'package:qap/screens/settings/profile/screens/profile-screen.dart';
-import 'package:qap/Utils/functions/encryption.dart';
-import 'package:qap/screens/settings/screens/account/account-screen.dart';
-import 'package:qap/screens/settings/screens/feedback.dart';
-import 'package:qap/screens/settings/screens/invite.dart';
-import 'package:qap/screens/settings/screens/privacypolicy.dart';
-import 'package:qap/screens/settings/screens/terms-and-conditions-screen.dart';
-import 'package:qap/screens/location/screen/location.dart';
+import 'package:nyoko/Utils/consts/routes.dart';
+import 'package:nyoko/Utils/routes/app_routes.dart';
+import 'package:nyoko/auth/controller/login_controller.dart';
+import 'package:nyoko/auth/screens/forgot-password/forget_password_screen.dart';
+import 'package:nyoko/auth/screens/login_screen.dart';
+import 'package:nyoko/auth/screens/otp_verification_screen.dart';
+import 'package:nyoko/auth/screens/reset_password_screen.dart';
+import 'package:nyoko/becomeaph/onboarding.dart';
+import 'package:nyoko/bookings/booking-detail/controller/booking-detail-controller.dart';
+import 'package:nyoko/bookings/create-booking/controller/create-booking-controller.dart';
+import 'package:nyoko/bookings/create-booking/screens/create-booking-screen.dart';
+import 'package:nyoko/bookings/proposal/create-proposal.dart';
+import 'package:nyoko/bookings/proposal/view-proposal.dart';
+import 'package:nyoko/bookings/view-bookings/screens/booking-history.dart';
+import 'package:nyoko/dashboard/screens/checklist/checklist.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/reviews/controller/reviews-controller.dart';
+import 'package:nyoko/models/packages.dart';
+import 'package:nyoko/notifications/controller/chat_controller.dart';
+import 'package:nyoko/packages/screens/create-package.dart';
+import 'package:nyoko/packages/screens/portfolio-view-screen.dart';
+import 'package:nyoko/packages/screens/package-detail/view-package.dart';
+import 'package:nyoko/settings/account_settings/screens/blocked_users_screen.dart';
+import 'package:nyoko/settings/account_settings/screens/change_currency.dart';
+import 'package:nyoko/settings/account_settings/screens/change_email_screen.dart';
+import 'package:nyoko/settings/account_settings/screens/change_password_screen.dart';
+import 'package:nyoko/settings/account_settings/screens/delete_account.dart';
+import 'package:nyoko/settings/account_settings/screens/revenue.dart';
+import 'package:nyoko/settings/profile/controller/profile-controller.dart';
+import 'package:nyoko/settings/profile/screens/profile-screen.dart';
+import 'package:nyoko/Utils/functions/encryption.dart';
+import 'package:nyoko/bookings/booking-detail/screens/booking-detail-screen.dart';
+import 'package:nyoko/homescreen/photogrpaher.dart/profile/screens/photographer.dart';
+import 'package:nyoko/packages/screens/packages-screen.dart';
+import 'package:nyoko/becomeaph/screens/becomePhotographer.dart';
+import 'package:nyoko/notifications/screens/messages/messaging.dart';
+import 'package:nyoko/dashboard/screens/rank/leaderboard.dart';
+import 'package:nyoko/settings/screens/bookmarkeduser-screen.dart';
+import 'package:nyoko/settings/screens/feedback.dart';
+import 'package:nyoko/settings/screens/invite.dart';
+import 'package:nyoko/settings/screens/privacypolicy.dart';
+import 'package:nyoko/settings/screens/terms-and-conditions-screen.dart';
+import 'package:nyoko/splash/auth_controller.dart';
 
 import '../../auth/screens/signup_screen.dart';
 
-import 'package:qap/Utils/functions/web-functions.dart'
-    if (dart.library.io) 'package:qap/Utils/functions/random.dart' as js;
+import 'package:nyoko/Utils/functions/web-functions.dart'
+    if (dart.library.io) 'package:nyoko/Utils/functions/random.dart' as js;
 
 class AppRouteList {
-  userProfileScreen(_shellNavigatorKey, String path) => GoRoute(
-          parentNavigatorKey: _shellNavigatorKey,
-          path: path,
-          redirect: (context, state) {
-            if (kIsWeb && state.fullPath == '/${AppRoutes.userProfileRoute}') {
-              js.WebFunctions().openUrl('/${AppRoutes.userProfileRoute}');
-            } else {
-              return redirectToLogin(state);
-            }
-          },
-          builder: (_, __) {
-            return UserProfileScreen();
-          },
-          routes: [
-            AppRouteList()
-                .addPhoto(_shellNavigatorKey, '${AppRoutes.addPhotoScreen}'),
-            AppRouteList().getInTouchScreen(
-                _shellNavigatorKey, '${AppRoutes.getInTouchScreen}'),
-            AppRouteList().locationDetailScreen(_shellNavigatorKey),
-            AppRouteList().viewImagesScreen(
-                _shellNavigatorKey, '${AppRoutes.viewImageScreen}/:id'),
-            AppRouteList().profileScreen(
-                _shellNavigatorKey, '${AppRoutes.profileScreen}/:index'),
-            AppRouteList()
-                .accountScreen(_shellNavigatorKey, AppRoutes.accountScreen),
-            AppRouteList().termsAndConditions(
-                _shellNavigatorKey, AppRoutes.termsAndConditions),
-            AppRouteList().sendinviteScreen(
-                _shellNavigatorKey, AppRoutes.sendinviteScreen),
-            AppRouteList().privacyPolicyScreen(
-                _shellNavigatorKey, AppRoutes.privacyPolicyScreen),
-            AppRouteList()
-                .feedbackScreen(_shellNavigatorKey, AppRoutes.feedbackScreen),
-          ]);
-
   //AUTH
-  profileScreenRoute(
-    _shellNavigatorKey,
-  ) =>
-      GoRoute(
-        parentNavigatorKey: _shellNavigatorKey,
-        path: "users-profile/:id",
-        redirect: (context, state) {},
-        builder: (_, __) {
-          return UsersProfileScreen(id: __.pathParameters['id']!);
-        },
-      );
-
   loginScreen(_shellNavigatorKey, String path) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
       path: path,
@@ -95,7 +63,7 @@ class AppRouteList {
         }
         return null;
       },
-      builder: (_, __) => LoginScreen());
+      pageBuilder: (_, __) => NoTransitionPage(child: LoginScreen()));
   resetPasswordScreen(_shellNavigatorKey, String path) => GoRoute(
       path: path,
       parentNavigatorKey: _shellNavigatorKey,
@@ -145,143 +113,262 @@ class AppRouteList {
       path: path,
       builder: (_, __) => PrivacyPolicy());
 
-  locationDetailScreen(_shellNavigatorKey,
-          {String route = AppRoutes.locationDetailScreen}) =>
-      GoRoute(
-        path: route,
+  photographerProfileScreen(_shellNavigatorKey) => GoRoute(
+          parentNavigatorKey: _shellNavigatorKey,
+          path: '${AppRoutes.photographerProfileScreen}/:photographerId',
+          redirect: (context, state) {
+            final path = state.uri.path;
+            print('Path: $path');
+            final photographerProfileRegExp =
+                RegExp(r'^.*/photographer-profile/[^/]+$');
+
+            if (kIsWeb && photographerProfileRegExp.hasMatch(path)) {
+              print("here i am once again");
+              js.WebFunctions().openUrl(
+                  "/photographer-profile/${state.pathParameters["photographerId"]}");
+            }
+            print("12212");
+
+            return null;
+          },
+          builder: (context, __) {
+            int? bookingId;
+            int chatId = 0;
+            int id = int.parse(
+                decodeBookingId(__.pathParameters['photographerId']!));
+            if (__.pathParameters['chatId'] != null) {
+              chatId = int.parse(decodeBookingId(__.pathParameters['chatId']!));
+            }
+
+            if (__.pathParameters['id'] != null) {
+              bookingId = int.parse(decodeBookingId(__.pathParameters['id']!));
+            }
+            if (__.extra != null) {
+              Map map = __.extra as Map;
+              return PhotographerScreen(
+                chatId: chatId,
+                id: id,
+                bookingId: bookingId,
+              );
+            } else {
+              return PhotographerScreen(
+                chatId: chatId,
+                id: id,
+                bookingId: bookingId,
+              );
+            }
+          },
+          routes: [
+            AppRouteList().sendAMessage(_shellNavigatorKey),
+            AppRouteList().createabooking(_shellNavigatorKey),
+            AppRouteList().packagesDetailScreen(_shellNavigatorKey),
+            AppRouteList().createChatAndMessage(_shellNavigatorKey)
+          ]);
+  createabooking(_shellNavigatorKey) {
+    return GoRoute(
+        path: '${AppRoutes.createBooking}/:photographerid',
         parentNavigatorKey: _shellNavigatorKey,
-        redirect: (context, state) => redirectToLogin(state),
+        redirect: (context, state) {
+          bool? isLoggedIn = Get.find<AuthController>().isLoggedIn.value;
+          int id = int.parse(
+              decodeBookingId(state.pathParameters['photographerid']!));
+          if (isLoggedIn == true) {
+            if (AuthController().isMe(id)) {
+              return "/home/${AppRoutes.photographerProfileScreen}/${state.pathParameters["photographerid"]}";
+            } else {
+              return null;
+            }
+          } else {
+            var targetRoute = state.fullPath!.replaceAll(
+                ":photographerid", state.pathParameters["photographerid"]!);
+            Get.find<AuthController>().Uid = int.parse(
+                decodeBookingId(state.pathParameters["photographerid"]!));
+            if (state.pathParameters["packageDetailId"] != null) {
+              targetRoute = targetRoute!.replaceAll(
+                  ":packageDetailId", state.pathParameters["packageDetailId"]!);
+            }
+            Get.find<AuthController>().redirectAfterLogin = targetRoute!;
+            Get.delete<LoginController>();
+            return "/${AppRoutes.loginScreen}";
+          }
+        },
         builder: (context, state) {
-          final slug = state.pathParameters['slug']!;
-
-          final placeId = state.uri.queryParameters['place_id'];
-          return LocationDetailScreen(
-              slug: slug, google_places_id: placeId ?? '');
-        },
-      );
-
-  accountScreen(_shellNavigatorKey, String path) => GoRoute(
-          parentNavigatorKey: _shellNavigatorKey,
-          path: path,
-          // redirect: (context, state) => redirect(context),
-          builder: (_, __) => const AccountScreen(),
-          routes: [
-            AppRouteList().deleteAccount(_shellNavigatorKey),
-            AppRouteList().changeEmail(_shellNavigatorKey),
-            AppRouteList().changePassword(_shellNavigatorKey),
-          ]);
-
-  profileScreen(_shellNavigatorKey, String path) => GoRoute(
-        parentNavigatorKey: _shellNavigatorKey,
-        path: path,
-        redirect: (context, state) => redirect(context),
-        builder: (_, __) {
-          int index = int.parse(decodeBookingId(__.pathParameters['index']!));
-
-          Get.delete<ProfileController>();
-
-          return ProfileScreen(
-            currentIndex: index,
+          int id = int.parse(
+              decodeBookingId(state.pathParameters['photographerid']!));
+          int? packageDetailId;
+          if (state.pathParameters['packageDetailId'] != null) {
+            packageDetailId = int.parse(
+                decodeBookingId(state.pathParameters['packageDetailId']!));
+          }
+          return CreateBookingScreen(
+            packageDetailId: packageDetailId,
+            id: id,
           );
-        },
-      );
-  myItineraryScreenRoute(_shellNavigatorKey, String path) => GoRoute(
-          path: path,
+        });
+  }
+
+  messageDetailScreen(_shellNavigatorKey) => GoRoute(
+      parentNavigatorKey: _shellNavigatorKey,
+      path: '${AppRoutes.messageDetailScreen}/:id/:chatId',
+      redirect: (context, state) => redirect(context),
+      builder: (_, __) {
+        int? id;
+        int? chatId;
+        String? name;
+        String? avatar;
+
+        id = int.parse(decodeBookingId(__.pathParameters['id']!));
+        chatId = int.parse(decodeBookingId(__.pathParameters['chatId']!));
+        if (__.extra != null) {
+          Map map = __.extra as Map;
+          name = map["name"];
+          avatar = map["avatar"];
+          return MessagingScreen(
+            id: id,
+            chatId: chatId,
+            name: name,
+            avatar: avatar,
+          );
+        }
+        return MessagingScreen(
+          id: id,
+          chatId: chatId,
+        );
+      },
+      routes: [AppRouteList().photographerProfileScreen(_shellNavigatorKey)]);
+
+  createChatAndMessage(_shellNavigatorKey) => GoRoute(
+      parentNavigatorKey: _shellNavigatorKey,
+      path: '${AppRoutes.createChatAndMessage}/:photographerId',
+      redirect: (context, state) => redirectToLogin(state),
+      builder: (_, state) {
+        int photographerId =
+            int.parse(decodeBookingId(state.pathParameters['photographerId']!));
+        Get.find<AuthController>().Uid = photographerId;
+        return FutureBuilder(
+            future:
+                Get.find<ChatControllerGetx>().createChat(photographerId, 0),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.done) {
+                if (snapshot.data != null) {
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    GoRouter.of(context).go(
+                        '/home/photographer-profile/${encodeBookingId(photographerId.toString())}/send-a-message/${encodeBookingId(snapshot.data!.chat!.id.toString())}');
+                  });
+                } else {
+                  GoRouter.of(context).go('/home');
+                }
+                return const Center(child: CircularProgressIndicator());
+              }
+              return const Center(child: CircularProgressIndicator());
+            });
+      });
+
+  sendAMessage(_shellNavigatorKey) => GoRoute(
+      parentNavigatorKey: _shellNavigatorKey,
+      path: '${AppRoutes.sendamessage}/:chatId',
+      redirect: (context, state) => redirectToLogin(state),
+      builder: (_, __) {
+        int? id;
+        int? chatId;
+
+        id = int.parse(decodeBookingId(__.pathParameters['photographerId']!));
+        chatId = int.parse(decodeBookingId(__.pathParameters['chatId']!));
+
+        return MessagingScreen(
+          id: id,
+          chatId: chatId,
+        );
+      },
+      routes: []);
+  checklistScreen(_shellNavigatorKey) => GoRoute(
+      path: AppRoutes.checklistScreen,
+      parentNavigatorKey: _shellNavigatorKey,
+      redirect: (context, state) => redirect(context),
+      builder: (_, __) => const ChecklistScreen(),
+      routes: [AppRouteList().photographerProfileScreen(_shellNavigatorKey)]);
+
+  photoshootDetailScreen(_shellNavigatorKey) => GoRoute(
           parentNavigatorKey: _shellNavigatorKey,
-          redirect: (context, state) {
-            if (kIsWeb &&
-                state.fullPath == '/${AppRoutes.myItinerariesScreen}') {
-              js.WebFunctions().openUrl('/${AppRoutes.myItinerariesScreen}');
-            }
-          },
-          builder: (_, __) {
-            return ItineraryScreen();
+          path: '${AppRoutes.photoshootDetailScreen}/:id',
+          redirect: (context, state) => redirect(context),
+          builder: (context, state) {
+            int bookingId =
+                int.parse(decodeBookingId(state.pathParameters['id']!)!);
+
+            return ViewBookingDetailScreen(
+              bookingId: bookingId,
+            );
           },
           routes: [
-            AppRouteList().createItineraryScreenRoute(
-                _shellNavigatorKey, '${AppRoutes.createItineraryScreen}'),
-            AppRouteList().editItineraryScreenRoute(_shellNavigatorKey,
-                '${AppRoutes.editItineraryScreen + "/:id"}'),
-            AppRouteList().viewItineraryScreenRoute(
-                _shellNavigatorKey, '${AppRoutes.viewItineraryScreen}/:id'),
+            AppRouteList().photographerProfileScreen(_shellNavigatorKey),
+            AppRouteList().bookingsHistory(_shellNavigatorKey),
+            AppRouteList().feedbackScreen(_shellNavigatorKey),
+            AppRouteList().photoshootHistoryDetailScreen(_shellNavigatorKey)
           ]);
-  editItineraryScreenRoute(_shellNavigatorKey, String path) => GoRoute(
-        path: path,
-        parentNavigatorKey: _shellNavigatorKey,
-        redirect: (context, state) {
-          if (kIsWeb &&
-              state.fullPath == '${AppRoutes.editItineraryScreen + "/:id"}') {
-            js.WebFunctions().openUrl('${AppRoutes.editItineraryScreen}/:id');
-          }
-        },
-        builder: (_, state) {
-          return EditItinerary(
-              itineraryId: int.parse(state.pathParameters['id']!));
-        },
-      );
 
-  createItineraryScreenRoute(_shellNavigatorKey, String path) => GoRoute(
-        path: path,
-        parentNavigatorKey: _shellNavigatorKey,
-        redirect: (context, state) {
-          if (kIsWeb &&
-              state.fullPath == '/${AppRoutes.createItineraryScreen}') {
-            js.WebFunctions().openUrl('/${AppRoutes.createItineraryScreen}');
-          }
-        },
-        builder: (_, __) {
-          return CreateItineraryScreen();
-        },
-      );
-  viewItineraryScreenRoute(_shellNavigatorKey, String path) => GoRoute(
-          path: path,
-          parentNavigatorKey: _shellNavigatorKey,
-          redirect: (context, state) {
-            if (kIsWeb &&
-                state.fullPath == '${AppRoutes.viewItineraryScreen + "/:id"}') {
-              js.WebFunctions().openUrl('${AppRoutes.viewItineraryScreen}/:id');
-            }
-          },
-          builder: (_, __) {
-            return ViewItinerary(
-                itineraryId: int.parse(__.pathParameters['id']!));
-          },
+  photoshootHistoryDetailScreen(_shellNavigatorKey) => GoRoute(
+      parentNavigatorKey: _shellNavigatorKey,
+      path: '${AppRoutes.photoshootDetailHistoryScreen}/:history-id',
+      redirect: (context, state) => redirect(context),
+      builder: (context, state) {
+        Get.delete<BookingDetailController>();
+        int bookingId =
+            int.parse(decodeBookingId(state.pathParameters['history-id']!)!);
+
+        return ViewBookingDetailScreen(
+          bookingId: bookingId,
+        );
+      },
+      routes: [AppRouteList().photographerProfileScreen(_shellNavigatorKey)]);
+  bookingsHistory(_shellNavigatorKey) => GoRoute(
+          path: AppRoutes.bookingsHistory,
+          redirect: (context, state) => redirect(context),
+          builder: (_, __) => BookingHistory(),
           routes: [
-            AppRouteList().editItineraryScreenRoute(_shellNavigatorKey,
-                '${AppRoutes.editItineraryScreen + "/:id"}'),
-            AppRouteList().locationDetailScreen(_shellNavigatorKey)
+            AppRouteList().photoshootHistoryDetailScreen(_shellNavigatorKey),
+            AppRouteList().photographerProfileScreen(_shellNavigatorKey)
           ]);
+  profileScreen(_shellNavigatorKey) => GoRoute(
+      parentNavigatorKey: _shellNavigatorKey,
+      path: '${AppRoutes.profileScreen}/:index',
+      redirect: (context, state) => redirect(context),
+      builder: (_, __) {
+        int index = int.parse(decodeBookingId(__.pathParameters['index']!));
 
-  addPhoto(_shellNavigatorKey, String path) => GoRoute(
-        parentNavigatorKey: _shellNavigatorKey,
-        path: path,
-        redirect: (context, state) {
-          if (kIsWeb && state.fullPath == '/${AppRoutes.addPhotoScreen}') {
-            js.WebFunctions().openUrl('/${AppRoutes.addPhotoScreen}');
-          }
-        },
-        builder: (_, state) {
-          return PostNowScreen();
-        },
-      );
-  getInTouchScreen(_shellNavigatorKey, String path) => GoRoute(
-        parentNavigatorKey: _shellNavigatorKey,
-        path: path,
-        redirect: (context, state) {
-          if (kIsWeb && state.fullPath == '/${AppRoutes.getInTouchScreen}') {
-            js.WebFunctions().openUrl('/${AppRoutes.getInTouchScreen}');
-          }
-        },
-        builder: (_, state) {
-          return GetInTouchScreen();
-        },
-      );
+        Get.delete<ProfileController>();
+        Get.delete<ReviewsController>();
+
+        return ProfileScreen(
+          currentIndex: index,
+        );
+      },
+      routes: [AppRouteList().packagesDetailScreen(_shellNavigatorKey)]);
+  becomPhotographer(_shellNavigatorKey) => GoRoute(
+      path: AppRoutes.becomePhotographerScreen,
+      parentNavigatorKey: _shellNavigatorKey,
+      builder: (_, __) => BecomePhotographerScreen());
+  onBoardAsPhotographerScreen(_shellNavigatorKey) => GoRoute(
+      parentNavigatorKey: _shellNavigatorKey,
+      path: AppRoutes.onBoardAsPhotographerScreen,
+      redirect: (context, state) => redirect(context),
+      builder: (_, __) => const OnboardasPhotographer());
+  changeCurrency(_shellNavigatorKey) => GoRoute(
+      parentNavigatorKey: _shellNavigatorKey,
+      path: AppRoutes.changeCurrencyScreen,
+      redirect: (context, state) => redirect(context),
+      builder: (_, __) => ChangeCurrency());
 
   deleteAccount(_shellNavigatorKey) => GoRoute(
       parentNavigatorKey: _shellNavigatorKey,
       path: AppRoutes.deleteAccountScreen,
       redirect: (context, state) => redirect(context),
       builder: (_, __) => DeleteAccount());
+  blockedUsers(_shellNavigatorKey) => GoRoute(
+      parentNavigatorKey: _shellNavigatorKey,
+      path: AppRoutes.blockedUsersScreen,
+      redirect: (context, state) => redirect(context),
+      builder: (_, __) => const BlockedUsersScreen());
 
   changePassword(_shellNavigatorKey) => GoRoute(
       path: AppRoutes.changepasswordScreen,
@@ -294,49 +381,125 @@ class AppRouteList {
       redirect: (context, state) => redirect(context),
       builder: (_, __) => ChangeEmailScreen());
 
-  feedbackScreen(_shellNavigatorKey, String path) => GoRoute(
-      path: path,
+  revenueScreen(_shellNavigatorKey) => GoRoute(
+      path: AppRoutes.revenueScreenScreen,
+      parentNavigatorKey: _shellNavigatorKey,
+      redirect: (context, state) => redirect(context),
+      builder: (_, __) => RevenueScreen());
+  bookmarkedUsers(_shellNavigatorKey) => GoRoute(
+      path: AppRoutes.bookmarkedUserScreen,
+      parentNavigatorKey: _shellNavigatorKey,
+      redirect: (context, state) => redirect(context),
+      builder: (_, __) => BookMarkedUserScreen(),
+      routes: [AppRouteList().photographerProfileScreen(_shellNavigatorKey)]);
+  packagesScreen(_shellNavigatorKey) => GoRoute(
+          path: AppRoutes.packagesScreen,
+          parentNavigatorKey: _shellNavigatorKey,
+          redirect: (context, state) => redirect(context),
+          builder: (_, __) => PackagesScreen(),
+          routes: [
+            AppRouteList().createPackageScreen(_shellNavigatorKey),
+            AppRouteList().packagesDetailScreen(_shellNavigatorKey),
+          ]);
+  packagesDetailScreen(_shellNavigatorKey) => GoRoute(
+          parentNavigatorKey: _shellNavigatorKey,
+          path: '${AppRoutes.packagesDetailScreen}/:packageDetailId',
+          redirect: (context, state) {
+            final path = state.uri.path;
+            print('Path: $path');
+            final packageRegExp = RegExp(r'^.*/package-detail/[^/]+$');
+
+            if (kIsWeb && packageRegExp.hasMatch(path)) {
+              print("here i am once again");
+              js.WebFunctions().openUrl(
+                  "/home/${AppRoutes.packagesDetailScreen}/${state.pathParameters["packageDetailId"]}");
+            }
+            print("nonnonononoo");
+
+            return null;
+          },
+          builder: (_, __) {
+            int chatId;
+            if (__.pathParameters['chatId'] != null) {
+              chatId = int.parse(decodeBookingId(__.pathParameters['chatId']!));
+            } else {
+              chatId = 0;
+            }
+            int id = int.parse(
+                decodeBookingId(__.pathParameters['packageDetailId']!));
+
+            return PackageDetailScreen(packageId: id, chatId: chatId);
+          },
+          routes: [
+            AppRouteList().packagesPortfolioScreen(_shellNavigatorKey),
+            AppRouteList().createabooking(_shellNavigatorKey),
+          ]);
+
+  packagesPortfolioScreen(_shellNavigatorKey) => GoRoute(
+      parentNavigatorKey: _shellNavigatorKey,
+      path: AppRoutes.packagesPortfolioScreen,
+      builder: (_, __) {
+        return PackagePortfolio();
+      });
+  createPackageScreen(_shellNavigatorKey) => GoRoute(
+      path: AppRoutes.createPackageScreen,
+      redirect: (context, state) => redirect(context),
+      builder: (_, __) => CreatePackage());
+  feedbackScreen(_shellNavigatorKey) => GoRoute(
+      path: AppRoutes.feedbackScreen,
       parentNavigatorKey: _shellNavigatorKey,
       redirect: (context, state) => redirect(context),
       builder: (_, __) => FeedBackScreen());
 
-  termsAndConditions(_shellNavigatorKey, String path) => GoRoute(
-      path: path,
+  termsAndConditions(_shellNavigatorKey) => GoRoute(
+      path: AppRoutes.termsAndConditions,
       parentNavigatorKey: _shellNavigatorKey,
       builder: (_, __) => TermsAndConditions());
-  sendinviteScreen(_shellNavigatorKey, String path) => GoRoute(
-      path: path,
+  sendinviteScreen(_shellNavigatorKey) => GoRoute(
+      path: AppRoutes.sendinviteScreen,
       parentNavigatorKey: _shellNavigatorKey,
       redirect: (context, state) => redirect(context),
       builder: (_, __) => InviteScreen());
-
-  viewImagesScreen(_shellNavigatorKey, String path) => GoRoute(
-        parentNavigatorKey: _shellNavigatorKey,
-        path: path,
-        redirect: (context, state) {
-          if (kIsWeb && state.fullPath == '/${AppRoutes.viewImageScreen}') {
-            js.WebFunctions().openUrl('/${AppRoutes.viewImageScreen}');
-          } else {
-            return redirectToLogin(state);
-          }
-        },
-        builder: (context, state) {
-          int id = int.parse(state.pathParameters['id']!);
-          return PhotosScreen(id: id);
-        },
-      );
-
-  privacyPolicyScreen(_shellNavigatorKey, String path) => GoRoute(
-      path: path,
+  leaderBoardScreen(_shellNavigatorKey) => GoRoute(
+      path: AppRoutes.leaderBoardScreen,
       parentNavigatorKey: _shellNavigatorKey,
-      builder: (_, __) => PrivacyPolicy());
-
-  savedLocationScreen(_shellNavigatorKey) => GoRoute(
-          path: '/${AppRoutes.savedLocationScreen}',
-          redirect: (context, state) => redirectToLogin(state),
+      builder: (_, __) => LeaderBoardScreen());
+  createProposal(_shellNavigatorKey) => GoRoute(
+      path: AppRoutes.createProposal,
+      parentNavigatorKey: _shellNavigatorKey,
+      builder: (_, __) {
+        Get.delete<CreateBookingController>();
+        return CreateProposal();
+      });
+  viewProposal(_shellNavigatorKey) => GoRoute(
+          path: AppRoutes.viewProposal,
           parentNavigatorKey: _shellNavigatorKey,
-          builder: (_, __) => SavedLocationsScreen(),
+          builder: (_, state) {
+            final proposalId =
+                int.tryParse(state.uri.queryParameters['id'] ?? '');
+            final secretKey = state.uri.queryParameters['secret_key'];
+            final email = state.uri.queryParameters['email'];
+            final isRegisteredStr = state.uri.queryParameters['is_registered'];
+            final isRegistered = isRegisteredStr?.toLowerCase() == 'true';
+
+            return ViewProposalScreen(
+              proposalId: proposalId ?? 0,
+              secretKey: secretKey!,
+              isRegistered: isRegistered,
+              email: email ?? '',
+            );
+          },
           routes: [
-            AppRouteList().locationDetailScreen(_shellNavigatorKey),
+            AppRouteList().photographerProfileScreen(_shellNavigatorKey),
+            AppRouteList().createChatAndMessage(_shellNavigatorKey),
           ]);
+  privacyPolicyScreen(_shellNavigatorKey) => GoRoute(
+      path: AppRoutes.privacyPolicyScreen,
+      parentNavigatorKey: _shellNavigatorKey,
+      // redirect: (context, state) {
+      //   bool? isLoggedIn = Get.find<AuthController>().isLoggedIn;
+
+      //   return isLoggedIn == true ? null : AppRoutes.privacyPolicyScreen;
+      // },
+      builder: (_, __) => PrivacyPolicy());
 }

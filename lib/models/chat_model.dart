@@ -1,7 +1,8 @@
 import 'dart:convert';
 
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:qap/not-used-screen/bookings/view-bookings/models/bookings.dart';
+import 'package:nyoko/bookings/view-bookings/models/bookings.dart';
+import 'package:nyoko/notifications/screens/messages/messaging-app.dart';
 
 List<ChatModel> chatMessageModelFromJson(String str) =>
     List<ChatModel>.from(json.decode(str).map((x) => ChatModel.fromJson(x)));
@@ -211,6 +212,17 @@ class MessageModel {
             : null,
         chatId: json["chat_id"],
         userId: json["user_id"] == null ? null : ErId.fromMap(json["user_id"]),
+        bookingModel: json["data"] == null
+            ? null
+            : messageTypeBookings.contains(json["type"])
+                ? BookingModel.fromMap(json["data"])
+                : null,
+        fileMessage: json["data"] == null
+            ? null
+            : messageDocTypes.contains(json["type"]) ||
+                    messageImageTypes.contains(json["type"])
+                ? FileMessage.fromJson(json["data"])
+                : null,
         file: json["file_type"] == 'pdf' ? json["file"] : null,
         seen: json["seen"],
         seenByUser: json["seen_by_user"],

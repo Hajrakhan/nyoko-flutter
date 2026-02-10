@@ -4,8 +4,8 @@
 
 import 'dart:convert';
 
-import 'package:qap/models/transection.dart';
-import 'package:qap/models/user.dart';
+import 'package:nyoko/models/transection.dart';
+import 'package:nyoko/models/user.dart';
 
 class DropboxFileModel {
   DropboxFileModel({

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qap/auth/controller/reset_password_controller.dart';
-import 'package:qap/auth/screens/forgot-password/forgot-password-app.dart';
-import 'package:qap/auth/screens/forgot-password/forgot-password-web.dart';
+import 'package:nyoko/auth/controller/reset_password_controller.dart';
+import 'package:nyoko/auth/screens/forgot-password/forgot-password-app.dart';
+import 'package:nyoko/auth/screens/forgot-password/forgot-password-web.dart';
 
 class ForgotPasswordScreen extends StatelessWidget {
   ForgotPasswordScreen({super.key});
@@ -10,7 +10,7 @@ class ForgotPasswordScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, constraints) {
-      if (constraints.maxWidth > 900) {
+      if (constraints.maxWidth > 600) {
         return ForgotPasswordWeb();
       } else {
         return ForgotPasswordApp();
