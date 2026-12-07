@@ -47,7 +47,7 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyC0E6dFD7xqT08aPmpizjYqgleRmQlyBBc',
+    apiKey: '',
     appId: '1:757625573314:android:6634d5f828175ac6f8d05b',
     messagingSenderId: '757625573314',
     projectId: 'nyoko-c6c4d',
@@ -55,7 +55,7 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions web = FirebaseOptions(
-      apiKey: "AIzaSyBlPdR2n1ENbzstc0dCtwxHOrT3VwygM0o",
+      apiKey: "",
       authDomain: "nyoko-c6c4d.firebaseapp.com",
       projectId: "nyoko-c6c4d",
       storageBucket: "nyoko-c6c4d.appspot.com",
@@ -64,7 +64,7 @@ class DefaultFirebaseOptions {
       measurementId: "G-4VDGBN398S");
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyBSOswMnnjUUd9k8JNTpsLjrQmj45OUUU0',
+    apiKey: '',
     appId: '1:757625573314:ios:879129f662ddb72cf8d05b',
     messagingSenderId: '757625573314',
     projectId: 'nyoko-c6c4d',
