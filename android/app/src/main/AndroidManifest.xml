@@ -38,7 +38,7 @@
             </intent-filter>
 
         </activity>
-        <meta-data android:name="com.google.android.geo.API_KEY" android:value="AIzaSyC2UOPeXFXjmQ68ahaVaFsjH6t6WLnx8og"/>
+        <meta-data android:name="com.google.android.geo.API_KEY" android:value=""/>
         <!-- disable default Initializer -->
         <provider android:name="androidx.startup.InitializationProvider" android:authorities="${applicationId}.androidx-startup" android:exported="false" tools:node="merge">
             <meta-data android:name="androidx.work.WorkManagerInitializer" android:value="androidx.startup" tools:node="remove" />
